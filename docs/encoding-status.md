@@ -1711,7 +1711,7 @@ packing or complete-memory claim. **Results pending, no agent monitoring.**
 
 Full-02 remains an incomplete running trial. A user-authorized
 [checkpoint restart](../experiments/distributed-s18-full-preprocessing/report.md#bounded-mpi-diagnostics-and-checkpoint-restart-scaling-200)
-is being prepared: roughly62GiB of per-tile native completion logs were observed.
+is armed as step84805.3: roughly62GiB of per-tile native completion logs were observed.
 Native logging now keeps only long-call30-second progress/completion; phase/pass
 counters, errors and correctness checks stay. Actual s18 source checkpoint is
 saved, but the control will preserve root work underway and stop at the next
@@ -1721,3 +1721,8 @@ Tests pass without MPI/GPU initialization. Control uses the existing allocation,
 no extra GPUs/nodes; resume uses unchanged resource ceilings and only the original
 remaining allocated hours. Full memory/runtime remain unverified; earlier70–95h
 estimates include old logging overhead. No denser packing inferred.
+
+SCALING-200 [control step84805.3](../experiments/distributed-s18-full-preprocessing/checkpoint-control.json)
+acknowledged and armed for the root commit; no new GPU allocation. Current trial
+is still incomplete. On intentional terminal notice verify its saved checkpoint
+binding, then resume with reduced diagnostics and remaining original allocated time.

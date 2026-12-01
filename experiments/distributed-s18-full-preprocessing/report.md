@@ -321,3 +321,17 @@ A local expected-JSON assertion initially overlooked Go's omitted zero prefix;
 the fixture was corrected and all cases pass. No Slurm job failed for that issue.
 No extra GPU test was launched; actual matching recovery is tested in the resumed
 allocation. Fulls18 throughput/memory and four-node feasibility remain unmeasured.
+
+### Control step84805.3 armed
+
+[Control receipt](checkpoint-control.json), source **22effef**. Initial registration
+acknowledges `stage=root`; no completed root checkpoint was present at arming.
+Step84805.3 runs within the existing allocation and adds no allocated nodes/GPUs/
+cores. It will save `runs/full-02/checkpoint-stop.json`, then cancel84805 at the
+committed root boundary. Waiting log `runs/full-02/checkpoint-stop.log`.
+The existing allocation completion notifier remains registered. No model polling
+or deletion of live logs. If the user revokes the planned restart, stop only
+control step84805.3; do not cancel the parent allocation accidentally.
+After terminal notice, verify the intent receipt and committed source/root data,
+then submit full-03 with pinned22effef-or-later corrected source and only the
+remaining original allocated hours. No resumed GPU job is submitted yet.

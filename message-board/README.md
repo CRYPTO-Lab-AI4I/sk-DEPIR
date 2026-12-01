@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-01 15:22 | SCALING-200 | Handoff | [Checkpoint control84805.3 armed; preserve root and quiet logs](2026-12-01-1522-codex-scaling-200-handoff.md) |
 | 2026-12-01 15:20 | SCALING-200 | Prepared | [Bounded MPI logs and checkpointed restart ready](2026-12-01-1520-codex-scaling-200-prepared.md) |
 | 2026-12-01 15:06 | SCALING-200 | Started | [Bound native logging and preserve checkpointed work](2026-12-01-1506-codex-scaling-200-started.md) |
 | 2026-12-01 11:20 | SCALING-199 | Handoff | [Corrected fulls18 retry84805 submitted](2026-12-01-1120-codex-scaling-199-handoff.md) |
