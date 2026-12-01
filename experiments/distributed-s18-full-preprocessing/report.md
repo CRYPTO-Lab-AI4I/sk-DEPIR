@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Admitted2026-12-01; submission being prepared. No fullsize result yet.**
+SCALING-197. **Submitted84718 on2026-12-01; results pending. No fullsize result yet.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -161,3 +161,14 @@ user disk quota (quota returned no entry). Prepared implementation is unchanged.
 Budget admitted=true, all numerical ceilings unchanged. Denied-budget regression
 now uses an isolated fixture so recording real admission cannot disable its check.
 Current status supersedes the earlier prepared-source checkpoint's pending status.
+
+## Submission84718
+
+[Receipt](submission.json). Submitted from **112783b**, approved budget unchanged.
+Results `runs/full-01/`; Slurm log `slurm-84718.log`; reusable outputs/cache
+`.cache/liftrs/distributed-s18-full-preprocessing/full-01/`. Source revision and
+build-input hashes are also saved by the job. Receipt/config/source plus actual
+rank/node/resource/native preflight evidence must be verified after terminal notice.
+No success claimed from submission. Completion notification registered locally;
+no agent polling or result inspection after submission. Full runtime remains
+unmeasured; earlier24–48h planning range is rough, not an observed latency.

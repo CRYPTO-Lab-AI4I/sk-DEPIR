@@ -4054,3 +4054,15 @@ Same-allocation s8 canonical/native preflight precedes full arrays.2TiB output /
 completed-stage checkpoint retention and independent final readback. Fullruntime
 unknown; cutoff is not a promise of completion. Existing small resource ceilings
 do not authorize this increase. **Prepared, not admitted or submitted.**
+
+## Approved first fulls18 trial submitted (SCALING-198,2026-12-01)
+
+User approved the complete reviewed budget after H200 quota became2000GPU-hours
+with zero reported usage. [Job84718 receipt](../experiments/distributed-s18-full-preprocessing/submission.json):
+16H200/8nodes/64cores,864GiB requestedRAM/node,400GiB RSS/worker,
+192GiB host allowance/worker,112GiB ownedGPU/card;2TiB output/2.25TiB total retained/
+8GiB scratch;94/99/100-hour worker/controller/scheduler limits. Maximum allocation
+1600GPU-hours. Native/protocol implementation unchanged. Small actual-topology
+preflight runs inside allocation before full arrays. No B200 migration or slower
+spectrum substitution. Profile/progress/guards/checkpoints remain. **Submitted;
+results pending, no fullsize pass/runtime/peak claim.** No agent monitoring.
