@@ -1,0 +1,8 @@
+{
+  "job_id": "84718", "state": "FAILED", "exit_code": "1:0",
+  "elapsed_seconds": 471, "allocated_GPUs": 16, "allocated_nodes": 8,
+  "allocated_CPUs": 64, "GPU_hours_from_elapsed": 2.0933333333333333,
+  "qos_used_GPU_hours_at_inspection": 2.0833333333333335,
+  "qos_remaining_GPU_hours_at_inspection": 1997.9166666666667,
+  "note": "Elapsed-times-GPUs differs slightly from minute-rounded QoS usage. No other jobs inspected."
+}

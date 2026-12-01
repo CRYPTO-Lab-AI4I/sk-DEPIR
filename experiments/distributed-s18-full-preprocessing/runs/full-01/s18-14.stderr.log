@@ -1,0 +1,224 @@
+--------------------------------------------------------------------------
+WARNING: No preset parameters were found for the device that Open MPI
+detected:
+
+  Local host:            gnode11
+  Device name:           mlx5_0
+  Device vendor ID:      0x02c9
+  Device vendor part ID: 4129
+
+Default device parameters will be used, which may result in lower
+performance.  You can edit any of the files specified by the
+btl_openib_device_param_files MCA parameter to set values for your
+device.
+
+NOTE: You can turn off this warning by setting the MCA parameter
+      btl_openib_warn_no_device_params_found to 0.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   gnode11
+  Local device: mlx5_1
+--------------------------------------------------------------------------
+[gnode11:481210] 1 more process has sent help message help-mpi-btl-openib.txt / no device params found
+[gnode11:481210] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+[gnode11:481210:0:481217] Caught signal 11 (Segmentation fault: address not mapped to object at address (nil))
+==== backtrace (tid: 481217) ====
+ 0 0x0000000000045330 __GI___sigaction()  :0
+ 1 0x00000000005cbb1f github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.discoverRankSupport[go.shape.uint64]()  go.go:0
+=================================
+SIGSEGV: segmentation violation
+PC=0x5cbb1f m=4 sigcode=18446744073709551610 addr=0x4ee8000757ba
+
+goroutine 1 gp=0xe74fd8be1e0 m=4 mp=0xe74fd980008 [running, locked to thread]:
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.discoverRankSupport[...](0xe74fda363c0, {0x7ec318, 0x7fa6b8?, 0xe74fd9b82a0?}, {{0xe74fda02150, 0x6a}, {0xe74fda164d8, 0x6}, 0x0, 0x1c00000000, ...}, ...)
+	/tmp/depir-s18-84718/source/encoding/liftrs-shared/distributed_discovery_runtime.go:236 +0xc9f fp=0xe74fd9067a0 sp=0xe74fd906068 pc=0x5cbb1f
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.prepareRankWorkflow[...](_, {0x0, {0x12, 0x2, 0x5}, {{0xe74fda02150, 0x6a}, {0xe74fda164d8, 0x6}, 0x0, ...}, ...}, ...)
+	/tmp/depir-s18-84718/source/encoding/liftrs-shared/distributed_workflow_cuda_mpi.go:60 +0x4db fp=0xe74fd906ff8 sp=0xe74fd9067a0 pc=0x5c881b
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.runRankPreprocessingJob[...](_, {{0x12, 0x2, 0x5}, 0x10, {0xe74fda70000, 0x5c}, {0xe74fda02150, 0x6a}, 0x0, ...}, ...)
+	/tmp/depir-s18-84718/source/encoding/liftrs-shared/distributed_job_cuda_mpi.go:195 +0xa6f fp=0xe74fd9075d0 sp=0xe74fd906ff8 pc=0x5c14cf
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.RunDistributedPreprocessing({{0x12, 0x2, 0x5}, 0x10, {0xe74fda70000, 0x5c}, {0xe74fda02150, 0x6a}, 0x0, 0x1c00000000, ...}, ...)
+	/tmp/depir-s18-84718/source/encoding/liftrs-shared/distributed_job_cuda_mpi.go:118 +0xa71 fp=0xe74fd9078e0 sp=0xe74fd9075d0 pc=0x5823b1
+main.run({0xe74fda36050, 0x3, 0x3})
+	/tmp/depir-s18-84718/source/cmd/pir-preprocess-mpi/main.go:174 +0xb31 fp=0xe74fd907e70 sp=0xe74fd9078e0 pc=0x5e20d1
+main.main()
+	/tmp/depir-s18-84718/source/cmd/pir-preprocess-mpi/main.go:178 +0x49 fp=0xe74fd907eb8 sp=0xe74fd907e70 pc=0x5e2469
+runtime.main()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:302 +0x427 fp=0xe74fd907fe0 sp=0xe74fd907eb8 pc=0x456387
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd907fe8 sp=0xe74fd907fe0 pc=0x4934a1
+
+goroutine 2 gp=0xe74fd8bed20 m=nil [force gc (idle), 3 minutes]:
+runtime.gopark(0x39ac0fdff3f636?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd922fa8 sp=0xe74fd922f88 pc=0x48cd2a
+runtime.goparkunlock(...)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:480
+runtime.forcegchelper()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:387 +0xb3 fp=0xe74fd922fe0 sp=0xe74fd922fa8 pc=0x456653
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd922fe8 sp=0xe74fd922fe0 pc=0x4934a1
+created by runtime.init.7 in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0xe74fd8bf2c0 m=nil [GC sweep wait]:
+runtime.gopark(0x1?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd923788 sp=0xe74fd923768 pc=0x48cd2a
+runtime.goparkunlock(...)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:480
+runtime.bgsweep(0xe74fd8f8080)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgcsweep.go:324 +0x151 fp=0xe74fd9237c8 sp=0xe74fd923788 pc=0x4420d1
+runtime.gcenable.gowrap1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:214 +0x17 fp=0xe74fd9237e0 sp=0xe74fd9237c8 pc=0x484277
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9237e8 sp=0xe74fd9237e0 pc=0x4934a1
+created by runtime.gcenable in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0xe74fd8bf4a0 m=nil [GC scavenge wait]:
+runtime.gopark(0x1701701?, 0x165a213?, 0x0?, 0x0?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd923f78 sp=0xe74fd923f58 pc=0x48cd2a
+runtime.goparkunlock(...)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:480
+runtime.(*scavengerState).park(0x852a60)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgcscavenge.go:425 +0x49 fp=0xe74fd923fa8 sp=0xe74fd923f78 pc=0x43fbc9
+runtime.bgscavenge(0xe74fd8f8080)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgcscavenge.go:658 +0x59 fp=0xe74fd923fc8 sp=0xe74fd923fa8 pc=0x440139
+runtime.gcenable.gowrap2()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:215 +0x17 fp=0xe74fd923fe0 sp=0xe74fd923fc8 pc=0x484237
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd923fe8 sp=0xe74fd923fe0 pc=0x4934a1
+created by runtime.gcenable in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:215 +0xa5
+
+goroutine 18 gp=0xe74fda083c0 m=nil [finalizer wait, 6 minutes]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd91e620 sp=0xe74fd91e600 pc=0x48cd2a
+runtime.runFinalizers()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mfinal.go:210 +0x107 fp=0xe74fd91e7e0 sp=0xe74fd91e620 pc=0x4333c7
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd91e7e8 sp=0xe74fd91e7e0 pc=0x4934a1
+created by runtime.createfing in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mfinal.go:172 +0x3d
+
+goroutine 34 gp=0xe74fd9843c0 m=3 mp=0xe74fd927008 [syscall]:
+runtime.notetsleepg(0xe74fd9aa080, 0xffffffffffffffff)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/lock_futex.go:123 +0x29 fp=0xe74fd9206b0 sp=0xe74fd920688 pc=0x425ae9
+runtime.(*profBuf).read(0xe74fd9aa000, 0x0)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/profbuf.go:523 +0xa5 fp=0xe74fd9206f8 sp=0xe74fd9206b0 pc=0x465b65
+runtime/pprof.readProfile()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/cpuprof.go:251 +0x4a fp=0xe74fd920758 sp=0xe74fd9206f8 pc=0x48ac0a
+runtime/pprof.profileWriter({0x82ed10?, 0xe74fd982010?})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/pprof/pprof.go:927 +0x45 fp=0xe74fd9207c0 sp=0xe74fd920758 pc=0x567005
+runtime/pprof.StartCPUProfile.gowrap2()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/pprof/pprof.go:908 +0x1b fp=0xe74fd9207e0 sp=0xe74fd9207c0 pc=0x56f8bb
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9207e8 sp=0xe74fd9207e0 pc=0x4934a1
+created by runtime/pprof.StartCPUProfile in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/pprof/pprof.go:908 +0x1b6
+
+goroutine 35 gp=0xe74fd9845a0 m=nil [select, 6 minutes, locked to thread]:
+runtime.gopark(0xe74fd9b0fa8?, 0x2?, 0x68?, 0x0?, 0xe74fd9b0f94?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd9b0e18 sp=0xe74fd9b0df8 pc=0x48cd2a
+runtime.selectgo(0xe74fd9b0fa8, 0xe74fd9b0f90, 0x0?, 0x0, 0x0?, 0x1)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/select.go:351 +0xa97 fp=0xe74fd9b0f58 sp=0xe74fd9b0e18 pc=0x468837
+runtime.ensureSigM.func1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/signal_unix.go:1093 +0x188 fp=0xe74fd9b0fe0 sp=0xe74fd9b0f58 pc=0x4881a8
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9b0fe8 sp=0xe74fd9b0fe0 pc=0x4934a1
+created by runtime.ensureSigM in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/signal_unix.go:1076 +0xc5
+
+goroutine 36 gp=0xe74fd984780 m=5 mp=0xe74fd927808 [syscall, 6 minutes]:
+runtime.notetsleepg(0x8731e0, 0xffffffffffffffff)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/lock_futex.go:123 +0x29 fp=0xe74fd9b17a0 sp=0xe74fd9b1778 pc=0x425ae9
+os/signal.signal_recv()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/sigqueue.go:152 +0x98 fp=0xe74fd9b17c0 sp=0xe74fd9b17a0 pc=0x48e838
+os/signal.loop()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/os/signal/signal_unix.go:23 +0x13 fp=0xe74fd9b17e0 sp=0xe74fd9b17c0 pc=0x553933
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9b17e8 sp=0xe74fd9b17e0 pc=0x4934a1
+created by os/signal.Notify.func2.1 in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/os/signal/signal.go:164 +0x1f
+
+goroutine 19 gp=0xe74fda08960 m=nil [select]:
+runtime.gopark(0xe74fdbacf68?, 0x3?, 0x80?, 0x7?, 0xe74fdbacf22?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fdbaccc0 sp=0xe74fdbacca0 pc=0x48cd2a
+runtime.selectgo(0xe74fdbacf68, 0xe74fdbacf1c, 0x5?, 0x0, 0xe74fda70000?, 0x1)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/select.go:351 +0xa97 fp=0xe74fdbace00 sp=0xe74fdbaccc0 pc=0x468837
+main.run.func2()
+	/tmp/depir-s18-84718/source/cmd/pir-preprocess-mpi/main.go:145 +0x133 fp=0xe74fdbacfe0 sp=0xe74fdbace00 pc=0x5e2ad3
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fdbacfe8 sp=0xe74fdbacfe0 pc=0x4934a1
+created by main.run in goroutine 1
+	/tmp/depir-s18-84718/source/cmd/pir-preprocess-mpi/main.go:141 +0x9f7
+
+goroutine 37 gp=0xe74fd984d20 m=nil [GC worker (idle), 6 minutes]:
+runtime.gopark(0x8529e0?, 0xe74fd9b07b0?, 0xe5?, 0x6f?, 0x82ed10?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd9b0740 sp=0xe74fd9b0720 pc=0x48cd2a
+runtime.gcBgMarkWorker(0xe74fd9a8380)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1807 +0xeb fp=0xe74fd9b07c8 sp=0xe74fd9b0740 pc=0x43656b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0x17 fp=0xe74fd9b07e0 sp=0xe74fd9b07c8 pc=0x484777
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9b07e8 sp=0xe74fd9b07e0 pc=0x4934a1
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 5 gp=0xe74fd962000 m=nil [GC worker (idle), 4 minutes]:
+runtime.gopark(0x39abf33536b03a?, 0x3?, 0x33?, 0xbc?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd922740 sp=0xe74fd922720 pc=0x48cd2a
+runtime.gcBgMarkWorker(0xe74fd9a8380)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1807 +0xeb fp=0xe74fd9227c8 sp=0xe74fd922740 pc=0x43656b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0x17 fp=0xe74fd9227e0 sp=0xe74fd9227c8 pc=0x484777
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9227e8 sp=0xe74fd9227e0 pc=0x4934a1
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 20 gp=0xe74fda08f00 m=nil [GC worker (idle), 3 minutes]:
+runtime.gopark(0x39abf3ce06db12?, 0x3?, 0x11?, 0x68?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd91f740 sp=0xe74fd91f720 pc=0x48cd2a
+runtime.gcBgMarkWorker(0xe74fd9a8380)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1807 +0xeb fp=0xe74fd91f7c8 sp=0xe74fd91f740 pc=0x43656b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0x17 fp=0xe74fd91f7e0 sp=0xe74fd91f7c8 pc=0x484777
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd91f7e8 sp=0xe74fd91f7e0 pc=0x4934a1
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0xfc
+
+goroutine 38 gp=0xe74fd984f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x39ac0fdfff7d57?, 0x3?, 0x31?, 0xce?, 0x0?)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/proc.go:474 +0xca fp=0xe74fd9b1f40 sp=0xe74fd9b1f20 pc=0x48cd2a
+runtime.gcBgMarkWorker(0xe74fd9a8380)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1807 +0xeb fp=0xe74fd9b1fc8 sp=0xe74fd9b1f40 pc=0x43656b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0x17 fp=0xe74fd9b1fe0 sp=0xe74fd9b1fc8 pc=0x484777
+runtime.goexit({})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/asm_amd64.s:1264 +0x1 fp=0xe74fd9b1fe8 sp=0xe74fd9b1fe0 pc=0x4934a1
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/mgc.go:1711 +0xfc
+
+rax    0x0
+rbx    0x40081
+rcx    0x11
+rdx    0x40000
+rdi    0x0
+rsi    0x6a
+rbp    0xe74fd906790
+rsp    0xe74fd906068
+r8     0x13
+r9     0x40000
+r10    0x2
+r11    0x2
+r12    0xe74fd906020
+r13    0xe74fd8f2380
+r14    0xe74fd8be1e0
+r15    0x8000000000000000
+rip    0x5cbb1f
+rflags 0x10202
+cs     0x33
+fs     0x0
+gs     0x0

@@ -28,7 +28,7 @@ all four representative s10 cold/recovery cases82199 passed. Current focus:
 [first full s18 trial](../experiments/distributed-s18-full-preprocessing/report.md)
 (SCALING-198; resources approved2026-12-01). Retained s17 ownership82200 passed: largest16-worker list is1.992
 times the average. The approved layout is16H200s across8nodes, two workers/node.**
-Full s18 preprocessing is **submitted84718; results pending**, with no fullsize
+Full s18 preprocessing **attempt84718 failed before GPU discovery; retry being prepared**, with no fullsize
 result yet. Full runtime and peak memory remain unmeasured.
 The measurements below distinguish small-case integration from fullsize projections
 and the separate full s17 preprocessing/encoding results.
@@ -312,7 +312,7 @@ excludes device allocations unless stated.
 | 15 | Laptop measured | Peak host process RSS: 20.55 GiB | 3 h 16 min 7 s† | Measured on laptop |
 | 16 | HPC measured | Peak host process RSS: 72.575 GiB | GPU: 2 h 20 min 15.469 s | Measured on HPC |
 | 17 | **HPC measured; passed75832**<br>K:3876566203; support from75819 | **Peak sampled host RSS:348.393GiB**<br>Device peak:not sampled; product arrays384GiB aggregate (model)<br>Final device owned:256.009GiB observed | **Construction/identity/spectrum:9h16min46s**, includes root checkpoints<br>Verified resumed worker:9h58min38s<br>Earlier discovery:21min38s | **Demonstrated on HPC:4H200,32 active CPU workers, one node**<br>Canonical preprocessing:235.324GiB<br>[Full evidence/boundaries](../experiments/gpu-s17-full-preprocessing/report.md#completed-full-preprocessing-scaling-088) |
-| 18 | **Full preprocessing: submitted84718; results pending**<br>Exact dimension measured76647:K16,300,262,095<br>Bounded field18 arithmetic and assembled s10 recovery passed; retained s17 ownership82200 passed<br>[Full trial resources/modes](../experiments/distributed-s18-full-preprocessing/report.md) | **Projected named host maximum:176.516 GiB/worker**<br>Additional runtime/native/GC allowance:192 GiB/worker<br>Proposed RSS guard:400 GiB/worker<br>Proposed requested RAM:864 GiB/node across8nodes<br>Full peak RSS:unmeasured | Full runtime:unknown;100-hour scheduler cutoff is a limit, not an estimate<br>Count-only GPU sum:37.4 milliseconds, excludes setup | **Proposed16H200s across8 HPC nodes**,2workers/cards per node<br>Principal device arrays:96 GiB/card;112 GiB owned cap/card<br>Resident spectrum retained; streamed discovery explicitly selected because resident archive inventory exceeds admitted host policy<br>Resources approved2026-12-01; no fullsize feasibility claim |
+| 18 | **Full preprocessing: attempt84718 failed before GPU discovery; retry being prepared**<br>Exact dimension measured76647:K16,300,262,095<br>Actual16-worker/eight-node s8 preflight passed84718; s18 stopped after enumeration (lookup-table bug), corrected retry pending; retained s17 ownership82200 passed<br>[Full trial resources/modes](../experiments/distributed-s18-full-preprocessing/report.md) | **Projected named host maximum:176.516 GiB/worker**<br>Additional runtime/native/GC allowance:192 GiB/worker<br>Proposed RSS guard:400 GiB/worker<br>Proposed requested RAM:864 GiB/node across8nodes<br>Measured enumeration peak RSS:39.033 GiB/worker; full peak RSS:unmeasured | Failed full launcher:6min48.590s, before GPU discovery; full runtime:unknown;100-hour cutoff is a limit<br>Count-only GPU sum:37.4 milliseconds, excludes setup | **Proposed16H200s across8 HPC nodes**,2workers/cards per node<br>Principal device arrays:96 GiB/card;112 GiB owned cap/card<br>Resident spectrum retained; streamed discovery explicitly selected because resident archive inventory exceeds admitted host policy<br>Resources approved2026-12-01; no fullsize feasibility claim |
 | 19 | Not run | Peak RAM: unknown | unknown | Implementation/admission pending |
 | 20 | Not run | Peak RAM: unknown | unknown | Implementation/admission pending |
 
@@ -1575,7 +1575,7 @@ and larger parameter/topology/whole-job admission remain. Same HPC allocation:
 | Host phase inventories /eight-worker82194 | **Passed** | Controller **2 min51.032 s**; cold **15.555 s**, restart **11.050 s**; logged peak RSS **374.309 /374.105 MiB/worker** |
 | Discovery/root recovery and s10 representative case82199 | **Passed all four arms** | Controller **6 min34.547 s**; cold **71.482 s**, discovery recovery **70.117 s**, root recovery **49.614 s**, prefix8 recovery **43.343 s**; logged peak host RSS **380.117 /381.652 /382.391 /381.242 MiB/worker**, respectively; HPC2nodes/2H200/8cores/16GiB requested RAM |
 | Fullsize root ownership/resource inventory | **Passed82200: retained s17 archive scan** | Scan **2 min23.040 s**; peak host RSS **14.785 MiB**; HPCgnode13/1node/2cores/4GiB requested RAM/noGPU; largest16-worker list **482,718,852 indices (3.597 GiB raw)**; fullsize allocation/runtime unmeasured |
-| Full s18 preprocessing | **Submitted84718; results pending** | Proposed16H200/8nodes/64cores;864 GiB requested host RAM/node,400 GiB RSS guard/worker;112 GiB owned GPU/card; [complete plan](../experiments/distributed-s18-full-preprocessing/report.md); runtime/peak unknown |
+| Full s18 preprocessing | **84718 failed at field-table initialization; retry being prepared** | Proposed16H200/8nodes/64cores;864 GiB requested host RAM/node,400 GiB RSS guard/worker;112 GiB owned GPU/card; [complete plan](../experiments/distributed-s18-full-preprocessing/report.md); runtime/peak unknown |
 
 Durable assembled checkpoint validation **82101 passed** under unchanged caps;
 [verified evidence](../experiments/distributed-workflow-checkpoints/runs/checkpoints-01/analysis.json).
@@ -1661,7 +1661,7 @@ explicit because the conservative resident archive inventory does not fit.
 2TiB logical outputs /2.25TiB total retained /8GiB scratch,94h worker/99h controller/
 100h scheduler are proposed limits, not measured costs or existing approvals.
 Same-allocation genuine s8/native-hash preflight precedes full arrays. Independent
-final payload hash readback is included. **Resources approved2026-12-01; job84718 submitted, results pending.**
+final payload hash readback is included. **Resources approved2026-12-01;84718 failed before GPU discovery, retry being prepared.**
 
 ### Full s18 resource admission2026-12-01
 
@@ -1680,3 +1680,21 @@ GPU/card.100-hour ceiling costs at most1600GPU-hours against2000remaining at
 admission. Same-allocation16-worker s8 preflight precedes full arrays; completed
 checkpoints/profiles/logs retained. **Submitted, not a measured pass.** Do not
 replace unknown runtime/peak memory with budget limits. Await terminal evidence.
+
+### Verified first full-trial failure84718 (SCALING-199)
+
+[Evidence and correction](../experiments/distributed-s18-full-preprocessing/report.md#verified-partial-outcome84718-and-correction-scaling-199):
+959source hashes reconcile; actual16-worker/eight-node s8 preflight passed in
+8.218seconds with native canonical equality. Fulls18 completed monomial enumeration,
+then crashed because a legacy17-degree lookup constructor returned nil. Large
+GPU discovery/root/Newton/publication were not reached. Controller7min50.526s;
+failed full launcher6min48.590s; peak logged enumeration RSS39.033GiB/worker.
+This is not a full pipeline peak or four-node capacity measurement. All16s18 CPU
+profiles are empty after fatal termination; useful s8 profiles are retained.
+
+Server initialization now explicitly admits18-degree tables before enumeration;
+CPU/client policy unchanged. Exact helper CPU/race regression and corrected command
+build/policy checks pass. Enumeration logs are bounded30-second updates; raw old
+logs preserved outsideGit with lossless compressed evidence. Shared Slurm working
+directory and source revision are explicit. Retry uses unchanged approved budget;
+no fulls18 pass/runtime/peak or denser packing claim.

@@ -12,6 +12,7 @@ import (
 	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
 	"io"
 	"sort"
+	"time"
 )
 
 // Options are explicit server-job policy. Random must be provided on rank0;
@@ -25,6 +26,28 @@ type rankDiscoveryOptions struct {
 	// Optional job admission after exact K is known,before GPU discovery allocations.
 	AdmitCode func(ScalingCodeHeader) error
 	AdmitHost func(rankHostInventory) error
+}
+
+// Server discovery explicitly admits s18 tables. Initialize before enumeration
+// so a field-policy error cannot discard an expensive completed monomial scan.
+// This does not widen the default CPU/client lookup-table policy.
+func newRankDiscoveryField(s int) (BinaryField, *preparationProducts, error) {
+	if s < 2 || s > 18 {
+		return BinaryField{}, nil, fmt.Errorf("distributed discovery field degree requires2..18")
+	}
+	polynomial, err := BinaryPolynomial(s)
+	if err != nil {
+		return BinaryField{}, nil, err
+	}
+	base, err := NewBinaryField(s, polynomial)
+	if err != nil {
+		return BinaryField{}, nil, err
+	}
+	tables := newBoundedPreparationProducts(base, 18)
+	if tables == nil {
+		return BinaryField{}, nil, fmt.Errorf("distributed discovery field tables unavailable")
+	}
+	return base, tables, nil
 }
 
 func admitRankDiscovery[Word transposeWord](w *mpi.World, spec Spec, o rankDiscoveryOptions, emit func(map[string]any)) error {
@@ -179,7 +202,13 @@ func discoverRankSupport[Word transposeWord](w *mpi.World, spec Spec, options ra
 		}
 		emit(r)
 	}
+	base, tables, fieldErr := newRankDiscoveryField(s)
+	if fieldErr != nil {
+		return result, fieldErr
+	}
 	var good []int
+	lastProgress := time.Now()
+	observe(map[string]any{"kind": "progress", "phase": "local-good-monomials", "completed": uint64(0), "total": words, "unit": "positions"})
 	for offset := uint64(0); offset < words; {
 		take := min(uint64(65536), words-offset)
 		mask, err := cpp.GoodMonomialRange(s, spec.CurveDegree, first+offset, int(take), 1)
@@ -195,7 +224,10 @@ func discoverRankSupport[Word transposeWord](w *mpi.World, spec Spec, options ra
 			}
 		}
 		offset += take
-		observe(map[string]any{"kind": "progress", "phase": "local-good-monomials", "completed": offset, "total": words, "unit": "positions"})
+		if offset == words || time.Since(lastProgress) >= 30*time.Second {
+			observe(map[string]any{"kind": "progress", "phase": "local-good-monomials", "completed": offset, "total": words, "unit": "positions"})
+			lastProgress = time.Now()
+		}
 	}
 	counts, countErr := discoveryCounts(w, 1, 0, uint64(len(good)), n)
 
@@ -228,11 +260,9 @@ func discoverRankSupport[Word transposeWord](w *mpi.World, spec Spec, options ra
 			return result, err
 		}
 	}
-	base, err := NewBinaryField(s, h.Polynomial)
-	if err != nil {
-		return result, err
+	if base.Polynomial() != h.Polynomial {
+		return result, fmt.Errorf("discovery field/header polynomial mismatch")
 	}
-	tables := newPreparationProducts(base)
 	session, err := newRankGPUSession[Word](w, cuda.PreparationOptions{Path: options.Library, S: s, Polynomial: h.Polynomial, Delta: h.Delta, Omega: h.Omega, Logs: tables.log, Powers: tables.powers, Devices: []int{options.Device}, MaxElements: n, DeviceBytes: options.DeviceBytes}, 2*s, label, observe)
 	if err != nil {
 		return result, err

@@ -1,0 +1,42 @@
+--------------------------------------------------------------------------
+WARNING: No preset parameters were found for the device that Open MPI
+detected:
+
+  Local host:            gnode09
+  Device name:           mlx5_0
+  Device vendor ID:      0x02c9
+  Device vendor part ID: 4129
+
+Default device parameters will be used, which may result in lower
+performance.  You can edit any of the files specified by the
+btl_openib_device_param_files MCA parameter to set values for your
+device.
+
+NOTE: You can turn off this warning by setting the MCA parameter
+      btl_openib_warn_no_device_params_found to 0.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   gnode09
+  Local device: mlx5_1
+--------------------------------------------------------------------------
+{"utc":"2026-12-01T11:02:34.342848639Z","phase":"support-order-validation","event":"progress","completed":156,"total":156,"unit":"exponents","elapsed_seconds":0.000001012}
+{"utc":"2026-12-01T11:02:34.342882542Z","phase":"support-Frobenius-validation","event":"progress","completed":156,"total":156,"unit":"exponents","elapsed_seconds":0.000034915}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":55,"total":55,"elapsed_ms":15,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":12304,"total":12304,"elapsed_ms":15,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":174,"total":174,"elapsed_ms":13,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":2592,"total":2592,"elapsed_ms":13,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":180,"total":180,"elapsed_ms":30,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":5280,"total":5280,"elapsed_ms":30,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":240,"total":240,"elapsed_ms":76,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":5724,"total":5724,"elapsed_ms":76,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":165,"total":165,"elapsed_ms":85,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":7260,"total":7260,"elapsed_ms":85,"unit":"coefficients"}
+[gnode09:2374439] 1 more process has sent help message help-mpi-btl-openib.txt / no device params found
+[gnode09:2374439] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":11,"group_rank":11,"group_size":16,"peer":5,"phase":"coefficient32-transfer","sending":false,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000005}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":11,"group_rank":11,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":4096,"total":4096,"unit":"words","elapsed_seconds":0.000007}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":11,"group_rank":11,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":4096,"total":4096,"unit":"words","elapsed_seconds":0.000005}
+{"utc":"2026-12-01T11:02:37Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":2860,"total":2860,"elapsed_ms":2622,"unit":"windows"}
+{"utc":"2026-12-01T11:02:37Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":639808,"total":639808,"elapsed_ms":2622,"unit":"coefficients"}

@@ -46,10 +46,16 @@ def validate(b):
     assert b['output_GiB']+128 <= b['retained_GiB'] < b['minimum_initial_free_GiB']
 
 
+def srun_command(*arguments):
+    # Builds use node-local source; rank steps must start in a shared directory.
+    return ['srun', '--chdir='+str(ROOT), *arguments]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', nargs='?')
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--revision', help='committed numerical/build source;pin at submission')
     args=parser.parse_args()
     budget=json.loads((HERE/'budget.json').read_text()); validate(budget)
     if args.check:
@@ -63,6 +69,7 @@ def main():
         raise RuntimeError('requires approved8-node16-task allocation')
     if shutil.disk_usage(ROOT).free < budget['minimum_initial_free_GiB']*GIB:
         raise RuntimeError('insufficient retained-storage headroom')
+    revision=subprocess.check_output(['git','rev-parse',(args.revision or 'HEAD')+'^{commit}'],cwd=ROOT,text=True).strip()
     output=HERE/'runs'/args.name; output.mkdir(parents=True,exist_ok=False)
     cache=ROOT/'.cache/liftrs/distributed-s18-full-preprocessing'/args.name; cache.mkdir(parents=True,exist_ok=False)
     scratch=Path('/tmp')/('depir-s18-'+os.environ['SLURM_JOB_ID']); scratch.mkdir(exist_ok=False)
@@ -73,7 +80,7 @@ def main():
         TMPDIR=str(scratch),CGO_ENABLED='1',CC='mpicc',CXX='mpicxx',GOMAXPROCS='4',
         GOFLAGS='-p=4',LIFTRS_CPU_PROGRESS='1',GOMEMLIMIT=str(budget['go_soft_GiB_per_rank']*GIB),LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     record=dict(status='running',job_id=os.environ['SLURM_JOB_ID'],budget=budget,
-        revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),commands=[],cache=str(cache))
+        revision=revision,commands=[],cache=str(cache))
     def save():
         temporary=output/'results.json.tmp'; temporary.write_text(json.dumps(record,indent=2)+'\n'); temporary.replace(output/'results.json')
     def event(phase,kind,**values):
@@ -122,17 +129,18 @@ def main():
         run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread',
             'encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library])
         run('command-build',[go,'build','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','-o',binary,'./cmd/pir-preprocess-mpi'])
+        run('server-field-regression',[go,'test','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','./encoding/liftrs-shared','-run','^TestRankDiscoveryFieldTables$','-count=1','-timeout=20s'])
         wrapper=cache/'rank.sh'; shutil.copyfile(source/'cmd/pir-preprocess-mpi/rank.sh',wrapper)
         node=cache/'node.sh'; shutil.copyfile(source/'experiments/distributed-s18-full-preprocessing/node.sh',node)
-        launcher=['srun','--mpi=pmix_v3','--nodes=8','--ntasks=16','--ntasks-per-node=2','--cpus-per-task=4',
-                  '--gpus-per-task=h200:1','--gpu-bind=single:1','--cpu-bind=cores','--kill-on-bad-exit=1']
+        launcher=srun_command('--mpi=pmix_v3','--nodes=8','--ntasks=16','--ntasks-per-node=2','--cpus-per-task=4',
+                  '--gpus-per-task=h200:1','--gpu-bind=single:1','--cpu-bind=cores','--kill-on-bad-exit=1')
         for s in (8,18):
             directory=cache/f's{s}'; directory.mkdir()
             path=cache/f's{s}.json'; path.write_text(json.dumps(config(s,directory,library,budget))+'\n')
             run(f'config-s{s}',[binary,'--config',path,'--check-config'])
             if s==8:
-                run('node-preflight',['srun','--nodes=8','--ntasks=8','--ntasks-per-node=1','--cpus-per-task=1',
-                    '--kill-on-bad-exit=1','bash',node,binary,library,path,output])
+                run('node-preflight',srun_command('--nodes=8','--ntasks=8','--ntasks-per-node=1','--cpus-per-task=1',
+                    '--kill-on-bad-exit=1','bash',node,binary,library,path,output))
             run(f's{s}',[*launcher,'bash',wrapper,output/f's{s}',binary,'--config',path],
                 360 if s==8 else budget['worker_hours']*3600+60)
             assert all((output/f's{s}-{r}.pprof').stat().st_size>0 for r in range(16))

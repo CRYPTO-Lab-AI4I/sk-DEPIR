@@ -1,0 +1,35 @@
+[2026-12-01T12:02:38.494] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.497] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.499] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.509] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.510] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.514] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.525] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.532] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.512] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.513] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.517] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.529] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.535] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.514] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.515] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.519] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.530] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.537] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.550] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.554] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+[2026-12-01T12:02:38.555] error: couldn't chdir to `/tmp/depir-s18-84718/source': No such file or directory: going to /tmp instead
+srun: error: gnode10: tasks 12-13: Exited with exit code 2
+srun: Terminating StepId=84718.2
+srun: error: gnode09: tasks 10-11: Exited with exit code 2
+[2026-12-01T12:09:24.393] error: *** STEP 84718.2 ON gnode04 CANCELLED AT 2026-12-01T12:09:24 DUE TO TASK FAILURE ***
+srun: error: gnode06: tasks 4-5: Exited with exit code 2
+srun: error: gnode05: task 3: Exited with exit code 2
+srun: error: gnode11: task 15: Exited with exit code 2
+srun: error: gnode11: task 14: Exited with exit code 2
+srun: error: gnode07: tasks 6-7: Exited with exit code 2
+srun: error: gnode08: task 9: Exited with exit code 2
+srun: error: gnode05: task 2: Exited with exit code 2
+srun: error: gnode08: task 8: Exited with exit code 2
+srun: error: gnode04: task 1: Exited with exit code 2
+srun: error: gnode04: task 0: Exited with exit code 2

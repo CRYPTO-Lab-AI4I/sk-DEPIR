@@ -563,3 +563,13 @@ passed the retained s17 archive scan82200. A
 [full s18 trial](../experiments/distributed-s18-full-preprocessing/report.md) is prepared
 for16H200s across8nodes with explicit host/storage/deadline headroom; resource
 agreement remains pending. Fullsize reserve and partial-stage recovery remain unvalidated.
+
+### Fulls18 trial field-table correction
+
+[84718 partial evidence](../experiments/distributed-s18-full-preprocessing/report.md#verified-partial-outcome84718-and-correction-scaling-199)
+passes actual16-worker/eight-node s8/native preflight, then fails after s18 good
+monomial enumeration and before GPU discovery. The distributed server now creates
+explicit18-degree field tables before the scan, with header binding and a focused
+no-MPI/no-GPU boundary/arithmetic regression. CPU/client table limits stay17.
+Logs emit bounded30-second completed-work updates. Fulls18 peak/runtime and
+four-node feasibility remain unmeasured; retry retains the approved budget.

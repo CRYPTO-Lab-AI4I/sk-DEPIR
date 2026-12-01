@@ -4066,3 +4066,17 @@ with zero reported usage. [Job84718 receipt](../experiments/distributed-s18-full
 preflight runs inside allocation before full arrays. No B200 migration or slower
 spectrum substitution. Profile/progress/guards/checkpoints remain. **Submitted;
 results pending, no fullsize pass/runtime/peak claim.** No agent monitoring.
+
+## First full trial84718 failure and correction (SCALING-199)
+
+[Verified evidence/fix](../experiments/distributed-s18-full-preprocessing/report.md#verified-partial-outcome84718-and-correction-scaling-199).
+16-worker/eight-node s8 passed8.218s with native canonical equality. Fulls18
+completed all monomial enumeration but dereferenced a nil17-limited lookup table
+before GPU discovery. Controller470.526s,logged enumeration RSS39.033GiB/worker;
+not a full working-set measurement. Empty faileds18 profiles and partial output
+reservations preserved; no durable s18 checkpoint exists. CPU/client policy stays
+unchanged; server constructor explicitly admits18 and is checked before scan.
+Focused CPU/race tests and command/policy checks pass. Progress throttled30seconds;
+shared Slurm working directory and source pin explicit. Retry full-02 under the
+same approved8node/16H200/host/device/storage/time ceilings; no automatic denser
+packing from these incomplete memory observations. No other jobs inspected.

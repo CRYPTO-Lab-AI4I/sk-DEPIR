@@ -1,0 +1,145 @@
+{
+  "status": "partial pass;fulls18 failed",
+  "job_id": "84718",
+  "revision": "b26d5bbf0a29338409355572a36d9b0be0c8a198",
+  "source_files_verified": 959,
+  "controller_seconds": 470.52626377064735,
+  "s8_seconds": 8.21777608897537,
+  "s18_failed_seconds": 408.5899721905589,
+  "s8_canonical_native_match": true,
+  "workers": [
+    {
+      "rank": 0,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 39.033470153808594,
+      "discovery_named_GiB": 128.06657407432795,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 1,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 25.565898895263672,
+      "discovery_named_GiB": 124.95625302940607,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 2,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 25.27322006225586,
+      "discovery_named_GiB": 122.46799466758966,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 3,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 22.01202392578125,
+      "discovery_named_GiB": 120.47738645225763,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 4,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 25.524845123291016,
+      "discovery_named_GiB": 122.46799466758966,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 5,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 16.531959533691406,
+      "discovery_named_GiB": 120.47738645225763,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 6,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 20.703876495361328,
+      "discovery_named_GiB": 120.47738645225763,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 7,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 12.52166748046875,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 8,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 23.739097595214844,
+      "discovery_named_GiB": 124.95625302940607,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 9,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 16.32744598388672,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 10,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 16.427352905273438,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 11,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 16.727981567382812,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 12,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 15.457435607910156,
+      "discovery_named_GiB": 120.47738645225763,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 13,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 16.635963439941406,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 14,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 12.650291442871094,
+      "discovery_named_GiB": 118.88490293174982,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    },
+    {
+      "rank": 15,
+      "enumerated": 4294967296,
+      "logged_peak_RSS_GiB": 10.235698699951172,
+      "discovery_named_GiB": 117.61091611534357,
+      "raw_progress_rows": 65539,
+      "s18_profile_bytes": 0
+    }
+  ],
+  "maximum_logged_enumeration_RSS_GiB": 39.033470153808594,
+  "reason": "Default s17 lookup constructor returned nil at s18;dereferenced before GPU discovery initialization",
+  "checkpoints": "No fulls18 source/root/Newton checkpoint;empty publication reservations retained",
+  "profile_limitation": "All16s18 CPU profiles are empty after fatal signal;s8 profiles preserved",
+  "memory_scope": "Enumeration only;no evidence for full GPU/discovery/root/Newton peak or safe four-node packing"
+}

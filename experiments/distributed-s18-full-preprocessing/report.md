@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Submitted84718 on2026-12-01; results pending. No fullsize result yet.**
+SCALING-197. **84718 failed before GPU discovery initialization; retry being prepared under the same approved budget.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -172,3 +172,64 @@ rank/node/resource/native preflight evidence must be verified after terminal not
 No success claimed from submission. Completion notification registered locally;
 no agent polling or result inspection after submission. Full runtime remains
 unmeasured; earlier24–48h planning range is rough, not an observed latency.
+
+## Verified partial outcome84718 and correction (SCALING-199)
+
+[Analysis script](analyze.py), [saved review](runs/full-01/analysis.json),
+[accounting](runs/full-01/accounting.json), [raw controller result](runs/full-01/results.json),
+[original receipt](submission-full-01.json). Producing revisionb26d5bb; all959
+frozen-source hashes reconcile with Git. Job state remainsFAILED1:0; partial
+passes are not an overall pass.
+
+| Phase | Result | Runtime /memory |
+|---|---|---|
+| Build and each-node preflight | Passed on all8nodes | CUDA build20.071s; command build21.481s; node preflight0.968s |
+| Genuine s8 on16workers/eight nodes | Passed; full identity and independent native canonical hashes match | Launcher8.218seconds; all16 CPU profiles saved |
+| Fulls18 local good enumeration | Completed all68,719,476,736 positions across16workers | Included in408.590-second failed launcher; maximum logged enumeration RSS39.033GiB/worker |
+| GPU discovery/root/generator/publication | Not reached | No large GPU-session allocation or completed s18 checkpoint |
+| Controller/allocation | Failed | Controller470.526s; Slurm471s, about2.093GPU-hours by elapsed×16; minute-rounded QoS usage2.083GPU-hours |
+
+Every worker crashed while dereferencing the nil result of the ordinary
+`newPreparationProducts`, whose deliberate limit is s17. The server had admitted
+s18 but reused that narrower constructor. The small s8 topology preflight could
+not catch this field-boundary defect. This was an avoidable software omission,
+not an RSS/device guard, quota exhaustion or a two-day numerical run.
+
+The shared server now uses an explicitly bounded18-degree field/table helper,
+checked **before enumeration**. Header polynomial binding is checked afterward;
+CPU/client lookup policy stays at17. The exact server helper is exercised at
+s8/s17/s18 with table extents and independent table-free arithmetic checks, and
+rejects unsupported degrees. This CPU-only regression also runs inside the
+allocation before numerical work. [Regression](../../encoding/liftrs-shared/distributed_discovery_runtime_test.go).
+No alternate discovery or numerical algorithm is introduced.
+
+Enumeration emitted65,536 progress rows/worker (one per65536-position block),
+about250.096MiB of stdout across16workers. That is excessive at fullsize. It now emits
+start/end and bounded30-second completed-work updates; payload/proof/identity
+checks remain. Logging overhead changes, so do not compare this instrumented
+failed scan as a latency baseline. Large logs are losslessly compressed using
+[archive script](archive_logs.py), with [raw/compressed SHA manifest](runs/full-01/log-archive.json).
+Original raw bytes remain at `.cache/liftrs/distributed-s18-full-preprocessing/full-01/raw-evidence/`.
+The analyzer reads either representation. All16 s18 CPU profiles are empty after
+the fatal signal; preserve them as evidence, not useful profiles. S8 profiles
+remain valid. Empty partial publication reservations are retained; no completed
+s18 discovery/root/prefix data exists to resume.
+
+Slurm also warned that the node-local source working directory was absent on
+remote nodes. S8 succeeded despite its fallback, so this is not the crash cause.
+Both launcher steps now explicitly select the shared repository working directory.
+The retry pins numerical/build source with `--revision` at submission, while
+retaining source hashes and existing cache/profile namespacing.
+
+[Readiness checks](readiness-02/): focused tagged CPU test, race test, corrected
+command build and actual s18 no-GPU policy preflight, plus six unsafe-budget and
+isolated denied-admission cases all passed. No new GPU experiment or unrelated
+suite was run. Existing actual-topology s8/native checks remain inside the retry.
+The measured39.033GiB covers enumeration only; it cannot establish a full phase
+peak or safe four-node packing. No memory-time strategy or default changes.
+
+Retry full-02 remains **16H200/8nodes/64cores**,864GiB host request/node,
+400GiB RSS/worker,192GiB host allowance/worker,112GiB ownedGPU/card; same storage
+and94/99/100-hour limits. Remaining H200 quota1997.917GPU-hours still covers the
+1600GPU-hour maximum. No resource increase requested or granted. All old caches
+and evidence preserved. Submit after committing the corrected source, then yield.

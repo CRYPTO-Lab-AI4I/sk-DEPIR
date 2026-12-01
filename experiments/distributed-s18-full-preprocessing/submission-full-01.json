@@ -1,0 +1,16 @@
+{
+  "job_id": "84718",
+  "name": "full-01",
+  "submission_revision": "112783bf8f3272da9cc66a6ead9d3d3e2c0030be",
+  "recorded_utc": "2026-12-01T10:34:51.805321+00:00",
+  "command": "sbatch --parsable --output=experiments/distributed-s18-full-preprocessing/slurm-%j.log experiments/distributed-s18-full-preprocessing/run.sbatch full-01",
+  "results": "experiments/distributed-s18-full-preprocessing/runs/full-01",
+  "log": "experiments/distributed-s18-full-preprocessing/slurm-84718.log",
+  "cache": ".cache/liftrs/distributed-s18-full-preprocessing/full-01/",
+  "resources": "8 HPC nodes/16 H200 GPUs/64 CPU cores total;864 GiB requested RAM/node;400 GiB RSS guard/worker,192 GiB host allowance/worker;112 GiB owned GPU/card;2 TiB logical output/2.25 TiB total retained/8 GiB head-node scratch;94h worker/99h controller/100h Slurm;exclude gnode03",
+  "scope": "First full s18,m2,t5,N68719476736,K16300262095 preprocessing trial;genuine s8 native/canonical preflight on same16-rank/eight-node topology precedes large arrays",
+  "admission": "Explicit user go-ahead2026-12-01 after live2000H200GPU-hour quota/readiness confirmation;budget admitted=true;no numerical resource increases",
+  "estimate": "Rough planning24\u201348hours;unmeasured full-size runtime,not a promise;100h scheduler ceiling=1600GPU-hours",
+  "recovery": "Completed discovery/root/Newton-prefix commits retained;partial discovery/local root trees are not restartable",
+  "monitoring": "Receipt-bound local completion notification;no model polling"
+}

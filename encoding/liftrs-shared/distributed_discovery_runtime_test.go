@@ -66,3 +66,33 @@ func TestRankDiscoveryCountFrames(t *testing.T) {
 		t.Fatal("missing count frame")
 	}
 }
+
+// Regression for84718: exercise the exact server constructor without MPI or GPU
+// initialization. The ordinary constructor intentionally remains capped at s17.
+func TestRankDiscoveryFieldTables(t *testing.T) {
+	for _, s := range []int{8, 17, 18} {
+		base, tables, err := newRankDiscoveryField(s)
+		if err != nil || tables == nil {
+			t.Fatalf("s=%d: missing server tables: %v", s, err)
+		}
+		q := uint32(1) << uint(s)
+		if len(tables.log) != int(q) || len(tables.powers) != 2*(int(q)-1) {
+			t.Fatal("server table extents", s)
+		}
+		for _, a := range []uint32{0, 1, 2, q / 2, q - 1} {
+			for _, b := range []uint32{0, 1, 3, q/2 + 1, q - 1} {
+				if tables.mul(a, b) != base.Mul(a, b) {
+					t.Fatal("server table arithmetic", s, a, b)
+				}
+			}
+		}
+		if s == 18 && newPreparationProducts(base) != nil {
+			t.Fatal("CPU/client table policy was widened")
+		}
+	}
+	for _, s := range []int{1, 19} {
+		if _, tables, err := newRankDiscoveryField(s); err == nil || tables != nil {
+			t.Fatal("unsupported server field admitted", s)
+		}
+	}
+}

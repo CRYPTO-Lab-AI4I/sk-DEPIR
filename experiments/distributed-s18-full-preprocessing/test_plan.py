@@ -7,6 +7,7 @@ import runpy
 import subprocess
 import tempfile
 import sys
+import os
 from unittest.mock import patch
 
 HERE=Path(__file__).resolve().parent
@@ -44,4 +45,16 @@ with tempfile.TemporaryDirectory() as directory:
         except RuntimeError as error: assert 'resource agreement has not been recorded' in str(error)
         else: raise AssertionError('unadmitted fixture was allowed')
     assert list(directory.iterdir())==[directory/'budget.json']
-print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True)))
+
+# A node-local controller cwd must never leak to remote srun tasks, for either
+# numerical ranks or node preflight. This constructs commands only, no Slurm.
+previous=Path.cwd()
+with tempfile.TemporaryDirectory() as local_source:
+    try:
+        os.chdir(local_source)
+        for arguments in [('--mpi=pmix_v3','--ntasks=16'),('--ntasks=8','bash','node.sh')]:
+            command=M['srun_command'](*arguments)
+            assert command[:2]==['srun','--chdir='+str(HERE.parents[1])]
+            assert command[2:]==list(arguments)
+    finally: os.chdir(previous)
+print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True,shared_step_cwd=True)))

@@ -1,0 +1,52 @@
+--------------------------------------------------------------------------
+WARNING: No preset parameters were found for the device that Open MPI
+detected:
+
+  Local host:            gnode04
+  Device name:           mlx5_0
+  Device vendor ID:      0x02c9
+  Device vendor part ID: 4129
+
+Default device parameters will be used, which may result in lower
+performance.  You can edit any of the files specified by the
+btl_openib_device_param_files MCA parameter to set values for your
+device.
+
+NOTE: You can turn off this warning by setting the MCA parameter
+      btl_openib_warn_no_device_params_found to 0.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   gnode04
+  Local device: mlx5_1
+--------------------------------------------------------------------------
+{"utc":"2026-12-01T11:02:34.343954053Z","phase":"support-order-validation","event":"progress","completed":827,"total":827,"unit":"exponents","elapsed_seconds":0.000002432}
+{"utc":"2026-12-01T11:02:34.344033378Z","phase":"support-Frobenius-validation","event":"progress","completed":827,"total":827,"unit":"exponents","elapsed_seconds":0.000081759}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":77,"total":77,"elapsed_ms":15,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":20496,"total":20496,"elapsed_ms":15,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":1071,"total":1071,"elapsed_ms":75,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":25872,"total":25872,"elapsed_ms":75,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":564,"total":564,"elapsed_ms":83,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":13728,"total":13728,"elapsed_ms":83,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":369,"total":369,"elapsed_ms":81,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":16800,"total":16800,"elapsed_ms":81,"unit":"coefficients"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":195,"total":195,"elapsed_ms":83,"unit":"windows"}
+{"utc":"2026-12-01T11:02:34Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":8796,"total":8796,"elapsed_ms":83,"unit":"coefficients"}
+[gnode04:3837249] 1 more process has sent help message help-mpi-btl-openib.txt / no device params found
+[gnode04:3837249] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:36Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":false,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000028}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:36Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":false,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000022}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:36Z","rank":1,"group_rank":1,"group_size":16,"peer":2,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000004}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:36Z","rank":1,"group_rank":1,"group_size":16,"peer":3,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000003}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":false,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000025}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":2,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000004}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":3,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000003}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":false,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000022}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":2,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000003}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":3,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":2048,"total":2048,"unit":"words","elapsed_seconds":0.000003}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":3286,"total":3286,"unit":"words","elapsed_seconds":0.000018}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":4096,"total":4096,"unit":"words","elapsed_seconds":0.000026}
+{"kind":"mpi-chunk","utc":"2026-12-01T11:02:37Z","rank":1,"group_rank":1,"group_size":16,"peer":0,"phase":"coefficient32-transfer","sending":true,"event":"completed","completed":4096,"total":4096,"unit":"words","elapsed_seconds":0.000013}
+{"utc":"2026-12-01T11:02:37Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":4004,"total":4004,"elapsed_ms":2622,"unit":"windows"}
+{"utc":"2026-12-01T11:02:37Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":1065792,"total":1065792,"elapsed_ms":2622,"unit":"coefficients"}
