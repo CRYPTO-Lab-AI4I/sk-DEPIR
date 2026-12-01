@@ -20,9 +20,9 @@ GIB = 1 << 30
 K = 16300262095
 
 
-def config(s, directory, library, budget):
+def config(s, directory, library, budget, recovery=None):
     words = (1 << (2*s))//budget['ranks']
-    return dict(spec=dict(FieldDegree=s, Dimension=2, CurveDegree=5), ranks=budget['ranks'],
+    result = dict(spec=dict(FieldDegree=s, Dimension=2, CurveDegree=5), ranks=budget['ranks'],
         directory=str(directory), library=str(library), device=0,
         device_bytes=(budget['owned_gpu_GiB_per_rank']*GIB if s==18 else 32<<20),
         max_local_words=words, max_good_words=words, max_root_words=words-1,
@@ -32,6 +32,9 @@ def config(s, directory, library, budget):
         file_bytes=(budget['file_GiB']*GIB if s==18 else 32<<20),
         deadline_seconds=(budget['worker_hours']*3600 if s==18 else 300),
         newton_input='prefix', spectrum='resident', discovery_result='stream', proof_log='summary')
+    if recovery is not None:
+        result.update(recovery)
+    return result
 
 
 def validate(b):
@@ -42,8 +45,19 @@ def validate(b):
     named = 44*words + (words+7)//8 + (16<<20)
     assert named+b['host_reserve_GiB_per_rank']*GIB < b['rss_GiB_per_rank']*GIB
     assert 3*words*8 + (1<<30) < b['owned_gpu_GiB_per_rank']*GIB
-    assert b['worker_hours'] < b['controller_hours'] < b['scheduler_hours'] == 100
+    assert 0 < b['worker_hours'] < b['controller_hours'] < b['scheduler_hours'] <= 100
     assert b['output_GiB']+128 <= b['retained_GiB'] < b['minimum_initial_free_GiB']
+
+
+def time_budget(budget, scheduler_hours):
+    """Use only the original allocation time left after checkpointed work."""
+    result = dict(budget)
+    if scheduler_hours is not None:
+        if scheduler_hours < 7 or scheduler_hours > budget['scheduler_hours']:
+            raise ValueError('remaining scheduler hours must be7..original limit')
+        result.update(scheduler_hours=scheduler_hours,controller_hours=scheduler_hours-1,worker_hours=scheduler_hours-6)
+    validate(result)
+    return result
 
 
 def srun_command(*arguments):
@@ -56,8 +70,19 @@ def main():
     parser.add_argument('name', nargs='?')
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--revision', help='committed numerical/build source;pin at submission')
+    parser.add_argument('--scheduler-hours', type=int, help='shorter remaining allocation;match sbatch --time')
+    parser.add_argument('--resume-directory', type=Path, help='immutable completed source/checkpoint directory')
+    parser.add_argument('--source-sha256', help='trusted completed-source metadata SHA256')
+    parser.add_argument('--known-prefix', type=int, default=0, help='0 discovery,1 root,>=2 Newton checkpoint')
     args=parser.parse_args()
-    budget=json.loads((HERE/'budget.json').read_text()); validate(budget)
+    budget=time_budget(json.loads((HERE/'budget.json').read_text()),args.scheduler_hours)
+    recovery=None
+    if args.resume_directory is not None:
+        if args.source_sha256 is None or len(bytes.fromhex(args.source_sha256))!=32 or args.known_prefix<0:
+            raise ValueError('source checksum and nonnegative checkpoint prefix required')
+        recovery=dict(resume_directory=str(args.resume_directory.resolve()),source_sha256=args.source_sha256,known_prefix=args.known_prefix)
+    elif args.source_sha256 is not None or args.known_prefix:
+        raise ValueError('recovery metadata needs a source directory')
     if args.check:
         print(json.dumps(dict(status='resource/configuration plan valid;no GPU initialized or job submitted',budget=budget)))
         return
@@ -130,20 +155,30 @@ def main():
             'encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library])
         run('command-build',[go,'build','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','-o',binary,'./cmd/pir-preprocess-mpi'])
         run('server-field-regression',[go,'test','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','./encoding/liftrs-shared','-run','^TestRankDiscoveryFieldTables$','-count=1','-timeout=20s'])
+        run('native-logging-regression',[go,'test','-tags','liftrs_mpi','./experiments/distributed-root/mpi','-run','^TestChunkProgressLogging$','-count=1','-timeout=20s'])
         wrapper=cache/'rank.sh'; shutil.copyfile(source/'cmd/pir-preprocess-mpi/rank.sh',wrapper)
         node=cache/'node.sh'; shutil.copyfile(source/'experiments/distributed-s18-full-preprocessing/node.sh',node)
         launcher=srun_command('--mpi=pmix_v3','--nodes=8','--ntasks=16','--ntasks-per-node=2','--cpus-per-task=4',
                   '--gpus-per-task=h200:1','--gpu-bind=single:1','--cpu-bind=cores','--kill-on-bad-exit=1')
-        for s in (8,18):
-            directory=cache/f's{s}'; directory.mkdir()
-            path=cache/f's{s}.json'; path.write_text(json.dumps(config(s,directory,library,budget))+'\n')
-            run(f'config-s{s}',[binary,'--config',path,'--check-config'])
-            if s==8:
+        cases=[(8,'s8'),(18,'s18')]
+        if recovery is not None:
+            cases.insert(1,(8,'s8-resume'))
+        for s,arm in cases:
+            directory=cache/arm; directory.mkdir()
+            selected=recovery if s==18 else None
+            if arm=='s8-resume':
+                original=cache/'s8'
+                digest=hashlib.sha256((original/'s8-checkpoint-source.json').read_bytes()).hexdigest()
+                small_keep=0 if args.known_prefix==0 else (1 if args.known_prefix==1 else 8)
+                selected=dict(resume_directory=str(original),source_sha256=digest,known_prefix=small_keep)
+            path=cache/(arm+'.json'); path.write_text(json.dumps(config(s,directory,library,budget,selected))+'\n')
+            run('config-'+arm,[binary,'--config',path,'--check-config'])
+            if arm=='s8':
                 run('node-preflight',srun_command('--nodes=8','--ntasks=8','--ntasks-per-node=1','--cpus-per-task=1',
                     '--kill-on-bad-exit=1','bash',node,binary,library,path,output))
-            run(f's{s}',[*launcher,'bash',wrapper,output/f's{s}',binary,'--config',path],
+            run(arm,[*launcher,'bash',wrapper,output/arm,binary,'--config',path],
                 360 if s==8 else budget['worker_hours']*3600+60)
-            assert all((output/f's{s}-{r}.pprof').stat().st_size>0 for r in range(16))
+            assert all((output/f'{arm}-{r}.pprof').stat().st_size>0 for r in range(16))
             publication=json.loads((directory/f's{s}-publication.json').read_text())
             assert publication['identity_verified'] is True and publication['header']['K']==(7381 if s==8 else K)
             # Reconcile small canonical files independently before large allocations.
@@ -151,7 +186,7 @@ def main():
             expected=None
             if s==8:
                 expected=runpy.run_path(str(source/'experiments/distributed-host-admission/reference.py'))['REFERENCE']['files']
-            event(f'verify-s{s}','started',total=sum(f['bytes'] for f in publication['files']),unit='bytes')
+            event('verify-'+arm,'started',total=sum(f['bytes'] for f in publication['files']),unit='bytes')
             for item in publication['files']:
                 target=directory/item['name']; assert target.stat().st_size==item['bytes']
                 if expected is not None: assert item==expected[item['name']]
@@ -162,9 +197,9 @@ def main():
                         now=time.monotonic()
                         if now-began>budget['controller_hours']*3600: raise TimeoutError('verification deadline')
                         if now-last>=30:
-                            event(f'verify-s{s}','progress',file=item['name'],completed=done,total=item['bytes'],unit='bytes');last=now
+                            event('verify-'+arm,'progress',file=item['name'],completed=done,total=item['bytes'],unit='bytes');last=now
                 assert digest.hexdigest()==item['sha256']
-            record[f's{s}_publication']=publication; save(); event(f'verify-s{s}','completed')
+            record[arm+'_publication']=publication; save(); event('verify-'+arm,'completed')
         record['status']='passed'
     except BaseException as error:
         record.update(status='failed',error=repr(error)); raise

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-01 15:20 | SCALING-200 | Prepared | [Bounded MPI logs and checkpointed restart ready](2026-12-01-1520-codex-scaling-200-prepared.md) |
+| 2026-12-01 15:06 | SCALING-200 | Started | [Bound native logging and preserve checkpointed work](2026-12-01-1506-codex-scaling-200-started.md) |
 | 2026-12-01 11:20 | SCALING-199 | Handoff | [Corrected fulls18 retry84805 submitted](2026-12-01-1120-codex-scaling-199-handoff.md) |
 | 2026-12-01 11:19 | SCALING-199 | Prepared | [s18 field fix and launcher regressions ready for retry](2026-12-01-1119-codex-scaling-199-prepared.md) |
 | 2026-12-01 11:12 | SCALING-199 | Started | [84718 failed at field-table admission; fix before retry](2026-12-01-1112-codex-scaling-199-started.md) |

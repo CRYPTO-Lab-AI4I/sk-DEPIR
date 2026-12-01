@@ -57,4 +57,25 @@ with tempfile.TemporaryDirectory() as local_source:
             assert command[:2]==['srun','--chdir='+str(HERE.parents[1])]
             assert command[2:]==list(arguments)
     finally: os.chdir(previous)
-print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True,shared_step_cwd=True)))
+
+# A resume config selects the existing shared recovery code with no resource
+# increase. Verify all three durable entry points with the actual CLI reader.
+with tempfile.TemporaryDirectory() as directory:
+    directory=Path(directory)
+    for known in (0,1,8):
+        recovery=dict(resume_directory=str(directory/'old'),source_sha256='ab'*32,known_prefix=known)
+        c=M['config'](18,directory/'new',directory/'library.so',b,recovery)
+        path=directory/'resume.json';path.write_text(json.dumps(c))
+        result=subprocess.run([str(binary),'--config',str(path),'--check-config'],capture_output=True,text=True,check=True,timeout=5)
+        decoded=json.loads(result.stdout)
+        assert decoded.get('known_prefix',0)==known
+        if known==0: c.pop('known_prefix') # Go omits the zero-valued checkpoint prefix.
+        assert decoded==c
+short=M['time_budget'](b,80)
+assert (short['worker_hours'],short['controller_hours'],short['scheduler_hours'])==(74,79,80)
+assert all(short[key]==value for key,value in b.items() if not key.endswith('_hours'))
+for hours in (6,101):
+    try: M['time_budget'](b,hours)
+    except ValueError: pass
+    else: raise AssertionError('unsafe rollover time accepted')
+print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True,shared_step_cwd=True,recovery_configs=[0,1,8],shorter_time_budget=True)))

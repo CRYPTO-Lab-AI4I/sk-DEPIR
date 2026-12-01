@@ -573,3 +573,17 @@ explicit18-degree field tables before the scan, with header binding and a focuse
 no-MPI/no-GPU boundary/arithmetic regression. CPU/client table limits stay17.
 Logs emit bounded30-second completed-work updates. Fulls18 peak/runtime and
 four-node feasibility remain unmeasured; retry retains the approved budget.
+
+### User-authorized checkpointed logging restart (SCALING-200)
+
+[Plan and tests](../experiments/distributed-s18-full-preprocessing/report.md#bounded-mpi-diagnostics-and-checkpoint-restart-scaling-200):
+remove fast per-MPI-call completion records, retain long-call30s progress,
+phase/work counters, errors and all protocol/identity/hash checks. About62GiB
+native diagnostics were observed live; no completed fullsize timing is claimed.
+Do not truncate/delete open logs. Preserve root work underway by stopping at
+its next committed root/Newton boundary via a one-shot in-allocation control
+step, then use existing source-bound recovery in a fresh namespace. Same resource
+ceilings and only remaining original allocation time; no extra GPUs/nodes.
+Recovery adds explicit checkpoint/hash-read I/O; no numerical phase is silently
+recomputed or security check removed. Retain all data/profiles. No full-memory or
+four-node feasibility conclusion from this operation.

@@ -43,7 +43,8 @@ for16 H200s across8 HPC nodes with explicit host/storage headroom. Resources wer
 approved on2026-12-01. **Job84718 passed the16-worker s8 preflight, then failed at
 s18 field-table initialization before GPU discovery**. The server-only correction
 and field-boundary regression pass; **retry84805 submitted** under the same budget,
-with results pending.
+with results pending. A [checkpointed logging restart](experiments/distributed-s18-full-preprocessing/report.md#bounded-mpi-diagnostics-and-checkpoint-restart-scaling-200)
+is being prepared to remove per-tile native diagnostics while preserving work.
 
 **Encoding scaling:** the [maintained results and capacity tables](docs/encoding-status.md)
 are the reference for preprocessing and CPU/GPU encoding modes, including

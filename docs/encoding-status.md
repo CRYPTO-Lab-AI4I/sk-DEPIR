@@ -1706,3 +1706,18 @@ pins70a6530 numerical/build source; same approved8nodes/16H200/64cores and all
 host/device/storage/time limits. CPU constructor regression precedes in-allocation
 s8/native preflight, then fulls18 cold work. Old failure/caches preserved; no four-node
 packing or complete-memory claim. **Results pending, no agent monitoring.**
+
+### Live-run logging correction and safe restart (SCALING-200)
+
+Full-02 remains an incomplete running trial. A user-authorized
+[checkpoint restart](../experiments/distributed-s18-full-preprocessing/report.md#bounded-mpi-diagnostics-and-checkpoint-restart-scaling-200)
+is being prepared: roughly62GiB of per-tile native completion logs were observed.
+Native logging now keeps only long-call30-second progress/completion; phase/pass
+counters, errors and correctness checks stay. Actual s18 source checkpoint is
+saved, but the control will preserve root work underway and stop at the next
+future root/Newton commit. No live logs or reusable data are deleted.
+
+Tests pass without MPI/GPU initialization. Control uses the existing allocation,
+no extra GPUs/nodes; resume uses unchanged resource ceilings and only the original
+remaining allocated hours. Full memory/runtime remain unverified; earlier70–95h
+estimates include old logging overhead. No denser packing inferred.

@@ -12,6 +12,7 @@ package mpi
 #include <stdio.h>
 #include <time.h>
 #include <string.h>
+#include "progress.h"
 // Explicit communicator handles isolate concurrent subtree traffic even when
 // operation tags/identifiers repeat in disjoint groups. No global active group.
 typedef struct { MPI_Comm value; } depir_comm;
@@ -78,7 +79,7 @@ static int send_values(depir_comm *context,int peer,void *values,uint64_t count,
         code=MPI_Send(source,take,wide?MPI_UINT64_T:MPI_UINT32_T,peer,tag+1,context->value);
         if(code!=MPI_SUCCESS)return code;
         first+=(uint64_t)take;double now=MPI_Wtime();
-        if(count>(uint64_t)chunk && (now-last>=30 || first==count)) {chunk_progress(context,peer,tag,1,first,count,began,now);last=now;}
+        if(depir_chunk_progress_due(began,last,now,first,count)) {chunk_progress(context,peer,tag,1,first,count,began,now);last=now;}
     }
     return MPI_SUCCESS;
 }
@@ -99,7 +100,7 @@ static int receive_values(depir_comm *context,int peer,void *values,uint64_t cou
         if(code!=MPI_SUCCESS || actual!=take)return MPI_ERR_COUNT;
         if(staging)memcpy(destination,staging,(size_t)take*(wide?8:4));
         first+=(uint64_t)take;double now=MPI_Wtime();
-        if(count>(uint64_t)chunk && (now-last>=30 || first==count)) {chunk_progress(context,peer,tag,0,first,count,began,now);last=now;}
+        if(depir_chunk_progress_due(began,last,now,first,count)) {chunk_progress(context,peer,tag,0,first,count,began,now);last=now;}
     }
     return MPI_SUCCESS;
 }

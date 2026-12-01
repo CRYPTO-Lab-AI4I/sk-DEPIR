@@ -244,3 +244,80 @@ s18 field regression and genuine actual-topology s8/native preflight precede lar
 arrays. Prior full-01 data preserved. Completion notification registered locally;
 no agent monitoring. Submission is not a pass; full peak/runtime and four-node
 packing remain unmeasured. Await this job's terminal notice before inspection.
+
+## Bounded MPI diagnostics and checkpoint restart (SCALING-200)
+
+User authorized removing uninformative logging at a safe checkpoint. At a live
+inspection full-02 had about61.850GiB native stderr, including a completion record
+for each4096-word call split into1024-word chunks. The C loop's timer was scoped
+to one call, and its unconditional per-call completion defeated bounded logging.
+This was independent of `LIFTRS_CPU_PROGRESS`; disabling CPU profiling/progress
+would not disable that C emitter. Full sampling completed in2h15min; live evidence
+remains provisional until the stopped/completed allocation is independently reviewed.
+
+[Native time gate](../distributed-root/mpi/progress.h) now emits only30-second
+long-call progress and completion when a call itself lasts30seconds. Parent Go
+phase/pass/completed-total counters, resource observations, errors, exact MPI count
+checks, payload/descriptor validation and ordered proof summaries remain. No
+packet-size, MPI staging, algorithm, field or memory policy changed. There is no
+new trace mode or dependency. CPU/I/O savings and new fullsize runtime are
+unmeasured; earlier70–95h projections included verbose transport logging.
+
+Periodic deletion is not the selected solution: it preserves formatting/write
+cost, and unlinking an open log may retain disk use until close. Truncation can
+leave the live writer's offset beyond EOF. No active log, checkpoint or profile
+is deleted or truncated. Old diagnostics remain available; optional compression
+can be considered after writers close, with retention/source records preserved.
+
+[Checkpoint control](stop_at_checkpoint.py) runs as a one-shot step **inside the
+existing84805 allocation**, with one overlapping CPU core,128MiB process/step
+allowance and **no GPU**; it adds no allocated node, GPU or CPU core. It selects
+the next future root/Newton commit, preserving work currently underway. It checks
+the run/job/directory identity, source/header/manifest bindings and every payload
+extent, syncs the checkpoint directory, then fsyncs an intentional-stop receipt
+before calling `scancel` on its own job. Native recovery subsequently verifies
+full payload checksums before GPU work. Checksums are corruption checks, not
+external authentication. Missing or malformed commits cannot trigger cancellation.
+If all generator checkpoints already exist, it leaves the job to finish.
+
+The control logs bounded waiting observations without claiming numerical progress;
+there is no model polling or cross-account/job inspection. The existing receipt-
+bound completion notifier will report the terminal allocation. A CANCELLED result
+with this intent receipt is an operational checkpoint stop, not a numerical pass
+or failure. Preserve completed data and best-effort flushed profiles.
+
+### Resume after the intentional stop
+
+Use the exact binding in `runs/full-02/checkpoint-stop.json` for a fresh full-03
+namespace. The runner now accepts `--resume-directory`, `--source-sha256` and
+`--known-prefix`, selecting existing shared recovery; no duplicate numerical path.
+Before fulls18 it runs native C-policy/field tests and genuine s8 cold **and matching
+recovery** on the actual16-rank/eight-node topology, checking native canonical
+hashes and all per-rank profiles. Root/prefix recovery omits discovery and already
+committed root work; discovery-only recovery remains available when explicitly
+selected. Recovery adds a support hash read (about121GiB), compact root read
+(about61GiB at s18), and optional prefix read. Cost is projected tens of minutes
+on the observed storage, not a measured cost-free restart. Existing data are
+hardlinked where appropriate; no second retained support payload is intended.
+
+Keep the original cumulative allocated-time ceiling: after84805 terminates,
+compute `H=floor(100-elapsed_seconds/3600)` from its accounting record and pass
+both `sbatch --time=H:00:00` and runner `--scheduler-hours H`. The runner reduces
+worker/controller deadlines toH−6/H−1 hours, preserving verification/shutdown
+margin and all resource ceilings. Confirm16H fits remaining quota before submit.
+If H<7 or insufficient quota remains, do not submit automatically. Queue delays
+are separate from allocated GPU-hours. No additional GPU/time budget is inferred.
+
+Example after terminal notice (substitute the saved binding and remaining H):
+
+```sh
+sbatch --parsable --time=H:00:00  --output=experiments/distributed-s18-full-preprocessing/slurm-%j.log  experiments/distributed-s18-full-preprocessing/run.sbatch full-03  --revision COMMITTED_FIX --scheduler-hours H  --resume-directory VERIFIED_DIRECTORY --source-sha256 SOURCE_SHA  --known-prefix SAVED_PREFIX
+```
+
+[Readiness03](readiness-03/): native million-call/long-call timing regression,
+complete transport unit/race tests, actual CLI discovery/root/prefix policy checks,
+shortened-time policy, and immutable native checkpoint gate/rejection tests pass.
+A local expected-JSON assertion initially overlooked Go's omitted zero prefix;
+the fixture was corrected and all cases pass. No Slurm job failed for that issue.
+No extra GPU test was launched; actual matching recovery is tested in the resumed
+allocation. Fulls18 throughput/memory and four-node feasibility remain unmeasured.
