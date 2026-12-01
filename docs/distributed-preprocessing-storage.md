@@ -591,3 +591,16 @@ ceilings and only remaining original allocation time; no extra GPUs/nodes.
 Recovery adds explicit checkpoint/hash-read I/O; no numerical phase is silently
 recomputed or security check removed. Retain all data/profiles. No full-memory or
 four-node feasibility conclusion from this operation.
+
+### Node-interrupted84805 and discovery recovery (SCALING-201)
+
+[Verified outcome and next step](../experiments/distributed-s18-full-preprocessing/report.md#node-interrupted84805-discovery-recovery-scaling-201):
+gnode10 reboot caused NODE_FAIL after4h34min; planned root pause never occurred.
+Automatic cold replay failed without overwriting old output; disable requeue and
+use a new namespace with explicit recovery. Saved discovery supports known_prefix0,
+with native full checksum verification before GPU. Unfinished root work is lost.
+Native MPI and GPU event gates now suppress rapid diagnostic spam while retaining
+phase/counted progress, errors and all correctness checks. Tests/compile pass.
+Same8nodes/16H200/resource caps; remaining95/94/89h scheduler/controller/worker.
+Temporarily excludegnode10 pending cause; no permanent fault claim or other-job
+inspection. Old logs/profiles/caches retained, no fullmemory/denserpacking inference.

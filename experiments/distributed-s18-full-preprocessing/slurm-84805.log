@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/distributed-s18-full-preprocessing/run.py", line 211, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/distributed-s18-full-preprocessing/run.py", line 98, in main
+    output=HERE/'runs'/args.name; output.mkdir(parents=True,exist_ok=False)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/hpc/home/crypto/tmour/sk-DEPIR/experiments/distributed-s18-full-preprocessing/runs/full-02'

@@ -172,11 +172,19 @@ template <class Word> class Resident {
   size_t active_domain_ = 0;
   uint64_t good_count_ = 0;
   unsigned good_active_ = 0;
+  mutable liftrs::execution::ProgressEventGate event_gate_;
   using Clock = std::chrono::steady_clock;
   void event(const char *phase, const char *kind, size_t done, size_t total,
              Clock::time_point began) const {
     if (liftrs::execution::progress_enabled() &&
         (total >= 65536 || active_domain_ >= (1 << 20))) {
+      const auto now = Clock::now();
+      const auto elapsed = static_cast<uint64_t>(
+          std::chrono::duration_cast<std::chrono::milliseconds>(now-began).count());
+      const auto ticks = static_cast<uint64_t>(
+          std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count());
+      if (!event_gate_.accept(kind, elapsed, ticks))
+        return;
       const char *unit = "elements";
       if (std::strstr(phase,"-bytes")) unit="bytes";
       if (std::strstr(phase, "encoding-assembly"))
@@ -194,10 +202,7 @@ template <class Word> class Resident {
         unit = "indices";
       liftrs::execution::progress_record(
           phase, "gpu-preparation", kind, done, total,
-          std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() -
-                                                                began)
-              .count(),
-          unit);
+          elapsed, unit);
     }
   }
   // Shared bounded complete-vector launches for host-tile and resident rank

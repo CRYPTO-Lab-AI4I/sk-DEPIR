@@ -16,6 +16,8 @@ with tempfile.TemporaryDirectory() as temporary:
     assert M['next_stage'](directory,expected)=='root'
     for name in ['s8-checkpoint-source.json','s8-support.bin','s8-root-commit.json']+[f's8-rank-{r}-root.bin' for r in range(16)]:
         shutil.copyfile(original/name,directory/name)
+    bound,checksum=M['source_binding'](directory,expected)
+    assert bound['header']['K']==7381 and len(checksum)==64
     good=M['checkpoint'](directory,'root',expected)
     assert M['next_stage'](directory,expected)=='newton-2'
     assert good['known_prefix']==1 and len(good['source_sha256'])==64

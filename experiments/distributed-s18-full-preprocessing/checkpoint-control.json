@@ -2,7 +2,7 @@
   "job_id": "84805",
   "step_id": "3",
   "stage": "root",
-  "status": "armed",
+  "status": "interrupted by gnode10 node failure before root commit;no cancellation action",
   "recorded_utc": "2026-12-01T15:22:36.701678+00:00",
   "source_revision": "22effef",
   "results": "experiments/distributed-s18-full-preprocessing/runs/full-02/checkpoint-stop.json",
@@ -12,5 +12,7 @@
   "resources": "Inside existing84805 allocation;one overlapping allocated core,128 MiB step/address-space allowance,zero GPUs,no extra allocated nodes/cores/GPUs",
   "command": "srun --jobid=84805 --overlap --immediate=10 --mpi=none --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=128M --gres=none --chdir=REPO --output=runs/full-02/checkpoint-stop.log python3 -B FROZEN_CONTROL --job-id84805 --directory=FULL02_S18 --receipt=runs/full-02/checkpoint-stop.json --stage=next",
   "intent": "Stop only after next durable root commit,then resume existing implementation with bounded MPI logs and remaining original time",
-  "monitoring": "Job-side checkpoint gate;existing allocation completion notifier triggers next agent turn;no model polling"
+  "monitoring": "Job-side checkpoint gate;existing allocation completion notifier triggers next agent turn;no model polling",
+  "terminal_control_state": "CANCELLED by node failure",
+  "intent_receipt_exists": false
 }

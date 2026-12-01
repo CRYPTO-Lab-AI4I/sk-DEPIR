@@ -1,0 +1,738 @@
+{
+  "status": "node-interrupted partial pass;no full result",
+  "job_id": "84805",
+  "revision": "70a65304ff2e7df41b056e24475af3cd7339caad",
+  "source_files_verified": 961,
+  "controller_seconds": 16459.3244587807,
+  "s8_native_canonical_match": true,
+  "discovery_checkpoint_metadata_and_size_verified": true,
+  "source": {
+    "version": 1,
+    "header": {
+      "Spec": {
+        "FieldDegree": 18,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 3,
+      "CountBytes": 8,
+      "ExtensionBytes": 8,
+      "K": 16300262095,
+      "N": 68719476736,
+      "Polynomial": 262273,
+      "Delta": 2048,
+      "Omega": 262144,
+      "POffset": 53,
+      "SpectrumOffset": 65201048437,
+      "Bytes": 614956862325
+    },
+    "Ranks": 16,
+    "Samples": 2,
+    "SupportFormat": "uint64-exponents-le",
+    "SupportSHA": "3b7d1280bd96f2eacae7ac8e802e24397fbd3f57bab105c64d8d2e508f22d590",
+    "SupportBytes": 130402096760
+  },
+  "recovery": {
+    "resume_directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/s18",
+    "source_sha256": "d1cc45139fffe3ef54ea7f5487f5cbf448d554ea14a066ecf5d9a383c0d178a6",
+    "known_prefix": 0
+  },
+  "workers": [
+    {
+      "rank": 0,
+      "maximum_logged_RSS_GiB": 69.85628128051758,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.83399917,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.641455466,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 38535168,
+          "elapsed_seconds": 16341.33711225,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 75007610880,
+          "phase": "local-roots/root-product",
+          "rank": 0,
+          "total": 1966295494,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:11.879862044Z"
+        },
+        {
+          "case": "s18",
+          "completed": 40304640,
+          "elapsed_seconds": 16371.767016782,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 75007610880,
+          "phase": "local-roots/root-product",
+          "rank": 0,
+          "total": 1966295494,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:42.309766837Z"
+        }
+      ],
+      "profile_bytes": 705250
+    },
+    {
+      "rank": 1,
+      "maximum_logged_RSS_GiB": 48.376712799072266,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.76029106,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.567740489,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 87097344,
+          "elapsed_seconds": 16347.663103983,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 51944099840,
+          "phase": "local-roots/root-product",
+          "rank": 1,
+          "total": 1407977941,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:18.2796229Z"
+        },
+        {
+          "case": "s18",
+          "completed": 89128960,
+          "elapsed_seconds": 16378.445184446,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 51944099840,
+          "phase": "local-roots/root-product",
+          "rank": 1,
+          "total": 1407977941,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:49.061703022Z"
+        }
+      ],
+      "profile_bytes": 909506
+    },
+    {
+      "rank": 2,
+      "maximum_logged_RSS_GiB": 42.605289459228516,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.69826219,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.509736699,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 101056512,
+          "elapsed_seconds": 16357.399344977,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 45747081216,
+          "phase": "local-roots/root-product",
+          "rank": 2,
+          "total": 1237275806,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:28.07678795Z"
+        },
+        {
+          "case": "s18",
+          "completed": 103153664,
+          "elapsed_seconds": 16388.548027635,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 45747081216,
+          "phase": "local-roots/root-product",
+          "rank": 2,
+          "total": 1237275806,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:59.225474206Z"
+        }
+      ],
+      "profile_bytes": 995600
+    },
+    {
+      "rank": 3,
+      "maximum_logged_RSS_GiB": 40.02824783325195,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.643474057,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.454961776,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 60489728,
+          "elapsed_seconds": 16357.576452516,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 42980003840,
+          "phase": "local-roots/root-product",
+          "rank": 3,
+          "total": 984822099,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:28.308697073Z"
+        },
+        {
+          "case": "s18",
+          "completed": 62521344,
+          "elapsed_seconds": 16387.730527738,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 42980003840,
+          "phase": "local-roots/root-product",
+          "rank": 3,
+          "total": 984822099,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:58.462768565Z"
+        }
+      ],
+      "profile_bytes": 789274
+    },
+    {
+      "rank": 4,
+      "maximum_logged_RSS_GiB": 42.48169708251953,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.589815552,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.397237624,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 125304832,
+          "elapsed_seconds": 16347.251107246,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 45614374912,
+          "phase": "local-roots/root-product",
+          "rank": 4,
+          "total": 1210552604,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:18.032245121Z"
+        },
+        {
+          "case": "s18",
+          "completed": 127401984,
+          "elapsed_seconds": 16378.167023938,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 45614374912,
+          "phase": "local-roots/root-product",
+          "rank": 4,
+          "total": 1210552604,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:48.948161716Z"
+        }
+      ],
+      "profile_bytes": 1155781
+    },
+    {
+      "rank": 5,
+      "maximum_logged_RSS_GiB": 35.127525329589844,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.547423941,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.35487174,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 168886272,
+          "elapsed_seconds": 16365.830469257,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 37717893120,
+          "phase": "local-roots/root-product",
+          "rank": 5,
+          "total": 863012983,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:36.65398344Z"
+        },
+        {
+          "case": "s18",
+          "completed": 172621824,
+          "elapsed_seconds": 16396.001798214,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 37717893120,
+          "phase": "local-roots/root-product",
+          "rank": 5,
+          "total": 863012983,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:54:06.82531242Z"
+        }
+      ],
+      "profile_bytes": 1211374
+    },
+    {
+      "rank": 6,
+      "maximum_logged_RSS_GiB": 41.673179626464844,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.510630098,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.319518736,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 87359488,
+          "elapsed_seconds": 16353.423768216,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 44746235904,
+          "phase": "local-roots/root-product",
+          "rank": 6,
+          "total": 910713049,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:24.287874781Z"
+        },
+        {
+          "case": "s18",
+          "completed": 89522176,
+          "elapsed_seconds": 16383.796261687,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 44746235904,
+          "phase": "local-roots/root-product",
+          "rank": 6,
+          "total": 910713049,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:54.660365934Z"
+        }
+      ],
+      "profile_bytes": 955667
+    },
+    {
+      "rank": 7,
+      "maximum_logged_RSS_GiB": 32.40449142456055,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.475655413,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.284543291,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 158859264,
+          "elapsed_seconds": 16364.83061321,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34794057728,
+          "phase": "local-roots/root-product",
+          "rank": 7,
+          "total": 787656044,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:35.729695951Z"
+        },
+        {
+          "case": "s18",
+          "completed": 162463744,
+          "elapsed_seconds": 16395.141319779,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34794057728,
+          "phase": "local-roots/root-product",
+          "rank": 7,
+          "total": 787656044,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:54:06.040402153Z"
+        }
+      ],
+      "profile_bytes": 1226565
+    },
+    {
+      "rank": 8,
+      "maximum_logged_RSS_GiB": 48.99013900756836,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.446329317,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.254668291,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 21823488,
+          "elapsed_seconds": 16346.115213547,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 52602761216,
+          "phase": "local-roots/root-product",
+          "rank": 8,
+          "total": 1408125539,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:17.044289795Z"
+        },
+        {
+          "case": "s18",
+          "completed": 23396352,
+          "elapsed_seconds": 16376.125233154,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 52602761216,
+          "phase": "local-roots/root-product",
+          "rank": 8,
+          "total": 1408125539,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:47.054309338Z"
+        }
+      ],
+      "profile_bytes": 583419
+    },
+    {
+      "rank": 9,
+      "maximum_logged_RSS_GiB": 32.376190185546875,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.419852626,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.228183519,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 96731136,
+          "elapsed_seconds": 16359.899366732,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34763669504,
+          "phase": "local-roots/root-product",
+          "rank": 9,
+          "total": 814209686,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:30.854937147Z"
+        },
+        {
+          "case": "s18",
+          "completed": 99024896,
+          "elapsed_seconds": 16390.839242986,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34763669504,
+          "phase": "local-roots/root-product",
+          "rank": 9,
+          "total": 814209686,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:54:01.794813096Z"
+        }
+      ],
+      "profile_bytes": 1040578
+    },
+    {
+      "rank": 10,
+      "maximum_logged_RSS_GiB": 33.23057556152344,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.396483228,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.205505247,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 137887744,
+          "elapsed_seconds": 16358.70417081,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 35681058816,
+          "phase": "local-roots/root-product",
+          "rank": 10,
+          "total": 836337289,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:29.67928813Z"
+        },
+        {
+          "case": "s18",
+          "completed": 140312576,
+          "elapsed_seconds": 16389.637451264,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 35681058816,
+          "phase": "local-roots/root-product",
+          "rank": 10,
+          "total": 836337289,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:54:00.612568163Z"
+        }
+      ],
+      "profile_bytes": 1240550
+    },
+    {
+      "rank": 11,
+      "maximum_logged_RSS_GiB": 32.06108856201172,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.379328528,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.188373938,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 166330368,
+          "elapsed_seconds": 16353.36138477,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34425331712,
+          "phase": "local-roots/root-product",
+          "rank": 11,
+          "total": 713556676,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:24.353643457Z"
+        },
+        {
+          "case": "s18",
+          "completed": 167837696,
+          "elapsed_seconds": 16398.182035935,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34425331712,
+          "phase": "local-roots/root-product",
+          "rank": 11,
+          "total": 713556676,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:54:09.174295762Z"
+        }
+      ],
+      "profile_bytes": 1268952
+    },
+    {
+      "rank": 12,
+      "maximum_logged_RSS_GiB": 36.741180419921875,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.366627418,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.1738713,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 110231552,
+          "elapsed_seconds": 16021.166546329,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 39450542080,
+          "phase": "local-roots/root-product",
+          "rank": 12,
+          "total": 1011755401,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:47:52.171334074Z"
+        },
+        {
+          "case": "s18",
+          "completed": 112132096,
+          "elapsed_seconds": 16051.297250253,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 39450542080,
+          "phase": "local-roots/root-product",
+          "rank": 12,
+          "total": 1011755401,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:48:22.302037389Z"
+        }
+      ],
+      "profile_bytes": 0
+    },
+    {
+      "rank": 13,
+      "maximum_logged_RSS_GiB": 31.392208099365234,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.359991576,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.167235057,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 149159936,
+          "elapsed_seconds": 16019.221893706,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 33707126784,
+          "phase": "local-roots/root-product",
+          "rank": 13,
+          "total": 686823356,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:47:50.233326919Z"
+        },
+        {
+          "case": "s18",
+          "completed": 153354240,
+          "elapsed_seconds": 16049.919014174,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 33707126784,
+          "phase": "local-roots/root-product",
+          "rank": 13,
+          "total": 686823356,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:48:20.930446685Z"
+        }
+      ],
+      "profile_bytes": 0
+    },
+    {
+      "rank": 14,
+      "maximum_logged_RSS_GiB": 32.405330657958984,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.359907487,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.166478167,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 151715840,
+          "elapsed_seconds": 16352.155831593,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34794958848,
+          "phase": "local-roots/root-product",
+          "rank": 14,
+          "total": 787776028,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:23.167976935Z"
+        },
+        {
+          "case": "s18",
+          "completed": 154337280,
+          "elapsed_seconds": 16383.046761631,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 34794958848,
+          "phase": "local-roots/root-product",
+          "rank": 14,
+          "total": 787776028,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:54.058906971Z"
+        }
+      ],
+      "profile_bytes": 1211277
+    },
+    {
+      "rank": 15,
+      "maximum_logged_RSS_GiB": 29.755279541015625,
+      "samples": [
+        {
+          "sample": 1,
+          "seconds": 4251.359906005,
+          "global_count": 16300262093
+        },
+        {
+          "sample": 2,
+          "seconds": 8092.166476561,
+          "global_count": 16300262095
+        }
+      ],
+      "last_root_events": [
+        {
+          "case": "s18",
+          "completed": 176816128,
+          "elapsed_seconds": 16345.704559136,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 31949488128,
+          "phase": "local-roots/root-product",
+          "rank": 15,
+          "total": 673372100,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:16.716704231Z"
+        },
+        {
+          "case": "s18",
+          "completed": 180486144,
+          "elapsed_seconds": 16375.722602466,
+          "kind": "workflow-progress",
+          "peak_rss_bytes": 31949488128,
+          "phase": "local-roots/root-product",
+          "rank": 15,
+          "total": 673372100,
+          "unit": "exponents",
+          "utc": "2026-12-01T15:53:46.734747481Z"
+        }
+      ],
+      "profile_bytes": 1177717
+    }
+  ],
+  "root_checkpoint": false,
+  "intentional_stop": false,
+  "failure": "gnode10 reboot/node failure;automatic cold requeue then refused existing output namespace",
+  "checksum_boundary": "No extra130GB rehash in this review;native coordinator verifies complete archive digest before resumed numerical work",
+  "node_restart_cause": "unknown;requires administrator logs",
+  "memory_scope": "Partial discovery/local-root observations only;not complete pipeline peak or four-node proof",
+  "maximum_partial_logged_RSS_GiB": 69.85628128051758,
+  "remaining_original_scheduler_hours": 95
+}

@@ -18,14 +18,11 @@ def bounded_json(path):
     return json.loads(data),hashlib.sha256(data).hexdigest()
 
 
-def checkpoint(directory, stage, expected=(18,16,1<<36,16300262095)):
-    """Validate committed metadata/extents;the native resumer hashes payloads."""
+def source_binding(directory, expected=(18,16,1<<36,16300262095)):
+    """Check a completed discovery descriptor/extent;hash payload on recovery."""
     s,wanted_ranks,wanted_n,wanted_k=expected
     label=f's{s}'
-    marker=directory/f'{label}-{stage}-commit.json'
-    if not marker.exists(): return None
     source,source_sha=bounded_json(directory/(label+'-checkpoint-source.json'))
-    record,record_sha=bounded_json(marker)
     h=source['header']; ranks=source['Ranks']; n=h['N']; k=h['K']
     if source['version']!=1 or h['Spec']!={'FieldDegree':s,'Dimension':2,'CurveDegree':5} or ranks!=wanted_ranks or n!=wanted_n or k!=wanted_k:
         raise ValueError('unexpected source identity')
@@ -34,6 +31,18 @@ def checkpoint(directory, stage, expected=(18,16,1<<36,16300262095)):
     support=directory/(label+'-support.bin')
     if support.is_symlink() or not support.is_file() or support.stat().st_size!=8*k:
         raise ValueError('support size/type mismatch')
+    return source,source_sha
+
+
+def checkpoint(directory, stage, expected=(18,16,1<<36,16300262095)):
+    """Validate committed metadata/extents;the native resumer hashes payloads."""
+    s,wanted_ranks,wanted_n,wanted_k=expected
+    label=f's{s}'
+    marker=directory/f'{label}-{stage}-commit.json'
+    if not marker.exists(): return None
+    source,source_sha=source_binding(directory,expected)
+    record,record_sha=bounded_json(marker)
+    h=source['header'];ranks=source['Ranks'];n=h['N'];k=h['K']
     prefix=k+1 if stage=='root' else int(stage.removeprefix('newton-'))
     for key,value in dict(layout='prefix',s=s,k=k,n=n,prefix=prefix,ranks=ranks,stage=stage,source_sha256=source_sha,support_sha256=source['SupportSHA']).items():
         if record.get(key)!=value: raise ValueError('checkpoint binding:'+key)

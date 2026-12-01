@@ -18,6 +18,23 @@ inline bool progress_enabled() {
   return value && std::strcmp(value, "1") == 0;
 }
 
+// A native executor may run millions of short kernels. Bound its diagnostic
+// events across calls, while retaining failures and completion of long calls.
+// Host-only and thread-safe: this never changes numerical work or validation.
+class ProgressEventGate {
+public:
+  bool accept(const char *event, uint64_t elapsed_ms, uint64_t now_ms) {
+    if (std::strcmp(event, "failed") == 0 ||
+        (std::strcmp(event, "completed") == 0 && elapsed_ms >= 30000))
+      return true;
+    auto next = next_.load(std::memory_order_relaxed);
+    return now_ms >= next && next_.compare_exchange_strong(
+        next, now_ms + 30000, std::memory_order_relaxed);
+  }
+private:
+  std::atomic<uint64_t> next_{0};
+};
+
 class ProgressScope {
 public:
   explicit ProgressScope(const char *phase) : previous_(encoding_phase) {

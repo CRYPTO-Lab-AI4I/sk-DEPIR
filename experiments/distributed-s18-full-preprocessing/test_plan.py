@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as directory:
     # must leave that final coefficient within the admitted full shard.
     assert config['max_root_words']+1==config['max_local_words']==1<<32
 script=(HERE/'run.sbatch').read_text()
-assert all(text in script for text in ['--nodes=8','--ntasks-per-node=2','--cpus-per-task=4','--mem=864G','--gres=gpu:h200:2','--time=4-04:00:00'])
+assert all(text in script for text in ['--nodes=8','--ntasks-per-node=2','--cpus-per-task=4','--mem=864G','--gres=gpu:h200:2','--time=4-04:00:00','--no-requeue','--exclude=gnode03,gnode10'])
 # Exercise a denied fixture independently of the live job's admission state.
 # main rejects it before checking Slurm or creating output directories.
 with tempfile.TemporaryDirectory() as directory:
@@ -78,4 +78,9 @@ for hours in (6,101):
     try: M['time_budget'](b,hours)
     except ValueError: pass
     else: raise AssertionError('unsafe rollover time accepted')
+# Automatic scheduler requeue must not reuse/overwrite the prior run namespace.
+with patch.dict(os.environ,SLURM_RESTART_COUNT='1'), patch.object(sys,'argv',['run.py','requeue-denied']):
+    try: M['main']()
+    except RuntimeError as error: assert 'automatic requeue refused' in str(error)
+    else: raise AssertionError('automatic cold replay accepted')
 print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True,shared_step_cwd=True,recovery_configs=[0,1,8],shorter_time_budget=True)))

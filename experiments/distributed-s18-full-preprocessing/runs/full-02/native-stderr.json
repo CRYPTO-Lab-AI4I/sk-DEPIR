@@ -1,0 +1,114 @@
+{
+  "s18-0.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-0.stderr.log",
+    "bytes": 6582549100,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "9141ba54c1fe3dbbc45a569efcaf917d3499e73f61f91692a8aec91e4c965fd2",
+    "tail_sha256": "80684b5b4e98a398c4456c657d23d1f1e822e5d20c4729f76773be86d96fb171"
+  },
+  "s18-1.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-1.stderr.log",
+    "bytes": 4321713881,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "f19c8a053bba3f119884deebb75217b51d19d1d84195e3fe50ad9b11fda9f09b",
+    "tail_sha256": "fb4623020459d5f2ea3536179a38a56c912b9f02e3778f18e4686f09fcc867f7"
+  },
+  "s18-2.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-2.stderr.log",
+    "bytes": 4290445833,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "a0d7af191fd561fd12600b9e7f4a48b1ac16aa666f8a50b1cf8d5dc2f11dfa3e",
+    "tail_sha256": "188c9a1396eff05e1dcbbe9dce19c1c8f197ff2bbbffd86ba0b2647b05a81a31"
+  },
+  "s18-3.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-3.stderr.log",
+    "bytes": 4164654483,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "d908726e023e35413423fcede843997a33e1b2b6dd289d9e9cbb9d3fc107889a",
+    "tail_sha256": "c48287c96ff3839e6ad81adb890ee938de6ce73abecc8ceb62a525ee97ae582f"
+  },
+  "s18-4.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-4.stderr.log",
+    "bytes": 4315798236,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "b8db1bd0b3cab6c7e532753a5643f5fbe914bc818b0e66a14f3b31ad0a563566",
+    "tail_sha256": "6611ca221bce5d9db8d5b7b9ee771483920ce863fbbb188a99463bb971a865f3"
+  },
+  "s18-5.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-5.stderr.log",
+    "bytes": 4232929419,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "80f9405ce0908a5aeff3ab9b7783127663648c27ee7e98ccf66495fcffca81b2",
+    "tail_sha256": "4ea4031faaa252793ea46d17a97cf54a9ba8f6b490af7e1d3d5e4612bd38b269"
+  },
+  "s18-6.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-6.stderr.log",
+    "bytes": 4180540049,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "d077af94aa3e5477287b6f5b6d06cbd0aad9485f2352278da5a4ef62aea94ea6",
+    "tail_sha256": "8221c0207ad57fe7e6afc1a9524829233b7c49c056b45329a14285de74f74249"
+  },
+  "s18-7.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-7.stderr.log",
+    "bytes": 4197391353,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "bd9e6bb5d4f1185a06326e6a4a8d5936c34dbcf3eba179fc8fca4648168c804b",
+    "tail_sha256": "87c399a7429a8fcfb5597a9e748d24d9b534474cdf28886f99dfe25b5722eba1"
+  },
+  "s18-8.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-8.stderr.log",
+    "bytes": 4230767786,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "75136b30e875d1a80e3f9c002cf4917dad4e1068875fdb66e3578f36ccf9b9d1",
+    "tail_sha256": "c2a734d71f7b9d2ef74f1d2447fb4373e4389e363a1668008fac229c1d1de4bc"
+  },
+  "s18-9.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-9.stderr.log",
+    "bytes": 4158542094,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "687517bbb70d2d542185f7f14aae030bb81b08125e42bcfc8c06172726b68a3f",
+    "tail_sha256": "ee2ab4d5429eceac1c995520a145593e675e3f13a766f0b5446f9307e6941ed1"
+  },
+  "s18-10.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-10.stderr.log",
+    "bytes": 4248364383,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "d33f8e6b663998a44a477baf8c294cf8c863f6a5ea59add7bc9bcaa8415629a3",
+    "tail_sha256": "6d27f89656a92cab543f56055c096921a99260e01271f5d2c4e644231825672d"
+  },
+  "s18-11.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-11.stderr.log",
+    "bytes": 4209693796,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "03c47b27ee58517e39cada1e437ef91511619e2fd0b1d4e359096b02684c8e4d",
+    "tail_sha256": "8d15542a21d18fd9913b67c45922e4f59dced47428452316248327f2b09a50e5"
+  },
+  "s18-12.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-12.stderr.log",
+    "bytes": 4272940482,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "98104acff6479aa5f59a6daa1baafec23be1941060ef32eb2ccbc130ed3073b0",
+    "tail_sha256": "c59e62f1e54a78958d36017c23e61847249baf2179fc2701ce38321beccc25ae"
+  },
+  "s18-13.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-13.stderr.log",
+    "bytes": 4186090866,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "35f726ac7df593266639f1219f5558550109a8b69bcc162870e6dc00d4977b1e",
+    "tail_sha256": "3129bd6d0f525b7de56a79b5961e66f9a554858e56815ede5f3fd5775d51ba2c"
+  },
+  "s18-14.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-14.stderr.log",
+    "bytes": 4245724877,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "382f549f41743fc66d6f2b1bc187ae56b2361bb8bb182384f6714b49b0316dc3",
+    "tail_sha256": "fbf0b6f7a8dafe6e339b956798fe19cef605dac1f423d312203c3227affb0e2b"
+  },
+  "s18-15.stderr.log": {
+    "retained_raw": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/s18-15.stderr.log",
+    "bytes": 4206655397,
+    "full_digest": "not reread:large diagnostic-only stream;raw bytes preserved",
+    "head_sha256": "5ecbee5df287833dd009f942bbadcd353d04cfb59d59d475a7f3aac3f4b3dd51",
+    "tail_sha256": "6038bb737e73f538354044a586a63913e1e4b63bfed85e5b9ba147fb4ad633bf"
+  }
+}

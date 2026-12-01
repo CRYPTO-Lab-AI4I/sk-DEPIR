@@ -1,0 +1,1 @@
+{"status": "passed", "unsafe_budgets_rejected": 6, "actual_command_configs": [8, 18], "admission_block": true, "shared_step_cwd": true, "recovery_configs": [0, 1, 8], "shorter_time_budget": true}

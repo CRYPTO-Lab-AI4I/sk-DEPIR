@@ -1,0 +1,19 @@
+srun: error: Node failure on gnode10
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-01T16:54:09.009] error: *** STEP 84805.2 ON gnode04 CANCELLED AT 2026-12-01T16:54:09 DUE TO NODE FAILURE, SEE SLURMCTLD LOG FOR DETAILS ***
+srun: forcing job termination
+srun: error: gnode06: tasks 4-5: Exited with exit code 2
+srun: Terminating StepId=84805.2
+srun: error: gnode11: task 15: Exited with exit code 2
+srun: error: gnode05: task 3: Exited with exit code 2
+srun: error: gnode11: task 14: Exited with exit code 2
+srun: error: gnode09: tasks 10-11: Exited with exit code 2
+srun: error: gnode05: task 2: Exited with exit code 2
+srun: error: gnode08: task 9: Exited with exit code 2
+srun: error: gnode07: task 7: Exited with exit code 2
+srun: error: gnode04: task 1: Exited with exit code 2
+[2026-12-01T16:54:11.214] error:  mpi/pmix_v3: _errhandler: gnode08 [4]: pmixp_client_v2.c:230: Error handler invoked: status = -25, source = [slurm.pmix.84805.2:9]
+[2026-12-01T16:54:11.227] error:  mpi/pmix_v3: _errhandler: gnode07 [3]: pmixp_client_v2.c:230: Error handler invoked: status = -25, source = [slurm.pmix.84805.2:7]
+srun: error: gnode04: task 0: Exited with exit code 2
+srun: error: gnode08: task 8: Exited with exit code 2
+srun: error: gnode07: task 6: Exited with exit code 2

@@ -88,6 +88,8 @@ def main():
         return
     if not budget['admitted']:
         raise RuntimeError('fullsize resource agreement has not been recorded')
+    if int(os.environ.get('SLURM_RESTART_COUNT','0'))>0:
+        raise RuntimeError('automatic requeue refused;use explicit checkpoint recovery in a fresh namespace')
     if not args.name or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in args.name):
         raise ValueError('fresh lowercase run name required')
     if os.environ.get('SLURM_JOB_NUM_NODES')!='8' or os.environ.get('SLURM_NTASKS')!='16':
@@ -156,6 +158,9 @@ def main():
         run('command-build',[go,'build','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','-o',binary,'./cmd/pir-preprocess-mpi'])
         run('server-field-regression',[go,'test','-tags','liftrs_cpp,liftrs_cuda,liftrs_mpi','./encoding/liftrs-shared','-run','^TestRankDiscoveryFieldTables$','-count=1','-timeout=20s'])
         run('native-logging-regression',[go,'test','-tags','liftrs_mpi','./experiments/distributed-root/mpi','-run','^TestChunkProgressLogging$','-count=1','-timeout=20s'])
+        policy=cache/'native-logging-test'
+        run('gpu-logging-policy-build',['g++','-std=c++17','-O2','-pthread','experiments/distributed-s18-full-preprocessing/native_logging_test.cpp','-o',policy])
+        run('gpu-logging-policy-test',[policy])
         wrapper=cache/'rank.sh'; shutil.copyfile(source/'cmd/pir-preprocess-mpi/rank.sh',wrapper)
         node=cache/'node.sh'; shutil.copyfile(source/'experiments/distributed-s18-full-preprocessing/node.sh',node)
         launcher=srun_command('--mpi=pmix_v3','--nodes=8','--ntasks=16','--ntasks-per-node=2','--cpus-per-task=4',

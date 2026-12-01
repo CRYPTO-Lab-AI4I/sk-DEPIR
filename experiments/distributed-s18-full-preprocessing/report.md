@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Retry84805 submitted; results pending.84718 failed before GPU discovery initialization.**
+SCALING-197. **84805 interrupted by a node reboot; discovery checkpoint retained, no root checkpoint. Full-03 recovery being prepared.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -335,3 +335,77 @@ control step84805.3; do not cancel the parent allocation accidentally.
 After terminal notice, verify the intent receipt and committed source/root data,
 then submit full-03 with pinned22effef-or-later corrected source and only the
 remaining original allocated hours. No resumed GPU job is submitted yet.
+
+## Node-interrupted84805; discovery recovery (SCALING-201)
+
+[Partial review](review_full02.py), [analysis](runs/full-02/analysis.json),
+[accounting](runs/full-02/accounting.json), [saved source/recovery binding](recovery-full-03.json).
+All961 producing70a6530 build-input hashes match Git; s8 native/canonical files
+still match. This was **not** the planned root-checkpoint stop: no intent receipt
+or root commit exists. The control step was killed by the same node failure.
+
+Slurm reports `Node failure on gnode10`. Its boot time was16:53:14CET on2026-12-01,
+followed by original allocationNODE_FAIL at16:54:09CET after16458seconds.
+The reboot's cause is **unknown**; only administrators can establish whether it
+was maintenance, hardware or another system event. The application's RSS/storage
+watchdogs did not report a limit breach. No other jobs were inspected.
+
+Slurm then automatically requeued84805. The replay failed in1second because the
+runner correctly refused the existing full-02 output namespace. A default
+`sacct -X` hid the original long attempt; **use `sacct --duplicates -j84805`** for
+this evidence. Combined recorded allocation seconds16459 imply95 whole hours
+remaining from the original100h ceiling. The new job disables automatic requeue
+and explicitly rejects `SLURM_RESTART_COUNT>0`; recovery must select a fresh
+namespace and verified source. gnode10 is temporarily excluded for the retry,
+not declared permanently faulty. gnode03 remains excluded as before.
+
+| Verified partial stage | Result / boundary |
+|---|---|
+| Actual16-rank/eight-node s8 preflight | Passed6.87seconds; native canonical hashes match |
+| Fulls18 sampling | Two samples completed; all16,300,262,095 support indices found |
+| Completed discovery | Durable source descriptor and130,402,096,760-byte archive exist; metadata sourceSHA `d1cc45139fffe3ef54ea7f5487f5cbf448d554ea14a066ecf5d9a383c0d178a6` |
+| Archive producer SHA256 | `3b7d1280bd96f2eacae7ac8e802e24397fbd3f57bab105c64d8d2e508f22d590`; full archive rehash occurs once in resumed coordinator before numerical GPU work |
+| Root | Partly computed, no completed checkpoint; lost partial work must be rebuilt |
+| Logged host RSS | Maximum69.856GiB/worker over partial discovery/local-root work; **not full pipeline peak or four-node proof** |
+| CPU profiles |14 nonempty; two on rebooted node empty; all preserved |
+| Original controller |16459.324seconds (4h34min19.324s); terminated by node failure |
+
+Native per-tile MPI noise was already fixed in22effef. The root stage also exposed
+rapid per-kernel GPU `started/completed` messages. The shared CUDA executor now
+uses a thread-safe host [event gate](../../encoding/liftrs-cpp/progress.hpp): at
+most one ordinary native diagnostic per30s per executor across short calls;
+failures and long-call completions remain immediate. High-level phase/count
+progress, payload/descriptor/field checks, ordered proofs and final identity are
+unchanged. No CUDA kernel/arithmetic or client API change. Ordinary client builds
+still require no CUDA/MPI. CPU profiles remain enabled.
+
+[Actual host policy test](native_logging_test.cpp) covers a million fast calls,
+long progress/completion, errors and concurrent callers without a GPU. The CUDA
+shared library compiles locally; existing transport/field/CLI/recovery tests pass
+([readiness04](readiness-04/)). Matching s8 cached-discovery recovery and native
+canonical checks run inside the admitted allocation before full-sized recovery.
+No extra GPU calibration job was submitted.
+
+The closed65.234GiB native diagnostic files are retained unchanged under
+`.cache/liftrs/distributed-s18-full-preprocessing/full-02/raw-evidence/`.
+[Retention script](retain_stderr.py), [durable paths/sizes and excerpt hashes](runs/full-02/native-stderr.json).
+Original stderr paths now contain small references; head/tail excerpts are tracked.
+No extra whole-log hash pass was added for diagnostic-only files; byte-preserving
+moves avoid reading65GiB merely to retain it. Checkpoints, payloads and profiles
+were not deleted or overwritten. Full archive integrity is separately verified by
+native recovery. This is post-termination retention, not deletion under a writer.
+
+### Prepared full-03 recovery policy
+
+Use existing `known_prefix=0` completed-discovery recovery, source bound above;
+skip good enumeration, random sampling and their GPU transforms. Old root work
+was not durable and cannot be reused. Same16H200/8nodes/64cores,864GiB host request
+per node,400GiB RSS/worker,192GiB native/runtime allowance and112GiB ownedGPU/card;
+no denser packing or slower memory mode. Same storage caps, old data retained.
+
+**95h scheduler /94h controller /89h worker**, passed via both sbatch time override
+and runner `--scheduler-hours95`. Original16459seconds plus95h remains below100h
+allocated time (queue delays separate). At inspection1920.3H200GPU-hours remained;
+new maximum1520GPU-hours fits. No extra quota/time/resource admission inferred.
+New quieter-logging runtime remains unknown; prior70–95h projections included
+verbose logging. Fulls18 preprocessing/encoding remain unvalidated.
