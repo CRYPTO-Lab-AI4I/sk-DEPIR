@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Prepared; not admitted or submitted.**
+SCALING-197. **Admitted2026-12-01; submission being prepared. No fullsize result yet.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -139,8 +139,9 @@ sbatch --parsable --output=experiments/distributed-s18-full-preprocessing/slurm-
 
 Expected results: `runs/full-01/`; reusable data/profiles linked from metadata under
 `.cache/liftrs/distributed-s18-full-preprocessing/full-01/`. No job submitted.
-AGENTS.md resource-admission rules require agreement: this exceeds current small
-validation ceilings in nodes, GPUs, CPU, host/device RAM, storage and time.
+AGENTS.md resource agreement was obtained2026-12-01 for these exact nodes, GPUs,
+CPU, host/device RAM, storage and deadline ceilings. No further resource increase
+is authorized by capacity estimates alone.
 
 ### Prepared-source checkpoint
 
@@ -149,3 +150,14 @@ selected959 build inputs and verified the command, rank/node wrappers, native s8
 reference and CUDA translation units against the committed tree. No MPI/GPU was
 initialized for this check. Resource agreement is pending; admitted=false and
 no fulljob submitted. Partition capacity was queried without inspecting jobs.
+
+## Admission2026-12-01 (SCALING-198)
+
+User authorized launch after confirming quota/readiness. Live H200 QoS now has
+120000GPU-minutes=2000GPU-hours,zero reported usage;16cards×100h maximum1600GPU-hours
+fits with400GPU-hours spare. Shared filesystem free space12805.2GiB exceeds the
+2560GiB initial requirement; this is filesystem capacity, not a separately reported
+user disk quota (quota returned no entry). Prepared implementation is unchanged.
+Budget admitted=true, all numerical ceilings unchanged. Denied-budget regression
+now uses an isolated fixture so recording real admission cannot disable its check.
+Current status supersedes the earlier prepared-source checkpoint's pending status.

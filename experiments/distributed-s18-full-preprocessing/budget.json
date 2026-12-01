@@ -1,5 +1,5 @@
 {
-  "admitted": false,
+  "admitted": true,
   "nodes": 8,
   "ranks": 16,
   "gpus_per_node": 2,

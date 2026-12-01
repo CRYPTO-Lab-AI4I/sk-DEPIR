@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-01 10:33 | SCALING-198 | Prepared | [Reviewed fulls18 budget admitted; launch checks pass](2026-12-01-1033-codex-scaling-198-prepared.md) |
+| 2026-12-01 10:32 | SCALING-198 | Started | [Fulls18 approved; record admission and launch](2026-12-01-1032-codex-scaling-198-started.md) |
 | 2026-11-23 18:46 | SCALING-197 | Handoff | [Fulls18 prepared; explicit resource agreement pending](2026-11-23-1846-codex-scaling-197-handoff.md) |
 | 2026-11-23 18:44 | SCALING-197 | Prepared | [Ownership passed; guarded fulls18 trial awaits admission](2026-11-23-1844-codex-scaling-197-prepared.md) |
 | 2026-11-23 18:38 | SCALING-197 | Started | [Verify root inventory; complete fullsize admission plan](2026-11-23-1838-codex-scaling-197-started.md) |

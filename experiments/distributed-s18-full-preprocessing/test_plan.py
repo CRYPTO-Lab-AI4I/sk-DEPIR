@@ -6,6 +6,8 @@ import json
 import runpy
 import subprocess
 import tempfile
+import sys
+from unittest.mock import patch
 
 HERE=Path(__file__).resolve().parent
 M=runpy.run_path(str(HERE/'run.py'))
@@ -32,7 +34,14 @@ with tempfile.TemporaryDirectory() as directory:
     assert config['max_root_words']+1==config['max_local_words']==1<<32
 script=(HERE/'run.sbatch').read_text()
 assert all(text in script for text in ['--nodes=8','--ntasks-per-node=2','--cpus-per-task=4','--mem=864G','--gres=gpu:h200:2','--time=4-04:00:00'])
-# A full launch remains blocked even when a valid fresh name is supplied.
-result=subprocess.run(['python3','-B',str(HERE/'run.py'),'not-admitted'],capture_output=True,text=True,timeout=5)
-assert result.returncode and 'resource agreement has not been recorded' in result.stderr
+# Exercise a denied fixture independently of the live job's admission state.
+# main rejects it before checking Slurm or creating output directories.
+with tempfile.TemporaryDirectory() as directory:
+    directory=Path(directory); denied=copy.deepcopy(b); denied['admitted']=False
+    (directory/'budget.json').write_text(json.dumps(denied))
+    with patch.dict(M['main'].__globals__,HERE=directory), patch.object(sys,'argv',['run.py','not-admitted']):
+        try: M['main']()
+        except RuntimeError as error: assert 'resource agreement has not been recorded' in str(error)
+        else: raise AssertionError('unadmitted fixture was allowed')
+    assert list(directory.iterdir())==[directory/'budget.json']
 print(json.dumps(dict(status='passed',unsafe_budgets_rejected=6,actual_command_configs=[8,18],admission_block=True)))
