@@ -42,7 +42,8 @@ A [full s18 trial](experiments/distributed-s18-full-preprocessing/report.md) is 
 for16 H200s across8 HPC nodes with explicit host/storage headroom. Resources were
 approved on2026-12-01. **Job84718 passed the16-worker s8 preflight, then failed at
 s18 field-table initialization before GPU discovery**. The server-only correction
-and field-boundary regression pass; a retry is being prepared under the same budget.
+and field-boundary regression pass; **retry84805 submitted** under the same budget,
+with results pending.
 
 **Encoding scaling:** the [maintained results and capacity tables](docs/encoding-status.md)
 are the reference for preprocessing and CPU/GPU encoding modes, including

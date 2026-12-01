@@ -572,3 +572,8 @@ Focused CPU/race tests and command/policy checks pass. Progress throttled30secon
 shared Slurm working directory and source pin explicit. Retry full-02 under the
 same approved8node/16H200/host/device/storage/time ceilings; no automatic denser
 packing from these incomplete memory observations. No other jobs inspected.
+
+SCALING-199 corrected retry **84805 submitted**, [receipt](../experiments/distributed-s18-full-preprocessing/submission-full-02.json),
+pinned70a6530; unchanged approved resource ceilings. Resultsfull-02, oldfull-01
+retained. Exactfield regression and actual-topology s8/native preflight precede
+full arrays. No monitoring; fullsize peak/runtime and denser packing still unknown.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-01 11:20 | SCALING-199 | Handoff | [Corrected fulls18 retry84805 submitted](2026-12-01-1120-codex-scaling-199-handoff.md) |
 | 2026-12-01 11:19 | SCALING-199 | Prepared | [s18 field fix and launcher regressions ready for retry](2026-12-01-1119-codex-scaling-199-prepared.md) |
 | 2026-12-01 11:12 | SCALING-199 | Started | [84718 failed at field-table admission; fix before retry](2026-12-01-1112-codex-scaling-199-started.md) |
 | 2026-12-01 10:34 | SCALING-198 | Handoff | [Fulls18 preprocessing84718 submitted](2026-12-01-1034-codex-scaling-198-handoff.md) |

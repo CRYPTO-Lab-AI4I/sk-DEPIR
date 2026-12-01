@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **84718 failed before GPU discovery initialization; retry being prepared under the same approved budget.**
+SCALING-197. **Retry84805 submitted; results pending.84718 failed before GPU discovery initialization.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -233,3 +233,14 @@ Retry full-02 remains **16H200/8nodes/64cores**,864GiB host request/node,
 and94/99/100-hour limits. Remaining H200 quota1997.917GPU-hours still covers the
 1600GPU-hour maximum. No resource increase requested or granted. All old caches
 and evidence preserved. Submit after committing the corrected source, then yield.
+
+## Corrected retry84805
+
+[Receipt](submission-full-02.json), source and submission **70a6530**, numerical/
+build inputs pinned with `--revision`. Results `runs/full-02/`, log
+`slurm-84805.log`, cache `.cache/liftrs/distributed-s18-full-preprocessing/full-02/`.
+Same approved8nodes/16H200/64cores/host/device/storage/time limits. Exact server
+s18 field regression and genuine actual-topology s8/native preflight precede large
+arrays. Prior full-01 data preserved. Completion notification registered locally;
+no agent monitoring. Submission is not a pass; full peak/runtime and four-node
+packing remain unmeasured. Await this job's terminal notice before inspection.
