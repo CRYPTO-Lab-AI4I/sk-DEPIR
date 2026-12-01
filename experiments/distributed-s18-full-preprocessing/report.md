@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **84805 interrupted by a node reboot; discovery checkpoint retained, no root checkpoint. Full-03 recovery being prepared.**
+SCALING-197. **Discovery recovery85695 submitted; results pending.84805 was interrupted by a node reboot, not a planned stop.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -409,3 +409,19 @@ allocated time (queue delays separate). At inspection1920.3H200GPU-hours remaine
 new maximum1520GPU-hours fits. No extra quota/time/resource admission inferred.
 New quieter-logging runtime remains unknown; prior70–95h projections included
 verbose logging. Fulls18 preprocessing/encoding remain unvalidated.
+
+## Discovery recovery85695 submitted
+
+[Immutable receipt](submission-full-03.json), source/submission **5b4a403**.
+Results `runs/full-03/`; Slurm log `slurm-85695.log`; reusable outputs/cache
+`.cache/liftrs/distributed-s18-full-preprocessing/full-03/`. Explicitly resumes
+full-02 sourceSHA above with known_prefix0, so no repeated discovery sampling.
+Root partial work must be rebuilt. Native coordinator verifies the complete
+archive checksum/ranges/order/ownership before numerical GPU work; s8cold and
+matching recovery/native preflight run first. Quiet MPI/GPU policies are tested.
+
+Same8nodes/16H200/64cores/host/device/storage limits; **95h scheduler/94h controller/
+89h worker**, within remaining original allocated time. No automatic requeue;
+gnode10 temporarily excluded. No new resource approval needed or inferred.
+Submission is not success. Existing local completion notification registered;
+no agent monitoring after submission. Preserve old caches/profiles/diagnostics.

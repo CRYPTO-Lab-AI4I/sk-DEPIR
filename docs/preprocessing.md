@@ -600,3 +600,8 @@ phase/counted progress, errors and all correctness checks. Tests/compile pass.
 Same8nodes/16H200/resource caps; remaining95/94/89h scheduler/controller/worker.
 Temporarily excludegnode10 pending cause; no permanent fault claim or other-job
 inspection. Old logs/profiles/caches retained, no fullmemory/denserpacking inference.
+
+SCALING-201 **discovery recovery85695 submitted**, [receipt](../experiments/distributed-s18-full-preprocessing/submission-full-03.json),
+pinned5b4a403/known_prefix0. Same approved resources and only remaining95allocated
+hours;89h worker/94h controller. No auto requeue;node10temporarilyexcluded. Native
+checksums/recovery preflight remain. Results pending; no fulls18 success claim.

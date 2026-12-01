@@ -1,0 +1,41 @@
+{
+  "job_id": "85695",
+  "name": "full-03",
+  "submission_revision": "5b4a4034b87712ba49789174c91d6d6b85d8b67f",
+  "recorded_utc": "2026-12-01T16:20:33.815843+00:00",
+  "command": "sbatch --parsable --time=95:00:00 --output=experiments/distributed-s18-full-preprocessing/slurm-%j.log experiments/distributed-s18-full-preprocessing/run.sbatch full-03 --revision 5b4a403 --scheduler-hours 95 --resume-directory /hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/s18 --source-sha256 d1cc45139fffe3ef54ea7f5487f5cbf448d554ea14a066ecf5d9a383c0d178a6 --known-prefix 0",
+  "results": "experiments/distributed-s18-full-preprocessing/runs/full-03",
+  "log": "experiments/distributed-s18-full-preprocessing/slurm-85695.log",
+  "cache": ".cache/liftrs/distributed-s18-full-preprocessing/full-03/",
+  "resources": "8 HPC nodes/16 H200 GPUs/64 CPU cores total;864 GiB requested RAM/node;400 GiB RSS/worker,192 GiB allowance/worker;112 GiB owned GPU/card;2 TiB logical output/2.25 TiB retained/8 GiB scratch;89h worker/94h controller/95h Slurm;exclude gnode03,gnode10;no automatic requeue",
+  "scope": "Fulls18 recovery from completed discovery after gnode10 reboot;root unfinished and rebuilt;s8 cold+matching discovery recovery/native checks precede large GPU work",
+  "admission": "Unchanged approved resources;95wholehours left after16459s total84805attempts;1520GPUhmaximum fits1920.3remaining at inspection",
+  "estimate": "Fullsize remaining runtime unknown;earlier70\u201395hprojection included verbose logging;95h limit is not a completion guarantee",
+  "recovery": {
+    "resume_directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/s18",
+    "source_sha256": "d1cc45139fffe3ef54ea7f5487f5cbf448d554ea14a066ecf5d9a383c0d178a6",
+    "known_prefix": 0
+  },
+  "monitoring": "Receipt-bound local completion notification;no model polling",
+  "source_revision": "5b4a4034b87712ba49789174c91d6d6b85d8b67f",
+  "previous_job": "84805",
+  "note": "Bounded MPI+GPU diagnostics;full archive SHA/order/owner checks before numerical GPU allocation;no automatic cold replay;source pinned5b4a403;no denser packing",
+  "arguments": [
+    "sbatch",
+    "--parsable",
+    "--time=95:00:00",
+    "--output=experiments/distributed-s18-full-preprocessing/slurm-%j.log",
+    "experiments/distributed-s18-full-preprocessing/run.sbatch",
+    "full-03",
+    "--revision",
+    "5b4a403",
+    "--scheduler-hours",
+    "95",
+    "--resume-directory",
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-02/s18",
+    "--source-sha256",
+    "d1cc45139fffe3ef54ea7f5487f5cbf448d554ea14a066ecf5d9a383c0d178a6",
+    "--known-prefix",
+    "0"
+  ]
+}

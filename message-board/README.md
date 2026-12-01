@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-01 16:20 | SCALING-201 | Handoff | [Discovery recovery85695 submitted after node reboot](2026-12-01-1620-codex-scaling-201-handoff.md) |
 | 2026-12-01 16:18 | SCALING-201 | Prepared | [Verified discovery and quieter recovery ready](2026-12-01-1618-codex-scaling-201-prepared.md) |
 | 2026-12-01 16:05 | SCALING-201 | Started | [Node reboot interrupted84805; recover saved discovery](2026-12-01-1605-codex-scaling-201-started.md) |
 | 2026-12-01 15:22 | SCALING-200 | Handoff | [Checkpoint control84805.3 armed; preserve root and quiet logs](2026-12-01-1522-codex-scaling-200-handoff.md) |
