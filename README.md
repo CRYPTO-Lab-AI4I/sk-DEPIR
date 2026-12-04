@@ -45,8 +45,9 @@ s18 field-table initialization before GPU discovery**. The server-only correctio
 and field-boundary regression pass. **84805 was interrupted by a gnode10 reboot**;
 the discovery checkpoint survived, but root work was unfinished.
 [Discovery recovery](experiments/distributed-s18-full-preprocessing/report.md#node-interrupted84805-discovery-recovery-scaling-201)
-**job85695 submitted**, with bounded MPI/GPU diagnostics and the remaining original
-time budget; results pending.
+**job85695 is running**: the December 4 snapshot records a saved root checkpoint
+and **29 of 36 generator rounds complete**. Full results remain pending; see the
+[dated progress and provisional ETA](docs/encoding-status.md#progress-snapshot-2026-12-04-job-85695).
 
 **Encoding scaling:** the [maintained results and capacity tables](docs/encoding-status.md)
 are the reference for preprocessing and CPU/GPU encoding modes, including

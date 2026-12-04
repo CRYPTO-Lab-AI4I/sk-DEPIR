@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-04 10:15 | SCALING-202 | Completed | [Record requested full s18 progress and provisional ETA](2026-12-04-1015-codex-scaling-202-completed.md) |
+| 2026-12-04 10:11 | SCALING-202 | Started | [Requested live status and checkpoint-based finish estimate](2026-12-04-1011-codex-scaling-202-started.md) |
 | 2026-12-01 16:20 | SCALING-201 | Handoff | [Discovery recovery85695 submitted after node reboot](2026-12-01-1620-codex-scaling-201-handoff.md) |
 | 2026-12-01 16:18 | SCALING-201 | Prepared | [Verified discovery and quieter recovery ready](2026-12-01-1618-codex-scaling-201-prepared.md) |
 | 2026-12-01 16:05 | SCALING-201 | Started | [Node reboot interrupted84805; recover saved discovery](2026-12-01-1605-codex-scaling-201-started.md) |

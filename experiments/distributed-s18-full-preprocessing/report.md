@@ -1,6 +1,6 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Discovery recovery85695 submitted; results pending.84805 was interrupted by a node reboot, not a planned stop.**
+SCALING-197. **Recovery85695 running: root checkpoint saved, 29/36 generator rounds complete at the December 4 snapshot; final results pending. 84805 was interrupted by a node reboot, not a planned stop.**
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -425,3 +425,43 @@ Same8nodes/16H200/64cores/host/device/storage limits; **95h scheduler/94h contro
 gnode10 temporarily excluded. No new resource approval needed or inferred.
 Submission is not success. Existing local completion notification registered;
 no agent monitoring after submission. Preserve old caches/profiles/diagnostics.
+
+
+## Progress snapshot 2026-12-04 (SCALING-202)
+
+[Snapshot JSON](progress-2026-12-04.json), [review script](progress_snapshot.py),
+[actual runner](run.py), [submission receipt](submission-full-03.json).
+Producing revision: **5b4a403**. HPC resources remain 16 H200 GPUs / 8 nodes /
+64 CPU cores, 864 GiB requested host RAM per node, 400 GiB RSS guard per worker
+and 112 GiB owned GPU cap per card. No allocation or numerical code was changed.
+
+One user-requested scheduler check at **2026-12-04 11:06 CET** found RUNNING,
+zero restarts, **65 h 39 min 36 s elapsed**. Historical rank-0 events through
+236300 seconds show the root commit at 17.1704 rank-hours and **29 of 36 Newton
+refinement commits**, through prefix 536870912; round 30 was underway.
+The seven latest completed rounds took **99.24–102.98 minutes** (median 99.63).
+No independent payload checksum replay or final success is claimed by this review.
+
+The recent cadence gives about 10.2 hours of remaining generator work; allowing
+growth gives **10–12 hours**. Verification, spectrum construction, publication
+and independent final readback still remain. Allowing several hours for those
+phases gives a provisional **15–20 hours remaining**, or **December 5,
+02:00–07:00 CET**, approximately 81–86 hours total for this allocation.
+Final I/O and late-prefix costs remain uncertain; this is not a conservative
+upper bound. Worker/controller/scheduler limits remain 89/94/95 hours;
+the scheduler deadline is December 5, 16:26:42 CET.
+
+Reproduce the fixed historical-prefix analysis (no scheduler queries or waits):
+
+```sh
+python3 -B experiments/distributed-s18-full-preprocessing/progress_snapshot.py \
+  --cutoff 236300 --allocation-elapsed 236376 \
+  --output experiments/distributed-s18-full-preprocessing/progress-2026-12-04.json
+```
+
+Inputs remain with the live run: `runs/full-03/results.json` and
+`runs/full-03/s18-0.stdout.log`. The script checks that completed refinement
+prefixes are the expected contiguous sequence and records the cadence calculation.
+The log cutoff fixes the analysis boundary even after the job advances. Reading
+saved logs did not instrument or alter the measured job; no ongoing monitoring
+or additional jobs were started.

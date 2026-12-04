@@ -1,0 +1,35 @@
+{
+  "scope": "Provisional live checkpoint/cadence review;no independent payload checksum replay or final success claim",
+  "job_id": "85695",
+  "revision": "5b4a4034b87712ba49789174c91d6d6b85d8b67f",
+  "observed_local": "2026-12-04T11:06:18+01:00",
+  "allocation_elapsed_hours": 65.66,
+  "rank0_cutoff_seconds": 236300.0,
+  "root_checkpoint": true,
+  "root_checkpoint_rank_elapsed_hours": 17.170407643031112,
+  "completed_newton_rounds": 29,
+  "total_newton_rounds": 36,
+  "current_newton_round": 30,
+  "latest_prefix": 536870912,
+  "recent_round_minutes": [
+    99.24224161916645,
+    99.246776216417,
+    99.30854700739971,
+    99.62733395113318,
+    99.73567918045009,
+    100.72725778776658,
+    102.97953306710018
+  ],
+  "recent_median_minutes": 99.62733395113318,
+  "generator_remaining_hours_at_recent_cadence": 10.161787744935815,
+  "planning_remaining_hours": [
+    15,
+    20
+  ],
+  "planning_finish_local": [
+    "2026-12-05T02:06:18+01:00",
+    "2026-12-05T07:06:18+01:00"
+  ],
+  "projection_method": "About10\u201312h generator including growth allowance;verification/spectrum/publication/readback unmeasured,allow several more hours;rounded15\u201320h planning range,not a bound",
+  "uncertainty": "Large-prefix checkpoint costs/final I/O or failures may exceed estimate;preprocessing89h/controller94h/scheduler95h ceilings unchanged"
+}
