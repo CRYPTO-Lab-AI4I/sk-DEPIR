@@ -10,6 +10,34 @@ by default; keep large local caches outside Git and report instrumentation overh
 
 The current development target is **TRL 5**: a usable, validated client and preprocessing library. The [roadmap](ROADMAP.md) gives the ordered tasks and acceptance criteria. Storage is treated as a plain I/O endpoint returning requested records; server-side protocol computation is outside the scope. TRL 6 acceptance is deferred; evaluating encoding-efficiency improvements remains in scope.
 
+## Current scaling checkpoint
+
+**s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
+02:08 CET**. CPU and optional GPU database encoding are validated through **s=17**;
+**s=18 database encoding remains unrun**.
+
+| s=18 preprocessing measurement | Result |
+|---|---|
+| Allocation wall time | **80 h 41 min 43 s** |
+| HPC resources | **16 H200 GPUs across 8 nodes, 64 CPU cores** |
+| Maximum reported host RSS | **129.573 GiB per worker** |
+| Final reusable preprocessing data | **889.446 GiB** |
+| Allocated GPU time | **1291.12 GPU-hours** |
+
+All 36 generator rounds, the final polynomial identity and independent file
+checksum readback passed. This run reused previously completed discovery;
+its timing includes recovery, setup and final readback. RSS is per process,
+not whole-node memory; requested host RAM was 864 GiB per node.
+
+The **[current s=18 summary](docs/encoding-status.md#current-s18-results)** links
+to the [maintained results and capacity tables](docs/encoding-status.md#preprocessing),
+[verified report and evidence](experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203)
+and [retained artifact locations](experiments/distributed-s18-full-preprocessing/report.md#retained-artifacts-and-reproduction).
+Next is s=18 encoding integration; the current resident CPU path projects
+1.68 TiB of principal arrays, so a suitable memory strategy is needed first.
+
+## Implementation and validation history
+
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)
 passed for genuine s4/s6 on four workers sharing two H200s across two HPC nodes,
 including partitioned discovery and hierarchical roots.
@@ -38,17 +66,10 @@ passed through **81744 partial results plus81746 wide validation**;
 [named host-phase admission and eight-worker validation](experiments/distributed-host-admission/report.md) passed **82194**;
 [completed-discovery/root recovery and larger s10 validation](experiments/distributed-discovery-restart/report.md) passed **82199** (all four s10 cold/recovery cases) within the same resource ceilings.
 The [retained s17 ownership audit](experiments/distributed-fullsize-plan/report.md#verified-outcome82200) passed **82200**.
-**[Full s18 preprocessing passed job85695](experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203)**,
-completed December 5 at 02:08 CET: **80 h 41 min 43 s allocation wall time** on
-**16 H200 GPUs across8 HPC nodes /64 CPU cores**, with **129.573 GiB maximum
-reported host RSS per worker**. It recovered completed discovery after84805's
-node interruption, rebuilt roots, completed all36 generator rounds and passed
-the polynomial identity, publication and independent final SHA readback.
-Reusable artifacts total **889.446 GiB** and remain retained with CPU profiles.
-The report distinguishes requested memory, measured RSS, device models and timing
-boundaries. **s18 CPU/GPU database encoding remains unrun**; integrating a suitable
-memory strategy is next. Earlier failed attempts and bounded validation remain
-preserved in the experiment history.
+Full s18 preprocessing subsequently **passed85695**; the
+[current scaling checkpoint](#current-scaling-checkpoint) above summarizes the
+measured result. The linked report preserves earlier failed attempts and bounded
+validation separately.
 
 **Encoding scaling:** the [maintained results and capacity tables](docs/encoding-status.md)
 are the reference for preprocessing and CPU/GPU encoding modes, including

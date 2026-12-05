@@ -15,6 +15,28 @@ unvalidated; projections are not support. “Reasonable” has no agreed numeric
 latency threshold yet; select it using measured setup, encoding, memory, I/O and
 deployment costs before accepting a scaling milestone.
 
+## Current s18 results
+
+**Preprocessing passed85695; all s18 database encoding modes remain unrun.**
+Completed **December 5, 2026 at 02:08 CET**, using recovered discovery from84805.
+
+| Measurement | Verified result |
+|---|---|
+| Allocation wall time | **80 h 41 min 43 s**, including setup, recovery and final checksum readback |
+| HPC allocation | **16 H200 GPUs / 8 nodes / 64 CPU cores**; 864 GiB requested host RAM/node |
+| Host memory | **129.573 GiB maximum reported RSS per worker**; whole-node/page-cache peak unmeasured |
+| Final reusable preprocessing data | **889.446 GiB**; distinct from encoded database output |
+| Allocated GPU time | **1291.12 GPU-hours**; earlier failed allocations are additional |
+| Validation | All 36 generator rounds, final polynomial identity, publication and independent full-file SHA-256 readback passed |
+
+[Preprocessing results table](#preprocessing),
+[verified report and saved evidence](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203),
+[artifact paths and reproduction](../experiments/distributed-s18-full-preprocessing/report.md#retained-artifacts-and-reproduction),
+[next encoding work](encoding-scaling.md#full-s18-preprocessing-passed-encoding-readiness-next-scaling-203).
+The resident CPU encoding path projects **1718.170 GiB principal arrays** plus
+runtime/headroom; integrating a suitable wide memory strategy is next. This
+preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
+
 ## Current distributed preprocessing step
 
 The distributed algorithms and assembled cold workflow pass genuine small-case
