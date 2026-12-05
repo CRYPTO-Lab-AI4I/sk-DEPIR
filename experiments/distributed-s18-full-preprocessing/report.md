@@ -1,6 +1,9 @@
 # First full distributed s18 preprocessing trial
 
-SCALING-197. **Recovery85695 running: root checkpoint saved, 29/36 generator rounds complete at the December 4 snapshot; final results pending. 84805 was interrupted by a node reboot, not a planned stop.**
+SCALING-197; completed review SCALING-203. **Full s18 preprocessing passed job
+85695, completing December 5 at 02:08 CET.** This recovery reused completed
+discovery from node-interrupted 84805, rebuilt roots and completed generation,
+verification and publication. See [verified results](#verified-full-s18-result85695-scaling-203).
 [Budget](budget.json), [runner](run.py), [Slurm entry](run.sbatch),
 [each-node preflight](node.sh), [no-GPU checks](test_plan.py), [check result](checks.json).
 This runs the existing shared server command, not another arithmetic implementation.
@@ -465,3 +468,112 @@ prefixes are the expected contiguous sequence and records the cadence calculatio
 The log cutoff fixes the analysis boundary even after the job advances. Reading
 saved logs did not instrument or alter the measured job; no ongoing monitoring
 or additional jobs were started.
+
+
+## Verified full s18 result85695 (SCALING-203)
+
+**Passed**, producing revision **5b4a4034b87712ba49789174c91d6d6b85d8b67f**.
+[Immutable receipt](submission-full-03.json), [actual runner](run.py),
+[Slurm launcher](run.sbatch), [saved results](runs/full-03/results.json),
+[review script](review_full03.py), [review results](runs/full-03/analysis.json),
+[Slurm accounting](runs/full-03/accounting.txt),
+[publication and payload SHA-256 values](runs/full-03/publication.json),
+[raw log/profile index](runs/full-03/raw-evidence.json).
+
+The allocation ran from **December 1, 17:26:42 to December 5, 02:08:25 CET**,
+with COMPLETED/0:0 accounting and no replay. Environment: HPC, **16 H200 GPUs
+across 8 nodes, 64 allocated CPU cores**, 864 GiB requested host RAM per node,
+400 GiB RSS guard per worker and 112 GiB owned-device cap per card. GCC 14.2,
+OpenMPI 4.1.8, CUDA 12.9.1 and Go 1.27.3 were used. Allocated GPU time is
+**1291.12 GPU-hours** (16 cards times allocation wall time), not utilization.
+Earlier failed allocations are additional and remain separately documented.
+
+| Measurement | Measured result and boundary |
+|---|---|
+| Allocation wall time | **80 h 41 min 43 s**; builds, preflight, recovery, numerical work and final readback included; queue wait excluded |
+| Controller wall time | 80 h 41 min 42.241 s |
+| Full s18 command | 80 h 7 min 0.084 s; recovery/checks, roots, generator, identity, spectrum and publication included; final independent readback excluded |
+| Root checkpoint | 17 h 10 min 13.468 s from rank-0 command start, including recovered-source verification and preparation |
+| All 36 generator rounds | 59 h 24 min 48.094 s after the root checkpoint |
+| Final identity, spectrum and publication | 3 h 31 min 44.005 s after the last generator commit |
+| Independent final payload SHA readback | 33 min 18.965 s |
+| Maximum reported host RSS | **129.573 GiB per worker**; rank 0; scheduler step MaxRSS agrees at rounded precision |
+| Host allocation / device policy | 864 GiB requested RAM/node; 112 GiB owned GPU cap/card. These are limits, not measured peaks |
+| Final reusable payloads | **889.446 GiB total**; see individual files below |
+
+This was a **completed-discovery recovery**, not a fresh cold preprocessing
+measurement. The runner verified the retained support archive before GPU work;
+root construction was restarted from scratch, then all 36 refinement commits,
+the polynomial identity, resident final spectrum and canonical publication passed.
+Small actual-topology s8 cold and matched discovery recovery also passed, with
+canonical files matching the independent reference. All 16 full s18 CPU profiles
+are nonempty. The review reconciles 969 pinned source inputs, all-worker result,
+checkpoint and proof-summary events, publication metadata and saved verification
+completion. The runner performed a separate streaming SHA-256 readback of every
+final payload; the review does not repeat that approximately 889 GiB read.
+
+Per-worker RSS is a process high-water measurement. The sum of individual worker
+peaks (972.406 GiB) is **not a simultaneous aggregate or whole-node peak**. Driver,
+page-cache and controller memory are not included. GPU arrays model 96 GiB/card;
+actual device high-water usage was not independently sampled. This result proves
+the admitted eight-node layout worked, not that denser packing is already validated.
+Profiling, progress logging, checks and persistence were enabled; this is not an
+unprofiled latency baseline or a claim of production PIR security.
+
+### Retained artifacts and reproduction
+
+Reusable artifacts are retained under:
+
+```text
+/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/
+```
+
+| File | Size | Purpose |
+|---|---|---|
+| `s18-code.bin` | 572.723 GiB | Canonical immutable coefficients and extension-field spectrum for subsequent encoders |
+| `s18-generator.bin` | 195.277 GiB | Generator coefficients |
+| `s18-archive.raw` | 121.446 GiB | Verified support archive |
+
+These are **preprocessing data, not an encoded plaintext database**. Packed s18
+database output would occupy 144 GiB. Source-bound root/Newton commits and shards,
+small reference cases, build products and profiles remain retained. The complete
+full-03 cache occupied approximately 1522.905 GiB logical bytes at review; that
+inventory is distinct from final payload size and physical storage allocation.
+Closed raw logs/profiles remain at their original HPC paths listed with lengths
+and SHA-256 in `raw-evidence.json`; they are excluded from Git, not deleted.
+Small results, manifests, accounting and analysis are committed.
+
+Review (about 3 seconds on HPC; reads logs, source and small reference payloads,
+not full s18 payloads; makes no scheduler calls):
+
+```sh
+python3 -B experiments/distributed-s18-full-preprocessing/review_full03.py
+```
+
+For regeneration use the exact source pin and submission command in the immutable
+receipt with a **fresh output name and explicit resource admission**. The stored
+command depends on the retained full-02 discovery source, whose binding is in the
+receipt; it is a recovery command, not a cold-run recipe.
+
+### Next: s18 encoding readiness
+
+The primary preprocessing table now records a full pass. **All s18 database
+encoding modes remain unrun.** The existing full encoding harness explicitly
+checks s17 and its old manifest; increasing a flag cannot make it a safe s18 run.
+[Wide CPU workspace](../../encoding/liftrs-shared/scaling_wide_cpp.go) and
+[native arena](../../encoding/liftrs-cpp/wide_online.hpp) formulas project
+**1718.170 GiB principal resident CPU arrays**: 572.723 GiB immutable code,
+1084.723 GiB workspace (including output backing), and 60.723 GiB input. Metadata,
+runtime and headroom are extra. Streaming only the immutable code would still
+leave **1145.446 GiB** principal arrays. Existing compact/disk client modes use
+the narrower s≤16 implementation, and GPU client encoding uses node-local
+multi-GPU execution rather than the distributed preprocessing executor.
+
+Next implementation work is to select and integrate a lower-memory wide CPU
+schedule and a corresponding GPU route against the same published code. First
+reuse the storage/scheduling components already validated at smaller sizes and
+prepare a source-derived live-buffer/transfer/I/O inventory. Present any material
+memory/time trade-off before adopting it; preserve resident defaults and explicit
+CPU/GPU selection. A bounded canonical comparison must precede a new full s18
+encoding allocation. No new job or resource increase follows automatically from
+this preprocessing result. Full encoding runtime remains unknown.

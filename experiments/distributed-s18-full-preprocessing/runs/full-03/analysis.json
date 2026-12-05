@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "job_id": "85695",
+  "revision": "5b4a4034b87712ba49789174c91d6d6b85d8b67f",
+  "source_files_verified": 969,
+  "workers": [
+    {
+      "rank": 0,
+      "peak_RSS_GiB": 129.57282638549805,
+      "seconds": 288405.566705961,
+      "profile_bytes": 7981208
+    },
+    {
+      "rank": 1,
+      "peak_RSS_GiB": 69.24748992919922,
+      "seconds": 288405.504767949,
+      "profile_bytes": 7389130
+    },
+    {
+      "rank": 2,
+      "peak_RSS_GiB": 69.57386779785156,
+      "seconds": 288405.444833197,
+      "profile_bytes": 6767079
+    },
+    {
+      "rank": 3,
+      "peak_RSS_GiB": 66.33670425415039,
+      "seconds": 288405.397333288,
+      "profile_bytes": 6746279
+    },
+    {
+      "rank": 4,
+      "peak_RSS_GiB": 53.5360221862793,
+      "seconds": 288405.354643061,
+      "profile_bytes": 6422904
+    },
+    {
+      "rank": 5,
+      "peak_RSS_GiB": 52.03025436401367,
+      "seconds": 288405.314712228,
+      "profile_bytes": 5655815
+    },
+    {
+      "rank": 6,
+      "peak_RSS_GiB": 52.148983001708984,
+      "seconds": 288405.271661385,
+      "profile_bytes": 5997787
+    },
+    {
+      "rank": 7,
+      "peak_RSS_GiB": 53.1006965637207,
+      "seconds": 288405.244485392,
+      "profile_bytes": 5569185
+    },
+    {
+      "rank": 8,
+      "peak_RSS_GiB": 53.18525695800781,
+      "seconds": 288405.218343047,
+      "profile_bytes": 6921076
+    },
+    {
+      "rank": 9,
+      "peak_RSS_GiB": 53.28622055053711,
+      "seconds": 288405.197354643,
+      "profile_bytes": 5379323
+    },
+    {
+      "rank": 10,
+      "peak_RSS_GiB": 52.540042877197266,
+      "seconds": 288405.181977269,
+      "profile_bytes": 5429553
+    },
+    {
+      "rank": 11,
+      "peak_RSS_GiB": 68.92596435546875,
+      "seconds": 288405.167566432,
+      "profile_bytes": 4933749
+    },
+    {
+      "rank": 12,
+      "peak_RSS_GiB": 39.784515380859375,
+      "seconds": 288405.154049669,
+      "profile_bytes": 5924979
+    },
+    {
+      "rank": 13,
+      "peak_RSS_GiB": 52.98286056518555,
+      "seconds": 288405.153895275,
+      "profile_bytes": 5102816
+    },
+    {
+      "rank": 14,
+      "peak_RSS_GiB": 53.41181564331055,
+      "seconds": 288405.157472825,
+      "profile_bytes": 5011381
+    },
+    {
+      "rank": 15,
+      "peak_RSS_GiB": 52.74294662475586,
+      "seconds": 288405.157473392,
+      "profile_bytes": 4344973
+    }
+  ],
+  "controller_seconds": 290502.2407811843,
+  "full_s18_command_seconds": 288420.0843685735,
+  "allocation_seconds": 290503,
+  "allocated_GPU_hours": 1291.1244444444444,
+  "scheduler_end_local": "2026-12-05T02:08:25",
+  "root_checkpoint_rank_seconds": 61813.467514912,
+  "newton_36_rounds_seconds": 213888.09422767,
+  "final_identity_spectrum_publication_seconds": 12704.004963379004,
+  "final_payload_readback_seconds": 1998.964782461524,
+  "maximum_logged_RSS_GiB": 129.57282638549805,
+  "sum_worker_individual_peak_RSS_GiB": 972.4064674377441,
+  "final_payload_GiB": 889.4464165428653,
+  "publication": {
+    "version": 1,
+    "header": {
+      "Spec": {
+        "FieldDegree": 18,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 3,
+      "CountBytes": 8,
+      "ExtensionBytes": 8,
+      "K": 16300262095,
+      "N": 68719476736,
+      "Polynomial": 262273,
+      "Delta": 2048,
+      "Omega": 262144,
+      "POffset": 53,
+      "SpectrumOffset": 65201048437,
+      "Bytes": 614956862325
+    },
+    "identity_verified": true,
+    "samples": 2,
+    "support_format": "uint64-exponents-le",
+    "files": [
+      {
+        "name": "s18-code.bin",
+        "bytes": 614956862325,
+        "sha256": "9cbaa7158f2d74e054d67cc3f84969154cf30ca66af47e12d6651edd6f9358ff"
+      },
+      {
+        "name": "s18-generator.bin",
+        "bytes": 209676858564,
+        "sha256": "45ca1d9fda88960d0151d6e62e3a6c4bd0c53eea2ffbb4377e88996e23726de6"
+      },
+      {
+        "name": "s18-archive.raw",
+        "bytes": 130402096760,
+        "sha256": "3b7d1280bd96f2eacae7ac8e802e24397fbd3f57bab105c64d8d2e508f22d590"
+      }
+    ]
+  },
+  "encoding_readiness": {
+    "resident_code_GiB": 572.7232082486153,
+    "wide_CPU_workspace_GiB": 1084.72320824489,
+    "message_GiB": 60.723208244889975,
+    "resident_CPU_principal_arrays_GiB": 1718.1696247383952,
+    "packed_output_GiB": 144.0,
+    "status": "No full s18 encoding run. Existing full runner is s17-specific; lower-memory wide CPU or multi-node GPU client encoding needs implementation/integration and admission.",
+    "sources": [
+      "encoding/liftrs-cpp/wide_online.hpp",
+      "encoding/liftrs-shared/scaling_wide_cpp.go",
+      "experiments/s17-full-encoding/probe.go.txt",
+      "experiments/s17-full-encoding/run.py"
+    ]
+  },
+  "scope": "Recovered completed discovery; root rebuilt, all36 Newton rounds, identity/spectrum/publication and job-side independent SHA readback passed. No repeated cold discovery or full encoding.",
+  "limitations": "RSS is per-process high-water evidence, not whole-node/cgroup peak; sum of peaks is not simultaneous. GPU peak not independently sampled. Final large payloads not rehashed during review."
+}

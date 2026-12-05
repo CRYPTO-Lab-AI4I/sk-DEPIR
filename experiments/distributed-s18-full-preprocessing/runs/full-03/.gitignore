@@ -1,0 +1,4 @@
+# Large raw evidence is retained locally; raw-evidence.json records paths and checksums.
+*.log
+*.pprof
+progress.jsonl

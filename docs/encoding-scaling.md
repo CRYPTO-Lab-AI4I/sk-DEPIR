@@ -9,6 +9,12 @@ validated through s17 on resident CPU reuse and four-H200 resident GPU reuse,
 with complete canonical/packed hash agreement (76645/76706). Other wider modes remain unvalidated. Numerical
 latency targets and larger experiment budgets still require agreement.
 
+**Current checkpoint (2026-12-05): full s18 preprocessing passed85695** on
+16 H200s across8 HPC nodes. Recovered-discovery allocation wall time was
+80 h41 min43 s, maximum reported RSS129.573 GiB/worker; final payloads889.446 GiB.
+[Verified result](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
+All s18 database encoding modes remain unrun; see the current next step below.
+
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
 it has no local-hardware or CPU-only fallback requirement. CPU/GPU/language
@@ -4117,3 +4123,40 @@ SCALING-201 **discovery recovery85695 submitted**, [receipt](../experiments/dist
 pinned5b4a403/known_prefix0. Same approved resources and only remaining95allocated
 hours;89h worker/94h controller. No auto requeue;node10temporarilyexcluded. Native
 checksums/recovery preflight remain. Results pending; no fulls18 success claim.
+
+
+## Full s18 preprocessing passed; encoding readiness next (SCALING-203)
+
+[Verified result, scripts and exact evidence](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
+85695 completed on December5 at02:08 CET, after80 h41 min43 s allocation wall time
+(1291.12 allocated H200 GPU-hours). Completed discovery from84805 was recovered;
+root construction, all36 Newton rounds, final identity, resident spectrum,
+publication and independent full payload SHA readback passed. This is not a new
+cold discovery measurement. Requested host RAM864 GiB/node, reported peak worker
+RSS129.573 GiB, owned GPU cap112 GiB/card; these measures are distinct. All16 CPU
+profiles, code, generator, support and source-bound checkpoints remain retained.
+
+The primary preprocessing table now records this pass; all s18 encoding-mode
+cells remain unrun. The first encoding readiness audit is complete: the existing
+runner is s17-specific; resident wide CPU arrays project1718.170 GiB plus runtime;
+streaming only code still leaves1145.446 GiB; GPU client execution is node-local.
+Source-supported arithmetic alone does not establish a runnable full encoding.
+
+Next steps:
+
+1. Prepare one shared code-artifact input and a source-derived lifetime inventory
+   for wide CPU and GPU encoding using the saved s18 code. Reuse existing memory
+   strategies and arithmetic; keep backend choice explicit and parameter-independent.
+2. Compare lower-memory wide CPU composition and a GPU route that fits available
+   cards/nodes. Present host/device savings, additional compute, transfers/I/O,
+   retained storage and latency before adopting a material trade-off. Keep faster
+   resident defaults when they fit; any slower mode remains an explicit option.
+3. Integrate the selected schedule without duplicating core arithmetic. Check
+   canonical output against existing independent references on bounded cases,
+   then admit and submit a full s18 encoding run with profiling, progress logs,
+   guarded resources and enough time/storage headroom. New resource budgets
+   require agreement; preprocessing approval does not grant them automatically.
+
+No new allocation was submitted during completion review. TRL5 and PIR protocol
+acceptance are unchanged. Historical sections above describe their dated scope;
+the maintained result/capacity tables and this checkpoint give current status.

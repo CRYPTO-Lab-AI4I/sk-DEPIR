@@ -38,16 +38,17 @@ passed through **81744 partial results plus81746 wide validation**;
 [named host-phase admission and eight-worker validation](experiments/distributed-host-admission/report.md) passed **82194**;
 [completed-discovery/root recovery and larger s10 validation](experiments/distributed-discovery-restart/report.md) passed **82199** (all four s10 cold/recovery cases) within the same resource ceilings.
 The [retained s17 ownership audit](experiments/distributed-fullsize-plan/report.md#verified-outcome82200) passed **82200**.
-A [full s18 trial](experiments/distributed-s18-full-preprocessing/report.md) is prepared
-for16 H200s across8 HPC nodes with explicit host/storage headroom. Resources were
-approved on2026-12-01. **Job84718 passed the16-worker s8 preflight, then failed at
-s18 field-table initialization before GPU discovery**. The server-only correction
-and field-boundary regression pass. **84805 was interrupted by a gnode10 reboot**;
-the discovery checkpoint survived, but root work was unfinished.
-[Discovery recovery](experiments/distributed-s18-full-preprocessing/report.md#node-interrupted84805-discovery-recovery-scaling-201)
-**job85695 is running**: the December 4 snapshot records a saved root checkpoint
-and **29 of 36 generator rounds complete**. Full results remain pending; see the
-[dated progress and provisional ETA](docs/encoding-status.md#progress-snapshot-2026-12-04-job-85695).
+**[Full s18 preprocessing passed job85695](experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203)**,
+completed December 5 at 02:08 CET: **80 h 41 min 43 s allocation wall time** on
+**16 H200 GPUs across8 HPC nodes /64 CPU cores**, with **129.573 GiB maximum
+reported host RSS per worker**. It recovered completed discovery after84805's
+node interruption, rebuilt roots, completed all36 generator rounds and passed
+the polynomial identity, publication and independent final SHA readback.
+Reusable artifacts total **889.446 GiB** and remain retained with CPU profiles.
+The report distinguishes requested memory, measured RSS, device models and timing
+boundaries. **s18 CPU/GPU database encoding remains unrun**; integrating a suitable
+memory strategy is next. Earlier failed attempts and bounded validation remain
+preserved in the experiment history.
 
 **Encoding scaling:** the [maintained results and capacity tables](docs/encoding-status.md)
 are the reference for preprocessing and CPU/GPU encoding modes, including

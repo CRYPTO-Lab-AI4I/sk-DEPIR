@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-05 09:29 | SCALING-203 | Completed | [Full s18 preprocessing passed; encoding readiness recorded](2026-12-05-0929-codex-scaling-203-completed.md) |
+| 2026-12-05 09:22 | SCALING-203 | Started | [Verify completed full s18 preprocessing](2026-12-05-0922-codex-scaling-203-started.md) |
 | 2026-12-04 10:15 | SCALING-202 | Completed | [Record requested full s18 progress and provisional ETA](2026-12-04-1015-codex-scaling-202-completed.md) |
 | 2026-12-04 10:11 | SCALING-202 | Started | [Requested live status and checkpoint-based finish estimate](2026-12-04-1011-codex-scaling-202-started.md) |
 | 2026-12-01 16:20 | SCALING-201 | Handoff | [Discovery recovery85695 submitted after node reboot](2026-12-01-1620-codex-scaling-201-handoff.md) |

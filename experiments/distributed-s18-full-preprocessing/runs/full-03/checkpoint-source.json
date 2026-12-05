@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "header": {
+    "Spec": {
+      "FieldDegree": 18,
+      "Dimension": 2,
+      "CurveDegree": 5
+    },
+    "Version": 3,
+    "CountBytes": 8,
+    "ExtensionBytes": 8,
+    "K": 16300262095,
+    "N": 68719476736,
+    "Polynomial": 262273,
+    "Delta": 2048,
+    "Omega": 262144,
+    "POffset": 53,
+    "SpectrumOffset": 65201048437,
+    "Bytes": 614956862325
+  },
+  "Ranks": 16,
+  "Samples": 2,
+  "SupportFormat": "uint64-exponents-le",
+  "SupportSHA": "3b7d1280bd96f2eacae7ac8e802e24397fbd3f57bab105c64d8d2e508f22d590",
+  "SupportBytes": 130402096760
+}

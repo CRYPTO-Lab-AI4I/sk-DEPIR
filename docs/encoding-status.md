@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-01; full s17 encoding source `ed0c026`.
+Updated 2026-12-05; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -24,22 +24,27 @@ reload **82101 passed**. Canonical field18 FFT/products also pass at bounded siz
 these are not full s18 runs.
 
 **Assembled arithmetic resume82102, actual command82181, eight-worker82194 and
-all four representative s10 cold/recovery cases82199 passed. Current focus:
+all four representative s10 cold/recovery cases82199 passed. Completed checkpoint:
 [first full s18 trial](../experiments/distributed-s18-full-preprocessing/report.md)
 (SCALING-198; resources approved2026-12-01). Retained s17 ownership82200 passed: largest16-worker list is1.992
 times the average. The approved layout is16H200s across8nodes, two workers/node.**
-Full s18 preprocessing **attempt84718 failed before GPU discovery; 84805 interrupted by node failure; recovery85695 running; root checkpoint saved and 29/36 generator rounds complete at the 2026-12-04 snapshot; final results pending**, with no fullsize
-result yet. Full runtime and peak memory remain unmeasured.
+**Full s18 preprocessing passed job 85695**, completed December 5 at 02:08 CET:
+**80 h 41 min 43 s allocation wall time**, **129.573 GiB maximum reported host RSS
+per worker**, on **16 H200 GPUs / 8 HPC nodes / 64 CPU cores**. It recovered
+completed discovery from 84805, rebuilt roots, and passed all 36 generator rounds,
+identity verification, publication and independent payload SHA readback.
+[Verified result and measurement boundaries](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
+**s18 CPU/GPU database encoding remains unrun.**
 The measurements below distinguish small-case integration from fullsize projections
 and the separate full s17 preprocessing/encoding results.
 
 | Step | Status |
 |---|---|
-| 1. Distributed products and FFTs | **Bounded resident products passed78399**:24 normal +24 sanitized rank/product outputs; host reference also passed.<br>Resident storage78392, vectors78394 and complete FFT78396 passed.<br>**Matched comparison78432 passed** (96 normal +8 small sanitized outputs).<br>**GPU-local Taylor passed78460**, now faster in matched small products.<br>**Larger structured products passed78469** through262144 values; resident3.16× faster at largest size.<br>**Local GPU roots + distributed final merge passed78508**, through65532 roots.<br>**Bounded operand ownership routing passed78662** (all5 arms,10 rank outputs).<br>**Integrated genuine s4/s6 pilot passed78898**: repeated sharded root/Newton/identity/spectrum and canonical artifacts.<br>**Canonical s18 bounded FFT/products passed78917**, with clean small CUDA memchecks. **Four-worker canonical s18 FFT/products passed79239 on two GPUs**,with clean small sanitizers. [Hierarchical sharded root execution passed79376](../experiments/distributed-root-hierarchy/report.md), including unequal child domains and clean small CUDA checks. Fullsize scaling remains pending. |
-| 2. Distributed discovery | Local monomial/grid/union ownership and direct orbit routing passed78909 for genuine s4/s6. Four-worker genuine discovery-to-hierarchy passed79541. Coordinator entropy source remains; streamed support/retained-reference cold and fresh-process resume passed79213; full coordinator support/oracle arrays removed in the explicit pilot mode. No fullsize result. |
-| 3. Generator construction and verification | Sharded Newton/identity/spectrum integration passed78898 for genuine s4/s6. Four-worker complete genuine cold/restart passed79983;fullsize integration remains. |
-| 4. Coordinated checkpoints and publication | Completed-prefix commit/reload and byte-identical canonical artifacts passed78898; partitioned discovery passed78909. **Fresh-process prefix8 restart and bounded streamed publication passed78915** for genuine s4/s6, with identical canonical code/generator output. Four-worker complete cold/restart passed79983. **Optional compact prefix checkpoint cold/restart passed81190**, with exact stored lengths/hashes and identical final artifacts. **Optional GPU-backed spectrum publication passed81365**,including matched resident output and bounded wide/high-bit checks. **Assembled final commit82100 and source-bound durable prefixes/file reload82101 passed**; assembled arithmetic resume82102 passed. Fullsize/node-failure recovery remains. |
-| 5. Complete scaling validation | Assembled genuine s4/s6 normal pipeline and s4 sanitizer passed78898. [Canonical s18 bounded FFT/products passed78917](../experiments/s18-field-admission/report.md). Complete four-worker cold/restart passed79983. **Larger genuine s8/curve5 cold/restart passed81286**,two nodes/two H200s;11.147s cold/8.003s restart. Fulls18 remains unrun. |
+| 1. Distributed products and FFTs | **Bounded resident products passed78399**:24 normal +24 sanitized rank/product outputs; host reference also passed.<br>Resident storage78392, vectors78394 and complete FFT78396 passed.<br>**Matched comparison78432 passed** (96 normal +8 small sanitized outputs).<br>**GPU-local Taylor passed78460**, now faster in matched small products.<br>**Larger structured products passed78469** through262144 values; resident3.16× faster at largest size.<br>**Local GPU roots + distributed final merge passed78508**, through65532 roots.<br>**Bounded operand ownership routing passed78662** (all5 arms,10 rank outputs).<br>**Integrated genuine s4/s6 pilot passed78898**: repeated sharded root/Newton/identity/spectrum and canonical artifacts.<br>**Canonical s18 bounded FFT/products passed78917**, with clean small CUDA memchecks. **Four-worker canonical s18 FFT/products passed79239 on two GPUs**,with clean small sanitizers. [Hierarchical sharded root execution passed79376](../experiments/distributed-root-hierarchy/report.md), including unequal child domains and clean small CUDA checks. **Full s18 products/FFTs completed in passed85695.** |
+| 2. Distributed discovery | Local monomial/grid/union ownership and direct orbit routing passed78909 for genuine s4/s6. Four-worker genuine discovery-to-hierarchy passed79541. Coordinator entropy source remains; streamed support/retained-reference cold and fresh-process resume passed79213; full coordinator support/oracle arrays removed in the explicit pilot mode. **Full s18 discovery checkpoint produced84805 and verified/reused85695; final pipeline passed85695.** |
+| 3. Generator construction and verification | Sharded Newton/identity/spectrum integration passed78898 for genuine s4/s6. Four-worker complete genuine cold/restart passed79983;**Full s18 generator/identity/spectrum passed85695.** |
+| 4. Coordinated checkpoints and publication | Completed-prefix commit/reload and byte-identical canonical artifacts passed78898; partitioned discovery passed78909. **Fresh-process prefix8 restart and bounded streamed publication passed78915** for genuine s4/s6, with identical canonical code/generator output. Four-worker complete cold/restart passed79983. **Optional compact prefix checkpoint cold/restart passed81190**, with exact stored lengths/hashes and identical final artifacts. **Optional GPU-backed spectrum publication passed81365**,including matched resident output and bounded wide/high-bit checks. **Assembled final commit82100 and source-bound durable prefixes/file reload82101 passed**; assembled arithmetic resume82102 passed. **Full s18 recovery from the node-interrupted discovery checkpoint, all generator commits and final publication passed85695. Full-size arithmetic-checkpoint restart was not exercised.** |
+| 5. Complete scaling validation | Assembled genuine s4/s6 normal pipeline and s4 sanitizer passed78898. [Canonical s18 bounded FFT/products passed78917](../experiments/s18-field-admission/report.md). Complete four-worker cold/restart passed79983. **Larger genuine s8/curve5 cold/restart passed81286**,two nodes/two H200s;11.147s cold/8.003s restart. **Full s18 preprocessing passed85695; database encoding remains unrun.** |
 
 [FFT evidence](../experiments/distributed-gpu-fft/report.md): controller runtime
 **2 min15.343s**, normal suite **1.971s**, sanitizer suite **3.726s**. Logged host
@@ -312,7 +317,7 @@ excludes device allocations unless stated.
 | 15 | Laptop measured | Peak host process RSS: 20.55 GiB | 3 h 16 min 7 s† | Measured on laptop |
 | 16 | HPC measured | Peak host process RSS: 72.575 GiB | GPU: 2 h 20 min 15.469 s | Measured on HPC |
 | 17 | **HPC measured; passed75832**<br>K:3876566203; support from75819 | **Peak sampled host RSS:348.393GiB**<br>Device peak:not sampled; product arrays384GiB aggregate (model)<br>Final device owned:256.009GiB observed | **Construction/identity/spectrum:9h16min46s**, includes root checkpoints<br>Verified resumed worker:9h58min38s<br>Earlier discovery:21min38s | **Demonstrated on HPC:4H200,32 active CPU workers, one node**<br>Canonical preprocessing:235.324GiB<br>[Full evidence/boundaries](../experiments/gpu-s17-full-preprocessing/report.md#completed-full-preprocessing-scaling-088) |
-| 18 | **Full preprocessing: attempt84718 failed before GPU discovery; 84805 interrupted by node failure; recovery85695 running; root checkpoint saved and 29/36 generator rounds complete at the 2026-12-04 snapshot; final results pending**<br>Exact dimension measured76647:K16,300,262,095<br>Actual16-worker/eight-node s8 preflight passed84718; s18 stopped after enumeration (lookup-table bug), 84805 completed discovery but lost unfinished root work to node failure; retained s17 ownership82200 passed<br>[Full trial resources/modes](../experiments/distributed-s18-full-preprocessing/report.md) | **Projected named host maximum:176.516 GiB/worker**<br>Additional runtime/native/GC allowance:192 GiB/worker<br>Requested RSS guard:400 GiB/worker<br>Requested requested RAM:864 GiB/node across8nodes<br>Measured partial-run peak RSS:69.856 GiB/worker (84805); full peak RSS:unmeasured | Node-interrupted controller:4h34min19s; no full runtime yet; recovery95-hour scheduler cap is a limit<br>Count-only GPU sum:37.4 milliseconds, excludes setup | **Requested16H200s across8 HPC nodes**,2workers/cards per node<br>Principal device arrays:96 GiB/card;112 GiB owned cap/card<br>Resident spectrum retained; streamed discovery explicitly selected because resident archive inventory exceeds admitted host policy<br>Resources approved2026-12-01; no fullsize feasibility claim |
+| 18 | **HPC full preprocessing: PASSED85695**<br>Completed-discovery recovery from84805; rebuilt roots, 36 generator rounds, identity and final SHA readback passed<br>K:16,300,262,095<br>[Verified results](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203) | **Measured maximum reported RSS:129.573 GiB/worker**<br>Requested RAM:864 GiB/node across8nodes<br>RSS guard:400 GiB/worker<br>Whole-node/page-cache peak:unmeasured | **Allocation wall time:80 h41 min43 s**<br>Includes setup, recovered-source verification, roots, generator, publication and independent readback; excludes fresh discovery and queue wait<br>Allocated GPU time:1291.12 GPU-hours | **Feasible and run:16H200s across8 HPC nodes**,64CPU cores<br>GPU principal arrays:96 GiB/card modeled; owned cap:112 GiB/card; measured device peak:unknown<br>Resident spectrum; explicit streamed discovery<br>Final reusable payloads:889.446 GiB; denser packing unvalidated |
 | 19 | Not run | Peak RAM: unknown | unknown | Implementation/admission pending |
 | 20 | Not run | Peak RAM: unknown | unknown | Implementation/admission pending |
 
@@ -443,14 +448,15 @@ Sources: [original s10](../experiments/cuda-encoding/report.md),
 ## Preprocessing GPU capacity projections
 
 Array counts below are **models excluding device/runtime headroom**. The s17
-four-card run is now demonstrated; s≥18 is not run. Three resident extension-field
-arrays are modeled; cross-node execution is not implemented. Streaming/external
-memory may change requirements. s≥18 runtime/peak host memory remains unknown.
+four-card run is demonstrated. **s18 distributed preprocessing passed85695 on
+16 H200s across8 HPC nodes.** Three resident extension-field arrays are modeled;
+cross-node execution is implemented for preprocessing. s19–20 remain projections.
+Device peaks and alternative layouts require separate measurements.
 
 | s | Aggregate device arrays | GPU capacity floor | Host/machine feasibility |
 |---|---|---|---|
 | 17 |384GiB modeled arrays |3 arithmetic floor;4 implemented |**HPC passed on4H200, one node**; sampled host peak348.393GiB; device metadata/headroom extra |
-| 18 |1536GiB modeled arrays |11physical floor;14at112GiB cap;16power-of-two |At least4nodes for16cards; final host arrays889.446GiB, distributed host/transport unimplemented; peak unknown |
+| 18 |1536 GiB modeled arrays,96 GiB/card at16workers |11 physical floor;14 at112 GiB cap;16 implemented |**HPC passed85695:16 H200s across8nodes**;80 h41 min43 s recovered-discovery allocation;129.573 GiB maximum RSS/worker;864 GiB requested RAM/node; denser packing not validated |
 | 19 | ~6144 GiB | 44 | At least 11 four-GPU nodes; host distribution and peak unknown |
 | 20 | ~24576 GiB | 176 | Exceeds configured68-GPU inventory; needs a different layout or more hardware |
 
@@ -486,7 +492,7 @@ needs together, and explain changed assumptions. Keep s19–20 visible even when
 projections look unfavorable. The scaling plan records implementation steps;
 this reference records current evidence and capacity.
 
-Next work is the [s18 preprocessing memory prototypes](#s18-lower-memory-preprocessing-work).
+Next work is [s18 database encoding readiness](../experiments/distributed-s18-full-preprocessing/report.md#next-s18-encoding-readiness), using the newly verified preprocessing artifacts. The preprocessing prototypes below retain their historical scope.
 Full s17 preprocessing, resident CPU and four-H200 GPU encoding have passed;
 wider arithmetic is validated for those completed paths. Present memory–time/I/O trade-offs before adopting them;
 retain the fastest validated mode by default when it fits agreed budgets. Slower
@@ -507,6 +513,11 @@ these are interface counts, not measured physical disk traffic. This slower
 memory mode remains explicit; it changes no default or full s17 admission.
 
 ## s18 lower-memory preprocessing work
+
+**Historical implementation and experiment notes:** the following sections retain
+the scope and limitations at each dated checkpoint. Earlier statements that full
+s18 was unrun are superseded by **passed85695** in the current overview and
+preprocessing table above. They do not change the unrun s18 database-encoding cells.
 
 The [concrete plan](encoding-scaling.md#s18-preprocessing-memory-design-and-comparison-scaling-096)
 now starts with host lifetimes and a bounded streamed-spectrum prototype, then
@@ -1575,7 +1586,7 @@ and larger parameter/topology/whole-job admission remain. Same HPC allocation:
 | Host phase inventories /eight-worker82194 | **Passed** | Controller **2 min51.032 s**; cold **15.555 s**, restart **11.050 s**; logged peak RSS **374.309 /374.105 MiB/worker** |
 | Discovery/root recovery and s10 representative case82199 | **Passed all four arms** | Controller **6 min34.547 s**; cold **71.482 s**, discovery recovery **70.117 s**, root recovery **49.614 s**, prefix8 recovery **43.343 s**; logged peak host RSS **380.117 /381.652 /382.391 /381.242 MiB/worker**, respectively; HPC2nodes/2H200/8cores/16GiB requested RAM |
 | Fullsize root ownership/resource inventory | **Passed82200: retained s17 archive scan** | Scan **2 min23.040 s**; peak host RSS **14.785 MiB**; HPCgnode13/1node/2cores/4GiB requested RAM/noGPU; largest16-worker list **482,718,852 indices (3.597 GiB raw)**; fullsize allocation/runtime unmeasured |
-| Full s18 preprocessing | **85695 running: root checkpoint saved, 29/36 generator rounds complete; final result pending; 84805 node-interrupted** | Requested16H200/8nodes/64cores;864 GiB requested host RAM/node,400 GiB RSS guard/worker;112 GiB owned GPU/card; [complete plan](../experiments/distributed-s18-full-preprocessing/report.md); runtime/peak unknown |
+| Full s18 preprocessing | **PASSED85695; completed-discovery recovery** | HPC16H200/8nodes/64cores; allocation80 h41 min43 s; maximum reported RSS129.573 GiB/worker;864 GiB requested RAM/node;112 GiB owned GPU cap/card; [verified result](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203) |
 
 Durable assembled checkpoint validation **82101 passed** under unchanged caps;
 [verified evidence](../experiments/distributed-workflow-checkpoints/runs/checkpoints-01/analysis.json).
@@ -1661,7 +1672,7 @@ explicit because the conservative resident archive inventory does not fit.
 2TiB logical outputs /2.25TiB total retained /8GiB scratch,94h worker/99h controller/
 100h scheduler are proposed limits, not measured costs or existing approvals.
 Same-allocation genuine s8/native-hash preflight precedes full arrays. Independent
-final payload hash readback is included. **Resources approved2026-12-01;84718 failed before GPU discovery, 84805 interrupted by node failure; recovery85695 running; root checkpoint saved and 29/36 generator rounds complete at the 2026-12-04 snapshot; final results pending.**
+final payload hash readback is included. **Resources approved2026-12-01;84718 failed before GPU discovery, 84805 interrupted by node failure; recovery85695 subsequently passed. See the December5 completion checkpoint below.**
 
 ### Full s18 resource admission2026-12-01
 
@@ -1755,6 +1766,8 @@ large work. **Results pending; fulls18 preprocessing/encoding still unvalidated.
 
 ### Progress snapshot: 2026-12-04, job 85695
 
+Historical live snapshot; superseded by the completed result below.
+
 At **11:06 CET**, job 85695 was running after **65 h 40 min**, with zero
 restarts. The root checkpoint was saved; **29 of 36 generator refinement rounds
 were complete**, and round 30 was underway. This is partial progress, not a
@@ -1768,3 +1781,22 @@ spectrum construction, publication and readback. Full-size final I/O remains
 unmeasured; the range is a planning estimate, not a bound. Limits are unchanged.
 
 [Reproducible snapshot and method](../experiments/distributed-s18-full-preprocessing/report.md#progress-snapshot-2026-12-04-scaling-202).
+
+
+### Completed full s18 preprocessing: 2026-12-05
+
+**Passed85695**, with verified identity, 36 generator commits, final canonical
+publication and independent full payload SHA readback. The December 4 forecast
+of December 5 02:00–07:00 CET was met: the allocation ended at **02:08:25 CET**.
+See the [verified report](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203)
+for timings, source pin, accounting, profiles, artifact paths and limitations.
+Preprocessing required **80 h 41 min 43 s on 16 H200s / 8 HPC nodes**,
+**129.573 GiB maximum reported worker RSS** and **889.446 GiB final reusable data**.
+This includes recovery of previous discovery, not a fresh cold discovery run.
+
+**s18 database encoding remains unrun in every encoding-mode table.** The current
+resident wide CPU implementation projects **1718.170 GiB principal arrays**
+(code572.723 GiB, workspace1084.723 GiB, input60.723 GiB), plus overhead; it exceeds
+one HPC node. Preprocessing's distributed executor does not itself implement
+multi-node client encoding. Next integrate suitable wide memory strategies and
+validate bounded canonical output before proposing a full encoding allocation.

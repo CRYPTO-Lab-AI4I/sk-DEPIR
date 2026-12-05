@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "header": {
+    "Spec": {
+      "FieldDegree": 18,
+      "Dimension": 2,
+      "CurveDegree": 5
+    },
+    "Version": 3,
+    "CountBytes": 8,
+    "ExtensionBytes": 8,
+    "K": 16300262095,
+    "N": 68719476736,
+    "Polynomial": 262273,
+    "Delta": 2048,
+    "Omega": 262144,
+    "POffset": 53,
+    "SpectrumOffset": 65201048437,
+    "Bytes": 614956862325
+  },
+  "identity_verified": true,
+  "samples": 2,
+  "support_format": "uint64-exponents-le",
+  "files": [
+    {
+      "name": "s18-code.bin",
+      "bytes": 614956862325,
+      "sha256": "9cbaa7158f2d74e054d67cc3f84969154cf30ca66af47e12d6651edd6f9358ff"
+    },
+    {
+      "name": "s18-generator.bin",
+      "bytes": 209676858564,
+      "sha256": "45ca1d9fda88960d0151d6e62e3a6c4bd0c53eea2ffbb4377e88996e23726de6"
+    },
+    {
+      "name": "s18-archive.raw",
+      "bytes": 130402096760,
+      "sha256": "3b7d1280bd96f2eacae7ac8e802e24397fbd3f57bab105c64d8d2e508f22d590"
+    }
+  ]
+}

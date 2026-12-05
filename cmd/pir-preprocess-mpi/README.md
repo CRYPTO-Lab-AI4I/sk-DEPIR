@@ -1,8 +1,10 @@
 # Distributed GPU preprocessing command
 
 `pir-preprocess-mpi` is an experimental Linux server entry around the shared
-MPI/GPU preprocessing runtime. It accepts m=2,s=2..18 in source; full s18 execution
-is **not validated or resource-admitted**. CPU client encoding and the earlier
+MPI/GPU preprocessing runtime. It accepts m=2,s=2..18 in source. **Full s18
+preprocessing passed85695** on16 H200 GPUs across8 HPC nodes, recovering completed
+discovery from84805; [verified result and limits](../../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
+That admitted run does not grant resources for new runs or validate s18 database encoding. CPU client encoding and the earlier
 single-node `pir-preprocess` command are unchanged. No CUDA/MPI dependency is added
 to ordinary builds; requesting distributed execution without the explicit build
 fails rather than falling back.
@@ -89,9 +91,10 @@ Once exact K is known, before GPU discovery allocations, admission accounts for
 all canonical payloads, compact root/Newton checkpoints, logical archive aliases
 and bounded metadata. It repeats before later root/Newton phases. Existing list,
 local-shard, rounded root-stage and actual CUDA owned-byte guards remain. Admission
-currently checks named allocations and runtime RSS; **complete fullsize host/GC/
-native working-set headroom and larger topology still need review and measurements**.
-This command alone does not establish s18 feasibility or TRL5 acceptance.
+checks named allocations and runtime RSS. The full s18 run measured maximum
+worker RSS129.573 GiB under a400 GiB guard, with864 GiB requested RAM/node.
+Whole-node/page-cache and device high-water usage remain unmeasured; alternate
+packing needs its own review. This measurement does not establish TRL5 acceptance.
 
 
 Host phase admission also requires `host_reserve_bytes`: an explicit allowance for
@@ -101,8 +104,9 @@ inventories using actual capacities/counts/rounded root domains and rejects phas
 whose named bytes plus this allowance exceed `rss_bytes`. [Model and proposed
 validation](../../experiments/distributed-host-admission/report.md). Earlier frozen
 configurations need this field added to run against the new experimental schema.
-No forced GC or automatic switch to a slower mode is introduced. Fullsize reserve
-and actual aggregate RSS still need representative measurements.
+No forced GC or automatic switch to a slower mode is introduced. The full s18
+run used192 GiB reserve/worker; this is a configured allowance, not measured memory.
+Aggregate/cgroup headroom for alternate packing remains unvalidated.
 
 
 Recovery selectors now cover existing durable boundaries: `known_prefix=0` loads
@@ -111,7 +115,11 @@ root (initial inverse constant1), and `>=2` loads the corresponding committed
 Newton prefix. All use the trusted source hash and unchanged code/rank count.
 Cached discovery reads/hashes once on rank0, routes bounded owner tiles and checks
 metadata/count/order/range/payloads before GPU work, then shares cold root creation.
-It omits enumeration/sampling/discovery FFTs; fullsize I/O/routing cost is unknown.
+It omits enumeration/sampling/discovery FFTs. At s18,85695 recovered the source
+and completed local-root preparation in approximately28 minutes before validation;
+that boundary includes verification/routing/setup rather than isolated I/O.
 No old payload is copied or deleted. Partial discovery/root work is still not
 restartable. [Larger representative validation](../../experiments/distributed-discovery-restart/report.md)
-uses explicit summary logs under unchanged resource ceilings; fulls18 is unrun.
+uses explicit summary logs under its bounded resource ceilings. Fulls18 later
+passed85695 using completed-discovery recovery; full-size root/Newton-checkpoint
+restart was not exercised.
