@@ -2143,3 +2143,7 @@ metadata and filesystem sync semantics remain assumptions; macOS not executed.
 No unfinished numerical checkpoint: partial work without a valid ready record
 is preserved and refused. Public runner/work lifecycle/numerical restart/remote
 transport remain unfinished. Full streaming s16–18 table cells stay unrun.
+
+Managed output publication/reuse integration **91281 submitted**, sourcec1b1259b;
+[receipt](../experiments/streaming-output-recovery/submission-recovery-01.json).
+Existing limits unchanged, results pending, no polling or default change.

@@ -1,0 +1,16 @@
+{
+  "job_id": "91281",
+  "name": "recovery-01",
+  "recorded_utc": "2026-12-07T18:36:16.296837+00:00",
+  "revision": "c1b1259b1d5f3661ac795257d9574855c531c2dc",
+  "command": "sbatch --parsable --output=experiments/streaming-output-recovery/slurm-%j.log experiments/streaming-output-recovery/run.sbatch recovery-01 --revision c1b1259b",
+  "results": "experiments/streaming-output-recovery/runs/recovery-01",
+  "log": "experiments/streaming-output-recovery/slurm-91281.log",
+  "cache": ".cache/liftrs/streaming-output-recovery/recovery-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "One genuine s6 t4 CPU/hybrid complete packed-input pipeline, source/revision/options-bound namespace, durable ready/payload/final commit then checksum-verified committed-output recovery; exactly one encoding callback per backend. Not unfinished numerical restart/public API/remote/full s18 or laptop/SSD baseline.",
+  "buffers": "Adds1 MiB admitted host checksum/metadata reserve within parent cap,64 KiB checksum staging; at most384 KiB metadata/temporaries/empty lock beyond principal disk sum, actual files much smaller. One full packed-input checksum pass per invocation and saved-output pass only recovery. Under256 KiB actual retained raw fixtures/metadata plus binary/plugin. No extra full workfile/copy/FFT/GPU work.",
+  "source_preflight_inputs": 1089,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

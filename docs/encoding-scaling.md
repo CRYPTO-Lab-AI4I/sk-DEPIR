@@ -5000,3 +5000,7 @@ then committed-output verification, exactly one encode callback. Same1H200/
 synthetic/sanitizer run. Then public runner/API and complete managed work lifecycle,
 optional numerical checkpoint trade-offs, remote adapters and larger representative
 complete runs under resource admission. Full streaming s16–18/time remains unmeasured.
+
+Managed output publication/reuse integration **91281 submitted**, sourcec1b1259b;
+[receipt](../experiments/streaming-output-recovery/submission-recovery-01.json).
+Existing limits unchanged, results pending, no polling or default change.

@@ -104,3 +104,16 @@ profiles/guards, update primary reference; then expose a checked public runner/A
 and managed work lifecycle. Numerical checkpoint trade-offs must be presented
 before adoption; do not add full-sized copies silently. Larger complete client
 runs/runtime modeling follow explicit admission. Full s16–18 streaming unrun.
+
+
+## Submission91281
+
+[Immutable receipt](submission-recovery-01.json) pinsc1b1259b;1089 committed inputs
+passed source preflight. Fresh results `runs/recovery-01/`, [Slurm log](slurm-91281.log),
+raw files `.cache/liftrs/streaming-output-recovery/recovery-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary/combined-tag streaming tests, genuine CPU recovery/error/headroom tests,
+combined vet/controller/resource/syntax checks passed before submission. Actual
+CPU/hybrid publication/reuse timings/results pending. Source and receipt are
+separate commits; register ignored notifier and yield without polling. Submission
+is not success, numerical restart support or full-client acceptance.
