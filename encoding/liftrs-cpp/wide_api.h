@@ -29,6 +29,12 @@ int liftrs_wide_matrix_apply(const liftrs_wide_matrix*,uint64_t*,uint64_t*,size_
  * data partial. scratch is borrowed mutable workspace, not a retained result. */
 int liftrs_wide_matrix_vectors(const liftrs_wide_matrix*,void*,size_t,unsigned,
     uint64_t*,size_t,unsigned,int,int,uint64_t,uint64_t,uint64_t*,char*,size_t);
+/* Bounded complete Taylor blocks, levels[first,end), normal row-major order.
+ * words must be a nonzero multiple of2^(split+end), no larger than the domain.
+ * Aligned global blocks share the same conversion, so no affine origin is used.
+ * No payload scratch or pointers retained; all input checks precede mutation. */
+int liftrs_wide_matrix_taylor(const liftrs_wide_matrix*,void*,size_t,unsigned,
+    unsigned,unsigned,unsigned,int,uint64_t*,char*,size_t);
 size_t liftrs_wide_matrix_bytes(const liftrs_wide_matrix*);
 void liftrs_wide_matrix_destroy(liftrs_wide_matrix*);
 /* Complete experimental cyclic schedule. Code/message buffers are read-only

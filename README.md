@@ -46,7 +46,7 @@ the initial work; Metal is a later backend. [Immediate implementation tasks](doc
 start with a bottleneck/pass-cost audit, then resource planning and measured
 bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
 projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
-GPU speedup and transfer costs are unmeasured. Secret permutation/masking remain
+Complete-client GPU speedup and transfer costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
@@ -63,9 +63,11 @@ bounded CPU batch API is implemented. Next is the
 [dense file-fed CPU/CUDA comparison passed90698](experiments/streaming-file-tiles/report.md#verified-result90698):
 s18 tiles took2.14–2.35s onCPU and0.44–0.47s onCUDA, including file/layout/writeback
 costs on warm HPC NFS. Matching hashes pass; these are not full encoding or laptop
-results. Next compare a cache-local layout-copy optimization with the original
-traversal. No complete low-memory s18 encoder or updated full runtime estimate
-is established.
+results. The [matched layout comparison90702](experiments/streaming-file-tiles/report.md#verified-result90702)
+also passed; blocking showed no consistent copy gain, so the simpler scalar
+traversal is retained. Next [measure bounded Taylor stage fusion](experiments/streaming-taylor-blocks/report.md)
+to reduce repeated file passes using the existing CPU arithmetic. No complete
+low-memory s18 encoder or updated full runtime estimate is established.
 
 ## Implementation and validation history
 

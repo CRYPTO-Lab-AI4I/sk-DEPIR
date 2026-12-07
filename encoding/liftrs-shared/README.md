@@ -1011,10 +1011,9 @@ and [next comparison](../../experiments/streaming-batch-cpu/report.md) explain w
 this capacity is exposed. Existing resident encoders and defaults are unchanged.
 
 
-The shared row/interleaved tile adapter uses a fixed32x32 skewed local transpose
-block to avoid long power-of-two-strided revisits. `LayoutScratchBytes` in the
-resource plan includes its4.125 KiB/8.25 KiB scratch at32/64-bit width, in addition
-to admitted tile buffers. No new worker pool, full array or backend fallback is
-introduced; coordinate/tail and rank-matrix inverse tests cover both widths.
-[Original dense file-fed results and matched layout comparison](../../experiments/streaming-file-tiles/report.md)
-distinguish verified90698 timings from the still-unmeasured copy optimization.
+The shared row/interleaved adapter retains its simple scalar traversal.
+[Matched comparison90702](../../experiments/streaming-file-tiles/report.md#verified-result90702)
+validated the blocked candidate but did not show a consistent copy benefit;
+that candidate remains in tests only. No extra block scratch or public layout
+mode is required. Next measure complete-block Taylor fusion and file-pass
+reduction before claiming a practical complete streaming encoder.

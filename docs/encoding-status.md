@@ -128,12 +128,23 @@ Source995 inputs/profile/360MiB file hashes verified. Warm **NFS** and initial
 allocation effects are explicit; this is not full encoding or SSD/laptop performance.
 [Verified results](../experiments/streaming-file-tiles/report.md#verified-result90698).
 
-Shared layout copies now use fixed32x32 blocks with at most8.25KiB local scratch,
-accounted in `PlanStreamingEncoding.LayoutScratchBytes`; no additional full tile,
-thread pool, file traffic or GPU transfer. Independent coordinates/tails/rank
-round trips pass. [Matched scalar/blocked follow-up](../experiments/streaming-file-tiles/report.md#matched-layout-follow-up)
-**submitted90702**, pinned875f6c4, unchanged boundedGPU resources; not measured. Complete pipeline latency and separate backend/layout
-costs will decide selection. All full streaming-mode cells remain unrun; no new s18 ETA.
+[Matched scalar/blocked follow-up90702](../experiments/streaming-file-tiles/report.md#verified-result90702)
+**passed**, pinned875f6c4:996 source inputs/profile/648 MiB payloads verified.
+HPC one H200/8 active CPU workers, same bounded allocation as90698. s18 scalar
+complete file-fed samples: CPU2.027–2.092 s, CUDA0.314–0.357 s. Blocked copy costs
+overlap or worsen; production returns to the simpler scalar traversal with no
+extra block-scratch requirement. Sampled worker RSS636.660 MiB; retained owned
+GPU payload131.069 MiB. This is warm NFS, not a local SSD/consumer-GPU result.
+All full streaming-mode table cells remain **unrun**; no new s18 ETA.
+
+Next [bounded complete-block Taylor fusion](../experiments/streaming-taylor-blocks/report.md)
+reuses existing CPU arithmetic. The source supports explicit level intervals
+without payload scratch; correctness checks pass independently. Planned s18
+component uses64 MiB of values plus64 MiB serialization,128 MiB explicit host
+payloads, and four local levels. Logical full-block traffic falls512→128 MiB
+per64 MiB sample; runtime remains unmeasured. High Taylor levels, transposes,
+full FFT/encoding and a GPU fused-block path remain to be integrated/measured.
+No resident/default encoding path changes.
 
 ## Current distributed preprocessing step
 

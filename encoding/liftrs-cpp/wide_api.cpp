@@ -177,3 +177,38 @@ extern "C" void liftrs_wide_matrix_destroy(liftrs_wide_matrix *m) {
 
 // Complete wide encoding shares online.hpp with all32-bit storage modes.
 #include "wide_online.hpp"
+
+extern "C" int liftrs_wide_matrix_taylor(const liftrs_wide_matrix *m,
+    void *data, size_t words, unsigned width, unsigned workers,
+    unsigned first, unsigned end, int inverse, uint64_t *ns,
+    char *error, size_t capacity) {
+  try {
+    if (!m || !data || !ns || !workers || workers>64 ||
+        (width!=4 && width!=8) || (inverse!=0 && inverse!=1) ||
+        first>=end || end>m->dim-m->split || !words ||
+        words>(uint64_t(1)<<m->dim) || words>SIZE_MAX/width ||
+        words%(size_t(1)<<(m->split+end)))
+      throw std::runtime_error("bounded CPU Taylor blocks/levels/width");
+    const auto &f=m->rows->transform.f;
+    if (width==4 && f.q>(uint64_t(1)<<32))
+      throw std::runtime_error("bounded CPU Taylor slot width");
+    auto begin=std::chrono::steady_clock::now();
+    // Reuse the complete-block recurrence, including its joined gather passes.
+    // Low-level conversion depends on positions within a block, not its origin.
+    if (width==4) {
+      auto *values=static_cast<uint32_t*>(data);
+      for (size_t j=0;j<words;j++)
+        if (uint64_t(values[j])>=f.q) throw std::runtime_error("Taylor field value");
+      liftrs::execution::taylor(values,words,*m->rows,m->split,end-first,workers,inverse!=0,first);
+    } else {
+      auto *values=static_cast<uint64_t*>(data);
+      inputs(f,values,words);
+      liftrs::execution::taylor(values,words,*m->rows,m->split,end-first,workers,inverse!=0,first);
+    }
+    *ns=elapsed(begin);
+    return 0;
+  } catch (const std::exception &e) {
+    fail(error,capacity,e.what());
+    return 1;
+  }
+}

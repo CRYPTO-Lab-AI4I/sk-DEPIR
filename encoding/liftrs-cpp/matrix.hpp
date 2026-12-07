@@ -47,12 +47,13 @@ template <class F> void parallel_jobs(size_t jobs, unsigned workers, F fn) {
 // allow two gathers. Quotient q[j] reads only untouched q[half+j-d] in its
 // upper half; remainder then reads the completed quotient. Each destination has
 // one writer; joining between passes is essential. Inverse reverses the passes.
+// An explicit first_level reuses this recurrence for bounded aligned blocks.
 template <class Word, class Plan>
 void taylor(Word *data, size_t n, const Plan &plan, unsigned split, unsigned v,
-            unsigned workers, bool inverse) {
+            unsigned workers, bool inverse, unsigned first_level = 0) {
   const auto &h = plan.transform;
   for (unsigned stage = 0; stage < v; stage++) {
-    unsigned k = inverse ? stage : v - 1 - stage;
+    unsigned k = first_level + (inverse ? stage : v - 1 - stage);
     size_t size = (size_t(1) << split) << (k + 1), half = size / 2, blocks = n / size;
     const auto &terms = plan.taylor_terms[k];
     if (terms.empty())

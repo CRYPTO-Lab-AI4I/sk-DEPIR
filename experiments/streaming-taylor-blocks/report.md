@@ -1,0 +1,101 @@
+# Complete-block Taylor pass fusion
+
+STREAM-006. **Prepared; runtime unmeasured.** Source revision will be pinned in
+an immutable submission receipt after commit. This is a bounded component test,
+not full s18 encoding or preprocessing.
+
+## Implementation and question
+
+[Native API](../../encoding/liftrs-cpp/taylor.go), [shared recurrence](../../encoding/liftrs-cpp/matrix.hpp),
+[independent tests](../../encoding/liftrs-cpp/taylor_test.go), [worker](main.go), [small file/retention preflight](main_test.go),
+[controller](run.py), [Slurm runner](run.sbatch), [controller regression](test_controller.py).
+The recurrence accepts a first-level offset; existing complete-matrix callers
+keep offset0. Forward visits levels high→low; inverse visits low→high. Each
+complete aligned block is independent at these levels, so local buffers need no
+global affine origin. All arithmetic and thread/gather joins are reused.
+
+Can retaining several local Taylor stages in one admitted block reduce complete
+file latency? Compare four separate complete-block level calls with one four-level
+call, rather than porting the old tiny-I/O pattern. Both modes use identical
+buffers and arithmetic; this isolates persistence/grouping cost. It does **not**
+compare every possible sparse-window schedule, optimize high levels or establish
+a full-transform speedup. The optional CUDA window arithmetic remains available;
+a fused CUDA block operation has not been added.
+
+## Parameters and admitted environment
+
+HPC CPU-only allocation: one node in gpuq,16 allocated cores/8 active native
+workers,16 GiB requested RAM,12 GiB process RSS guard,8 GiB Go soft cap,
+2 GiB new retained cache/4 GiB scratch,10-minute worker cutoff,
+20-minute controller/30-minute scheduler. No GPU requested. These reuse the
+existing bounded CPU ceiling; no new resource admission or increase. GCC14.2.0,
+Go1.27.3, explicit `liftrs_cpp` build; no CUDA/MPI dependency.
+
+| Field | Matrix metadata | Local values | Group | Explicit host payloads | Retained input+four outputs |
+|---|---|---|---|---|---|
+| s16 | dim32,split16 |32 rows ×65536 words,4 bytes/word =8 MiB |levels[0,4),2 blocks |8 MiB values +8 MiB serialization =16 MiB |40 MiB |
+| s18 | dim36,split18 |32 rows ×262144 words,8 bytes/word =64 MiB |levels[0,4),2 blocks |64 MiB values +64 MiB serialization =128 MiB |320 MiB |
+
+Metadata/runtime/OS file cache are additional to these payloads, and guards apply
+to the complete process. No native payload scratch is hidden. Data is dense,
+deterministic xorshift under the canonical field mask; it is a benchmark fixture,
+not cryptographic randomness. Public field polynomials come from the shared field
+package. No full-size preprocessed payload is loaded or modified.
+
+**Memory–time trade-off:** a complete group needs at least one aligned block
+(32 MiB at s18 for four levels), larger than an arbitrarily small source window.
+The comparison deliberately keeps the two buffers equal in both modes. Within
+that budget, grouping removes repeated serialization/read/write work without
+adding arithmetic, transfers or retained output. Smaller-buffer clients will
+need a smaller group or source windows. Runtime and filesystem effects remain
+unmeasured; reduced byte counts are not evidence of an equal runtime reduction.
+No resident/default path or implicit lower-memory selection changes.
+
+## Timing, evidence and limitations
+
+Two reversed-order repeats per field/mode; each sample reads and decodes input,
+executes native arithmetic, serializes and writes/fsyncs after each persisted
+pass. Per-level mode runs levels3,2,1,0 with four full-block read/write pairs;
+fused mode runs all levels with one pair. Exact logical traffic per s18 sample:
+per-level256 MiB read +256 MiB write; fused64 MiB read +64 MiB write.
+No claim is made about physical device traffic through filesystem caches.
+
+Time native callbacks separately and retain total/read-decode/pack-write-sync
+clocks. Allocation, matrix setup, input generation, initial input write,
+output SHA readback and inverse validation are outside sample latency but inside
+controller time. Worker timestamps start/progress/verified events for every
+persisted pass; bounded8/64 MiB native calls are expected well below30 seconds.
+The existing native workers are reused; controller resource observations alone
+are not work progress. Retain the CPU profile and profile summary; profiled
+latency must stay labeled. Shared filesystem type is recorded with `df -T`;
+this is warm HPC filesystem evidence, not local SSD or laptop performance.
+
+All four forward hashes/field must agree; independently tested inverse conversion
+must recover input hashes. Controller verifies every retained file SHA/size,
+mode/repeat/pass coverage, timing boundaries and caps. Each completed field is
+saved before later work. On failure retain raw profiles/partial results; do not
+claim the whole suite passed. No final artifacts are published.
+
+## Reproduction
+
+```sh
+python3 experiments/streaming-taylor-blocks/test_controller.py
+python3 experiments/streaming-taylor-blocks/run.py --check
+# With the project Go toolchain and a C++ compiler:
+CGO_ENABLED=1 go test -tags liftrs_cpp ./experiments/streaming-taylor-blocks -run TestTaylorFileWorker
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-taylor-blocks/slurm-%j.log \
+  experiments/streaming-taylor-blocks/run.sbatch blocks-01 --revision COMMITTED_REVISION
+```
+
+Controller pins the source snapshot, checks paths/environment/host headroom,
+uses a fresh result/cache namespace and retains `results.json`, `cases.json`,
+`cpu.pprof`, `profile.log`, `filesystem.log` and phase logs under
+`runs/blocks-01/`. Large binary payloads remain outside Git under
+`.cache/liftrs/streaming-taylor-blocks/blocks-01/data/` (360 MiB total).
+Re-run the same pinned command with a fresh name to regenerate them.
+Submit then hand off; do not monitor or inspect other jobs.
+
+Next: select using complete timings, then compose high-level windows, file
+transposes and shared CPU/optional GPU scheduling. Four local levels leave14
+higher Taylor levels at full s18; no complete encoder or new full ETA is claimed.

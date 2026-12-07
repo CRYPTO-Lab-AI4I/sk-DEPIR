@@ -161,3 +161,28 @@ func TestBlockedVectorTranspose(t *testing.T) {
 	checkBlockedVectorTranspose[uint32](t)
 	checkBlockedVectorTranspose[uint64](t)
 }
+
+// transposeVectorTile borrows disjoint exactly sized row-major slices after
+// caller admission. A fixed skewed local block reads and writes contiguous runs,
+// intended to reduce power-of-two-stride revisits;90702 found no consistent gain.
+// It adds no
+// cardinality-sized allocation or thread pool; scratch is32*33 words per call.
+func transposeVectorTile[Word transposeWord](source, destination []Word, rows, columns uint64) {
+	const block = uint64(32)
+	var tile [32 * 33]Word
+	for row := uint64(0); row < rows; row += block {
+		rowEnd := min(rows, row+block)
+		for column := uint64(0); column < columns; column += block {
+			columnEnd := min(columns, column+block)
+			for r := row; r < rowEnd; r++ {
+				copy(tile[(r-row)*33:(r-row)*33+columnEnd-column], source[r*columns+column:r*columns+columnEnd])
+			}
+			for c := column; c < columnEnd; c++ {
+				out := destination[c*rows+row : c*rows+rowEnd]
+				for r := range out {
+					out[r] = tile[uint64(r)*33+c-column]
+				}
+			}
+		}
+	}
+}

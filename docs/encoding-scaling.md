@@ -4559,7 +4559,38 @@ Further Taylor/file-pass reductions remain mandatory; no full streaming mode
 or canonical packed upload pipeline is claimed.
 
 
-Matched scalar/blocked layout component comparison **90702 submitted**, source
+Matched scalar/blocked layout component comparison **90702 passed** (review below), source
 875f6c4; [receipt](../experiments/streaming-file-tiles/submission-layout-01.json).
-Existing one-H200/16CPU16GiBhost/512MiB-owned/30min limits unchanged. Results
-pending, no agent monitoring or full-client runtime claim.
+Existing one-H200/16CPU16GiBhost/512MiB-owned/30min limits unchanged. No agent monitoring or full-client runtime claim.
+
+
+### STREAM-002 layout decision and Taylor pass reduction
+
+[90702 passed](../experiments/streaming-file-tiles/report.md#verified-result90702):
+all source/file/profile hashes reconcile. The blocked candidate does not show a
+consistent layout benefit; restore scalar production traversal and keep the
+candidate only in tests. s18 scalar backend calls CPU1.706–1.779 s and CUDA
+0.058–0.067 s now separate arithmetic/transfers from local layout overhead.
+Complete samples still include warm NFS/read/decode/write/fsync; no whole-client ETA.
+
+Proceed to [bounded complete-block Taylor fusion](../experiments/streaming-taylor-blocks/report.md):
+reuse the existing CPU recurrence with an explicit level interval, retaining
+multiple levels while a complete aligned block is resident. Mathematical block
+independence and inverse ordering are independently tested. A64 MiB s18 value
+buffer fits four local levels; a second64 MiB serialization buffer gives128 MiB
+explicit payload RAM, no additional native payload scratch or GPU. Compare four
+per-level read/write/fsync passes to one fused pass with identical arithmetic,
+buffers, inputs, worker count and reversed sample ordering. Logical traffic is
+512→128 MiB per sample; runtime is not inferred from that factor. Relative to
+smaller window processing, the complete-block route needs a larger RAM buffer;
+keep buffer caps explicit and do not select it when they cannot admit it. No
+slower option/default change is adopted before measurement. Temporary component
+payload retention360 MiB remains within the2 GiB ceiling.
+
+This first group does not solve14 higher s18 Taylor levels, file transposes,
+canonical packing or full streaming encoding. After measuring, compose the
+shared bounded file schedule and compare CPU versus optional CUDA high-level
+windows/local groups, including transfers, before advancing to a full workload.
+The CPU-only experiment stays within16 allocated cores/8 active workers,
+16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,20-minute controller/
+30-minute scheduler; no resource increase or GPU allocation is required.

@@ -1,0 +1,28 @@
+File: file-tiles.test
+Build ID: b49c6884c9fedddb4f2b5d39598016e0465417e7
+Type: cpu
+Time: 2026-12-07 14:05:29 CET
+Duration: 13.07s, Total samples = 68.71s (525.57%)
+Showing nodes accounting for 67.86s, 98.76% of 68.71s total
+Dropped 50 nodes (cum <= 0.34s)
+      flat  flat%   sum%        cum   cum%
+    57.96s 84.35% 84.35%     57.96s 84.35%  [file-tiles.test]
+     8.86s 12.89% 97.25%      8.86s 12.89%  runtime.cgocall
+     0.35s  0.51% 97.76%      8.82s 12.84%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint64]
+     0.29s  0.42% 98.18%      3.92s  5.71%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.scalarStreamingVectorRows[go.shape.uint64]
+     0.28s  0.41% 98.59%      0.35s  0.51%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeVectorTile[go.shape.uint64]
+     0.07s   0.1% 98.69%      1.91s  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint32]
+     0.05s 0.073% 98.76%      0.77s  1.12%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.scalarStreamingVectorRows[go.shape.uint32]
+         0     0% 98.76%      1.38s  2.01%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors32
+         0     0% 98.76%      6.96s 10.13%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors64
+         0     0% 98.76%      8.34s 12.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0% 98.76%      8.34s 12.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_vectors
+         0     0% 98.76%     10.73s 15.62%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingDenseFileTiles
+         0     0% 98.76%      1.38s  2.01%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint32].func1
+         0     0% 98.76%      1.42s  2.07%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint32].func5
+         0     0% 98.76%      6.96s 10.13%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint64].func1
+         0     0% 98.76%      7.22s 10.51%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureStreamingFileTile[go.shape.uint64].func5
+         0     0% 98.76%      0.76s  1.11%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint32]
+         0     0% 98.76%      3.98s  5.79%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint64]
+         0     0% 98.76%     57.97s 84.37%  runtime._ExternalCode
+         0     0% 98.76%     10.73s 15.62%  testing.tRunner

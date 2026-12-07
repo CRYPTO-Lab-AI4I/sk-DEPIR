@@ -1,0 +1,201 @@
+{
+  "status": "passed",
+  "job_id": "90702",
+  "revision": "875f6c4005b5728ab05270c63d8fbfbc2155eeec",
+  "source_files_verified": 996,
+  "controller_seconds": 80.35143440775573,
+  "measurements": [
+    {
+      "s": 16,
+      "backend": "cpu",
+      "total_seconds": [
+        0.387127235,
+        0.383557223
+      ],
+      "layout_operation_seconds": [
+        0.362403577,
+        0.360504741
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+      "layout": "blocked",
+      "backend_call_seconds": [
+        0.346624841,
+        0.345870008
+      ],
+      "layout_overhead_seconds": [
+        0.01577873599999996,
+        0.014634733000000011
+      ]
+    },
+    {
+      "s": 16,
+      "backend": "cuda",
+      "total_seconds": [
+        0.043509508,
+        0.057519964
+      ],
+      "layout_operation_seconds": [
+        0.020210703,
+        0.020004612
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+      "layout": "blocked",
+      "backend_call_seconds": [
+        0.008144116,
+        0.00823951
+      ],
+      "layout_overhead_seconds": [
+        0.012066587,
+        0.011765102000000001
+      ]
+    },
+    {
+      "s": 16,
+      "backend": "cpu",
+      "total_seconds": [
+        0.42656714,
+        0.382658986
+      ],
+      "layout_operation_seconds": [
+        0.366018994,
+        0.359882533
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+      "layout": "scalar",
+      "backend_call_seconds": [
+        0.352411499,
+        0.349144454
+      ],
+      "layout_overhead_seconds": [
+        0.01360749499999997,
+        0.010738079000000011
+      ]
+    },
+    {
+      "s": 16,
+      "backend": "cuda",
+      "total_seconds": [
+        0.074980199,
+        0.043787641
+      ],
+      "layout_operation_seconds": [
+        0.049929524,
+        0.022835209
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+      "layout": "scalar",
+      "backend_call_seconds": [
+        0.036545458,
+        0.00873558
+      ],
+      "layout_overhead_seconds": [
+        0.013384066,
+        0.014099628999999999
+      ]
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "total_seconds": [
+        2.019382734,
+        1.903238086
+      ],
+      "layout_operation_seconds": [
+        1.8912748000000001,
+        1.777372266
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+      "layout": "blocked",
+      "backend_call_seconds": [
+        1.781288363,
+        1.7110799700000001
+      ],
+      "layout_overhead_seconds": [
+        0.1099864370000001,
+        0.06629229599999986
+      ]
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "total_seconds": [
+        0.314372147,
+        0.342756331
+      ],
+      "layout_operation_seconds": [
+        0.155239477,
+        0.168548728
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+      "layout": "blocked",
+      "backend_call_seconds": [
+        0.058887042,
+        0.067390481
+      ],
+      "layout_overhead_seconds": [
+        0.09635243499999999,
+        0.101158247
+      ]
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "total_seconds": [
+        2.091823622,
+        2.026841885
+      ],
+      "layout_operation_seconds": [
+        1.78190457,
+        1.864756117
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+      "layout": "scalar",
+      "backend_call_seconds": [
+        1.705916417,
+        1.779480897
+      ],
+      "layout_overhead_seconds": [
+        0.07598815299999995,
+        0.08527521999999998
+      ]
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "total_seconds": [
+        0.314430553,
+        0.357383279
+      ],
+      "layout_operation_seconds": [
+        0.163349234,
+        0.1275788
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+      "layout": "scalar",
+      "backend_call_seconds": [
+        0.066570503,
+        0.058166215
+      ],
+      "layout_overhead_seconds": [
+        0.096778731,
+        0.069412585
+      ]
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 667586560,
+  "maximum_retained_owned_GPU_bytes": 137435916,
+  "retained_payload_bytes": 679477248,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7683003392 11848247296  40% /hpc/home\n",
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu.pprof": "b2ef16a7fd804b696c1ea08101379f8cd086b60f6adc9d49a06e200d5eacdbd0",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dense-tiles.json": "6ee7781058d77693aa96e516eedca6e664c8da8f070590aaffe5aa86d423e14d",
+    "filesystem.log": "4eceac5e71ca8cf7c33016cd951d7557678f6c683157eec9d6c7f646114c3b64",
+    "profile.log": "c58575b4aab8789b5205102ddf65cd478ca3f499adc3ecce7c4f7b7b1c3e0503",
+    "progress.jsonl": "d99449998e089b3cb5243a6ca69b9e568c8afe5c8fde9ebeb97da61b0fad6a71",
+    "results.json": "1c2719fa5ce19d1c3caacb5078a2ed024793ee8c0b0272ead3a7e9947195fb05",
+    "tiles.log": "76fe571d6f6335ef83e8b83f1e5fa2294631985e7c94d675a5ba47cf99678703"
+  },
+  "scope": "Two reversed-order samples/backend for dense32-row tiles, complete read/decode/layout/CPU-or-CUDA/pack/write/fsync. Warm NFS, initial allocation effects, separate setup/hash costs; not full FFT/client/SSD or consumer GPU baseline. CPU samples keep the initialized GPU object alive; device ownership field is retained process state, not CPU requirement."
+}

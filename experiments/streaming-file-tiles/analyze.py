@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Verify90698's dense tile evidence/source/files; no compute rerun or Slurm calls."""
+"""Verify saved dense tile evidence/source/files; no compute rerun or Slurm calls."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -8,10 +9,13 @@ import tempfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
-RUN=HERE/'runs/dense-01'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('run',choices=('dense-01','layout-01'),nargs='?',default='dense-01')
+name=parser.parse_args().run
+RUN=HERE/'runs'/name
 r=json.loads((RUN/'results.json').read_text())
-receipt=json.loads((HERE/'submission-dense-01.json').read_text())
-assert r['status']=='passed' and r['job_id']==receipt['job_id']=='90698'
+receipt=json.loads((HERE/f'submission-{name}.json').read_text())
+assert r['status']=='passed' and r['job_id']==receipt['job_id']
 assert r['revision']==receipt['revision']
 snapshot=runpy.run_path(str(ROOT/'experiments/gpu-staged-transport/run.py'))['snapshot']
 with tempfile.TemporaryDirectory() as temporary:
@@ -24,13 +28,20 @@ for name,item in r['payloads'].items():
     assert hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256']
 rows=[]
 for case in cases:
-    for backend in ('cpu','cuda'):
-        samples=[v for v in case['samples']if v['backend']==backend]
-        rows.append(dict(s=case['s'],backend=backend,
-                         total_seconds=[v['total_seconds']for v in samples],
-                         layout_operation_seconds=[v['layout_operation_seconds']for v in samples],
-                         output_sha256=samples[0]['output_sha256']))
-result=dict(status='passed',job_id='90698',revision=r['revision'],source_files_verified=len(r['source_sha256']),
+    layouts=sorted({v.get('layout','original') for v in case['samples']})
+    for layout in layouts:
+        for backend in ('cpu','cuda'):
+            samples=[v for v in case['samples']if v['backend']==backend and v.get('layout','original')==layout]
+            row=dict(s=case['s'],backend=backend,
+                     total_seconds=[v['total_seconds']for v in samples],
+                     layout_operation_seconds=[v['layout_operation_seconds']for v in samples],
+                     output_sha256=samples[0]['output_sha256'])
+            if layout!='original':
+                row.update(layout=layout,
+                           backend_call_seconds=[v['backend_call_seconds']for v in samples],
+                           layout_overhead_seconds=[v['layout_overhead_seconds']for v in samples])
+            rows.append(row)
+result=dict(status='passed',job_id=r['job_id'],revision=r['revision'],source_files_verified=len(r['source_sha256']),
             controller_seconds=r['elapsed_seconds'],measurements=rows,
             maximum_sampled_worker_RSS_bytes=next(c['peak_RSS_bytes']for c in r['commands']if c['label']=='tiles'),
             maximum_retained_owned_GPU_bytes=max(v['owned_device_bytes']for c in cases for v in c['samples']),

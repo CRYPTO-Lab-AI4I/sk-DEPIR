@@ -1,6 +1,6 @@
 # Dense file-fed CPU/CUDA tile comparison
 
-STREAM-004. **90698 passed independent review. Matched blocked-layout follow-up90702 submitted; performance pending.**
+STREAM-004. **90698 and90702 passed independent review.90702 does not show a consistent blocked-copy gain; production retains the simpler scalar traversal.**
 [Controller](run.py), [Slurm entry](run.sbatch), [controller self-check](test_controller.py),
 [bounded test workload](../../encoding/liftrs-shared/streaming_vectors_test.go),
 [new CPU operation](../../encoding/liftrs-cpp/vector.go),
@@ -136,13 +136,12 @@ kernels, budgets and writes.
 
 ## Matched layout follow-up
 
-The shared packing now uses a32x32 transpose block with33-word stride in a fixed
+At source875f6c4 the shared packing used a32x32 transpose block with33-word stride in a fixed
 local scratch array, reading/writing contiguous runs rather than revisiting many
 power-of-two-strided vectors coefficient by coefficient. It adds at most8.25 KiB
-per eight-byte copy call (4.125 KiB for four-byte words); the planner exposes
-`LayoutScratchBytes`. No additional full tile/thread pool/SSD bytes or GPU
-roundtrips. The old scalar traversal is retained only in the experimental test
-for a matched baseline; it is not another public runtime mode.
+per eight-byte copy call (4.125 KiB for four-byte words); the planner exposed
+`LayoutScratchBytes` at that revision (removed when production reverted). No additional full tile/thread pool/SSD bytes or GPU
+roundtrips. That revision retained the scalar traversal in the experimental test for a matched baseline. After90702, scalar traversal is production again and the blocked candidate lives only in tests; there is no public layout mode.
 
 The revised worker enables `PIR_STREAM_TILE_COMPARE_LAYOUT=1` and compares
 scalar/blocked ×CPU/CUDA ×two reversed-order repeats. All eight output hashes
@@ -155,16 +154,47 @@ Retained data rises from360→648 MiB (one input and eight outputs per field),
 still below the existing2 GiB cache cap with binaries/profiles. Host/device limits,
 worker counts and time ceilings are unchanged. Independent coordinate/tail tests,
 rank-matrix round trips and scalar-vs-blocked fixture agreement pass; GPU/device
-kernels are unchanged. Performance is pending; if complete tile time regresses,
-retain the faster traversal or revise the block strategy. This is a data-locality
+kernels are unchanged. The result below does not establish a consistent improvement; retain the simpler scalar traversal. This is a data-locality
 optimization, not a lower-memory mode or new full-client admission.
 
 
-## Layout comparison90702 submitted
+## Verified result90702
 
-[Immutable receipt](submission-layout-01.json), pinned **875f6c4**, fresh
-`runs/layout-01/`, log `slurm-90702.log`. Same1H200/16CPU16GiB-host/512MiB-owned /
-30min ceiling; scalar/blocked comparison,2 reversed repeats/CPU/CUDA,648MiB data
-inside2GiB cache cap. Submission is not success; hand off without monitoring.
-After completion verify receipt/source/hashes/sample coverage before selecting
-a traversal or updating runtime claims.
+[Immutable receipt](submission-layout-01.json), source **875f6c4**;
+[review script](analyze.py), [analysis](runs/layout-01/analysis.json),
+[raw results](runs/layout-01/results.json), [samples](runs/layout-01/dense-tiles.json),
+[profile](runs/layout-01/cpu.pprof), [profile summary](runs/layout-01/profile.log),
+[Slurm log](slurm-90702.log). Review with:
+
+```sh
+python3 experiments/streaming-file-tiles/analyze.py layout-01
+```
+
+All996 pinned source inputs,648 MiB retained input/output payloads, sample coverage,
+forward hashes and profiles verify. Every command exited0 without a guard event.
+Controller80.351 s includes builds/setup/checks; worker14.257 s. Maximum sampled
+worker RSS636.660 MiB; maximum retained owned GPU payload131.069 MiB. Hardware
+and limits are unchanged: HPC, one H200,8 active CPU workers/16 allocated cores,
+16 GiB requested host RAM,512 MiB owned device cap. Context/driver memory is separate.
+
+| s18,32 dense rows,64 MiB | Scalar traversal | Blocked candidate |
+|---|---|---|
+| CPU complete tile time |2.027–2.092 s |1.903–2.019 s |
+| CPU backend call |1.706–1.779 s |1.711–1.781 s |
+| CPU layout/allocation/notice overhead |0.076–0.085 s |0.066–0.110 s |
+| CUDA complete tile time |0.314–0.357 s |0.314–0.343 s |
+| CUDA backend call, including transfers/synchronization |0.058–0.067 s |0.059–0.067 s |
+| CUDA layout/allocation/notice overhead |0.069–0.097 s |0.096–0.101 s |
+
+Two reversed-order repeats are insufficient for a stable complete-time speedup.
+Copy overhead overlaps or worsens, while read/decode and write/fsync vary;
+initial CPU touch and first CUDA allocation remain inside their samples. At s16,
+CPU backend calls are0.346–0.352 s and steady CUDA calls0.0081–0.0087 s, with
+first CUDA scalar allocation taking0.0365 s. All output hashes agree with90698.
+
+**Decision:** restore the simpler scalar traversal in production, remove its
+unused block-scratch ledger, and retain the correct blocked candidate only in
+benchmark/test code. No default slower or lower-memory mode is introduced.
+Stop micro-tuning this copy and continue [complete-block Taylor pass fusion](../streaming-taylor-blocks/report.md)
+and file-transpose/pass reduction. These are warm shared **NFS** component
+measurements, not SSD/laptop results, a full FFT/encoder or an updated s18 ETA.

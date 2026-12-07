@@ -28,11 +28,19 @@ func rankVectorRows[Word transposeWord](data []Word, first, vectors, length, cap
 	for offset := uint64(0); offset < vectors; {
 		count := min(batch, vectors-offset)
 		work := tile[:int(count*length)]
-		transposeVectorTile(data[offset*length:(offset+count)*length], work, count, length)
+		for coefficient := uint64(0); coefficient < length; coefficient++ {
+			for j := uint64(0); j < count; j++ {
+				work[coefficient*count+j] = data[(offset+j)*length+coefficient]
+			}
+		}
 		if err := apply(work, columns, inverse, first+offset, count); err != nil {
 			return err
 		}
-		transposeVectorTile(work, data[offset*length:(offset+count)*length], length, count)
+		for coefficient := uint64(0); coefficient < length; coefficient++ {
+			for j := uint64(0); j < count; j++ {
+				data[(offset+j)*length+coefficient] = work[coefficient*count+j]
+			}
+		}
 		offset += count
 		if notice != nil {
 			phase := "rank-rows-vectors"
@@ -43,30 +51,6 @@ func rankVectorRows[Word transposeWord](data []Word, first, vectors, length, cap
 		}
 	}
 	return nil
-}
-
-// transposeVectorTile borrows disjoint exactly sized row-major slices after
-// caller admission. A fixed skewed local block reads and writes contiguous runs,
-// avoiding cache-set thrashing at power-of-two vector strides. It adds no
-// cardinality-sized allocation or thread pool; scratch is32*33 words per call.
-func transposeVectorTile[Word transposeWord](source, destination []Word, rows, columns uint64) {
-	const block = uint64(32)
-	var tile [32 * 33]Word
-	for row := uint64(0); row < rows; row += block {
-		rowEnd := min(rows, row+block)
-		for column := uint64(0); column < columns; column += block {
-			columnEnd := min(columns, column+block)
-			for r := row; r < rowEnd; r++ {
-				copy(tile[(r-row)*33:(r-row)*33+columnEnd-column], source[r*columns+column:r*columns+columnEnd])
-			}
-			for c := column; c < columnEnd; c++ {
-				out := destination[c*rows+row : c*rows+rowEnd]
-				for r := range out {
-					out[r] = tile[uint64(r)*33+c-column]
-				}
-			}
-		}
-	}
 }
 
 // rankMatrixVectors composes separable column/affine-row stages with two rank

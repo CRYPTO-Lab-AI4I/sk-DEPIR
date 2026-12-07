@@ -536,3 +536,5 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 - [Complete CPU disk-backed encoding](cpu-disk-encoding/report.md): five native
   file transforms, bounded products, owning canonical output and full matched
   file-fast/disk s10 workflows; backing/cache costs remain explicit.
+
+- [Bounded Taylor block fusion](streaming-taylor-blocks/report.md): CPU complete-block stage grouping versus per-level persistence, including file/decode/write/fsync costs; prepared, not full encoding.

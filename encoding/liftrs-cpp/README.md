@@ -387,4 +387,30 @@ origins, inverse recovery and failed admission. CPU-only compilation needs no
 CUDA/MPI. Returned native clocks include validation/layout/arithmetic; whole
 workflow measurements must add setup, file I/O and caller allocations.
 The next [matched file-fed comparison](../../experiments/streaming-file-tiles/report.md)
-includes those data-movement costs and remains unmeasured until execution.
+includes those data-movement costs; see verified90698/90702 results, with NFS/component limitations.
+
+
+## Bounded complete Taylor blocks
+
+`WideMatrix.ApplyTaylorBlocks32/64(data, workers, first, end, inverse)` converts
+levels `[first,end)` in a bounded row-major buffer using the same recurrence
+as full `Apply`. Forward visits levels from high to low; inverse reverses them.
+For a matrix with split `s`, buffer length must be a nonzero multiple of
+`2^(s+end)` and no larger than the global domain. Each complete aligned block
+has the same Taylor coefficients, so global row origin is irrelevant here.
+This differs from affine row evaluation, where the global origin is essential.
+
+For example, `matrix.ApplyTaylorBlocks64(tile, 8, 0, 4, false)` combines four
+local levels without persisting intermediate data. Eight-byte s18 storage needs
+at least32 MiB for one such block (64 MiB in the two-block experiment). No native
+payload scratch is allocated; the file adapter must separately budget serialization
+and I/O buffers. The caller chooses admitted buffers; no full-domain allocation,
+backend switch or runtime default is implicit. This is basis conversion, not a
+complete FFT or encoder. Checks precede mutation; runtime failures can leave
+private buffers partial. Calls borrow data and use the existing handle lock.
+
+[Independent scalar polynomial-division tests](taylor_test.go) cover32/64-bit
+slots, partial level intervals, serial/joined parallel passes, inverse recovery,
+per-level/fused equivalence and admission before mutation. The [bounded experiment](../../experiments/streaming-taylor-blocks/report.md)
+measures complete file/decode/arithmetic/encode/write/fsync cost rather than
+claiming the reduction in passes equals the speedup.

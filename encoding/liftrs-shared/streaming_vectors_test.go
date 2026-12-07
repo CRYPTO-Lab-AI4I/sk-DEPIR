@@ -109,7 +109,7 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 	// Reverse order for the second sample. These are warm-source/local-metadata
 	// measurements; label context/first-device-allocation effects separately.
 	for repeat := 0; repeat < 2; repeat++ {
-		layouts := []string{"blocked"}
+		layouts := []string{"scalar"}
 		if os.Getenv("PIR_STREAM_TILE_COMPARE_LAYOUT") == "1" {
 			layouts = []string{"scalar", "blocked"}
 		}
@@ -153,8 +153,8 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 			readDecode := time.Since(began)
 			start := time.Now()
 			runRows := rankVectorRows[Word]
-			if layout == "scalar" {
-				runRows = scalarStreamingVectorRows[Word]
+			if layout == "blocked" {
+				runRows = blockedStreamingVectorRows[Word]
 			}
 			var backendTime time.Duration
 			timedApply := func(tile []Word, columns, inverse bool, first, count uint64) error {
@@ -208,33 +208,33 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 	return map[string]any{"s": s, "vector_length": length, "vectors": count, "workers": workers, "first": first, "tile_bytes": words * width, "scratch_bytes": uint64(len(scratch)) * 8, "input_sha256": inputHash, "samples": records, "scope": "dense file-fed row-tile comparison, warm local input; no full FFT/SSD encoder, packing/upload or consumer GPU baseline"}
 }
 
-// Experiment-only exact former scalar layout, retained for matched performance
-// comparison. Production has one shared blocked implementation, not a mode flag.
-func scalarStreamingVectorRows[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], notice func(string, uint64, uint64)) error {
+// Experiment-only candidate:90702 did not demonstrate a consistent gain over
+// the simpler production traversal. Keep it available for reproducible comparison.
+func blockedStreamingVectorRows[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], notice func(string, uint64, uint64)) error {
 	if length == 0 || capacity < length || vectors > ^uint64(0)/length || uint64(len(data)) != vectors*length || apply == nil {
-		return fmt.Errorf("scalar baseline extent")
+		return fmt.Errorf("rank vector extent/callback/capacity")
 	}
 	batch := min(vectors, capacity/length)
 	if batch == 0 {
 		return nil
 	}
-	tile := make([]Word, batch*length)
+	var zero Word
+	width := uint64(8)
+	if _, ok := any(zero).(uint32); ok {
+		width = 4
+	}
+	if batch*length > uint64(^uint(0)>>1)/width {
+		return fmt.Errorf("rank vector tile exceeds platform")
+	}
+	tile := make([]Word, int(batch*length))
 	for offset := uint64(0); offset < vectors; {
 		count := min(batch, vectors-offset)
-		work := tile[:count*length]
-		for coefficient := uint64(0); coefficient < length; coefficient++ {
-			for j := uint64(0); j < count; j++ {
-				work[coefficient*count+j] = data[(offset+j)*length+coefficient]
-			}
-		}
+		work := tile[:int(count*length)]
+		transposeVectorTile(data[offset*length:(offset+count)*length], work, count, length)
 		if err := apply(work, columns, inverse, first+offset, count); err != nil {
 			return err
 		}
-		for coefficient := uint64(0); coefficient < length; coefficient++ {
-			for j := uint64(0); j < count; j++ {
-				data[(offset+j)*length+coefficient] = work[coefficient*count+j]
-			}
-		}
+		transposeVectorTile(work, data[offset*length:(offset+count)*length], length, count)
 		offset += count
 		if notice != nil {
 			phase := "rank-rows-vectors"
@@ -275,16 +275,16 @@ func TestStreamingLayoutBaselineAgreement(t *testing.T) {
 			}
 			return nil
 		}
-		if err := scalarStreamingVectorRows(old, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
+		if err := rankVectorRows(old, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
 			t.Fatal(err)
 		}
-		if err := rankVectorRows(new, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
+		if err := blockedStreamingVectorRows(new, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
 			t.Fatal(err)
 		}
 		if !reflect.DeepEqual(old, new) {
 			t.Fatal("experiment scalar/blocked layout mismatch")
 		}
-		if err := rankVectorRows(new, 100, 33, 65, 7*65, columns, true, apply, nil); err != nil || !reflect.DeepEqual(new, input) {
+		if err := blockedStreamingVectorRows(new, 100, 33, 65, 7*65, columns, true, apply, nil); err != nil || !reflect.DeepEqual(new, input) {
 			t.Fatal("layout inverse/tail mismatch", err)
 		}
 	}

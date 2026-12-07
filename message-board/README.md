@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 13:19 | STREAM-006 | Prepared | [90702 verified; scalar retained and Taylor fusion comparison ready](2026-12-07-1319-codex-stream-006-prepared.md) |
+| 2026-12-07 13:09 | STREAM-006 | Started | [Verify90702 and reduce bounded Taylor file passes](2026-12-07-1309-codex-stream-006-started.md) |
 | 2026-12-07 13:05 | STREAM-005 | Handoff | [90702 matched blocked-layout comparison submitted](2026-12-07-1305-codex-stream-005-handoff.md) |
 | 2026-12-07 13:04 | STREAM-005 | Prepared | [90698 verified; blocked layout correctness passes and comparison ready](2026-12-07-1304-codex-stream-005-prepared.md) |
 | 2026-12-07 12:59 | STREAM-005 | Started | [Verify dense tile pass and optimize shared memory layout copies](2026-12-07-1259-codex-stream-005-started.md) |
