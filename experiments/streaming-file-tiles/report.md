@@ -1,6 +1,6 @@
 # Dense file-fed CPU/CUDA tile comparison
 
-STREAM-004. **Prepared; not a measured result.**
+STREAM-004. **Submitted90698; results pending, not a measured result.**
 [Controller](run.py), [Slurm entry](run.sbatch), [controller self-check](test_controller.py),
 [bounded test workload](../../encoding/liftrs-shared/streaming_vectors_test.go),
 [new CPU operation](../../encoding/liftrs-cpp/vector.go),
@@ -90,3 +90,12 @@ compiled binary/library remain in `.cache/liftrs/streaming-file-tiles/dense-01/`
 Retain normal evidence even if later profile/hash review fails. After submission,
 hand off without scheduler polling or live-log analysis; verify saved evidence
 only on the completion notice.
+
+
+## Submission90698
+
+[Immutable receipt](submission-dense-01.json), pinned **6311878**, fresh
+`runs/dense-01/`, log `slurm-90698.log`. Same bounded one-H200/16core16GiB-host/
+512MiB-owned/30min envelope,8 nativeCPU workers. Source/guard/profile/checksum
+and explicit shared-filesystem logging retained. Submission is not success;
+await completion notice and verify saved evidence before updating performance.

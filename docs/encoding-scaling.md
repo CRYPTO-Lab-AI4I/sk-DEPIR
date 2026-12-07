@@ -4523,3 +4523,9 @@ without a full encode or repeating the just-passed sanitizer suite. Shared HPC
 filesystem/cache timing is not SSD or consumer-GPU performance. Use unchanged
 1H200/16CPU16GiBhost/512MiB-owned/30min envelope, then continue reduced-I/O/Taylor
 schedule work using the full tile cost. All full streaming-mode rows remain unrun.
+
+
+Dense file-fed component comparison **90698 submitted**, source6311878;
+[receipt](../experiments/streaming-file-tiles/submission-dense-01.json).
+Existing one-H200/16CPU16GiB-host/512MiB-owned/30min limits, CPU operation8workers;
+results pending. No agent monitoring or full-client runtime claim.

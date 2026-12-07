@@ -197,3 +197,9 @@ Next [dense file-fed CPU/CUDA comparison](../streaming-file-tiles/report.md) use
 one shared layout driver and the new bounded CPU operation. It includes local
 file decoding, layout conversion and fsync, while keeping scope distinct from
 full FFT/database encoding and consumer hardware. No new s18 ETA yet.
+
+
+The retained native gprof summary is verbatim producer output and has trailing
+padding on two column-header lines. Preserve its SHA-256 identity; source and
+document whitespace checks exclude that raw diagnostic formatting. This does not
+alter measured evidence or numerical behavior.

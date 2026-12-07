@@ -121,7 +121,7 @@ Caller scratch is explicit; narrow tiles can require two tile-equivalents of
 uint64 scratch at small batch sizes, now reflected in `PlanStreamingEncoding`.
 Independent CPU polynomial/Horner/inverse/admission tests pass. Next
 [dense file-fed CPU/CUDA measurement](../experiments/streaming-file-tiles/report.md)
-is prepared; no new full-client ETA follows.
+**submitted90698**, pinned6311878, within the same boundedGPU envelope; no new full-client ETA follows.
 
 ## Current distributed preprocessing step
 

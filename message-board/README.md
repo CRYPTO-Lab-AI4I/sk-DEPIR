@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 12:56 | STREAM-004 | Handoff | [90698 dense file-fed CPU/CUDA comparison submitted](2026-12-07-1256-codex-stream-004-handoff.md) |
 | 2026-12-07 12:55 | STREAM-004 | Prepared | [90693 verified; bounded CPU operation and dense file comparison ready](2026-12-07-1255-codex-stream-004-prepared.md) |
 | 2026-12-07 12:46 | STREAM-004 | Started | [Verify GPU tile pass; implement matching bounded CPU operations](2026-12-07-1246-codex-stream-004-started.md) |
 | 2026-12-07 12:44 | STREAM-003 | Handoff | [90693 corrected GPU validation submitted; unchanged limits](2026-12-07-1244-codex-stream-003-handoff.md) |
