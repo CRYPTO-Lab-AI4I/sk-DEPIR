@@ -4491,3 +4491,9 @@ numerical kernels and resource ceilings are unchanged. Retain the failed partial
 fixture/empty profile and raw evidence; no GPU numerical result or ETA is claimed.
 Retry only the never-started GPU validation in a fresh namespace/pinned source,
 within the existing1H200/512MiB-owned/16CPU/16GiB-host/30min envelope.
+
+
+Corrected GPU validation **90693 submitted**, source d6f2e4c, fresh tiles-02;
+[receipt](../experiments/streaming-batch-gpu/submission-tiles-02.json).
+Existing resource limits unchanged. Actual fixture regression precedes CUDA.
+Results pending; no state polling or full-client claims.

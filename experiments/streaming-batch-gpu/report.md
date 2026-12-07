@@ -1,6 +1,6 @@
 # Bounded parallel CPU/GPU vector work
 
-STREAM-002. **90673 failed during fixture generation before CUDA work; corrected retry prepared. GPU runtime validation remains pending.**
+STREAM-002. **90673 failed during fixture generation before CUDA work; corrected retry90693 submitted. GPU runtime validation remains pending.**
 [GPU worker](check.cu), [guarded controller](run.py), [Slurm entry](run.sbatch),
 [compile probe](compile_probe.cu), [CPU component evidence](../streaming-batch-cpu/runs/batch-01/analysis.json),
 [original bottleneck audit](../streaming-bottleneck-audit/report.md).
@@ -147,3 +147,12 @@ commands are recorded. The regression and controller tests pass; kernels and
 resource limits are unchanged. Retry uses a fresh namespace/source pin within
 the same one-H200/512MiB-owned/16core/16GiB-host/30min ceiling. No costly numerical
 phase needs repeating because the failed attempt never reached one.
+
+
+## Corrected retry90693 submitted
+
+[Immutable receipt](submission-tiles-02.json), pinned **d6f2e4c**, fresh output
+`runs/tiles-02/`, log `slurm-90693.log`. Same1H200/512MiB-owned/16CPU16GiB-host/
+30min ceiling; no extra capacity. Actual fixture generation and regression run
+before CUDA. Submission is not success; hand off without monitoring and verify
+saved normal/sanitized evidence after completion. Old partial evidence retained.
