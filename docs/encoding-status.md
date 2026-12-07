@@ -132,7 +132,7 @@ Shared layout copies now use fixed32x32 blocks with at most8.25KiB local scratch
 accounted in `PlanStreamingEncoding.LayoutScratchBytes`; no additional full tile,
 thread pool, file traffic or GPU transfer. Independent coordinates/tails/rank
 round trips pass. [Matched scalar/blocked follow-up](../experiments/streaming-file-tiles/report.md#matched-layout-follow-up)
-is prepared, not measured. Complete pipeline latency and separate backend/layout
+**submitted90702**, pinned875f6c4, unchanged boundedGPU resources; not measured. Complete pipeline latency and separate backend/layout
 costs will decide selection. All full streaming-mode cells remain unrun; no new s18 ETA.
 
 ## Current distributed preprocessing step

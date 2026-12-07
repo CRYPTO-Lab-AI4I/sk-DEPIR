@@ -1,0 +1,15 @@
+{
+  "job_id": "90702",
+  "name": "layout-01",
+  "recorded_utc": "2026-12-07T13:05:06.606614+00:00",
+  "revision": "875f6c4005b5728ab05270c63d8fbfbc2155eeec",
+  "command": "sbatch --parsable --output=experiments/streaming-file-tiles/slurm-%j.log experiments/streaming-file-tiles/run.sbatch layout-01 --revision 875f6c4",
+  "results": "experiments/streaming-file-tiles/runs/layout-01",
+  "log": "experiments/streaming-file-tiles/slurm-90702.log",
+  "cache": ".cache/liftrs/streaming-file-tiles/layout-01",
+  "resources": "1HPC H200/16 allocated CPU cores(8 native CPU workers)/16 GiB requested host RAM/12 GiB process RSS/512 MiB owned device cap/2 GiB cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Existing bounded oneGPU512MiB/16core16GiB-host/30min validation ceiling, no resource increase",
+  "scope": "Matched scalar/blocked local layout xCPU/CUDA x2 reversed repeats for dense32-row s16/s18 file tiles; backend-call time separated from layout overhead; identical kernels, no full FFT/client ETA",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling",
+  "change": "Extra4.125/8.25KiB local block scratch, accounted in resource planner; no extra full tile, threads, disk bytes or GPU transfers; retained output648MiB within2GiB cache"
+}

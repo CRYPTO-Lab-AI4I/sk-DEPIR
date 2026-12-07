@@ -4557,3 +4557,9 @@ selecting it on performance. Data648MiB within2GiB cache; existing oneGPU512MiB/
 new copy strategy loses, retain/revise the faster path before full integration.
 Further Taylor/file-pass reductions remain mandatory; no full streaming mode
 or canonical packed upload pipeline is claimed.
+
+
+Matched scalar/blocked layout component comparison **90702 submitted**, source
+875f6c4; [receipt](../experiments/streaming-file-tiles/submission-layout-01.json).
+Existing one-H200/16CPU16GiBhost/512MiB-owned/30min limits unchanged. Results
+pending, no agent monitoring or full-client runtime claim.

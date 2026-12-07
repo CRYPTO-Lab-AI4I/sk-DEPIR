@@ -1,6 +1,6 @@
 # Dense file-fed CPU/CUDA tile comparison
 
-STREAM-004. **90698 passed independent review. Matched blocked-layout follow-up is prepared; performance pending.**
+STREAM-004. **90698 passed independent review. Matched blocked-layout follow-up90702 submitted; performance pending.**
 [Controller](run.py), [Slurm entry](run.sbatch), [controller self-check](test_controller.py),
 [bounded test workload](../../encoding/liftrs-shared/streaming_vectors_test.go),
 [new CPU operation](../../encoding/liftrs-cpp/vector.go),
@@ -158,3 +158,13 @@ rank-matrix round trips and scalar-vs-blocked fixture agreement pass; GPU/device
 kernels are unchanged. Performance is pending; if complete tile time regresses,
 retain the faster traversal or revise the block strategy. This is a data-locality
 optimization, not a lower-memory mode or new full-client admission.
+
+
+## Layout comparison90702 submitted
+
+[Immutable receipt](submission-layout-01.json), pinned **875f6c4**, fresh
+`runs/layout-01/`, log `slurm-90702.log`. Same1H200/16CPU16GiB-host/512MiB-owned /
+30min ceiling; scalar/blocked comparison,2 reversed repeats/CPU/CUDA,648MiB data
+inside2GiB cache cap. Submission is not success; hand off without monitoring.
+After completion verify receipt/source/hashes/sample coverage before selecting
+a traversal or updating runtime claims.
