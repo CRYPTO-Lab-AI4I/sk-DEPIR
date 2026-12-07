@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 14:10 | STREAM-009 | Handoff | [90832 streamed spectrum-file product validation submitted](2026-12-07-1410-codex-stream-009-handoff.md) |
 | 2026-12-07 14:09 | STREAM-009 | Prepared | [90709 verified; bounded file spectrum product ready](2026-12-07-1409-codex-stream-009-prepared.md) |
 | 2026-12-07 14:00 | STREAM-009 | Started | [Verify90709 and stream bounded spectrum products](2026-12-07-1400-codex-stream-009-started.md) |
 | 2026-12-07 13:50 | STREAM-008 | Handoff | [90709 shared CPU/CUDA file FFT integration submitted](2026-12-07-1350-codex-stream-008-handoff.md) |

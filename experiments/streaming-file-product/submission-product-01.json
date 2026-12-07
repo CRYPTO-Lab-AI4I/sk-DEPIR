@@ -1,0 +1,15 @@
+{
+  "job_id": "90832",
+  "name": "product-01",
+  "recorded_utc": "2026-12-07T14:10:11.952496+00:00",
+  "revision": "b4a236fa7b7db66bbb8848978088a05ede951b07",
+  "command": "sbatch --parsable --output=experiments/streaming-file-product/slurm-%j.log experiments/streaming-file-product/run.sbatch product-01 --revision b4a236f",
+  "results": "experiments/streaming-file-product/runs/product-01",
+  "log": "experiments/streaming-file-product/slurm-90832.log",
+  "cache": ".cache/liftrs/streaming-file-product/product-01",
+  "resources": "HPC one H200/512 MiB owned-device cap/4 CPU cores(4 native workers)/16 GiB requested RAM/12 GiB process RSS/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing one-H200/512-MiB/16-core validation approval; unchanged host/storage/deadline limits, no increase",
+  "scope": "2^18-point s16/s18 subdomains, CPU and explicit hybrid file FFT/read-only spectrum product/inverse, scalar independent sparse coefficient-convolution oracle,53-byte section offset; not full encoding/authenticated preprocessing/laptop or full s18 runtime.",
+  "buffers": "Storage FFT128/256 KiB and product96/192 KiB at4/8-byte widths; external backend/fixture/oracle/runtime/device/context costs separate and guarded. No extra workspace file.21 MiB raw retention plus106 prefix bytes.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

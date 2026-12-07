@@ -178,7 +178,9 @@ Next [streamed spectrum-section product](../experiments/streaming-file-product/r
 shared read-only section I/O with three explicit host tiles, no added workspace
 file, CPU native and existing CUDA pointwise arithmetic. Local scalar/malformed/
 unaligned/tail tests pass; scheduled CPU/hybrid forward/product/inverse integration
-against independent coefficient convolution is pending. Verified artifact loader,
+against independent coefficient convolution is pending.
+[90832 submitted](../experiments/streaming-file-product/submission-product-01.json), sourceb4a236f,
+HPC1H200/512 MiB-owned/4 cores/16 GiB requested RAM, existing limits. Verified artifact loader,
 prefix composition and canonical tightly packed output remain unfinished.
 No full low-memory database encoding or new s18 ETA is established.
 

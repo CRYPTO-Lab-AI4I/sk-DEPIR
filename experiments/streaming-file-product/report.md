@@ -1,7 +1,7 @@
 # Streamed file spectrum product
 
-STREAM-009. **Prepared; bounded CPU correctness checks pass, CPU/CUDA scheduled
-integration unmeasured.** A receipt will pin the source before submission. This
+STREAM-009. **Submitted90832; bounded CPU correctness checks pass, CPU/CUDA scheduled
+integration unmeasured.** [Receipt](submission-product-01.json) pins sourceb4a236f. This
 is polynomial-product integration, not the complete PIR database encoder.
 
 ## Implementation and evidence boundaries
@@ -129,3 +129,13 @@ and verified artifact section loading into the cyclic encoding schedule; reduce
 high-window passes/transfer/call cost, then canonical tightly packed output.
 Permutation/masking remain deferred. Full s18 streaming encoding and updated
 whole-client runtime estimates remain unvalidated.
+
+## Submission90832
+
+[Immutable receipt](submission-product-01.json), sourceb4a236f, fresh
+`runs/product-01/`, [Slurm log](slurm-90832.log). Same one-H200/512 MiB-owned/
+4-core16 GiB-host/30-minute validation subset. Exact committed source preflight
+passed1028 inputs. Native scalar product/online regressions, CPU-only convolution
+pipeline/matrix encoding checks, ordinary/optional-tag tests, combined vet,
+controller and syntax checks passed before submission. Source and receipt are
+committed separately. No agent monitoring; submission is not success.

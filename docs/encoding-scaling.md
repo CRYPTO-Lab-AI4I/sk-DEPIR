@@ -4696,3 +4696,10 @@ hashes, transfer/I/O counts, explicit storage and unchanged one-H200512 MiB/
 locking the integration tile size or accepting current high-window overhead.
 Afterward compose prefix/truncation, verified code-section loading and canonical
 tightly packed sink; full low-memory database encoding remains unrun.
+
+
+Streamed spectrum-file product **90832 submitted**, sourceb4a236f;
+[receipt](../experiments/streaming-file-product/submission-product-01.json).
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation envelope.
+CPU/explicit hybrid,2^18-point s16/s18 subdomains with independent scalar oracle;
+results pending, no agent monitoring or full-encoding ETA.
