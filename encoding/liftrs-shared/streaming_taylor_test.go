@@ -95,3 +95,16 @@ func TestStreamingCoalescedAdmission(t *testing.T) {
 		t.Fatal("unknown read mode")
 	}
 }
+
+// Admission for the next coupled benchmark, before allocating files or loading
+// a GPU. The largest wide storage peak exceeds the old4-MiB fixture cap.
+func TestStreamingTileScheduleAdmission(t *testing.T) {
+	for _, width := range []uint64{4, 8} {
+		for _, c := range [][3]uint64{{8192, 64, 3}, {65536, 128, 6}, {262144, 256, 8}} {
+			p, err := newFileFFTPlan(fileFFTOptions{Elements: 1 << 20, Width: width, TileBytes: c[0] * width, TransposeEdge: c[1], FuseLevels: int(c[2]), TaylorReads: "packed", HostLimit: 32 << 20})
+			if err != nil || p.HostPayloadBytes != 4*c[0]*width {
+				t.Fatal(c, width, p, err)
+			}
+		}
+	}
+}

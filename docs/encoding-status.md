@@ -2042,16 +2042,32 @@ validate bounded canonical output before proposing a full encoding allocation.
 
 ### Bounded Taylor source-read optimization
 
-[Prepared comparison](../experiments/streaming-taylor-reads/report.md) preserves the
-shared CPU/hybrid arithmetic and packed GPU snapshots. Explicit coalesced reads
-merge only active overlapping/adjacent source intervals, then copy back to their
-original slots. Extra admitted host staging≤4 MiB(s≤16)/8 MiB(wider slots); fewer
-file reads/bytes/decodes expected, extra copies, unchanged GPU calls/transfers,
-transforms, writes and two-file storage. Runtime remains unmeasured; original
-packed reads stay default. Focused snapshot and CPU Horner/inverse checks pass.
-Representative2^20-point s16/s18 CPU/hybrid comparison uses the unchanged one-H200/
-512 MiB-owned/4-core16 GiB-host validation subset. This is not a full encoding
-measurement or evidence of feasible full-s18 runtime.
+[Verified91181](../experiments/streaming-taylor-reads/report.md#verified-result91181):
+all CPU/hybrid forward/inverse outputs, profiles,1064 source inputs,192 MiB raw
+files, command/guard and paired counter checks pass on2^20-point s16/s18 subdomains.
+HPC1H200/4cores/16 GiB requested host RAM,221.328 MiB sampled worker RSS,
+88.806 seconds controller. Coalescing uses the same arithmetic, zeros, writes,
+workfiles and GPU transfers; extra copies trade32/64 KiB staging for fewer reads
+in these cases (general maximum4/8 MiB for32/64-bit slots).
 
-Comparison **91181 submitted**, [receipt](../experiments/streaming-taylor-reads/submission-reads-01.json),
-source27bbe30; existing limits unchanged. Results/timings pending; no polling.
+| Field / direction | CPU packed → coalesced complete time | Hybrid packed → coalesced complete time |
+|---|---|---|
+| s16 forward |1.25418 →1.18298 seconds |0.93082 →0.96200 seconds |
+| s16 inverse |0.95234 →0.95654 seconds |0.65255 →0.63762 seconds |
+| s18 forward |1.61682 →1.57626 seconds |1.40055 →1.29625 seconds |
+| s18 inverse |1.06425 →1.06115 seconds |0.77739 →0.77284 seconds |
+
+Read calls91311→70956 (22.29% fewer); logical reads180.986→141.521 MiB(s16),
+361.973→283.041 MiB(s18),21.81% fewer bytes. Write calls40639 and hybrid calls7743
+are unchanged;477.699 MiB each-way GPU payload at s18 remains. Profiled fixed-order
+warm NFS timings are mixed; optional coalescing does not become default. No large
+runtime/laptop/SSD/full-s18 ETA follows from the byte reduction.
+
+Next [bounded tile/transpose/fusion comparison](../experiments/streaming-tile-schedule/report.md)
+uses existing parameters to amortize calls and reduce intermediate Taylor traffic
+before any new GPU representation. Storage payloads128 KiB→1 MiB→4 MiB(s16),
+256 KiB→2 MiB→8 MiB(s18); device parallel-vector tiles64 KiB→512 KiB→2 MiB(s16),
+128 KiB→1 MiB→4 MiB(s18), with field tables/metadata/context/native scratch extra.
+More local fusion changes the CPU/GPU work split; complete runtime/setup and
+measured aggregate device/RSS evidence remain pending. Existing validation budget
+unchanged. Full streaming-mode tables remain unrun.

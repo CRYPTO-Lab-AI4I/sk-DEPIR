@@ -4817,7 +4817,7 @@ No large default or full-s18 ETA follows from noisy warm HPC NFS diagnostics.
 
 ### STREAM-005 reduce repeated Taylor source reads
 
-Next [bounded source-read comparison](../experiments/streaming-taylor-reads/report.md)
+[Verified source-read comparison91181](../experiments/streaming-taylor-reads/report.md#verified-result91181)
 merges active overlapping/adjacent intervals from the existing degree/ticket rules,
 reads/decodes the union once, then copies into unchanged packed slots. Preserve
 inactive zeros and source independence; shared CPU/CUDA arithmetic, target writes,
@@ -4826,8 +4826,8 @@ distributed/reference access remains unchanged.
 
 Trade-off: additional admitted staging≤4 MiB(s≤16)/8 MiB(wider fields), plus tiny
 interval metadata and one copy per active source slot. File calls/bytes/decodes
-should fall, setup and disk capacity are unchanged, complete runtime/copy cost
-unmeasured. Default remains packed; coalesced requires explicit selection and
+fell in the bounded run; setup and disk capacity are unchanged. Complete latency
+is mixed as recorded below; large runtime/copy cost remains unmeasured. Default remains packed; coalesced requires explicit selection and
 host cap. Compare2^20-point s16/s18 forward/inverse CPU and explicit hybrid using
 the established one-H200/512 MiB-owned/4-core16 GiB-host subset, saving each completed
 case/profile/raw files. Focused ordinary snapshot and native Horner/inverse tests
@@ -4838,5 +4838,36 @@ costs; select only a measured candidate. Then reduce GPU call/transfer duplicati
 complete packed message/remote cache/upload/restart adapters and measure the complete
 file schedule before larger admission. Full streaming s16–18 encoding remains unrun.
 
-Paired source-read comparison **91181 submitted**, source27bbe30; [receipt](../experiments/streaming-taylor-reads/submission-reads-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Paired source-read comparison **91181 verified**, source27bbe30; [report](../experiments/streaming-taylor-reads/report.md#verified-result91181).
+1064 source inputs/192 MiB raw files/profile/guards and identical output/write/GPU
+invariants pass. Read calls91311→70956, bytes−21.81%, but complete times mixed:
+s18 CPU forward1.61682→1.57626 s, inverse1.06425→1.06115 s; hybrid forward
+1.40055→1.29625 s, inverse0.77739→0.77284 s. s16 hybrid forward slowed3.35% and
+CPU inverse0.44%. Profiled fixed-order warm HPC NFS, no reliable total-speedup
+claim. Extra32/64 KiB staging here, general maximum4/8 MiB. Packed stays default.
+HPC1H200/4cores16 GiB-requested;221.328 MiB worker RSS,88.806 s controller.
+
+### STREAM-005 amortize bounded calls and remove intermediate passes
+
+Next [tile/transpose/fusion comparison](../experiments/streaming-tile-schedule/report.md)
+uses the existing schedule knobs before designing a new GPU ABI. Three coupled
+settings8192/65536/262144 tile words,64/128/256 transpose edge,3/6/8 local fused
+levels on the same2^20-point s16/s18 subdomains. Packed reads throughout; CPU and
+explicit hybrid forward/inverse, same full oracle. Reuse shared worker/guards,
+persist each completed case, measure total and phase clocks plus exact traffic.
+No extra small-case suite/calibration or new arithmetic/kernel.
+
+Storage payload grows128 KiB→1 MiB→4 MiB(s16),256 KiB→2 MiB→8 MiB(s18), plus
+native scratch/metadata/runtime/oracles/cache. Device two-tile payload64 KiB→
+512 KiB→2 MiB(s16),128 KiB→1 MiB→4 MiB(s18), plus field metadata/tables/context.
+Larger bounded memory may amortize calls and avoid intermediate Taylor I/O and
+transfers; additional local CPU work can reduce GPU benefit. Setup/runtime are
+unmeasured; defaults unchanged and small budgets remain supported. Existing
+one-H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute subset suffices;
+288 MiB raw retention. The test fixture explicitly admits32 MiB storage payload
+so the8 MiB wide plan fits; allocation-free admission regression covers all rows.
+
+After evidence review select only a measured bounded candidate with explicit
+memory/setup/runtime scope, then optimize remaining compact transfers/batching if
+still needed. Compose packed inputs and complete client/transport/recovery next;
+full streaming s16–18 and reliable full-s18 runtime remain unmeasured.

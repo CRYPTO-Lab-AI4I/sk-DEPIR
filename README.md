@@ -79,8 +79,10 @@ genuine small CPU/hybrid checks. [Canonical tightly packed output91135 passed](e
 genuine small CPU/hybrid codeword/byte oracles; synthetic bucket ordering reduced
 logical traffic69.25→37.25 MiB and was faster in both small paired samples.
 Its projected s18 RAM/I/O trade-off remains unmeasured; no large default is selected.
-Next [compare coalesced Taylor source reads](experiments/streaming-taylor-reads/report.md)
-with≤4/8 MiB extra staging and unchanged arithmetic/GPU transfers. The code reader uses bounded checksum/range scans,
+[Coalesced Taylor reads91181 passed](experiments/streaming-taylor-reads/report.md#verified-result91181)
+with22% fewer read calls/bytes, but mixed complete runtime and unchanged GPU traffic;
+it stays optional. Next [compare bounded tile/fused-stage settings](experiments/streaming-tile-schedule/report.md)
+to reduce file/GPU calls and intermediate transfers, with memory costs explicit. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.

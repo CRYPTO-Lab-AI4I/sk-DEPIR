@@ -15,7 +15,14 @@ import (
 	"time"
 )
 
-func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string, reads ...string) map[string]any {
+// Test-only settings expose existing storage knobs without duplicating a schedule.
+type fileFFTIntegrationConfig struct {
+	ReadMode        string
+	TileWords, Edge uint64
+	Fused           int
+}
+
+func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string, tuning ...fileFFTIntegrationConfig) map[string]any {
 	t.Helper()
 	h, _, err := canonicalScalingCodeHeader(s, 5, 1, 1<<uint(2*s))
 	if err != nil {
@@ -28,10 +35,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		tileWords, edge, fused = 256, 8, 2
 	}
 	readMode := "packed"
-	if len(reads) > 0 {
-		readMode = reads[0]
+	if len(tuning) > 0 {
+		readMode = tuning[0].ReadMode
+		tileWords, edge, fused = tuning[0].TileWords, tuning[0].Edge, tuning[0].Fused
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 4 << 20, FuseLevels: fused, TaylorReads: readMode})
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +177,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {
@@ -239,9 +247,39 @@ func TestStreamingTaylorReadsComparison(t *testing.T) {
 		}
 		for _, s := range []int{16, 18} {
 			if s == 16 {
-				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, reads))
+				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, fileFFTIntegrationConfig{reads, 8192, 64, 3}))
 			} else {
-				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, reads))
+				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, fileFFTIntegrationConfig{reads, 8192, 64, 3}))
+			}
+			data, err := json.MarshalIndent(cases, "", "  ")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(filepath.Join(out, "cases.json"), append(data, '\n'), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+}
+
+// Existing knobs only: compare complete file work instead of extrapolating
+// GPU kernel clocks. Each saved case survives any failure in a later case.
+func TestStreamingTileScheduleComparison(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit bounded tile/fusion comparison")
+	}
+	var cases []map[string]any
+	for _, config := range []fileFFTIntegrationConfig{{"packed", 8192, 64, 3}, {"packed", 65536, 128, 6}, {"packed", 262144, 256, 8}} {
+		directory := filepath.Join(cache, fmt.Sprintf("tile%d-fused%d", config.TileWords, config.Fused))
+		if err := os.Mkdir(directory, 0700); err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range []int{16, 18} {
+			if s == 16 {
+				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, config))
+			} else {
+				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, config))
 			}
 			data, err := json.MarshalIndent(cases, "", "  ")
 			if err != nil {

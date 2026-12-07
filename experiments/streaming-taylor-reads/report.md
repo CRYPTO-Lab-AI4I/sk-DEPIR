@@ -1,6 +1,6 @@
 # Coalesced Taylor source reads
 
-STREAM-013. Prepared bounded CPU/hybrid comparison; timings unmeasured. No
+STREAM-013. **Verified91181: all correctness, counter and guard checks passed.** No
 read-mode default changes. [Runner](run.sbatch), [controller](run.py),
 [controller regression](test_controller.py),
 [shared file FFT](../../encoding/liftrs-shared/streaming_fft.go),
@@ -94,3 +94,43 @@ controller regressions, combined vet, resource and syntax checks passed before
 submission. Device execution/timings await completion. Source and receipt are
 separate commits. Register ignored notifier and yield; no polling. Submission
 is not success or a mode-selection decision.
+
+
+## Verified result91181
+
+[Receipt](submission-reads-01.json), [review script](analyze.py),
+[analysis](runs/reads-01/analysis.json), [results](runs/reads-01/results.json),
+[samples](runs/reads-01/cases.json), [profile](runs/reads-01/cpu.pprof),
+[profile summary](runs/reads-01/profile.log), [filesystem](runs/reads-01/filesystem.log),
+[Slurm log](slurm-91181.log). Recheck with `python3 experiments/streaming-taylor-reads/analyze.py`.
+
+Source27bbe30,1064 committed source inputs,192 MiB retained raw files, all outputs,
+exact paired read/write/GPU invariants, profile, commands and guards independently
+verify. HPC1H200/4 CPU cores/16 GiB requested RAM; worker peak RSS221.328 MiB,
+controller88.806 s. These are profiled fixed-order warm NFS diagnostics.
+
+| Field / direction | CPU packed → coalesced complete time | Hybrid packed → coalesced complete time |
+|---|---|---|
+| s16 forward |1.25418 →1.18298 seconds |0.93082 →0.96200 seconds |
+| s16 inverse |0.95234 →0.95654 seconds |0.65255 →0.63762 seconds |
+| s18 forward |1.61682 →1.57626 seconds |1.40055 →1.29625 seconds |
+| s18 inverse |1.06425 →1.06115 seconds |0.77739 →0.77284 seconds |
+
+Per transform, read calls91311→70956 (**22.29% fewer**), read bytes fall21.81%:
+s16 180.986→141.521 MiB; s18 361.973→283.041 MiB. Write calls remain40639;
+all write bytes,7743 hybrid GPU calls, output hashes and transfer bytes are identical.
+Hybrid still transfers238.850 MiB each way at s16,477.699 MiB each way at s18.
+Planned storage payload128→160 KiB at s16 and256→320 KiB at s18, plus other memory
+listed above. General maximum extra staging4/8 MiB is not allocated by these tiles.
+
+Taylor phase time declined slightly in every pair, but total latency was mixed:
+s16 hybrid forward slowed3.35%, CPU inverse slowed0.44%, other totals improved
+0.29–7.45%. One profiled fixed-order pair with changing transpose/writeback time
+cannot establish a reliable overall speedup. Coalescing remains optional, packed
+reads remain default; reduced bytes are measured, large runtime benefit is unknown.
+
+Next [compare existing bounded tile/transpose/fusion settings](../streaming-tile-schedule/report.md)
+before adding a GPU ABI/representation. Larger tiles can amortize calls; more
+local fused levels can remove intermediate file passes and GPU transfers, trading
+more bounded RAM/device storage and CPU-local work. Measure whole CPU/hybrid times
+and exact traffic, not just kernel time. Full low-memory encoding remains unrun.
