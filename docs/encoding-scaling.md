@@ -4730,3 +4730,10 @@ scheduled check usesK8193,L32768 (odd dimension15),N262144 at both widths, CPU
 and explicit hybrid, same1H200512 MiB/4core16 GiB-host/30-minute validation subset.
 Then verified code-section loading, full coefficient composition and canonical
 tightly packed sink; maintain high-window I/O/GPU traffic optimization gate.
+
+
+Two-file prefix-product integration **90923 submitted**, source847289b;
+[receipt](../experiments/streaming-prefix-product/submission-prefix-01.json).
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset,
+no added work file. CPU/explicit hybrid, odd prefix dimension15 and promoted
+2^18-point s16/s18 subdomains; results pending, no monitoring/full-encoding ETA.

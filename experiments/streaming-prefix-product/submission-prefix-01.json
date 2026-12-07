@@ -1,0 +1,15 @@
+{
+  "job_id": "90923",
+  "name": "prefix-01",
+  "recorded_utc": "2026-12-07T14:21:47.252348+00:00",
+  "revision": "847289b32c00c04c680ba2090e2d151aedf766cf",
+  "command": "sbatch --parsable --output=experiments/streaming-prefix-product/slurm-%j.log experiments/streaming-prefix-product/run.sbatch prefix-01 --revision 847289b",
+  "results": "experiments/streaming-prefix-product/runs/prefix-01",
+  "log": "experiments/streaming-prefix-product/slurm-90923.log",
+  "cache": ".cache/liftrs/streaming-prefix-product/prefix-01",
+  "resources": "HPC one H200/512 MiB owned-device cap/4 CPU cores(4 native workers)/16 GiB requested RAM/12 GiB process RSS/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing one-H200/512-MiB/16-core validation approval; unchanged host/storage/deadline limits, no increase",
+  "scope": "s16/s18 base-field inputs K8193/L32768 odd dimension15/N262144. Two sibling prefix regions, FFT/product/inverse, firstK coefficients promoted with zero tail; CPU and explicit hybrid versus independent scalar truncated convolution. Not full encoding/packed input/authenticated artifacts.",
+  "buffers": "Storage FFT64/128 KiB plus external backend costs, preparation<=3 tiles/promotion2. Two work files remain N*width; no third workspace.15 MiB+128 KiB+16 bytes retained fixtures.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

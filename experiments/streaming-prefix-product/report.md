@@ -1,7 +1,7 @@
 # Two-file streamed prefix product
 
-STREAM-010. **Prepared; independent small CPU checks pass, scheduled CPU/CUDA
-prefix integration unmeasured.** A receipt will pin the source before submission.
+STREAM-010. **Submitted90923; independent small CPU checks pass, scheduled CPU/CUDA
+prefix integration unmeasured.** [Receipt](submission-prefix-01.json) pins source847289b.
 This is H=(P*M) mod X^K and promotion, not complete database encoding.
 
 ## Implementation and invariant
@@ -137,3 +137,13 @@ compose complete mathematical coefficients, then canonical tightly packed output
 Reduce high-window repeated calls/source transfers before full-scale admission.
 Secret permutation/masking stay deferred. Full low-memory s18 encoding and a
 credible whole-client runtime remain unvalidated.
+
+## Submission90923
+
+[Immutable receipt](submission-prefix-01.json), source847289b, fresh
+`runs/prefix-01/`, [Slurm log](slurm-90923.log). Same one-H200/512 MiB-owned/
+4-core16 GiB-host/30-minute validation subset. Exact committed source preflight
+passed1037 inputs. Independent CPU prefix/region/failure/whole-file regressions,
+optional-tag compilation/preflight, ordinary tests, combined vet/controller/syntax
+checks passed before submission. Source and receipt are committed separately;
+no agent monitoring. Submission is not success.

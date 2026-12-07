@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 14:21 | STREAM-010 | Handoff | [90923 two-file prefix-product integration submitted](2026-12-07-1421-codex-stream-010-handoff.md) |
 | 2026-12-07 14:20 | STREAM-010 | Prepared | [90832 verified; two-file prefix integration ready](2026-12-07-1420-codex-stream-010-prepared.md) |
 | 2026-12-07 14:12 | STREAM-010 | Started | [Verify90832 and integrate two-file prefix products](2026-12-07-1412-codex-stream-010-started.md) |
 | 2026-12-07 14:10 | STREAM-009 | Handoff | [90832 streamed spectrum-file product validation submitted](2026-12-07-1410-codex-stream-009-handoff.md) |

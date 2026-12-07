@@ -190,7 +190,10 @@ Next [two-file prefix product](../experiments/streaming-prefix-product/report.md
 uses sibling regions in one workspace plus the other for scratch, with no third
 file. Shared region FFT/product core and independent CPU truncation/promotion
 checks pass, including odd/even splits and boundary failures. Scheduled hybrid
-validation is pending. Streamed inputs currently use uint32 base slots; packed
+validation is pending.
+[90923 submitted](../experiments/streaming-prefix-product/submission-prefix-01.json), source847289b,
+HPC1H200/512 MiB-owned/4 cores/16 GiB requested RAM, existing limits.
+Streamed inputs currently use uint32 base slots; packed
 input, verified artifact loader, full coefficient composition and canonical tight
 packed sink remain unfinished. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
