@@ -64,8 +64,13 @@ type fileFFTStats struct {
 	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
 }
 
+type wordFile interface {
+	io.ReaderAt
+	io.WriterAt
+}
+
 type fileWordStore[Word transposeWord] struct {
-	file  *os.File
+	file  wordFile
 	raw   []byte
 	width uint64
 	stats *fileFFTStats
@@ -182,21 +187,42 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(p.Options.Elements*width) {
 		return stats, fmt.Errorf("file FFT work files/extent/alias")
 	}
-	// Complete metadata admission precedes any private-file mutation.
-	levels := bits.Len64(p.Rows) - 1
-	degrees := make([][]uint64, levels)
-	for level := range degrees {
-		terms, e := backend.Degrees(level)
-		if e != nil {
-			return stats, e
-		}
-		probe := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1, Level: level, Degrees: terms}
-		if _, _, _, _, e = probe.validate(); e != nil {
-			return stats, e
-		}
-		degrees[level] = append([]uint64(nil), terms...)
+	if _, err = fileFFTDegrees(p, backend); err != nil {
+		return stats, err
 	}
 	if err = second.Truncate(int64(p.Options.Elements * width)); err != nil {
+		return stats, err
+	}
+	input, e := newFileRegion(first, 0, p.Options.Elements*width)
+	if e != nil {
+		return stats, e
+	}
+	scratch, e := newFileRegion(second, 0, p.Options.Elements*width)
+	if e != nil {
+		return stats, e
+	}
+	return applyFileFFTRegions(p, input, scratch, inverse, backend, notice)
+}
+
+// applyFileFFTRegions shares the same transform body with whole-file execution.
+// It checks disjoint extents, never truncates an owning file, and preserves bytes
+// outside both admitted regions. Prefix siblings therefore survive scratch use.
+func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64)) (fileFFTStats, error) {
+	var stats fileFFTStats
+	checked, err := newFileFFTPlan(p.Options)
+	width := uint64(8)
+	var zero Word
+	if _, ok := any(zero).(uint32); ok {
+		width = 4
+	}
+	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
+		return stats, fmt.Errorf("file FFT region plan/callback/width")
+	}
+	if err = checkFileRegions(first, second); err != nil {
+		return stats, err
+	}
+	degrees, err := fileFFTDegrees(p, backend)
+	if err != nil {
 		return stats, err
 	}
 	values := make([]Word, p.TileWords)
@@ -243,7 +269,7 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{&store, backend.Window}, fileTaylorLink[Word]{}, progress)
 		}, notice)
 	}
-	vectors := func(file *os.File, columns bool) error {
+	vectors := func(file fileRegion, columns bool) error {
 		began := time.Now()
 		defer func() {
 			if columns {
@@ -279,7 +305,7 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 		}
 		return nil
 	}
-	transpose := func(plan fileTransposePlan, source, destination *os.File, phase string) error {
+	transpose := func(plan fileTransposePlan, source, destination fileRegion, phase string) error {
 		began := time.Now()
 		defer func() { stats.Transpose += time.Since(began) }()
 		current, e := transposeWordFile(plan, source, destination, func(done, total uint64) { notify(phase, done, total) })
@@ -296,4 +322,23 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 			func() error { return transpose(p.Backward, second, first, "file-transpose-rows") })
 	})
 	return stats, err
+}
+
+// Metadata is small and rechecked for whole-file and region callers before
+// either can mutate private scratch. It never loads a domain payload.
+func fileFFTDegrees[Word transposeWord](p fileFFTPlan, backend fileFFTBackend[Word]) ([][]uint64, error) {
+	levels := bits.Len64(p.Rows) - 1
+	degrees := make([][]uint64, levels)
+	for level := range degrees {
+		terms, e := backend.Degrees(level)
+		if e != nil {
+			return nil, e
+		}
+		probe := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1, Level: level, Degrees: terms}
+		if _, _, _, _, e = probe.validate(); e != nil {
+			return nil, e
+		}
+		degrees[level] = append([]uint64(nil), terms...)
+	}
+	return degrees, nil
 }

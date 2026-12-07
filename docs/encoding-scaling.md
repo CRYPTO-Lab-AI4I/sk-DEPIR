@@ -4698,8 +4698,35 @@ Afterward compose prefix/truncation, verified code-section loading and canonical
 tightly packed sink; full low-memory database encoding remains unrun.
 
 
-Streamed spectrum-file product **90832 submitted**, sourceb4a236f;
+Streamed spectrum-file product **90832 passed** (review below), sourceb4a236f;
 [receipt](../experiments/streaming-file-product/submission-product-01.json).
 Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation envelope.
 CPU/explicit hybrid,2^18-point s16/s18 subdomains with independent scalar oracle;
-results pending, no agent monitoring or full-encoding ETA.
+No agent monitoring or full-encoding ETA.
+
+
+### STREAM-002 spectrum product passed; two-file prefix integration
+
+[90832 verified](../experiments/streaming-file-product/report.md#verified-result90832):1028 source
+inputs/profile/21 MiB+106 bytes raw files/scalar-convolution/traffic/transfer checks
+pass without guards. HPC1H200/4 cores/16 GiB requested RAM,155.809 MiB sampled
+worker RSS,3.194 MiB maximum owned device payload,99.753 s controller. CPU/hybrid
+share file FFT/product/inverse; no full-size or cross-s latency inference from
+these deliberately small profiled warm NFS diagnostics. High-window call/transfer
+reduction remains required before full-runtime admission.
+
+Proceed [two-file prefix product](../experiments/streaming-prefix-product/report.md):
+first workspace stores P/M in disjoint [0,L)/[L,2L) regions, second supplies FFT
+scratch;2L≤N already admitted. Existing FFT/product body is reused through checked
+regions rather than adding a third temporary file. Stream uint32 base P/message,
+validate base ranges/P[0]=1, forward both, product/inverse, retain K base coefficients
+and zero-pad to N for the full transform. Promotion/source I/O costs are explicit;
+no full P/message/output/index host array or automatic source authenticity claim.
+K1 remains unsupported in this adapter; resident support unchanged.
+
+Independent CPU convolution tests pass s4/s16/s18 andK2/9/17 with odd/even splits;
+region bounds/alias/truncation and metadata-before-resize regressions pass. Next
+scheduled check usesK8193,L32768 (odd dimension15),N262144 at both widths, CPU
+and explicit hybrid, same1H200512 MiB/4core16 GiB-host/30-minute validation subset.
+Then verified code-section loading, full coefficient composition and canonical
+tightly packed sink; maintain high-window I/O/GPU traffic optimization gate.

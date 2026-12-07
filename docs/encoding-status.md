@@ -178,10 +178,21 @@ Next [streamed spectrum-section product](../experiments/streaming-file-product/r
 shared read-only section I/O with three explicit host tiles, no added workspace
 file, CPU native and existing CUDA pointwise arithmetic. Local scalar/malformed/
 unaligned/tail tests pass; scheduled CPU/hybrid forward/product/inverse integration
-against independent coefficient convolution is pending.
-[90832 submitted](../experiments/streaming-file-product/submission-product-01.json), sourceb4a236f,
-HPC1H200/512 MiB-owned/4 cores/16 GiB requested RAM, existing limits. Verified artifact loader,
-prefix composition and canonical tightly packed output remain unfinished.
+against independent coefficient convolution **passed90832**, sourceb4a236f.
+[Verified report](../experiments/streaming-file-product/report.md#verified-result90832):1028 source
+inputs/profile/21 MiB+106 bytes files/independent scalar product/I/O/transfer checks
+pass, no guards. HPC1H200/4 cores/16 GiB requested RAM, sampled worker RSS155.809 MiB,
+owned device maximum3.194 MiB, controller99.753 s. s18 bounded2^18-point complete
+CPU/hybrid0.733/0.474 s; s16 diagnostic14.632/14.382 s is tiny-transpose NFS-bound,
+not a scaling baseline. Fixed-order profiled diagnostics, no whole-client ETA.
+
+Next [two-file prefix product](../experiments/streaming-prefix-product/report.md)
+uses sibling regions in one workspace plus the other for scratch, with no third
+file. Shared region FFT/product core and independent CPU truncation/promotion
+checks pass, including odd/even splits and boundary failures. Scheduled hybrid
+validation is pending. Streamed inputs currently use uint32 base slots; packed
+input, verified artifact loader, full coefficient composition and canonical tight
+packed sink remain unfinished. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
 
 ## Current distributed preprocessing step

@@ -1074,3 +1074,22 @@ fsync/publication. [Tests](streaming_product_test.go) cover odd tails, offsets,
 resource/extent/alias/short-read/kernel failures; [product integration](../../experiments/streaming-file-product/report.md)
 compares file FFT/product/inverse against scalar coefficient convolution before
 claiming the complete cyclic encoding pipeline.
+
+
+`fileRegion` admits a bounded byte range of a sized private file, checks overlap
+by actual file identity, and rejects I/O outside that range. The existing FFT and
+pointwise bodies now accept these regions; whole-file wrappers remain. Region
+execution never truncates or closes its owner. Metadata checks precede resizing
+scratch; bounds/alias/truncation and guard-byte regressions preserve sibling data.
+
+`filePrefixProduct` uses those siblings for P/M in the first work file and the
+second for scratch. It streams uint32 base-field slots (not packed input), checks
+P[0]=1/ranges, computes/truncates the prefix product and zero-pads H to the full
+domain. It requiresK≥2 and2L≤N, with L=nextPowerOfTwo(2K-1); no third work file or
+full host array. Backend/field/code provenance is explicit upstream; I/O or
+arithmetic errors leave private scratch partial, never published. Prepare peak
+≤3 tiles, FFT peak4 plus backend costs, promotion2; runtime/heap/OS cache are extra.
+[Independent CPU tests](streaming_prefix_cpp_test.go) cover scalar convolution,
+even/odd/minimum shapes and failed admission before resize; [scheduled integration](../../experiments/streaming-prefix-product/report.md)
+checks the same region flow on CPU/hybrid. Verified artifact loading, packed input
+and final canonical packed output are separate remaining steps.

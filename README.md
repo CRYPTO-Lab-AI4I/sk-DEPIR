@@ -71,8 +71,10 @@ using identical128 MiB host payloads. [Bounded file transposes90706 passed](expe
 64-bit complete time fell3.91–3.97→0.164–0.166 s with workspace1→64 MiB and equal
 file traffic. The [composed file-backed FFT90709 passed](experiments/streaming-file-fft/report.md#verified-result90709)
 CPU and explicit CPU/CUDA hybrid oracle/inverse checks on small full domains and
-bounded s16/s18 subdomains. Next [stream spectrum products](experiments/streaming-file-product/report.md)
-and integrate verified code sections, prefix products and canonical packed output.
+bounded s16/s18 subdomains. [Streamed spectrum products90832 passed](experiments/streaming-file-product/report.md#verified-result90832)
+CPU/hybrid FFT-product-inverse checks against independent scalar convolution.
+Next [validate two-file prefix products](experiments/streaming-prefix-product/report.md),
+then integrate verified code sections and canonical packed output.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

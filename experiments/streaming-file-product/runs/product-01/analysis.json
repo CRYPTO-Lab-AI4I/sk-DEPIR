@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "job_id": "90832",
+  "revision": "b4a236fa7b7db66bbb8848978088a05ede951b07",
+  "source_files_verified": 1028,
+  "controller_seconds": 99.75312699191272,
+  "measurements": [
+    {
+      "s": 16,
+      "dimension": 18,
+      "samples": [
+        {
+          "backend": "cpu",
+          "fft_read_bytes": 76533760,
+          "fft_write_bytes": 19910656,
+          "gpu_D2H_payload_bytes": 0,
+          "gpu_H2D_payload_bytes": 0,
+          "gpu_tile_calls": 0,
+          "oracle_matches": true,
+          "output_sha256": "d3781fe79efb3401d1359d2a98e6b1eac608bd3976bc567c091e453daaa0b095",
+          "owned_device_bytes": 0,
+          "pointwise_read_bytes": 2097152,
+          "pointwise_read_calls": 64,
+          "pointwise_seconds": 0.068391648,
+          "pointwise_write_bytes": 1048576,
+          "pointwise_write_calls": 32,
+          "total_seconds": 14.631621282
+        },
+        {
+          "backend": "cuda-hybrid",
+          "fft_read_bytes": 76533760,
+          "fft_write_bytes": 19910656,
+          "gpu_D2H_payload_bytes": 99491840,
+          "gpu_H2D_payload_bytes": 100540416,
+          "gpu_tile_calls": 3134,
+          "oracle_matches": true,
+          "output_sha256": "d3781fe79efb3401d1359d2a98e6b1eac608bd3976bc567c091e453daaa0b095",
+          "owned_device_bytes": 888372,
+          "pointwise_read_bytes": 2097152,
+          "pointwise_read_calls": 64,
+          "pointwise_seconds": 0.003976776,
+          "pointwise_write_bytes": 1048576,
+          "pointwise_write_calls": 32,
+          "total_seconds": 14.381549813
+        }
+      ]
+    },
+    {
+      "s": 18,
+      "dimension": 18,
+      "samples": [
+        {
+          "backend": "cpu",
+          "fft_read_bytes": 153067520,
+          "fft_write_bytes": 39821312,
+          "gpu_D2H_payload_bytes": 0,
+          "gpu_H2D_payload_bytes": 0,
+          "gpu_tile_calls": 0,
+          "oracle_matches": true,
+          "output_sha256": "1b6cfc599193288bfaa555e0de8fb05efd8d6f75b427e3f5bc201f7ec31615c3",
+          "owned_device_bytes": 0,
+          "pointwise_read_bytes": 4194304,
+          "pointwise_read_calls": 64,
+          "pointwise_seconds": 0.076670635,
+          "pointwise_write_bytes": 2097152,
+          "pointwise_write_calls": 32,
+          "total_seconds": 0.732891189
+        },
+        {
+          "backend": "cuda-hybrid",
+          "fft_read_bytes": 153067520,
+          "fft_write_bytes": 39821312,
+          "gpu_D2H_payload_bytes": 198983680,
+          "gpu_H2D_payload_bytes": 201080832,
+          "gpu_tile_calls": 3134,
+          "oracle_matches": true,
+          "output_sha256": "1b6cfc599193288bfaa555e0de8fb05efd8d6f75b427e3f5bc201f7ec31615c3",
+          "owned_device_bytes": 3349260,
+          "pointwise_read_bytes": 4194304,
+          "pointwise_read_calls": 64,
+          "pointwise_seconds": 0.005267468,
+          "pointwise_write_bytes": 2097152,
+          "pointwise_write_calls": 32,
+          "total_seconds": 0.474007284
+        }
+      ]
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 163377152,
+  "retained_payload_bytes": 22020202,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7684279296 11846971392  40% /hpc/home\n",
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "207f5ea9af1b0442e5ee2a28566855be1a1a9b7ff40a8f635d4c23ea53f58d52",
+    "cpu.pprof": "4830b06a779031d8a607c1e28494ed3dc18d0c89f9be4e8daa7b543b749a4542",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "2d15234bcc6142781b34108e9a50732388b286a6e25d220592b1a8e7074a5496",
+    "product.log": "7bc0bd160ae99d44d8af8d653975f93af22b2bca2fdb52603bd82b18f6c1382d",
+    "profile.log": "355f3d75564c02b80497387076c81788062f5409f861780bd00593cf3a8a3440",
+    "progress.jsonl": "e62f8646162f375ae39b7ab1065bd0586de0b2c871833d2b1f2d3a8a2600357c",
+    "results.json": "38ed6757987f03e6628ca68a0a80507c035558aedc76fcb697d7c475c0c294de"
+  },
+  "scope": "CPU and explicit hybrid FFT/read-only spectrum product/inverse,2^18-point s16/s18 subdomains; independent scalar coefficient convolution. Profiled fixed-order warm HPC NFS diagnostics, not latency baselines/full encoding/cache authentication/laptop or SSD estimate. s16 total dominated by small-tile transpose, no cross-s interpretation."
+}

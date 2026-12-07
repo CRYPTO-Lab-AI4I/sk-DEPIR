@@ -1,7 +1,6 @@
 # Streamed file spectrum product
 
-STREAM-009. **Submitted90832; bounded CPU correctness checks pass, CPU/CUDA scheduled
-integration unmeasured.** [Receipt](submission-product-01.json) pins sourceb4a236f. This
+STREAM-009. **90832 passed independent source/file/profile/scalar-convolution review.** [Receipt](submission-product-01.json) pins sourceb4a236f. This
 is polynomial-product integration, not the complete PIR database encoder.
 
 ## Implementation and evidence boundaries
@@ -139,3 +138,41 @@ passed1028 inputs. Native scalar product/online regressions, CPU-only convolutio
 pipeline/matrix encoding checks, ordinary/optional-tag tests, combined vet,
 controller and syntax checks passed before submission. Source and receipt are
 committed separately. No agent monitoring; submission is not success.
+
+## Verified result90832
+
+[Receipt](submission-product-01.json), [review script](analyze.py),
+[analysis](runs/product-01/analysis.json), [raw results](runs/product-01/results.json),
+[samples](runs/product-01/cases.json), [profile](runs/product-01/cpu.pprof),
+[profile summary](runs/product-01/profile.log), [filesystem](runs/product-01/filesystem.log),
+[Slurm log](slurm-90832.log). Review with `python3 experiments/streaming-file-product/analyze.py`.
+
+Sourceb4a236f,1028 build inputs and21 MiB+106 bytes retained files independently
+verify. Both backends' output matches scalar convolution at s16/s18; source,
+file/section extents, I/O/transfer counts, profiles and guard/command checks pass.
+Controller99.753 s, worker33.945 s, sampled worker RSS155.809 MiB, largest owned
+device3.194 MiB. HPC1H200/4 cores/16 GiB requested RAM, warm shared NFS/profiled.
+
+| Field /2^18 points | CPU complete FFT/product/inverse | Explicit hybrid complete | CPU product stage | CUDA product stage |
+|---|---|---|---|---|
+| s16 |14.632 s |14.382 s |0.0684 s |0.0040 s |
+| s18 |0.733 s |0.474 s |0.0767 s |0.0053 s |
+
+These are one fixed-order profiled diagnostic/backend/field with intentionally
+small integration tiles. The s16 case is dominated by tiny-transpose file I/O;
+its14-second total must not be used to predict larger-s latency or interpreted
+as s18 being inherently faster. Warm NFS, allocation/writeback and scheduler/I/O
+variation require separate performance baselines. Product intervals include
+operand file reads/decode/arithmetic/transfers/write, while final fsync lies in
+total. Setup, fixtures, scalar oracle and hash checks are outside sample clocks,
+inside controller. No full-size/laptop/SSD speedup follows.
+
+At s18, the slotwise product reads4 MiB/writes2 MiB (64 reads/32 writes); the
+surrounding two FFTs read145.977 MiB/write37.977 MiB. Hybrid makes3134 synchronous
+calls,191.766 MiB H2D/189.766 MiB D2H excluding setup. Existing high-window source
+reuse/batching remains necessary before a complete client runtime projection.
+
+**Decision:** streamed read-only spectrum multiplication correctness gate passed;
+continue [two-file prefix product/truncation/promotion](../streaming-prefix-product/report.md),
+verified artifact loading and canonical packed sink. No extra full workspace or
+CPU/GPU default is adopted; full streaming encoding remains unrun.

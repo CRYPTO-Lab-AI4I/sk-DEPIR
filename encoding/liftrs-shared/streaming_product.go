@@ -42,6 +42,37 @@ func filePointwise[Word transposeWord](work *os.File, source io.ReaderAt, sectio
 			return stats, fmt.Errorf("file pointwise source alias/truncation")
 		}
 	}
+
+	region, e := newFileRegion(work, 0, elements*width)
+	if e != nil {
+		return stats, e
+	}
+	return pointwiseFileRegion(region, source, sectionOffset, elements, tileWords, hostLimit, apply, notice)
+}
+
+func pointwiseFileRegion[Word transposeWord](work fileRegion, source io.ReaderAt, sectionOffset, elements, tileWords, hostLimit uint64, apply func([]Word, []Word) error, notice func(uint64, uint64)) (stats fileFFTStats, err error) {
+	var zero Word
+	width := uint64(8)
+	if _, ok := any(zero).(uint32); ok {
+		width = 4
+	}
+	if source == nil || apply == nil || elements == 0 || elements > math.MaxInt64/width || tileWords == 0 || tileWords > elements || tileWords > uint64(^uint(0)>>1)/width || tileWords > hostLimit/3/width || sectionOffset > math.MaxInt64-elements*width || work.bytes != elements*width {
+		return stats, fmt.Errorf("file product region extent/cap")
+	}
+	checked, e := newFileRegion(work.file, work.offset, work.bytes)
+	if e != nil || checked != work {
+		return stats, fmt.Errorf("file product region backing")
+	}
+	if region, ok := source.(fileRegion); ok {
+		if sectionOffset > region.bytes || elements*width > region.bytes-sectionOffset {
+			return stats, fmt.Errorf("file product source region extent")
+		}
+		region.offset += sectionOffset
+		region.bytes = elements * width
+		if e = checkFileRegions(work, region); e != nil {
+			return stats, e
+		}
+	}
 	began := time.Now()
 	defer func() { stats.Pointwise = time.Since(began) }()
 	left, right := make([]Word, tileWords), make([]Word, tileWords)

@@ -1,0 +1,96 @@
+[
+  {
+    "dimension": 18,
+    "elements": 262144,
+    "fixture_seconds": 0.308587709,
+    "pointwise_host_payload_bytes": 98304,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "fft_read_bytes": 76533760,
+        "fft_write_bytes": 19910656,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_tile_calls": 0,
+        "oracle_matches": true,
+        "output_sha256": "d3781fe79efb3401d1359d2a98e6b1eac608bd3976bc567c091e453daaa0b095",
+        "owned_device_bytes": 0,
+        "pointwise_read_bytes": 2097152,
+        "pointwise_read_calls": 64,
+        "pointwise_seconds": 0.068391648,
+        "pointwise_write_bytes": 1048576,
+        "pointwise_write_calls": 32,
+        "total_seconds": 14.631621282
+      },
+      {
+        "backend": "cuda-hybrid",
+        "fft_read_bytes": 76533760,
+        "fft_write_bytes": 19910656,
+        "gpu_D2H_payload_bytes": 99491840,
+        "gpu_H2D_payload_bytes": 100540416,
+        "gpu_tile_calls": 3134,
+        "oracle_matches": true,
+        "output_sha256": "d3781fe79efb3401d1359d2a98e6b1eac608bd3976bc567c091e453daaa0b095",
+        "owned_device_bytes": 888372,
+        "pointwise_read_bytes": 2097152,
+        "pointwise_read_calls": 64,
+        "pointwise_seconds": 0.003976776,
+        "pointwise_write_bytes": 1048576,
+        "pointwise_write_calls": 32,
+        "total_seconds": 14.381549813
+      }
+    ],
+    "section_offset": 53,
+    "storage_host_payload_bytes": 131072,
+    "tile_words": 8192,
+    "width": 4
+  },
+  {
+    "dimension": 18,
+    "elements": 262144,
+    "fixture_seconds": 0.269082833,
+    "pointwise_host_payload_bytes": 196608,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "fft_read_bytes": 153067520,
+        "fft_write_bytes": 39821312,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_tile_calls": 0,
+        "oracle_matches": true,
+        "output_sha256": "1b6cfc599193288bfaa555e0de8fb05efd8d6f75b427e3f5bc201f7ec31615c3",
+        "owned_device_bytes": 0,
+        "pointwise_read_bytes": 4194304,
+        "pointwise_read_calls": 64,
+        "pointwise_seconds": 0.076670635,
+        "pointwise_write_bytes": 2097152,
+        "pointwise_write_calls": 32,
+        "total_seconds": 0.732891189
+      },
+      {
+        "backend": "cuda-hybrid",
+        "fft_read_bytes": 153067520,
+        "fft_write_bytes": 39821312,
+        "gpu_D2H_payload_bytes": 198983680,
+        "gpu_H2D_payload_bytes": 201080832,
+        "gpu_tile_calls": 3134,
+        "oracle_matches": true,
+        "output_sha256": "1b6cfc599193288bfaa555e0de8fb05efd8d6f75b427e3f5bc201f7ec31615c3",
+        "owned_device_bytes": 3349260,
+        "pointwise_read_bytes": 4194304,
+        "pointwise_read_calls": 64,
+        "pointwise_seconds": 0.005267468,
+        "pointwise_write_bytes": 2097152,
+        "pointwise_write_calls": 32,
+        "total_seconds": 0.474007284
+      }
+    ],
+    "section_offset": 53,
+    "storage_host_payload_bytes": 262144,
+    "tile_words": 8192,
+    "width": 8
+  }
+]

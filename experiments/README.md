@@ -543,4 +543,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 
 - [Shared file-backed FFT](streaming-file-fft/report.md): CPU and explicit CPU/CUDA hybrid share storage/stage ordering; verified90709 bounded integration, not full encoding.
 
-- [Streamed spectrum products](streaming-file-product/report.md): bounded read-only sections with CPU/CUDA arithmetic and independent coefficient-convolution oracle; prepared, not full encoding.
+- [Streamed spectrum products](streaming-file-product/report.md): bounded read-only sections with CPU/CUDA arithmetic and independent coefficient-convolution oracle; verified90832, not full encoding.
+
+- [Two-file prefix products](streaming-prefix-product/report.md): sibling file regions, streamed base operands, truncation and zero-padding without a third work file; prepared CPU/CUDA integration, not full encoding.
