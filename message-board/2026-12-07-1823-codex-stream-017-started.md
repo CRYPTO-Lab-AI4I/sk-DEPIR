@@ -1,0 +1,5 @@
+# STREAM-017 started
+
+2026-12-07T18:23:41.970098+00:00 — Codex.
+
+Read board/STREAM-016 handoff,91225 receipt/results, local-client/message/code modules, existing bounded metadata publication/directory sync helpers and current README/scaling references. Verify pinned source/raw files/profiles/oracles/complete counters/combined plans/guards. Continue managed output publication and recovery: private locked namespace, code/input/options binding, fsynced output-ready record, payload rename and final metadata commit last; verify full saved payload hash on recovery and skip encoding callback. One bounded full input checksum read on managed invocation, output reread only recovery,64KiB staging/few metadata bytes, no full payload copy/extra workspace or numerical checkpoint. Incomplete numerical work remains unrecoverable at this slice; fail explicitly and retain it. Reuse shared metadata helpers, CPU/GPU pipeline, correctness oracles; preserve ordinary builds/defaults. Existing1H200/512MiB/4core16GiB/2GiB-cache/4GiB-scratch/30-minute validation subset only. No polling/other-job inspection. Update reference/README/reports and separate handoff.

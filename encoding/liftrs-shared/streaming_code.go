@@ -21,6 +21,7 @@ type streamingCodeFile struct {
 	file     *os.File
 	identity os.FileInfo
 	header   ScalingCodeHeader
+	digest   string // Trusted digest verified at construction, retained for managed output binding.
 }
 type streamingVerifyReader struct {
 	source      io.Reader
@@ -87,7 +88,7 @@ func openStreamingCode(path, digest string, limits ScalingCodeLimits, notice fun
 		return nil, fmt.Errorf("streaming code changed during verification")
 	}
 	ok = true
-	return &streamingCodeFile{file: file, identity: after, header: header}, nil
+	return &streamingCodeFile{file: file, identity: after, header: header, digest: fmt.Sprintf("%x", expected)}, nil
 }
 
 // useSections borrows exact read-only P/spectrum sections for one synchronous

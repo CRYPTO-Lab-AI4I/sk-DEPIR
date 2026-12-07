@@ -2109,19 +2109,37 @@ plus other buffers; decode/locking/metadata costs remain explicit.
 
 ### Complete local-file composition
 
-[Prepared combined plan/executor](../experiments/streaming-local-client/report.md)
-reuses the same coefficient/output stages without fixture restoration, retains
-explicit backend/tiling/fusion/output options and adds one complete encoding clock.
-Allocation-free plan counts both backend scratch/owners, input staging, maximum
-phase payload, explicit host/device metadata reserves and disk extents. Reported
-principal payload is not process RSS or an allocator guarantee: runtime/heap/OS
-cache/context need headroom. GPU owned-byte reports are checked against the plan.
-CPU whole-output/admission/error tests pass, CPU/hybrid integration pending.
-Success requires final source identity, exact sink extent and fsync; borrowed
-files are not atomic path publication or restart checkpoints. Managed path
-commit/restart/public API and remote adapters follow next. Existing validation
-budget unchanged; full streaming s16–18 table cells remain unrun.
+[Verified91225](../experiments/streaming-local-client/report.md#verified-result91225)
+passed complete genuine CPU/hybrid packed input→coefficients→bucket output without
+fixture restoration.1081 committed inputs/200875 raw bytes/oracles/counters/
+combined plans/owned-device/guards/profile independently verify. HPC1H200/4 CPU
+cores/16 GiB requested RAM; worker RSS144.965 MiB, controller67.793 seconds.
 
-Complete local-file integration **91225 submitted**, sourcea4c598bd;
-[receipt](../experiments/streaming-local-client/submission-client-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+| Genuine case | CPU complete runtime | Hybrid complete runtime | Planned host payload incl. metadata reserve | Packed input / output |
+|---|---|---|---|---|
+| s4,t4,K29,N256 |0.03857 seconds |0.08288 seconds |8.063 MiB |15 /128 bytes |
+| s6,t4,K589,N4096 |0.95978 seconds |0.91791 seconds |8.067 MiB |442 /3072 bytes |
+
+Planned host includes8 MiB reserve; runtime/heap/cache are extra. Max measured
+owned GPU0.077 MiB, context/driver extra. Small profiled warm HPC NFS diagnostic,
+not full-client cold setup/download/upload, laptop/SSD or full-s18 runtime.
+Header/packed input/output/workfile checks and complete caller-owned pipeline
+pass; public transform-only planner/resident defaults remain unchanged.
+
+### Managed completed-output recovery
+
+[Prepared manager](../experiments/streaming-output-recovery/report.md) binds code,
+packed input, exact options and implementation revision in a locked namespace;
+fsyncs output-ready metadata, renames payload and commits metadata last. Recovery
+rehashes saved output before reuse, skips encoding callback and can repair final
+commit metadata after payload validation. Linux CPU rename/mutation/lock/metadata
+boundary tests pass; genuine CPU/hybrid publication/reuse integration pending.
+Normal managed execution adds one packed-input checksum read and small metadata/
+fsync work; recovery adds one full output read, no transforms/copies/GPU calls.
+An extra1 MiB admitted host reserve covers64 KiB checksum staging and metadata; at most384 KiB
+metadata/temporaries plus empty lock are additional to principal disk bytes.
+Runtime trade-off unmeasured, explicit selection only. Immutable sources/trusted
+metadata and filesystem sync semantics remain assumptions; macOS not executed.
+No unfinished numerical checkpoint: partial work without a valid ready record
+is preserved and refused. Public runner/work lifecycle/numerical restart/remote
+transport remain unfinished. Full streaming s16–18 table cells stay unrun.

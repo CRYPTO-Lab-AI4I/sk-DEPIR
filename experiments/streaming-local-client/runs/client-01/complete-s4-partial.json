@@ -1,0 +1,434 @@
+[
+  {
+    "backend": "cpu",
+    "oracle_matches": true,
+    "output_sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd",
+    "owned_device_bytes": 0,
+    "plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 4,
+          "Dimension": 2,
+          "CurveDegree": 4
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 29,
+        "N": 256,
+        "Polynomial": 19,
+        "Delta": 8,
+        "Omega": 18,
+        "POffset": 25,
+        "SpectrumOffset": 145,
+        "Bytes": 1169
+      },
+      "Options": {
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "Elements": 64,
+          "Width": 4,
+          "TileBytes": 1024,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Full": {
+          "Elements": 256,
+          "Width": 4,
+          "TileBytes": 2048,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Output": {
+          "Mode": "bucket",
+          "BucketBits": 4,
+          "TagBytes": 4096,
+          "BucketBytes": 256,
+          "ChunkBytes": 257,
+          "HostLimit": 1048576
+        },
+        "HostLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceLimit": 0,
+        "DeviceReserve": 0
+      },
+      "Prefix": {
+        "Options": {
+          "Elements": 64,
+          "Width": 4,
+          "TileBytes": 1024,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Rows": 8,
+        "Columns": 8,
+        "TileWords": 64,
+        "HostPayloadBytes": 1024,
+        "TaylorScratchBytes": 0,
+        "Forward": {
+          "Rows": 8,
+          "Columns": 8,
+          "Width": 4,
+          "TileRows": 8,
+          "TileColumns": 8,
+          "Bytes": 256,
+          "TileBytes": 256,
+          "BufferBytes": 512,
+          "ReadCalls": 8,
+          "WriteCalls": 8
+        },
+        "Backward": {
+          "Rows": 8,
+          "Columns": 8,
+          "Width": 4,
+          "TileRows": 8,
+          "TileColumns": 8,
+          "Bytes": 256,
+          "TileBytes": 256,
+          "BufferBytes": 512,
+          "ReadCalls": 8,
+          "WriteCalls": 8
+        }
+      },
+      "Full": {
+        "Options": {
+          "Elements": 256,
+          "Width": 4,
+          "TileBytes": 2048,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Rows": 16,
+        "Columns": 16,
+        "TileWords": 256,
+        "HostPayloadBytes": 4096,
+        "TaylorScratchBytes": 0,
+        "Forward": {
+          "Rows": 16,
+          "Columns": 16,
+          "Width": 4,
+          "TileRows": 16,
+          "TileColumns": 16,
+          "Bytes": 1024,
+          "TileBytes": 1024,
+          "BufferBytes": 2048,
+          "ReadCalls": 16,
+          "WriteCalls": 16
+        },
+        "Backward": {
+          "Rows": 16,
+          "Columns": 16,
+          "Width": 4,
+          "TileRows": 16,
+          "TileColumns": 16,
+          "Bytes": 1024,
+          "TileBytes": 1024,
+          "BufferBytes": 2048,
+          "ReadCalls": 16,
+          "WriteCalls": 16
+        }
+      },
+      "Output": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 4,
+            "Dimension": 2,
+            "CurveDegree": 4
+          },
+          "Version": 1,
+          "CountBytes": 4,
+          "ExtensionBytes": 4,
+          "K": 29,
+          "N": 256,
+          "Polynomial": 19,
+          "Delta": 8,
+          "Omega": 18,
+          "POffset": 25,
+          "SpectrumOffset": 145,
+          "Bytes": 1169
+        },
+        "Options": {
+          "Mode": "bucket",
+          "BucketBits": 4,
+          "TagBytes": 4096,
+          "BucketBytes": 256,
+          "ChunkBytes": 257,
+          "HostLimit": 1048576
+        },
+        "Buckets": 16,
+        "RecordsPerBucket": 16,
+        "RecordBytes": 2048,
+        "PackedBytes": 128,
+        "HostPayloadBytes": 8192,
+        "ReadBytes": 5116,
+        "WriteBytes": 4224,
+        "Passes": 1
+      },
+      "InputStagingBytes": 16,
+      "CPUVectorScratchBytes": 768,
+      "HostPayloadBytes": 8454928,
+      "DevicePayloadBytes": 0,
+      "WorkspaceBytes": 4096,
+      "PackedInputBytes": 15,
+      "PackedOutputBytes": 128,
+      "ArtifactBytes": 1169,
+      "LocalFileBytes": 5408
+    },
+    "stats": {
+      "Coefficients": {
+        "ReadCalls": 274,
+        "WriteCalls": 184,
+        "ReadBytes": 26492,
+        "WriteBytes": 21024,
+        "Taylor": 18009083,
+        "Rows": 657916,
+        "Columns": 1160984,
+        "Transpose": 457779,
+        "Pointwise": 58688
+      },
+      "Output": {
+        "ReadBytes": 5116,
+        "WriteBytes": 4224,
+        "ReadCalls": 18,
+        "WriteCalls": 19,
+        "PackedBytes": 128,
+        "Tag": 30813,
+        "NativeTags": 9281,
+        "Partition": 27591,
+        "Pack": 35906,
+        "SHA256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      "PackedInputReadCalls": 1,
+      "PackedInputReadBytes": 15,
+      "CoefficientSeconds": 0.033273682,
+      "OutputSeconds": 0.00528333,
+      "TotalSeconds": 0.038572319,
+      "SHA256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+    }
+  },
+  {
+    "backend": "cuda-hybrid",
+    "oracle_matches": true,
+    "output_sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd",
+    "owned_device_bytes": 75752,
+    "plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 4,
+          "Dimension": 2,
+          "CurveDegree": 4
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 29,
+        "N": 256,
+        "Polynomial": 19,
+        "Delta": 8,
+        "Omega": 18,
+        "POffset": 25,
+        "SpectrumOffset": 145,
+        "Bytes": 1169
+      },
+      "Options": {
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "Elements": 64,
+          "Width": 4,
+          "TileBytes": 1024,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Full": {
+          "Elements": 256,
+          "Width": 4,
+          "TileBytes": 2048,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Output": {
+          "Mode": "bucket",
+          "BucketBits": 4,
+          "TagBytes": 4096,
+          "BucketBytes": 256,
+          "ChunkBytes": 257,
+          "HostLimit": 1048576
+        },
+        "HostLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceLimit": 536870912,
+        "DeviceReserve": 67108864
+      },
+      "Prefix": {
+        "Options": {
+          "Elements": 64,
+          "Width": 4,
+          "TileBytes": 1024,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Rows": 8,
+        "Columns": 8,
+        "TileWords": 64,
+        "HostPayloadBytes": 1024,
+        "TaylorScratchBytes": 0,
+        "Forward": {
+          "Rows": 8,
+          "Columns": 8,
+          "Width": 4,
+          "TileRows": 8,
+          "TileColumns": 8,
+          "Bytes": 256,
+          "TileBytes": 256,
+          "BufferBytes": 512,
+          "ReadCalls": 8,
+          "WriteCalls": 8
+        },
+        "Backward": {
+          "Rows": 8,
+          "Columns": 8,
+          "Width": 4,
+          "TileRows": 8,
+          "TileColumns": 8,
+          "Bytes": 256,
+          "TileBytes": 256,
+          "BufferBytes": 512,
+          "ReadCalls": 8,
+          "WriteCalls": 8
+        }
+      },
+      "Full": {
+        "Options": {
+          "Elements": 256,
+          "Width": 4,
+          "TileBytes": 2048,
+          "TransposeEdge": 16,
+          "HostLimit": 1048576,
+          "FuseLevels": 1,
+          "TaylorReads": ""
+        },
+        "Rows": 16,
+        "Columns": 16,
+        "TileWords": 256,
+        "HostPayloadBytes": 4096,
+        "TaylorScratchBytes": 0,
+        "Forward": {
+          "Rows": 16,
+          "Columns": 16,
+          "Width": 4,
+          "TileRows": 16,
+          "TileColumns": 16,
+          "Bytes": 1024,
+          "TileBytes": 1024,
+          "BufferBytes": 2048,
+          "ReadCalls": 16,
+          "WriteCalls": 16
+        },
+        "Backward": {
+          "Rows": 16,
+          "Columns": 16,
+          "Width": 4,
+          "TileRows": 16,
+          "TileColumns": 16,
+          "Bytes": 1024,
+          "TileBytes": 1024,
+          "BufferBytes": 2048,
+          "ReadCalls": 16,
+          "WriteCalls": 16
+        }
+      },
+      "Output": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 4,
+            "Dimension": 2,
+            "CurveDegree": 4
+          },
+          "Version": 1,
+          "CountBytes": 4,
+          "ExtensionBytes": 4,
+          "K": 29,
+          "N": 256,
+          "Polynomial": 19,
+          "Delta": 8,
+          "Omega": 18,
+          "POffset": 25,
+          "SpectrumOffset": 145,
+          "Bytes": 1169
+        },
+        "Options": {
+          "Mode": "bucket",
+          "BucketBits": 4,
+          "TagBytes": 4096,
+          "BucketBytes": 256,
+          "ChunkBytes": 257,
+          "HostLimit": 1048576
+        },
+        "Buckets": 16,
+        "RecordsPerBucket": 16,
+        "RecordBytes": 2048,
+        "PackedBytes": 128,
+        "HostPayloadBytes": 8192,
+        "ReadBytes": 5116,
+        "WriteBytes": 4224,
+        "Passes": 1
+      },
+      "InputStagingBytes": 16,
+      "CPUVectorScratchBytes": 768,
+      "HostPayloadBytes": 8454928,
+      "DevicePayloadBytes": 67111424,
+      "WorkspaceBytes": 4096,
+      "PackedInputBytes": 15,
+      "PackedOutputBytes": 128,
+      "ArtifactBytes": 1169,
+      "LocalFileBytes": 5408
+    },
+    "stats": {
+      "Coefficients": {
+        "ReadCalls": 274,
+        "WriteCalls": 184,
+        "ReadBytes": 26492,
+        "WriteBytes": 21024,
+        "Taylor": 59823569,
+        "Rows": 552969,
+        "Columns": 619779,
+        "Transpose": 540482,
+        "Pointwise": 158141
+      },
+      "Output": {
+        "ReadBytes": 5116,
+        "WriteBytes": 4224,
+        "ReadCalls": 18,
+        "WriteCalls": 19,
+        "PackedBytes": 128,
+        "Tag": 26378,
+        "NativeTags": 6492,
+        "Partition": 398246,
+        "Pack": 37554,
+        "SHA256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      "PackedInputReadCalls": 1,
+      "PackedInputReadBytes": 15,
+      "CoefficientSeconds": 0.076780211,
+      "OutputSeconds": 0.006065306,
+      "TotalSeconds": 0.082875608,
+      "SHA256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+    }
+  }
+]

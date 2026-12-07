@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -123,6 +124,9 @@ func TestStreamingClientCPU(t *testing.T) {
 	}
 	if stats.TotalSeconds < stats.CoefficientSeconds+stats.OutputSeconds || stats.PackedInputReadBytes != reader.packedBytes || stats.Output.PackedBytes != plan.PackedOutputBytes {
 		t.Fatal(stats)
+	}
+	if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
+		checkManagedClient(t, plan, code, reader, a, b, backend, directory, stats.SHA256)
 	}
 	failed, e := os.Create(filepath.Join(directory, "failed"))
 	if e != nil {

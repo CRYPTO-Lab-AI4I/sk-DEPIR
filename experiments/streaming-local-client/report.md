@@ -1,7 +1,6 @@
 # Complete local-file client composition
 
-STREAM-016. Internal combined payload/disk plan and CPU composition tests pass;
-scheduled genuine CPU/hybrid integration is pending. This is a borrowed-file
+STREAM-016. **Verified91225: genuine complete CPU/hybrid composition passed.** This is a borrowed-file
 prototype, not a public path-managed client or restart implementation.
 [Plan/executor](../../encoding/liftrs-shared/streaming_client.go),
 [allocation-free s16–18 admission tests](../../encoding/liftrs-shared/streaming_client_test.go),
@@ -121,3 +120,35 @@ genuine CPU whole-output/error tests, combined vet/controller/resource/syntax
 checks passed before submission. Actual CPU/hybrid integration timings/results
 pending. Source and receipt are separate commits; register ignored notifier and
 yield without polling. Submission is not success, a public client or restart proof.
+
+
+## Verified result91225
+
+[Receipt](submission-client-01.json), [review script](analyze.py),
+[analysis](runs/client-01/analysis.json), [results](runs/client-01/results.json),
+[samples](runs/client-01/cases.json), [profile](runs/client-01/cpu.pprof),
+[profile summary](runs/client-01/profile.log), [filesystem](runs/client-01/filesystem.log),
+[Slurm log](slurm-91225.log). Recheck with `python3 experiments/streaming-local-client/analyze.py`.
+
+Sourcea4c598bd,1081 committed inputs,200875 retained bytes, genuine scalar/Go
+coordinate/bit packed oracles, exact source/logical/physical I/O, combined payload/
+disk/owned-device plans, all commands/guards/profile/files independently verify.
+HPC1H200/4 CPU cores/16 GiB requested RAM; worker RSS144.965 MiB, controller67.793 s.
+
+| Genuine case | CPU complete encoding | Hybrid complete encoding | Planned host payload incl. reserve | Packed input/output |
+|---|---|---|---|---|
+| s4,t4,K29,N256 |0.03857 seconds |0.08288 seconds |8.063 MiB |15 /128 bytes |
+| s6,t4,K589,N4096 |0.95978 seconds |0.91791 seconds |8.067 MiB |442 /3072 bytes |
+
+Host figures include8 MiB estimated metadata reserve and both CPU scratch owners;
+measured process RSS and runtime/cache remain distinct. Max reported aggregate
+owned GPU memory0.077 MiB;64 MiB reserve plus tile capacities were admitted. Both
+backends match previous canonical packed hashes without restoring coefficients.
+These are small fixed-order profiled warm NFS diagnostics, not large-mode/default
+speedup or full-s18/laptop/SSD estimates. Code verification/setup remain separate.
+
+Next [managed output publication/recovery](../streaming-output-recovery/report.md):
+source/input/options/revision binding, namespace lock, durable ready/payload/final
+commit and verified reuse without an encoding callback. One bounded full input
+checksum pass; output reread only recovery. Unfinished numerical restart and
+public managed runner/workfile lifecycle remain subsequent work.

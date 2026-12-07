@@ -14,8 +14,8 @@ GLOBALS['HERE']=HERE
 GLOBALS['BUDGET']=dict(BASE['BUDGET'],cpus=4,GPUs=1)
 
 
-def verify(rows):
-    assert [r['s']for r in rows]==[4,6]
+def verify(rows,fields=(4,6)):
+    assert [r['s']for r in rows]==list(fields)
     for r in rows:
         assert r['packed_input']is True and r['t']==4 and r['n']==1<<(2*r['s'])
         assert r['input_bytes']==(r['k']*r['s']+7)//8

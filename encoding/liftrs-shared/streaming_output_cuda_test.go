@@ -242,3 +242,14 @@ func TestStreamingCompleteClientIntegration(t *testing.T) {
 		saveCanonicalEvidence(t, "cases.json", cases)
 	}
 }
+
+// Metadata/lock crash boundaries are covered by CPU tests; one genuine field
+// suffices to integrate the unchanged CUDA callback with managed publication.
+func TestStreamingManagedClientIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_OUTPUT_OUT"), os.Getenv("PIR_STREAM_OUTPUT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit managed CPU/hybrid client integration")
+	}
+	row := measureVerifiedFileCoefficients(t, 6, cache, coefficientFixtureOptions{PackedInput: true, CompleteMode: "bucket", Managed: true})
+	saveCanonicalEvidence(t, "cases.json", []map[string]any{row})
+}

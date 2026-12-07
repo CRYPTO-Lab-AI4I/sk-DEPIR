@@ -17,6 +17,7 @@ import (
 type coefficientFixtureOptions struct {
 	PackedInput  bool
 	CompleteMode string
+	Managed      bool
 }
 
 func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options ...coefficientFixtureOptions) map[string]any {
@@ -153,13 +154,9 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 			first.Close()
 			t.Fatal(e)
 		}
+
 		if option.CompleteMode != "" {
 			tags, closeTags := nativeCanonicalTags[uint32](t, h)
-			sinkPath := filepath.Join(directory, name+"-packed.bin")
-			sink, e := os.OpenFile(sinkPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
-			if e != nil {
-				t.Fatal(e)
-			}
 			owned := func() uint64 {
 				if gpuPre == nil {
 					return 0
@@ -167,24 +164,60 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 				return gpuPre.OwnedBytes() + gpuFull.OwnedBytes()
 			}
 			last := time.Now()
-			stats, e := runFileClient(clientPlan, code, packed, first, second, sink, fileClientBackend[uint32]{Name: backendName, Prefix: preBackend, Full: allBackend, PrefixProduct: preMul, FullProduct: allMul, Tags: tags, OwnedDeviceBytes: owned}, func(phase string, done, total uint64) {
+			notice := func(phase string, done, total uint64) {
 				if done == 0 || done == total || time.Since(last) >= 30*time.Second {
 					streamTileEvent(label+"-"+name+"-"+phase, "progress", done, total, "phase-work", nil)
 					last = time.Now()
 				}
-			})
-			sink.Close()
+			}
+			calls := 0
+			encode := func(sink *os.File) (fileClientStats, error) {
+				calls++
+				return runFileClient(clientPlan, code, packed, first, second, sink, fileClientBackend[uint32]{Name: backendName, Prefix: preBackend, Full: allBackend, PrefixProduct: preMul, FullProduct: allMul, Tags: tags, OwnedDeviceBytes: owned}, notice)
+			}
+			sinkPath := filepath.Join(directory, name+"-packed.bin")
+			var stats fileClientStats
+			var managed, recovered managedClientResult
+			if option.Managed {
+				session := filepath.Join(directory, name+"-session")
+				revision := os.Getenv("PIR_STREAM_CLIENT_REVISION")
+				managed, e = manageClientOutput(clientPlan, code, packed, session, revision, false, encode, notice)
+				if e == nil {
+					saveCanonicalEvidence(t, fmt.Sprintf("managed-s%d-%s-encoded.json", s, name), managed)
+					recovered, e = manageClientOutput(clientPlan, code, packed, session, revision, true, nil, notice)
+				}
+				stats, sinkPath = managed.Stats, managed.Path
+				if e == nil && (!recovered.Recovered || calls != 1 || recovered.Stats.SHA256 != stats.SHA256) {
+					e = fmt.Errorf("managed recovery reran/lost encoding")
+				}
+			} else {
+				sink, openErr := os.OpenFile(sinkPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
+				if openErr != nil {
+					t.Fatal(openErr)
+				}
+				stats, e = encode(sink)
+				closeErr := sink.Close()
+				if e == nil {
+					e = closeErr
+				}
+			}
 			closeTags()
-			first.Close()
-			second.Close()
+			firstErr, secondErr := first.Close(), second.Close()
 			if e != nil {
 				t.Fatal(e)
+			}
+			if firstErr != nil || secondErr != nil {
+				t.Fatal(firstErr, secondErr)
 			}
 			hash, e := checkFileFFTSaved(sinkPath, packedCoefficientOracle(t, h, want))
 			if e != nil || hash != stats.SHA256 {
 				t.Fatal("complete packed oracle", e)
 			}
-			samples = append(samples, map[string]any{"backend": name, "plan": clientPlan, "stats": stats, "owned_device_bytes": owned(), "oracle_matches": true, "output_sha256": hash})
+			sample := map[string]any{"backend": name, "plan": clientPlan, "stats": stats, "owned_device_bytes": owned(), "oracle_matches": true, "output_sha256": hash}
+			if option.Managed {
+				sample["managed"], sample["recovery"], sample["encode_calls"] = managed, recovered, calls
+			}
+			samples = append(samples, sample)
 			saveCanonicalEvidence(t, fmt.Sprintf("complete-s%d-partial.json", s), samples)
 			continue
 		}

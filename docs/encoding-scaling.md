@@ -4955,6 +4955,48 @@ adapters and larger representative complete runs under resource admission. Keep
 remaining performance work tied to the complete schedule. Full low-memory s16–18,
 full-s18 runtime and secret permutation/masking remain unfinished.
 
-Complete local-file integration **91225 submitted**, sourcea4c598bd;
-[receipt](../experiments/streaming-local-client/submission-client-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Complete local-file integration **91225 verified**, sourcea4c598bd;
+[verified report](../experiments/streaming-local-client/report.md#verified-result91225).
+1081 committed inputs/200875 raw bytes/profile/guards/full packed oracles/combined
+plans and source/physical/logical counters pass. s4 CPU/hybrid0.03857/0.08288 s;
+s6 CPU/hybrid0.95978/0.91791 s, no fixture restoration. HPC1H200/4cores16 GiB-requested,
+144.965 MiB worker RSS,67.793 s controller. Small profiled warm NFS, no full-s18 ETA.
+
+### STREAM-008 managed output commit and completed-output recovery
+
+[Prepared manager](../experiments/streaming-output-recovery/report.md) reuses the
+existing bounded metadata writer and directory sync helpers. Source binding is
+verified code SHA, packed input SHA, exact plan/options and implementation revision.
+A private namespace has a nonblocking Linux/macOS flock released on process exit.
+Write/sync staged output, write durable ready metadata, rename payload, sync its
+directory and commit final metadata last. Sync parent on fresh directory creation.
+Consumers require matching commit metadata; filenames alone do not prove completion.
+
+Recovery checks cheap binding fields before large reads, hashes entire packed
+input and completed output, and skips the encoder. Fully written ready temporaries
+can be promoted after checksum verification; a torn final-commit temporary is
+regenerated only after ready/payload validation. No useful payload/cache/profile
+is discarded. Wrong revision/options/input, corrupt output, malformed records or
+concurrent owners fail. **Unfinished numerical work has no checkpoint here**;
+retain partials and require a fresh admitted namespace. Public managed workfile
+lifecycle/API/CLI and finer checkpoints remain next work, not already implemented.
+
+Costs: one packed-input checksum pass per managed invocation; one output checksum
+pass only recovery, no payload copies/extra workfile/FFT/GPU work.An extra1 MiB host reserve covers64 KiB hash
+staging and metadata, checked against remaining parent host cap before work. Up to384 KiB bounded metadata/
+temporaries plus empty lock are additional principal storage; actual records small.
+Runtime/fsync cost unmeasured, explicit opt-in layer; no existing default changes.
+Input/code metadata assumes immutability and trusted provenance, not adversarial
+rewrites; durability depends on filesystem sync semantics. Linux tested, macOS
+not executed. Recovery stats preserve original encoding times, measured recovery
+clock reports only new work.
+
+CPU tests cover genuine normal output, rename boundaries, ready temporary/final
+commit repair, revision/options mismatch, concurrent locks, payload corruption,
+strict metadata and preserved unfinished output. Next bounded job uses only one
+representative s6,t4 CPU/hybrid case with existing kernels/oracles, normal publish
+then committed-output verification, exactly one encode callback. Same1H200/
+512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation subset. No extra
+synthetic/sanitizer run. Then public runner/API and complete managed work lifecycle,
+optional numerical checkpoint trade-offs, remote adapters and larger representative
+complete runs under resource admission. Full streaming s16–18/time remains unmeasured.
