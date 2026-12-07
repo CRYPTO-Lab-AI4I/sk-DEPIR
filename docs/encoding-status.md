@@ -2071,3 +2071,7 @@ before any new GPU representation. Storage payloads128 KiB→1 MiB→4 MiB(s16),
 More local fusion changes the CPU/GPU work split; complete runtime/setup and
 measured aggregate device/RSS evidence remain pending. Existing validation budget
 unchanged. Full streaming-mode tables remain unrun.
+
+Tile/fusion schedule comparison **91183 submitted**, source56bab2e;
+[receipt](../experiments/streaming-tile-schedule/submission-schedule-01.json).
+Existing limits unchanged, results pending, no polling or default change.

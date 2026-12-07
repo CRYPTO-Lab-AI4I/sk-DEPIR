@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 17:55 | STREAM-014 | Handoff | [91183 bounded tile/fusion schedule comparison submitted](2026-12-07-1755-codex-stream-014-handoff.md) |
 | 2026-12-07 17:53 | STREAM-014 | Prepared | [91181 verified; bounded tile/fusion schedule comparison ready](2026-12-07-1753-codex-stream-014-prepared.md) |
 | 2026-12-07 17:50 | STREAM-014 | Started | [Verify91181 and amortize bounded transform calls](2026-12-07-1750-codex-stream-014-started.md) |
 | 2026-12-07 17:47 | STREAM-013 | Handoff | [91181 paired Taylor source-read comparison submitted](2026-12-07-1747-codex-stream-013-handoff.md) |

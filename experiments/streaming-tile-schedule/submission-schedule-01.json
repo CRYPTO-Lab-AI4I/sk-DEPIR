@@ -1,0 +1,16 @@
+{
+  "job_id": "91183",
+  "name": "schedule-01",
+  "recorded_utc": "2026-12-07T17:55:03.037990+00:00",
+  "revision": "56bab2eba253161c7161adcf5de4b9b2eff76285",
+  "command": "sbatch --parsable --output=experiments/streaming-tile-schedule/slurm-%j.log experiments/streaming-tile-schedule/run.sbatch schedule-01 --revision 56bab2e",
+  "results": "experiments/streaming-tile-schedule/runs/schedule-01",
+  "log": "experiments/streaming-tile-schedule/slurm-91183.log",
+  "cache": ".cache/liftrs/streaming-tile-schedule/schedule-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Existing coupled tile/transpose/fusion settings on2^20-point s16/s18 subdomains CPU and explicit hybrid forward/inverse; packed source reads; same oracle, no new kernels. Not full encoding/isolated-knob effect/default/laptop/SSD baseline.",
+  "buffers": "Storage128KiB/1MiB/4MiB(s16),256KiB/2MiB/8MiB(s18), explicitly32MiB fixture cap; two device tiles64KiB/512KiB/2MiB(s16),128KiB/1MiB/4MiB(s18), metadata/tables/runtime/oracles/context additional.288 MiB raw retention plus binary/plugin.",
+  "source_preflight_inputs": 1068,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

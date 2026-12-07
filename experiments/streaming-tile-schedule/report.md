@@ -84,3 +84,16 @@ compact snapshots/batching using that evidence rather than the tiny-tile schedul
 Compose packed message inputs and the complete client runner/adapters/restart
 next as recorded in the scaling plan. Full low-memory s16–18 encoding and a credible
 full-s18 runtime remain unmeasured; secret permutation/masking/TRL goals unchanged.
+
+
+## Submission91183
+
+[Immutable receipt](submission-schedule-01.json) pins56bab2e;1068 committed inputs
+passed source preflight. Fresh results `runs/schedule-01/`, [Slurm log](slurm-91183.log),
+raw files `.cache/liftrs/streaming-tile-schedule/schedule-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary/combined-tag streaming tests, allocation-free all-shape admission,
+controller regressions, combined vet/resource/syntax checks passed before
+submission. Device results/timings pending. Source and receipt are separate
+commits; register ignored notifier and yield without polling. Submission is not
+success or a default-selection decision.

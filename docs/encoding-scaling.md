@@ -4871,3 +4871,7 @@ After evidence review select only a measured bounded candidate with explicit
 memory/setup/runtime scope, then optimize remaining compact transfers/batching if
 still needed. Compose packed inputs and complete client/transport/recovery next;
 full streaming s16–18 and reliable full-s18 runtime remain unmeasured.
+
+Tile/fusion schedule comparison **91183 submitted**, source56bab2e;
+[receipt](../experiments/streaming-tile-schedule/submission-schedule-01.json).
+Existing limits unchanged, results pending, no polling or default change.
