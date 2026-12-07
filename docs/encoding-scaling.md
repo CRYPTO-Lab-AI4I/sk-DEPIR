@@ -4594,3 +4594,9 @@ windows/local groups, including transfers, before advancing to a full workload.
 The CPU-only experiment stays within16 allocated cores/8 active workers,
 16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,20-minute controller/
 30-minute scheduler; no resource increase or GPU allocation is required.
+
+
+Complete-block Taylor component **90705 submitted**, source1c95aef;
+[receipt](../experiments/streaming-taylor-blocks/submission-blocks-01.json).
+CPU-only existing16core/16 GiB-host/30-minute envelope,8 active native workers.
+Results pending; no agent monitoring or full-client runtime claim.

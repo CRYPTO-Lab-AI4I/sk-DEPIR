@@ -145,6 +145,9 @@ payloads, and four local levels. Logical full-block traffic falls512→128 MiB
 per64 MiB sample; runtime remains unmeasured. High Taylor levels, transposes,
 full FFT/encoding and a GPU fused-block path remain to be integrated/measured.
 No resident/default encoding path changes.
+[Comparison90705 submitted](../experiments/streaming-taylor-blocks/submission-blocks-01.json),
+pinned1c95aef, CPU-only within the existing16-core/16 GiB-host/30-minute ceiling;
+results pending, no full-client ETA.
 
 ## Current distributed preprocessing step
 

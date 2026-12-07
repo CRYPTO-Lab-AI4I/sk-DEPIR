@@ -1,0 +1,15 @@
+{
+  "job_id": "90705",
+  "name": "blocks-01",
+  "recorded_utc": "2026-12-07T13:20:26.847651+00:00",
+  "revision": "1c95aef68030e90e5316f4ef64bf107f33d01440",
+  "command": "sbatch --parsable --output=experiments/streaming-taylor-blocks/slurm-%j.log experiments/streaming-taylor-blocks/run.sbatch blocks-01 --revision 1c95aef",
+  "results": "experiments/streaming-taylor-blocks/runs/blocks-01",
+  "log": "experiments/streaming-taylor-blocks/slurm-90705.log",
+  "cache": ".cache/liftrs/streaming-taylor-blocks/blocks-01",
+  "resources": "HPC one node/16 allocated CPU cores(8 native workers)/16 GiB requested RAM/12 GiB process RSS/0 GPUs/2 GiB cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Existing bounded CPU allocation ceiling, no increase",
+  "scope": "Four low Taylor stages on dense s16/s18 complete blocks, per-level versus fused, including read/decode/native/encode/write/fsync. Not full FFT/streaming encoding.",
+  "memory_tradeoff": "Complete block grouping needs more RAM than arbitrary small windows: s18 at least32 MiB values, test64 MiB values+64 MiB serialization. Both measured modes use identical128 MiB explicit payloads; runtime unmeasured.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

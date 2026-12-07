@@ -1,7 +1,7 @@
 # Complete-block Taylor pass fusion
 
-STREAM-006. **Prepared; runtime unmeasured.** Source revision will be pinned in
-an immutable submission receipt after commit. This is a bounded component test,
+STREAM-006. **Submitted90705; runtime unmeasured.** Source1c95aef is pinned in the
+[immutable receipt](submission-blocks-01.json). This is a bounded component test,
 not full s18 encoding or preprocessing.
 
 ## Implementation and question
@@ -99,3 +99,13 @@ Submit then hand off; do not monitor or inspect other jobs.
 Next: select using complete timings, then compose high-level windows, file
 transposes and shared CPU/optional GPU scheduling. Four local levels leave14
 higher Taylor levels at full s18; no complete encoder or new full ETA is claimed.
+
+## Submission90705
+
+Pinned1c95aef, fresh `runs/blocks-01/`, [Slurm log](slurm-90705.log).
+[Receipt](submission-blocks-01.json) records resources/commands/cache location.
+Exact committed source snapshot preflight passed1003 build inputs. Native and
+file-worker correctness checks, controller rejection tests, vet and syntax checks
+passed before submission. Source and receipt are committed separately so the
+receipt can name the producing revision. No agent monitoring; submission is not
+a performance or correctness result. Wait for the completion notice.
