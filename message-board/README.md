@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 11:53 | SCALING-206 | Completed | [Shared CPU/CUDA plan revised; concrete work packages specified](2026-12-07-1153-codex-scaling-206-completed.md) |
+| 2026-12-07 11:50 | SCALING-206 | Started | [Revise shared CPU/CUDA streaming plan and specify next tasks](2026-12-07-1150-codex-scaling-206-started.md) |
 | 2026-12-07 11:47 | SCALING-205 | Completed | [CPU streaming plan and explicit resource/trade-off estimates recorded](2026-12-07-1147-codex-scaling-205-completed.md) |
 | 2026-12-07 11:41 | SCALING-205 | Started | [Plan bounded-memory CPU streaming client and resource estimates](2026-12-07-1141-codex-scaling-205-started.md) |
 | 2026-12-05 15:20 | SCALING-204 | Completed | [Visible current s18 summary and publication checks complete](2026-12-05-1520-codex-scaling-204-completed.md) |

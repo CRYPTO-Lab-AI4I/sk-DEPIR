@@ -61,7 +61,15 @@ def main():
             tag = (position << s) | value
             assert tag < 1 << 64
             assert (tag >> s, tag & ((1 << s)-1)) == (position, value)
+    cuda = dict(owned_device_cap_MiB=512, tile_payload_MiB=64,
+                device_payload_buffers=4, pinned_host_staging_MiB=128,
+                host_native_pool_GiB=4, target_process_RSS_GiB=8,
+                status='Proposed CUDA profile, not measured or resource-admitted; context/driver device memory extra; pinned staging included in host pool')
+    assert cuda['device_payload_buffers']*cuda['tile_payload_MiB'] < cuda['owned_device_cap_MiB']
+    assert cuda['pinned_host_staging_MiB'] < cuda['host_native_pool_GiB']*1024
     result = dict(status='projection only; no streaming-client benchmark',
+        initial_backends=['cpu', 'cuda'], cuda_design_profile=cuda,
+        backend_scope='Shared SSD storage/logical schedule/output; GPU transfer volume and runtime unmeasured. Metal is a later backend. Unified GPU memory must fit shared host budget.',
         measured_reference='experiments/encoding-table/runs/fill-02/cpu-disk-s16',
         method='Exact cardinalities/representation sizes; 20% storage allowance is a planning choice. Naive I/O scales measured rounded s16 counters by N*extension width; timing also scales by transform dimension. Sorting counts include proposed tagging, radix passes and packed local staging.',
         limitations='No laptop timing or physical I/O prediction. CPU, cache, tile size, compiler, thermal limits and new scheduling can dominate. Input snapshot, retries and optional duplicate outputs need extra space. Not resource admission.',

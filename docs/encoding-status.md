@@ -34,20 +34,27 @@ Completed **December 5, 2026 at 02:08 CET**, using recovered discovery from84805
 [artifact paths and reproduction](../experiments/distributed-s18-full-preprocessing/report.md#retained-artifacts-and-reproduction),
 [next encoding work](encoding-scaling.md#low-memory-streaming-client-plan-scaling-205).
 The resident CPU encoding path projects **1718.170 GiB principal arrays** plus
-runtime/headroom; the next priority is the CPU/SSD streaming client below. This
+runtime/headroom; the next priority is the shared CPU/CUDA SSD streaming client below. This
 preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
-**Planned, not implemented or measured.** CPU-only client encoding with bounded
-RAM, local SSD intermediates, streamed verified public preprocessing and packed
-output chunks. Secret permutation/masking are explicitly deferred.
+**Planned, not implemented or measured.** Shared bounded-memory client encoding
+with **CPU and optional local CUDA tile execution in the initial implementation**,
+local SSD intermediates, streamed verified public preprocessing and packed output
+chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
 [Concrete plan](encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
 [resource model and reproduction](../experiments/streaming-client-plan/report.md).
 
 Target laptop profile:16 GiB RAM,4–8 workers, at most4 GiB native buffers and
 8 GiB target process RSS; cache/OS memory needs separate total-memory validation.
-No CUDA/MPI requirement. A32 GiB small server may choose larger buffers/workers.
+CPU builds require neither CUDA nor MPI. A32 GiB small server may choose larger
+buffers/workers. Proposed CUDA profile:512 MiB owned-device cap,64 MiB tiles,
+up to256 MiB device payload and128 MiB pinned host staging included in the4 GiB
+host pool; driver/context device use is additional and unmeasured. This is not a
+GPU experiment admission or minimum physical VRAM claim. On unified-memory GPUs,
+device buffers share the host physical budget. GPU transfer cost/speedup is unknown.
+[Immediate work packages](encoding-scaling.md#next-concrete-work-packages-scaling-206).
 
 | s | New streaming mode | Modeled local storage reserve | Cold download + packed upload | Runtime status |
 |---|---|---|---|---|

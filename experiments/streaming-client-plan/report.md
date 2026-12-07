@@ -1,6 +1,6 @@
 # Low-memory streaming-client resource model
 
-SCALING-205, 2026-12-07. **Design projections, not a runnable streaming encoder.**
+SCALING-205; revised SCALING-206, 2026-12-07. **Design projections, not a runnable streaming encoder.**
 [Model and self-checks](model.py), [generated estimates](estimates.json),
 [implementation plan](../../docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
 [maintained status](../../docs/encoding-status.md#low-memory-streaming-client-target).
@@ -27,8 +27,16 @@ ordering; the existing disk measurement does not validate those changes.
 
 ## Proposed client architecture and memory budget
 
-CPU-only, native C++ arithmetic/I/O kernels with Go orchestration; no CUDA/MPI
-requirement. Message input and final packed output are chunked. Two mutable
+Shared SSD storage and logical encoding schedule with **CPU and optional local
+CUDA tile execution in the initial work**, native C++ arithmetic/I/O kernels and
+Go orchestration. CPU builds require neither CUDA nor MPI. Explicit backend
+selection changes local execution, not representation or code parameters.
+Existing host-backed CUDA still holds complete host arrays and stops at s16;
+its transfer/kernel logic is reusable, not a finished low-memory s18 backend.
+[Existing adapter](../../encoding/liftrs-shared/cuda_host.go),
+[backed CUDA kernels](../../encoding/liftrs-cuda/backed.hpp),
+[wide tile/storage kernels](../../encoding/liftrs-cuda/rank_storage.cuh).
+Apple GPU support requires a later Metal adapter; CUDA does not cover it. Message input and final packed output are chunked. Two mutable
 files hold the transform arrays. The final coefficient-to-grid coordinate map
 uses the same mathematical ordering as existing encoders. This is separate from
 secret permutation/masking, both explicitly deferred until mathematical encoding
@@ -44,6 +52,26 @@ targets, not measured requirements or hard whole-system bounds. Filesystem cache
 dirty writeback, runtime and OS memory must be observed; Linux cgroup totals and
 macOS memory-pressure observations are different evidence. Do not equate an8 GiB
 RSS limit with an8 GiB client requirement or rely on swap to meet the target.
+
+### Proposed local-GPU profile
+
+The CPU RAM/storage table remains the common starting model. For the CUDA tile
+prototype, propose a **512 MiB owned-device cap**,64 MiB payload tiles, up to four
+device payload buffers (256 MiB) and128 MiB pinned host staging. All pinned and
+pageable host buffers fit inside the4 GiB native pool; host context/runtime must
+fit the8 GiB process RSS target. Two concurrent transfers are a later measured
+option, not an unbounded queue. These are configuration design targets, **not an
+approved GPU allocation or measured minimum VRAM requirement**. Context/driver
+memory is additional device use and must be measured; the512 MiB cap is not the
+required physical GPU size. On a future unified-memory backend, GPU buffers also
+consume host physical RAM and must be included without double counting.
+
+No speedup or total host-device transfer estimate is available for this new SSD
+schedule. Measure CPU time, GPU time, host-device copies and SSD I/O together.
+Keep the same two-file storage model; GPU acceleration does not remove its
+capacity or network costs. If GPU-specific ordering or extra storage is proposed,
+revise the model explicitly. Initial H200 validation with small allocation caps
+would establish correctness/resource behavior, not laptop-GPU latency.
 
 Local SSD is the working store. Remote object storage is the public artifact
 source and final packed sink, not the normal transform scratch store. Keep the
@@ -156,3 +184,15 @@ bounded RAM alone is not the performance acceptance criterion. Before a costly
 s18 run, present updated runtime/traffic estimates so the user can decide whether
 the cost is acceptable. Smaller-code application partitioning is a separate
 possible design decision, not a silent substitute for the requested s18 encoder.
+
+
+## Immediate implementation handoff (SCALING-206)
+
+[Concrete work packages](../../docs/encoding-scaling.md#next-concrete-work-packages-scaling-206):
+first allocation-free backend/resource planning (STREAM-001), then one bounded
+CPU/CUDA operation contract with narrow/wide fixtures (STREAM-002). Only after
+that comparison should the shared SSD encoder be integrated (STREAM-003), then
+canonical packing/sink, transport/recovery and matched memory-constrained runs.
+This changes the original CPU-only-first priority without claiming the CUDA tile
+client already exists. Disk/network size projections are unchanged; CPU timing
+extrapolations must not be presented as GPU estimates. No experiments submitted.

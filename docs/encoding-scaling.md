@@ -4165,11 +4165,13 @@ the maintained result/capacity tables and this checkpoint give current status.
 
 ## Low-memory streaming-client plan (SCALING-205)
 
-**Current priority, 2026-12-07:** a client with limited RAM/compute must encode
-using local SSD working storage, stream public preprocessing into a verified
-cache, and emit/upload tightly packed output. This supersedes the earlier
-GPU-first ordering for the next encoding work. Distributed/resident GPU encoding
-remains an optional fast path. **Secret permutation and masking are deferred**
+**Current priority, revised SCALING-206 on 2026-12-07:** a client with limited
+RAM/compute must encode using local SSD working storage, stream public
+preprocessing into a verified cache, and emit/upload tightly packed output.
+**CPU and optional local CUDA tile execution are both initial implementation
+paths**, sharing storage, the logical encoding schedule and output handling.
+This replaces the CPU-only-first ordering. Distributed/resident GPU encoding
+remains a separate optional fast path. **Secret permutation and masking are deferred**
 until feasible mathematical encoding; they are not included in this milestone.
 
 [Reproducible resource model and assumptions](../experiments/streaming-client-plan/report.md),
@@ -4180,8 +4182,13 @@ This plan specifies new work, not an already supported client or resource approv
 ### Architecture and proposed acceptance target
 
 Use portable native C++ arithmetic/I/O kernels with Go orchestration; CPU-only
-builds require neither CUDA nor MPI. Target Linux/x86-64 small servers and
-macOS/arm64 laptops with the same mathematical schedule. Runtime selects the
+builds require neither CUDA nor MPI. Explicit `cpu`/`cuda` selection chooses
+who processes bounded tiles; it does not change code parameters, representation
+or output. Target Linux/x86-64 CPU/NVIDIA clients and macOS/arm64 CPU clients.
+Apple GPU support needs a later Metal adapter; it is not supplied by CUDA and
+must not be claimed as implemented. GPU timing on HPC H200s is not a laptop-GPU
+measurement. Keep the logical encoding schedule shared; backend-specific batch
+sizes or fused local operations may differ when measurements justify them. Runtime selects the
 field representation and file-word width, not an s17/s18-specific algorithm.
 Two SSD files replace full in-memory transform arrays; bounded batches replace
 full input/output slices. Preserve existing resident APIs and defaults. The slower
@@ -4192,8 +4199,15 @@ Initial profile: **16 GiB laptop RAM,4–8 CPU workers**, at most4 GiB configure
 native buffers, target process RSS≤8 GiB. Observe file cache/writeback and OS
 pressure as well as RSS; validate under a Linux total-memory envelope before
 claiming a limited-RAM deployment. A32 GiB small server may explicitly increase
-buffers and workers to improve throughput. No GPU is required. The RAM cap must
+buffers and workers to improve throughput. No GPU is required. For the initial
+CUDA prototype, propose a512 MiB owned-device cap,64 MiB payload tiles, up to
+four such device buffers and128 MiB pinned host staging. Pinned staging counts
+inside the4 GiB native host budget, not on top of it. Context/driver memory is
+extra device use and must be measured before claiming a minimum VRAM requirement.
+This is a design profile, not an approved experiment budget. The RAM cap must
 bound all concurrent buffers/queues/threads, not only one transform tile.
+On unified-memory hardware, GPU buffers consume the same physical RAM budget;
+a later Metal backend must account for shared allocations without double counting.
 
 At s18, plan **1 TiB mutable workspace** and approximately **2.08 TiB local storage
 including artifact cache, input, packed output and20% margin**. A4 TB SSD capacity
@@ -4210,13 +4224,23 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    shared arithmetic contracts. Report disk extents, buffer/thread lifetimes,
    source reads, transform passes, output ordering and upload traffic before
    allocation. Never construct full K/N input, output or coordinate-map slices.
-   Include ordinary/multi-byte boundary and malformed/truncated-input checks.
-2. **Wide file-backed transforms and the shared encoding schedule.** Generalize
+   Include CPU/CUDA resource ledgers (pageable/pinned host buffers, device buffers,
+   metadata, in-flight work and transfer counts), overflow/extent checks and
+   malformed/truncated input checks. A dry run neither opens CUDA nor allocates
+   size-N arrays. Backend selection must be explicit and unavailable CUDA fails
+   clearly; no silent runtime fallback.
+2. **CPU/CUDA tile executors and the shared file-backed schedule.** Generalize
    current file I/O/transform responsibilities to the validated wide arithmetic,
    retaining one schedule and width-aware storage kernels. Read message/P in tiles,
    execute the existing prefix product and full spectrum product, and leave the
    final coefficients on SSD. Batch column/transpose/Taylor work rather than
-   copying the old tiny-call pattern. Preserve arithmetic/dependency checks;
+   copying the old tiny-call pattern. Adapt existing host-backed CUDA batching
+   and validated wide resident kernels to bounded tile pointers/file offsets;
+   the old host-backed API retains full host arrays and is not itself this client.
+   Both executors implement local transforms, Taylor operations and pointwise
+   multiplication with checked global origins. Start with synchronous GPU staging
+   for correctness; add at most two in-flight transfers only when measured useful.
+   Preserve arithmetic/dependency checks;
    measure I/O sizes/calls and compute separately. Additional CPU threads share
    the configured buffer budget rather than each allocating its own full tile pool.
 3. **Canonical packed output without a full RAM word.** Mathematical coordinate
@@ -4242,7 +4266,8 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    timestamped phase/pass/tile counters every30–60seconds and retain CPU profiles.
 5. **One combined bounded correctness/recovery validation.** Compare complete
    small genuine outputs with independent references and existing resident paths;
-   use existing reduced-domain wide-field fixtures for36-bit arithmetic, not as
+   compare CPU/CUDA results on identical inputs and byte-for-byte canonical/packed
+   output. Use existing reduced-domain wide-field fixtures for36-bit arithmetic, not as
    claims of a small full s18 code. Exercise zero/nonzero input, bit packing,
    coordinate coverage, detached output ownership, short reads/writes, bounded
    backpressure and phase restart. Check ordinary builds remain CUDA-free. Reuse
@@ -4251,7 +4276,10 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    new transform and ordering workload, then run a full lower-size client case
    under the proposed RAM limit, reusing verified caches and expected hashes.
    Track RSS, total/cgroup memory or OS pressure, physical and logical disk I/O,
-   CPU phase time, cache load, packing, transfer and retained storage. Use those
+   CPU phase time, GPU compute, host↔device bytes/time, cache load, packing,
+   transfer and retained storage. Compare the same SSD layout under the same host
+   budget, with explicit device caps. A GPU is useful only if complete encoding
+   improves after transfers and I/O; no kernel-only speedup claim. Use those
    measurements to budget s17 and s18; do not require redundant calibration runs
    when existing evidence covers the next shape. Present the measured/projected
    runtime and memory/time trade-offs before a costly full-size run, with generous
@@ -4274,3 +4302,39 @@ At completion, the library must produce the existing canonical codeword and
 s-bit packed representation within the admitted memory/storage policy. Upload is
 chunked I/O only; storage performs no protocol computation. This milestone does
 not implement deferred cryptographic permutation/masking or establish TRL5.
+
+
+### Next concrete work packages (SCALING-206)
+
+These are the next implementation changes, in dependency order. They specify
+reviewable deliverables; none of the proposed APIs or GPU limits is already
+implemented/admitted by this plan.
+
+| Work | Deliverable and code location | Completion gate |
+|---|---|---|
+| STREAM-001: resource plan | Add allocation-free streaming options/plan in `encoding/liftrs-shared/`, reusing `ScalingCodeHeader` and `ScalingCodeLimits`. Include backend, total host pool, workers, tile bytes, device cap, source/work extents and output size. | s16/s17/s18 plans reject overflow/insufficient caps before allocating. CPU needs no CUDA initialization. CPU/CUDA size and lifetime ledgers are documented. |
+| STREAM-002: bounded execution seam | Reuse `encoding/liftrs-cpp/disk_matrix.hpp` / `file_io.hpp` storage logic and existing CPU/wide arithmetic; adapt `encoding/liftrs-cuda/backed.hpp` and wide kernels in `rank_storage.cuh` through a tile-only CUDA adapter. | A complete local vector/batch operation accepts bounded buffers, matrix origin, field width and direction; CPU/CUDA produce identical results for small and wide fixtures. No full host arena or hidden full-device domain. |
+| STREAM-003: one SSD encoding driver | Compose prefix forward/forward/product/inverse, prefix promotion and full forward/spectrum-product/inverse using the existing mathematical schedule. Backend changes local execution only. | Streamed input/constants; no K/N-sized host arrays. Two work files, phase counters, CPU profiles and logical disk/device traffic recorded. |
+| STREAM-004: canonical packed sink | Implement tagged coordinate ordering with the two dead transform files, then bounded bit packing and sink writes. Keep CPU implementation shared initially. | Canonical hashes match existing references; exact s-bit packing, coordinate coverage and bounded backpressure; storage/traffic match inventory. |
+| STREAM-005: delivery/recovery | Verified artifact-cache download, chunk sink/retry metadata and honest phase recovery boundaries. | Local file and simulated slow/failing sink tests pass. No premature final-publication marker. No full-size checkpoint is added without an explicit storage/time choice. |
+| STREAM-006: matched client measurement | One combined bounded CPU/CUDA suite, then a constrained full lower-size client run, using measured budgets and retained caches. | Complete-workflow RAM/cache, SSD, transfers, output hashes and runtime reported; update s17/s18 projections before full admission. |
+
+**Immediate next change: STREAM-001.** Define the resource/operation contract and
+small allocation-free checks before changing numerical execution. Its operation
+record must specify file/input/output extents, local vector origin and valid
+length, width, host scratch, device scratch and completion/error ownership.
+Prefer existing structs/functions plus a narrow backend call over a new general
+storage/executor framework. Public API comments and a local-file usage example
+must accompany the first implemented API.
+
+**Then STREAM-002 for CPU and CUDA together.** First prove the same bounded
+operation works for both and measure synchronous transfer/compute costs. Resolve
+layout/origin and36-bit field handling before wiring the full SSD driver; never
+run a full-scale encode to diagnose a tile-interface mismatch. Keep worker pools,
+streams and queued transfers bounded by the resource plan. Later overlap or a
+larger batch is a measured tuning choice, not a second encoding algorithm.
+
+No Metal implementation, secret permutation/masking, GPU auto-selection, full
+s18 run or multi-node client work is part of these immediate changes. Ordinary
+CPU builds and existing resident modes remain functional. Experiment resource
+admission and the no-monitoring rule remain in force.

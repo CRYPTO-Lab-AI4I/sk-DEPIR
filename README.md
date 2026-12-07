@@ -33,14 +33,17 @@ The **[current s=18 summary](docs/encoding-status.md#current-s18-results)** link
 to the [maintained results and capacity tables](docs/encoding-status.md#preprocessing),
 [verified report and evidence](experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203)
 and [retained artifact locations](experiments/distributed-s18-full-preprocessing/report.md#retained-artifacts-and-reproduction).
-Next is the **[low-memory CPU streaming client](docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205)**:
+Next is the **[low-memory CPU/CUDA streaming client](docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205)**:
 bounded RAM, SSD-backed transforms, verified preprocessing downloads and tightly
 packed output chunks. The initial target is16 GiB client RAM with4–8 CPU workers;
 modeled s18 local storage reserve is2.08 TiB (4 TB SSD capacity class). This is a
 plan, not validated client support. Runtime is still unknown and may be days to
 weeks without I/O improvements. [Resource estimates and assumptions](experiments/streaming-client-plan/report.md).
-Optional GPU paths remain; secret permutation/masking are deferred until feasible
-mathematical encoding.
+CPU and optional local CUDA tiles share storage and the encoding schedule from
+the initial work; Metal is a later backend. [Immediate implementation tasks](docs/encoding-scaling.md#next-concrete-work-packages-scaling-206)
+start with resource planning and bounded CPU/CUDA execution contracts. GPU
+speedup and transfer costs are unmeasured. Secret permutation/masking remain
+deferred until feasible mathematical encoding.
 
 ## Implementation and validation history
 
