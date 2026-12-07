@@ -545,3 +545,31 @@ reusing one typed MPI codec/proof adapter. Explicit stream mode avoids coordinat
 publication arrays; prefix resume skips discovery/roots in a fresh MPI process.
 Both are implemented but not yet integrated-validated. Defaults remain unchanged;
 this does not establish s18 support, elastic restart or node-failure recovery.
+
+
+## Explicit bounded parallel vector stages
+
+The existing `VectorPreparation` owner offers `ApplyParallel32/64` alongside
+`Apply32/64`. Both use coefficient-major tiles and the same global affine
+origins. The parallel methods distribute butterfly pairs within vectors and
+explicitly allocate one extra capacity-sized device tile; at64 MiB capacity,
+payload rises64→128 MiB plus field tables/plans. Context/driver memory is extra.
+No full host/domain array is introduced and no CPU fallback is selected.
+The existing single-tile methods remain unchanged.
+
+```go
+stage, err := liftrscuda.NewVectorPreparation(options, localWords)
+if err != nil { /* report explicit admission/plugin failure */ }
+defer stage.Close()
+// data contains count vectors in coefficient*count+vector order.
+err = stage.ApplyParallel64(data, false, false, firstGlobalRow, count)
+```
+
+Global domain/options and validated code/field parameters remain independent of
+local capacity. The optional `pg_vector_stage_parallel` plugin symbol is required
+only when these methods are selected; old plugins continue serving existing
+operations. Failure returns an error, not another execution strategy. Kernels
+share the legacy host-backed parallel formulas through `parallel_vectors.cuh`,
+including eight-byte affine coordinates at s17/s18. This is a bounded component,
+not full streaming encoding. [Runtime/memory comparison and validation scope](../../experiments/streaming-batch-gpu/report.md)
+are **prepared; GPU execution remains pending**. No speedup claim or default switch.

@@ -22,7 +22,7 @@ BUDGET = dict(cpus=16, host_GiB=16, rss_GiB=12, go_soft_GiB=8,
               worker_seconds=600, scheduler_seconds=1800, GPUs=0)
 
 
-def main():
+def main(workload=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name', nargs='?')
     p.add_argument('--revision')
@@ -38,7 +38,7 @@ def main():
     assert int(os.environ['SLURM_CPUS_PER_TASK']) >= BUDGET['cpus']
     assert int(os.environ['SLURM_MEM_PER_NODE']) >= BUDGET['host_GiB']*1024
     out = HERE/'runs'/a.name; out.mkdir(parents=True, exist_ok=False)
-    cache = ROOT/'.cache/liftrs/streaming-batch-cpu'/a.name; cache.mkdir(parents=True, exist_ok=False)
+    cache = ROOT/'.cache/liftrs'/HERE.name/a.name; cache.mkdir(parents=True, exist_ok=False)
     scratch = Path('/tmp')/('sk-depir-stream-batch-'+job); scratch.mkdir(exist_ok=False)
     began = time.monotonic()
     record = dict(status='running', job_id=job, revision=subprocess.check_output(['git', 'rev-parse', a.revision+'^{commit}'], cwd=ROOT, text=True).strip(),
@@ -83,19 +83,22 @@ def main():
         source=scratch/'source'; source.mkdir()
         record['source_sha256']=SNAPSHOT(record['revision'],source); save()
         go=ROOT/'.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go'
-        binary=cache/'batch-cpu'
-        run('build',[go,'build','-tags','liftrs_cpp','-o',binary,'./experiments/streaming-batch-cpu'],source,420)
-        assert binary.is_file() and os.access(binary,os.X_OK)
-        run('batch',[binary,'-cpuprofile',out/'cpu.pprof'],source, BUDGET['worker_seconds'])
-        rows=[json.loads(line) for line in (out/'batch.log').read_text().splitlines()]
-        assert rows[-1]['stage']=='suite' and rows[-1]['event']=='passed'
-        cases=[r for r in rows if r['event']=='verified']
-        assert [r['s'] for r in cases]==[16,18]
-        assert all(r['inverse_matches'] and r['vectors']==16 for r in cases)
-        assert (out/'cpu.pprof').stat().st_size>0
-        record['cases']=cases
-        run('profile',[go,'tool','pprof','-top','-nodecount=20',binary,out/'cpu.pprof'],source,60)
-        record['binary_sha256']=hashlib.sha256(binary.read_bytes()).hexdigest()
+        if workload is not None:
+            workload(run, source, cache, out, record, env, go)
+        else:
+            binary=cache/'batch-cpu'
+            run('build',[go,'build','-tags','liftrs_cpp','-o',binary,'./experiments/streaming-batch-cpu'],source,420)
+            assert binary.is_file() and os.access(binary,os.X_OK)
+            run('batch',[binary,'-cpuprofile',out/'cpu.pprof'],source, BUDGET['worker_seconds'])
+            rows=[json.loads(line) for line in (out/'batch.log').read_text().splitlines()]
+            assert rows[-1]['stage']=='suite' and rows[-1]['event']=='passed'
+            cases=[r for r in rows if r['event']=='verified']
+            assert [r['s'] for r in cases]==[16,18]
+            assert all(r['inverse_matches'] and r['vectors']==16 for r in cases)
+            assert (out/'cpu.pprof').stat().st_size>0
+            record['cases']=cases
+            run('profile',[go,'tool','pprof','-top','-nodecount=20',binary,out/'cpu.pprof'],source,60)
+            record['binary_sha256']=hashlib.sha256(binary.read_bytes()).hexdigest()
         record['status']='passed'
     except BaseException as error:
         record.update(status='failed',error=repr(error)); event('suite','failed',error=repr(error)); raise

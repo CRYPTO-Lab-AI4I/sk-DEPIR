@@ -27,6 +27,8 @@ typedef struct pg_bridge {
                      char *, size_t);
   int (*vector_stage)(void *, void *, size_t, unsigned, size_t, size_t, int, int,
                        size_t, size_t, char *, size_t);
+  int (*vector_stage_parallel)(void *, void *, size_t, unsigned, size_t, size_t, int, int,
+                                size_t, size_t, char *, size_t);
   int (*taylor_degrees)(void *, unsigned, size_t, size_t, unsigned, uint64_t *, size_t, size_t *, char *, size_t);
   int (*taylor_stage)(void *, void *, size_t, unsigned, size_t, size_t, unsigned, int, size_t, size_t, size_t, char *, size_t);
   int (*stage_pointwise)(void *, void *, const void *, size_t, unsigned, size_t, size_t, char *, size_t);
@@ -81,6 +83,7 @@ static pg_bridge *pg_bridge_open(const char *path, unsigned s, uint32_t poly,
   b->set_code = dlsym(b->library, "pg_set_code");
   b->encode_code = dlsym(b->library, "pg_encode_code");
   b->vector_stage = dlsym(b->library, "pg_vector_stage");
+  b->vector_stage_parallel = dlsym(b->library, "pg_vector_stage_parallel");
   b->taylor_degrees = dlsym(b->library, "pg_taylor_degrees");
   b->taylor_stage = dlsym(b->library, "pg_taylor_stage");
   b->stage_pointwise = dlsym(b->library, "pg_stage_pointwise");
@@ -165,6 +168,15 @@ static int pg_bridge_vector_stage(pg_bridge *b, void *data, size_t words,
   }
   return b->vector_stage(b->engine, data, words, width, domain, local_capacity,
                          columns, inverse, first, count, error, cap);
+}
+static int pg_bridge_vector_stage_parallel(pg_bridge *b,void *data,size_t words,
+    unsigned width,size_t domain,size_t local_capacity,int columns,int inverse,
+    size_t first,size_t count,char *error,size_t cap) {
+  if (!b || !b->vector_stage_parallel) {
+    snprintf(error,cap,"parallel GPU vector stage ABI unavailable");return 1;
+  }
+  return b->vector_stage_parallel(b->engine,data,words,width,domain,local_capacity,
+                                 columns,inverse,first,count,error,cap);
 }
 static int pg_bridge_taylor_degrees(pg_bridge *b, unsigned width, size_t domain,
     size_t local_capacity, unsigned level, uint64_t *out, size_t limit, size_t *count,

@@ -1,0 +1,15 @@
+{"batch_vectors":1,"event":"started","stage":"s16-one-vector","utc":"2026-12-07T12:17:06.763614991Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":1.218839129,"stage":"s16-one-vector","total_vectors":16,"utc":"2026-12-07T12:17:07.982441074Z"}
+{"batch_vectors":16,"event":"started","stage":"s16-batched","utc":"2026-12-07T12:17:07.982575265Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":0.117603408,"stage":"s16-batched","total_vectors":16,"utc":"2026-12-07T12:17:08.100179452Z"}
+{"batch_vectors":16,"event":"started","stage":"s16-inverse","utc":"2026-12-07T12:17:08.111561921Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":0.078934225,"stage":"s16-inverse","total_vectors":16,"utc":"2026-12-07T12:17:08.190498502Z"}
+{"array_bytes":25165824,"batched_seconds":0.117603408,"component_speedup":10.363977963971928,"event":"verified","forward_sha256":"fa2f99dc078d684beef9047e72cecbcc602e13a0bb0126d39ad8e0642f649db9","input_sha256":"dd5e7652f6ee6f46b84aed602eb6befdf0cb1a8b767e92c9c9b5374d9284bb0d","inverse_matches":true,"one_vector_seconds":1.218839129,"s":16,"scope":"64-bit native vector batching only; no SSD/encoding/GPU timing","stage":"s16","utc":"2026-12-07T12:17:08.207198528Z","vector_length":65536,"vectors":16}
+{"batch_vectors":1,"event":"started","stage":"s18-one-vector","utc":"2026-12-07T12:17:08.259079402Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":5.979946171,"stage":"s18-one-vector","total_vectors":16,"utc":"2026-12-07T12:17:14.239045832Z"}
+{"batch_vectors":16,"event":"started","stage":"s18-batched","utc":"2026-12-07T12:17:14.23917629Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":0.387610045,"stage":"s18-batched","total_vectors":16,"utc":"2026-12-07T12:17:14.626789987Z"}
+{"batch_vectors":16,"event":"started","stage":"s18-inverse","utc":"2026-12-07T12:17:14.670987202Z","workers":16}
+{"completed_vectors":16,"event":"completed","seconds":0.385255801,"stage":"s18-inverse","total_vectors":16,"utc":"2026-12-07T12:17:15.056247317Z"}
+{"array_bytes":100663296,"batched_seconds":0.387610045,"component_speedup":15.427737872479543,"event":"verified","forward_sha256":"6e2a9a184e12635ef20f96186ff092887da574a8da76ba2d409af14f6a53eb64","input_sha256":"9b461e7da2a383228a47a5f11be826ec2652b18002ce822e18cdf04b4628531b","inverse_matches":true,"one_vector_seconds":5.979946171,"s":18,"scope":"64-bit native vector batching only; no SSD/encoding/GPU timing","stage":"s18","utc":"2026-12-07T12:17:15.121263141Z","vector_length":262144,"vectors":16}
+{"cases":2,"event":"passed","stage":"suite","utc":"2026-12-07T12:17:15.121384183Z"}

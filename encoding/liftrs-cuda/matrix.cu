@@ -2,6 +2,7 @@
 #include "gpu_api.h"
 #include <cuda_runtime.h>
 #include "transform.cuh"
+#include "parallel_vectors.cuh"
 #include <algorithm>
 #include <chrono>
 #include <cstdio>

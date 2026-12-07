@@ -2,47 +2,9 @@
 // device domain or retained host pointer; transform arithmetic stays on GPU.
 // One thread owns a butterfly pair. Column batches interleave vectors; row
 // batches are contiguous. Global row origins survive tiling of the domain.
-struct BackedPair {size_t vector,group,j,length,vectors;};
-__device__ BackedPair backed_pair(size_t i,size_t n,unsigned level,unsigned k,bool contiguous){
- size_t length=size_t(1)<<level,vectors=n/length,half=size_t(1)<<k;
- size_t vector=contiguous?i/(length/2):i%vectors,pair=contiguous?i%(length/2):i/vectors;
- return {vector,(pair/half)*2*half,pair%half,length,vectors};
-}
-__device__ size_t backed_index(const BackedPair& b,size_t coefficient,bool contiguous){return contiguous?b.vector*b.length+coefficient:coefficient*b.vectors+b.vector;}
-__global__ void backed_quotient(uint32_t* data,size_t n,const Matrix* matrix,bool columns,bool contiguous,unsigned k,const uint32_t* log,const uint32_t* powers){
- size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;if(i>=n/2)return;
- const auto& m=*matrix;const auto& p=columns?m.columns:m.rows;unsigned level=columns?m.dimension-m.split:m.split;
- auto b=backed_pair(i,n,level,k,contiguous);size_t half=size_t(1)<<k;if(b.j>=half/2)return;
- size_t target=backed_index(b,b.group+half+b.j,contiguous);uint32_t value=data[target];
- // Lower degrees are <=half/2, so sources are in the unchanged high half.
- for(unsigned t=0;t+1<p.count[k];t++)if(p.degree[k][t]>b.j)value^=multiply(p.coef[k][t],data[backed_index(b,b.group+2*half+b.j-p.degree[k][t],contiguous)],m.s,m.delta,log,powers);
- data[target]=value;
-}
-__global__ void backed_butterfly(const uint32_t* src,uint32_t* dst,size_t n,const Matrix* matrix,bool columns,bool inverse,bool contiguous,unsigned k,size_t first_vector,const uint32_t* log,const uint32_t* powers){
- size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;if(i>=n/2)return;
- const auto& m=*matrix;const auto& p=columns?m.columns:m.rows;unsigned level=columns?m.dimension-m.split:m.split;
- auto b=backed_pair(i,n,level,k,contiguous);size_t half=size_t(1)<<k;
- uint32_t point=columns?0:uint32_t((b.vector+first_vector)*b.length);
- for(unsigned bit=0;bit<level;bit++)if((b.group>>bit)&1)point^=p.basis[bit];
- uint32_t c=0;for(unsigned bit=0;bit<2*m.s;bit++)if((point>>bit)&1)c^=p.values[k][bit];
- size_t lo=backed_index(b,b.group+b.j,contiguous),hi=backed_index(b,b.group+half+b.j,contiguous);uint32_t a=src[lo],q=src[hi];
- if(inverse){q=multiply(p.inverse[k],a^q,m.s,m.delta,log,powers);dst[lo]=a^multiply(c,q,m.s,m.delta,log,powers);dst[hi]=q;}
- else{
-  for(unsigned t=0;t+1<p.count[k];t++)if(p.degree[k][t]<=b.j)a^=multiply(p.coef[k][t],src[backed_index(b,b.group+half+b.j-p.degree[k][t],contiguous)],m.s,m.delta,log,powers);
-  uint32_t left=a^multiply(c,q,m.s,m.delta,log,powers);dst[lo]=left;dst[hi]=left^multiply(p.delta[k],q,m.s,m.delta,log,powers);
- }
-}
-__global__ void backed_unjoin(const uint32_t* src,uint32_t* dst,size_t n,const Matrix* matrix,bool columns,bool contiguous,unsigned k,const uint32_t* log,const uint32_t* powers){
- size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;if(i>=n/2)return;
- const auto& m=*matrix;const auto& p=columns?m.columns:m.rows;unsigned level=columns?m.dimension-m.split:m.split;
- auto b=backed_pair(i,n,level,k,contiguous);size_t half=size_t(1)<<k;
- size_t lo=backed_index(b,b.group+b.j,contiguous),hi=backed_index(b,b.group+half+b.j,contiguous);uint32_t a=src[lo],q=src[hi];
- // Read the immutable joined quotient for both remainder and quotient undo.
- for(unsigned t=0;t+1<p.count[k];t++){
-  size_t d=p.degree[k][t];if(d<=b.j)a^=multiply(p.coef[k][t],src[backed_index(b,b.group+half+b.j-d,contiguous)],m.s,m.delta,log,powers);
-  else q^=multiply(p.coef[k][t],src[backed_index(b,b.group+2*half+b.j-d,contiguous)],m.s,m.delta,log,powers);
- }dst[lo]=a;dst[hi]=q;
-}
+using liftrs_cuda::parallel::backed_quotient;
+using liftrs_cuda::parallel::backed_butterfly;
+using liftrs_cuda::parallel::backed_unjoin;
 // Both arrays already belong to the bounded engine. Forward alternates them;
 // inverse uses scratch for the joined quotient, then restores the input array.
 static uint32_t* backed_tiles(Engine& e,const Matrix* device,const Matrix& m,size_t n,bool columns,bool inverse,size_t first_vector,double& seconds){

@@ -120,6 +120,60 @@ public:
     } catch (...) { loaded_ = 0; throw; }
   }
 
+  // Explicit alternative: reuse the legacy parallel formulas at either word
+  // width, paying for one extra bounded device tile. Existing apply stays the
+  // single-tile default. Both layouts here remain coefficient-major.
+  void apply_parallel(bool columns, bool inverse, size_t first, size_t count) {
+    const size_t len = length(columns), jobs = domain_ / len;
+    if (!count || first > jobs || count > jobs-first ||
+        count > capacity_/len || count*len != loaded_)
+      throw std::runtime_error("parallel vector origin/extent");
+    const unsigned levels = columns ? metadata_.dimension-metadata_.split : metadata_.split;
+    const auto &p = columns ? metadata_.columns : metadata_.rows;
+    // Sparse lower degrees must read outside the quotient entries being updated.
+    for (unsigned k=0;k<levels;k++) {
+      const size_t half=size_t(1)<<k;
+      if (!p.count[k] || p.degree[k][p.count[k]-1]!=half)
+        throw std::runtime_error("parallel vector leading degree");
+      for (unsigned t=0;t+1<p.count[k];t++)
+        if (!p.degree[k][t] || p.degree[k][t]>half/2)
+          throw std::runtime_error("parallel vector sparse dependency");
+    }
+    CurrentDevice restore; select();
+    const auto began=std::chrono::steady_clock::now();
+    const char *phase=columns?"stage-columns-parallel-levels":"stage-rows-parallel-levels";
+    engine_.active_domain_=domain_;
+    engine_.event(phase,"started",0,levels,began);
+    try {
+      engine_.ensure(card(),card().y,capacity_*sizeof(Word));
+      auto *src=static_cast<Word *>(card().x.data);
+      auto *dst=static_cast<Word *>(card().y.data);
+      const auto blocks=(loaded_/2+255)/256;
+      auto *logs=static_cast<uint32_t *>(card().logs.data);
+      auto *powers=static_cast<uint32_t *>(card().powers.data);
+      for (unsigned step=0;step<levels;step++) {
+        const unsigned k=inverse?step:levels-1-step;
+        if (!inverse) {
+          liftrs_cuda::parallel::backed_quotient<<<blocks,256>>>(src,loaded_,plan_,columns,false,k,logs,powers);
+          check(cudaGetLastError());
+          liftrs_cuda::parallel::backed_butterfly<<<blocks,256>>>(src,dst,loaded_,plan_,columns,false,false,k,first,logs,powers);
+          check(cudaGetLastError());std::swap(src,dst);
+        } else {
+          liftrs_cuda::parallel::backed_butterfly<<<blocks,256>>>(src,dst,loaded_,plan_,columns,true,false,k,first,logs,powers);
+          check(cudaGetLastError());
+          liftrs_cuda::parallel::backed_unjoin<<<blocks,256>>>(dst,src,loaded_,plan_,columns,false,k,logs,powers);
+          check(cudaGetLastError());
+        }
+        check(cudaDeviceSynchronize());
+        engine_.event(phase,step+1==levels?"completed":"progress",step+1,levels,began);
+      }
+      if (src!=card().x.data)
+        check(cudaMemcpy(card().x.data,src,loaded_*sizeof(Word),cudaMemcpyDeviceToDevice));
+    } catch (...) {
+      loaded_=0;engine_.event(phase,"failed",0,levels,began);throw;
+    }
+  }
+
   std::vector<uint64_t> degrees(unsigned level) const {
     if (level >= metadata_.dimension - metadata_.split)
       throw std::runtime_error("Taylor level");

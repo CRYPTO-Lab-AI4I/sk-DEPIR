@@ -37,6 +37,10 @@ int pg_encode_code(void *, const uint32_t *, size_t, uint32_t *, size_t, double 
 // and capacity. Use a dedicated engine; do not mix resident operations afterward.
 int pg_vector_stage(void *, void *, size_t, unsigned, size_t, size_t, int, int,
                     size_t, size_t, char *, size_t);
+// Explicit parallel alternative: same layout/semantics, one additional bounded
+// device tile. Missing symbol is an error; old plugins keep their original ABI.
+int pg_vector_stage_parallel(void *, void *, size_t, unsigned, size_t, size_t, int, int,
+                             size_t, size_t, char *, size_t);
 // Optional Taylor source-window operations on the same dedicated stage owner.
 int pg_taylor_degrees(void *, unsigned, size_t, size_t, unsigned, uint64_t *,
                       size_t, size_t *, char *, size_t);

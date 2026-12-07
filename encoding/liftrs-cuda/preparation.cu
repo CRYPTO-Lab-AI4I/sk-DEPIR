@@ -6,6 +6,7 @@
 #include "preparation_api.h"
 #include "preparation_kernels.cuh"
 #include "transform.cuh"
+#include "parallel_vectors.cuh"
 #include <array>
 #include <cstdlib>
 #include <cuda_runtime.h>
@@ -189,6 +190,8 @@ template <class Word> class Resident {
       if (std::strstr(phase,"-bytes")) unit="bytes";
       if (std::strstr(phase, "encoding-assembly"))
         unit = "chunks";
+      if (std::strstr(phase, "-levels"))
+        unit = "levels";
       if (std::strstr(phase, "vectors") || std::strstr(phase, "columns") ||
           std::strstr(phase, "rows"))
         unit = "vectors";
@@ -1135,19 +1138,30 @@ template <class Function> void visit_stage(void *handle, unsigned width,
 }
 } // namespace
 // Optional server-stage ABI, used only by a dedicated VectorPreparation owner.
-extern "C" int pg_vector_stage(void *handle, void *values, size_t words,
+static int vector_stage_call(void *handle, void *values, size_t words,
     unsigned width, size_t domain, size_t local_capacity, int columns,
-    int inverse, size_t first, size_t count, char *error, size_t capacity) {
+    int inverse, size_t first, size_t count, bool parallel, char *error, size_t capacity) {
   return api(error, capacity, [&] {
     if (!values || !words || (columns != 0 && columns != 1) || (inverse != 0 && inverse != 1))
       throw std::runtime_error("GPU vector stage arguments");
     visit_stage(handle, width, domain, local_capacity, [&](auto &stage) {
       using Word = typename std::decay_t<decltype(stage)>::word_type;
       stage.upload(static_cast<Word *>(values), words);
-      stage.apply(columns != 0, inverse != 0, first, count);
+      if (parallel) stage.apply_parallel(columns != 0, inverse != 0, first, count);
+      else stage.apply(columns != 0, inverse != 0, first, count);
       stage.download(static_cast<Word *>(values), words);
     });
   });
+}
+extern "C" int pg_vector_stage(void *h,void *v,size_t words,unsigned width,
+    size_t domain,size_t capacity,int columns,int inverse,size_t first,size_t count,
+    char *error,size_t error_capacity) {
+  return vector_stage_call(h,v,words,width,domain,capacity,columns,inverse,first,count,false,error,error_capacity);
+}
+extern "C" int pg_vector_stage_parallel(void *h,void *v,size_t words,unsigned width,
+    size_t domain,size_t capacity,int columns,int inverse,size_t first,size_t count,
+    char *error,size_t error_capacity) {
+  return vector_stage_call(h,v,words,width,domain,capacity,columns,inverse,first,count,true,error,error_capacity);
 }
 extern "C" int pg_taylor_degrees(void *handle, unsigned width, size_t domain,
     size_t local_capacity, unsigned level, uint64_t *out, size_t limit,

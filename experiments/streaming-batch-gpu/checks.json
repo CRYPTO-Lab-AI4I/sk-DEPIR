@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-07T12:38:59.787919+00:00",
+  "scope": "Compile/CPU checks only; no GPU initialized or runtime numerical validation",
+  "commands": [
+    "timeout25s nvcc C++17/O3/sm90 compile_probe.cu both widths passed",
+    "timeout25s nvcc matrix.cu legacy shared header passed",
+    "timeout25s nvcc O3/lineinfo/pg/sm90 check.cu passed",
+    "go test ordinary and liftrs_cpp,liftrs_cuda TestStreamingPlan* passed",
+    "go test liftrs_cuda TestParallelVectorNilAdmission passed",
+    "go vet liftrs_cuda package passed",
+    "python3 -B experiments/gpu-backed-parallel/check.py passed",
+    "python3 -B experiments/streaming-batch-gpu/test_controller.py passed"
+  ],
+  "source_sha256": {
+    "encoding/liftrs-cuda/parallel_vectors.cuh": "e918cc5a2666e7b78a80b39aa83d93cdde08af4ed99161c3c899f6406cca70ee",
+    "encoding/liftrs-cuda/vector_stage.cuh": "0bb4ccb61d07b8e30bf51e5d1680a724f7c29a1cd9ff8f0059fd4586bbe507ae",
+    "encoding/liftrs-cuda/preparation.cu": "ea292fc472458eb556b0564d19d0f5f3b369da575a69c096e8eb88efe0fad00d",
+    "encoding/liftrs-cuda/vector_preparation.go": "99e6e7fdf41c76f26bcb0a6351c0f2a6801b1266ec9e754acf535959acc25fe0",
+    "encoding/liftrs-cuda/backed.hpp": "0161915d3368d164c87ed39e72b01b9a12894b58864b074980166c08e60663bf",
+    "experiments/streaming-batch-gpu/check.cu": "bf376e702d8320ac2979349c1a7b369d9a3d9d354e014ae2206897706143e9b1"
+  }
+}

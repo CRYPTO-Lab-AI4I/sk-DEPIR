@@ -66,7 +66,7 @@ func (v *VectorPreparation) OwnedBytes() uint64 {
 	}
 	return v.engine.OwnedBytes()
 }
-func (v *VectorPreparation) apply(data unsafe.Pointer, words, width int, columns, inverse bool, first, count uint64) error {
+func (v *VectorPreparation) apply(data unsafe.Pointer, words, width int, columns, inverse, parallel bool, first, count uint64) error {
 	if v == nil || v.engine == nil || data == nil || words <= 0 {
 		return fmt.Errorf("nil GPU vector stage/tile")
 	}
@@ -96,6 +96,9 @@ func (v *VectorPreparation) apply(data unsafe.Pointer, words, width int, columns
 		direction = 1
 	}
 	var text [512]C.char
+	if parallel {
+		return preparationError(C.pg_bridge_vector_stage_parallel(p.bridge, data, C.size_t(words), C.uint(width), C.size_t(v.domain), C.size_t(v.capacity), axis, direction, C.size_t(first), C.size_t(count), &text[0], 512), &text[0])
+	}
 	return preparationError(C.pg_bridge_vector_stage(p.bridge, data, C.size_t(words), C.uint(width), C.size_t(v.domain), C.size_t(v.capacity), axis, direction, C.size_t(first), C.size_t(count), &text[0], 512), &text[0])
 }
 
@@ -103,14 +106,35 @@ func (v *VectorPreparation) apply(data unsafe.Pointer, words, width int, columns
 // first is their global row/column origin; it never offsets local storage. For
 // columns the global affine point is zero, but the ownership range is checked.
 func (v *VectorPreparation) Apply32(data []uint32, columns, inverse bool, first, count uint64) error {
-	err := v.apply(preparationPointer(data), len(data), 4, columns, inverse, first, count)
+	err := v.apply(preparationPointer(data), len(data), 4, columns, inverse, false, first, count)
 	runtime.KeepAlive(data)
 	return err
 }
 
 // Apply64 is Apply32 for eight-byte extension-field slots (s>16).
 func (v *VectorPreparation) Apply64(data []uint64, columns, inverse bool, first, count uint64) error {
-	err := v.apply(preparationPointer(data), len(data), 8, columns, inverse, first, count)
+	err := v.apply(preparationPointer(data), len(data), 8, columns, inverse, false, first, count)
+	runtime.KeepAlive(data)
+	return err
+}
+
+// ApplyParallel32 has Apply32's interleaved layout and affine origins, but
+// parallelizes butterfly pairs within each vector. It explicitly admits one
+// additional capacity-sized device tile on first use; no full host/domain array
+// is added. Transfer/compute latency may differ; existing Apply32 stays unchanged.
+// A missing optional plugin symbol returns an error, never a fallback. Failed
+// execution may invalidate loaded device state; caller buffers are borrowed only
+// for this synchronous call and must not alias concurrent operations.
+func (v *VectorPreparation) ApplyParallel32(data []uint32, columns, inverse bool, first, count uint64) error {
+	err := v.apply(preparationPointer(data), len(data), 4, columns, inverse, true, first, count)
+	runtime.KeepAlive(data)
+	return err
+}
+
+// ApplyParallel64 is ApplyParallel32 for eight-byte extension values, retaining
+// global affine coordinates above2^32. Additional device memory is8*capacity.
+func (v *VectorPreparation) ApplyParallel64(data []uint64, columns, inverse bool, first, count uint64) error {
+	err := v.apply(preparationPointer(data), len(data), 8, columns, inverse, true, first, count)
 	runtime.KeepAlive(data)
 	return err
 }

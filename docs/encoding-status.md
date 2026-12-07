@@ -93,7 +93,18 @@ The planning-only [`PlanStreamingEncoding` API](../encoding/liftrs-shared/stream
 now checks CPU/CUDA buffer caps and exposes batch parallelism without payload
 allocation/backend initialization. This does not implement streaming encoding.
 [Bounded native CPU batch comparison](../experiments/streaming-batch-cpu/report.md)
-**submitted90560**, pinned e7d2781,16cores/16GiB requested RAM/zeroGPU/30min cutoff; results pending. All full streaming-mode cells remain unrun.
+**passed90560**, pinned e7d2781,16cores/16GiB requested RAM/no GPU. Full
+component forward outputs and inverses match. s16 local vectors:1.218839→0.117603s
+(**10.364×**); s18:5.979946→0.387610s (**15.428×**). This is eight-byte native
+vector batching, not SSD/full encoding or a consumer CPU/GPU speedup. Worker
+phase9.707s, controller45.345s including setup/profile review, sampled worker
+RSS140.535 MiB. All full streaming-mode cells remain unrun.
+
+An explicit bounded GPU parallel variant now shares legacy host-backed butterfly
+formulas at both word widths; existing vector-stage APIs/defaults remain.
+It uses one extra device tile (64→128 MiB at64 MiB payload capacity) plus metadata,
+without extra host roundtrips. [Matched GPU validation](../experiments/streaming-batch-gpu/report.md)
+is prepared, not measured; no new full-client ETA follows.
 
 ## Current distributed preprocessing step
 

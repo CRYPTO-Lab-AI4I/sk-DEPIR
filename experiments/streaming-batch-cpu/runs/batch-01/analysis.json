@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "job_id": "90560",
+  "revision": "e7d27816bacc98d1b6397bc3f7286a046c00ce3a",
+  "source_files_verified": 978,
+  "elapsed_seconds": 45.34476602450013,
+  "cases": [
+    {
+      "array_bytes": 25165824,
+      "batched_seconds": 0.117603408,
+      "component_speedup": 10.363977963971928,
+      "event": "verified",
+      "forward_sha256": "fa2f99dc078d684beef9047e72cecbcc602e13a0bb0126d39ad8e0642f649db9",
+      "input_sha256": "dd5e7652f6ee6f46b84aed602eb6befdf0cb1a8b767e92c9c9b5374d9284bb0d",
+      "inverse_matches": true,
+      "one_vector_seconds": 1.218839129,
+      "s": 16,
+      "scope": "64-bit native vector batching only; no SSD/encoding/GPU timing",
+      "stage": "s16",
+      "utc": "2026-12-07T12:17:08.207198528Z",
+      "vector_length": 65536,
+      "vectors": 16
+    },
+    {
+      "array_bytes": 100663296,
+      "batched_seconds": 0.387610045,
+      "component_speedup": 15.427737872479543,
+      "event": "verified",
+      "forward_sha256": "6e2a9a184e12635ef20f96186ff092887da574a8da76ba2d409af14f6a53eb64",
+      "input_sha256": "9b461e7da2a383228a47a5f11be826ec2652b18002ce822e18cdf04b4628531b",
+      "inverse_matches": true,
+      "one_vector_seconds": 5.979946171,
+      "s": 18,
+      "scope": "64-bit native vector batching only; no SSD/encoding/GPU timing",
+      "stage": "s18",
+      "utc": "2026-12-07T12:17:15.121263141Z",
+      "vector_length": 262144,
+      "vectors": 16
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 147361792,
+  "evidence_sha256": {
+    "batch.log": "ea43583d13cf42d0e519e7fe101e97229e102ab7b7083f91d41d614890c69abb",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu.pprof": "92bffd8c32166cf1af8670568bf829a703adc5f4dd97bb2be465e03ad062a80d",
+    "profile.log": "b91ab50c208ebbba40ab5d8a31c37a40cf12850b6b03435e46002a887260ecff",
+    "progress.jsonl": "2aa6afbe6c853ebe2cf3a59c497a6de881c76763c166ea36416f467261eff735",
+    "results.json": "89e4e5449ae7b9a37d2d8430bbaa20b955f6f20133f5b343b241707ecd1a1eb8"
+  },
+  "scope": "Native64-bit row-vector batch dispatch only; fixed-order component samples, no SSD/full encoding/GPU timing or whole-client speedup"
+}

@@ -54,6 +54,11 @@ found one-vector batches limiting old disk-transform parallelism.
 [`PlanStreamingEncoding`](encoding/liftrs-shared/README.md#streaming-client-resource-planning)
 now exposes CPU/CUDA buffer requirements and batch capacity without allocating
 payloads; streaming execution remains under development.
+[Bounded CPU validation90560](experiments/streaming-batch-cpu/report.md#verified-result90560)
+passed with10.4×/15.4× vector-batch improvements at s16/s18, respectively;
+these are component timings, not full encoding speedups. An optional parallel
+GPU tile variant is implemented with [runtime validation pending](experiments/streaming-batch-gpu/report.md).
+
 
 ## Implementation and validation history
 

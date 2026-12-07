@@ -1,6 +1,6 @@
 # CPU vector-batch comparison for the streaming client
 
-STREAM-001 first measurement; **submitted job90560, results pending**.
+STREAM-001 first measurement; **passed job90560; independently reviewed**.
 [Worker](main.go), [controller](run.py), [Slurm entry](run.sbatch),
 [reason and retained evidence](../streaming-bottleneck-audit/report.md).
 Results will be in `runs/batch-01/`; producing revision is pinned at submission.
@@ -70,3 +70,34 @@ results `runs/batch-01/`, log `slurm-90560.log`. Same16-core/16-GiB/zero-GPU CPU
 validation ceiling,30-minute Slurm limit; reduced storage and worker limits.
 Submission is not success; no speedup or new s18 ETA measured yet. Hand off after
 receipt/notification registration without polling or reading live logs.
+
+
+## Verified result90560
+
+[Review script](analyze.py), [analysis](runs/batch-01/analysis.json),
+[raw results](runs/batch-01/results.json), [worker log](runs/batch-01/batch.log),
+[CPU profile](runs/batch-01/cpu.pprof), [profile summary](runs/batch-01/profile.log).
+Source e7d2781,978 source inputs verified; binary checksum and all worker
+completion/hash/inverse records reconcile. Controller45.345s including builds,
+profile review and guard sampling. Worker phase9.707s; maximum sampled worker
+RSS140.535 MiB, compilation/profile processes extra. Same16-core/16-GiB HPC
+allocation, no GPU. Three explicit arrays at s18 occupy96 MiB, not a full grid.
+
+| Field / local vector length | One-vector dispatch |16-vector batch | Component ratio |
+|---|---:|---:|---:|
+| s16 /65536 words |1.218839 s |0.117603 s |10.364× |
+| s18 /262144 words |5.979946 s |0.387610 s |15.428× |
+
+Both modes use eight-byte extension slots. Both full forward hashes match and
+inverse restores every input value. These are fixed-order single component
+samples, not robust latency baselines; no SSD I/O, full mathematical encoding,
+packing/upload or CUDA work is timed. They support improving useful batch
+parallelism, not dividing the old fulls18 time estimate by these ratios.
+Next reuse bounded GPU stages and compare an explicit parallel variant with
+complete transfer-inclusive timing; [prepared experiment](../streaming-batch-gpu/report.md).
+
+The common runner now accepts an explicit workload callback for that related
+comparison and chooses its cache namespace from its experiment directory.
+The original CPU command/configuration remains unchanged. This lifecycle-only
+refactor is validated by pure controller contract checks and the next allocation's
+preflight; it does not change the saved90560 numerical evidence.

@@ -9,7 +9,17 @@ import (
 // The stage probe needs only canonical field metadata, not a domain-sized cache.
 // CPU polynomial arithmetic supplies independent transform outputs in the probe.
 func TestGPUVectorStageFixtures(t *testing.T) {
-	path := os.Getenv("PIR_GPU_VECTOR_FIELDS")
+	writeGPUVectorFields(t, "PIR_GPU_VECTOR_FIELDS", []int{4, 17})
+}
+
+// Client tile probes reuse the same public field metadata at narrow/wide widths.
+func TestStreamingGPUVectorFixtures(t *testing.T) {
+	writeGPUVectorFields(t, "PIR_STREAM_GPU_FIELDS", []int{4, 16, 18})
+}
+
+func writeGPUVectorFields(t *testing.T, environment string, degrees []int) {
+	t.Helper()
+	path := os.Getenv(environment)
 	if path == "" {
 		t.Skip("explicit GPU vector-stage metadata fixture")
 	}
@@ -24,8 +34,8 @@ func TestGPUVectorStageFixtures(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	put(uint32(2))
-	for _, s := range []int{4, 17} {
+	put(uint32(len(degrees)))
+	for _, s := range degrees {
 		h, _, err := canonicalScalingCodeHeader(s, 3, 1, 1<<uint(2*s))
 		if err != nil {
 			t.Fatal(err)

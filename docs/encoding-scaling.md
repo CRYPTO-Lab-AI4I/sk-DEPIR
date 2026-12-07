@@ -4443,3 +4443,29 @@ The bounded CPU component comparison **90560 is submitted**, pinned e7d2781,
 Existing16-core/16-GiB/zero-GPU/30-minute validation ceiling; no resource increase.
 Results pending, no full-client speedup or new s18 ETA. Await completion notification;
 no agent monitoring. Preserve all prior caches/profiles.
+
+
+### STREAM-002 CPU result and bounded GPU parallel variant
+
+**90560 passed**, [source/binary/profile review](../experiments/streaming-batch-cpu/runs/batch-01/analysis.json).
+s16 row batches improve1.218839→0.117603s (10.364×) and s18 row batches
+5.979946→0.387610s (15.428×), using sixteen64-bit vectors/native CPU dispatch.
+Matching forward outputs and inverse recovery pass. These are fixed-order
+component samples; no SSD/full encoding improvement or new s18 ETA is inferred.
+
+Reuse existing bounded `VectorPreparation`, which already separates global
+metadata from local tile storage, instead of introducing another engine.
+`ApplyParallel32/64` composes the validated legacy butterfly formulas through a
+shared width-generic header, preserving high affine origins and default old paths.
+It trades **one extra device tile** for more work within each vector; at64 MiB
+capacity payload rises64→128 MiB plus metadata, with no added host roundtrip.
+Compute, launch/synchronization and final optional device-copy costs must be
+measured before selecting the variant. **Runtime validation pending.**
+
+Next [one-H200 bounded comparison](../experiments/streaming-batch-gpu/report.md)
+checks narrow/wide and high-origin row/column output against independent CPU
+arithmetic, inverse/error paths, extra-allocation bounds and transfer-inclusive
+latency. Small sanitizer cases and legacy compilation cover shared-header changes.
+Keep the existing512MiB owned-device/16core/16GiB host/30min ceiling; no full-size
+or new resource admission inferred. Results decide vector execution; further
+Taylor/SSD traffic reductions remain separate mandatory work.
