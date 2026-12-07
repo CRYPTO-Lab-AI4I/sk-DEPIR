@@ -32,10 +32,37 @@ Completed **December 5, 2026 at 02:08 CET**, using recovered discovery from84805
 [Preprocessing results table](#preprocessing),
 [verified report and saved evidence](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203),
 [artifact paths and reproduction](../experiments/distributed-s18-full-preprocessing/report.md#retained-artifacts-and-reproduction),
-[next encoding work](encoding-scaling.md#full-s18-preprocessing-passed-encoding-readiness-next-scaling-203).
+[next encoding work](encoding-scaling.md#low-memory-streaming-client-plan-scaling-205).
 The resident CPU encoding path projects **1718.170 GiB principal arrays** plus
-runtime/headroom; integrating a suitable wide memory strategy is next. This
+runtime/headroom; the next priority is the CPU/SSD streaming client below. This
 preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
+
+## Low-memory streaming-client target
+
+**Planned, not implemented or measured.** CPU-only client encoding with bounded
+RAM, local SSD intermediates, streamed verified public preprocessing and packed
+output chunks. Secret permutation/masking are explicitly deferred.
+[Concrete plan](encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
+[resource model and reproduction](../experiments/streaming-client-plan/report.md).
+
+Target laptop profile:16 GiB RAM,4–8 workers, at most4 GiB native buffers and
+8 GiB target process RSS; cache/OS memory needs separate total-memory validation.
+No CUDA/MPI requirement. A32 GiB small server may choose larger buffers/workers.
+
+| s | New streaming mode | Modeled local storage reserve | Cold download + packed upload | Runtime status |
+|---|---|---|---|---|
+| 16 | Not run |112 GiB including20% margin;256 GB SSD class |27.42 GiB |Unknown; old16-worker disk encoding took10.2 h and retained full output in RAM |
+| 17 | Not run |528 GiB including20% margin;1 TB SSD class |176.44 GiB |Unknown; naive old-schedule reference scaling ~3.6 days, not a laptop ETA |
+| 18 | Not run |2130 GiB (2.08 TiB) including20% margin;4 TB SSD class |716.72 GiB |Unknown; naive old-schedule reference scaling ~15 days, laptop may be slower; I/O optimization required |
+| 19 | Exploratory, not run |Not modeled for this mode |Unknown |Unknown |
+| 20 | Exploratory, not run |Not modeled for this mode |Unknown |Unknown |
+
+Reserve includes two reused transform/ordering files, a full artifact cache,
+packed output staging, packed input and20% spare space. Larger duplicate files
+or recovery generations are extra. At s18, work files are1024 GiB; encoding
+artifact572.723 GiB; packed output144 GiB. The old disk-mode rows below describe
+its owning input/output implementation and must not be interpreted as this new
+bounded-memory client. All existing resident CPU/GPU defaults remain available.
 
 ## Current distributed preprocessing step
 

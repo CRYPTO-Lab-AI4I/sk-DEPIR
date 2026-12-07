@@ -13,7 +13,9 @@ latency targets and larger experiment budgets still require agreement.
 16 H200s across8 HPC nodes. Recovered-discovery allocation wall time was
 80 h41 min43 s, maximum reported RSS129.573 GiB/worker; final payloads889.446 GiB.
 [Verified result](../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
-All s18 database encoding modes remain unrun; see the current next step below.
+All s18 database encoding modes remain unrun. **Current next step:** the
+[low-memory streaming client](#low-memory-streaming-client-plan-scaling-205),
+prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
 
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
@@ -4160,3 +4162,115 @@ Next steps:
 No new allocation was submitted during completion review. TRL5 and PIR protocol
 acceptance are unchanged. Historical sections above describe their dated scope;
 the maintained result/capacity tables and this checkpoint give current status.
+
+## Low-memory streaming-client plan (SCALING-205)
+
+**Current priority, 2026-12-07:** a client with limited RAM/compute must encode
+using local SSD working storage, stream public preprocessing into a verified
+cache, and emit/upload tightly packed output. This supersedes the earlier
+GPU-first ordering for the next encoding work. Distributed/resident GPU encoding
+remains an optional fast path. **Secret permutation and masking are deferred**
+until feasible mathematical encoding; they are not included in this milestone.
+
+[Reproducible resource model and assumptions](../experiments/streaming-client-plan/report.md),
+[generated estimates](../experiments/streaming-client-plan/estimates.json),
+[maintained status](encoding-status.md#low-memory-streaming-client-target).
+This plan specifies new work, not an already supported client or resource approval.
+
+### Architecture and proposed acceptance target
+
+Use portable native C++ arithmetic/I/O kernels with Go orchestration; CPU-only
+builds require neither CUDA nor MPI. Target Linux/x86-64 small servers and
+macOS/arm64 laptops with the same mathematical schedule. Runtime selects the
+field representation and file-word width, not an s17/s18-specific algorithm.
+Two SSD files replace full in-memory transform arrays; bounded batches replace
+full input/output slices. Preserve existing resident APIs and defaults. The slower
+mode is explicitly selected, for example by a proposed `--memory-mode=disk-stream`.
+Flag/API names are proposals until implementation review.
+
+Initial profile: **16 GiB laptop RAM,4–8 CPU workers**, at most4 GiB configured
+native buffers, target process RSS≤8 GiB. Observe file cache/writeback and OS
+pressure as well as RSS; validate under a Linux total-memory envelope before
+claiming a limited-RAM deployment. A32 GiB small server may explicitly increase
+buffers and workers to improve throughput. No GPU is required. The RAM cap must
+bound all concurrent buffers/queues/threads, not only one transform tile.
+
+At s18, plan **1 TiB mutable workspace** and approximately **2.08 TiB local storage
+including artifact cache, input, packed output and20% margin**. A4 TB SSD capacity
+class is the practical initial target. At s17 the corresponding reserve is528 GiB
+(1 TB SSD class); at s16 it is112 GiB (256 GB SSD class). These are modeled sizes,
+not measured client requirements. Current disk mode retains full output/input;
+its earlier RSS/traffic results do not meet this new acceptance target.
+
+### Implementation sequence and gates
+
+1. **Bounded I/O contracts and dry-run admission.** Add a streamed message reader,
+   verified artifact reader with explicit offsets, bounded chunk sink and one
+   resource plan. Reuse existing code specification, checksum, representation and
+   shared arithmetic contracts. Report disk extents, buffer/thread lifetimes,
+   source reads, transform passes, output ordering and upload traffic before
+   allocation. Never construct full K/N input, output or coordinate-map slices.
+   Include ordinary/multi-byte boundary and malformed/truncated-input checks.
+2. **Wide file-backed transforms and the shared encoding schedule.** Generalize
+   current file I/O/transform responsibilities to the validated wide arithmetic,
+   retaining one schedule and width-aware storage kernels. Read message/P in tiles,
+   execute the existing prefix product and full spectrum product, and leave the
+   final coefficients on SSD. Batch column/transpose/Taylor work rather than
+   copying the old tiny-call pattern. Preserve arithmetic/dependency checks;
+   measure I/O sizes/calls and compute separately. Additional CPU threads share
+   the configured buffer budget rather than each allocating its own full tile pool.
+3. **Canonical packed output without a full RAM word.** Mathematical coordinate
+   mapping still scatters values even though secret permutation is deferred.
+   Prototype64-bit tagged records and external radix ordering using the same two
+   work files after transforms die. Then check consecutive canonical positions,
+   pack exactly s bits/value and emit chunks. The record method adds modeled
+   s18 traffic of6.64 TiB; it also doubles s16 workspace from32 to64 GiB. Compare
+   blocked alternatives if this stage dominates. It does not silently add a third
+   work file, retain the whole output or change canonical order.
+4. **Transport, progress and recovery.** Start with file input/output for complete
+   validation, then HTTP artifact download to verified local cache and a resumable
+   packed chunk sink. Keep transport provider-independent. Bound queued/pending
+   uploads and retry buffers; preserve chunk identities/checksums and completion
+   metadata. Use checksums computed during writes where a committed source file
+   remains intact, including out-of-place ordering/upload phases. In-place
+   transforms may invalidate the preceding checkpoint; two mutable files alone
+   do not guarantee arithmetic restart. An interrupted transform may need to
+   restart encoding from the cached input. A retained full-width checkpoint would
+   add512 GiB at s18 plus copy/write time and needs an explicit trade-off decision;
+   it is not included in the default reserve. Do not reread a TiB after every
+   successful pass or promise arbitrary interrupted-tile restart. Emit
+   timestamped phase/pass/tile counters every30–60seconds and retain CPU profiles.
+5. **One combined bounded correctness/recovery validation.** Compare complete
+   small genuine outputs with independent references and existing resident paths;
+   use existing reduced-domain wide-field fixtures for36-bit arithmetic, not as
+   claims of a small full s18 code. Exercise zero/nonzero input, bit packing,
+   coordinate coverage, detached output ownership, short reads/writes, bounded
+   backpressure and phase restart. Check ordinary builds remain CUDA-free. Reuse
+   these checks rather than creating a separate job for every component.
+6. **Measure and scale under real memory constraints.** Profile a representative
+   new transform and ordering workload, then run a full lower-size client case
+   under the proposed RAM limit, reusing verified caches and expected hashes.
+   Track RSS, total/cgroup memory or OS pressure, physical and logical disk I/O,
+   CPU phase time, cache load, packing, transfer and retained storage. Use those
+   measurements to budget s17 and s18; do not require redundant calibration runs
+   when existing evidence covers the next shape. Present the measured/projected
+   runtime and memory/time trade-offs before a costly full-size run, with generous
+   deadlines and phase recovery. Seek specific experiment admission before jobs.
+
+### Feasibility gate and runtime expectations
+
+The naive old-schedule projection is approximately37.5 TiB transform I/O at s17
+and150 TiB at s18, before canonical ordering. Scaling the old16-worker HPC run
+suggests roughly3.6 and15 days respectively under reference-equivalent behavior;
+a laptop may be slower. These are warning projections, not predicted optimized
+client runtimes. **Do not call the client practical merely because RAM is bounded.**
+First quantify the benefit of larger I/O batches and reduced repeated passes.
+The user should choose the acceptable s18 latency after this evidence; an hours-
+level laptop claim is currently unsupported. If the measured cost remains too
+high, compare smaller-code application partitioning or additional compute as
+explicit choices, preserving the requested monolithic s18 target separately.
+
+At completion, the library must produce the existing canonical codeword and
+s-bit packed representation within the admitted memory/storage policy. Upload is
+chunked I/O only; storage performs no protocol computation. This milestone does
+not implement deferred cryptographic permutation/masking or establish TRL5.
