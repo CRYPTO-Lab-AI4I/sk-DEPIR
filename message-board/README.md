@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 12:40 | STREAM-002 | Handoff | [90673 bounded GPU stage comparison submitted; await evidence](2026-12-07-1240-codex-stream-002-handoff.md) |
 | 2026-12-07 12:39 | STREAM-002 | Prepared | [90560 verified; shared bounded parallel GPU variant ready for validation](2026-12-07-1239-codex-stream-002-prepared.md) |
 | 2026-12-07 12:21 | STREAM-002 | Started | [Verify CPU batching and compose shared bounded parallel GPU stages](2026-12-07-1221-codex-stream-002-started.md) |
 | 2026-12-07 12:17 | STREAM-000 | Handoff | [90560 CPU batch comparison submitted; await saved evidence](2026-12-07-1217-codex-stream-000-handoff.md) |

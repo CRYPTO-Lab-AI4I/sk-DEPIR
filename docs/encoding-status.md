@@ -104,7 +104,7 @@ An explicit bounded GPU parallel variant now shares legacy host-backed butterfly
 formulas at both word widths; existing vector-stage APIs/defaults remain.
 It uses one extra device tile (64→128 MiB at64 MiB payload capacity) plus metadata,
 without extra host roundtrips. [Matched GPU validation](../experiments/streaming-batch-gpu/report.md)
-is prepared, not measured; no new full-client ETA follows.
+**submitted90673**, pinned386f701:1H200/16cores/16GiB host/512MiB owned-device cap/30min cutoff. Results pending; no new full-client ETA follows.
 
 ## Current distributed preprocessing step
 

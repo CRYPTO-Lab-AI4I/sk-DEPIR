@@ -1,0 +1,14 @@
+{
+  "job_id": "90673",
+  "name": "tiles-01",
+  "recorded_utc": "2026-12-07T12:40:40.332430+00:00",
+  "revision": "386f701b4d589c5fc2be8c39af92642cf4d9025c",
+  "command": "sbatch --parsable --output=experiments/streaming-batch-gpu/slurm-%j.log experiments/streaming-batch-gpu/run.sbatch tiles-01 --revision 386f701",
+  "results": "experiments/streaming-batch-gpu/runs/tiles-01",
+  "log": "experiments/streaming-batch-gpu/slurm-90673.log",
+  "cache": ".cache/liftrs/streaming-batch-gpu/tiles-01",
+  "resources": "1 HPC H200/16 CPU cores/16 GiB requested host RAM/12 GiB process RSS/512 MiB aggregate owned device cap/2 GiB cache/4 GiB scratch/20min controller/30min Slurm",
+  "admission": "Unchanged existing one-GPU host-backed validation ceiling; reduced storage; explicit alternative trades one extra bounded tile for parallel execution, not a default switch or fullsize admission",
+  "scope": "14 narrow/wide normal GPU cases and14 small memchecks; CPU oracle, high origins, inverse/error/extra-tile bounds and optional ABI; complete calls include transfers; not full client encoding",
+  "monitoring": "Existing ignored completion notifier only; no agent polling"
+}

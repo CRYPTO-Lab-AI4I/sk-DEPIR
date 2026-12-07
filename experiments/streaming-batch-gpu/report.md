@@ -1,6 +1,6 @@
 # Bounded parallel CPU/GPU vector work
 
-STREAM-002. **Prepared; GPU runtime validation pending.**
+STREAM-002. **Submitted90673; GPU runtime validation pending.**
 [GPU worker](check.cu), [guarded controller](run.py), [Slurm entry](run.sbatch),
 [compile probe](compile_probe.cu), [CPU component evidence](../streaming-batch-cpu/runs/batch-01/analysis.json),
 [original bottleneck audit](../streaming-bottleneck-audit/report.md).
@@ -109,3 +109,12 @@ profiles in `.cache/liftrs/streaming-batch-gpu/tiles-01/`. Code preprocessing is
 not regenerated. Both normal and sanitized results remain durable even when a
 later phase fails. CPU-only build tests never load CUDA. Runtime GPU checks
 remain pending until the submitted job finishes; no monitoring after submission.
+
+
+## Submission90673
+
+[Immutable receipt](submission-tiles-01.json). Producing source **386f701**;
+results `runs/tiles-01/`, log `slurm-90673.log`. Existing one-H200/512MiB-owned /
+16core/16GiB-host /30min envelope, reduced cache/scratch. Source pin and guards
+are explicit. Submission is not success; await completion notice and independently
+verify normal/sanitized evidence before any speedup claim. No agent monitoring.

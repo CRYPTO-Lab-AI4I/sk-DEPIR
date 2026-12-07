@@ -4469,3 +4469,10 @@ latency. Small sanitizer cases and legacy compilation cover shared-header change
 Keep the existing512MiB owned-device/16core/16GiB host/30min ceiling; no full-size
 or new resource admission inferred. Results decide vector execution; further
 Taylor/SSD traffic reductions remain separate mandatory work.
+
+
+**90673 submitted** for the bounded GPU stage comparison, pinned386f701;
+[receipt](../experiments/streaming-batch-gpu/submission-tiles-01.json).
+Existing one-H200/512MiB owned-device/16core/16GiBhost/30min ceiling;
+results pending, not full encoding admission. Hand off without monitoring and
+verify saved normal/sanitized output after its completion notice.
