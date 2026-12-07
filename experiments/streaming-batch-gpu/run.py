@@ -49,7 +49,7 @@ def workload(run,source,cache,out,record,env,go):
     fields=cache/'fields.bin';fixture=cache/'fields.test'
     run('fixture-build',[go,'test','-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
     env['PIR_STREAM_GPU_FIELDS']=str(fields)
-    run('fixtures',[fixture,'-test.run=^TestStreamingGPUVectorFixtures$','-test.cpuprofile='+str(out/'fixtures.pprof'),'-test.timeout=30s'],source,45)
+    run('fixtures',[fixture,'-test.run=^TestStreamingGPU(FieldFixtureRoundTrip|VectorFixtures)$','-test.cpuprofile='+str(out/'fixtures.pprof'),'-test.timeout=30s'],source,45)
     env.pop('PIR_STREAM_GPU_FIELDS')
     binary=cache/'gpu-check'
     run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-pg','-arch=sm_90','-Xcompiler=-pthread','experiments/streaming-batch-gpu/check.cu','-o',binary],source,180)

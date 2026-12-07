@@ -1,0 +1,19 @@
+--- FAIL: TestStreamingGPUVectorFixtures (0.02s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x8 pc=0x60d2f0]
+
+goroutine 34 [running]:
+testing.tRunner.func1.2({0x8cacc8, 0x9155c0})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/testing/testing.go:2125 +0x232
+testing.tRunner.func1()
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/testing/testing.go:2128 +0x329
+panic({0x8cacc8?, 0x9155c0?})
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/runtime/panic.go:859 +0x125
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.writeGPUVectorFields(0x33174950248, {0x68c019, 0x15}, {0x331748a4f48, 0x3, 0x33174936f50?})
+	/tmp/sk-depir-stream-batch-90673/source/encoding/liftrs-shared/gpu_vector_fixture_test.go:48 +0x390
+github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingGPUVectorFixtures(0x33174950248?)
+	/tmp/sk-depir-stream-batch-90673/source/encoding/liftrs-shared/gpu_vector_fixture_test.go:17 +0x47
+testing.tRunner(0x33174950248, 0x8fb108)
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/src/testing/testing.go:2260 +0x4d4

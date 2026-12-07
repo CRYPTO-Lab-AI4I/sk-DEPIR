@@ -1,0 +1,23 @@
+{
+  "status": "failed fixture generation; no CUDA execution",
+  "job_id": "90673",
+  "revision": "386f701b4d589c5fc2be8c39af92642cf4d9025c",
+  "elapsed_seconds": 14.46713875606656,
+  "source_files_verified": 986,
+  "cause": "Fixture called default17-limited base-field table constructor at s18 and dereferenced nil; opt-in earlier check skipped actual generation",
+  "gpu_cases_completed": 0,
+  "profile_bytes": 0,
+  "partial_fixture": {
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-batch-gpu/tiles-01/fields.bin",
+    "bytes": 786668,
+    "sha256": "0430a0cb89ab68a4bae0f6fff481c88875d35e38d72925bfe399e557653166de"
+  },
+  "evidence_sha256": {
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixtures.log": "b3b549b97a2d214734757267d7f8f73e9a87a9fd4ab2c570de1f65cac8461248",
+    "fixtures.pprof": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "progress.jsonl": "4da20e0f310b323cffbea054e7954513744a46bd92e9efb87856f6d8b08b67fa",
+    "results.json": "d1761f3612817f7b47f9dbad5c883b5b865a6495586ca3feb7142fae51b1ee13"
+  },
+  "correction": "Fixture-only explicit bounded18 constructor plus nil guard and always-on complete generation/readback regression; normal CPU lookup policy unchanged"
+}

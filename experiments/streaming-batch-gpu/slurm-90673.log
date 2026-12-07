@@ -1,0 +1,16 @@
+{"utc": "2026-12-07T12:40:17.220278+00:00", "phase": "fixture-build", "event": "started", "elapsed_seconds": 2.8721984792500734, "command": ["/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go", "test", "-c", "-o", "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-batch-gpu/tiles-01/fields.test", "./encoding/liftrs-shared"]}
+{"utc": "2026-12-07T12:40:27.535574+00:00", "phase": "fixture-build", "event": "completed", "elapsed_seconds": 13.187494922429323}
+{"utc": "2026-12-07T12:40:27.537884+00:00", "phase": "fixtures", "event": "started", "elapsed_seconds": 13.189794074743986, "command": ["/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-batch-gpu/tiles-01/fields.test", "-test.run=^TestStreamingGPUVectorFixtures$", "-test.cpuprofile=/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-batch-gpu/runs/tiles-01/fixtures.pprof", "-test.timeout=30s"]}
+{"utc": "2026-12-07T12:40:28.813726+00:00", "phase": "suite", "event": "failed", "elapsed_seconds": 14.465643724426627, "error": "RuntimeError('fixtures failed')"}
+Traceback (most recent call last):
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-batch-gpu/run.py", line 77, in <module>
+    if __name__=='__main__':BASE['main'](workload)
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-batch-cpu/run.py", line 87, in main
+    workload(run, source, cache, out, record, env, go)
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-batch-gpu/run.py", line 52, in workload
+    run('fixtures',[fixture,'-test.run=^TestStreamingGPUVectorFixtures$','-test.cpuprofile='+str(out/'fixtures.pprof'),'-test.timeout=30s'],source,45)
+  File "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-batch-cpu/run.py", line 78, in run
+    if child.returncode: raise RuntimeError(label+' failed')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: fixtures failed

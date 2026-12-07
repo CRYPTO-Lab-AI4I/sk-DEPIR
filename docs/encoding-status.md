@@ -104,7 +104,11 @@ An explicit bounded GPU parallel variant now shares legacy host-backed butterfly
 formulas at both word widths; existing vector-stage APIs/defaults remain.
 It uses one extra device tile (64→128 MiB at64 MiB payload capacity) plus metadata,
 without extra host roundtrips. [Matched GPU validation](../experiments/streaming-batch-gpu/report.md)
-**submitted90673**, pinned386f701:1H200/16cores/16GiB host/512MiB owned-device cap/30min cutoff. Results pending; no new full-client ETA follows.
+**90673 failed during fixture generation before CUDA work**: the fixture used
+an s17-limited table constructor at s18. Fixture-only explicit admission and an
+always-on generation/readback regression now pass; [failure/correction evidence](../experiments/streaming-batch-gpu/report.md#fixture-failure90673-and-correction).
+GPU results remain unmeasured; corrected retry prepared under unchanged
+1H200/16core/16GiB-host/512MiB-owned/30min limits. No new full-client ETA follows.
 
 ## Current distributed preprocessing step
 

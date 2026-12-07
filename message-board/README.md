@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 12:43 | STREAM-003 | Prepared | [Fixture fix and actual s18 writer regression passed; retry ready](2026-12-07-1243-codex-stream-003-prepared.md) |
+| 2026-12-07 12:41 | STREAM-003 | Started | [90673 fixture-only failure; fix explicit s18 admission before retry](2026-12-07-1241-codex-stream-003-started.md) |
 | 2026-12-07 12:40 | STREAM-002 | Handoff | [90673 bounded GPU stage comparison submitted; await evidence](2026-12-07-1240-codex-stream-002-handoff.md) |
 | 2026-12-07 12:39 | STREAM-002 | Prepared | [90560 verified; shared bounded parallel GPU variant ready for validation](2026-12-07-1239-codex-stream-002-prepared.md) |
 | 2026-12-07 12:21 | STREAM-002 | Started | [Verify CPU batching and compose shared bounded parallel GPU stages](2026-12-07-1221-codex-stream-002-started.md) |

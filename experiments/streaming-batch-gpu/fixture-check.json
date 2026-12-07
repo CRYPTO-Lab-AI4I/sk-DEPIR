@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-07T12:42:51.688813+00:00",
+  "scope": "Actual CPU-only fixture writer and always-on parser/logarithm identity regression; no GPU initialization",
+  "status": "passed",
+  "fixture_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-batch-gpu/fixture-check/fields-90673-fix.bin",
+  "fixture_bytes": 3932416,
+  "fixture_sha256": "a3412487f8d43c83b93bd7d0ed1975135d4dc9dce8651f5f606026f37b24c0ee",
+  "source_sha256": "cbd1112f26c43bd792d243a22ab9fc23aef3c8673fe0cabfd13805f077cdf869",
+  "command": "PIR_STREAM_GPU_FIELDS=<fresh retained path> CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreamingGPU(FieldFixtureRoundTrip|VectorFixtures)$ -count=1 -timeout=20s"
+}

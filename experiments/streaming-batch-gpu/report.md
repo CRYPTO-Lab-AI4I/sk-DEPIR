@@ -1,6 +1,6 @@
 # Bounded parallel CPU/GPU vector work
 
-STREAM-002. **Submitted90673; GPU runtime validation pending.**
+STREAM-002. **90673 failed during fixture generation before CUDA work; corrected retry prepared. GPU runtime validation remains pending.**
 [GPU worker](check.cu), [guarded controller](run.py), [Slurm entry](run.sbatch),
 [compile probe](compile_probe.cu), [CPU component evidence](../streaming-batch-cpu/runs/batch-01/analysis.json),
 [original bottleneck audit](../streaming-bottleneck-audit/report.md).
@@ -118,3 +118,32 @@ results `runs/tiles-01/`, log `slurm-90673.log`. Existing one-H200/512MiB-owned 
 16core/16GiB-host /30min envelope, reduced cache/scratch. Source pin and guards
 are explicit. Submission is not success; await completion notice and independently
 verify normal/sanitized evidence before any speedup claim. No agent monitoring.
+
+
+## Fixture failure90673 and correction
+
+[Source-verified review](runs/tiles-01/analysis.json), [review script](review_failed.py),
+[raw results](runs/tiles-01/results.json), [failure log](runs/tiles-01/fixtures.log).
+Controller14.467 seconds; fixture-build passed, fixture execution exited2 with a
+nil table dereference. No CUDA compilation, normal GPU case or sanitizer ran.
+The failed profile is empty; it is retained along with the partial public-field
+file at `.cache/liftrs/streaming-batch-gpu/tiles-01/fields.bin`. No numerical pass
+or GPU timing is inferred from this allocation.
+
+The fixture used the ordinary `newPreparationProducts` admission, limited to17,
+with a new18-degree input. The opt-in fixture test skipped when its environment
+path was absent, so earlier build/CPU checks did not exercise this boundary.
+This was an avoidable fixture/preflight bug, not GPU capacity or kernel failure.
+The corrected helper uses `newBoundedPreparationProducts(field,18)` explicitly
+and checks for unavailable tables. Ordinary CPU lookup admission stays17.
+
+`TestStreamingGPUFieldFixtureRoundTrip` now always creates and parses complete
+s4/s16/s18 fixtures, checking field identifiers, table lengths, every nonzero
+logarithm/power identity, duplicated power entries and exact EOF. The allocation
+also runs that regression before/alongside actual fixture generation.
+[Actual local generation evidence](fixture-check.json), [test output](fixture-check.log)
+passed without a GPU; retained complete fixture is3.75 MiB. Source hashes and
+commands are recorded. The regression and controller tests pass; kernels and
+resource limits are unchanged. Retry uses a fresh namespace/source pin within
+the same one-H200/512MiB-owned/16core/16GiB-host/30min ceiling. No costly numerical
+phase needs repeating because the failed attempt never reached one.

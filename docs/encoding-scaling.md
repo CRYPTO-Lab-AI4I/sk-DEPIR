@@ -4476,3 +4476,18 @@ Taylor/SSD traffic reductions remain separate mandatory work.
 Existing one-H200/512MiB owned-device/16core/16GiBhost/30min ceiling;
 results pending, not full encoding admission. Hand off without monitoring and
 verify saved normal/sanitized output after its completion notice.
+
+
+### GPU fixture failure90673 and focused correction
+
+[Verified evidence](../experiments/streaming-batch-gpu/report.md#fixture-failure90673-and-correction):
+failed before CUDA compilation/execution at s18 fixture-table generation.
+The opt-in helper called the default17-limited table constructor and dereferenced
+nil; earlier checks had skipped generation without an output environment path.
+This avoidable preflight bug is fixed with explicit bounded18 fixture admission,
+a nil guard and an always-on complete writer/parser/logarithm-identity regression.
+Actual CPU-only generation of all4/16/18 fixtures passes. Ordinary lookup policy,
+numerical kernels and resource ceilings are unchanged. Retain the failed partial
+fixture/empty profile and raw evidence; no GPU numerical result or ETA is claimed.
+Retry only the never-started GPU validation in a fresh namespace/pinned source,
+within the existing1H200/512MiB-owned/16CPU/16GiB-host/30min envelope.
