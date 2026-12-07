@@ -1,0 +1,92 @@
+[
+  {
+    "full_elements": 262144,
+    "host_storage_peak_bytes": 65536,
+    "k": 8193,
+    "prefix_elements": 32768,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_tile_calls": 0,
+        "oracle_matches": true,
+        "output_sha256": "4569843c25e1ae5dc03fa07a3b0cf2c8f5dbb95f0b67eea03acd00225a4579b1",
+        "owned_device_bytes": 0,
+        "pointwise_seconds": 0.005510661,
+        "read_bytes": 10674700,
+        "read_calls": 10972,
+        "scratch_bytes": 1048576,
+        "total_seconds": 4.745071587,
+        "work_bytes": 1048576,
+        "write_bytes": 4874752,
+        "write_calls": 7024
+      },
+      {
+        "backend": "cuda-hybrid",
+        "gpu_D2H_payload_bytes": 12652544,
+        "gpu_H2D_payload_bytes": 12783616,
+        "gpu_tile_calls": 776,
+        "oracle_matches": true,
+        "output_sha256": "4569843c25e1ae5dc03fa07a3b0cf2c8f5dbb95f0b67eea03acd00225a4579b1",
+        "owned_device_bytes": 855604,
+        "pointwise_seconds": 0.000692425,
+        "read_bytes": 10674700,
+        "read_calls": 10972,
+        "scratch_bytes": 1048576,
+        "total_seconds": 3.841283072,
+        "work_bytes": 1048576,
+        "write_bytes": 4874752,
+        "write_calls": 7024
+      }
+    ],
+    "tile_words": 4096,
+    "width": 4
+  },
+  {
+    "full_elements": 262144,
+    "host_storage_peak_bytes": 131072,
+    "k": 8193,
+    "prefix_elements": 32768,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_tile_calls": 0,
+        "oracle_matches": true,
+        "output_sha256": "e89061e6dab8755783c277f046beb59983eedb348b7514fcccbd214e08befff3",
+        "owned_device_bytes": 0,
+        "pointwise_seconds": 0.006203563,
+        "read_bytes": 21283856,
+        "read_calls": 10972,
+        "scratch_bytes": 2097152,
+        "total_seconds": 4.834731271,
+        "work_bytes": 2097152,
+        "write_bytes": 9749504,
+        "write_calls": 7024
+      },
+      {
+        "backend": "cuda-hybrid",
+        "gpu_D2H_payload_bytes": 25305088,
+        "gpu_H2D_payload_bytes": 25567232,
+        "gpu_tile_calls": 776,
+        "oracle_matches": true,
+        "output_sha256": "e89061e6dab8755783c277f046beb59983eedb348b7514fcccbd214e08befff3",
+        "owned_device_bytes": 3283724,
+        "pointwise_seconds": 0.001021387,
+        "read_bytes": 21283856,
+        "read_calls": 10972,
+        "scratch_bytes": 2097152,
+        "total_seconds": 5.692401859,
+        "work_bytes": 2097152,
+        "write_bytes": 9749504,
+        "write_calls": 7024
+      }
+    ],
+    "tile_words": 4096,
+    "width": 8
+  }
+]

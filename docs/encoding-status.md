@@ -174,7 +174,7 @@ One profiled fixed-order warm NFS diagnostic, not full s18 FFT/encoding or a spe
 baseline. Hybrid7743 calls and477.70 MiB payload each way/direction expose pending
 high-window batching/source-reuse work. All full streaming-mode table cells stay unrun.
 
-Next [streamed spectrum-section product](../experiments/streaming-file-product/report.md):
+[Streamed spectrum-section product](../experiments/streaming-file-product/report.md):
 shared read-only section I/O with three explicit host tiles, no added workspace
 file, CPU native and existing CUDA pointwise arithmetic. Local scalar/malformed/
 unaligned/tail tests pass; scheduled CPU/hybrid forward/product/inverse integration
@@ -186,16 +186,26 @@ owned device maximum3.194 MiB, controller99.753 s. s18 bounded2^18-point complet
 CPU/hybrid0.733/0.474 s; s16 diagnostic14.632/14.382 s is tiny-transpose NFS-bound,
 not a scaling baseline. Fixed-order profiled diagnostics, no whole-client ETA.
 
-Next [two-file prefix product](../experiments/streaming-prefix-product/report.md)
+[Two-file prefix product](../experiments/streaming-prefix-product/report.md)
 uses sibling regions in one workspace plus the other for scratch, with no third
 file. Shared region FFT/product core and independent CPU truncation/promotion
 checks pass, including odd/even splits and boundary failures. Scheduled hybrid
-validation is pending.
-[90923 submitted](../experiments/streaming-prefix-product/submission-prefix-01.json), source847289b,
-HPC1H200/512 MiB-owned/4 cores/16 GiB requested RAM, existing limits.
-Streamed inputs currently use uint32 base slots; packed
-input, verified artifact loader, full coefficient composition and canonical tight
-packed sink remain unfinished. Full streaming-mode table cells stay unrun.
+validation **passed90923**, source847289b.
+[Verified report](../experiments/streaming-prefix-product/report.md#verified-result90923):1037 source
+inputs/profile/15 MiB+128 KiB+16 bytes files/scalar H/zero-tail/counter checks pass,
+no guards. HPC1H200/4 cores/16 GiB requested RAM; worker RSS152.121 MiB, max owned
+device3.132 MiB, controller86.563 s. Prefix+promotion CPU/hybrid:s16 4.745/3.841 s,
+s18 4.835/5.692 s. One profiled fixed-order warm NFS diagnostic; explicit backend
+choice retained, no full-client ETA/default change.
+
+Next [verified-file full coefficients](../experiments/streaming-verified-coefficients/report.md):
+bounded trusted-digest/range verification and immutable read-only P/spectrum
+sections feed prefix/full composition. Genuine small CPU coefficient checks match
+direct scalar P*M truncation/G*H. Scheduled CPU/hybrid full small-code coefficient
+validation remains pending; genuine wide whole-artifact pipeline unvalidated.
+Streamed inputs currently use uint32 base slots. The local verified reader and
+coefficient composition are implemented with small CPU checks; device validation
+is pending. Packed input/remote cache and canonical tightly packed sink remain unfinished. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
 
 ## Current distributed preprocessing step

@@ -1,7 +1,6 @@
 # Two-file streamed prefix product
 
-STREAM-010. **Submitted90923; independent small CPU checks pass, scheduled CPU/CUDA
-prefix integration unmeasured.** [Receipt](submission-prefix-01.json) pins source847289b.
+STREAM-010. **90923 passed independent source/file/profile/scalar-prefix review.** [Receipt](submission-prefix-01.json) pins source847289b.
 This is H=(P*M) mod X^K and promotion, not complete database encoding.
 
 ## Implementation and invariant
@@ -147,3 +146,35 @@ passed1037 inputs. Independent CPU prefix/region/failure/whole-file regressions,
 optional-tag compilation/preflight, ordinary tests, combined vet/controller/syntax
 checks passed before submission. Source and receipt are committed separately;
 no agent monitoring. Submission is not success.
+
+## Verified result90923
+
+[Receipt](submission-prefix-01.json), [review script](analyze.py),
+[analysis](runs/prefix-01/analysis.json), [raw results](runs/prefix-01/results.json),
+[samples](runs/prefix-01/cases.json), [profile](runs/prefix-01/cpu.pprof),
+[profile summary](runs/prefix-01/profile.log), [filesystem](runs/prefix-01/filesystem.log),
+[Slurm log](slurm-90923.log). Review with `python3 experiments/streaming-prefix-product/analyze.py`.
+
+Source847289b,1037 build inputs and15 MiB+128 KiB+16 bytes retained files independently
+verify. CPU/hybrid truncated-prefix coefficients/zero tail, code/message hashes,
+workspace sizes, matching I/O/transfer counts, all command/guard checks pass.
+Controller86.563 s, worker21.248 s, sampled worker RSS152.121 MiB; largest owned
+GPU payload3.132 MiB. HPC1H200/4 cores/16 GiB requested RAM, warm shared NFS/profiled.
+
+| Field /K8193,L32768,N262144 | CPU prefix+promotion | Explicit hybrid prefix+promotion |
+|---|---|---|
+| s16 |4.745 s |3.841 s |
+| s18 |4.835 s |5.692 s |
+
+One fixed-order profiled sample/backend/field, using small integration tiles;
+these are not speedup/latency baselines. Both backends perform10972 reads/7024
+writes. At s18 logical reads20.298 MiB/writes9.298 MiB; hybrid776 synchronous
+calls,24.383 MiB H2D/24.133 MiB D2H excluding setup. The slower hybrid s18 result
+reinforces preserving explicit backend choice and the runtime optimization gate;
+no slower memory mode or automatic GPU/default selection is introduced.
+
+**Decision:** two-file region/prefix/truncation/promotion correctness gate passed;
+continue [verified code-file coefficient composition](../streaming-verified-coefficients/report.md).
+Both private files retain the expected full extents; no third workspace is needed.
+Packed input, canonical codeword/s-bit output, genuine large code verification
+and full-client scaling remain unvalidated.

@@ -1093,3 +1093,25 @@ arithmetic errors leave private scratch partial, never published. Prepare peak
 even/odd/minimum shapes and failed admission before resize; [scheduled integration](../../experiments/streaming-prefix-product/report.md)
 checks the same region flow on CPU/hybrid. Verified artifact loading, packed input
 and final canonical packed output are separate remaining steps.
+
+
+`openStreamingCode` reuses bounded `VerifyScalingCode` to check a local immutable
+cache against trusted SHA-256/range/count/extent limits, retaining only a file,
+header and identity. Synchronous `useSections` lends read-only P/spectrum sections,
+rejects actual-work aliases, and checks file identity before/after; Close serializes.
+Digest identity is not mathematical validity or digest provenance. Source must
+remain immutable; inode/size/mtime checks cannot catch adversarial changes that
+preserve all metadata. No downloader or partial-chunk authentication is implied.
+Cold full-artifact verification needs its own timing; warm operation does not
+rehash the payload. Shared legacy CPU file/disk identity checks are preserved.
+
+`fileCyclicCoefficients` composes prefix/full FFT/products through those sections,
+leaving Y=G*((P*M) mod X^K) on the first private work file. It uses no resident
+P/spectrum/message/output arrays or third workspace. Arithmetic callbacks must
+match the exact verified field/domain and admit their buffers; CPU/hybrid choice
+stays explicit. Errors leave partial private files, never publish output.
+**Y is polynomial coefficients, not canonical codeword order or tight packing.**
+[CPU reference tests](streaming_coefficients_cpp_test.go) use genuine preprocessing
+and independent direct scalar convolution; [scheduled integration](../../experiments/streaming-verified-coefficients/report.md)
+checks the same pipeline on CPU/CUDA. Canonical mapping/parity/packed sink and
+large genuine-code validation remain separate gates.

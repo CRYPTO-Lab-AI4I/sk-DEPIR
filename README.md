@@ -73,8 +73,11 @@ file traffic. The [composed file-backed FFT90709 passed](experiments/streaming-f
 CPU and explicit CPU/CUDA hybrid oracle/inverse checks on small full domains and
 bounded s16/s18 subdomains. [Streamed spectrum products90832 passed](experiments/streaming-file-product/report.md#verified-result90832)
 CPU/hybrid FFT-product-inverse checks against independent scalar convolution.
-Next [validate two-file prefix products](experiments/streaming-prefix-product/report.md),
-then integrate verified code sections and canonical packed output.
+[Two-file prefix products90923 passed](experiments/streaming-prefix-product/report.md#verified-result90923)
+CPU/hybrid truncated-convolution, zero-tail and sibling-file checks. Next
+[validate complete coefficients from verified code files](experiments/streaming-verified-coefficients/report.md),
+then canonical packed output. The code reader uses bounded checksum/range scans,
+retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

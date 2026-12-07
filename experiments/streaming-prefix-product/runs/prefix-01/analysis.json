@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "job_id": "90923",
+  "revision": "847289b32c00c04c680ba2090e2d151aedf766cf",
+  "source_files_verified": 1037,
+  "controller_seconds": 86.56301698833704,
+  "measurements": [
+    {
+      "s": 16,
+      "k": 8193,
+      "prefix_elements": 32768,
+      "full_elements": 262144,
+      "samples": [
+        {
+          "backend": "cpu",
+          "gpu_D2H_payload_bytes": 0,
+          "gpu_H2D_payload_bytes": 0,
+          "gpu_tile_calls": 0,
+          "oracle_matches": true,
+          "output_sha256": "4569843c25e1ae5dc03fa07a3b0cf2c8f5dbb95f0b67eea03acd00225a4579b1",
+          "owned_device_bytes": 0,
+          "pointwise_seconds": 0.005510661,
+          "read_bytes": 10674700,
+          "read_calls": 10972,
+          "scratch_bytes": 1048576,
+          "total_seconds": 4.745071587,
+          "work_bytes": 1048576,
+          "write_bytes": 4874752,
+          "write_calls": 7024
+        },
+        {
+          "backend": "cuda-hybrid",
+          "gpu_D2H_payload_bytes": 12652544,
+          "gpu_H2D_payload_bytes": 12783616,
+          "gpu_tile_calls": 776,
+          "oracle_matches": true,
+          "output_sha256": "4569843c25e1ae5dc03fa07a3b0cf2c8f5dbb95f0b67eea03acd00225a4579b1",
+          "owned_device_bytes": 855604,
+          "pointwise_seconds": 0.000692425,
+          "read_bytes": 10674700,
+          "read_calls": 10972,
+          "scratch_bytes": 1048576,
+          "total_seconds": 3.841283072,
+          "work_bytes": 1048576,
+          "write_bytes": 4874752,
+          "write_calls": 7024
+        }
+      ]
+    },
+    {
+      "s": 18,
+      "k": 8193,
+      "prefix_elements": 32768,
+      "full_elements": 262144,
+      "samples": [
+        {
+          "backend": "cpu",
+          "gpu_D2H_payload_bytes": 0,
+          "gpu_H2D_payload_bytes": 0,
+          "gpu_tile_calls": 0,
+          "oracle_matches": true,
+          "output_sha256": "e89061e6dab8755783c277f046beb59983eedb348b7514fcccbd214e08befff3",
+          "owned_device_bytes": 0,
+          "pointwise_seconds": 0.006203563,
+          "read_bytes": 21283856,
+          "read_calls": 10972,
+          "scratch_bytes": 2097152,
+          "total_seconds": 4.834731271,
+          "work_bytes": 2097152,
+          "write_bytes": 9749504,
+          "write_calls": 7024
+        },
+        {
+          "backend": "cuda-hybrid",
+          "gpu_D2H_payload_bytes": 25305088,
+          "gpu_H2D_payload_bytes": 25567232,
+          "gpu_tile_calls": 776,
+          "oracle_matches": true,
+          "output_sha256": "e89061e6dab8755783c277f046beb59983eedb348b7514fcccbd214e08befff3",
+          "owned_device_bytes": 3283724,
+          "pointwise_seconds": 0.001021387,
+          "read_bytes": 21283856,
+          "read_calls": 10972,
+          "scratch_bytes": 2097152,
+          "total_seconds": 5.692401859,
+          "work_bytes": 2097152,
+          "write_bytes": 9749504,
+          "write_calls": 7024
+        }
+      ]
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 159510528,
+  "retained_payload_bytes": 15859728,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7686093824 11845156864  40% /hpc/home\n",
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "b2909dc08dbeed23faa969b0051f17300f7388986a1d1cb17d215f476d50d1a4",
+    "cpu.pprof": "351697f05bc52920b9917a54c67b602cfdc3f0ffb8001ac48648c4b57d8831ce",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "d58abbee5fe5cddf9c3c6b8ec14d35e3e27e6eedd6fa69bec18c6c274750b4b5",
+    "prefix.log": "bbbf20aca9e4806153fec707de7ce3e3e8b07f151b037292d2e478f2fd5010a1",
+    "profile.log": "092e9230c4f868f005d06851faf95c6cd455637c2eacc52d6872c38bb9a9f8fc",
+    "progress.jsonl": "2d75422faf8a73b17e186b214fc4165eef41c5055bfac6db4648ac91865a0233",
+    "results.json": "65abf51a35babb521e4cca38a9c89d982047f29041f7cba62e6e81e009a14507"
+  },
+  "scope": "CPU and explicit hybrid streamed base-prefix multiplication/truncation/promotion, odd dimension15/L32768/K8193/N262144. Independent scalar truncated convolution; fixed-order profiled warm HPC NFS diagnostics, not full encoding/packed input/artifact authenticity or laptop/SSD ETA."
+}

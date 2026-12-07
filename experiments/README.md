@@ -545,4 +545,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 
 - [Streamed spectrum products](streaming-file-product/report.md): bounded read-only sections with CPU/CUDA arithmetic and independent coefficient-convolution oracle; verified90832, not full encoding.
 
-- [Two-file prefix products](streaming-prefix-product/report.md): sibling file regions, streamed base operands, truncation and zero-padding without a third work file; prepared CPU/CUDA integration, not full encoding.
+- [Two-file prefix products](streaming-prefix-product/report.md): sibling file regions, streamed base operands, truncation and zero-padding without a third work file; verified90923 CPU/CUDA integration, not full encoding.
+
+- [Verified-file cyclic coefficients](streaming-verified-coefficients/report.md): bounded code verification/read-only sections and prefix/full pipeline, genuine small scalar convolution oracle; prepared, not canonical packed encoding.

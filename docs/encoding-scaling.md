@@ -4732,8 +4732,34 @@ Then verified code-section loading, full coefficient composition and canonical
 tightly packed sink; maintain high-window I/O/GPU traffic optimization gate.
 
 
-Two-file prefix-product integration **90923 submitted**, source847289b;
+Two-file prefix-product integration **90923 passed** (review below), source847289b;
 [receipt](../experiments/streaming-prefix-product/submission-prefix-01.json).
 Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset,
 no added work file. CPU/explicit hybrid, odd prefix dimension15 and promoted
-2^18-point s16/s18 subdomains; results pending, no monitoring/full-encoding ETA.
+2^18-point s16/s18 subdomains; verified below, no monitoring/full-encoding ETA.
+
+
+### STREAM-002 prefix passed; verified-file coefficient composition
+
+[90923 verified](../experiments/streaming-prefix-product/report.md#verified-result90923):1037 source
+inputs/profile/15 MiB+128 KiB+16 bytes files/scalar truncated H/zero tail/sibling
+extents/I/O/transfer checks pass, no guards. HPC1H200/4 cores/16 GiB requested RAM,
+152.121 MiB sampled worker RSS,3.132 MiB max owned device,86.563 s controller.
+Small forced-tile hybrid s18 is slower than CPU; no automatic backend switch or
+speedup inference from fixed-order profiled warm NFS samples. Keep optimization
+of repeated windows/source reads/transfers before larger admission.
+
+Next [verified-file coefficient composition](../experiments/streaming-verified-coefficients/report.md):
+reuse existing bounded VerifyScalingCode, exact read-only sections and shared
+file identity checks, with code provenance/immutability assumptions explicit.
+One cold checksum/range scan, no P/spectrum resident arrays; per-operation identity
+checks are metadata only. Wire prefix/full stages to genuine code sections and
+retain Y=G*((P*M) mod X^K) in coefficient order. CPU small direct-convolution checks
+pass; next scheduled s4/s6 t4 true-code CPU/hybrid test validates the complete
+coefficient pipeline under existing1H200512 MiB/4core16 GiB-host/30-minute limits.
+A first cheap s3,t2 fixture failed2L≤N admission; t4 fixture fits, no rule relaxed.
+
+Then canonical mapping/parity and s-bit packed sink; do not call coefficient Y a
+canonical encoded database. Wide s17/s18 whole-code verification/complete coefficient
+runtime, packed input/remote artifact transport/upload remain unmeasured. Full
+streaming table rows remain unrun; TRL/security/permutation scope unchanged.

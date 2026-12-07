@@ -104,10 +104,6 @@ func OpenScalingCPPFile(path, digest string, maxElements, workers int) (*Scaling
 	return &ScalingCPPFileEncoder{file: file, identity: after, cpu: cpu, prefix: l, pOffset: h.POffset, spectrumOffset: h.SpectrumOffset}, nil
 }
 
-func sameCodeFile(a, b os.FileInfo) bool {
-	return os.SameFile(a, b) && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
-}
-
 // Dimension is the verified input cardinality.
 func (e *ScalingCPPFileEncoder) Dimension() int { return e.cpu.source.k }
 
