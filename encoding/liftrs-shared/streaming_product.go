@@ -1,0 +1,72 @@
+package liftrs
+
+import (
+	"fmt"
+	"io"
+	"math"
+	"os"
+	"time"
+)
+
+// filePointwise multiplies a mutable work file by an exact read-only canonical
+// spectrum section. The section must already have verified provenance/checksums
+// and field identifiers; this helper checks extents only, never authenticity.
+// Source may be remote ReaderAt, but backing must not alias mutable work. Real
+// file aliases/truncation are checked before writes. Other adapters must enforce
+// immutability/disjoint backing. Final fsync/publication belongs to the caller.
+// Three live tiles (two values, one serialized) are explicit; backend buffers,
+// runtime, source caches/queues and OS cache are additional admission costs.
+// Errors leave private work partial and must never publish an encoded result.
+func filePointwise[Word transposeWord](work *os.File, source io.ReaderAt, sectionOffset, elements, tileWords, hostLimit uint64, apply func([]Word, []Word) error, notice func(uint64, uint64)) (stats fileFFTStats, err error) {
+	var zero Word
+	width := uint64(8)
+	if _, ok := any(zero).(uint32); ok {
+		width = 4
+	}
+	if work == nil || source == nil || apply == nil || elements == 0 || elements > math.MaxInt64/width || tileWords == 0 || tileWords > elements || tileWords > uint64(^uint(0)>>1)/width || tileWords > hostLimit/3/width || sectionOffset > math.MaxInt64-elements*width {
+		return stats, fmt.Errorf("file pointwise extent/offset/buffer cap/callback")
+	}
+	info, err := work.Stat()
+	if err != nil {
+		return stats, err
+	}
+	if !info.Mode().IsRegular() || info.Size() != int64(elements*width) {
+		return stats, fmt.Errorf("file pointwise work extent")
+	}
+	if file, ok := source.(*os.File); ok {
+		other, e := file.Stat()
+		if e != nil {
+			return stats, e
+		}
+		if os.SameFile(info, other) || other.Size() < int64(sectionOffset+elements*width) {
+			return stats, fmt.Errorf("file pointwise source alias/truncation")
+		}
+	}
+	began := time.Now()
+	defer func() { stats.Pointwise = time.Since(began) }()
+	left, right := make([]Word, tileWords), make([]Word, tileWords)
+	store := fileWordStore[Word]{work, make([]byte, tileWords*width), width, &stats}
+	if notice != nil {
+		notice(0, elements)
+	}
+	for first := uint64(0); first < elements; {
+		take := min(tileWords, elements-first)
+		if err = store.Read(first, left[:take]); err != nil {
+			return stats, err
+		}
+		if err = store.readAt(source, sectionOffset+first*width, right[:take]); err != nil {
+			return stats, err
+		}
+		if err = apply(left[:take], right[:take]); err != nil {
+			return stats, err
+		}
+		if err = store.Write(first, left[:take]); err != nil {
+			return stats, err
+		}
+		first += take
+		if notice != nil {
+			notice(first, elements)
+		}
+	}
+	return stats, nil
+}

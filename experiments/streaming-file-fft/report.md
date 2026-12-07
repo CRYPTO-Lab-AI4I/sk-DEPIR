@@ -1,7 +1,6 @@
 # Shared file-backed additive FFT integration
 
-STREAM-008. **Submitted90709; CPU small-case checks pass, scheduled CPU/CUDA integration
-is unmeasured.** [Receipt](submission-fft-01.json) pins source41aad8e. This is
+STREAM-008. **90709 passed independent source/file/profile/oracle review.** [Receipt](submission-fft-01.json) pins source41aad8e. This is
 a transform component, not database encoding or public client support.
 
 ## Implementation and correctness boundary
@@ -146,3 +145,43 @@ low-memory database encoding or new s18 ETA is established by this transform tes
 build inputs. Ordinary/optional-tag CPU Horner/window/inverse/planner checks,
 native regressions, combined vet/controller/syntax checks passed before submission.
 Source/receipt committed separately; no agent monitoring. Submission is not success.
+
+## Verified result90709
+
+[Receipt](submission-fft-01.json), [review script](analyze.py),
+[analysis](runs/fft-01/analysis.json), [raw results](runs/fft-01/results.json),
+[samples](runs/fft-01/cases.json), [profile](runs/fft-01/cpu.pprof),
+[profile summary](runs/fft-01/profile.log), [filesystem](runs/fft-01/filesystem.log),
+[Slurm log](slurm-90709.log). Review with `python3 experiments/streaming-file-fft/analyze.py`.
+
+Source41aad8e,1018 build inputs and96.13 MiB retained files independently verify.
+All CPU/hybrid forward/oracle/inverse hashes, exact shared I/O counts, transfer
+coverage and resource/command checks pass, no guard events. Controller88.886 s,
+worker17.760 s, sampled worker RSS200.160 MiB. Largest owned device payload3.194 MiB.
+HPC one H200/4 CPU cores/16 GiB requested RAM; warm shared **NFS**. Profile enabled.
+
+| Field /points | CPU forward /inverse | Explicit hybrid forward /inverse |
+|---|---|---|
+| s4 /256 |0.0676 /0.0582 s |0.1294 /0.0620 s |
+| s6 /4096 |0.9806 /1.0355 s |0.9799 /1.0174 s |
+| s16 /2^20 |1.3147 /0.9794 s |1.0662 /0.7199 s |
+| s18 /2^20 |1.7755 /1.1110 s |1.4862 /0.8465 s |
+
+These are one profiled diagnostic/backend/direction, with small forced integration
+tiles, fixed backend order and first allocation/file-write effects. They are not
+repeat latency baselines or full-encoding speedups. Resident oracle/setup/hash
+readback is outside transform clocks, inside controller. No laptop/SSD ETA follows.
+
+The s18 sample reads361.973 MiB and writes81.973 MiB per direction. Hybrid performs
+7743 synchronous GPU calls and477.70 MiB payload **each way** per direction,
+excluding setup. Its Taylor interval0.644–0.728 s exceeds CPU0.581–0.596 s in this
+small-window case; GPU vector acceleration can still improve total. File transpose
+forward versus inverse costs differ due to file first-write/cache effects. Do not
+interpret aggregate improvement as proof every GPU stage wins. No implicit backend
+switch is selected. High-window batching/source reuse and larger admitted tiles
+remain necessary before full-size work or a credible runtime projection.
+
+**Decision:** correctness gate for shared CPU/hybrid file FFT passed. Continue
+[streamed spectrum-section multiplication](../streaming-file-product/report.md),
+then prefix products/verified code sections/canonical packing; retain the explicit
+high-window traffic optimization task. This test is not a full client/encoder.

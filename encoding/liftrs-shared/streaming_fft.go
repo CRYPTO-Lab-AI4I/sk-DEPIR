@@ -61,7 +61,7 @@ type fileFFTBackend[Word transposeWord] struct {
 }
 type fileFFTStats struct {
 	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
-	Taylor, Rows, Columns, Transpose             time.Duration
+	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
 }
 
 type fileWordStore[Word transposeWord] struct {
@@ -72,12 +72,21 @@ type fileWordStore[Word transposeWord] struct {
 }
 
 func (s *fileWordStore[Word]) Read(offset uint64, target []Word) error {
+	if offset > math.MaxInt64/s.width {
+		return fmt.Errorf("file word read offset")
+	}
+	return s.readAt(s.file, offset*s.width, target)
+}
+
+// readAt uses byte offsets so verified artifact sections need not start on a
+// slot-aligned file address. The caller admits addition of the section offset.
+func (s *fileWordStore[Word]) readAt(source io.ReaderAt, byteOffset uint64, target []Word) error {
 	size := uint64(len(target)) * s.width
-	if offset > math.MaxInt64/s.width || size > uint64(len(s.raw)) || size > math.MaxInt64-offset*s.width {
+	if byteOffset > math.MaxInt64 || size > uint64(len(s.raw)) || size > math.MaxInt64-byteOffset {
 		return fmt.Errorf("file word read extent")
 	}
 	raw := s.raw[:size]
-	n, err := s.file.ReadAt(raw, int64(offset*s.width))
+	n, err := source.ReadAt(raw, int64(byteOffset))
 	s.stats.ReadCalls++
 	s.stats.ReadBytes += uint64(n)
 	if n != len(raw) || (err != nil && err != io.EOF) {

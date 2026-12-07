@@ -3,6 +3,7 @@
 package liftrs
 
 import (
+	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
 	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
@@ -157,4 +158,15 @@ func TestStreamingFileFFTCPU(t *testing.T) {
 		t.Run(fmt.Sprint(tc), func(t *testing.T) { checkFileFFTCPU[uint32](t, tc[0], tc[1]) })
 	}
 	checkFileFFTCPU[uint64](t, 18, 8)
+}
+
+func checkFileFFTSaved(path string, expected []byte) (string, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	if !reflect.DeepEqual(raw, expected) {
+		return "", fmt.Errorf("file FFT saved bytes differ: %s", path)
+	}
+	return fmt.Sprintf("%x", sha256.Sum256(raw)), nil
 }

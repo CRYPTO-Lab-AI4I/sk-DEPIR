@@ -541,4 +541,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 
 - [Bounded file transpose](streaming-file-transpose/report.md): shared width-aware storage, explicit tile-memory/call costs and complete file timing; verified90706, not full encoding.
 
-- [Shared file-backed FFT](streaming-file-fft/report.md): CPU and explicit CPU/CUDA hybrid share storage/stage ordering; prepared integration validation, not full encoding.
+- [Shared file-backed FFT](streaming-file-fft/report.md): CPU and explicit CPU/CUDA hybrid share storage/stage ordering; verified90709 bounded integration, not full encoding.
+
+- [Streamed spectrum products](streaming-file-product/report.md): bounded read-only sections with CPU/CUDA arithmetic and independent coefficient-convolution oracle; prepared, not full encoding.

@@ -165,9 +165,21 @@ stage ordering/storage across CPU and explicit CPU-local-Taylor/CUDA-window-vect
 hybrid. Ordinary Go storage and independent CPU small Horner/inverse/window tests
 pass. New CPU window arithmetic reuses native gathers. Four-tile storage inventory
 plus external backend scratch is explicit; general CPU planning now covers shorter
-prefix axes with more workers. Scheduled CPU/CUDA integration remains unmeasured.
-[90709 submitted](../experiments/streaming-file-fft/submission-fft-01.json), pinned41aad8e,
-HPC1H200/512 MiB owned-device cap,4 cores/16 GiB requested RAM, existing limits.
+prefix axes with more workers. [90709 passed](../experiments/streaming-file-fft/report.md#verified-result90709), pinned41aad8e:
+1018 source inputs/profile/96.13 MiB retained-file SHA/forward/oracle/inverse/I/O
+checks pass, no guards. HPC1H200/4 cores/16 GiB requested RAM; sampled worker
+RSS200.160 MiB, largest owned device3.194 MiB, controller88.886 s. On2^20-point
+s18 subdomains: CPU forward/inverse1.7755/1.1110 s, hybrid1.4862/0.8465 s.
+One profiled fixed-order warm NFS diagnostic, not full s18 FFT/encoding or a speedup
+baseline. Hybrid7743 calls and477.70 MiB payload each way/direction expose pending
+high-window batching/source-reuse work. All full streaming-mode table cells stay unrun.
+
+Next [streamed spectrum-section product](../experiments/streaming-file-product/report.md):
+shared read-only section I/O with three explicit host tiles, no added workspace
+file, CPU native and existing CUDA pointwise arithmetic. Local scalar/malformed/
+unaligned/tail tests pass; scheduled CPU/hybrid forward/product/inverse integration
+against independent coefficient convolution is pending. Verified artifact loader,
+prefix composition and canonical tightly packed output remain unfinished.
 No full low-memory database encoding or new s18 ETA is established.
 
 ## Current distributed preprocessing step

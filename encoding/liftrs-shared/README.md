@@ -1057,6 +1057,20 @@ prefix/full axis, including extra short-vector workers at non-power-of-two tiles
 
 [Independent CPU Horner/inverse checks](streaming_fft_cpp_test.go) pass for forced
 window/fused schedules and odd shapes; [CPU/CUDA integration](../../experiments/streaming-file-fft/report.md)
-is prepared, not validated until its saved results pass review. The declared
+passed90709 source/file/oracle/inverse review on small full domains and bounded s16/s18 subdomains. The declared
 hybrid uses CPU local groups and CUDA windows/vectors. Full products, artifact
 streaming, canonical packed sink and complete database encoding remain unfinished.
+
+
+`filePointwise` streams a read-only spectrum section into one private working
+file through the same bounded word-I/O helper. It admits signed64-bit section
+extent, unaligned byte offsets and three live tiles, checks real-file source
+aliases/truncation, and preserves partial-output errors. ReaderAt adapters must
+ensure immutable disjoint backing. This is not a code checksum/authenticity
+loader: verified provenance/field metadata must come from the upstream artifact
+layer. Arithmetic callbacks are explicit CPU or CUDA, with backend scratch/device
+memory admitted separately. No new workspace file is introduced; caller handles
+fsync/publication. [Tests](streaming_product_test.go) cover odd tails, offsets,
+resource/extent/alias/short-read/kernel failures; [product integration](../../experiments/streaming-file-product/report.md)
+compares file FFT/product/inverse against scalar coefficient convolution before
+claiming the complete cyclic encoding pipeline.

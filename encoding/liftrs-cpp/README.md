@@ -435,3 +435,15 @@ reuses the established pass/ticket scheduler instead of copying it. Native time
 includes validation/arithmetic; whole file measurements include I/O and transfers.
 [Tests](taylor_test.go) retain independent division, serial/joined equivalence,
 failed admission before mutation and an aligned full-s18 block above2^32.
+
+
+`WideMatrix.Pointwise32/64(left, right, workers)` replaces an admitted mutable
+tile with its extension-field product with a read-only equal disjoint tile.
+It reuses the established parallel product loop, has no payload scratch and
+retains no pointers. Shape/alias/field/worker checks precede mutation; runtime
+failures can leave left partial. For example, `matrix.Pointwise64(values,
+spectrumTile, 4)` applies one spectrum tile; this is not polynomial convolution
+without the forward/inverse transform schedule. [Independent scalar tests](pointwise_test.go)
+cover narrow/wide extension values, unchanged right operand, malformed requests
+and closed owners. CPU calls require no CUDA/MPI. File/setup/I/O belongs in whole
+workflow clocks rather than the returned native interval.

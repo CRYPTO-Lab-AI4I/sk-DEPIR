@@ -15,8 +15,8 @@ namespace liftrs::execution {
 
 // Chunk sizes remain backend choices, preserving each validated scheduling and
 // workspace model. The reader can address resident or temporarily staged code.
-template <class Word, class Read>
-void pointwise(const FieldT<Word> &field, Word *data, size_t count, unsigned workers,
+template <class Word, class Read, class Field>
+void pointwise(const Field &field, Word *data, size_t count, unsigned workers,
                size_t chunk, Read read) {
   parallel_jobs((count + chunk - 1) / chunk, workers, [&](size_t job) {
     for (size_t i = job * chunk; i < std::min(count, (job + 1) * chunk); ++i)

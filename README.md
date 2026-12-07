@@ -69,8 +69,11 @@ traversal is retained. [Bounded Taylor stage fusion90705 passed](experiments/str
 four local s18 stages took0.14–0.21 s versus0.65–0.71 s with intermediate writes,
 using identical128 MiB host payloads. [Bounded file transposes90706 passed](experiments/streaming-file-transpose/report.md#verified-result90706):
 64-bit complete time fell3.91–3.97→0.164–0.166 s with workspace1→64 MiB and equal
-file traffic. Next [validate the composed file-backed FFT](experiments/streaming-file-fft/report.md)
-using the same schedule for CPU and explicit CPU/CUDA hybrid arithmetic. No complete
+file traffic. The [composed file-backed FFT90709 passed](experiments/streaming-file-fft/report.md#verified-result90709)
+CPU and explicit CPU/CUDA hybrid oracle/inverse checks on small full domains and
+bounded s16/s18 subdomains. Next [stream spectrum products](experiments/streaming-file-product/report.md)
+and integrate verified code sections, prefix products and canonical packed output.
+High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 
 ## Implementation and validation history

@@ -40,6 +40,9 @@ int liftrs_wide_matrix_taylor(const liftrs_wide_matrix*,void*,size_t,unsigned,
 int liftrs_wide_matrix_taylor_degrees(const liftrs_wide_matrix*,unsigned,uint64_t*,size_t,size_t*,char*,size_t);
 int liftrs_wide_matrix_taylor_window(const liftrs_wide_matrix*,void*,size_t,unsigned,unsigned,unsigned,int,
     uint64_t,uint64_t,uint64_t,uint64_t*,char*,size_t);
+/* Equal nonempty canonical field tiles, disjoint operands; right is read-only.
+ * Bounded spectrum multiplication, not polynomial multiplication. */
+int liftrs_wide_matrix_pointwise(const liftrs_wide_matrix*,void*,const void*,size_t,unsigned,unsigned,uint64_t*,char*,size_t);
 size_t liftrs_wide_matrix_bytes(const liftrs_wide_matrix*);
 void liftrs_wide_matrix_destroy(liftrs_wide_matrix*);
 /* Complete experimental cyclic schedule. Code/message buffers are read-only

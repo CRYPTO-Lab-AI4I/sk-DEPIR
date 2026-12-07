@@ -4664,8 +4664,35 @@ FFT composition, integrate streamed prefix/pointwise products, verified code
 sections and canonical tightly packed sink. No full streaming encoder is claimed.
 
 
-Shared file-FFT integration **90709 submitted**, source41aad8e;
+Shared file-FFT integration **90709 passed** (review below), source41aad8e;
 [receipt](../experiments/streaming-file-fft/submission-fft-01.json). Existing
 one-H200/512 MiB-owned/4-core16 GiB-host/30-minute validation envelope. CPU and
-explicit hybrid, full s4/s6 and bounded s16/s18 subdomains; results pending,
+explicit hybrid, full s4/s6 and bounded s16/s18 subdomains; verified below,
 no agent monitoring or full-encoding ETA.
+
+
+### STREAM-002 file FFT passed; stream spectrum products
+
+[90709 verified](../experiments/streaming-file-fft/report.md#verified-result90709):
+1018 source inputs/profile/96.13 MiB file/oracle/inverse/counter checks reconcile,
+no guard events. Shared CPU and explicit hybrid file FFT passed complete s4/s6
+plus2^20-point s16/s18 subdomains. Sampled worker RSS200.160 MiB, largest owned
+device3.194 MiB, HPC1H200/4 cores/16 GiB requested RAM. One profiled warm NFS
+sample/direction/backend is not a full latency/speedup baseline or s18 ETA.
+
+Preserve runtime optimization: s18 subdomain uses7743 synchronous GPU calls and
+477.70 MiB payload each way per direction; high-window Taylor costs exceed CPU
+in this forced-small-tile diagnostic. Batch/reuse source windows and choose larger
+admitted tiles before full-scale execution. Retain explicit backend choice; no
+silent per-stage fallback or complete-runtime projection from these samples.
+
+Next [streamed file spectrum product](../experiments/streaming-file-product/report.md):
+mutable work ×read-only section with unaligned byte offset support, three host
+tiles, no extra workspace. CPU reuses the existing parallel field-product helper;
+CUDA kernel unchanged. Verify forward FFT/product/inverse against independent
+scalar polynomial convolution on2^18-point s16/s18 subdomains, exact retained
+hashes, transfer/I/O counts, explicit storage and unchanged one-H200512 MiB/
+4core16 GiB-host/30-minute approval subset. This adds missing arithmetic without
+locking the integration tile size or accepting current high-window overhead.
+Afterward compose prefix/truncation, verified code-section loading and canonical
+tightly packed sink; full low-memory database encoding remains unrun.

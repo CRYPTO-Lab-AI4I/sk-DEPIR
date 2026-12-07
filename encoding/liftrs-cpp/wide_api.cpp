@@ -263,3 +263,33 @@ extern "C" int liftrs_wide_matrix_taylor_window(const liftrs_wide_matrix *m,
     *ns=elapsed(begin);return 0;
   } catch(const std::exception &e) {fail(error,capacity,e.what());return 1;}
 }
+
+namespace {
+template<class Word>
+void matrix_pointwise(const liftrs_wide_matrix *m,Word *left,const Word *right,size_t words,unsigned workers) {
+  const auto &f=m->rows->transform.f;
+  if (!words || words>(uint64_t(1)<<m->dim) || words>SIZE_MAX/sizeof(Word) ||
+      (sizeof(Word)==4 && f.q>(uint64_t(1)<<32)))
+    throw std::runtime_error("CPU pointwise tile extent/width");
+  const size_t bytes=words*sizeof(Word);
+  const auto a=reinterpret_cast<uintptr_t>(left),b=reinterpret_cast<uintptr_t>(right);
+  if (a>UINTPTR_MAX-bytes || b>UINTPTR_MAX-bytes || (a<b+bytes && b<a+bytes))
+    throw std::runtime_error("CPU pointwise overlapping operands");
+  for(size_t j=0;j<words;j++)
+    if(uint64_t(left[j])>=f.q || uint64_t(right[j])>=f.q)
+      throw std::runtime_error("CPU pointwise field value");
+  liftrs::execution::pointwise(f,left,words,workers,8192,[&](size_t j){return right[j];});
+}
+}
+extern "C" int liftrs_wide_matrix_pointwise(const liftrs_wide_matrix *m,
+    void *left,const void *right,size_t words,unsigned width,unsigned workers,
+    uint64_t *ns,char *error,size_t capacity) {
+  try {
+    if (!m || !left || !right || !ns || !workers || workers>64 || (width!=4 && width!=8))
+      throw std::runtime_error("CPU pointwise owner/buffer/workers");
+    const auto begin=std::chrono::steady_clock::now();
+    if(width==4) matrix_pointwise(m,static_cast<uint32_t*>(left),static_cast<const uint32_t*>(right),words,workers);
+    else matrix_pointwise(m,static_cast<uint64_t*>(left),static_cast<const uint64_t*>(right),words,workers);
+    *ns=elapsed(begin);return 0;
+  }catch(const std::exception &e){fail(error,capacity,e.what());return 1;}
+}
