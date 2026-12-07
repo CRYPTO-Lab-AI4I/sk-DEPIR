@@ -4662,3 +4662,10 @@ memory and oracle/hash evidence. Small tiles here force integration coverage;
 this is not a tile-performance competition or full-size admission. After verified
 FFT composition, integrate streamed prefix/pointwise products, verified code
 sections and canonical tightly packed sink. No full streaming encoder is claimed.
+
+
+Shared file-FFT integration **90709 submitted**, source41aad8e;
+[receipt](../experiments/streaming-file-fft/submission-fft-01.json). Existing
+one-H200/512 MiB-owned/4-core16 GiB-host/30-minute validation envelope. CPU and
+explicit hybrid, full s4/s6 and bounded s16/s18 subdomains; results pending,
+no agent monitoring or full-encoding ETA.

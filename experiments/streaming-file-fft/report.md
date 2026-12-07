@@ -1,7 +1,7 @@
 # Shared file-backed additive FFT integration
 
-STREAM-008. **Prepared; CPU small-case checks pass, scheduled CPU/CUDA integration
-is unmeasured.** A submission receipt will pin the producing revision. This is
+STREAM-008. **Submitted90709; CPU small-case checks pass, scheduled CPU/CUDA integration
+is unmeasured.** [Receipt](submission-fft-01.json) pins source41aad8e. This is
 a transform component, not database encoding or public client support.
 
 ## Implementation and correctness boundary
@@ -137,3 +137,12 @@ spectrum/P sections through this same bounded storage schedule; integrate final
 canonical ordering/tight packed sink. Measure complete traffic/setup/encoding
 before admitting full s16–18 work. Permutation/masking stay deferred. No full
 low-memory database encoding or new s18 ETA is established by this transform test.
+
+## Submission90709
+
+[Immutable receipt](submission-fft-01.json), source41aad8e, fresh `runs/fft-01/`,
+[Slurm log](slurm-90709.log). Same one-H200/512 MiB-owned,4-core/16 GiB-host/
+30-minute subset of existing approval. Exact pinned-source preflight passed1018
+build inputs. Ordinary/optional-tag CPU Horner/window/inverse/planner checks,
+native regressions, combined vet/controller/syntax checks passed before submission.
+Source/receipt committed separately; no agent monitoring. Submission is not success.

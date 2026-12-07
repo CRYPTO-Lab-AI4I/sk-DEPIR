@@ -166,6 +166,8 @@ hybrid. Ordinary Go storage and independent CPU small Horner/inverse/window test
 pass. New CPU window arithmetic reuses native gathers. Four-tile storage inventory
 plus external backend scratch is explicit; general CPU planning now covers shorter
 prefix axes with more workers. Scheduled CPU/CUDA integration remains unmeasured.
+[90709 submitted](../experiments/streaming-file-fft/submission-fft-01.json), pinned41aad8e,
+HPC1H200/512 MiB owned-device cap,4 cores/16 GiB requested RAM, existing limits.
 No full low-memory database encoding or new s18 ETA is established.
 
 ## Current distributed preprocessing step

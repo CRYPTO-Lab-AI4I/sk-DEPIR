@@ -1,0 +1,15 @@
+{
+  "job_id": "90709",
+  "name": "fft-01",
+  "recorded_utc": "2026-12-07T13:50:58.777622+00:00",
+  "revision": "41aad8e3baad9a8662c1870399650ac484d743d4",
+  "command": "sbatch --parsable --output=experiments/streaming-file-fft/slurm-%j.log experiments/streaming-file-fft/run.sbatch fft-01 --revision 41aad8e",
+  "results": "experiments/streaming-file-fft/runs/fft-01",
+  "log": "experiments/streaming-file-fft/slurm-90709.log",
+  "cache": ".cache/liftrs/streaming-file-fft/fft-01",
+  "resources": "HPC one H200/512 MiB owned-device cap/4 CPU cores(4 native workers)/16 GiB requested RAM/12 GiB process RSS/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing one-H200/512-MiB/16-core validation approval, same host/storage/deadline limits; no resource increase",
+  "scope": "Shared file-backed FFT and inverse on full s4/s6 domains plus2^20-point s16/s18 subdomains. CPU and explicit CPU-local-Taylor/CUDA-high-window-vector hybrid, same file schedule, resident CPU oracle plus independent small Horner tests; not full encoding.",
+  "buffers": "Planned storage4 KiB small/128 KiB s16/256 KiB s18; external CPU scratch32 KiB large, metadata/tables/runtime/oracle/device/context separate and guarded. Forced small integration tiles, not a latency or tile-size baseline.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}
