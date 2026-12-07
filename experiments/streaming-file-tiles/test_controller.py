@@ -29,3 +29,17 @@ for change in [lambda r:r.pop(),lambda r:r[0]['samples'].pop(),
     except AssertionError:pass
     else:raise AssertionError('incomplete/invalid dense-tile evidence accepted')
 print('Dense file-tile controller namespace/caps/coverage/hash rejection passed')
+
+comparison=copy.deepcopy(rows)
+for row in comparison:
+    original=row['samples']
+    row['samples']=[]
+    for layout in ('scalar','blocked'):
+        for sample in original:
+            row['samples'].append(dict(sample,layout=layout,backend_call_seconds=.4,layout_overhead_seconds=1.6))
+assert module['verify'](comparison)==comparison
+comparison[0]['samples'][0]['layout']='blocked'
+try:module['verify'](comparison)
+except AssertionError:pass
+else:raise AssertionError('missing scalar/layout sample accepted')
+print('Matched scalar/blocked sample coverage rejection passed')

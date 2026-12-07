@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T13:04:13.567065+00:00",
+  "scope": "CPU correctness/build checks only; matched layout performance unmeasured",
+  "status": "passed",
+  "checks": [
+    "ordinary Go blocked coordinate/tail, rank-matrix inverse and planner tests passed",
+    "combined CPU/CUDA scalar/blocked agreement and planner tests passed",
+    "combined package vet passed",
+    "controller old/new sample coverage/hash/cap rejection passed",
+    "512-or-more documentation links checked across current references"
+  ],
+  "source_sha256": {
+    "encoding/liftrs-shared/distributed_vectors.go": "169a122b0661068277aa007a1c1d85715edae77560c33a92da1d7872cc302e06",
+    "encoding/liftrs-shared/distributed_vectors_test.go": "e6449b5ebb55576f69e9a9b6e7e43f601e668345bca24a044c12ebfd5adba5b5",
+    "encoding/liftrs-shared/streaming_plan.go": "0e6462004dcd89ff4d4c97348aa20edcf43a8caced575180b6c95c1c5a84c12e",
+    "encoding/liftrs-shared/streaming_vectors_test.go": "ec817bd3d0f23330360387a0fe136cffc172cb89085ef4bce9d43309fdcc0777",
+    "experiments/streaming-file-tiles/run.py": "01f5091340a51dc211e3491b6d1d208a4fae65da05347151e54be54ca241bcc9"
+  }
+}

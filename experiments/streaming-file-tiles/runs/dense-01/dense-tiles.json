@@ -1,0 +1,108 @@
+[
+  {
+    "first": 65504,
+    "input_sha256": "995fcda233c9cce6684e57cc8e05f8c72fe9e5b923c9ea7e9a2e7b1b699def19",
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "layout_operation_seconds": 0.408558582,
+        "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+        "owned_device_bytes": 804760,
+        "pack_write_sync_seconds": 0.016657686,
+        "read_decode_seconds": 0.039266382,
+        "repeat": 0,
+        "total_seconds": 0.464483137
+      },
+      {
+        "backend": "cuda",
+        "layout_operation_seconds": 0.093583687,
+        "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+        "owned_device_bytes": 17600052,
+        "pack_write_sync_seconds": 0.017206216,
+        "read_decode_seconds": 0.007075815,
+        "repeat": 0,
+        "total_seconds": 0.117866513
+      },
+      {
+        "backend": "cuda",
+        "layout_operation_seconds": 0.05090509,
+        "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+        "owned_device_bytes": 17600052,
+        "pack_write_sync_seconds": 0.018077807,
+        "read_decode_seconds": 0.006237484,
+        "repeat": 1,
+        "total_seconds": 0.075220818
+      },
+      {
+        "backend": "cpu",
+        "layout_operation_seconds": 0.397104033,
+        "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0",
+        "owned_device_bytes": 17600052,
+        "pack_write_sync_seconds": 0.017752831,
+        "read_decode_seconds": 0.006177115,
+        "repeat": 1,
+        "total_seconds": 0.421034419
+      }
+    ],
+    "scope": "dense file-fed row-tile comparison, warm local input; no full FFT/SSD encoder, packing/upload or consumer GPU baseline",
+    "scratch_bytes": 4194304,
+    "tile_bytes": 8388608,
+    "vector_length": 65536,
+    "vectors": 32,
+    "workers": 8
+  },
+  {
+    "first": 262112,
+    "input_sha256": "c37a60aa08ce21dd066f6b499226ea314e34cda928c09c6fa986e890234c2b98",
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "layout_operation_seconds": 1.961114835,
+        "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+        "owned_device_bytes": 3182212,
+        "pack_write_sync_seconds": 0.104917551,
+        "read_decode_seconds": 0.281773738,
+        "repeat": 0,
+        "total_seconds": 2.347806741
+      },
+      {
+        "backend": "cuda",
+        "layout_operation_seconds": 0.321470585,
+        "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+        "owned_device_bytes": 137435916,
+        "pack_write_sync_seconds": 0.101144515,
+        "read_decode_seconds": 0.047430703,
+        "repeat": 0,
+        "total_seconds": 0.470046827
+      },
+      {
+        "backend": "cuda",
+        "layout_operation_seconds": 0.294546938,
+        "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+        "owned_device_bytes": 137435916,
+        "pack_write_sync_seconds": 0.102753486,
+        "read_decode_seconds": 0.046245836,
+        "repeat": 1,
+        "total_seconds": 0.443546783
+      },
+      {
+        "backend": "cpu",
+        "layout_operation_seconds": 1.979216246,
+        "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171",
+        "owned_device_bytes": 137435916,
+        "pack_write_sync_seconds": 0.114502077,
+        "read_decode_seconds": 0.045040381,
+        "repeat": 1,
+        "total_seconds": 2.138759236
+      }
+    ],
+    "scope": "dense file-fed row-tile comparison, warm local input; no full FFT/SSD encoder, packing/upload or consumer GPU baseline",
+    "scratch_bytes": 16777216,
+    "tile_bytes": 67108864,
+    "vector_length": 262144,
+    "vectors": 32,
+    "workers": 8
+  }
+]

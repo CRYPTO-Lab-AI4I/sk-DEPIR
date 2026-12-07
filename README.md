@@ -60,8 +60,12 @@ these are component timings, not full encoding speedups. The optional parallel
 [GPU tile variant passed90693](experiments/streaming-batch-gpu/report.md#verified-result90693),
 including CPU-oracle/high-origin checks and clean small sanitizers. A matching
 bounded CPU batch API is implemented. Next is the
-[dense file-fed CPU/CUDA comparison](experiments/streaming-file-tiles/report.md);
-no complete low-memory s18 encoder or updated runtime estimate is established.
+[dense file-fed CPU/CUDA comparison passed90698](experiments/streaming-file-tiles/report.md#verified-result90698):
+s18 tiles took2.14–2.35s onCPU and0.44–0.47s onCUDA, including file/layout/writeback
+costs on warm HPC NFS. Matching hashes pass; these are not full encoding or laptop
+results. Next compare a cache-local layout-copy optimization with the original
+traversal. No complete low-memory s18 encoder or updated full runtime estimate
+is established.
 
 ## Implementation and validation history
 

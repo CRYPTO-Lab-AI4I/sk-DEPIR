@@ -1,0 +1,29 @@
+=== RUN   TestStreamingDenseFileTiles
+{"completed":0,"event":"started","phase":"s16-cpu-0","total":2097152,"unit":"values","utc":"2026-12-07T12:57:12.637191032Z"}
+{"completed":32,"event":"progress","phase":"s16-cpu-0-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:13.085328885Z"}
+{"completed":2097152,"elapsed_seconds":0.469013164,"event":"completed","phase":"s16-cpu-0","total":2097152,"total_seconds":0.464483137,"unit":"values","utc":"2026-12-07T12:57:13.106140121Z"}
+{"completed":0,"event":"started","phase":"s16-cuda-0","total":2097152,"unit":"values","utc":"2026-12-07T12:57:13.106205075Z"}
+{"utc":"2026-12-07T12:57:13Z","phase":"stage-rows-parallel-levels","work":"gpu-preparation","event":"started","completed":0,"total":16,"elapsed_ms":0,"unit":"vectors"}
+{"completed":32,"event":"progress","phase":"s16-cuda-0-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:13.206847255Z"}
+{"completed":2097152,"elapsed_seconds":0.12196413,"event":"completed","phase":"s16-cuda-0","total":2097152,"total_seconds":0.117866513,"unit":"values","utc":"2026-12-07T12:57:13.228167218Z"}
+{"completed":0,"event":"started","phase":"s16-cuda-1","total":2097152,"unit":"values","utc":"2026-12-07T12:57:13.228196351Z"}
+{"completed":32,"event":"progress","phase":"s16-cuda-1-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:13.285305845Z"}
+{"completed":2097152,"elapsed_seconds":0.079313689,"event":"completed","phase":"s16-cuda-1","total":2097152,"total_seconds":0.075220818,"unit":"values","utc":"2026-12-07T12:57:13.307508707Z"}
+{"completed":0,"event":"started","phase":"s16-cpu-1","total":2097152,"unit":"values","utc":"2026-12-07T12:57:13.307539031Z"}
+{"completed":32,"event":"progress","phase":"s16-cpu-1-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:13.710804167Z"}
+{"completed":2097152,"elapsed_seconds":0.425130545,"event":"completed","phase":"s16-cpu-1","total":2097152,"total_seconds":0.421034419,"unit":"values","utc":"2026-12-07T12:57:13.732668283Z"}
+{"completed":0,"event":"started","phase":"s18-cpu-0","total":8388608,"unit":"values","utc":"2026-12-07T12:57:13.900393645Z"}
+{"completed":32,"event":"progress","phase":"s18-cpu-0-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:16.143233536Z"}
+{"completed":8388608,"elapsed_seconds":2.38052218,"event":"completed","phase":"s18-cpu-0","total":8388608,"total_seconds":2.347806741,"unit":"values","utc":"2026-12-07T12:57:16.280910785Z"}
+{"completed":0,"event":"started","phase":"s18-cuda-0","total":8388608,"unit":"values","utc":"2026-12-07T12:57:16.280964605Z"}
+{"utc":"2026-12-07T12:57:16Z","phase":"stage-rows-parallel-levels","work":"gpu-preparation","event":"started","completed":0,"total":18,"elapsed_ms":0,"unit":"vectors"}
+{"completed":32,"event":"progress","phase":"s18-cuda-0-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:16.649809129Z"}
+{"completed":8388608,"elapsed_seconds":0.502650942,"event":"completed","phase":"s18-cuda-0","total":8388608,"total_seconds":0.470046827,"unit":"values","utc":"2026-12-07T12:57:16.783612663Z"}
+{"completed":0,"event":"started","phase":"s18-cuda-1","total":8388608,"unit":"values","utc":"2026-12-07T12:57:16.78366477Z"}
+{"completed":32,"event":"progress","phase":"s18-cuda-1-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:17.124381434Z"}
+{"completed":8388608,"elapsed_seconds":0.476145709,"event":"completed","phase":"s18-cuda-1","total":8388608,"total_seconds":0.443546783,"unit":"values","utc":"2026-12-07T12:57:17.259807848Z"}
+{"completed":0,"event":"started","phase":"s18-cpu-1","total":8388608,"unit":"values","utc":"2026-12-07T12:57:17.259862335Z"}
+{"completed":32,"event":"progress","phase":"s18-cpu-1-rank-rows-vectors","total":32,"unit":"vectors","utc":"2026-12-07T12:57:19.284044873Z"}
+{"completed":8388608,"elapsed_seconds":2.171398004,"event":"completed","phase":"s18-cpu-1","total":8388608,"total_seconds":2.138759236,"unit":"values","utc":"2026-12-07T12:57:19.431256353Z"}
+--- PASS: TestStreamingDenseFileTiles (7.96s)
+PASS

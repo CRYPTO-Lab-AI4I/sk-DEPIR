@@ -4529,3 +4529,31 @@ Dense file-fed component comparison **90698 submitted**, source6311878;
 [receipt](../experiments/streaming-file-tiles/submission-dense-01.json).
 Existing one-H200/16CPU16GiB-host/512MiB-owned/30min limits, CPU operation8workers;
 results pending. No agent monitoring or full-client runtime claim.
+
+
+### STREAM-002 dense file-fed pass and layout optimization
+
+**90698 passed**, [reviewed evidence](../experiments/streaming-file-tiles/report.md#verified-result90698).
+995 pinned source inputs, profile and all360MiB retained input/output file hashes
+reconcile. Dense32-row s18 samples include read/decode/layout/CPU8workers orCUDA/
+encode/write/fsync: CPU2.139–2.348s, CUDA0.444–0.470s; identical hashes.
+Worker RSS588.160MiB; retained owned GPU payload131.069MiB; controller78.264s.
+Warm NFS/first-touch/lazy allocation scope is explicit, no fullFFT/client/SSD ETA.
+
+The GPU layout+operation interval is~0.30s and the profile identifies Go packing
+as material without isolating it from callbacks. Optimize data locality first:
+shared rankVectorRows now transposes through a fixed32x32 local block, reading/
+writing contiguous runs. Extra4.125/8.25KiB scratch is exposed in the resource
+plan; no new full payload/thread/file/GPU transfer. Independent coordinate/tail
+and rank-matrix inverse tests preserve ordering and global-origin semantics.
+
+[Matched follow-up](../experiments/streaming-file-tiles/report.md#matched-layout-follow-up)
+retains the exact former scalar traversal only in the experimental fixture,
+compares bothCPU/CUDA and records backend-call time separately from layout/
+allocation/notice overhead. Complete time still includes file/fsync. Two reversed
+repeats and all8-output hash equality/field check the new traversal before
+selecting it on performance. Data648MiB within2GiB cache; existing oneGPU512MiB/
+16CPU16GiB-host/30min ceiling unchanged. Runtime gain remains unmeasured; if the
+new copy strategy loses, retain/revise the faster path before full integration.
+Further Taylor/file-pass reductions remain mandatory; no full streaming mode
+or canonical packed upload pipeline is claimed.

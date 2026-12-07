@@ -1009,3 +1009,12 @@ A small tile can starve worker parallelism: at s16 a256 KiB tile holds only one
 complete local vector. The [retained-evidence audit](../../experiments/streaming-bottleneck-audit/report.md)
 and [next comparison](../../experiments/streaming-batch-cpu/report.md) explain why
 this capacity is exposed. Existing resident encoders and defaults are unchanged.
+
+
+The shared row/interleaved tile adapter uses a fixed32x32 skewed local transpose
+block to avoid long power-of-two-strided revisits. `LayoutScratchBytes` in the
+resource plan includes its4.125 KiB/8.25 KiB scratch at32/64-bit width, in addition
+to admitted tile buffers. No new worker pool, full array or backend fallback is
+introduced; coordinate/tail and rank-matrix inverse tests cover both widths.
+[Original dense file-fed results and matched layout comparison](../../experiments/streaming-file-tiles/report.md)
+distinguish verified90698 timings from the still-unmeasured copy optimization.

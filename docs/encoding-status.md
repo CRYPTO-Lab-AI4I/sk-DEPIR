@@ -121,7 +121,19 @@ Caller scratch is explicit; narrow tiles can require two tile-equivalents of
 uint64 scratch at small batch sizes, now reflected in `PlanStreamingEncoding`.
 Independent CPU polynomial/Horner/inverse/admission tests pass. Next
 [dense file-fed CPU/CUDA measurement](../experiments/streaming-file-tiles/report.md)
-**submitted90698**, pinned6311878, within the same boundedGPU envelope; no new full-client ETA follows.
+**passed90698**, pinned6311878. Dense32-row s18 complete file-fed samples:
+CPU2.139–2.348s, CUDA0.444–0.470s; hashes match both repeats. Sampled worker
+RSS588.160 MiB, retained owned GPU payload131.069 MiB, controller78.264s.
+Source995 inputs/profile/360MiB file hashes verified. Warm **NFS** and initial
+allocation effects are explicit; this is not full encoding or SSD/laptop performance.
+[Verified results](../experiments/streaming-file-tiles/report.md#verified-result90698).
+
+Shared layout copies now use fixed32x32 blocks with at most8.25KiB local scratch,
+accounted in `PlanStreamingEncoding.LayoutScratchBytes`; no additional full tile,
+thread pool, file traffic or GPU transfer. Independent coordinates/tails/rank
+round trips pass. [Matched scalar/blocked follow-up](../experiments/streaming-file-tiles/report.md#matched-layout-follow-up)
+is prepared, not measured. Complete pipeline latency and separate backend/layout
+costs will decide selection. All full streaming-mode cells remain unrun; no new s18 ETA.
 
 ## Current distributed preprocessing step
 

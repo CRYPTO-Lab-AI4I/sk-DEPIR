@@ -141,7 +141,7 @@ func TestStreamingPlanNarrowVectorScratch(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.CPUVectorScratchBytes != 65536*8 || p.HostBufferBytes != 5*o.TileBytes+2*65536 {
+	if p.CPUVectorScratchBytes != 65536*8 || p.HostBufferBytes != 5*o.TileBytes+2*65536+p.LayoutScratchBytes {
 		t.Fatal("narrow storage must account for wide worker scratch", p)
 	}
 	o.HostBufferLimit = 4*o.TileBytes + 2*65536

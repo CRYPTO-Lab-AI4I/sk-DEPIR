@@ -133,3 +133,31 @@ func TestRankVectorAdmission(t *testing.T) {
 		t.Fatal("operation wrap")
 	}
 }
+
+func checkBlockedVectorTranspose[Word transposeWord](t *testing.T) {
+	for _, shape := range [][2]uint64{{1, 1}, {1, 73}, {77, 1}, {3, 7}, {31, 33}, {33, 65}, {32, 4096}} {
+		rows, cols := shape[0], shape[1]
+		input := make([]Word, rows*cols)
+		out := make([]Word, len(input))
+		back := make([]Word, len(input))
+		for j := range input {
+			input[j] = Word(uint64(j)*0x9e3779b97f4a7c15 + 1)
+		}
+		transposeVectorTile(input, out, rows, cols)
+		for r := uint64(0); r < rows; r++ {
+			for c := uint64(0); c < cols; c++ {
+				if out[c*rows+r] != input[r*cols+c] {
+					t.Fatal("blocked transpose coordinate", shape, r, c)
+				}
+			}
+		}
+		transposeVectorTile(out, back, cols, rows)
+		if !reflect.DeepEqual(input, back) {
+			t.Fatal("blocked transpose inverse", shape)
+		}
+	}
+}
+func TestBlockedVectorTranspose(t *testing.T) {
+	checkBlockedVectorTranspose[uint32](t)
+	checkBlockedVectorTranspose[uint64](t)
+}

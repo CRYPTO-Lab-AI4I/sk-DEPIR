@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 	"time"
 
@@ -108,17 +109,30 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 	// Reverse order for the second sample. These are warm-source/local-metadata
 	// measurements; label context/first-device-allocation effects separately.
 	for repeat := 0; repeat < 2; repeat++ {
-		backends := []string{"cpu", "cuda"}
-		if repeat == 1 {
-			backends = []string{"cuda", "cpu"}
+		layouts := []string{"blocked"}
+		if os.Getenv("PIR_STREAM_TILE_COMPARE_LAYOUT") == "1" {
+			layouts = []string{"scalar", "blocked"}
 		}
-		for _, backend := range backends {
+		type variant struct{ backend, layout string }
+		var variants []variant
+		for _, layout := range layouts {
+			for _, backend := range []string{"cpu", "cuda"} {
+				variants = append(variants, variant{backend, layout})
+			}
+		}
+		if repeat == 1 {
+			for a, b := 0, len(variants)-1; a < b; a, b = a+1, b-1 {
+				variants[a], variants[b] = variants[b], variants[a]
+			}
+		}
+		for _, variant := range variants {
+			backend, layout := variant.backend, variant.layout
 			apply := applyCPU
 			if backend == "cuda" {
 				apply = applyGPU
 			}
 			stamp := time.Now()
-			label := fmt.Sprintf("s%d-%s-%d", s, backend, repeat)
+			label := fmt.Sprintf("s%d-%s-%s-%d", s, layout, backend, repeat)
 			streamTileEvent(label, "started", 0, words, "values", nil)
 			began := time.Now()
 			input, err := os.Open(source)
@@ -138,7 +152,18 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 			}
 			readDecode := time.Since(began)
 			start := time.Now()
-			if err = rankVectorRows(data, first, count, length, words, false, false, apply, func(phase string, done, total uint64) {
+			runRows := rankVectorRows[Word]
+			if layout == "scalar" {
+				runRows = scalarStreamingVectorRows[Word]
+			}
+			var backendTime time.Duration
+			timedApply := func(tile []Word, columns, inverse bool, first, count uint64) error {
+				began := time.Now()
+				err := apply(tile, columns, inverse, first, count)
+				backendTime += time.Since(began)
+				return err
+			}
+			if err = runRows(data, first, count, length, words, false, false, timedApply, func(phase string, done, total uint64) {
 				streamTileEvent(label+"-"+phase, "progress", done, total, "vectors", nil)
 			}); err != nil {
 				t.Fatal(err)
@@ -152,7 +177,7 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 					binary.LittleEndian.PutUint64(raw[uint64(j)*width:], uint64(v))
 				}
 			}
-			outPath := filepath.Join(directory, fmt.Sprintf("%s-%d.bin", backend, repeat))
+			outPath := filepath.Join(directory, fmt.Sprintf("%s-%s-%d.bin", layout, backend, repeat))
 			output, err := os.OpenFile(outPath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 			if err != nil {
 				t.Fatal(err)
@@ -175,12 +200,51 @@ func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache str
 			if hash != reference {
 				t.Fatal("dense CPU/CUDA output mismatch")
 			}
-			record := map[string]any{"backend": backend, "repeat": repeat, "read_decode_seconds": readDecode.Seconds(), "layout_operation_seconds": operation.Seconds(), "pack_write_sync_seconds": writePack.Seconds(), "total_seconds": total.Seconds(), "output_sha256": hash, "owned_device_bytes": gpu.OwnedBytes()}
+			record := map[string]any{"backend": backend, "layout": layout, "backend_call_seconds": backendTime.Seconds(), "layout_overhead_seconds": operation.Seconds() - backendTime.Seconds(), "repeat": repeat, "read_decode_seconds": readDecode.Seconds(), "layout_operation_seconds": operation.Seconds(), "pack_write_sync_seconds": writePack.Seconds(), "total_seconds": total.Seconds(), "output_sha256": hash, "owned_device_bytes": gpu.OwnedBytes()}
 			records = append(records, record)
 			streamTileEvent(label, "completed", words, words, "values", map[string]any{"total_seconds": total.Seconds(), "elapsed_seconds": time.Since(stamp).Seconds()})
 		}
 	}
 	return map[string]any{"s": s, "vector_length": length, "vectors": count, "workers": workers, "first": first, "tile_bytes": words * width, "scratch_bytes": uint64(len(scratch)) * 8, "input_sha256": inputHash, "samples": records, "scope": "dense file-fed row-tile comparison, warm local input; no full FFT/SSD encoder, packing/upload or consumer GPU baseline"}
+}
+
+// Experiment-only exact former scalar layout, retained for matched performance
+// comparison. Production has one shared blocked implementation, not a mode flag.
+func scalarStreamingVectorRows[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], notice func(string, uint64, uint64)) error {
+	if length == 0 || capacity < length || vectors > ^uint64(0)/length || uint64(len(data)) != vectors*length || apply == nil {
+		return fmt.Errorf("scalar baseline extent")
+	}
+	batch := min(vectors, capacity/length)
+	if batch == 0 {
+		return nil
+	}
+	tile := make([]Word, batch*length)
+	for offset := uint64(0); offset < vectors; {
+		count := min(batch, vectors-offset)
+		work := tile[:count*length]
+		for coefficient := uint64(0); coefficient < length; coefficient++ {
+			for j := uint64(0); j < count; j++ {
+				work[coefficient*count+j] = data[(offset+j)*length+coefficient]
+			}
+		}
+		if err := apply(work, columns, inverse, first+offset, count); err != nil {
+			return err
+		}
+		for coefficient := uint64(0); coefficient < length; coefficient++ {
+			for j := uint64(0); j < count; j++ {
+				data[(offset+j)*length+coefficient] = work[coefficient*count+j]
+			}
+		}
+		offset += count
+		if notice != nil {
+			phase := "rank-rows-vectors"
+			if columns {
+				phase = "rank-columns-vectors"
+			}
+			notice(phase, offset, vectors)
+		}
+	}
+	return nil
 }
 
 func TestStreamingDenseFileTiles(t *testing.T) {
@@ -195,5 +259,33 @@ func TestStreamingDenseFileTiles(t *testing.T) {
 	}
 	if err = os.WriteFile(filepath.Join(out, "dense-tiles.json"), append(data, '\n'), 0600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestStreamingLayoutBaselineAgreement(t *testing.T) {
+	for _, columns := range []bool{false, true} {
+		input := make([]uint64, 33*65)
+		for j := range input {
+			input[j] = uint64(j)*0x9e3779b97f4a7c15 + 1
+		}
+		old, new := append([]uint64(nil), input...), append([]uint64(nil), input...)
+		apply := func(tile []uint64, columns, inverse bool, first, count uint64) error {
+			for j := range tile {
+				tile[j] ^= (first+1)*79 + uint64(j)
+			}
+			return nil
+		}
+		if err := scalarStreamingVectorRows(old, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
+			t.Fatal(err)
+		}
+		if err := rankVectorRows(new, 100, 33, 65, 7*65, columns, false, apply, nil); err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(old, new) {
+			t.Fatal("experiment scalar/blocked layout mismatch")
+		}
+		if err := rankVectorRows(new, 100, 33, 65, 7*65, columns, true, apply, nil); err != nil || !reflect.DeepEqual(new, input) {
+			t.Fatal("layout inverse/tail mismatch", err)
+		}
 	}
 }

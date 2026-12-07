@@ -39,15 +39,15 @@ type StreamingTransformPlan struct {
 // sink queues need their own lifetime inventory within the host cap. Actual
 // backend allocations must reconcile with a complete plan before execution.
 type StreamingEncodingPlan struct {
-	Backend                                                 string
-	Workers                                                 int
-	FieldDegree                                             int
-	ExtensionBytes, PrefixElements, TileBytes               uint64
-	HostBufferBytes, CPUVectorScratchBytes, PinnedHostBytes uint64
-	DeviceBufferBytes, DeviceReserve                        uint64
-	WorkspaceFileBytes, TotalWorkspaceBytes                 uint64
-	ArtifactPayloadBytes, MessagePackedBytes, OutputBytes   uint64
-	Transforms                                              [5]StreamingTransformPlan
+	Backend                                                                     string
+	Workers                                                                     int
+	FieldDegree                                                                 int
+	ExtensionBytes, PrefixElements, TileBytes                                   uint64
+	HostBufferBytes, CPUVectorScratchBytes, LayoutScratchBytes, PinnedHostBytes uint64
+	DeviceBufferBytes, DeviceReserve                                            uint64
+	WorkspaceFileBytes, TotalWorkspaceBytes                                     uint64
+	ArtifactPayloadBytes, MessagePackedBytes, OutputBytes                       uint64
+	Transforms                                                                  [5]StreamingTransformPlan
 }
 
 // PlanStreamingEncoding checks shape, tile sizes and explicit buffer caps without
@@ -81,7 +81,8 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 	p = StreamingEncodingPlan{Backend: o.Backend, Workers: o.Workers,
 		FieldDegree: h.Spec.FieldDegree, ExtensionBytes: width,
 		PrefixElements: prefix, TileBytes: tile,
-		HostBufferBytes:      4*tile + 2*65536,
+		HostBufferBytes:      4*tile + 2*65536 + 32*33*width,
+		LayoutScratchBytes:   32 * 33 * width,
 		WorkspaceFileBytes:   max(width, uint64(8)) * h.N,
 		ArtifactPayloadBytes: 4*(h.K+1) + width*h.N,
 		MessagePackedBytes:   (h.K*uint64(h.Spec.FieldDegree) + 7) / 8,
@@ -94,7 +95,7 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 		vectorLength := uint64(1) << uint(h.Spec.FieldDegree)
 		active := min(uint64(o.Workers), tile/width/vectorLength)
 		p.CPUVectorScratchBytes = active * vectorLength * 8
-		p.HostBufferBytes = max(p.HostBufferBytes, 3*tile+p.CPUVectorScratchBytes+2*65536)
+		p.HostBufferBytes = max(p.HostBufferBytes, 3*tile+p.CPUVectorScratchBytes+2*65536+p.LayoutScratchBytes)
 		if o.DeviceMemoryLimit != 0 || o.DeviceReserve != 0 {
 			return StreamingEncodingPlan{}, fmt.Errorf("CPU streaming plan has device options")
 		}

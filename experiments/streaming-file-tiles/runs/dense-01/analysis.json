@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "job_id": "90698",
+  "revision": "6311878a38231983fdeba409567790dd0b45e98e",
+  "source_files_verified": 995,
+  "controller_seconds": 78.26358715817332,
+  "measurements": [
+    {
+      "s": 16,
+      "backend": "cpu",
+      "total_seconds": [
+        0.464483137,
+        0.421034419
+      ],
+      "layout_operation_seconds": [
+        0.408558582,
+        0.397104033
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0"
+    },
+    {
+      "s": 16,
+      "backend": "cuda",
+      "total_seconds": [
+        0.117866513,
+        0.075220818
+      ],
+      "layout_operation_seconds": [
+        0.093583687,
+        0.05090509
+      ],
+      "output_sha256": "e4377978ab598ace6bcb2e27f19e10afef41a3ab234619553d9ac1db05c8fdf0"
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "total_seconds": [
+        2.347806741,
+        2.138759236
+      ],
+      "layout_operation_seconds": [
+        1.961114835,
+        1.979216246
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171"
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "total_seconds": [
+        0.470046827,
+        0.443546783
+      ],
+      "layout_operation_seconds": [
+        0.321470585,
+        0.294546938
+      ],
+      "output_sha256": "398193be359ce72e39cbfa3637953b2bd5b5afd3babd691b3062e5ddd6724171"
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 616730624,
+  "maximum_retained_owned_GPU_bytes": 137435916,
+  "retained_payload_bytes": 377487360,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7682618368 11848632320  40% /hpc/home\n",
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu.pprof": "0b1cde0419ead75559afb2ddfe314aea38bb5291daf32cad9038ce3ab59f3abc",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dense-tiles.json": "923ad90a0e7fff5d8d3677cff5c6e714f03716d93ffdead599012e9ed96e9ca0",
+    "filesystem.log": "23c79a0b065578ee705e894b48415a78f5628dbb3743fbf3a06ffcedba0738f5",
+    "profile.log": "5f0c15b38966077777441dc57af5f2c3528b31cde66b32b1ef9aa892634449f2",
+    "progress.jsonl": "70d87ec7341c988982157a3b20d50c34b302c5d60b7edbad64aa8dc55c090355",
+    "results.json": "6acabe1e5f18d2a02ba132eff5d933c03f354baea4e49d98b23177e85c1e2d25",
+    "tiles.log": "c7fe0e4a4d4531808811aefb1a1ee9f0206d1cb3dd83c5e7bfab37de8faeee69"
+  },
+  "scope": "Two reversed-order samples/backend for dense32-row tiles, complete read/decode/layout/CPU-or-CUDA/pack/write/fsync. Warm NFS, initial allocation effects, separate setup/hash costs; not full FFT/client/SSD or consumer GPU baseline. CPU samples keep the initialized GPU object alive; device ownership field is retained process state, not CPU requirement."
+}
