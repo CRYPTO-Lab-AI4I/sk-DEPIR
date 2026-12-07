@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	cuda "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda"
+	"io"
 	"math/bits"
 	"os"
 	"path/filepath"
@@ -13,7 +14,7 @@ import (
 	"time"
 )
 
-func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[string]any {
+func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, packedInput ...bool) map[string]any {
 	t.Helper()
 	label := fmt.Sprintf("s%d-coefficients", s)
 	setup := time.Now()
@@ -46,11 +47,19 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[stri
 	defer code.Close()
 	verificationSeconds := time.Since(verifyStart).Seconds()
 	h := code.header
-	source, err := os.Open(messagePath)
+	usePacked := len(packedInput) > 0 && packedInput[0]
+	inputPath := messagePath
+	if usePacked {
+		inputPath = filepath.Join(directory, "message-packed.bin")
+		writePackedMessageFixture(t, inputPath, message, s)
+	}
+	messageFile, err := os.Open(inputPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer source.Close()
+	defer messageFile.Close()
+	var source io.ReaderAt = messageFile
+	var packed *packedMessageReader
 	l := uint64(1) << uint(bits.Len64(2*h.K-2))
 	prefix, err := newFileFFTPlan(fileFFTOptions{Elements: l, Width: 4, TileBytes: 1024, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
@@ -59,6 +68,13 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[stri
 	full, err := newFileFFTPlan(fileFFTOptions{Elements: h.N, Width: 4, TileBytes: 2048, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if usePacked {
+		packed, err = newPackedMessageReader(messageFile, h.K, s, prefix.TileWords, 1<<20)
+		if err != nil {
+			t.Fatal(err)
+		}
+		source = packed
 	}
 	pre, preProduct, closePre := coefficientCPUBackend[uint32](t, h, prefix)
 	defer closePre()
@@ -117,6 +133,10 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[stri
 			first.Close()
 			t.Fatal(e)
 		}
+		inputReadCalls, inputReadBytes := uint64(0), uint64(0)
+		if packed != nil {
+			inputReadCalls, inputReadBytes = packed.ReadCalls, packed.ReadBytes
+		}
 		start, last := time.Now(), time.Now()
 		phase := label + "-" + name
 		streamTileEvent(phase, "started", 0, h.N, "coefficients", nil)
@@ -150,7 +170,11 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[stri
 				t.Fatal("aggregate owned GPU cap")
 			}
 		}
-		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftBytes + d2h, "gpu_tile_calls": fftCalls + productCalls, "owned_device_bytes": owned, "output_sha256": hash, "oracle_matches": true})
+		physicalCalls, physicalBytes := uint64(0), uint64(0)
+		if packed != nil {
+			physicalCalls, physicalBytes = packed.ReadCalls-inputReadCalls, packed.ReadBytes-inputReadBytes
+		}
+		samples = append(samples, map[string]any{"packed_input_read_calls": physicalCalls, "packed_input_read_bytes": physicalBytes, "backend": name, "total_seconds": seconds, "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftBytes + d2h, "gpu_tile_calls": fftCalls + productCalls, "owned_device_bytes": owned, "output_sha256": hash, "oracle_matches": true})
 		first.Close()
 		second.Close()
 		streamTileEvent(phase, "verified", h.N, h.N, "coefficients", map[string]any{"total_seconds": seconds})
@@ -160,7 +184,11 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string) map[stri
 	if err = os.WriteFile(filepath.Join(directory, "G.bin"), generator, 0600); err != nil {
 		t.Fatal(err)
 	}
-	return map[string]any{"s": s, "t": 4, "k": h.K, "n": h.N, "prefix_elements": l, "code_bytes": h.Bytes, "code_sha256": codeDigest(raw), "code_verification_seconds": verificationSeconds, "fixture_seconds": fixtureSeconds, "samples": samples}
+	inputBytes, staging := uint64(len(message)), uint64(0)
+	if packed != nil {
+		inputBytes, staging = packed.packedBytes, uint64(len(packed.scratch))
+	}
+	return map[string]any{"packed_input": usePacked, "input_bytes": inputBytes, "input_staging_bytes": staging, "s": s, "t": 4, "k": h.K, "n": h.N, "prefix_elements": l, "code_bytes": h.Bytes, "code_sha256": codeDigest(raw), "code_verification_seconds": verificationSeconds, "fixture_seconds": fixtureSeconds, "samples": samples}
 }
 func TestStreamingVerifiedCoefficientsIntegration(t *testing.T) {
 	out, cache := os.Getenv("PIR_STREAM_COEFFICIENTS_OUT"), os.Getenv("PIR_STREAM_COEFFICIENTS_CACHE")

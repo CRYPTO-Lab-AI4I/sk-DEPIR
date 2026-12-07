@@ -53,11 +53,11 @@ func runPackedOutputSample(t *testing.T, h ScalingCodeHeader, options fileOutput
 	return map[string]any{"mode": options.Mode, "total_seconds": seconds, "tag_seconds": stats.Tag.Seconds(), "native_tag_seconds": stats.NativeTags.Seconds(), "partition_seconds": stats.Partition.Seconds(), "pack_seconds": stats.Pack.Seconds(), "sync_seconds": syncSeconds, "host_payload_bytes": p.HostPayloadBytes, "partition_passes": p.Passes, "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "packed_bytes": stats.PackedBytes, "output_sha256": hash, "oracle_matches": true}
 }
 
-func measurePackedGenuine(t *testing.T, s int, cache string) map[string]any {
+func measurePackedGenuine(t *testing.T, s int, cache string, packedInput ...bool) map[string]any {
 	t.Helper()
 	// Reuse the full genuine coefficient worker, source verification, CPU/hybrid
 	// backend setup and counters rather than duplicating their orchestration.
-	row := measureVerifiedFileCoefficients(t, s, cache)
+	row := measureVerifiedFileCoefficients(t, s, cache, packedInput...)
 	saveCanonicalEvidence(t, fmt.Sprintf("genuine-s%d-coefficients.json", s), row)
 	directory := filepath.Join(cache, fmt.Sprintf("s%d", s))
 	raw, err := os.ReadFile(filepath.Join(directory, "online.bin"))
@@ -210,5 +210,19 @@ func saveCanonicalEvidence(t *testing.T, name string, data any) {
 	}
 	if err = os.WriteFile(filepath.Join(os.Getenv("PIR_STREAM_OUTPUT_OUT"), name), append(raw, '\n'), 0600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// Same genuine coefficient and canonical-output orchestration with a packed
+// source adapter; no second encoder or expanded production input file.
+func TestStreamingPackedInputIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_OUTPUT_OUT"), os.Getenv("PIR_STREAM_OUTPUT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit packed-message CPU/hybrid integration")
+	}
+	var cases []map[string]any
+	for _, s := range []int{4, 6} {
+		cases = append(cases, measurePackedGenuine(t, s, cache, true))
+		saveCanonicalEvidence(t, "cases.json", cases)
 	}
 }

@@ -121,6 +121,30 @@ func TestStreamingFileCoefficientsCPU(t *testing.T) {
 		if _, err = checkFileFFTSaved(aPath, fileFFTWordBytes(want, 4)); err != nil {
 			t.Fatal(err)
 		}
+
+		packedPath := filepath.Join(directory, "message-packed")
+		packedBytes := writePackedMessageFixture(t, packedPath, message, s)
+		packedFile, e := os.Open(packedPath)
+		if e != nil {
+			t.Fatal(e)
+		}
+		packed, e := newPackedMessageReader(packedFile, header.K, s, prefix.TileWords, 4096)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = fileCyclicCoefficients(code, prefix, full, a, b, packed, pre, all, preProduct, allProduct, nil); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = checkFileFFTSaved(aPath, fileFFTWordBytes(want, 4)); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = fileCyclicCoefficients(code, prefix, full, packedFile, b, packed, pre, all, preProduct, allProduct, nil); e == nil {
+			t.Fatal("packed source work alias")
+		}
+		if actual, e := os.ReadFile(packedPath); e != nil || !bytes.Equal(actual, packedBytes) {
+			t.Fatal("aliased packed input changed", e)
+		}
+		packedFile.Close()
 		if _, err = fileCyclicCoefficients(code, prefix, full, code.file, b, bytes.NewReader(message), pre, all, preProduct, allProduct, nil); err == nil {
 			t.Fatal("mutable code alias")
 		}

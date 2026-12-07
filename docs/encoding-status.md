@@ -209,9 +209,9 @@ I/O/transfer/guard checks pass. HPC1H200/4 cores/16 GiB requested RAM; worker RS
 139.070 MiB, max aggregate owned device0.077 MiB, controller64.081 s. CPU/hybrid
 coefficient times:s4,t4 0.0352/0.0699 s; s6,t4 0.8180/0.9332 s. Fixed-order profiled
 warm NFS diagnostics, no large/default speedup claim. Wide whole-code pipeline unvalidated.
-Streamed inputs currently use uint32 base slots. The local verified reader and
+The internal prefix boundary uses uint32 base slots; the explicit packed source adapter is described below. The local verified reader and
 coefficient composition passed genuine small CPU/hybrid checks; wide whole-code
-validation remains unmeasured. Packed input/remote cache remain unfinished; the canonical packed sink
+validation remains unmeasured. Packed source integration/remote cache remain unfinished; the canonical packed sink
 passed genuine small CPU/hybrid validation91135 below. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
 
@@ -2063,15 +2063,41 @@ are unchanged;477.699 MiB each-way GPU payload at s18 remains. Profiled fixed-or
 warm NFS timings are mixed; optional coalescing does not become default. No large
 runtime/laptop/SSD/full-s18 ETA follows from the byte reduction.
 
-Next [bounded tile/transpose/fusion comparison](../experiments/streaming-tile-schedule/report.md)
-uses existing parameters to amortize calls and reduce intermediate Taylor traffic
-before any new GPU representation. Storage payloads128 KiB→1 MiB→4 MiB(s16),
-256 KiB→2 MiB→8 MiB(s18); device parallel-vector tiles64 KiB→512 KiB→2 MiB(s16),
-128 KiB→1 MiB→4 MiB(s18), with field tables/metadata/context/native scratch extra.
-More local fusion changes the CPU/GPU work split; complete runtime/setup and
-measured aggregate device/RSS evidence remain pending. Existing validation budget
-unchanged. Full streaming-mode tables remain unrun.
+[Verified bounded tile/transpose/fusion comparison91183](../experiments/streaming-tile-schedule/report.md#verified-result91183)
+passed all CPU/hybrid oracles,1068 source inputs/288 MiB files/profile/guards on
+2^20-point s16/s18 subdomains. HPC1H200/4 CPU cores/16 GiB requested RAM;
+215.543 MiB sampled worker RSS,92.335 seconds controller. Joint settings, profiled
+fixed-order warm shared NFS diagnostics; no isolated-knob or laptop/SSD baseline.
 
-Tile/fusion schedule comparison **91183 submitted**, source56bab2e;
-[receipt](../experiments/streaming-tile-schedule/submission-schedule-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+| Field / schedule | CPU forward / inverse runtime | Hybrid forward / inverse runtime | Planned host storage payload | Aggregate owned device memory |
+|---|---|---|---|---|
+| s16 reference |1.27313 /0.95321 seconds |1.00401 /0.65385 seconds |128 KiB |0.847 MiB |
+| s16 medium |1.07471 /0.79440 seconds |0.48495 /0.25736 seconds |1 MiB |1.285 MiB |
+| s16 larger |0.83338 /0.56986 seconds |0.43362 /0.18983 seconds |4 MiB |2.785 MiB |
+| s18 reference |1.62883 /1.08541 seconds |1.30049 /0.77504 seconds |256 KiB |3.194 MiB |
+| s18 medium |1.29304 /0.86543 seconds |0.88340 /0.33344 seconds |2 MiB |4.069 MiB |
+| s18 larger |1.36611 /0.64518 seconds |0.97176 /0.24622 seconds |8 MiB |7.069 MiB |
+
+Tile words8192/65536/262144, transpose edge64/128/256, fused levels3/6/8; all
+packed source snapshots. CPU scratch/metadata/runtime/fixtures/OS cache are extra;
+GPU context/driver is extra. File calls read91311→20652→8743, write40639→16971→8272;
+hybrid calls7743→571→76. Wide reads361.973→223.984→131.992 MiB, writes
+81.973→63.984→51.992 MiB, GPU payload477.699→279.828→147.914 MiB each way.
+All hashes match. Medium/larger are explicit measured candidates; largest is not
+fastest on s18 forward. No universal default or full-s18 ETA is selected.
+
+### Bounded packed message input
+
+[Prepared source integration](../experiments/streaming-packed-input/report.md):
+internal local immutable s-bit message reader decodes bounded aligned uint32
+chunks for the same prefix schedule. Exact extent/padding/source identity and
+underlying workfile alias checks remain. No expanded production input file or K
+array, no arithmetic change. CPU tests pass including all s2..20 offsets and
+small genuine coefficients; genuine CPU/hybrid packed input→packed output
+integration remains pending. Prefix counters describe logical decoded reads;
+physical packed counters are separate. At64 MiB transform tiles extra persistent
+input staging≤32 MiB+1 byte(s16),17 MiB+1(s17),18 MiB+1(s18), plus existing buffers.
+Decode/metadata/locking/runtime penalty is unmeasured; selection is explicit,
+no public default change. Full client planner/runner/remote transport/restart and
+full-size s16–18 streaming runs remain unfinished. Existing validation budget
+unchanged; no full-s18/laptop/SSD runtime claim.

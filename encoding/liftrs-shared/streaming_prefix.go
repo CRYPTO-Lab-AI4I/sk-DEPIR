@@ -10,8 +10,8 @@ import (
 
 // filePrefixProduct computes H=(P*M) mod X^K in the first work file and promotes
 // it to a zero-padded full-domain coefficient array. Both P and message are
-// streamed base-field uint32 slots, NOT tightly packed records; transport adapters
-// and verified code provenance belong upstream. P[0] must be1. P's coefficientK
+// streamed base-field uint32 slots (a packedMessageReader can decode the message).
+// Transport adapters and verified code provenance belong upstream. P[0] must be1. P's coefficientK
 // does not affect H and is not read. No full-size host or third work file exists.
 // First file holds P and M in disjoint prefix regions; second is reusable scratch.
 // Existing files must be private/different regular stores. On failure retain them
@@ -52,12 +52,20 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 		return stats, fmt.Errorf("prefix work files/alias")
 	}
 	for _, source := range []io.ReaderAt{pSource, message} {
-		if file, ok := source.(*os.File); ok {
+		file, _ := source.(*os.File)
+		required := k * 4
+		if packed, ok := source.(*packedMessageReader); ok {
+			if packed == nil || packed.file == nil || packed.bits != s || packed.elements != k {
+				return stats, fmt.Errorf("packed message differs from code")
+			}
+			file, required = packed.file, packed.packedBytes
+		}
+		if file != nil {
 			info, e := file.Stat()
 			if e != nil {
 				return stats, e
 			}
-			if os.SameFile(a, info) || os.SameFile(b, info) || info.Size() < int64(k*4) {
+			if os.SameFile(a, info) || os.SameFile(b, info) || info.Size() < int64(required) {
 				return stats, fmt.Errorf("prefix source alias/truncation")
 			}
 		}

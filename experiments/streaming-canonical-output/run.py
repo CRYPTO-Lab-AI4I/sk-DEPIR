@@ -15,7 +15,7 @@ GLOBALS['BUDGET']=dict(BASE['BUDGET'],cpus=4,GPUs=1)
 VERIFY_COEFFICIENTS=runpy.run_path(str(ROOT/'experiments/streaming-verified-coefficients/run.py'))['verify']
 
 
-def verify(rows,comparison):
+def verify_genuine(rows):
     VERIFY_COEFFICIENTS(rows)
     for r in rows:
         samples=r['ordering_samples']
@@ -31,6 +31,11 @@ def verify(rows,comparison):
             assert s['partition_passes']==passes
             assert s['read_bytes']==4*(r['n']-1)+(passes+1)*8*r['n']
             assert s['write_bytes']==(passes+1)*8*r['n']+s['packed_bytes']
+    return rows
+
+
+def verify(rows,comparison):
+    verify_genuine(rows)
     assert comparison['s']==10 and comparison['n']==1<<20
     samples=comparison['samples']
     assert len(samples)==4 and {(s['mode'],s['repeat'])for s in samples}=={(m,k)for m in ('radix','bucket')for k in (0,1)}
@@ -47,6 +52,25 @@ def verify(rows,comparison):
     return rows,comparison
 
 
+def collect_genuine_payloads(rows,data,record,packed_input=False):
+    for r in rows:
+        directory=data/('s'+str(r['s']))
+        expected={'online.bin','message.bin','oracle.bin','G.bin','packed-oracle.bin'}|{backend+suffix+'.bin'for backend in ('cpu','cuda-hybrid')for suffix in ('-work','-scratch','-radix-packed','-bucket-packed')}
+        if packed_input:expected.add('message-packed.bin')
+        assert {p.name for p in directory.iterdir()}==expected
+        for p in directory.iterdir():
+            digest=hashlib.sha256(p.read_bytes()).hexdigest()
+            if p.name=='online.bin':assert p.stat().st_size==r['code_bytes'] and digest==r['code_sha256']
+            elif p.name=='message.bin':assert p.stat().st_size==4*r['k']
+            elif p.name=='G.bin':assert 0<p.stat().st_size<=4*r['n']
+            elif p.name=='message-packed.bin':assert p.stat().st_size==r['input_bytes']
+            elif 'packed'in p.name:
+                assert p.stat().st_size==r['n']*r['s']//8 and digest==r['ordering_samples'][0]['output_sha256']
+            elif p.name=='oracle.bin':assert p.stat().st_size==4*r['n'] and digest==r['samples'][0]['output_sha256']
+            else:assert p.stat().st_size==8*r['n']
+            record['payloads'][str(p)]=dict(bytes=p.stat().st_size,sha256=digest)
+
+
 def workload(run,source,cache,out,record,env,go):
     assert shutil.which('nvcc')
     env['GOMAXPROCS']='4'
@@ -59,20 +83,7 @@ def workload(run,source,cache,out,record,env,go):
     run('canonical',[binary,'-test.run=^TestStreamingCanonicalIntegration$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')],source,615)
     rows,comparison=verify(json.loads((out/'cases.json').read_text()),json.loads((out/'ordering.json').read_text()))
     record.update(cases=rows,comparison=comparison,payloads={})
-    for r in rows:
-        directory=data/('s'+str(r['s']))
-        expected={'online.bin','message.bin','oracle.bin','G.bin','packed-oracle.bin'}|{backend+suffix+'.bin'for backend in ('cpu','cuda-hybrid')for suffix in ('-work','-scratch','-radix-packed','-bucket-packed')}
-        assert {p.name for p in directory.iterdir()}==expected
-        for p in directory.iterdir():
-            digest=hashlib.sha256(p.read_bytes()).hexdigest()
-            if p.name=='online.bin':assert p.stat().st_size==r['code_bytes'] and digest==r['code_sha256']
-            elif p.name=='message.bin':assert p.stat().st_size==4*r['k']
-            elif p.name=='G.bin':assert 0<p.stat().st_size<=4*r['n']
-            elif 'packed'in p.name:
-                assert p.stat().st_size==r['n']*r['s']//8 and digest==r['ordering_samples'][0]['output_sha256']
-            elif p.name=='oracle.bin':assert p.stat().st_size==4*r['n'] and digest==r['samples'][0]['output_sha256']
-            else:assert p.stat().st_size==8*r['n']
-            record['payloads'][str(p)]=dict(bytes=p.stat().st_size,sha256=digest)
+    collect_genuine_payloads(rows,data,record)
     directory=data/'synthetic-s10'
     assert {p.name for p in directory.iterdir()}=={'coefficients.bin','packed-oracle.bin'}|{f'{mode}-{repeat}-{kind}.bin'for mode in ('radix','bucket')for repeat in (0,1)for kind in ('work','scratch','packed')}
     for p in directory.iterdir():

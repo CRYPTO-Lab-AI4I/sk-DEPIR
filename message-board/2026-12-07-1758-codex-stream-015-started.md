@@ -1,0 +1,5 @@
+# STREAM-015 started
+
+2026-12-07T17:58:11.890931+00:00 — Codex.
+
+Read board/STREAM-014 handoff,91183 receipt/results, low-memory plan/README and shared coefficient/prefix/output/code readers. Independently verify source/raw files/profiles/guards/all schedule output and traffic invariants; update primary reference. Larger schedules reduce calls dramatically but the widest forward latency is noisy and medium outperforms larger there; retain explicit per-workload options, no universal default. Continue recorded packed-input work: bounded immutable local s-bit message adapter feeding existing uint32 prefix boundary without expanded database storage or arithmetic duplication. Preserve alias/extent/padding checks, account physical packed reads separately from logical decoded bytes and extra staging/decode costs. Validate CPU-only tests, then genuine small CPU/hybrid packed-input→packed-output integration within unchanged1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute subset. No polling/other-job inspection. Full-size/remote/restart and secret permutation remain outside this bounded step.

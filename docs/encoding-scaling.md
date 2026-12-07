@@ -4872,6 +4872,49 @@ memory/setup/runtime scope, then optimize remaining compact transfers/batching i
 still needed. Compose packed inputs and complete client/transport/recovery next;
 full streaming s16–18 and reliable full-s18 runtime remain unmeasured.
 
-Tile/fusion schedule comparison **91183 submitted**, source56bab2e;
-[receipt](../experiments/streaming-tile-schedule/submission-schedule-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Tile/fusion schedule comparison **91183 verified**, source56bab2e;
+[verified report](../experiments/streaming-tile-schedule/report.md#verified-result91183).
+1068 pinned inputs/288 MiB raw files/profile/guards/all CPU-hybrid oracles pass.
+HPC1H200/4cores16 GiB requested;215.543 MiB worker RSS,92.335 seconds controller.
+File read calls91311→20652→8743, writes40639→16971→8272; GPU calls7743→571→76.
+s18 GPU payload477.699→279.828→147.914 MiB each way. Larger s18 CPU forward/
+inverse1.36611/0.64518 seconds, hybrid0.97176/0.24622 seconds, versus reference
+1.62883/1.08541 and1.30049/0.77504 seconds. Medium forward is faster than larger
+(CPU1.29304,hybrid0.88340 seconds); one profiled fixed-order warm NFS suite does
+not establish a universal default. Medium/larger remain explicit candidates;
+complete-client/laptop/SSD/full-s18 runtime is still unknown.
+
+### STREAM-006 bounded packed message input, then complete local client
+
+[Prepared integration](../experiments/streaming-packed-input/report.md): borrow an
+immutable regular file of exactly ceil(K*s/8) bytes, LSB-first base values and
+zero trailing padding. Decode only a configured chunk into the unchanged uint32
+prefix boundary; same P/spectrum data, coefficient/output schedule and CPU/CUDA
+arithmetic. Reader ownership/alignment/extent/identity checks and prefix underlying
+workfile alias checks must fail before source corruption. No expanded input file
+or K-sized production array. Tests cover s2..20 unaligned bit origins, truncation,
+padding/caps/mutation and genuine CPU coefficients against scalar convolution.
+
+Extra persistent input staging≤ceil(min(tileWords,K)*s/8)+1 bytes, about32/17/18 MiB
+at64 MiB transform tiles for s16/17/18, in addition to existing phase/native/runtime
+buffers. Saves input storage/reads4K→ceil(K*s/8) bytes, adds bit decode, locking,
+metadata checks and allocation; setup and complete runtime must be measured.
+Counter semantics remain explicit: prefix file stats include logical decoded4K
+reads; separate physical packed counters replace those bytes, not add to them.
+No default changes or claim that the final whole-client resource ledger includes
+this new persistent adapter already.
+
+Bounded next job reuses genuine s4/s6,t4 CPU/hybrid coefficient and both canonical
+output modes/oracles, saves each case and checks exact packed physical bytes/calls.
+Raw uint32 message/oracle files are retained **test fixtures outside sample clocks**.
+No synthetic ordering rerun needed. Same1H200/512 MiB/4core16 GiB/2 GiB-cache/
+4 GiB-scratch/30-minute validation subset; under256 KiB raw fixture retention.
+Remote download/upload and restart are not implemented by a local ReaderAt.
+
+After validation compose the reusable complete local client runner/API with explicit
+backend, tile/fusion/output/cap settings, an allocation-free full resource/disk/I/O
+inventory including input staging, and coherent commit/restart semantics. Then add
+remote adapters and increase scale under separate resource admission as needed.
+Optimize remaining transfer/batching bottlenecks from complete measurements rather
+than delaying this composition for further isolated microbenchmarks. Full streaming
+s16–18 and reliable full-s18 runtime remain unmeasured; permutation/masking deferred.

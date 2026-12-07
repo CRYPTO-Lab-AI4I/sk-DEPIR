@@ -1,6 +1,7 @@
 # Bounded tile and fused-Taylor schedules
 
-STREAM-014. Prepared comparison; no new CPU/GPU arithmetic or default changes.
+STREAM-014. **Verified91183: source, raw files, all outputs/counters and guards pass.**
+No new CPU/GPU arithmetic or default changes.
 [Runner](run.sbatch), [controller](run.py), [controller regression](test_controller.py),
 [shared file FFT](../../encoding/liftrs-shared/streaming_fft.go),
 [existing parameterized integration worker](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
@@ -97,3 +98,51 @@ controller regressions, combined vet/resource/syntax checks passed before
 submission. Device results/timings pending. Source and receipt are separate
 commits; register ignored notifier and yield without polling. Submission is not
 success or a default-selection decision.
+
+
+## Verified result91183
+
+[Receipt](submission-schedule-01.json), [review script](analyze.py),
+[analysis](runs/schedule-01/analysis.json), [results](runs/schedule-01/results.json),
+[samples](runs/schedule-01/cases.json), [profile](runs/schedule-01/cpu.pprof),
+[profile summary](runs/schedule-01/profile.log), [filesystem](runs/schedule-01/filesystem.log),
+[Slurm log](slurm-91183.log). Recheck with `python3 experiments/streaming-tile-schedule/analyze.py`.
+
+Source56bab2e,1068 source inputs,288 MiB retained raw files, CPU/hybrid forward/
+inverse full oracle bytes, strict file/GPU traffic changes, profiles and all
+commands/guards independently verify. HPC1H200/4 CPU cores/16 GiB requested RAM;
+worker RSS215.543 MiB, controller92.335 seconds. No larger allocation was needed.
+
+| Field / schedule | CPU forward / inverse | Hybrid forward / inverse | Planned host storage payload | Aggregate owned GPU memory |
+|---|---|---|---|---|
+| s16 reference |1.27313 /0.95321 seconds |1.00401 /0.65385 seconds |128 KiB |0.847 MiB |
+| s16 medium |1.07471 /0.79440 seconds |0.48495 /0.25736 seconds |1 MiB |1.285 MiB |
+| s16 larger |0.83338 /0.56986 seconds |0.43362 /0.18983 seconds |4 MiB |2.785 MiB |
+| s18 reference |1.62883 /1.08541 seconds |1.30049 /0.77504 seconds |256 KiB |3.194 MiB |
+| s18 medium |1.29304 /0.86543 seconds |0.88340 /0.33344 seconds |2 MiB |4.069 MiB |
+| s18 larger |1.36611 /0.64518 seconds |0.97176 /0.24622 seconds |8 MiB |7.069 MiB |
+
+Per transform, file read calls91311→20652→8743; writes40639→16971→8272; hybrid
+calls7743→571→76. At s18 logical reads361.973→223.984→131.992 MiB, writes
+81.973→63.984→51.992 MiB; GPU payload477.699→279.828→147.914 MiB **each way**.
+s16 byte traffic is half. Owned GPU figures include field tables/plans/two tiles,
+not context/driver memory. Host payload excludes native scratch/metadata/runtime/
+fixtures/cache; sampled worker RSS includes the fixture process as described.
+
+Larger settings greatly reduce calls and traffic and improve complete time
+relative to reference. The largest is **not universally fastest**: s18 medium
+beats larger forward for CPU/hybrid. Forward transpose/writeback is noisy
+(about0.47–0.56 seconds on wide cases), and wide larger forward Taylor also varies.
+One fixed-order profiled joint-knob suite cannot select a universal production
+schedule, isolate each optimization or establish laptop/full-s18 runtime.
+Keep tile/fusion/backend choices explicit, retain all three cases; medium/larger
+are measured candidates for subsequent complete-client work. No public defaults
+or CPU/GPU availability policy changed. Remaining high-window transfers can be
+optimized after complete pipeline composition rather than delaying usable I/O.
+
+Next [bounded packed message input](../streaming-packed-input/report.md): avoid an
+expanded raw input file, decode only admitted chunks into the existing prefix
+boundary, preserve source/alias/extent/padding checks, and compare genuine CPU/
+hybrid coefficients and canonical packed output with the same independent oracles.
+Then compose the complete local client resource/runner/recovery interfaces before
+remote transport and full-size admission.
