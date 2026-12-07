@@ -1,0 +1,16 @@
+{
+  "job_id": "91185",
+  "name": "packed-01",
+  "recorded_utc": "2026-12-07T18:05:50.089873+00:00",
+  "revision": "f75606470465a19df10a301f37e36a2b7142f4cf",
+  "command": "sbatch --parsable --output=experiments/streaming-packed-input/slurm-%j.log experiments/streaming-packed-input/run.sbatch packed-01 --revision f756064",
+  "results": "experiments/streaming-packed-input/runs/packed-01",
+  "log": "experiments/streaming-packed-input/slurm-91185.log",
+  "cache": ".cache/liftrs/streaming-packed-input/packed-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap during coefficient stages/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Genuine s4/s6 t4 verified local code and packed-message input through shared CPU/hybrid coefficients and both canonical s-bit output modes; independent scalar codeword/bit-address oracle. No synthetic ordering rerun. Raw message/oracle are retained test fixtures only; not full encoding/remote/restart/default or laptop/SSD baseline.",
+  "buffers": "Added packed input staging16/193 bytes for s4/s6; input15/442 bytes; under256 KiB raw fixture retention plus binary/plugin. Future64MiB transform tiles add32/17/18MiB+1 staging at s16/17/18, not allocated here. Other phase/native/runtime/context memory additional.",
+  "source_preflight_inputs": 1074,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

@@ -4918,3 +4918,7 @@ remote adapters and increase scale under separate resource admission as needed.
 Optimize remaining transfer/batching bottlenecks from complete measurements rather
 than delaying this composition for further isolated microbenchmarks. Full streaming
 s16–18 and reliable full-s18 runtime remain unmeasured; permutation/masking deferred.
+
+Genuine packed-input integration **91185 submitted**, sourcef756064;
+[receipt](../experiments/streaming-packed-input/submission-packed-01.json).
+Existing limits unchanged, results pending, no polling or default change.

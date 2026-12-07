@@ -106,3 +106,16 @@ files/profile/guards, update primary reference. Then compose a reusable complete
 local client runner with explicit backend/tile/fusion/output/cap settings, dry-run
 resource inventory and commit/restart semantics, before remote adapters and larger
 scaling. New source support does not establish full-size s16–18 encoding or runtime.
+
+
+## Submission91185
+
+[Immutable receipt](submission-packed-01.json) pinsf756064;1074 committed inputs
+passed source preflight. Fresh results `runs/packed-01/`, [Slurm log](slurm-91185.log),
+raw files `.cache/liftrs/streaming-packed-input/packed-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary/all-width/source checks, genuine CPU coefficients/alias preservation,
+combined-tag streaming compile/tests, combined vet/controller/resource/syntax
+checks passed before submission. Actual CPU/hybrid integration timings/results
+pending. Source and receipt are separate commits; register ignored notifier and
+yield without polling. Submission is not success or full-client acceptance.

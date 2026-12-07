@@ -2101,3 +2101,7 @@ Decode/metadata/locking/runtime penalty is unmeasured; selection is explicit,
 no public default change. Full client planner/runner/remote transport/restart and
 full-size s16–18 streaming runs remain unfinished. Existing validation budget
 unchanged; no full-s18/laptop/SSD runtime claim.
+
+Genuine packed-input integration **91185 submitted**, sourcef756064;
+[receipt](../experiments/streaming-packed-input/submission-packed-01.json).
+Existing limits unchanged, results pending, no polling or default change.
