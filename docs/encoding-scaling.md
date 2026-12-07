@@ -5086,3 +5086,7 @@ scaling/speedup claim. After evidence review update reference, select next retai
 larger fixture and profile complete invocation/runtime bottlenecks before resource
 increase. Remote adapters, optional numerical checkpoint trade-offs and full-size
 s16–18 streaming remain unfinished; protocol/permutation/masking/TRL goals unchanged.
+
+Retained genuine s8 CLI CPU/CUDA comparison **91430 submitted**, sourceddbaf387;
+[receipt](../experiments/streaming-client-cli/submission-cli-01.json).
+Existing limits unchanged, results pending, no polling or default change.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 19:33 | STREAM-019 | Handoff | [91430 CLI and retained genuine s8 encoding submitted](2026-12-07-1933-codex-stream-019-handoff.md) |
 | 2026-12-07 19:31 | STREAM-019 | Prepared | [91327 verified; CLI and retained s8 comparison ready](2026-12-07-1931-codex-stream-019-prepared.md) |
 | 2026-12-07 19:18 | STREAM-019 | Started | [Verify91327 and add CLI with retained s8 scaling fixture](2026-12-07-1918-codex-stream-019-started.md) |
 | 2026-12-07 19:09 | STREAM-018 | Handoff | [91327 public client/native-and-ordinary recovery submitted](2026-12-07-1909-codex-stream-018-handoff.md) |

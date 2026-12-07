@@ -1,0 +1,23 @@
+{
+  "job_id": "91430",
+  "name": "cli-01",
+  "recorded_utc": "2026-12-07T19:33:24.824812+00:00",
+  "revision": "ddbaf38746b736024cba82f7434bebf2f62b2850",
+  "command": "sbatch --parsable --output=experiments/streaming-client-cli/slurm-%j.log experiments/streaming-client-cli/run.sbatch cli-01 --revision ddbaf387",
+  "results": "experiments/streaming-client-cli/runs/cli-01",
+  "log": "experiments/streaming-client-cli/slurm-91430.log",
+  "cache": ".cache/liftrs/streaming-client-cli/cli-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Public CLI on retained verified genuine s8/t5,N65536,K7381 code/support, independent Go orbit/prefix/array-FFT/canonical/bit oracle; CPU/CUDA fresh, plain header-only dry and ordinary CLI recovery. No preprocessing rerun. Curve/input/tiling differ from s6; no isolated scaling ratio/full s18 or laptop/SSD baseline.",
+  "buffers": "4 workers,64 KiB tiles/128 transpose edge/6 fused levels, bucket8/64 KiB tag/chunks/4 KiB per bucket;32 MiB principal host cap/8 MiB metadata reserve, GPU512 MiB/64 MiB reserve. Under4 MiB raw retention plus plugin/two CLI binaries/fixture binary, old caches preserved. Profiles and bounded logs retained; runtime/cache/context extra.",
+  "source_preflight_inputs": 1112,
+  "preprocessing": {
+    "code": ".cache/liftrs/distributed-command/command-01/cold/s8-code.bin",
+    "code_sha256": "703fc47eb7cb3d085334b8c3cf48abb0bfbf700ca031aea087dcc4b293b78526",
+    "support": ".cache/liftrs/distributed-command/command-01/cold/s8-support.bin",
+    "support_sha256": "4649f219d7fc33861e425fc33e399a780fe12ddb09a11c92144c242410277d32",
+    "provenance": "experiments/distributed-command/runs/command-01/results.json"
+  },
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

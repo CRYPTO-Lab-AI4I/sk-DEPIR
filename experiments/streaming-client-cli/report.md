@@ -80,3 +80,15 @@ CLI reports/commit/input/revision bindings/profiles/guards/all files; update pri
 reference. Then increase representative complete size from retained verified data,
 profiling invocation costs and remaining runtime bottlenecks before larger budget
 admission. Remote adapters, numerical checkpoints and full s16–18 clients unrun.
+
+
+## Submission91430
+
+[Immutable receipt](submission-cli-01.json) pinsddbaf387;1112 committed inputs and
+both retained preprocessing hashes passed preflight. Fresh results `runs/cli-01/`,
+[Slurm log](slurm-91430.log), raw files `.cache/liftrs/streaming-client-cli/cli-01/data/`.
+Same one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset. Ordinary/
+combined CLI+streaming tests, strict/dry-no-write/path/resource/wrapper regressions,
+combined vet/syntax checks passed before submission. Actual Go reference/CLI CPU/
+CUDA/recovery timings/results pending. Source and receipt are separate commits;
+register ignored notifier and yield without polling. Submission is not success.

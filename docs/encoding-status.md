@@ -2192,3 +2192,7 @@ array-FFT/canonical/bit oracle, CPU/CUDA fresh and ordinary CLI recovery.64 KiB 
 6 fused levels/128 transpose edge and explicit bucket mode differ from earlier s6
 conditions, so timings cannot establish an isolated scaling ratio. Same existing
 validation budget; full-size/numerical restart/remote transport remain unfinished.
+
+Retained genuine s8 CLI CPU/CUDA comparison **91430 submitted**, sourceddbaf387;
+[receipt](../experiments/streaming-client-cli/submission-cli-01.json).
+Existing limits unchanged, results pending, no polling or default change.
