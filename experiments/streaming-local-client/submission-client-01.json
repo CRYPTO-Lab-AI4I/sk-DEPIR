@@ -1,0 +1,16 @@
+{
+  "job_id": "91225",
+  "name": "client-01",
+  "recorded_utc": "2026-12-07T18:18:49.586193+00:00",
+  "revision": "a4c598bda8adf970f974c05165b42235966e9829",
+  "command": "sbatch --parsable --output=experiments/streaming-local-client/slurm-%j.log experiments/streaming-local-client/run.sbatch client-01 --revision a4c598bd",
+  "results": "experiments/streaming-local-client/runs/client-01",
+  "log": "experiments/streaming-local-client/slurm-91225.log",
+  "cache": ".cache/liftrs/streaming-local-client/client-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap during coefficient stages/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Genuine s4/s6 t4 complete borrowed-file packed input\u2192coefficients\u2192bucket canonical packed output, CPU and explicit hybrid, no fixture reset; independent scalar/coordinate/bit oracle and combined resource/disk inventory. Not managed path publication/restart/public API/full s18 or laptop/SSD baseline.",
+  "buffers": "Combined payload includes packed input, both backend vector scratch buffers, max phase storage/ordering/verification payload and8 MiB host metadata reserve. Hybrid both device owners/two tiles each plus64 MiB reserve, actual owned checked against plan. Host reserve is estimated; runtime/heap/OS cache/context extra. Under256 KiB raw test fixtures plus binary/plugin.",
+  "source_preflight_inputs": 1081,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

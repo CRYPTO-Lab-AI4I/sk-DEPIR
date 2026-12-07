@@ -2121,3 +2121,7 @@ Success requires final source identity, exact sink extent and fsync; borrowed
 files are not atomic path publication or restart checkpoints. Managed path
 commit/restart/public API and remote adapters follow next. Existing validation
 budget unchanged; full streaming s16–18 table cells remain unrun.
+
+Complete local-file integration **91225 submitted**, sourcea4c598bd;
+[receipt](../experiments/streaming-local-client/submission-client-01.json).
+Existing limits unchanged, results pending, no polling or default change.

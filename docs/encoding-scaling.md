@@ -4954,3 +4954,7 @@ option-bound managed paths/commit/recovery and public runner/API, then remote
 adapters and larger representative complete runs under resource admission. Keep
 remaining performance work tied to the complete schedule. Full low-memory s16–18,
 full-s18 runtime and secret permutation/masking remain unfinished.
+
+Complete local-file integration **91225 submitted**, sourcea4c598bd;
+[receipt](../experiments/streaming-local-client/submission-client-01.json).
+Existing limits unchanged, results pending, no polling or default change.

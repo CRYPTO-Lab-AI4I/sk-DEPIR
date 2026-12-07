@@ -108,3 +108,16 @@ After source/receipt/raw/oracle/profile/counter/guard review, update primary
 reference, then add managed path publication, input/code/option binding and
 restart/public API. Larger representative complete runs and runtime modeling
 follow within explicit admission. Full low-memory s16–18 encoding remains unrun.
+
+
+## Submission91225
+
+[Immutable receipt](submission-client-01.json) pinsa4c598bd;1081 committed inputs
+passed source preflight. Fresh results `runs/client-01/`, [Slurm log](slurm-91225.log),
+raw files `.cache/liftrs/streaming-local-client/client-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary/combined-tag streaming tests, allocation-free s16–18 combined admission,
+genuine CPU whole-output/error tests, combined vet/controller/resource/syntax
+checks passed before submission. Actual CPU/hybrid integration timings/results
+pending. Source and receipt are separate commits; register ignored notifier and
+yield without polling. Submission is not success, a public client or restart proof.
