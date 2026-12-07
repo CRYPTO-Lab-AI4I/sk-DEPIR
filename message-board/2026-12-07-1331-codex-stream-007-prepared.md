@@ -1,0 +1,13 @@
+# STREAM-007 prepared
+
+2026-12-07T13:31:22.346919+00:00 — Codex.
+
+90705 independently verified: receipt/source1003 inputs,360 MiB retained files, command exits/guards, samples/inverse/profile all reconcile. [Report](../experiments/streaming-taylor-blocks/report.md#verified-result90705): s18 four local stages0.646–0.706→0.141–0.213 s complete file time, same128 MiB explicit payloads;3.04–5.01× paired component improvement. Fused native work15.83–16.05 ms,158.867 MiB sampled worker RSS,37.727 s controller. Warm profiled HPC NFS, not a full encoder/laptop estimate.
+
+Implemented shared bounded `newFileTransposePlan` / `transposeWordFile`, ordinary Go with no CUDA/C++ dependency. Allocation-free plan checks shape,4/8-byte slot width, signed64-bit extents, two-tile RAM and exact logical calls/bytes. Executor preserves slot bytes, checks real-file aliases/truncation before writes, handles short/error/full-EOF reads and returns partial-output errors. No field arithmetic/checking or publication is implicit. This is common storage for CPU/optional GPU schedules, not a new encoding path.
+
+[Prepared comparison](../experiments/streaming-file-transpose/report.md):2048x4096 slots,256x256 (old65536-word capacity) versus2048x2048 tiles, two reversed repeats/width, complete read/layout/write/fsync. At8-byte width the explicit workspace trade-off is1→64 MiB for65536→8192 logical calls; same64 MiB read +64 MiB write, no extra pass/file/transfer. Runtime unmeasured; no default adopted. Request4 CPU cores (subset of admitted16),one active I/O worker,16 GiB RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,20-minute controller/30-minute scheduler,zero GPUs. Retained payload480 MiB.
+
+Verification: independent coordinate/inverse/odd-tail/error/alias/truncation/overflow/>4 GiB offset tests and small same-worker file preflight passed. Latest targeted ordinary layout/planner/rank tests0.040 s; go vet ordinary shared package passed. Controller namespace/cap/byte/call/hash/coverage rejection tests, shell/Python syntax and diff whitespace passed. Large component execution awaits scheduled allocation.
+
+Changed paths: new shared streaming_transpose runtime/tests/file fixture; new streaming-file-transpose experiment; Taylor analyzer/report/90705 evidence; README, shared README, scaling plan/reference, experiment index and board. README updated to link verified Taylor result and next transpose measurement; reference update date now2026-12-07 and full-client/component status distinguished. No full-streaming table cell is marked passed; higher Taylor levels, integrated FFT and canonical packed sink remain. No scheduler polling.

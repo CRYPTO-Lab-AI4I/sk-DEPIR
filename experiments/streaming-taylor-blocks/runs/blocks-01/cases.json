@@ -1,0 +1,128 @@
+[
+  {
+    "host_payload_bytes": 16777216,
+    "input_sha256": "995fcda233c9cce6684e57cc8e05f8c72fe9e5b923c9ea7e9a2e7b1b699def19",
+    "levels": 4,
+    "s": 16,
+    "samples": [
+      {
+        "backend_call_seconds": 0.006763335,
+        "inverse_matches": true,
+        "logical_read_bytes": 33554432,
+        "logical_write_bytes": 33554432,
+        "mode": "per-level",
+        "output_sha256": "79c6612c4f72263313be741f860bbefca274015024daf6dd3336ef965779774a",
+        "pack_write_sync_seconds": 0.052853644,
+        "passes": 4,
+        "read_decode_seconds": 0.041636098,
+        "repeat": 0,
+        "total_seconds": 0.1015391
+      },
+      {
+        "backend_call_seconds": 0.003506617,
+        "inverse_matches": true,
+        "logical_read_bytes": 8388608,
+        "logical_write_bytes": 8388608,
+        "mode": "fused",
+        "output_sha256": "79c6612c4f72263313be741f860bbefca274015024daf6dd3336ef965779774a",
+        "pack_write_sync_seconds": 0.013076266,
+        "passes": 1,
+        "read_decode_seconds": 0.004875813,
+        "repeat": 0,
+        "total_seconds": 0.021495231
+      },
+      {
+        "backend_call_seconds": 0.003386889,
+        "inverse_matches": true,
+        "logical_read_bytes": 8388608,
+        "logical_write_bytes": 8388608,
+        "mode": "fused",
+        "output_sha256": "79c6612c4f72263313be741f860bbefca274015024daf6dd3336ef965779774a",
+        "pack_write_sync_seconds": 0.014607308,
+        "passes": 1,
+        "read_decode_seconds": 0.004846743,
+        "repeat": 1,
+        "total_seconds": 0.022877536
+      },
+      {
+        "backend_call_seconds": 0.006037062,
+        "inverse_matches": true,
+        "logical_read_bytes": 33554432,
+        "logical_write_bytes": 33554432,
+        "mode": "per-level",
+        "output_sha256": "79c6612c4f72263313be741f860bbefca274015024daf6dd3336ef965779774a",
+        "pack_write_sync_seconds": 0.050956109,
+        "passes": 4,
+        "read_decode_seconds": 0.016341735,
+        "repeat": 1,
+        "total_seconds": 0.073459501
+      }
+    ],
+    "tile_bytes": 8388608,
+    "words": 2097152,
+    "workers": 8
+  },
+  {
+    "host_payload_bytes": 134217728,
+    "input_sha256": "c37a60aa08ce21dd066f6b499226ea314e34cda928c09c6fa986e890234c2b98",
+    "levels": 4,
+    "s": 18,
+    "samples": [
+      {
+        "backend_call_seconds": 0.040926938,
+        "inverse_matches": true,
+        "logical_read_bytes": 268435456,
+        "logical_write_bytes": 268435456,
+        "mode": "per-level",
+        "output_sha256": "7a9c52b23474e40a01449850f5cfd732c2d87da8b6d2acf9a842094878abf00e",
+        "pack_write_sync_seconds": 0.347149197,
+        "passes": 4,
+        "read_decode_seconds": 0.317606324,
+        "repeat": 0,
+        "total_seconds": 0.705956073
+      },
+      {
+        "backend_call_seconds": 0.01605347,
+        "inverse_matches": true,
+        "logical_read_bytes": 67108864,
+        "logical_write_bytes": 67108864,
+        "mode": "fused",
+        "output_sha256": "7a9c52b23474e40a01449850f5cfd732c2d87da8b6d2acf9a842094878abf00e",
+        "pack_write_sync_seconds": 0.088309641,
+        "passes": 1,
+        "read_decode_seconds": 0.036492954,
+        "repeat": 0,
+        "total_seconds": 0.140960201
+      },
+      {
+        "backend_call_seconds": 0.015826531,
+        "inverse_matches": true,
+        "logical_read_bytes": 67108864,
+        "logical_write_bytes": 67108864,
+        "mode": "fused",
+        "output_sha256": "7a9c52b23474e40a01449850f5cfd732c2d87da8b6d2acf9a842094878abf00e",
+        "pack_write_sync_seconds": 0.160209065,
+        "passes": 1,
+        "read_decode_seconds": 0.03649398,
+        "repeat": 1,
+        "total_seconds": 0.212607332
+      },
+      {
+        "backend_call_seconds": 0.039388728,
+        "inverse_matches": true,
+        "logical_read_bytes": 268435456,
+        "logical_write_bytes": 268435456,
+        "mode": "per-level",
+        "output_sha256": "7a9c52b23474e40a01449850f5cfd732c2d87da8b6d2acf9a842094878abf00e",
+        "pack_write_sync_seconds": 0.485216544,
+        "passes": 4,
+        "read_decode_seconds": 0.120894015,
+        "repeat": 1,
+        "total_seconds": 0.645784365
+      }
+    ],
+    "tile_bytes": 67108864,
+    "words": 8388608,
+    "workers": 8
+  }
+]

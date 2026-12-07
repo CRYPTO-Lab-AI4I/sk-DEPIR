@@ -4596,7 +4596,36 @@ The CPU-only experiment stays within16 allocated cores/8 active workers,
 30-minute scheduler; no resource increase or GPU allocation is required.
 
 
-Complete-block Taylor component **90705 submitted**, source1c95aef;
+Complete-block Taylor component **90705 passed** (review below), source1c95aef;
 [receipt](../experiments/streaming-taylor-blocks/submission-blocks-01.json).
 CPU-only existing16core/16 GiB-host/30-minute envelope,8 active native workers.
-Results pending; no agent monitoring or full-client runtime claim.
+No agent monitoring or full-client runtime claim.
+
+
+### STREAM-002 Taylor pass and shared file transpose
+
+[90705 passed independent review](../experiments/streaming-taylor-blocks/report.md#verified-result90705):
+source1003 inputs/profile/360 MiB hashes reconcile, no guards. Four local s18
+Taylor levels improve0.646–0.706→0.141–0.213 s complete file time under identical
+128 MiB explicit host payloads. Native fused calls take15.83–16.05 ms; keep CPU
+local fusion within the admitted buffer rather than prioritize a GPU micro-kernel
+while file work dominates this component. Two profiled warm NFS samples are not
+full-runtime or laptop estimates. Current resident CPU/GPU defaults are unchanged.
+
+Continue [shared bounded file transpose](../experiments/streaming-file-transpose/report.md):
+width-aware byte-preserving storage serves both backends. Dry-run plan reports
+signed64-bit extents, two-tile RAM and exact logical calls/bytes; executor guards
+alias/truncation/short I/O and preserves every slot without a global index map.
+Direct-coordinate/inverse/odd-tail/>4 GiB offset tests pass. Measure256×256 (old65536-word buffer) versus
+2048×2048 tiles on2048×4096 slots at both widths, two reversed repeats, all read/
+layout/write/fsync costs and hashes. At8-byte width, larger tiles trade1 MiB→
+64 MiB workspace for65536→8192 calls; bytes remain64 MiB read +64 MiB write,
+no extra file or pass. Runtime is unknown; select by complete timings and do not
+silently pick smaller/slower tiles when admitted faster buffers fit. One CPU I/O
+worker/4 allocated cores (within the16-core ceiling),16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,
+20-minute controller/30-minute scheduler,zero GPUs; unchanged resource ceiling.
+
+After this component, integrate selected local groups, high-level source windows,
+vector stages and transposes into one file-backed FFT with complete byte/pass/
+lifetime accounting. A lower call count or a local Taylor speedup alone does
+not establish feasible full s18 encoding or resolve canonical output ordering.

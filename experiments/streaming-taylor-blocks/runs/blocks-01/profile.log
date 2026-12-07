@@ -1,0 +1,28 @@
+File: taylor-blocks
+Build ID: f93eea8530156d131a96ab119a977050d4d7e01c
+Type: cpu
+Time: 2026-12-07 14:20:23 CET
+Duration: 2.62s, Total samples = 1.92s (73.17%)
+Showing nodes accounting for 1.92s, 100% of 1.92s total
+Showing top 20 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+     0.48s 25.00% 25.00%      0.48s 25.00%  [taylor-blocks]
+     0.45s 23.44% 48.44%      1.22s 63.54%  main.measure[go.shape.uint64]
+     0.38s 19.79% 68.23%      0.38s 19.79%  crypto/internal/fips140/sha256.blockSHANI
+     0.34s 17.71% 85.94%      0.34s 17.71%  internal/runtime/syscall/linux.Syscall6
+     0.19s  9.90% 95.83%      0.19s  9.90%  runtime.cgocall
+     0.07s  3.65% 99.48%      0.21s 10.94%  main.measure[go.shape.uint32]
+     0.01s  0.52%   100%      0.01s  0.52%  [libc.so.6]
+         0     0%   100%      0.38s 19.79%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%      0.38s 19.79%  crypto/internal/fips140/sha256.block
+         0     0%   100%      0.38s 19.79%  crypto/sha256.Sum256
+         0     0%   100%      0.03s  1.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks32
+         0     0%   100%      0.16s  8.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks64
+         0     0%   100%      0.19s  9.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks
+         0     0%   100%      0.19s  9.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_taylor
+         0     0%   100%      0.01s  0.52%  internal/poll.(*FD).Close
+         0     0%   100%      0.09s  4.69%  internal/poll.(*FD).Fsync
+         0     0%   100%      0.11s  5.73%  internal/poll.(*FD).Pread
+         0     0%   100%      0.11s  5.73%  internal/poll.(*FD).Pwrite
+         0     0%   100%      0.02s  1.04%  internal/poll.(*FD).Write
+         0     0%   100%      0.01s  0.52%  internal/poll.(*FD).decref

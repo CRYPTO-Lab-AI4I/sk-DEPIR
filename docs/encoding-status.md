@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-05; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-07; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -39,7 +39,7 @@ preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
-**Planned, not implemented or measured.** Shared bounded-memory client encoding
+**Full streaming client remains planned; bounded CPU/CUDA components are measured below.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -53,7 +53,7 @@ buffers/workers. Proposed CUDA profile:512 MiB owned-device cap,64 MiB tiles,
 up to256 MiB device payload and128 MiB pinned host staging included in the4 GiB
 host pool; driver/context device use is additional and unmeasured. This is not a
 GPU experiment admission or minimum physical VRAM claim. On unified-memory GPUs,
-device buffers share the host physical budget. GPU transfer cost/speedup is unknown.
+device buffers share the host physical budget. Complete-client GPU transfer cost/speedup is unknown.
 [Immediate work packages](encoding-scaling.md#next-concrete-work-packages-scaling-206).
 **Runtime optimization is a gate at every stage**, starting with existing
 profiles and a pass/traffic cost map. Measure complete CPU/CUDA operations,
@@ -137,17 +137,25 @@ extra block-scratch requirement. Sampled worker RSS636.660 MiB; retained owned
 GPU payload131.069 MiB. This is warm NFS, not a local SSD/consumer-GPU result.
 All full streaming-mode table cells remain **unrun**; no new s18 ETA.
 
-Next [bounded complete-block Taylor fusion](../experiments/streaming-taylor-blocks/report.md)
-reuses existing CPU arithmetic. The source supports explicit level intervals
-without payload scratch; correctness checks pass independently. Planned s18
-component uses64 MiB of values plus64 MiB serialization,128 MiB explicit host
-payloads, and four local levels. Logical full-block traffic falls512→128 MiB
-per64 MiB sample; runtime remains unmeasured. High Taylor levels, transposes,
-full FFT/encoding and a GPU fused-block path remain to be integrated/measured.
-No resident/default encoding path changes.
-[Comparison90705 submitted](../experiments/streaming-taylor-blocks/submission-blocks-01.json),
-pinned1c95aef, CPU-only within the existing16-core/16 GiB-host/30-minute ceiling;
-results pending, no full-client ETA.
+[Complete-block Taylor fusion90705](../experiments/streaming-taylor-blocks/report.md#verified-result90705)
+**passed**, pinned1c95aef:1003 source inputs/profile/360 MiB file SHA checks pass,
+no guard events. HPC8 native workers/16 allocated cores,16 GiB requested RAM,
+zero GPUs. Four local s18 levels,64 MiB values +64 MiB serialization:
+per-level0.646–0.706 s →fused0.141–0.213 s (paired3.04–5.01× component improvement).
+Sampled worker RSS158.867 MiB, controller37.727 s. s16 equivalent:
+0.0735–0.1015 s →0.0215–0.0229 s with16 MiB explicit host payloads.
+Logical s18 read+write traffic512→128 MiB/sample. Profiled warm **NFS**,
+two reversed repeats; not full FFT/client/SSD/laptop or a GPU comparison.
+Grouped local stages are retained within explicit caps. Fourteen higher s18
+Taylor levels, full file schedule, canonical packing and full encoding remain
+unrun; no resident default or new full ETA.
+
+Next [bounded file transpose](../experiments/streaming-file-transpose/report.md):
+shared4/8-byte storage, overflow/alias/truncation/coordinate tests pass. Planned
+2048×4096-slot component:64-bit workspace1 MiB→64 MiB,65536→8192 logical
+read+write calls, same64 MiB read +64 MiB write. Runtime unmeasured; a call-count
+reduction is not a speedup. Smaller tiles remain explicit for constrained memory.
+No extra file pass, backend dependency or full-domain array is introduced.
 
 ## Current distributed preprocessing step
 

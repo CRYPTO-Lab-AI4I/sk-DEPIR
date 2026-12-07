@@ -1015,5 +1015,25 @@ The shared row/interleaved adapter retains its simple scalar traversal.
 [Matched comparison90702](../../experiments/streaming-file-tiles/report.md#verified-result90702)
 validated the blocked candidate but did not show a consistent copy benefit;
 that candidate remains in tests only. No extra block scratch or public layout
-mode is required. Next measure complete-block Taylor fusion and file-pass
-reduction before claiming a practical complete streaming encoder.
+mode is required. [Complete-block Taylor fusion90705](../../experiments/streaming-taylor-blocks/report.md#verified-result90705)
+passed with an s18 component improvement from0.65–0.71 s to0.14–0.21 s under
+identical128 MiB explicit host payloads. Full streaming encoding remains unrun.
+
+
+The internal `newFileTransposePlan` / `transposeWordFile` pair plans and executes
+out-of-place4/8-byte slot transposes for either arithmetic backend. The plan
+allocates no payload and checks file extent, two-tile RAM and exact logical I/O
+calls/bytes. Execution owns two bounded tiles, preserves slot bytes without
+field decoding, and checks real-file aliases/truncation before writes. Other
+ReaderAt/WriterAt adapters must guarantee disjoint backing stores. Errors leave
+private output partial; the caller handles fsync, verification and publication.
+It is not a field verifier, packed-record mapper or full FFT. Caller must admit
+runtime/heap retention, OS cache and file extents separately from live tiles.
+
+[Layout tests](streaming_transpose_test.go) cover independent coordinates, inverse,
+odd tails, wide offsets, malformed extents, aliases, truncation and short I/O.
+[File worker](streaming_transpose_bench_test.go) regenerates each expected value
+by global coordinate in bounded chunks; no full reference matrix is held.
+[Tile-size experiment](../../experiments/streaming-file-transpose/report.md)
+compares complete file/layout/fsync latency against buffer/call costs before a
+shared executor selects tiling. Ordinary Go builds need no CUDA or C++.

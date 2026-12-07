@@ -65,8 +65,10 @@ s18 tiles took2.14–2.35s onCPU and0.44–0.47s onCUDA, including file/layout/w
 costs on warm HPC NFS. Matching hashes pass; these are not full encoding or laptop
 results. The [matched layout comparison90702](experiments/streaming-file-tiles/report.md#verified-result90702)
 also passed; blocking showed no consistent copy gain, so the simpler scalar
-traversal is retained. Next [measure bounded Taylor stage fusion](experiments/streaming-taylor-blocks/report.md)
-to reduce repeated file passes using the existing CPU arithmetic. No complete
+traversal is retained. [Bounded Taylor stage fusion90705 passed](experiments/streaming-taylor-blocks/report.md#verified-result90705):
+four local s18 stages took0.14–0.21 s versus0.65–0.71 s with intermediate writes,
+using identical128 MiB host payloads. Next [measure bounded file transposes](experiments/streaming-file-transpose/report.md)
+to reduce small I/O calls in the shared CPU/CUDA schedule. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 
 ## Implementation and validation history

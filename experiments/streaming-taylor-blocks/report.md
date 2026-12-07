@@ -1,6 +1,6 @@
 # Complete-block Taylor pass fusion
 
-STREAM-006. **Submitted90705; runtime unmeasured.** Source1c95aef is pinned in the
+STREAM-006. **90705 passed independent source/file/profile review.** Source1c95aef is pinned in the
 [immutable receipt](submission-blocks-01.json). This is a bounded component test,
 not full s18 encoding or preprocessing.
 
@@ -47,8 +47,7 @@ package. No full-size preprocessed payload is loaded or modified.
 The comparison deliberately keeps the two buffers equal in both modes. Within
 that budget, grouping removes repeated serialization/read/write work without
 adding arithmetic, transfers or retained output. Smaller-buffer clients will
-need a smaller group or source windows. Runtime and filesystem effects remain
-unmeasured; reduced byte counts are not evidence of an equal runtime reduction.
+need a smaller group or source windows. Runtime and filesystem results are reported below; reduced byte counts alone are not evidence of an equal runtime reduction.
 No resident/default path or implicit lower-memory selection changes.
 
 ## Timing, evidence and limitations
@@ -96,8 +95,7 @@ uses a fresh result/cache namespace and retains `results.json`, `cases.json`,
 Re-run the same pinned command with a fresh name to regenerate them.
 Submit then hand off; do not monitor or inspect other jobs.
 
-Next: select using complete timings, then compose high-level windows, file
-transposes and shared CPU/optional GPU scheduling. Four local levels leave14
+Next: retain grouped local stages within an admitted buffer and compose high-level windows, file transposes and shared CPU/optional GPU scheduling. Four local levels leave14
 higher Taylor levels at full s18; no complete encoder or new full ETA is claimed.
 
 ## Submission90705
@@ -108,4 +106,41 @@ Exact committed source snapshot preflight passed1003 build inputs. Native and
 file-worker correctness checks, controller rejection tests, vet and syntax checks
 passed before submission. Source and receipt are committed separately so the
 receipt can name the producing revision. No agent monitoring; submission is not
-a performance or correctness result. Wait for the completion notice.
+a performance or correctness result. The completion notice arrived; verified results follow.
+
+## Verified result90705
+
+[Receipt](submission-blocks-01.json), [review script](analyze.py),
+[analysis](runs/blocks-01/analysis.json), [raw results](runs/blocks-01/results.json),
+[samples](runs/blocks-01/cases.json), [CPU profile](runs/blocks-01/cpu.pprof),
+[profile summary](runs/blocks-01/profile.log), [filesystem](runs/blocks-01/filesystem.log),
+[Slurm log](slurm-90705.log). Review with `python3 experiments/streaming-taylor-blocks/analyze.py`.
+
+Source1c95aef,1003 pinned build inputs and360 MiB retained input/output payloads
+reconcile independently. All commands exit0 with no guard events; every mode,
+repeat, forward SHA and inverse check passes. Controller37.727 s includes build,
+setup, profile and file checks; worker3.519 s. Sampled worker RSS158.867 MiB.
+HPC16 allocated cores/8 native workers,16 GiB requested host RAM,zero GPUs;
+filesystem is warm **NFS**, not local SSD. Go CPU profiling was enabled.
+
+| Four local Taylor levels | Per-level file time | Fused file time | Paired component improvement | Explicit host payloads |
+|---|---|---|---|---|
+| s16,8 MiB values |0.0735–0.1015 s |0.0215–0.0229 s |3.21–4.72× |16 MiB |
+| s18,64 MiB values |0.6458–0.7060 s |0.1410–0.2126 s |3.04–5.01× |128 MiB |
+
+Native fused calls take3.39–3.51 ms at s16 and15.83–16.05 ms at s18. Complete
+sample timing includes read/decode/native/encode/write/fsync; setup, hashes and
+inverse validation are separate. Read+write traffic per s18 sample falls512→128 MiB
+with no additional arithmetic, host buffers or retained storage relative to the
+matched per-level case. Two reversed samples are diagnostic, not a stable cold
+SSD/laptop baseline. Profile totals overlap validation and native calls; do not
+add profile CPU seconds to phase wall clocks.
+
+**Decision:** retain the grouped local Taylor primitive for shared file scheduling
+when the explicitly admitted complete-block buffer fits. This component shows no
+runtime sacrifice for its buffer size. Smaller-window clients still need smaller
+groups/windows; this did not measure that alternative. Existing resident defaults
+stay unchanged. Four local levels leave14 higher full-s18 levels; full FFT,
+canonical packing and complete streaming encoding remain unrun. Continue with
+[bounded file transposes](../streaming-file-transpose/report.md) rather than GPU
+micro-tuning a16 ms native call while complete file work remains larger.

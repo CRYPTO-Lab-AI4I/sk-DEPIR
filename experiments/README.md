@@ -537,4 +537,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
   file transforms, bounded products, owning canonical output and full matched
   file-fast/disk s10 workflows; backing/cache costs remain explicit.
 
-- [Bounded Taylor block fusion](streaming-taylor-blocks/report.md): CPU complete-block stage grouping versus per-level persistence, including file/decode/write/fsync costs; prepared, not full encoding.
+- [Bounded Taylor block fusion](streaming-taylor-blocks/report.md): CPU complete-block stage grouping versus per-level persistence, including file/decode/write/fsync costs; verified90705, not full encoding.
+
+- [Bounded file transpose](streaming-file-transpose/report.md): shared width-aware storage, explicit tile-memory/call costs and complete file timing; prepared, not full encoding.

@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "job_id": "90705",
+  "revision": "1c95aef68030e90e5316f4ef64bf107f33d01440",
+  "source_files_verified": 1003,
+  "controller_seconds": 37.726964356028475,
+  "measurements": [
+    {
+      "s": 16,
+      "per_level_seconds": [
+        0.1015391,
+        0.073459501
+      ],
+      "fused_seconds": [
+        0.021495231,
+        0.022877536
+      ],
+      "paired_component_speedups": [
+        4.723796641217765,
+        3.210988324966465
+      ],
+      "fused_backend_call_seconds": [
+        0.003506617,
+        0.003386889
+      ],
+      "explicit_host_payload_bytes": 16777216,
+      "output_sha256": "79c6612c4f72263313be741f860bbefca274015024daf6dd3336ef965779774a"
+    },
+    {
+      "s": 18,
+      "per_level_seconds": [
+        0.705956073,
+        0.645784365
+      ],
+      "fused_seconds": [
+        0.140960201,
+        0.212607332
+      ],
+      "paired_component_speedups": [
+        5.008194284569727,
+        3.0374510555449707
+      ],
+      "fused_backend_call_seconds": [
+        0.01605347,
+        0.015826531
+      ],
+      "explicit_host_payload_bytes": 134217728,
+      "output_sha256": "7a9c52b23474e40a01449850f5cfd732c2d87da8b6d2acf9a842094878abf00e"
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 166584320,
+  "retained_payload_bytes": 377487360,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7682305024 11848945664  40% /hpc/home\n",
+  "evidence_sha256": {
+    "blocks.log": "ae31d95a0508cdd50b4988abfe0a2a4e31311388ca0356c6200db2272f7cb5b4",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "715eca7a94dad6881331e509965c01d4280bb221cfb5b9a3c297e60e317445f4",
+    "cpu.pprof": "ce9ad2f6aa1d2a7ca03ee30ac28c5ee3443defd6aa5dd98426629bb5d23a073c",
+    "filesystem.log": "e002ddfbc034a4f40940c6692a14bf2b80c13aa606b87d3d27135e3fa9d32852",
+    "profile.log": "ad0cc52d559e2a18df704f92d7444a69c41a3b2921a87f0e88cf0d546ab147bb",
+    "progress.jsonl": "8a7e86c0748a7518677bf5991056a1fa9160970e2963d6ebf5ed5064d03919dd",
+    "results.json": "8ec8cd84afb3f500eda8e9cd8468a8b70b253f349ccd002a0e24b5acbf8a2f02"
+  },
+  "scope": "Profiled complete file timings for four local Taylor levels with identical CPU buffers. Two reversed-order repeats, warm HPC NFS; not high levels/transpose/full FFT/encoding/laptop/GPU speedup. Setup/hash/inverse checks outside sample clocks, inside controller."
+}
