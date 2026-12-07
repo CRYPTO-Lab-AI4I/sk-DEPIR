@@ -2052,3 +2052,6 @@ packed reads stay default. Focused snapshot and CPU Horner/inverse checks pass.
 Representative2^20-point s16/s18 CPU/hybrid comparison uses the unchanged one-H200/
 512 MiB-owned/4-core16 GiB-host validation subset. This is not a full encoding
 measurement or evidence of feasible full-s18 runtime.
+
+Comparison **91181 submitted**, [receipt](../experiments/streaming-taylor-reads/submission-reads-01.json),
+source27bbe30; existing limits unchanged. Results/timings pending; no polling.

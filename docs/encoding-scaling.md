@@ -4837,3 +4837,6 @@ After evidence review, update primary reference with exact read/call/time/memory
 costs; select only a measured candidate. Then reduce GPU call/transfer duplication,
 complete packed message/remote cache/upload/restart adapters and measure the complete
 file schedule before larger admission. Full streaming s16–18 encoding remains unrun.
+
+Paired source-read comparison **91181 submitted**, source27bbe30; [receipt](../experiments/streaming-taylor-reads/submission-reads-01.json).
+Existing limits unchanged, results pending, no polling or default change.

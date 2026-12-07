@@ -1,0 +1,16 @@
+{
+  "job_id": "91181",
+  "name": "reads-01",
+  "recorded_utc": "2026-12-07T17:47:27.969500+00:00",
+  "revision": "27bbe3090d14414695c6398fb4472eb897b89114",
+  "command": "sbatch --parsable --output=experiments/streaming-taylor-reads/slurm-%j.log experiments/streaming-taylor-reads/run.sbatch reads-01 --revision 27bbe30",
+  "results": "experiments/streaming-taylor-reads/runs/reads-01",
+  "log": "experiments/streaming-taylor-reads/slurm-91181.log",
+  "cache": ".cache/liftrs/streaming-taylor-reads/reads-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested host RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new retained cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Matched packed/coalesced single-client Taylor source reads, 2^20-point s16/s18 subdomains, CPU and explicit hybrid forward/inverse; same packed snapshots, arithmetic, writes and GPU transfers. Not full encoding/default choice/laptop/SSD baseline.",
+  "buffers": "Storage payload128\u2192160 KiB for32-bit slots,256\u2192320 KiB for64-bit; native/oracle/runtime/context extra.192 MiB retained raw files plus binary/plugin. Maximum future staging4/8 MiB not fully allocated here.",
+  "source_preflight_inputs": 1064,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

@@ -81,3 +81,16 @@ GPU batching/compact source transfers and full-pipeline runtime remain separate
 work. No full-size s16–18 streaming run, client mode default or full s18 ETA is
 established by these subdomains; packed input, remote adapters and restart remain
 unfinished, secret permutation/masking deferred.
+
+
+## Submission91181
+
+[Immutable receipt](submission-reads-01.json) pins27bbe30,1064 source inputs passed
+preflight. Fresh results `runs/reads-01/`, [Slurm log](slurm-91181.log), retained
+raw files `.cache/liftrs/streaming-taylor-reads/reads-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary and CPP/CUDA-tag streaming tests, CPU Horner/inverse modes/widths, old/new
+controller regressions, combined vet, resource and syntax checks passed before
+submission. Device execution/timings await completion. Source and receipt are
+separate commits. Register ignored notifier and yield; no polling. Submission
+is not success or a mode-selection decision.
