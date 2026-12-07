@@ -156,6 +156,9 @@ shared4/8-byte storage, overflow/alias/truncation/coordinate tests pass. Planned
 read+write calls, same64 MiB read +64 MiB write. Runtime unmeasured; a call-count
 reduction is not a speedup. Smaller tiles remain explicit for constrained memory.
 No extra file pass, backend dependency or full-domain array is introduced.
+[Comparison90706 submitted](../experiments/streaming-file-transpose/submission-transpose-01.json),
+pinnedf97bff2, HPC4 allocated CPU cores/16 GiB requested RAM/zero GPUs, unchanged
+memory/storage/deadline ceiling. Results pending; no full-client ETA.
 
 ## Current distributed preprocessing step
 

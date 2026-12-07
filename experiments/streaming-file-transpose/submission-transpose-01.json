@@ -1,0 +1,15 @@
+{
+  "job_id": "90706",
+  "name": "transpose-01",
+  "recorded_utc": "2026-12-07T13:32:24.988813+00:00",
+  "revision": "f97bff2766b570f012bb05a3caa94f458d96acec",
+  "command": "sbatch --parsable --output=experiments/streaming-file-transpose/slurm-%j.log experiments/streaming-file-transpose/run.sbatch transpose-01 --revision f97bff2",
+  "results": "experiments/streaming-file-transpose/runs/transpose-01",
+  "log": "experiments/streaming-file-transpose/slurm-90706.log",
+  "cache": ".cache/liftrs/streaming-file-transpose/transpose-01",
+  "resources": "HPC one node/4 allocated CPU cores(one synchronous I/O worker)/16 GiB requested host RAM/12 GiB process RSS/0 GPUs/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing16-core CPU ceiling, same host/storage/time caps; no increase",
+  "scope": "Byte-preserving out-of-place transpose on2048x4096 slots at4/8-byte widths,256x256 versus2048x2048 tiles, two reversed repeats, all read/layout/write/fsync and direct independent coordinate readback. Not full encoding/FFT/GPU/laptop.",
+  "memory_tradeoff": "At8-byte width two-tile workspace1 MiB versus64 MiB,65536 versus8192 logical I/O calls; equal64 MiB read and64 MiB write, no extra pass/file/transfer. Runtime unmeasured.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

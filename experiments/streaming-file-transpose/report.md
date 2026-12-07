@@ -1,7 +1,7 @@
 # Bounded file transpose
 
-STREAM-007. **Prepared; runtime unmeasured.** A future immutable receipt will pin
-the producing revision. This is a storage-layout component, not a full s16/s18
+STREAM-007. **Submitted90706; runtime unmeasured.** [Receipt](submission-transpose-01.json) pins
+the producing revisionf97bff2. This is a storage-layout component, not a full s16/s18
 transform, encoder or GPU measurement.
 
 ## Implementation
@@ -112,3 +112,12 @@ no agent monitoring or other-job polling.
 Next: use this result to choose tiling under the admitted memory cap, then compose
 Taylor groups/high-level windows and vector stages with file transposes. Reconcile
 complete I/O/call/pass counts and buffers before advancing to an integrated FFT.
+
+## Submission90706
+
+[Immutable receipt](submission-transpose-01.json), sourcef97bff2, fresh
+`runs/transpose-01/`, [Slurm log](slurm-90706.log).4 CPU cores/16 GiB requested
+host RAM/zero GPUs within existing CPU memory/storage/deadline limits. Exact
+pinned source preflight passed1010 inputs. Ordinary Go correctness/file-preflight,
+controller, vet and syntax checks passed before submission. Source and receipt
+are committed separately; no agent monitoring. Submission is not success.

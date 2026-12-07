@@ -4629,3 +4629,9 @@ After this component, integrate selected local groups, high-level source windows
 vector stages and transposes into one file-backed FFT with complete byte/pass/
 lifetime accounting. A lower call count or a local Taylor speedup alone does
 not establish feasible full s18 encoding or resolve canonical output ordering.
+
+
+Bounded file-transpose component **90706 submitted**, sourcef97bff2;
+[receipt](../experiments/streaming-file-transpose/submission-transpose-01.json).
+HPC4 allocated CPU cores/16 GiB requested RAM/zero GPUs, within existing CPU
+memory/storage/deadline ceiling. Results pending, no agent monitoring/full ETA.
