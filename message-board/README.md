@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 15:06 | STREAM-012 | Handoff | [91135 canonical packed-output/mode comparison submitted](2026-12-07-1506-codex-stream-012-handoff.md) |
 | 2026-12-07 15:04 | STREAM-012 | Prepared | [91041 verified; explicit canonical packed output modes ready](2026-12-07-1504-codex-stream-012-prepared.md) |
 | 2026-12-07 14:37 | STREAM-012 | Started | [Verify91041 and prototype bounded canonical packed output](2026-12-07-1437-codex-stream-012-started.md) |
 | 2026-12-07 14:33 | STREAM-011 | Handoff | [91041 verified-code coefficient integration submitted](2026-12-07-1433-codex-stream-011-handoff.md) |

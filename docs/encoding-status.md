@@ -222,6 +222,9 @@ reuse two8N-byte files and emit exactly s bits/value, with no padding overhead i
 the encoded database. Primitive-coordinate/parity tagging reuses the resident
 native loop; small independent canonical/packing/error checks pass. CPU/GPU small
 complete-output validation and synthetic ordering timings remain pending.
+[91135 submitted](../experiments/streaming-canonical-output/submission-output-01.json), sourcecaeb4e3,
+HPC1H200/512 MiB aggregate-owned/4 cores/16 GiB requested RAM, existing limits;
+actual synthetic stage peak~5.006 MiB, no full-size bucket allocation.
 
 | s | Radix host payload peak | Bucket host payload peak | Radix logical ordering I/O | Bucket logical ordering I/O | Bucket bits |
 |---|---|---|---|---|---|

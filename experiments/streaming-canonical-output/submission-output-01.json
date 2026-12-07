@@ -1,0 +1,15 @@
+{
+  "job_id": "91135",
+  "name": "output-01",
+  "recorded_utc": "2026-12-07T15:06:01.305998+00:00",
+  "revision": "caeb4e3f715a69d012a8459f5848f53a9ede7fb2",
+  "command": "sbatch --parsable --output=experiments/streaming-canonical-output/slurm-%j.log experiments/streaming-canonical-output/run.sbatch output-01 --revision caeb4e3",
+  "results": "experiments/streaming-canonical-output/runs/output-01",
+  "log": "experiments/streaming-canonical-output/slurm-91135.log",
+  "cache": ".cache/liftrs/streaming-canonical-output/output-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap during coefficient stages/4 CPU cores(4 native tag workers)/16 GiB requested RAM/12 GiB process RSS/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing one-H200/512-MiB/16-core validation approval, unchanged host/storage/deadline limits; no resource increase",
+  "scope": "True s4/s6 t4 verified-code CPU/hybrid coefficients then shared CPU canonical tags/parity/radix-or-bucket/s-bit sink; independent scalar codeword/bit-address oracle. Separate synthetic s10 two-reversed-repeat ordering comparison. No full s18 runtime/large bucket/default/secret permutation claim.",
+  "buffers": "Actual synthetic stage peak about5.006 MiB,32 MiB stage cap; small genuine stage cap1 MiB. About75 MiB retained raw files. Projected s18 bucket1088.063 MiB vs radix256 MiB is not allocated/tested here.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

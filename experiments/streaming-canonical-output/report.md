@@ -1,8 +1,8 @@
 # Canonical ordering and tightly packed output
 
-STREAM-012. **Prepared; focused CPU correctness checks pass, scheduled full small
-CPU/hybrid output and ordering comparison are unmeasured.** A receipt will pin the
-source. No large-client default or full s18 runtime is adopted here.
+STREAM-012. **Submitted91135; focused CPU correctness checks pass, scheduled full small
+CPU/hybrid output and ordering comparison are unmeasured.** [Receipt](submission-output-01.json)
+pins sourcecaeb4e3. No large-client default or full s18 runtime is adopted here.
 
 ## Implementation and representation
 
@@ -171,3 +171,14 @@ presenting large memory/time uncertainty, reduce high-window/transpose/transfer
 costs in the complete file pipeline, add packed message/transport/recovery adapters,
 and make a credible complete-runtime projection before larger admission. Full
 low-memory s18 encoding and TRL5/security acceptance remain unachieved.
+
+## Submission91135
+
+[Immutable receipt](submission-output-01.json), sourcecaeb4e3, fresh `runs/output-01/`,
+[Slurm log](slurm-91135.log). Same one-H200/512 MiB aggregate-owned/4-core16 GiB-host/
+30-minute subset. Actual synthetic payload peak~5.006 MiB, no1 GiB bucket run.
+Committed-source preflight passed1058 inputs. Native high-origin/parallel tags,
+old resident/narrow/file regressions, ordinary sorting/wide-bit/sink/capacity and
+genuine CPU output tests, optional-tag checks, combined vet/controller/syntax
+checks passed before submission. Source and receipt are separate commits; no
+monitoring. Submission is not success or a client-mode default decision.

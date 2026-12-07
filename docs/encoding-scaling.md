@@ -4803,3 +4803,11 @@ s10 two-reversed-repeat ordering comparison. Existing1H200512 MiB/4core16 GiB-ho
 s18 bucket/runtime or a laptop/SSD ETA. After evidence review, choose the measured
 candidate with the user-facing memory/time uncertainty clear, then optimize full
 FFT/source/transfer costs and add packed input/transport/recovery before scaling.
+
+
+Canonical packed-output integration/comparison **91135 submitted**, sourcecaeb4e3;
+[receipt](../experiments/streaming-canonical-output/submission-output-01.json).
+Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/30-minute validation
+subset; actual synthetic peak~5.006 MiB, not the projected1 GiB bucket. Genuine
+s4/s6 CPU/hybrid output plus synthetic s10 mode comparison; results pending,
+no monitoring or full-size/default decision.
