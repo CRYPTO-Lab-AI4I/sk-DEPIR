@@ -586,5 +586,5 @@ requires `liftrs_cpp,liftrs_cuda` plus cgo because local fused stages/tags use C
 other CUDA APIs retain their existing independent build behavior. Both bounded
 GPU owners share an admitted aggregate cap, with sparse metadata checked against
 CPU and all setup/transfers accounted for. Completed-output recovery initializes
-neither backend and is available in ordinary builds. The [public API integration](../../experiments/streaming-client-api/report.md)
-is pending; full-size s16–18 streaming client encoding remains unrun.
+neither backend and is available in ordinary builds. The [public API integration91327](../../experiments/streaming-client-api/report.md#verified-result91327)
+passed genuine CPU/CUDA and separately built ordinary recovery; full-size s16–18 streaming client encoding remains unrun.

@@ -1,0 +1,17 @@
+=== RUN   TestStreamingPublicOrdinaryRecovery
+{"completed":0,"event":"progress","phase":"ordinary-cpu-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.915505315Z"}
+{"completed":18769,"event":"progress","phase":"ordinary-cpu-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.915557239Z"}
+{"completed":18769,"event":"progress","phase":"ordinary-cpu-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.915598488Z"}
+{"completed":0,"event":"progress","phase":"ordinary-cpu-client-bind-input","total":442,"unit":"phase-work","utc":"2026-12-07T19:09:31.917042779Z"}
+{"completed":442,"event":"progress","phase":"ordinary-cpu-client-bind-input","total":442,"unit":"phase-work","utc":"2026-12-07T19:09:31.91705388Z"}
+{"completed":0,"event":"progress","phase":"ordinary-cpu-client-recover-output","total":3072,"unit":"phase-work","utc":"2026-12-07T19:09:31.917855384Z"}
+{"completed":3072,"event":"progress","phase":"ordinary-cpu-client-recover-output","total":3072,"unit":"phase-work","utc":"2026-12-07T19:09:31.917867648Z"}
+{"completed":0,"event":"progress","phase":"ordinary-cuda-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.918865567Z"}
+{"completed":18769,"event":"progress","phase":"ordinary-cuda-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.918880664Z"}
+{"completed":18769,"event":"progress","phase":"ordinary-cuda-client-verify-code","total":18769,"unit":"phase-work","utc":"2026-12-07T19:09:31.918934618Z"}
+{"completed":0,"event":"progress","phase":"ordinary-cuda-client-bind-input","total":442,"unit":"phase-work","utc":"2026-12-07T19:09:31.920350487Z"}
+{"completed":442,"event":"progress","phase":"ordinary-cuda-client-bind-input","total":442,"unit":"phase-work","utc":"2026-12-07T19:09:31.920359328Z"}
+{"completed":0,"event":"progress","phase":"ordinary-cuda-client-recover-output","total":3072,"unit":"phase-work","utc":"2026-12-07T19:09:31.921262652Z"}
+{"completed":3072,"event":"progress","phase":"ordinary-cuda-client-recover-output","total":3072,"unit":"phase-work","utc":"2026-12-07T19:09:31.921273782Z"}
+--- PASS: TestStreamingPublicOrdinaryRecovery (0.01s)
+PASS

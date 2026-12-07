@@ -23,7 +23,7 @@ CPU arithmetic admits s2–20 and the CUDA tile constructor through s18; full-si
 low-memory s16–18 encoding remains **unrun**. Small complete cases and larger
 individual kernels do not establish full-size performance. Backend selection
 does not change code parameters, representation or functionality. Existing
-resident APIs/defaults remain unchanged. The public CLI is not implemented yet.
+resident APIs/defaults remain unchanged. The public command is described [below](#command-line-wrapper).
 
 ## Plan before execution
 
@@ -145,3 +145,69 @@ input admission, backend setup, binding, recovery and final publication. Nested
 count them as work repeated. Logical decoded input bytes and physical packed
 input counters are distinct. Nested Go duration fields serialize as nanoseconds
 in JSON; fields ending in Seconds are seconds. See [validation scripts/evidence](../experiments/streaming-client-api/report.md).
+
+## Command-line wrapper
+
+`cmd/pir-encode` uses the same API. Build CPU encoding with
+`go build -tags liftrs_cpp ./cmd/pir-encode`; use `liftrs_cpp,liftrs_cuda` for the
+hybrid. An ordinary `CGO_ENABLED=0 go build ./cmd/pir-encode` can plan/recover
+completed output. Supply the actual40/64-hex implementation revision in the
+recipe, or inject `main.sourceRevision` with Go's `-ldflags -X`. A revision-injected
+binary rejects a conflicting recipe revision. This is provenance supplied by the
+build/operator, not binary authentication or automatic version migration.
+
+The version1 recipe is capped64 KiB, rejects unknown/trailing JSON and requires
+`memory_mode: "disk-stream"`. It directly contains `StreamingClientFiles` and
+`StreamingClientOptions`; their JSON field names are the exported Go names.
+Paths inside it resolve relative to the recipe file. Byte budgets are integers
+in bytes (67108864=64 MiB,4294967296=4 GiB), not implicit MiB/GiB strings.
+For example, save the following as `client.json`, replacing the digest/revision
+and adjusting the explicit capacity template to the checked header:
+
+```json
+{
+  "version": 1,
+  "memory_mode": "disk-stream",
+  "files": {
+    "CodePath": "code.bin",
+    "CodeSHA256": "REPLACE_WITH_TRUSTED_64_HEX_SHA256",
+    "MessagePath": "message-packed.bin",
+    "Directory": "run-01",
+    "Revision": "REPLACE_WITH_EXACT_IMPLEMENTATION_REVISION",
+    "CodeLimits": {"MaxElements": 68719476736, "MaxPayloadBytes": 1099511627776}
+  },
+  "options": {
+    "Backend": "cpu", "Workers": 4,
+    "Prefix": {"TileBytes": 67108864, "TransposeEdge": 256, "FuseLevels": 3, "TaylorReads": "packed"},
+    "Full": {"TileBytes": 67108864, "TransposeEdge": 256, "FuseLevels": 3, "TaylorReads": "packed"},
+    "Output": {"Mode": "bucket", "BucketBits": 8, "TagBytes": 67108864, "BucketBytes": 65536, "ChunkBytes": 65536},
+    "HostBufferLimit": 4294967296,
+    "BackendHostReserve": 134217728
+  }
+}
+```
+
+This is a s16–18 capacity example, **not a full-size run admission or validated
+performance recommendation**. Smaller cases can reject its fusion/digit settings.
+Use `-dry-run` first; it reads only the bounded code header/extent and resource
+limits, never payload SHA, input, backend, profiles or output writes. Its JSON is
+explicitly `header_only_unverified: true`. It cannot establish source correctness,
+backend availability or full-size feasibility.
+
+```sh
+./pir-encode -config client.json -dry-run > plan.json
+./pir-encode -config client.json -profile encode.pprof > result.json
+./pir-encode -config client.json -resume -profile recovery.pprof > recovery.json
+```
+
+`-resume` verifies only completed output, as above. Profiles use exclusive fresh
+paths; omitting `-profile` creates a unique retained profile beside the destination.
+Dry runs create none. Profiles must be outside a fresh namespace so the API can
+create it exclusively. CPU profiling remains enabled while optimization continues.
+CLI wall time includes its configuration/header preflight and profile flushing;
+API total and original encoding clocks are narrower. Profiling can perturb timing.
+Default timestamped stderr logs bound Go work updates to phase boundaries/about30s;
+native logging is enabled if unset, with GPU Taylor diagnostics bounded. JSON result
+alone goes to stdout. Errors retain partial work/profile; process signals may leave
+an incomplete profile. There is no in-process cancellation/numerical restart yet.
+[CLI reproduction and retained s8 reference](../experiments/streaming-client-cli/report.md).

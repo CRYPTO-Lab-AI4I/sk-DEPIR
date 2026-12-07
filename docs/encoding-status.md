@@ -2157,15 +2157,38 @@ or slower-memory choice. Maintained factories reuse the tested callback adapters
 reported matrix/tag metadata and CUDA setup tables must fit host reserve; both GPU
 owners share the aggregate plan. Runtime/heap/cache/context remain extra, not RSS.
 
-Public ordinary planning/recovery and genuine native CPU encoding tests pass;
-scheduled public CPU/CUDA fresh/reuse and separate CGO-disabled recovery are pending.
-Native CPU needs liftrs_cpp+cgo, fresh hybrid both tags/cgo/plugin; completed recovery
-initializes neither and supports ordinary builds. No new arithmetic/output padding
-or principal workfile/transform count. Workfiles are retained, not numerical
-checkpoints. Public command-line/remote adapters and full-size client validation
-remain unfinished; CPU arithmetic s2–20 and CUDA constructor s≤18 do not establish
-full low-memory s16–18 performance. Existing resident defaults remain unchanged.
+[Verified public API integration91327](../experiments/streaming-client-api/report.md#verified-result91327)
+passed genuine s6,t4 CPU/CUDA fresh/reuse and **separate CGO_ENABLED=0 recovery of
+both outputs**.1104 source inputs/165485 raw bytes, scalar/Go coordinate/bit oracle,
+all source/commit/SHA/ownership/capacity/profiles/guards verify. HPC1H200/4 CPU cores/
+16 GiB requested RAM; worker RSS143.816 MiB, controller72.519 seconds. Ordinary
+worker was too short for RSS sampling; its zero sample is not zero process RAM.
 
-Public CPU/CUDA client and ordinary-binary recovery integration **91327 submitted**,
-source87b83814; [receipt](../experiments/streaming-client-api/submission-api-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+| Genuine s6 backend | Public initial runtime | Encoding runtime | Setup runtime | Ordinary-build recovery runtime |
+|---|---|---|---|---|
+| CPU |1.07695 seconds |1.04158 seconds |0.00371 seconds |0.00349 seconds |
+| CUDA hybrid |2.31012 seconds |1.13958 seconds |1.14491 seconds |0.00339 seconds |
+
+Each3072-byte output matches. Reported backend host capacities39.883/40.625 KiB,
+not RSS/scratch; GPU owned0.077 MiB maximum, context extra. Public total includes
+code scan/setup; recovered original encoding stats are not repeated. Small profiled
+warm NFS, no full-s18/default/laptop/SSD prediction. Fresh CPU needs native tag/cgo,
+fresh hybrid both tags/cgo/plugin; completed recovery initializes neither. Full-size
+s16–18 streaming remains unrun; existing resident defaults unchanged.
+
+### Command-line client and retained s8 validation
+
+[CLI guide](streaming-client.md#command-line-wrapper), [implementation/experiment](../experiments/streaming-client-cli/report.md).
+`cmd/pir-encode` uses the public API through strict bounded JSON with explicit
+`memory_mode: disk-stream`, backend/schedule/caps and revision. Header-only dry run
+creates no profiles/output/backend and does not verify payload SHA. Normal runs
+retain CPU profiles, bounded stderr progress and JSON stdout; no automatic cleanup
+or unfinished numerical restart. Command tests/ordinary/native builds pass,
+scheduled CPU/CUDA CLI validation pending.
+
+Next reuses checksum-verified genuine s8,t5,N65536,K7381 code/support from retained
+preprocessing, read-only; no preprocessing rerun. Independent Go orbit/prefix/
+array-FFT/canonical/bit oracle, CPU/CUDA fresh and ordinary CLI recovery.64 KiB tiles,
+6 fused levels/128 transpose edge and explicit bucket mode differ from earlier s6
+conditions, so timings cannot establish an isolated scaling ratio. Same existing
+validation budget; full-size/numerical restart/remote transport remain unfinished.

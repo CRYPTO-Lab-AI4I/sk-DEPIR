@@ -1,0 +1,87 @@
+package main
+
+import (
+	"bytes"
+	"encoding/binary"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+
+	lrs "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared"
+)
+
+func commandFixture(t *testing.T) (string, recipe) {
+	t.Helper()
+	root := t.TempDir()
+	var raw bytes.Buffer
+	raw.WriteString("LRSprobe1")
+	for _, v := range []uint32{4, 4, 29, 256} {
+		if err := binary.Write(&raw, binary.LittleEndian, v); err != nil {
+			t.Fatal(err)
+		}
+	}
+	raw.Write(make([]byte, 4*30+4*256)) // Header-valid, intentionally unverified payload.
+	if err := os.WriteFile(filepath.Join(root, "code.bin"), raw.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	r := recipe{Version: 1, MemoryMode: "disk-stream", Files: lrs.StreamingClientFiles{CodePath: "code.bin", MessagePath: "missing-input.bin", Directory: "new-session", CodeSHA256: "0000000000000000000000000000000000000000000000000000000000000000", Revision: "0000000000000000000000000000000000000000", CodeLimits: lrs.ScalingCodeLimits{MaxElements: 256, MaxPayloadBytes: 4096}}, Options: lrs.StreamingClientOptions{Backend: "cuda", Workers: 4, Prefix: lrs.StreamingTileOptions{TileBytes: 1024, TransposeEdge: 4, FuseLevels: 1, TaylorReads: "packed"}, Full: lrs.StreamingTileOptions{TileBytes: 2048, TransposeEdge: 4, FuseLevels: 1, TaylorReads: "packed"}, Output: lrs.StreamingOutputOptions{Mode: "bucket", BucketBits: 4, TagBytes: 4096, BucketBytes: 256, ChunkBytes: 257}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20, DeviceMemoryLimit: 512 << 20, DeviceReserve: 64 << 20, CUDAPath: "missing-plugin.so"}}
+	path := filepath.Join(root, "recipe.json")
+	writeRecipe(t, path, r)
+	return path, r
+}
+func writeRecipe(t *testing.T, path string, r recipe) {
+	t.Helper()
+	raw, e := json.Marshal(r)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = os.WriteFile(path, raw, 0600); e != nil {
+		t.Fatal(e)
+	}
+}
+func TestDryRunNoBackendOrWrites(t *testing.T) {
+	path, _ := commandFixture(t)
+	before, e := os.ReadDir(filepath.Dir(path))
+	if e != nil {
+		t.Fatal(e)
+	}
+	var out, logs bytes.Buffer
+	if e = run([]string{"-config", path, "-dry-run"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var result report
+	if e = json.Unmarshal(out.Bytes(), &result); e != nil {
+		t.Fatal(e)
+	}
+	if result.MemoryMode != "disk-stream" || result.Mode != "dry-run" || !result.HeaderOnlyUnverified || result.Profile != "" || result.Result != nil || logs.Len() != 0 {
+		t.Fatal(result, logs.String())
+	}
+	after, e := os.ReadDir(filepath.Dir(path))
+	if e != nil || len(after) != len(before) {
+		t.Fatal("dry-run created files", e)
+	}
+}
+func TestRecipeAdmission(t *testing.T) {
+	path, r := commandFixture(t)
+	if decoded, e := readRecipe(path); e != nil || !filepath.IsAbs(decoded.Files.CodePath) || !filepath.IsAbs(decoded.Options.CUDAPath) {
+		t.Fatal(decoded, e)
+	}
+	r.MemoryMode = ""
+	writeRecipe(t, path, r)
+	if _, e := readRecipe(path); e == nil {
+		t.Fatal("implicit disk mode")
+	}
+	if e := os.WriteFile(path, []byte(`{"version":1,"memory_mode":"disk-stream","unexpected":true}`), 0600); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := readRecipe(path); e == nil {
+		t.Fatal("unknown recipe field")
+	}
+	if e := os.WriteFile(path, bytes.Repeat([]byte(" "), 65537), 0600); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := readRecipe(path); e == nil {
+		t.Fatal("unbounded recipe")
+	}
+}

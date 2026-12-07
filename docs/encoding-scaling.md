@@ -5046,6 +5046,43 @@ verified artifacts. Numerical checkpoint trade-offs still need explicit choice;
 remote adapters and full-size s16–18 measurements follow within admission. Existing
 resident defaults and protocol/permutation/masking/TRL limitations unchanged.
 
-Public CPU/CUDA client and ordinary-binary recovery integration **91327 submitted**,
-source87b83814; [receipt](../experiments/streaming-client-api/submission-api-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Public API/native+ordinary recovery **91327 verified**, source87b83814;
+[verified report](../experiments/streaming-client-api/report.md#verified-result91327).
+1104 inputs/165485 raw bytes/profiles/guards/full scalar-Go-coordinate-packed oracle,
+source/commit/file hashes and ownership/caps pass. s6 CPU/CUDA public total1.07695/
+2.31012 s, encoding1.04158/1.13958 s; CUDA setup1.14491 s. Separate CGO_ENABLED=0
+binary recovers both outputs0.00349/0.00339 s without native/CUDA setup. HPC1H200/
+4cores16 GiB-requested;143.816 MiB worker RSS,72.519 s controller; ordinary RSS
+unsampled due short duration. Small profiled warm NFS; no full-s18/laptop/SSD ETA.
+
+### STREAM-010 public CLI and first larger complete case
+
+[Command/usage](streaming-client.md#command-line-wrapper),
+[reproducible retained-s8 experiment](../experiments/streaming-client-cli/report.md).
+Add cmd/pir-encode using the API, strict <=64 KiB version1 JSON, explicit disk-stream/
+backend/byte budgets, relative paths beside config, source revision binding,
+header-only no-write/no-profile/no-backend dry run and completed-output recovery.
+Enable retained exclusive CPU profiles for execution; stderr work logs timestamped/
+bounded, stdout pure JSON. CLI wall includes config/header preflight/profile flush;
+API total and original encoding clocks are narrower. Profiling cost remains visible.
+No duplicate encoding algorithms or change to resident defaults.
+
+Reuse verified genuine s8,t5,N65536,K7381 code/support from distributed-command/
+command-01, fixed cache hashes independently checked before copying read-only.
+No new preprocessing. Ordinary Go orbit basis from canonical support, verified
+P/spectrum and independent prefix/array transforms/canonical mapping/bit packing
+produce a dense deterministic seed530019 reference. Reference arrays/setup are
+outside CLI timings and inside total RSS/fixture profile. Prefix/full64 KiB tiles,
+6 fused levels,128 transpose edge, bucket8 bits with64 KiB tag/chunks and4 KiB queues,
+4 CPU workers/32 MiB principal cap/8 MiB metadata reserve; GPU512 MiB/64 MiB reserve.
+One CPU/CUDA fresh then ordinary CLI recovery; plain binary also dry-runs each.
+No synthetic/kernel/sanitizer rerun. Source/revision/input/commit/JSON/stdout-stderr/
+all payload SHA/profile/guard checks persist completed arms before later phases.
+
+Same1H200/4core16 GiB-host/12 GiB-RSS/2 GiB-cache/4 GiB-scratch/30-minute validation
+subset. New raw retention under4 MiB plus binaries/plugin, old caches untouched.
+Sixteen-fold larger domain than s6, but curve/input/tiling change too; no isolated
+scaling/speedup claim. After evidence review update reference, select next retained
+larger fixture and profile complete invocation/runtime bottlenecks before resource
+increase. Remote adapters, optional numerical checkpoint trade-offs and full-size
+s16–18 streaming remain unfinished; protocol/permutation/masking/TRL goals unchanged.

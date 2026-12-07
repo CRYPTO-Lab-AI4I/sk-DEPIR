@@ -90,9 +90,11 @@ small genuine CPU/hybrid cases with a combined resource inventory and one execut
 clock. [Managed output publication/recovery91281 passed](experiments/streaming-output-recovery/report.md#verified-result91281)
 source/options/revision-bound CPU/hybrid output and verified reuse without encoding.
 The [experimental public Go client API](docs/streaming-client.md) now plans and owns
-the local execution/workfiles; CPU and ordinary recovery tests pass, public CUDA/
-ordinary-binary integration is pending. A public CLI, unfinished numerical restart
-and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
+the local execution/workfiles. [Public CPU/CUDA and separate ordinary-binary recovery91327 passed](experiments/streaming-client-api/report.md#verified-result91327).
+The [pir-encode command](docs/streaming-client.md#command-line-wrapper) adds explicit
+JSON configuration, header-only dry run and retained profiles; the next CLI validation
+reuses genuine s8 preprocessing with an independent Go reference. Unfinished
+numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.

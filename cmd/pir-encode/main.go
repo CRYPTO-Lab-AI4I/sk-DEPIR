@@ -1,0 +1,213 @@
+// pir-encode runs the experimental local mathematical Lift-RS streaming client.
+// This explicit disk-stream command performs no permutation/masking or remote I/O.
+package main
+
+import (
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime/pprof"
+	"time"
+
+	lrs "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared"
+)
+
+var sourceRevision = "unknown" // Inject exact producer revision with -ldflags.
+
+type recipe struct {
+	Version    int                        `json:"version"`
+	MemoryMode string                     `json:"memory_mode"`
+	Files      lrs.StreamingClientFiles   `json:"files"`
+	Options    lrs.StreamingClientOptions `json:"options"`
+}
+type report struct {
+	MemoryMode           string                     `json:"memory_mode"`
+	Revision             string                     `json:"implementation_revision"`
+	Version              int                        `json:"version"`
+	Mode                 string                     `json:"mode"`
+	HeaderOnlyUnverified bool                       `json:"header_only_unverified"`
+	Plan                 lrs.StreamingClientPlan    `json:"plan"`
+	Result               *lrs.StreamingClientResult `json:"result,omitempty"`
+	Profile              string                     `json:"cpu_profile,omitempty"`
+	WallSeconds          float64                    `json:"wall_seconds"`
+}
+
+func readRecipe(path string) (r recipe, err error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return r, err
+	}
+	if !info.Mode().IsRegular() || info.Size() > 65536 {
+		return r, fmt.Errorf("recipe must be a regular file <=64 KiB")
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return r, err
+	}
+	defer file.Close()
+	decoder := json.NewDecoder(io.LimitReader(file, 65537))
+	decoder.DisallowUnknownFields()
+	if err = decoder.Decode(&r); err != nil {
+		return r, err
+	}
+	var extra any
+	if err = decoder.Decode(&extra); err != io.EOF {
+		return r, fmt.Errorf("recipe must contain exactly one JSON value")
+	}
+	if r.Version != 1 || r.MemoryMode != "disk-stream" {
+		return r, fmt.Errorf("version1 recipe and explicit memory_mode=disk-stream required")
+	}
+	if r.Files.Revision == "" {
+		r.Files.Revision = sourceRevision
+	}
+	if revision, e := hex.DecodeString(r.Files.Revision); e != nil || (len(revision) != 20 && len(revision) != 32) {
+		return r, fmt.Errorf("explicit implementation revision or revision-injected build required")
+	}
+	if sourceRevision != "unknown" && sourceRevision != r.Files.Revision {
+		return r, fmt.Errorf("recipe implementation revision differs from this build")
+	}
+	if digest, e := hex.DecodeString(r.Files.CodeSHA256); e != nil || len(digest) != 32 {
+		return r, fmt.Errorf("trusted code SHA256 required")
+	}
+	if r.Files.CodeLimits.MaxElements == 0 || r.Files.CodeLimits.MaxPayloadBytes == 0 || r.Files.CodePath == "" || r.Files.MessagePath == "" || r.Files.Directory == "" {
+		return r, fmt.Errorf("explicit code/input/directory and code limits required")
+	}
+	parent, err := filepath.Abs(filepath.Dir(path))
+	if err != nil {
+		return r, err
+	}
+	for _, value := range []*string{&r.Files.CodePath, &r.Files.MessagePath, &r.Files.Directory, &r.Options.CUDAPath} {
+		if *value != "" && !filepath.IsAbs(*value) {
+			*value = filepath.Join(parent, *value)
+		}
+	}
+	return r, nil
+}
+func headerPlan(r recipe) (lrs.StreamingClientPlan, error) {
+	info, err := os.Stat(r.Files.CodePath)
+	if err != nil {
+		return lrs.StreamingClientPlan{}, err
+	}
+	if !info.Mode().IsRegular() {
+		return lrs.StreamingClientPlan{}, fmt.Errorf("code must be a regular local file")
+	}
+	file, err := os.Open(r.Files.CodePath)
+	if err != nil {
+		return lrs.StreamingClientPlan{}, err
+	}
+	h, err := lrs.ReadScalingCodeHeader(file)
+	ce := file.Close()
+	if err != nil {
+		return lrs.StreamingClientPlan{}, err
+	}
+	if ce != nil {
+		return lrs.StreamingClientPlan{}, ce
+	}
+	if info.Size() != int64(h.Bytes) || h.N > r.Files.CodeLimits.MaxElements || h.Bytes-h.POffset > r.Files.CodeLimits.MaxPayloadBytes {
+		return lrs.StreamingClientPlan{}, fmt.Errorf("code extent/limits differ from header")
+	}
+	return lrs.PlanStreamingClient(h, r.Options)
+}
+
+func run(args []string, stdout, stderr io.Writer) (err error) {
+	began := time.Now()
+	f := flag.NewFlagSet("pir-encode", flag.ContinueOnError)
+	f.SetOutput(stderr)
+	config := f.String("config", "", "version1 JSON recipe; relative paths resolve beside it")
+	dry := f.Bool("dry-run", false, "print unverified header/capacity plan; no backend, profile or output writes")
+	resume := f.Bool("resume", false, "verify/reuse completed output; no unfinished numerical restart")
+	profilePath := f.String("profile", "", "fresh CPU profile; default unique file beside destination")
+	if err = f.Parse(args); err != nil {
+		return err
+	}
+	if f.NArg() != 0 || *config == "" {
+		return fmt.Errorf("-config is required; no positional arguments")
+	}
+	r, err := readRecipe(*config)
+	if err != nil {
+		return err
+	}
+	if *resume {
+		r.Files.Resume = true
+	}
+	plan, err := headerPlan(r)
+	if err != nil {
+		return err
+	}
+	encoder := json.NewEncoder(stdout)
+	encoder.SetIndent("", "  ")
+	if *dry {
+		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "dry-run", HeaderOnlyUnverified: true, Plan: plan, WallSeconds: time.Since(began).Seconds()})
+	}
+	// This command owns its process logging policy. Library callers retain control.
+	if os.Getenv("LIFTRS_CPU_PROGRESS") == "" {
+		os.Setenv("LIFTRS_CPU_PROGRESS", "1")
+	}
+	if os.Getenv("LIFTRS_GPU_TAYLOR_PROGRESS") == "" {
+		os.Setenv("LIFTRS_GPU_TAYLOR_PROGRESS", "bounded")
+	}
+	var profile *os.File
+	if *profilePath == "" {
+		profile, err = os.CreateTemp(filepath.Dir(r.Files.Directory), "pir-encode-*.pprof")
+	} else {
+		profile, err = os.OpenFile(*profilePath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	}
+	if err != nil {
+		return err
+	}
+	if err = pprof.StartCPUProfile(profile); err != nil {
+		profile.Close()
+		return err
+	}
+	stopped := false
+	stop := func() error {
+		if stopped {
+			return nil
+		}
+		stopped = true
+		pprof.StopCPUProfile()
+		return profile.Close()
+	}
+	defer func() {
+		if e := stop(); err == nil {
+			err = e
+		}
+	}()
+	event := func(phase, kind string, done, total uint64) {
+		json.NewEncoder(stderr).Encode(map[string]any{"utc": time.Now().UTC().Format(time.RFC3339Nano), "phase": phase, "event": kind, "completed": done, "total": total, "unit": "phase-work", "elapsed_seconds": time.Since(began).Seconds(), "cpu_profile": profile.Name()})
+	}
+	event("client", "started", 0, 1)
+	last := time.Now()
+	result, err := lrs.EncodeStreamingClient(r.Files, r.Options, func(phase string, done, total uint64) {
+		if done == 0 || done == total || time.Since(last) >= 30*time.Second {
+			event(phase, "progress", done, total)
+			last = time.Now()
+		}
+	})
+	if err != nil {
+		event("client", "error", 0, 1)
+		return err
+	}
+	if err = stop(); err != nil {
+		return err
+	}
+	event("client", "completed", 1, 1)
+	mode := "encoded"
+	if result.Recovered {
+		mode = "recovered"
+	}
+	return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: mode, Plan: result.Plan, Result: &result, Profile: profile.Name(), WallSeconds: time.Since(began).Seconds()})
+}
+func main() {
+	if err := run(os.Args[1:], os.Stdout, os.Stderr); err != nil {
+		if err == flag.ErrHelp {
+			return
+		}
+		fmt.Fprintf(os.Stderr, "%s pir-encode: %v\n", time.Now().UTC().Format(time.RFC3339Nano), err)
+		os.Exit(1)
+	}
+}

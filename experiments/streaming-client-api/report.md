@@ -1,7 +1,6 @@
 # Public local-file client API
 
-STREAM-018. Public plan/managed execution and focused CPU/ordinary recovery tests
-pass; scheduled CPU/CUDA and separate ordinary-binary integration pending.
+STREAM-018. **Verified91327: public CPU/CUDA API and separate ordinary-binary recovery passed.**
 [Usage/API guide](../../docs/streaming-client.md),
 [public API](../../encoding/liftrs-shared/streaming_api.go),
 [CPU factory](../../encoding/liftrs-shared/streaming_backend_cpp.go),
@@ -112,3 +111,38 @@ ordinary/combined vet/controller/resource/syntax checks passed before submission
 Actual public CPU/CUDA and separate ordinary-binary integration timings/results
 pending. Source and receipt are separate commits; register ignored notifier and
 yield without polling. Submission is not success or full-size client acceptance.
+
+
+## Verified result91327
+
+[Receipt](submission-api-01.json), [review script](analyze.py),
+[analysis](runs/api-01/analysis.json), [results](runs/api-01/results.json),
+[samples](runs/api-01/cases.json), [ordinary recovery](runs/api-01/ordinary-recovery.json),
+[profile](runs/api-01/cpu.pprof), [ordinary profile](runs/api-01/ordinary.pprof),
+[profile summary](runs/api-01/profile.log), [Slurm log](slurm-91327.log).
+Recheck with `python3 experiments/streaming-client-api/analyze.py`.
+
+Source87b83814,1104 committed inputs/165485 raw bytes, independent scalar/Go
+coordinate/packed oracle, all metadata/commit/source/file hashes, actual reported
+ownership/capacity, both profiles and command/guard checks independently verify.
+Genuine s6,t4,K589,N4096; each output3072 bytes. HPC1H200/4 CPU cores/16 GiB requested
+RAM; native worker RSS143.816 MiB, controller72.519 seconds. Short ordinary worker
+RSS was not caught by the1-second sampler; zero sample is **not zero process RAM**.
+
+| Backend | Public initial total | Encoding only | Backend setup | Same-build recovery | Separate CGO-disabled recovery |
+|---|---|---|---|---|---|
+| CPU |1.07695 seconds |1.04158 seconds |0.00371 seconds |0.00599 seconds |0.00349 seconds |
+| CUDA hybrid |2.31012 seconds |1.13958 seconds |1.14491 seconds |0.00599 seconds |0.00339 seconds |
+
+Backend host capacities reported39.883 KiB(CPU),40.625 KiB(hybrid including Go
+setup-table peak); native scratch/runtime/RSS extra. GPU owned0.077 MiB maximum,
+context/driver extra. All owners closed before return. Separate ordinary binary
+recovered **both** outputs with zero backend setup/ownership. These are small
+profiled warm NFS diagnostics; cold CUDA context dominates setup here, no full-size
+or laptop/SSD speedup follows. Public initial clock includes source scan/setup,
+unlike old internal clocks; do not compare their totals without boundaries.
+
+Next [CLI and retained genuine s8 case](../streaming-client-cli/report.md): strict
+explicit disk-stream recipe, header-only no-write dry run, retained profiles and
+bounded stderr progress; reuse published code/support read-only and compare full
+CPU/CUDA CLI output against independent Go orbit/array reference. No new preprocessing.
