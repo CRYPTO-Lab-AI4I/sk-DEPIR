@@ -1037,3 +1037,26 @@ by global coordinate in bounded chunks; no full reference matrix is held.
 [Tile-size experiment](../../experiments/streaming-file-transpose/report.md)
 compares complete file/layout/fsync latency against buffer/call costs before a
 shared executor selects tiling. Ordinary Go builds need no CUDA or C++.
+
+
+`newFileFFTPlan` / `applyFileFFT` compose those transposes with the existing
+`rankAdditiveSchedule`, `rankSeparableSchedule` and bounded Taylor window schedule.
+Fused local groups use the same native recurrence; higher levels gather snapshots
+from the private file. Row/column vectors keep checked global origins and canonical
+layout. The first work file is both input and final result, the second private
+transpose scratch. Shape, width, regular-file alias/extent and all degree metadata
+are admitted before mutation. Errors leave private files partial; callers own
+sync/recovery/publication. Never pass immutable preprocessing as work files.
+
+The storage core imports no C++/CUDA packages. Explicit arithmetic callbacks must
+match the exact field/domain and admit their own scratch/device/runtime overhead;
+there is no backend fallback. Plan storage peak is four tile equivalents, with
+runtime/heap retention, OS cache and backend allocations additional. The general
+`PlanStreamingEncoding` CPU worker scratch now takes the maximum over every
+prefix/full axis, including extra short-vector workers at non-power-of-two tiles.
+
+[Independent CPU Horner/inverse checks](streaming_fft_cpp_test.go) pass for forced
+window/fused schedules and odd shapes; [CPU/CUDA integration](../../experiments/streaming-file-fft/report.md)
+is prepared, not validated until its saved results pass review. The declared
+hybrid uses CPU local groups and CUDA windows/vectors. Full products, artifact
+streaming, canonical packed sink and complete database encoding remain unfinished.

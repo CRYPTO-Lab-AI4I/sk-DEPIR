@@ -212,3 +212,54 @@ extern "C" int liftrs_wide_matrix_taylor(const liftrs_wide_matrix *m,
     return 1;
   }
 }
+
+extern "C" int liftrs_wide_matrix_taylor_degrees(const liftrs_wide_matrix *m,
+    unsigned level,uint64_t *degrees,size_t available,size_t *count,char *error,size_t capacity) {
+  try {
+    if (!m || !degrees || !count || level>=m->dim-m->split)
+      throw std::runtime_error("CPU Taylor degree owner/level");
+    const auto &terms=m->rows->taylor_terms[level];
+    if (available<terms.size()) throw std::runtime_error("CPU Taylor degree buffer");
+    for (size_t j=0;j<terms.size();j++) degrees[j]=terms[j].degree;
+    *count=terms.size();return 0;
+  } catch(const std::exception &e) {fail(error,capacity,e.what());return 1;}
+}
+namespace {
+template<class Word>
+void matrix_taylor_window(const liftrs_wide_matrix *m,Word *data,size_t words,
+    unsigned workers,unsigned level,bool quotient,uint64_t block,uint64_t first,uint64_t count) {
+  const auto &terms=m->rows->taylor_terms[level];
+  const uint64_t domain=uint64_t(1)<<m->dim,half=uint64_t(1)<<(m->split+level);
+  const uint64_t minimum=terms.empty()?half:terms.front().degree,
+      maximum=terms.empty()?0:terms.back().degree,
+      begin=quotient?0:minimum,end=quotient?maximum:half;
+  if (terms.empty() || !minimum || maximum>half/2 || block>=domain || block%(2*half) ||
+      !count || first<begin || first>end || count>end-first || count>SIZE_MAX/(terms.size()+1) ||
+      words!=count*(terms.size()+1) || words>SIZE_MAX/sizeof(Word))
+    throw std::runtime_error("CPU Taylor packed window extent");
+  const auto &field=m->rows->transform.f;
+  if (sizeof(Word)==4 && field.q>(uint64_t(1)<<32)) throw std::runtime_error("CPU Taylor window slot width");
+  for (size_t j=0;j<words;j++)
+    if (uint64_t(data[j])>=field.q) throw std::runtime_error("CPU Taylor window field value");
+  const size_t chunk=8192;
+  liftrs::execution::parallel_jobs((count+chunk-1)/chunk,workers,[&](size_t job) {
+    const size_t stop=std::min<uint64_t>(count,(job+1)*chunk);
+    for (size_t j=job*chunk;j<stop;j++)
+      data[j]=liftrs::execution::taylor_gather(data[j],terms,field,first+j,quotient,
+          [&](size_t slot,size_t) {return data[(slot+1)*count+j];});
+  });
+}
+}
+extern "C" int liftrs_wide_matrix_taylor_window(const liftrs_wide_matrix *m,
+    void *data,size_t words,unsigned width,unsigned workers,unsigned level,int quotient,
+    uint64_t block,uint64_t first,uint64_t count,uint64_t *ns,char *error,size_t capacity) {
+  try {
+    if (!m || !data || !ns || !workers || workers>64 || level>=m->dim-m->split ||
+        (width!=4 && width!=8) || (quotient!=0 && quotient!=1))
+      throw std::runtime_error("CPU Taylor window owner/level/workers");
+    const auto begin=std::chrono::steady_clock::now();
+    if (width==4) matrix_taylor_window(m,static_cast<uint32_t*>(data),words,workers,level,quotient,block,first,count);
+    else matrix_taylor_window(m,static_cast<uint64_t*>(data),words,workers,level,quotient,block,first,count);
+    *ns=elapsed(begin);return 0;
+  } catch(const std::exception &e) {fail(error,capacity,e.what());return 1;}
+}

@@ -539,4 +539,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 
 - [Bounded Taylor block fusion](streaming-taylor-blocks/report.md): CPU complete-block stage grouping versus per-level persistence, including file/decode/write/fsync costs; verified90705, not full encoding.
 
-- [Bounded file transpose](streaming-file-transpose/report.md): shared width-aware storage, explicit tile-memory/call costs and complete file timing; prepared, not full encoding.
+- [Bounded file transpose](streaming-file-transpose/report.md): shared width-aware storage, explicit tile-memory/call costs and complete file timing; verified90706, not full encoding.
+
+- [Shared file-backed FFT](streaming-file-fft/report.md): CPU and explicit CPU/CUDA hybrid share storage/stage ordering; prepared integration validation, not full encoding.

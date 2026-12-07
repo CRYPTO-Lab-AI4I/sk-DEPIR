@@ -42,6 +42,19 @@ template <class F> void parallel_jobs(size_t jobs, unsigned workers, F fn) {
   for (auto &t : threads)
     t.join();
 }
+// One Taylor target update, shared by full-array gathers and packed file windows.
+// Only sources in the untouched upper quarter/completed quotient are read.
+template<class Word,class Terms,class Field,class Read>
+Word taylor_gather(Word value,const Terms &terms,const Field &field,size_t j,
+                   bool quotient,Read read) {
+  size_t slot=0;
+  for (const auto &term:terms) {
+    if ((quotient && term.degree>j) || (!quotient && term.degree<=j))
+      value^=term.product.mul(field,read(slot,term.degree));
+    ++slot;
+  }
+  return value;
+}
 // h-adic conversion: coarse independent blocks use the original recurrence.
 // When high levels expose too few blocks, linearized lower degrees d<=half/2
 // allow two gathers. Quotient q[j] reads only untouched q[half+j-d] in its
@@ -72,15 +85,9 @@ void taylor(Word *data, size_t n, const Plan &plan, unsigned split, unsigned v,
                    count = std::min(end - begin, span - j);
             auto *x = data + block * size;
             for (size_t stop = j + count; j < stop; j++) {
-              Word value = x[(quotient ? half : 0) + j];
-              for (const auto &t : terms) {
-                if (quotient) {
-                  if (t.degree > j)
-                    value ^= t.product.mul(h.f, x[2 * half + j - t.degree]);
-                } else if (t.degree <= j)
-                  value ^= t.product.mul(h.f, x[half + j - t.degree]);
-              }
-              x[(quotient ? half : 0) + j] = value;
+              x[(quotient ? half : 0) + j] = taylor_gather(
+                  x[(quotient ? half : 0) + j],terms,h.f,j,quotient,
+                  [&](size_t,size_t degree) { return x[(quotient?2*half:half)+j-degree]; });
             }
             begin += count;
           }

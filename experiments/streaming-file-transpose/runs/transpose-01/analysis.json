@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "job_id": "90706",
+  "revision": "f97bff2766b570f012bb05a3caa94f458d96acec",
+  "source_files_verified": 1010,
+  "controller_seconds": 41.684319099993445,
+  "measurements": [
+    {
+      "width": 4,
+      "small_seconds": [
+        0.93792473,
+        1.496250087
+      ],
+      "batched_seconds": [
+        0.122038966,
+        0.118013193
+      ],
+      "paired_component_speedups": [
+        7.685452939678299,
+        12.67866794350696
+      ],
+      "small_buffer_bytes": 524288,
+      "batched_buffer_bytes": 33554432,
+      "output_sha256": "12c7016719118632c492ead0b04d974bf619349c5c5347e24297bab626fc9018"
+    },
+    {
+      "width": 8,
+      "small_seconds": [
+        3.973152092,
+        3.9051570030000002
+      ],
+      "batched_seconds": [
+        0.165850832,
+        0.163838376
+      ],
+      "paired_component_speedups": [
+        23.956178236115207,
+        23.835423045208895
+      ],
+      "small_buffer_bytes": 1048576,
+      "batched_buffer_bytes": 67108864,
+      "output_sha256": "fa27a97f41429120a141b776085e98774b8241e83fc98bfb5e6174151ca080b2"
+    }
+  ],
+  "maximum_sampled_worker_RSS_bytes": 158916608,
+  "retained_payload_bytes": 503316480,
+  "filesystem": "Filesystem           Type   1K-blocks       Used   Available Use% Mounted on\n10.0.23.31:/hpc/home nfs  19531250688 7682681856 11848568832  40% /hpc/home\n",
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "f63fbbe2f8310709def6edb9370c066e88098489131cddbee5cb382347938da8",
+    "cpu.pprof": "f06a8d618867b228901933a1eabd0df71803fbf7743413f605f7c9f94a18fecf",
+    "filesystem.log": "2279cf81801473e0e0e11caab2fc1aa2b5c9f4822e75b18d8c89cdd232dcb1e9",
+    "profile.log": "18a2760cfb7d1f6e4f625540eb6837bc84a0267163a7f1be98339512a9621eb4",
+    "progress.jsonl": "166fece8a819e015c4941f64b0a69ccd1192aec24825553b264d58b99b6af651",
+    "results.json": "d5b8787a84af9d9739a71b81ad8b77b7df1ac650dba3e2b22e2b95e46f28e87c",
+    "transpose.log": "ecb9fa5f845f8f8c17d8e827f7824fa11740db272cda268756baeac0191bdbf6"
+  },
+  "scope": "Profiled complete file timings on2048x4096 slots, two reversed-order samples. Warm HPC NFS, not full s16/s18 domains/FFT/encoding/laptop/GPU speedup. Slot bytes/coordinates checked independently; allocation/read/layout/write/fsync included, setup/file create/close/hash checks outside samples."
+}

@@ -1,0 +1,225 @@
+//go:build liftrs_cpp && liftrs_cuda && cgo
+
+package liftrs
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
+	cuda "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+	"time"
+)
+
+func checkFileFFTSaved(path string, expected []byte) (string, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	if !reflect.DeepEqual(raw, expected) {
+		return "", fmt.Errorf("file FFT saved bytes differ: %s", path)
+	}
+	return fmt.Sprintf("%x", sha256.Sum256(raw)), nil
+}
+
+func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string) map[string]any {
+	t.Helper()
+	h, _, err := canonicalScalingCodeHeader(s, 5, 1, 1<<uint(2*s))
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := uint64(1) << uint(dim)
+	width := uint64(h.ExtensionBytes)
+	tileWords, edge, fused := uint64(8192), uint64(64), 3
+	if dim <= 12 {
+		tileWords, edge, fused = 256, 8, 2
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 4 << 20, FuseLevels: fused})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := cpp.NewWideMatrix(s, h.Polynomial, dim, dim/2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+	input, expected, scratch := make([]Word, n), make([]uint64, n), make([]uint64, n)
+	mask := uint64(1)<<uint(2*s) - 1
+	for j := range input {
+		input[j] = Word(uint64(j+1) * 0x9e3779b97f4a7c15 & mask)
+		expected[j] = uint64(input[j])
+	}
+	oracleStart := time.Now()
+	if _, err = m.Apply(expected, scratch, 4, false); err != nil {
+		t.Fatal(err)
+	}
+	oracleSeconds := time.Since(oracleStart).Seconds()
+	want := make([]Word, n)
+	for j, v := range expected {
+		want[j] = Word(v)
+	}
+	inputBytes, wantBytes := fileFFTWordBytes(input, width), fileFFTWordBytes(want, width)
+	directory := filepath.Join(cache, fmt.Sprintf("s%d-dim%d", s, dim))
+	if err = os.Mkdir(directory, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(directory, "input.bin"), inputBytes, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(directory, "oracle.bin"), wantBytes, 0600); err != nil {
+		t.Fatal(err)
+	}
+	cpu := cpuFileFFTBackend[Word](m, p, 4)
+	var samples []map[string]any
+	var gpu *cuda.VectorPreparation
+	defer func() {
+		if gpu != nil {
+			gpu.Close()
+		}
+	}()
+	for _, name := range []string{"cpu", "cuda-hybrid"} {
+		backend := cpu
+		var transferBytes, tileCalls uint64
+		if name == "cuda-hybrid" {
+			base, e := NewBinaryField(s, h.Polynomial)
+			if e != nil {
+				t.Fatal(e)
+			}
+			tables := newBoundedPreparationProducts(base, 18)
+			if tables == nil {
+				t.Fatal("bounded field tables")
+			}
+			gpu, e = cuda.NewVectorPreparation(cuda.PreparationOptions{Path: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), S: s, Polynomial: h.Polynomial, Delta: h.Delta, Omega: h.Omega, Logs: tables.log, Powers: tables.powers, Devices: []int{0}, MaxElements: n, DeviceBytes: 512 << 20}, tileWords)
+			if e != nil {
+				t.Fatal(e)
+			}
+			for level := 0; uint64(1)<<uint(level) < p.Rows; level++ {
+				a, e := gpu.TaylorDegrees(level)
+				if e != nil {
+					t.Fatal(e)
+				}
+				b, e := m.TaylorDegrees(level)
+				if e != nil || !reflect.DeepEqual(a, b) {
+					t.Fatal("CPU/CUDA degree mismatch", e)
+				}
+			}
+			// Explicit hybrid: CPU handles admitted fused local Taylor groups;
+			// CUDA handles high source windows and parallel vector transforms.
+			// This is a declared composition, not an unavailable-backend fallback.
+			backend.Degrees = gpu.TaylorDegrees
+			backend.Vectors = func(data []Word, columns, inverse bool, first, count uint64) error {
+				transferBytes += uint64(len(data)) * width
+				tileCalls++
+				switch v := any(data).(type) {
+				case []uint32:
+					return gpu.ApplyParallel32(v, columns, inverse, first, count)
+				case []uint64:
+					return gpu.ApplyParallel64(v, columns, inverse, first, count)
+				}
+				return fmt.Errorf("unexpected integration width")
+			}
+			backend.Window = func(data []Word, level int, q bool, block, first, count uint64) error {
+				transferBytes += uint64(len(data)) * width
+				tileCalls++
+				tile := cuda.TaylorTile{Level: level, Quotient: q, Block: block, First: first, Count: count}
+				switch v := any(data).(type) {
+				case []uint32:
+					return gpu.Taylor32(v, tile)
+				case []uint64:
+					return gpu.Taylor64(v, tile)
+				}
+				return fmt.Errorf("unexpected integration width")
+			}
+		}
+		firstPath, secondPath := filepath.Join(directory, name+"-work.bin"), filepath.Join(directory, name+"-scratch.bin")
+		if err = os.WriteFile(firstPath, inputBytes, 0600); err != nil {
+			t.Fatal(err)
+		}
+		first, e := os.OpenFile(firstPath, os.O_RDWR, 0600)
+		if e != nil {
+			t.Fatal(e)
+		}
+		second, e := os.OpenFile(secondPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
+		if e != nil {
+			first.Close()
+			t.Fatal(e)
+		}
+		for _, inverse := range []bool{false, true} {
+			label := fmt.Sprintf("s%d-dim%d-%s-inverse%t", s, dim, name, inverse)
+			startBytes, startCalls := transferBytes, tileCalls
+			last := time.Now()
+			start := last
+			streamTileEvent(label, "started", 0, n, "values", nil)
+			stats, e := applyFileFFT(p, first, second, inverse, backend, func(phase string, done, total uint64) {
+				if done == 0 || done == total || time.Since(last) >= 30*time.Second {
+					streamTileEvent(label+"-"+phase, "progress", done, total, "phase-work", map[string]any{"elapsed_seconds": time.Since(start).Seconds()})
+					last = time.Now()
+				}
+			})
+			if e != nil {
+				first.Close()
+				second.Close()
+				t.Fatal(e)
+			}
+			if e = first.Sync(); e != nil {
+				first.Close()
+				second.Close()
+				t.Fatal(e)
+			}
+			seconds := time.Since(start).Seconds()
+			check := wantBytes
+			if inverse {
+				check = inputBytes
+			}
+			hash, e := checkFileFFTSaved(firstPath, check)
+			if e != nil {
+				first.Close()
+				second.Close()
+				t.Fatal(e)
+			}
+			if !inverse {
+				if e = os.WriteFile(filepath.Join(directory, name+"-forward.bin"), check, 0600); e != nil {
+					t.Fatal(e)
+				}
+			}
+			owned := uint64(0)
+			if gpu != nil {
+				owned = gpu.OwnedBytes()
+				if owned > 512<<20 {
+					t.Fatal("owned device cap")
+				}
+			}
+			samples = append(samples, map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": transferBytes - startBytes, "gpu_tile_calls": tileCalls - startCalls})
+			streamTileEvent(label, "verified", n, n, "values", map[string]any{"total_seconds": seconds})
+		}
+		first.Close()
+		second.Close()
+	}
+	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "fused_levels": fused, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+}
+
+func TestStreamingFileFFTIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit bounded CPU/CUDA file FFT integration")
+	}
+	var cases []map[string]any
+	for _, tc := range [][2]int{{4, 8}, {6, 12}, {16, 20}, {18, 20}} {
+		if tc[0] <= 16 {
+			cases = append(cases, measureFileFFTIntegration[uint32](t, tc[0], tc[1], cache))
+		} else {
+			cases = append(cases, measureFileFFTIntegration[uint64](t, tc[0], tc[1], cache))
+		}
+		data, err := json.MarshalIndent(cases, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(filepath.Join(out, "cases.json"), append(data, '\n'), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}

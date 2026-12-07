@@ -67,8 +67,10 @@ results. The [matched layout comparison90702](experiments/streaming-file-tiles/r
 also passed; blocking showed no consistent copy gain, so the simpler scalar
 traversal is retained. [Bounded Taylor stage fusion90705 passed](experiments/streaming-taylor-blocks/report.md#verified-result90705):
 four local s18 stages took0.14–0.21 s versus0.65–0.71 s with intermediate writes,
-using identical128 MiB host payloads. Next [measure bounded file transposes](experiments/streaming-file-transpose/report.md)
-to reduce small I/O calls in the shared CPU/CUDA schedule. No complete
+using identical128 MiB host payloads. [Bounded file transposes90706 passed](experiments/streaming-file-transpose/report.md#verified-result90706):
+64-bit complete time fell3.91–3.97→0.164–0.166 s with workspace1→64 MiB and equal
+file traffic. Next [validate the composed file-backed FFT](experiments/streaming-file-fft/report.md)
+using the same schedule for CPU and explicit CPU/CUDA hybrid arithmetic. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 
 ## Implementation and validation history

@@ -89,12 +89,6 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 	p.TotalWorkspaceBytes = 2 * p.WorkspaceFileBytes
 	switch o.Backend {
 	case "cpu":
-		// Narrow storage still uses uint64 native vector scratch. Small batches
-		// can need two storage-tile equivalents; expose that extra RAM.
-		vectorLength := uint64(1) << uint(h.Spec.FieldDegree)
-		active := min(uint64(o.Workers), tile/width/vectorLength)
-		p.CPUVectorScratchBytes = active * vectorLength * 8
-		p.HostBufferBytes = max(p.HostBufferBytes, 3*tile+p.CPUVectorScratchBytes+2*65536)
 		if o.DeviceMemoryLimit != 0 || o.DeviceReserve != 0 {
 			return StreamingEncodingPlan{}, fmt.Errorf("CPU streaming plan has device options")
 		}
@@ -111,9 +105,6 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 	default:
 		return StreamingEncodingPlan{}, fmt.Errorf("explicit cpu/cuda streaming backend required")
 	}
-	if p.HostBufferBytes > o.HostBufferLimit {
-		return StreamingEncodingPlan{}, fmt.Errorf("streaming host buffer cap exceeded")
-	}
 	lengths := [5]uint64{prefix, prefix, prefix, h.N, h.N}
 	for i, n := range lengths {
 		v := StreamingTransformPlan{Elements: n, Inverse: i == 2 || i == 4}
@@ -126,6 +117,17 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 			v.AvailableColumnWorkers = min(uint64(o.Workers), v.ColumnVectorsPerBatch)
 		}
 		p.Transforms[i] = v
+	}
+	if o.Backend == "cpu" {
+		// A shorter prefix vector can expose more active workers. Inventory all
+		// axes rather than assuming the longest vector always needs most RAM.
+		for _, v := range p.Transforms {
+			p.CPUVectorScratchBytes = max(p.CPUVectorScratchBytes, v.AvailableRowWorkers*v.RowLength*8, v.AvailableColumnWorkers*v.ColumnLength*8)
+		}
+		p.HostBufferBytes = max(p.HostBufferBytes, 3*tile+p.CPUVectorScratchBytes+2*65536)
+	}
+	if p.HostBufferBytes > o.HostBufferLimit {
+		return StreamingEncodingPlan{}, fmt.Errorf("streaming host buffer cap exceeded")
 	}
 	return p, nil
 }

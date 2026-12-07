@@ -150,15 +150,23 @@ Grouped local stages are retained within explicit caps. Fourteen higher s18
 Taylor levels, full file schedule, canonical packing and full encoding remain
 unrun; no resident default or new full ETA.
 
-Next [bounded file transpose](../experiments/streaming-file-transpose/report.md):
-shared4/8-byte storage, overflow/alias/truncation/coordinate tests pass. Planned
-2048×4096-slot component:64-bit workspace1 MiB→64 MiB,65536→8192 logical
-read+write calls, same64 MiB read +64 MiB write. Runtime unmeasured; a call-count
-reduction is not a speedup. Smaller tiles remain explicit for constrained memory.
-No extra file pass, backend dependency or full-domain array is introduced.
-[Comparison90706 submitted](../experiments/streaming-file-transpose/submission-transpose-01.json),
-pinnedf97bff2, HPC4 allocated CPU cores/16 GiB requested RAM/zero GPUs, unchanged
-memory/storage/deadline ceiling. Results pending; no full-client ETA.
+[Bounded file transpose90706](../experiments/streaming-file-transpose/report.md#verified-result90706)
+**passed**, pinnedf97bff2:1010 build inputs/profile/480 MiB file SHA checks pass,
+no guard events. HPC4 allocated CPU cores,16 GiB requested RAM,zero GPUs. At8-byte
+width on2048×4096 slots, complete time3.905–3.973→0.164–0.166 s, with workspace
+1→64 MiB; logical calls65536→8192, same64 MiB read +64 MiB write. Sampled worker
+RSS151.555 MiB, controller41.684 s.4-byte equivalent0.938–1.496→0.118–0.122 s,
+workspace512 KiB→32 MiB. Two profiled warm **NFS** samples are not a full-domain,
+SSD/laptop or GPU comparison. Larger tiles are retained when admitted; constrained
+smaller tiling stays explicit. No existing resident default changes.
+
+Next [composed file-backed FFT](../experiments/streaming-file-fft/report.md) shares
+stage ordering/storage across CPU and explicit CPU-local-Taylor/CUDA-window-vector
+hybrid. Ordinary Go storage and independent CPU small Horner/inverse/window tests
+pass. New CPU window arithmetic reuses native gathers. Four-tile storage inventory
+plus external backend scratch is explicit; general CPU planning now covers shorter
+prefix axes with more workers. Scheduled CPU/CUDA integration remains unmeasured.
+No full low-memory database encoding or new s18 ETA is established.
 
 ## Current distributed preprocessing step
 

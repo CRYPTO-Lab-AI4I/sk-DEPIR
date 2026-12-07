@@ -161,3 +161,65 @@ func TestBoundedCPUTaylorJoinedPasses(t *testing.T) {
 		t.Fatal("joined inverse differs", err)
 	}
 }
+
+func TestBoundedCPUTaylorWindowAdmission(t *testing.T) {
+	poly, _ := wideTestField(t, 18)
+	m, err := NewWideMatrix(18, poly, 8, 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+	terms, err := m.TaylorDegrees(0)
+	if err != nil || len(terms) == 0 {
+		t.Fatal("degree metadata", err)
+	}
+	tile := TaylorWindow{Level: 0, Quotient: true, Count: 1}
+	data := make([]uint64, len(terms)+1)
+	for j := range data {
+		data[j] = uint64(j + 1)
+	}
+	before := append([]uint64(nil), data...)
+	for _, bad := range []TaylorWindow{{Level: -1, Count: 1}, {Level: 4, Count: 1}, {Level: 0, Quotient: true, Block: 1, Count: 1}, {Level: 0, Quotient: true, Block: 256, Count: 1}, {Level: 0, Quotient: true, First: 16, Count: 1}, {Level: 0, Count: 1}, {Level: 0, Quotient: true, Count: ^uint64(0)}} {
+		if _, err = m.ApplyTaylorWindow64(data, 4, bad); err == nil || !reflect.DeepEqual(data, before) {
+			t.Fatal("window admission mutated/accepted", bad, err)
+		}
+	}
+	if _, err = m.ApplyTaylorWindow64(data[:len(data)-1], 4, tile); err == nil {
+		t.Fatal("window snapshot extent")
+	}
+	data[len(data)-1] = 1 << 36
+	before = append([]uint64(nil), data...)
+	if _, err = m.ApplyTaylorWindow64(data, 4, tile); err == nil || !reflect.DeepEqual(data, before) {
+		t.Fatal("window field value")
+	}
+	if _, err = m.ApplyTaylorWindow32(make([]uint32, len(data)), 4, tile); err == nil {
+		t.Fatal("window narrow slot")
+	}
+	if _, err = m.TaylorDegrees(4); err == nil {
+		t.Fatal("bad degree level")
+	}
+	m.Close()
+	if _, err = m.TaylorDegrees(0); err == nil {
+		t.Fatal("closed degree owner")
+	}
+}
+
+func TestBoundedCPUTaylorWindowHighBlock(t *testing.T) {
+	poly, _ := wideTestField(t, 18)
+	m, err := NewWideMatrix(18, poly, 36, 18)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+	terms, err := m.TaylorDegrees(0)
+	if err != nil || !reflect.DeepEqual(terms, []uint64{1}) {
+		t.Fatal("full base-subspace degree", terms, err)
+	}
+	// X^(2^18)+X has coefficient1. Identical block-local inputs must produce
+	// the same target at an aligned global block above2^32, without truncation.
+	data := []uint64{0x123456789, 0x765432101}
+	source := data[1]
+	if _, err = m.ApplyTaylorWindow64(data, 4, TaylorWindow{Level: 0, Quotient: true, Block: 1 << 35, Count: 1}); err != nil || data[0] != 0x123456789^source || data[1] != source {
+		t.Fatal("high Taylor block", data, err)
+	}
+}

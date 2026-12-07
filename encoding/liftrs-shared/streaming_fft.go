@@ -1,0 +1,290 @@
+package liftrs
+
+import (
+	"encoding/binary"
+	"fmt"
+	"io"
+	"math"
+	"math/bits"
+	"os"
+	"time"
+)
+
+// Internal storage plan, not an encoding/code authenticator. Callback metadata
+// must describe this exact canonical binary domain. Four tiles cover two live
+// storage tiles plus transpose workspace; CPU/device callback scratch is extra.
+type fileFFTOptions struct {
+	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
+	FuseLevels                                           int
+}
+type fileFFTPlan struct {
+	Options                                    fileFFTOptions
+	Rows, Columns, TileWords, HostPayloadBytes uint64
+	Forward, Backward                          fileTransposePlan
+}
+
+func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
+	var p fileFFTPlan
+	n := o.Elements
+	if n < 4 || n > 1<<40 || n&(n-1) != 0 || (o.Width != 4 && o.Width != 8) || o.TileBytes == 0 || o.TileBytes%o.Width != 0 || o.TransposeEdge == 0 {
+		return p, fmt.Errorf("file FFT shape/width/tile")
+	}
+	dim := bits.Len64(n) - 1
+	columns := uint64(1) << uint(dim/2)
+	rows := n / columns
+	tile := min(o.TileBytes/o.Width, n)
+	levels := dim - dim/2
+	if tile < max(rows, columns) || tile > uint64(^uint(0)>>1)/o.Width || o.FuseLevels < 0 || o.FuseLevels > levels || (o.FuseLevels > 0 && columns<<uint(o.FuseLevels) > tile) {
+		return p, fmt.Errorf("file FFT vector/fused block capacity")
+	}
+	tileBytes := tile * o.Width
+	if tileBytes > math.MaxUint64/4 || 4*tileBytes > o.HostLimit {
+		return p, fmt.Errorf("file FFT host buffer cap")
+	}
+	edge := o.TransposeEdge
+	forward, err := newFileTransposePlan(rows, columns, o.Width, min(rows, edge), min(columns, edge), 2*tileBytes)
+	if err != nil {
+		return p, err
+	}
+	back, err := newFileTransposePlan(columns, rows, o.Width, min(columns, edge), min(rows, edge), 2*tileBytes)
+	if err != nil {
+		return p, err
+	}
+	return fileFFTPlan{o, rows, columns, tile, 4 * tileBytes, forward, back}, nil
+}
+
+type fileFFTBackend[Word transposeWord] struct {
+	Degrees func(int) ([]uint64, error)
+	Vectors rankVectorApply[Word]
+	Window  rankTaylorApply[Word]
+	Blocks  func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
+}
+type fileFFTStats struct {
+	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
+	Taylor, Rows, Columns, Transpose             time.Duration
+}
+
+type fileWordStore[Word transposeWord] struct {
+	file  *os.File
+	raw   []byte
+	width uint64
+	stats *fileFFTStats
+}
+
+func (s *fileWordStore[Word]) Read(offset uint64, target []Word) error {
+	size := uint64(len(target)) * s.width
+	if offset > math.MaxInt64/s.width || size > uint64(len(s.raw)) || size > math.MaxInt64-offset*s.width {
+		return fmt.Errorf("file word read extent")
+	}
+	raw := s.raw[:size]
+	n, err := s.file.ReadAt(raw, int64(offset*s.width))
+	s.stats.ReadCalls++
+	s.stats.ReadBytes += uint64(n)
+	if n != len(raw) || (err != nil && err != io.EOF) {
+		if err == nil {
+			err = io.ErrUnexpectedEOF
+		}
+		return err
+	}
+	for j := range target {
+		if s.width == 4 {
+			target[j] = Word(binary.LittleEndian.Uint32(raw[uint64(j)*s.width:]))
+		} else {
+			target[j] = Word(binary.LittleEndian.Uint64(raw[uint64(j)*s.width:]))
+		}
+	}
+	return nil
+}
+func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
+	size := uint64(len(source)) * s.width
+	if offset > math.MaxInt64/s.width || size > uint64(len(s.raw)) || size > math.MaxInt64-offset*s.width {
+		return fmt.Errorf("file word write extent")
+	}
+	raw := s.raw[:size]
+	for j, v := range source {
+		if s.width == 4 {
+			binary.LittleEndian.PutUint32(raw[uint64(j)*s.width:], uint32(v))
+		} else {
+			binary.LittleEndian.PutUint64(raw[uint64(j)*s.width:], uint64(v))
+		}
+	}
+	n, err := s.file.WriteAt(raw, int64(offset*s.width))
+	s.stats.WriteCalls++
+	s.stats.WriteBytes += uint64(n)
+	if n != len(raw) && err == nil {
+		err = io.ErrShortWrite
+	}
+	return err
+}
+
+type fileTaylorStorage[Word transposeWord] struct {
+	store *fileWordStore[Word]
+	apply rankTaylorApply[Word]
+}
+
+func (s fileTaylorStorage[Word]) Snapshot(p rankTaylorPlan, t taylorTicket, first, half uint64, snapshot []Word) error {
+	return readTaylorSnapshot(p, t, first, half, snapshot, s.store.Read)
+}
+func (s fileTaylorStorage[Word]) Send(int, taylorPacket, uint64, uint64, taylorLink[Word]) error {
+	return fmt.Errorf("file Taylor is single client")
+}
+func (s fileTaylorStorage[Word]) Apply(p rankTaylorPlan, t taylorTicket, offset uint64, snapshot []Word) error {
+	if err := s.apply(snapshot, p.Level, p.Quotient, t.Block, t.First, t.Count); err != nil {
+		return err
+	}
+	return s.store.Write(offset, snapshot[:t.Count])
+}
+
+type fileTaylorLink[Word transposeWord] struct{}
+
+func (fileTaylorLink[Word]) Barrier() {}
+func (fileTaylorLink[Word]) SendWindow(int, taylorPacket, []Word) error {
+	return fmt.Errorf("unexpected file Taylor send")
+}
+func (fileTaylorLink[Word]) ReceiveWindow(int, taylorPacket, []Word) error {
+	return fmt.Errorf("unexpected file Taylor receive")
+}
+
+// applyFileFFT consumes two private work files. Input/output canonical row order
+// is always in first; second is reusable transpose scratch. They must be distinct
+// regular files, never reusable code artifacts. Errors leave work partial; no
+// publication or restart claim. Final file sync is the caller's responsibility.
+// This shares Taylor/pass and separable stage order with resident/distributed
+// paths. Arithmetic selection is explicit in the callbacks; no fallback occurs.
+func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64)) (fileFFTStats, error) {
+	var stats fileFFTStats
+	checked, err := newFileFFTPlan(p.Options)
+	var zero Word
+	width := uint64(8)
+	if _, ok := any(zero).(uint32); ok {
+		width = 4
+	}
+	if err != nil || p != checked || width != p.Options.Width || first == nil || second == nil || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
+		return stats, fmt.Errorf("file FFT plan/width/callbacks")
+	}
+	a, err := first.Stat()
+	if err != nil {
+		return stats, err
+	}
+	b, err := second.Stat()
+	if err != nil {
+		return stats, err
+	}
+	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(p.Options.Elements*width) {
+		return stats, fmt.Errorf("file FFT work files/extent/alias")
+	}
+	// Complete metadata admission precedes any private-file mutation.
+	levels := bits.Len64(p.Rows) - 1
+	degrees := make([][]uint64, levels)
+	for level := range degrees {
+		terms, e := backend.Degrees(level)
+		if e != nil {
+			return stats, e
+		}
+		probe := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1, Level: level, Degrees: terms}
+		if _, _, _, _, e = probe.validate(); e != nil {
+			return stats, e
+		}
+		degrees[level] = append([]uint64(nil), terms...)
+	}
+	if err = second.Truncate(int64(p.Options.Elements * width)); err != nil {
+		return stats, err
+	}
+	values := make([]Word, p.TileWords)
+	store := fileWordStore[Word]{first, make([]byte, p.TileWords*width), width, &stats}
+	notify := func(phase string, done, total uint64) {
+		if notice != nil {
+			notice(phase, done, total)
+		}
+	}
+	taylor := func() error {
+		began := time.Now()
+		defer func() { stats.Taylor += time.Since(began) }()
+		base := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1}
+		return rankTaylorConversion(base, inverse, func(level int) ([]uint64, error) { return degrees[level], nil }, func(pass rankTaylorPlan, progress func(string, uint64, uint64)) error {
+			fused := p.Options.FuseLevels
+			if pass.Level < fused {
+				trigger := pass.Level == fused-1 && pass.Quotient
+				if inverse {
+					trigger = pass.Level == 0 && !pass.Quotient
+				}
+				if !trigger {
+					return nil
+				}
+				block := p.Columns << uint(fused)
+				batch := (p.TileWords / block) * block
+				notify("file-Taylor-fused", 0, p.Options.Elements)
+				for offset := uint64(0); offset < p.Options.Elements; {
+					take := min(batch, p.Options.Elements-offset)
+					data := values[:take]
+					if e := store.Read(offset, data); e != nil {
+						return e
+					}
+					if e := backend.Blocks(data, 0, fused, inverse); e != nil {
+						return e
+					}
+					if e := store.Write(offset, data); e != nil {
+						return e
+					}
+					offset += take
+					notify("file-Taylor-fused", offset, p.Options.Elements)
+				}
+				return nil
+			}
+			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{&store, backend.Window}, fileTaylorLink[Word]{}, progress)
+		}, notice)
+	}
+	vectors := func(file *os.File, columns bool) error {
+		began := time.Now()
+		defer func() {
+			if columns {
+				stats.Columns += time.Since(began)
+			} else {
+				stats.Rows += time.Since(began)
+			}
+		}()
+		store.file = file
+		defer func() { store.file = first }()
+		length, total := p.Columns, p.Rows
+		phase := "file-rows"
+		if columns {
+			length, total = p.Rows, p.Columns
+			phase = "file-columns"
+		}
+		batch := p.TileWords / length
+		notify(phase, 0, total)
+		for first := uint64(0); first < total; {
+			take := min(batch, total-first)
+			data := values[:take*length]
+			if e := store.Read(first*length, data); e != nil {
+				return e
+			}
+			if e := rankVectorRows(data, first, take, length, p.TileWords, columns, inverse, backend.Vectors, nil); e != nil {
+				return e
+			}
+			if e := store.Write(first*length, data); e != nil {
+				return e
+			}
+			first += take
+			notify(phase, first, total)
+		}
+		return nil
+	}
+	transpose := func(plan fileTransposePlan, source, destination *os.File, phase string) error {
+		began := time.Now()
+		defer func() { stats.Transpose += time.Since(began) }()
+		current, e := transposeWordFile(plan, source, destination, func(done, total uint64) { notify(phase, done, total) })
+		stats.ReadCalls += current.ReadCalls
+		stats.WriteCalls += current.WriteCalls
+		stats.ReadBytes += current.ReadBytes
+		stats.WriteBytes += current.WriteBytes
+		return e
+	}
+	err = rankAdditiveSchedule(inverse, taylor, func() error {
+		return rankSeparableSchedule(inverse, func() error { return vectors(first, false) },
+			func() error { return transpose(p.Forward, first, second, "file-transpose-columns") },
+			func() error { return vectors(second, true) },
+			func() error { return transpose(p.Backward, second, first, "file-transpose-rows") })
+	})
+	return stats, err
+}

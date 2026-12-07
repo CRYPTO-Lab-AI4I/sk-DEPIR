@@ -1,0 +1,15 @@
+# STREAM-008 prepared
+
+2026-12-07T13:49:38.546532+00:00 — Codex.
+
+90706 independently reviewed: immutable receipt/source1010 build inputs/profile/480 MiB file SHA/coordinates/calls/guards reconcile. [Report](../experiments/streaming-file-transpose/report.md#verified-result90706):8-byte rectangle3.905–3.973→0.164–0.166 s,1→64 MiB buffers, same bytes and65536→8192 calls.4-byte0.938–1.496→0.118–0.122 s,512 KiB→32 MiB.151.555 MiB sampled worker RSS,41.684 s controller. Warm profiled HPC NFS, two reversed samples, not full-domain/laptop/SSD speedup. Retain admitted larger tiles, constrained smaller tiling explicit.
+
+Implemented internal shared file FFT plan/executor: existing additive/separable/Taylor schedules, two private work files, bounded serialization/value/transpose/vector tiles, low-level fusion and high-level snapshots. CPU high-window adapter shares full-array gather update, not copied arithmetic. Checked metadata and file alias/extent before mutation; errors leave private scratch partial, no publication/restart claim. Storage core is ordinary Go with explicit backend callbacks and no fallback.
+
+CPU small transforms match independent scalar Go Horner and inverse recovery at both widths, odd dimensions and multiple forced window/fusion settings. New CPU window admission checks reject invalid shapes/values before mutation and preserve a source at a real aligned full-s18 block above2^32. Native Taylor/matrix regressions pass0.680 s; combined optional-tag CPU/file/planner/layout checks pass. Ordinary no-CUDA/no-C++ planning/transpose checks passed0.004 s. Combined native/shared go vet, Python/shell syntax, controller resource/hash/phase/call rejection tests and diff checks pass. No device execution locally.
+
+Fixed related resource ledger: CPU scratch maximum now covers every prefix/full axis rather than longest vector only; a non-power-of-two tile can activate additional short-vector workers. Focused cap regression passes. Default64 MiB CPU/CUDA plans unchanged.
+
+[Prepared experiment](../experiments/streaming-file-fft/report.md): true s4/s6 full domains and2^20-point s16/s18 subdomains, CPU versus explicit CPU-fused-local/CUDA-high-window/vector hybrid, forward/inverse with resident oracle and exact archived hashes. Same file schedule; record all phase/I/O/owned-device/transfer/call counters. Small groups force high-window integration; not a new tile-size performance baseline. Test-only resident oracle buffers are bounded and included in process guards, not claimed as client buffers.
+
+Resources: existing1H200/512 MiB-owned,4 CPU cores/16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,20-minute controller/30-minute scheduler; no resource increase. Changed paths: native gather/window APIs/tests/README; shared file FFT core/CPU-CUDA tests/planner fix/README;90706 analyzer/evidence/report; new streaming-file-fft controller/runner/report/test; main README/scaling/reference/experiment index/board. README links verified90706 and next integration. Remaining: stream prefix/pointwise products, verified code sections, canonical tight packing, complete encoding and full-runtime/capacity evidence.

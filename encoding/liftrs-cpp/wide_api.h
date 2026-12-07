@@ -35,6 +35,11 @@ int liftrs_wide_matrix_vectors(const liftrs_wide_matrix*,void*,size_t,unsigned,
  * No payload scratch or pointers retained; all input checks precede mutation. */
 int liftrs_wide_matrix_taylor(const liftrs_wide_matrix*,void*,size_t,unsigned,
     unsigned,unsigned,unsigned,int,uint64_t*,char*,size_t);
+/* Sparse degree metadata and packed target/source windows for the same Taylor
+ * recurrence. words=count*(terms+1); only first count slots are mutated. */
+int liftrs_wide_matrix_taylor_degrees(const liftrs_wide_matrix*,unsigned,uint64_t*,size_t,size_t*,char*,size_t);
+int liftrs_wide_matrix_taylor_window(const liftrs_wide_matrix*,void*,size_t,unsigned,unsigned,unsigned,int,
+    uint64_t,uint64_t,uint64_t,uint64_t*,char*,size_t);
 size_t liftrs_wide_matrix_bytes(const liftrs_wide_matrix*);
 void liftrs_wide_matrix_destroy(liftrs_wide_matrix*);
 /* Complete experimental cyclic schedule. Code/message buffers are read-only

@@ -414,3 +414,24 @@ slots, partial level intervals, serial/joined parallel passes, inverse recovery,
 per-level/fused equivalence and admission before mutation. The [bounded experiment](../../experiments/streaming-taylor-blocks/report.md)
 measures complete file/decode/arithmetic/encode/write/fsync cost rather than
 claiming the reduction in passes equals the speedup.
+
+
+`WideMatrix.TaylorDegrees(level)` and `ApplyTaylorWindow32/64` expose bounded
+source-window updates for high levels whose whole blocks cannot fit. `TaylorWindow`
+selects aligned global block, level, target-relative first/count and quotient or
+remainder pass. The packed buffer contains Count target words followed by Count
+source words per returned degree; inactive prefixes/suffixes are zero padded.
+Only targets change; source slots and caller pointers are not retained. All shape,
+field, width and worker checks precede mutation. No payload scratch is allocated.
+The CPU helper reuses the full-array gather update, including constant-product
+arithmetic; metadata and blocks remain independent of backend selection.
+
+This layout matches CUDA's existing Taylor window API. For example, after
+assembling a verified packed snapshot, `matrix.ApplyTaylorWindow64(snapshot, 4,
+TaylorWindow{Level: level, Quotient: true, Block: block, First: first, Count: count})`
+updates one quotient interval. The caller must enforce source independence and
+joined quotient/remainder ordering; [shared file scheduling](../liftrs-shared/streaming_fft.go)
+reuses the established pass/ticket scheduler instead of copying it. Native time
+includes validation/arithmetic; whole file measurements include I/O and transfers.
+[Tests](taylor_test.go) retain independent division, serial/joined equivalence,
+failed admission before mutation and an aligned full-s18 block above2^32.

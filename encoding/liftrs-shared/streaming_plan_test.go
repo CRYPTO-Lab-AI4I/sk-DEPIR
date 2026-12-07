@@ -149,3 +149,20 @@ func TestStreamingPlanNarrowVectorScratch(t *testing.T) {
 		t.Fatal("insufficient scratch/liveness cap accepted")
 	}
 }
+
+func TestStreamingPlanPrefixWorkerScratch(t *testing.T) {
+	o := streamingOptions("cpu")
+	o.Workers = 3
+	o.TileBytes = 3 * 32768 * 4
+	p, err := PlanStreamingEncoding(streamingFixture(16), o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.CPUVectorScratchBytes != 3*32768*8 {
+		t.Fatal("short prefix axis scratch underestimated", p.CPUVectorScratchBytes)
+	}
+	o.HostBufferLimit = p.HostBufferBytes - 1
+	if _, err = PlanStreamingEncoding(streamingFixture(16), o); err == nil {
+		t.Fatal("prefix scratch cap accepted")
+	}
+}

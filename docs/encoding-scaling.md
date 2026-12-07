@@ -4631,7 +4631,34 @@ lifetime accounting. A lower call count or a local Taylor speedup alone does
 not establish feasible full s18 encoding or resolve canonical output ordering.
 
 
-Bounded file-transpose component **90706 submitted**, sourcef97bff2;
+Bounded file-transpose component **90706 passed** (review below), sourcef97bff2;
 [receipt](../experiments/streaming-file-transpose/submission-transpose-01.json).
 HPC4 allocated CPU cores/16 GiB requested RAM/zero GPUs, within existing CPU
-memory/storage/deadline ceiling. Results pending, no agent monitoring/full ETA.
+memory/storage/deadline ceiling. Verified result below; no agent monitoring/full ETA.
+
+
+### STREAM-002 file transpose passed; compose the shared FFT
+
+[90706 independently passed](../experiments/streaming-file-transpose/report.md#verified-result90706):
+1010 source inputs/profile/480 MiB file hashes reconcile, no guard events.8-byte
+slots on2048×4096: complete time3.905–3.973→0.164–0.166 s for1→64 MiB workspace;
+4-byte slots0.938–1.496→0.118–0.122 s for512 KiB→32 MiB. Calls65536→8192 with
+identical bytes and no extra file/pass. Retain larger tiling when admitted;
+smaller tiles require explicit constrained-budget choice. Warm profiled HPC NFS
+with two reversed repeats; no full-size/laptop/SSD extrapolation.
+
+[Shared file FFT integration](../experiments/streaming-file-fft/report.md) now
+composes existing additive/separable/Taylor schedules using bounded storage and
+two private files. CPU fused low groups and high-window updates share existing
+native arithmetic. Explicit hybrid substitutes CUDA high windows/vector stages
+while retaining CPU local fusion; unavailable CUDA fails, never falls back.
+Independent CPU Horner/inverse tests cover forced windows/fusion and odd dimensions;
+new native admission/high-block tests preserve prior matrix regressions.
+
+Next run true s4/s6 plus2^20-point s16/s18 subdomains under existing bounded1H200/
+512 MiB-owned,4 cores/16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,
+20-minute controller/30-minute scheduler. Keep all source/profile/I/O/phase/owned
+memory and oracle/hash evidence. Small tiles here force integration coverage;
+this is not a tile-performance competition or full-size admission. After verified
+FFT composition, integrate streamed prefix/pointwise products, verified code
+sections and canonical tightly packed sink. No full streaming encoder is claimed.
