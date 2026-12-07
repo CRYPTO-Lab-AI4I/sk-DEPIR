@@ -1,0 +1,41 @@
+{
+  "code_bytes": 18769,
+  "code_sha256": "f01c76e912777620e28645b60f07cab4f3176332f8cb58b20893d43f705db191",
+  "code_verification_seconds": 0.000569788,
+  "fixture_seconds": 0.033499941,
+  "k": 589,
+  "n": 4096,
+  "prefix_elements": 2048,
+  "s": 6,
+  "samples": [
+    {
+      "backend": "cpu",
+      "gpu_D2H_payload_bytes": 0,
+      "gpu_H2D_payload_bytes": 0,
+      "gpu_tile_calls": 0,
+      "oracle_matches": true,
+      "output_sha256": "41c465736303a6b68b5882023697acb202a2b3c68b8e50385f160fd92e1bc893",
+      "owned_device_bytes": 0,
+      "read_bytes": 904220,
+      "read_calls": 5299,
+      "total_seconds": 0.837743545,
+      "write_bytes": 516224,
+      "write_calls": 2727
+    },
+    {
+      "backend": "cuda-hybrid",
+      "gpu_D2H_payload_bytes": 844544,
+      "gpu_H2D_payload_bytes": 869120,
+      "gpu_tile_calls": 863,
+      "oracle_matches": true,
+      "output_sha256": "41c465736303a6b68b5882023697acb202a2b3c68b8e50385f160fd92e1bc893",
+      "owned_device_bytes": 80488,
+      "read_bytes": 904220,
+      "read_calls": 5299,
+      "total_seconds": 1.062619855,
+      "write_bytes": 516224,
+      "write_calls": 2727
+    }
+  ],
+  "t": 4
+}

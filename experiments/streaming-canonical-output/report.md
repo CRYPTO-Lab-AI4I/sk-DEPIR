@@ -1,7 +1,7 @@
 # Canonical ordering and tightly packed output
 
-STREAM-012. **Submitted91135; focused CPU correctness checks pass, scheduled full small
-CPU/hybrid output and ordering comparison are unmeasured.** [Receipt](submission-output-01.json)
+STREAM-012. **Verified91135: genuine small CPU/hybrid packed output and synthetic
+ordering comparison passed.** [Receipt](submission-output-01.json)
 pins sourcecaeb4e3. No large-client default or full s18 runtime is adopted here.
 
 ## Implementation and representation
@@ -73,8 +73,8 @@ the proposed4 GiB client buffer cap, so those plans reject. All values are capac
 traffic **projections, not measured large support or a resource approval**.
 
 At s18, bucket mode removes4 TiB of logical I/O for about832 MiB extra stage RAM,
-within the proposed4 GiB client payload target. Runtime, cache behavior and large
-bucket initialization/scatter cost are unknown. No choice is silently adopted:
+within the proposed4 GiB client payload target. Large runtime, cache behavior and full-size
+bucket initialization/scatter cost are unknown; the bounded result below measures only small buckets. No choice is silently adopted:
 both modes require explicit options, and any future public client CLI must expose
 that choice/cap. A slower mode remains optional when faster admitted storage fits.
 This bounded comparison gathers evidence before recommending a client default.
@@ -182,3 +182,49 @@ old resident/narrow/file regressions, ordinary sorting/wide-bit/sink/capacity an
 genuine CPU output tests, optional-tag checks, combined vet/controller/syntax
 checks passed before submission. Source and receipt are separate commits; no
 monitoring. Submission is not success or a client-mode default decision.
+
+
+## Verified result91135
+
+[Receipt](submission-output-01.json), [review script](analyze.py),
+[analysis](runs/output-01/analysis.json), [results](runs/output-01/results.json),
+[genuine samples](runs/output-01/cases.json), [synthetic samples](runs/output-01/ordering.json),
+[profile](runs/output-01/cpu.pprof), [profile summary](runs/output-01/profile.log),
+[filesystem](runs/output-01/filesystem.log), [Slurm log](slurm-91135.log).
+Recheck with `python3 experiments/streaming-canonical-output/analyze.py`.
+
+Sourcecaeb4e3,1058 committed inputs and78066786 retained payload bytes independently
+verify. All commands/guards, scalar genuine coefficient/codeword/bit-address packed
+oracles, source digests, mode comparisons, raw files and profile checks pass.
+HPC1H200/4 CPU cores/16 GiB requested RAM; sampled canonical-worker RSS142.730 MiB,
+controller74.203 s. Genuine t4 s4/s6 packed outputs128/3072 bytes match for CPU
+and explicit hybrid coefficients, followed by shared CPU tagging/ordering/packing.
+These are complete small mathematical codewords, without secret permutation/masking.
+
+| Genuine case | CPU radix output | CPU bucket output | Hybrid radix output | Hybrid bucket output |
+|---|---|---|---|---|
+| s4,t4,N256 |0.00295 s |0.00203 s |0.00265 s |0.00220 s |
+| s6,t4,N4096 |0.19226 s |0.11010 s |0.20075 s |0.11641 s |
+
+Output clocks exclude the previously measured coefficient pipeline and test-only
+input restoration. These small profiled fixed-order timings are diagnostics,
+not large-mode or accelerator speedup claims.
+
+| Synthetic s10,N2^20 | Radix complete time | Bucket complete time | Radix partition time | Bucket partition time |
+|---|---|---|---|---|
+| Repeat0,radix first |0.07531 s |0.04907 s |0.04510 s |0.01475 s |
+| Repeat1,bucket first |0.11940 s |0.11305 s |0.04202 s |0.01613 s |
+
+Both modes emitted1310720 identical packed bytes. Read/write traffic including
+packed staging fell69.25→37.25 MiB (minus4 bytes), read calls40→272, write calls
+1565→541, partitions3→1. One bucket uses more scatter/packing work: pack time
+0.0141–0.0149 s versus radix0.00965–0.00983 s. Tag time varied0.014–0.078 s on warm
+shared NFS. Both modes planned5.006 MiB host payload; this case **does not test the
+projected1 GiB s18 bucket**. Complete bucket time was lower in both paired samples,
+but the noisy second pair is close. Bucket is the next ordering candidate, remaining
+explicit; no large default is selected or full s18 runtime inferred.
+
+Next [coalesce overlapping high-Taylor source reads](../streaming-taylor-reads/report.md):
+reduce file bytes/calls with bounded extra staging/copy, initially preserving packed
+snapshots and all GPU transfers. This precedes transfer/call batching and the later
+packed-input/transport/recovery integration. Full streaming s16–18 cells stay unrun.

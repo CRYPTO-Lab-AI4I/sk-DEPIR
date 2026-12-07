@@ -212,19 +212,29 @@ warm NFS diagnostics, no large/default speedup claim. Wide whole-code pipeline u
 Streamed inputs currently use uint32 base slots. The local verified reader and
 coefficient composition passed genuine small CPU/hybrid checks; wide whole-code
 validation remains unmeasured. Packed input/remote cache remain unfinished; the canonical packed sink
-has focused CPU checks, with scheduled complete-output validation pending. Full streaming-mode table cells stay unrun.
+passed genuine small CPU/hybrid validation91135 below. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
 
 ### Canonical packed output candidates
 
-[Prepared comparison](../experiments/streaming-canonical-output/report.md): both modes
+[Verified comparison91135](../experiments/streaming-canonical-output/report.md#verified-result91135): both modes
 reuse two8N-byte files and emit exactly s bits/value, with no padding overhead in
 the encoded database. Primitive-coordinate/parity tagging reuses the resident
-native loop; small independent canonical/packing/error checks pass. CPU/GPU small
-complete-output validation and synthetic ordering timings remain pending.
-[91135 submitted](../experiments/streaming-canonical-output/submission-output-01.json), sourcecaeb4e3,
-HPC1H200/512 MiB aggregate-owned/4 cores/16 GiB requested RAM, existing limits;
-actual synthetic stage peak~5.006 MiB, no full-size bucket allocation.
+native loop; small independent canonical/packing/error checks pass. Genuine s4/s6,t4 CPU/hybrid complete packed output passed against independent scalar
+codeword/bit-address oracles;128/3072 packed bytes match in both modes. Sourcecaeb4e3,
+1058 inputs/profile/78066786 retained bytes independently verify. HPC1H200/4 cores/
+16 GiB requested RAM;142.730 MiB sampled worker RSS,74.203 s controller.
+
+| Synthetic s10,N2^20 sample | Radix complete output time | Bucket complete output time | Planned host payload (both) |
+|---|---|---|---|
+| Repeat0,radix first |0.07531 seconds |0.04907 seconds |5.006 MiB |
+| Repeat1,bucket first |0.11940 seconds |0.11305 seconds |5.006 MiB |
+
+Identical1.25 MiB packed bytes. Logical read/write traffic69.25→37.25 MiB
+(minus4 bytes), partitions3→1; bucket packing takes more scatter work. Profiled
+warm HPC NFS diagnostics, noisy tag times, no full-size bucket allocation or
+laptop/SSD baseline. Bucket is the next explicit candidate; no large default
+or full-s18 ETA is selected. Full streaming-mode rows remain unrun. Next [compare Taylor source reads](#bounded-taylor-source-read-optimization).
 
 | s | Radix host payload peak | Bucket host payload peak | Radix logical ordering I/O | Bucket logical ordering I/O | Bucket bits |
 |---|---|---|---|---|---|
@@ -2028,3 +2038,17 @@ resident wide CPU implementation projects **1718.170 GiB principal arrays**
 one HPC node. Preprocessing's distributed executor does not itself implement
 multi-node client encoding. Next integrate suitable wide memory strategies and
 validate bounded canonical output before proposing a full encoding allocation.
+
+
+### Bounded Taylor source-read optimization
+
+[Prepared comparison](../experiments/streaming-taylor-reads/report.md) preserves the
+shared CPU/hybrid arithmetic and packed GPU snapshots. Explicit coalesced reads
+merge only active overlapping/adjacent source intervals, then copy back to their
+original slots. Extra admitted host staging≤4 MiB(s≤16)/8 MiB(wider slots); fewer
+file reads/bytes/decodes expected, extra copies, unchanged GPU calls/transfers,
+transforms, writes and two-file storage. Runtime remains unmeasured; original
+packed reads stay default. Focused snapshot and CPU Horner/inverse checks pass.
+Representative2^20-point s16/s18 CPU/hybrid comparison uses the unchanged one-H200/
+512 MiB-owned/4-core16 GiB-host validation subset. This is not a full encoding
+measurement or evidence of feasible full-s18 runtime.

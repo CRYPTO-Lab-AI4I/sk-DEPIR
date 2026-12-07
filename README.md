@@ -75,8 +75,12 @@ bounded s16/s18 subdomains. [Streamed spectrum products90832 passed](experiments
 CPU/hybrid FFT-product-inverse checks against independent scalar convolution.
 [Two-file prefix products90923 passed](experiments/streaming-prefix-product/report.md#verified-result90923)
 CPU/hybrid truncated-convolution, zero-tail and sibling-file checks. The [verified-code coefficient pipeline91041 passed](experiments/streaming-verified-coefficients/report.md#verified-result91041)
-genuine small CPU/hybrid checks. Next [compare canonical tightly packed output modes](experiments/streaming-canonical-output/report.md),
-with the RAM-versus-I/O trade-off explicit; no client default is selected. The code reader uses bounded checksum/range scans,
+genuine small CPU/hybrid checks. [Canonical tightly packed output91135 passed](experiments/streaming-canonical-output/report.md#verified-result91135)
+genuine small CPU/hybrid codeword/byte oracles; synthetic bucket ordering reduced
+logical traffic69.25→37.25 MiB and was faster in both small paired samples.
+Its projected s18 RAM/I/O trade-off remains unmeasured; no large default is selected.
+Next [compare coalesced Taylor source reads](experiments/streaming-taylor-reads/report.md)
+with≤4/8 MiB extra staging and unchanged arithmetic/GPU transfers. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.

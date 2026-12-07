@@ -1,0 +1,80 @@
+package liftrs
+
+import (
+	"fmt"
+	"slices"
+)
+
+// readCoalescedTaylorSnapshot is a single-client storage optimization. It reads
+// only the union of active source intervals, then copies those words into the
+// original packed slots. Arithmetic, padded zeros and GPU transfers are unchanged.
+// As with readTaylorSnapshot, the scheduler clears snapshot before calling us.
+func readCoalescedTaylorSnapshot[Word transposeWord](p rankTaylorPlan, t taylorTicket, ownFirst, half uint64, snapshot, staging []Word, read func(uint64, []Word) error) error {
+	checkedHalf, _, _, _, err := p.validate()
+	if err != nil {
+		return err
+	}
+	if p.Ranks != 1 || ownFirst != 0 || half != checkedHalf || t.Count == 0 || t.Count > p.Capacity/uint64(len(p.Degrees)+1) || t.Block > p.Domain-2*half || t.Block%(2*half) != 0 || t.First >= half || t.Count > half-t.First || read == nil {
+		return fmt.Errorf("coalesced Taylor ticket/ownership")
+	}
+	words := t.Count * uint64(len(p.Degrees)+1)
+	if uint64(len(snapshot)) < words || uint64(len(staging)) < p.Capacity {
+		return fmt.Errorf("coalesced Taylor buffer capacity")
+	}
+	type interval struct{ start, end, packed uint64 }
+	var storage [21]interval
+	spans := storage[:0]
+	for slot := range p.Degrees {
+		source, count, _ := taylorSource(p, t, slot, 0, half)
+		if count > 0 {
+			spans = append(spans, interval{start: source, end: source + count})
+		}
+	}
+	slices.SortFunc(spans, func(a, b interval) int {
+		if a.start < b.start {
+			return -1
+		}
+		if a.start > b.start {
+			return 1
+		}
+		return 0
+	})
+	merged := spans[:0]
+	for _, span := range spans {
+		if len(merged) > 0 && span.start <= merged[len(merged)-1].end {
+			merged[len(merged)-1].end = max(merged[len(merged)-1].end, span.end)
+		} else {
+			merged = append(merged, span)
+		}
+	}
+	target := t.Block + t.First
+	if p.Quotient {
+		target += half
+	}
+	if err = read(target, snapshot[:t.Count]); err != nil {
+		return err
+	}
+	var used uint64
+	for j := range merged {
+		span := &merged[j]
+		span.packed = used
+		used += span.end - span.start // Union cannot exceed the original admitted source slots.
+		if err = read(span.start, staging[span.packed:used]); err != nil {
+			return err
+		}
+	}
+	for slot := range p.Degrees {
+		source, count, offset := taylorSource(p, t, slot, 0, half)
+		if count == 0 {
+			continue
+		}
+		for _, span := range merged {
+			if source >= span.start && source+count <= span.end {
+				start := span.packed + source - span.start
+				copy(snapshot[offset:offset+count], staging[start:start+count])
+				break
+			}
+		}
+	}
+	return nil
+}

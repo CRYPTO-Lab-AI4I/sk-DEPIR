@@ -4805,9 +4805,35 @@ candidate with the user-facing memory/time uncertainty clear, then optimize full
 FFT/source/transfer costs and add packed input/transport/recovery before scaling.
 
 
-Canonical packed-output integration/comparison **91135 submitted**, sourcecaeb4e3;
-[receipt](../experiments/streaming-canonical-output/submission-output-01.json).
-Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/30-minute validation
-subset; actual synthetic peak~5.006 MiB, not the projected1 GiB bucket. Genuine
-s4/s6 CPU/hybrid output plus synthetic s10 mode comparison; results pending,
-no monitoring or full-size/default decision.
+Canonical packed-output integration/comparison **91135 verified**, sourcecaeb4e3;
+[verified report](../experiments/streaming-canonical-output/report.md#verified-result91135).
+Genuine s4/s6 CPU/hybrid scalar codeword/bit-address packed oracles match both modes.
+1058 source inputs,78066786 retained bytes/profile/guards verify. HPC1H200/4cores/
+16 GiB-requested;142.730 MiB sampled worker RSS,74.203 s controller. Synthetic s10
+radix/bucket complete times0.07531/0.04907 s then0.11940/0.11305 s; logical traffic
+69.25→37.25 MiB (minus4 bytes), both planned5.006 MiB payload. Bucket is the next
+explicit ordering candidate, but large1 GiB scatter cost and runtime remain unknown.
+No large default or full-s18 ETA follows from noisy warm HPC NFS diagnostics.
+
+### STREAM-005 reduce repeated Taylor source reads
+
+Next [bounded source-read comparison](../experiments/streaming-taylor-reads/report.md)
+merges active overlapping/adjacent intervals from the existing degree/ticket rules,
+reads/decodes the union once, then copies into unchanged packed slots. Preserve
+inactive zeros and source independence; shared CPU/CUDA arithmetic, target writes,
+transforms and GPU calls/H2D/D2H stay identical. Single-client file storage only;
+distributed/reference access remains unchanged.
+
+Trade-off: additional admitted staging≤4 MiB(s≤16)/8 MiB(wider fields), plus tiny
+interval metadata and one copy per active source slot. File calls/bytes/decodes
+should fall, setup and disk capacity are unchanged, complete runtime/copy cost
+unmeasured. Default remains packed; coalesced requires explicit selection and
+host cap. Compare2^20-point s16/s18 forward/inverse CPU and explicit hybrid using
+the established one-H200/512 MiB-owned/4-core16 GiB-host subset, saving each completed
+case/profile/raw files. Focused ordinary snapshot and native Horner/inverse tests
+cover active/clipped source ranges, modes/widths, odd dimensions and admission.
+
+After evidence review, update primary reference with exact read/call/time/memory
+costs; select only a measured candidate. Then reduce GPU call/transfer duplication,
+complete packed message/remote cache/upload/restart adapters and measure the complete
+file schedule before larger admission. Full streaming s16–18 encoding remains unrun.

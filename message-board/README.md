@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 17:46 | STREAM-013 | Prepared | [91135 verified; bounded Taylor source-read comparison ready](2026-12-07-1746-codex-stream-013-prepared.md) |
+| 2026-12-07 15:11 | STREAM-013 | Started | [Verify91135 and coalesce bounded Taylor source reads](2026-12-07-1511-codex-stream-013-started.md) |
 | 2026-12-07 15:06 | STREAM-012 | Handoff | [91135 canonical packed-output/mode comparison submitted](2026-12-07-1506-codex-stream-012-handoff.md) |
 | 2026-12-07 15:04 | STREAM-012 | Prepared | [91041 verified; explicit canonical packed output modes ready](2026-12-07-1504-codex-stream-012-prepared.md) |
 | 2026-12-07 14:37 | STREAM-012 | Started | [Verify91041 and prototype bounded canonical packed output](2026-12-07-1437-codex-stream-012-started.md) |

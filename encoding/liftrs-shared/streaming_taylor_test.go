@@ -1,0 +1,97 @@
+package liftrs
+
+import (
+	"errors"
+	"reflect"
+	"testing"
+)
+
+func checkCoalescedTaylor[Word transposeWord](t *testing.T) {
+	t.Helper()
+	data := make([]Word, 4096)
+	for j := range data {
+		data[j] = Word(j + 1)
+	}
+	var savedCalls, savedWords uint64
+	// Includes clipped inactive prefixes/suffixes, overlapping/adjacent/disjoint
+	// windows and multiple blocks, using the same admitted tickets as the executor.
+	for level := 0; level < 5; level++ {
+		half := uint64(16) << uint(level)
+		for _, degrees := range [][]uint64{{1}, {1, 2, half / 2}, {1, half / 4, half / 2}} {
+			for _, quotient := range []bool{false, true} {
+				p := rankTaylorPlan{Operation: 1, Domain: 4096, Columns: 16, Capacity: 128, Rank: 0, Ranks: 1, Level: level, Degrees: degrees, Quotient: quotient}
+				_, lo, hi, span, err := p.validate()
+				if err != nil {
+					t.Fatal(err)
+				}
+				cursor := newTaylorCursor(p, 0, half, lo, hi, span)
+				for {
+					ticket, ok := cursor.take()
+					if !ok {
+						break
+					}
+					count := ticket.Count * uint64(len(degrees)+1)
+					a, b := make([]Word, count), make([]Word, count)
+					calls, words := uint64(0), uint64(0)
+					read := func(offset uint64, out []Word) error {
+						calls++
+						words += uint64(len(out))
+						copy(out, data[offset:offset+uint64(len(out))])
+						return nil
+					}
+					if err = readTaylorSnapshot(p, ticket, 0, half, a, read); err != nil {
+						t.Fatal(err)
+					}
+					originalCalls, originalWords := calls, words
+					calls, words = 0, 0
+					if err = readCoalescedTaylorSnapshot(p, ticket, 0, half, b, make([]Word, p.Capacity), read); err != nil {
+						t.Fatal(err)
+					}
+					if !reflect.DeepEqual(a, b) || calls > originalCalls || words > originalWords {
+						t.Fatal("snapshot/read regression", p, ticket, calls, originalCalls, words, originalWords)
+					}
+					savedCalls += originalCalls - calls
+					savedWords += originalWords - words
+				}
+			}
+		}
+	}
+	if savedCalls == 0 || savedWords == 0 {
+		t.Fatal("no overlapping windows exercised")
+	}
+}
+func TestStreamingCoalescedTaylor(t *testing.T) {
+	checkCoalescedTaylor[uint32](t)
+	checkCoalescedTaylor[uint64](t)
+}
+func TestStreamingCoalescedAdmission(t *testing.T) {
+	p := rankTaylorPlan{Operation: 1, Domain: 256, Columns: 16, Capacity: 32, Ranks: 1, Degrees: []uint64{1, 2, 4}}
+	ticket := taylorTicket{Block: 0, First: 4, Count: 8}
+	calls := 0
+	fail := errors.New("read failed")
+	read := func(uint64, []uint32) error { calls++; return fail }
+	for _, bad := range []rankTaylorPlan{func() rankTaylorPlan { b := p; b.Ranks = 2; return b }(), func() rankTaylorPlan { b := p; b.Degrees = []uint64{2, 1}; return b }()} {
+		if readCoalescedTaylorSnapshot(bad, ticket, 0, 16, make([]uint32, 32), make([]uint32, 32), read) == nil {
+			t.Fatal("bad plan")
+		}
+	}
+	if readCoalescedTaylorSnapshot(p, ticket, 0, 16, make([]uint32, 32), make([]uint32, 31), read) == nil || calls != 0 {
+		t.Fatal("short staging touched source")
+	}
+	if err := readCoalescedTaylorSnapshot(p, ticket, 0, 16, make([]uint32, 32), make([]uint32, 32), read); !errors.Is(err, fail) {
+		t.Fatal(err)
+	}
+	o := fileFFTOptions{Elements: 256, Width: 8, TileBytes: 512, TransposeEdge: 4, HostLimit: 2048, TaylorReads: "coalesced"}
+	if _, err := newFileFFTPlan(o); err == nil {
+		t.Fatal("staging not admitted")
+	}
+	o.HostLimit += 512
+	plan, err := newFileFFTPlan(o)
+	if err != nil || plan.HostPayloadBytes != 2560 || plan.TaylorScratchBytes != 512 {
+		t.Fatal(plan, err)
+	}
+	o.TaylorReads = "unknown"
+	if _, err = newFileFFTPlan(o); err == nil {
+		t.Fatal("unknown read mode")
+	}
+}

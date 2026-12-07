@@ -98,59 +98,61 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int) {
 		}
 		want[j] = Word(out)
 	}
-	for _, fused := range []int{0, 1, 2} {
-		p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: fused})
-		if err != nil {
-			t.Fatal(err)
-		}
-		directory := t.TempDir()
-		aPath, bPath := filepath.Join(directory, "first"), filepath.Join(directory, "second")
-		if err = os.WriteFile(aPath, fileFFTWordBytes(input, width), 0600); err != nil {
-			t.Fatal(err)
-		}
-		a, err := os.OpenFile(aPath, os.O_RDWR, 0600)
-		if err != nil {
-			t.Fatal(err)
-		}
-		b, err := os.OpenFile(bPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
-		if err != nil {
-			t.Fatal(err)
-		}
-		backend := cpuFileFFTBackend[Word](m, p, 4)
-		phases := map[string]bool{}
-		for _, inverse := range []bool{false, true} {
-			stats, e := applyFileFFT(p, a, b, inverse, backend, func(phase string, done, total uint64) {
-				phases[phase] = true
-				if done > total {
-					t.Fatal("progress")
+	for _, reads := range []string{"packed", "coalesced"} {
+		for _, fused := range []int{0, 1, 2} {
+			p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: fused, TaylorReads: reads})
+			if err != nil {
+				t.Fatal(err)
+			}
+			directory := t.TempDir()
+			aPath, bPath := filepath.Join(directory, "first"), filepath.Join(directory, "second")
+			if err = os.WriteFile(aPath, fileFFTWordBytes(input, width), 0600); err != nil {
+				t.Fatal(err)
+			}
+			a, err := os.OpenFile(aPath, os.O_RDWR, 0600)
+			if err != nil {
+				t.Fatal(err)
+			}
+			b, err := os.OpenFile(bPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
+			if err != nil {
+				t.Fatal(err)
+			}
+			backend := cpuFileFFTBackend[Word](m, p, 4)
+			phases := map[string]bool{}
+			for _, inverse := range []bool{false, true} {
+				stats, e := applyFileFFT(p, a, b, inverse, backend, func(phase string, done, total uint64) {
+					phases[phase] = true
+					if done > total {
+						t.Fatal("progress")
+					}
+				})
+				if e != nil {
+					t.Fatal("file FFT", s, dim, fused, inverse, e)
 				}
-			})
-			if e != nil {
-				t.Fatal("file FFT", s, dim, fused, inverse, e)
+				raw, e := os.ReadFile(aPath)
+				if e != nil {
+					t.Fatal(e)
+				}
+				expected := want
+				if inverse {
+					expected = input
+				}
+				if !reflect.DeepEqual(raw, fileFFTWordBytes(expected, width)) {
+					t.Fatal("file FFT/Horner/inverse mismatch", s, dim, fused, inverse)
+				}
+				if stats.ReadBytes < 4*n*width || stats.WriteBytes < 4*n*width {
+					t.Fatal("missing file stages", stats)
+				}
 			}
-			raw, e := os.ReadFile(aPath)
-			if e != nil {
-				t.Fatal(e)
+			if !phases["file-columns"] || !phases["file-rows"] || !phases["file-transpose-columns"] || (fused > 0 && !phases["file-Taylor-fused"]) {
+				t.Fatal("missing stages", phases)
 			}
-			expected := want
-			if inverse {
-				expected = input
+			if _, err = applyFileFFT(p, a, a, false, backend, nil); err == nil {
+				t.Fatal("aliased files")
 			}
-			if !reflect.DeepEqual(raw, fileFFTWordBytes(expected, width)) {
-				t.Fatal("file FFT/Horner/inverse mismatch", s, dim, fused, inverse)
-			}
-			if stats.ReadBytes < 4*n*width || stats.WriteBytes < 4*n*width {
-				t.Fatal("missing file stages", stats)
-			}
+			a.Close()
+			b.Close()
 		}
-		if !phases["file-columns"] || !phases["file-rows"] || !phases["file-transpose-columns"] || (fused > 0 && !phases["file-Taylor-fused"]) {
-			t.Fatal("missing stages", phases)
-		}
-		if _, err = applyFileFFT(p, a, a, false, backend, nil); err == nil {
-			t.Fatal("aliased files")
-		}
-		a.Close()
-		b.Close()
 	}
 }
 func TestStreamingFileFFTCPU(t *testing.T) {

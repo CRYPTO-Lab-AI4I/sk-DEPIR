@@ -1,0 +1,33 @@
+File: canonical.test
+Build ID: bfa9ed997db57a88885c9d4fd9b0567ebee40c05
+Type: cpu
+Time: 2026-12-07 16:06:18 CET
+Duration: 4.73s, Total samples = 780ms (16.48%)
+Showing nodes accounting for 780ms, 100% of 780ms total
+Showing top 25 nodes out of 122
+      flat  flat%   sum%        cum   cum%
+     290ms 37.18% 37.18%      290ms 37.18%  runtime.cgocall
+     180ms 23.08% 60.26%      180ms 23.08%  internal/runtime/syscall/linux.Syscall6
+      80ms 10.26% 70.51%      140ms 17.95%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.partitionOutputRecords
+      40ms  5.13% 75.64%       40ms  5.13%  [canonical.test]
+      40ms  5.13% 80.77%       40ms  5.13%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared/field.QuadraticField.Mul
+      30ms  3.85% 84.62%       40ms  5.13%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*packedFileSink).value
+      20ms  2.56% 87.18%       20ms  2.56%  [libc.so.6]
+      20ms  2.56% 89.74%      240ms 30.77%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileCanonicalPacked[go.shape.uint32]
+      20ms  2.56% 92.31%      310ms 39.74%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureOrderingComparison
+      10ms  1.28% 93.59%       10ms  1.28%  crypto/internal/fips140/sha256.blockSHANI
+      10ms  1.28% 94.87%       10ms  1.28%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+      10ms  1.28% 96.15%       20ms  2.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+      10ms  1.28% 97.44%       10ms  1.28%  internal/bytealg.MakeNoZero
+      10ms  1.28% 98.72%       10ms  1.28%  runtime.memclrNoHeapPointers
+      10ms  1.28%   100%       10ms  1.28%  runtime.step
+         0     0%   100%       10ms  1.28%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%       10ms  1.28%  crypto/internal/fips140/sha256.block
+         0     0%   100%       10ms  1.28%  encoding/json.(*Encoder).Encode
+         0     0%   100%       10ms  1.28%  encoding/json/v2.MarshalEncode
+         0     0%   100%       10ms  1.28%  encoding/json/v2.implements
+         0     0%   100%       10ms  1.28%  encoding/json/v2.lookupArshaler
+         0     0%   100%       10ms  1.28%  encoding/json/v2.makeMapArshaler.func1
+         0     0%   100%       10ms  1.28%  encoding/json/v2.makeMapArshaler.func2
+         0     0%   100%       10ms  1.28%  encoding/json/v2.makeMethodArshaler
+         0     0%   100%       10ms  1.28%  encoding/json/v2.marshalEncode

@@ -14,13 +14,14 @@ GLOBALS['HERE']=HERE
 GLOBALS['BUDGET']=dict(BASE['BUDGET'],cpus=4,GPUs=1)
 
 
-def verify(rows):
-    assert [(r['s'],r['dimension'])for r in rows]==[(4,8),(6,12),(16,20),(18,20)]
+def verify(rows, shapes=((4,8),(6,12),(16,20),(18,20))):
+    assert [(r['s'],r['dimension'])for r in rows]==list(shapes)
     for r in rows:
         assert r['elements']==1<<r['dimension'] and r['width']==(4 if r['s']<=16 else 8)
         assert r['tile_words']==(256 if r['dimension']<=12 else 8192)
         assert r['fused_levels']==(2 if r['dimension']<=12 else 3)
-        assert r['storage_host_payload_bytes']==4*r['tile_words']*r['width']
+        extra=min(r['tile_words'],1<<20)*r['width'] if r.get('taylor_read_mode')=='coalesced' else 0
+        assert r['storage_host_payload_bytes']==4*r['tile_words']*r['width']+extra
         samples=r['samples']
         assert len(samples)==4 and {(s['backend'],s['inverse'])for s in samples}=={(b,i)for b in ('cpu','cuda-hybrid')for i in (False,True)}
         for s in samples:

@@ -12,14 +12,17 @@ import (
 
 // Internal storage plan, not an encoding/code authenticator. Callback metadata
 // must describe this exact canonical binary domain. Four tiles cover two live
-// storage tiles plus transpose workspace; CPU/device callback scratch is extra.
+// storage tiles plus transpose workspace; optional Taylor staging is admitted
+// separately. CPU/device callback scratch is extra.
 type fileFFTOptions struct {
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	FuseLevels                                           int
+	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
 }
 type fileFFTPlan struct {
 	Options                                    fileFFTOptions
 	Rows, Columns, TileWords, HostPayloadBytes uint64
+	TaylorScratchBytes                         uint64
 	Forward, Backward                          fileTransposePlan
 }
 
@@ -37,8 +40,15 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if tile < max(rows, columns) || tile > uint64(^uint(0)>>1)/o.Width || o.FuseLevels < 0 || o.FuseLevels > levels || (o.FuseLevels > 0 && columns<<uint(o.FuseLevels) > tile) {
 		return p, fmt.Errorf("file FFT vector/fused block capacity")
 	}
+	if o.TaylorReads != "" && o.TaylorReads != "packed" && o.TaylorReads != "coalesced" {
+		return p, fmt.Errorf("file FFT Taylor read mode")
+	}
+	scratch := uint64(0)
+	if o.TaylorReads == "coalesced" {
+		scratch = min(tile, 1<<20) * o.Width
+	}
 	tileBytes := tile * o.Width
-	if tileBytes > math.MaxUint64/4 || 4*tileBytes > o.HostLimit {
+	if tileBytes > math.MaxUint64/4 || 4*tileBytes > o.HostLimit || scratch > o.HostLimit-4*tileBytes {
 		return p, fmt.Errorf("file FFT host buffer cap")
 	}
 	edge := o.TransposeEdge
@@ -50,7 +60,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{o, rows, columns, tile, 4 * tileBytes, forward, back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -132,11 +142,15 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 }
 
 type fileTaylorStorage[Word transposeWord] struct {
-	store *fileWordStore[Word]
-	apply rankTaylorApply[Word]
+	store   *fileWordStore[Word]
+	apply   rankTaylorApply[Word]
+	staging []Word
 }
 
 func (s fileTaylorStorage[Word]) Snapshot(p rankTaylorPlan, t taylorTicket, first, half uint64, snapshot []Word) error {
+	if s.staging != nil {
+		return readCoalescedTaylorSnapshot(p, t, first, half, snapshot, s.staging, s.store.Read)
+	}
 	return readTaylorSnapshot(p, t, first, half, snapshot, s.store.Read)
 }
 func (s fileTaylorStorage[Word]) Send(int, taylorPacket, uint64, uint64, taylorLink[Word]) error {
@@ -235,6 +249,10 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	taylor := func() error {
 		began := time.Now()
 		defer func() { stats.Taylor += time.Since(began) }()
+		var staging []Word
+		if p.TaylorScratchBytes != 0 {
+			staging = make([]Word, p.TaylorScratchBytes/width)
+		}
 		base := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1}
 		return rankTaylorConversion(base, inverse, func(level int) ([]uint64, error) { return degrees[level], nil }, func(pass rankTaylorPlan, progress func(string, uint64, uint64)) error {
 			fused := p.Options.FuseLevels
@@ -266,7 +284,7 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 				}
 				return nil
 			}
-			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{&store, backend.Window}, fileTaylorLink[Word]{}, progress)
+			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{store: &store, apply: backend.Window, staging: staging}, fileTaylorLink[Word]{}, progress)
 		}, notice)
 	}
 	vectors := func(file fileRegion, columns bool) error {

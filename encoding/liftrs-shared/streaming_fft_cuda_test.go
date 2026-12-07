@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string) map[string]any {
+func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string, reads ...string) map[string]any {
 	t.Helper()
 	h, _, err := canonicalScalingCodeHeader(s, 5, 1, 1<<uint(2*s))
 	if err != nil {
@@ -27,7 +27,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	if dim <= 12 {
 		tileWords, edge, fused = 256, 8, 2
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 4 << 20, FuseLevels: fused})
+	readMode := "packed"
+	if len(reads) > 0 {
+		readMode = reads[0]
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 4 << 20, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -165,7 +169,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "fused_levels": fused, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {
@@ -218,4 +222,34 @@ func hybridFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu 
 		return fmt.Errorf("unexpected integration width")
 	}
 	return backend
+}
+
+// Compare only the representative wide/narrow subdomains; focused tests already
+// cover genuine small domains. Persist each completed mode before later work.
+func TestStreamingTaylorReadsComparison(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit bounded Taylor read comparison")
+	}
+	var cases []map[string]any
+	for _, reads := range []string{"packed", "coalesced"} {
+		directory := filepath.Join(cache, reads)
+		if err := os.Mkdir(directory, 0700); err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range []int{16, 18} {
+			if s == 16 {
+				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, reads))
+			} else {
+				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, reads))
+			}
+			data, err := json.MarshalIndent(cases, "", "  ")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(filepath.Join(out, "cases.json"), append(data, '\n'), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
 }
