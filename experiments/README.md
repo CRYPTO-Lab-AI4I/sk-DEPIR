@@ -547,4 +547,6 @@ rewriting measurement hashes. Archived RM benchmarks/plot are isolated in
 
 - [Two-file prefix products](streaming-prefix-product/report.md): sibling file regions, streamed base operands, truncation and zero-padding without a third work file; verified90923 CPU/CUDA integration, not full encoding.
 
-- [Verified-file cyclic coefficients](streaming-verified-coefficients/report.md): bounded code verification/read-only sections and prefix/full pipeline, genuine small scalar convolution oracle; prepared, not canonical packed encoding.
+- [Verified-file cyclic coefficients](streaming-verified-coefficients/report.md): bounded code verification/read-only sections and prefix/full pipeline, genuine small scalar convolution oracle; verified91041, not canonical packed encoding.
+
+- [Canonical ordering and tightly packed output](streaming-canonical-output/report.md): explicit radix/bucket memory–I/O candidates, genuine CPU/hybrid small output and synthetic mode comparison; prepared, no large default adopted.

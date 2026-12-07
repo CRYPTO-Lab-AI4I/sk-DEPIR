@@ -1115,3 +1115,25 @@ stays explicit. Errors leave partial private files, never publish output.
 and independent direct scalar convolution; [scheduled integration](../../experiments/streaming-verified-coefficients/report.md)
 checks the same pipeline on CPU/CUDA. Canonical mapping/parity/packed sink and
 large genuine-code validation remain separate gates.
+
+
+`newFileOutputPlan` / `fileCanonicalPacked` prototype explicit `radix` and `bucket`
+canonical ordering after the last FFT. They consume the two private files as8N-byte
+tag records and emit exactly s bits/value; tags are workspace metadata, not output
+padding. A native primitive-coordinate callback supplies tagged positions and XOR
+parity, sharing the resident mapping loop. The sort checks overflow/underfill,
+then every coordinate or bucket slot exactly once while packing; no global orbit
+map is allocated. Bucket mode admits one N/B uint32 block, while radix holds only
+bounded queues/tiles. The planner reports peak payload and exact logical byte
+traffic before allocating. Native/runtime/heap retention, source/sink queues and
+OS cache are additional; no automatic mode/default or fallback is selected.
+
+Sink chunks remain provisional until success; a late duplicate or sink failure
+can leave staged prefixes and private work, never a published valid database.
+Final fsync/commit belongs to the caller. [Independent ordering/error tests](streaming_output_test.go)
+include balanced duplicate-key histograms; [genuine CPU codeword tests](streaming_output_cpp_test.go)
+compare separate bit-address packing; [scheduled comparison](../../experiments/streaming-canonical-output/report.md)
+will measure CPU/hybrid small output and synthetic ordering. At s18 the bucket
+projection uses about1.063 GiB stage payload versus256 MiB radix and4 TiB fewer
+logical ordering bytes; runtime remains unknown and requires explicit choice.
+This stage does not implement secret permutation, upload/recovery or full s18 support.

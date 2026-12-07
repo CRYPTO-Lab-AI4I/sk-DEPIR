@@ -447,3 +447,24 @@ without the forward/inverse transform schedule. [Independent scalar tests](point
 cover narrow/wide extension values, unchanged right operand, malformed requests
 and closed owners. CPU calls require no CUDA/MPI. File/setup/I/O belongs in whole
 workflow clocks rather than the returned native interval.
+
+
+## Bounded canonical tags
+
+`NewCanonicalTagger(s, polynomial, omega)` retains only small field/constant-step
+metadata and checks a primitive generator. On a64-bit host, `Tags32/64(input,
+tags, first, workers)` maps a borrowed tile to `(position<<s)|value` records,
+returning its XOR parity. Global `first` is a coefficient index; exclude coefficient
+N-1, and combine tile parities into the coordinate-zero record. Tags64 retains
+origins above2^32. Tags32 follows narrow s≤16 slot conventions. Input values must
+fit the base field; output is uint64/disjoint/equal length, no payload scratch or
+pointer retention. Validation precedes writes; execution failures can leave tags
+partial. Close waits for active calls; never copy live handles or reuse buffers
+concurrently. For example, `tagger.Tags64(coefficients, records, first, 4)` prepares
+one tile for shared bounded canonical ordering, not a complete packed codeword.
+
+The coordinate/range/parity loop is shared with existing resident scatter; old
+wrappers keep their signature and behavior. [Independent scalar tests](canonical_test.go)
+cover narrow/wide slots, high origins, parity, invalid generators/values/extents,
+aliases and closed handles. Sorting/packing/source authenticity remains outside
+this component, and ordinary Go builds do not need CUDA or this native package.

@@ -1,7 +1,6 @@
 # Verified-file cyclic coefficients
 
-STREAM-011. **Submitted91041; independent small CPU checks pass, scheduled CPU/CUDA
-integration unmeasured.** [Receipt](submission-coefficients-01.json) pins sourcecf4b33f. This stage
+STREAM-011. **91041 passed independent source/file/profile/scalar-coefficient review.** [Receipt](submission-coefficients-01.json) pins sourcecf4b33f. This stage
 produces polynomial coefficients, not a canonical/tightly packed encoded database.
 
 ## Implementation and source trust
@@ -147,3 +146,33 @@ source mutation/alias/range/digest/cap checks and legacy file regressions,
 optional-tag compilation, ordinary tests, combined vet/controller/syntax checks
 passed before submission. Source and receipt are separate commits; no agent
 monitoring. Submission is not success.
+
+## Verified result91041
+
+[Receipt](submission-coefficients-01.json), [review script](analyze.py),
+[analysis](runs/coefficients-01/analysis.json), [raw results](runs/coefficients-01/results.json),
+[samples](runs/coefficients-01/cases.json), [profile](runs/coefficients-01/cpu.pprof),
+[profile summary](runs/coefficients-01/profile.log), [filesystem](runs/coefficients-01/filesystem.log),
+[Slurm log](slurm-91041.log). Review with `python3 experiments/streaming-verified-coefficients/analyze.py`.
+
+Sourcecf4b33f,1046 pinned inputs and124386 bytes retained genuine code/G/message/
+oracle/work files independently verify. Code digest/sections, CPU/hybrid scalar
+Y coefficient hashes, I/O/transfer/owned-memory/command guards pass. Controller
+64.081 s, worker3.495 s, sampled worker RSS139.070 MiB, max aggregate owned GPU
+payload0.077 MiB. HPC1H200/4 cores/16 GiB requested RAM, warm shared NFS/profiled.
+
+| Genuine code | K /N | CPU coefficients | Explicit hybrid coefficients |
+|---|---|---|---|
+| s4,t4 |29 /256 |0.0352 s |0.0699 s |
+| s6,t4 |589 /4096 |0.8180 s |0.9332 s |
+
+One fixed-order profiled diagnostic/backend/field; the hybrid is slower in these
+small cases. No automatic/default change or large-client speedup follows. Cold
+verification/setup/oracles are separate from coefficient clocks and included in
+controller. This is genuine small-code full coefficient validation, not canonical
+packed output, wide whole-code verification or full s18 encoding.
+
+**Decision:** verified-file coefficient correctness gate passed. Continue
+[canonical ordering/parity/tightly packed sink](../streaming-canonical-output/report.md)
+and compare explicit disk-radix versus bounded-bucket modes before client default
+selection. High-window/source-transfer/runtime optimization remains required.

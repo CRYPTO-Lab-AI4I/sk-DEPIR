@@ -4765,8 +4765,41 @@ runtime, packed input/remote artifact transport/upload remain unmeasured. Full
 streaming table rows remain unrun; TRL/security/permutation scope unchanged.
 
 
-Verified-file coefficient integration **91041 submitted**, sourcecf4b33f;
+Verified-file coefficient integration **91041 passed** (review below), sourcecf4b33f;
 [receipt](../experiments/streaming-verified-coefficients/submission-coefficients-01.json).
 Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/30-minute validation
 subset. Genuine s4/s6 t4, CPU/explicit hybrid, independent scalar coefficients;
-results pending, no monitoring or canonical packed/full-s18 encoding claim.
+Verified below; no monitoring or canonical packed/full-s18 encoding claim.
+
+
+### STREAM-004 coefficient gate passed; compare canonical output
+
+[91041 verified](../experiments/streaming-verified-coefficients/report.md#verified-result91041):1046 source
+inputs/profile/124386 bytes genuine artifacts, CPU/hybrid scalar coefficient,
+section/digest/I/O/transfer/guard checks pass. Small s4/s6 full coefficient pipeline,
+not wide/full-size encoding. HPC1H200/4cores16 GiB-requested,139.070 MiB worker RSS,
+0.077 MiB max aggregate owned device,64.081 s controller. Fixed-order profiled
+hybrid slower on small cases; explicit backend selection preserved.
+
+Next [canonical packed output](../experiments/streaming-canonical-output/report.md):
+reuse native primitive-coordinate/range/parity loop to emit64-bit position/value
+records; reuse the two dead transform files for stable external radix ordering
+or one high-bit partition plus an admitted base-value block. Emit bounded exactly
+s-bit chunks with exact coordinate coverage and partial-sink failure semantics.
+Tag records are temporary metadata, not padding in the encoded database.
+
+Present the material trade-off before adoption: with64 MiB record tiles and64 KiB
+queues, s18 radix stage peak256 MiB versus bucket1088.063 MiB; logical ordering
+I/O6.641→2.641 TiB (including packed staging), no third workspace. Runtime/large
+bucket initialization/scatter are unknown. Both modes require explicit selection;
+no default is chosen. The [primary projection table](encoding-status.md#canonical-packed-output-candidates)
+retains s16–20, distinguishing capacity from measured support and admission.
+
+Independent native high-origin/tag tests, ordinary sorting/malformed/sink tests
+and genuine CPU codeword/bit-address packing tests pass. Next bounded job combines
+true s4/s6 CPU/hybrid coefficients with both output modes, plus a separate synthetic
+s10 two-reversed-repeat ordering comparison. Existing1H200512 MiB/4core16 GiB-host/
+30-minute subset, about75 MiB raw retention. The synthetic case cannot establish
+s18 bucket/runtime or a laptop/SSD ETA. After evidence review, choose the measured
+candidate with the user-facing memory/time uncertainty clear, then optimize full
+FFT/source/transfer costs and add packed input/transport/recovery before scaling.

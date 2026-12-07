@@ -202,13 +202,43 @@ Next [verified-file full coefficients](../experiments/streaming-verified-coeffic
 bounded trusted-digest/range verification and immutable read-only P/spectrum
 sections feed prefix/full composition. Genuine small CPU coefficient checks match
 direct scalar P*M truncation/G*H. Scheduled CPU/hybrid full small-code coefficient
-validation remains pending; genuine wide whole-artifact pipeline unvalidated.
-[91041 submitted](../experiments/streaming-verified-coefficients/submission-coefficients-01.json), sourcecf4b33f,
-HPC1H200/512 MiB aggregate-owned/4 cores/16 GiB requested RAM, existing limits.
+validation **passed91041**, sourcecf4b33f.
+[Verified report](../experiments/streaming-verified-coefficients/report.md#verified-result91041):1046 pinned
+inputs/profile/124386 bytes genuine code/G/message/oracle files, all coefficient,
+I/O/transfer/guard checks pass. HPC1H200/4 cores/16 GiB requested RAM; worker RSS
+139.070 MiB, max aggregate owned device0.077 MiB, controller64.081 s. CPU/hybrid
+coefficient times:s4,t4 0.0352/0.0699 s; s6,t4 0.8180/0.9332 s. Fixed-order profiled
+warm NFS diagnostics, no large/default speedup claim. Wide whole-code pipeline unvalidated.
 Streamed inputs currently use uint32 base slots. The local verified reader and
-coefficient composition are implemented with small CPU checks; device validation
-is pending. Packed input/remote cache and canonical tightly packed sink remain unfinished. Full streaming-mode table cells stay unrun.
+coefficient composition passed genuine small CPU/hybrid checks; wide whole-code
+validation remains unmeasured. Packed input/remote cache remain unfinished; the canonical packed sink
+has focused CPU checks, with scheduled complete-output validation pending. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
+
+### Canonical packed output candidates
+
+[Prepared comparison](../experiments/streaming-canonical-output/report.md): both modes
+reuse two8N-byte files and emit exactly s bits/value, with no padding overhead in
+the encoded database. Primitive-coordinate/parity tagging reuses the resident
+native loop; small independent canonical/packing/error checks pass. CPU/GPU small
+complete-output validation and synthetic ordering timings remain pending.
+
+| s | Radix host payload peak | Bucket host payload peak | Radix logical ordering I/O | Bucket logical ordering I/O | Bucket bits |
+|---|---|---|---|---|---|
+|16 |256 MiB |256 MiB |344 GiB |152 GiB |8 |
+|17 |256 MiB |320.063 MiB |1698 GiB |674 GiB |8 |
+|18 |256 MiB |1088.063 MiB |6.641 TiB |2.641 TiB |8 |
+|19 |256 MiB |1088.063 MiB |26.594 TiB |10.594 TiB |10 |
+|20 |256 MiB |1088.063 MiB |106.500 TiB |42.500 TiB |12 |
+
+**Projections only**, including packed staging writes; exclude FFT, verification,
+network, runtime/heap/OS cache/native metadata.64 MiB record tiles,64 KiB queues/
+packed chunks. Radix uses8-bit digits; the last column applies to bucket mode.
+At s18 the one-partition bucket design trades about832 MiB extra
+stage RAM for4 TiB less logical I/O; runtime/large bucket cost unknown. No mode or
+full-run resource increase adopted. s19/20 need more buckets to fit the proposed
+4 GiB payload cap; their8-bit bucket choices would exceed it. This is capacity
+planning, not validated full-size support. Full streaming-mode rows remain unrun.
 
 ## Current distributed preprocessing step
 

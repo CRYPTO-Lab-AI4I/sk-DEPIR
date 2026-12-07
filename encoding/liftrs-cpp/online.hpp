@@ -29,7 +29,7 @@ void pointwise(const Field &field, Word *data, size_t count, unsigned workers,
 // invoke this helper; distinct powers guarantee disjoint canonical positions.
 // The caller owns parity storage so no memory strategy gains a hidden array.
 template <class Word, class Read, class Put, class Reduce>
-void scatter(const FieldT<Word> &field, Word omega, const ProductT<Word> &step,
+void scatter_coordinates(const FieldT<Word> &field, Word omega, const ProductT<Word> &step,
              size_t start, size_t count, unsigned workers, size_t chunk, Read read,
              Put put, Reduce reduce, std::atomic<bool> &bad) {
   parallel_jobs((count + chunk - 1) / chunk, workers, [&](size_t job) {
@@ -39,12 +39,22 @@ void scatter(const FieldT<Word> &field, Word omega, const ProductT<Word> &step,
       const auto value = read(i);
       if (uint64_t(value) >= (uint64_t(1) << field.s))
         bad.store(true, std::memory_order_relaxed);
-      put(point, uint32_t(value));
+      put(i, point, uint32_t(value));
       sum ^= uint32_t(value);
       point = step.mul(field, point);
     }
     reduce(job, sum);
   });
+}
+
+// Preserve resident callers while giving bounded tagged output the coefficient
+// index as well. Coordinate stepping/range/parity arithmetic stays in one loop.
+template <class Word, class Read, class Put, class Reduce>
+void scatter(const FieldT<Word> &field,Word omega,const ProductT<Word> &step,
+             size_t start,size_t count,unsigned workers,size_t chunk,Read read,
+             Put put,Reduce reduce,std::atomic<bool> &bad) {
+  scatter_coordinates(field,omega,step,start,count,workers,chunk,read,
+      [&](size_t,Word point,uint32_t value){put(point,value);},reduce,bad);
 }
 
 } // namespace liftrs::execution
