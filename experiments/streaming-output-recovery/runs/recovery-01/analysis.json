@@ -1,0 +1,644 @@
+{
+  "status": "passed",
+  "job_id": "91281",
+  "revision": "c1b1259b1d5f3661ac795257d9574855c531c2dc",
+  "source_files_verified": 1089,
+  "retained_payload_bytes": 198040,
+  "controller_seconds": 68.54264236614108,
+  "worker_peak_RSS_bytes": 150110208,
+  "cases": [
+    {
+      "code_bytes": 18769,
+      "code_sha256": "f01c76e912777620e28645b60f07cab4f3176332f8cb58b20893d43f705db191",
+      "code_verification_seconds": 0.0017855,
+      "fixture_seconds": 0.041769259,
+      "input_bytes": 442,
+      "input_staging_bytes": 193,
+      "k": 589,
+      "n": 4096,
+      "packed_input": true,
+      "prefix_elements": 2048,
+      "s": 6,
+      "samples": [
+        {
+          "backend": "cpu",
+          "encode_calls": 1,
+          "managed": {
+            "HostReserveBytes": 1048576,
+            "MetadataDiskBytes": 393216,
+            "Path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-output-recovery/recovery-01/data/s6/cpu-session/encoded.bin",
+            "Recovered": false,
+            "Stats": {
+              "Coefficients": {
+                "ReadCalls": 5299,
+                "WriteCalls": 2727,
+                "ReadBytes": 904220,
+                "WriteBytes": 516224,
+                "Taylor": 19641287,
+                "Rows": 4195295,
+                "Columns": 15739319,
+                "Transpose": 741868161,
+                "Pointwise": 415011
+              },
+              "Output": {
+                "ReadBytes": 81916,
+                "WriteBytes": 68608,
+                "ReadCalls": 32,
+                "WriteCalls": 149,
+                "PackedBytes": 3072,
+                "Tag": 352144,
+                "NativeTags": 38063,
+                "Partition": 101744026,
+                "Pack": 108418,
+                "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+              },
+              "PackedInputReadCalls": 3,
+              "PackedInputReadBytes": 442,
+              "CoefficientSeconds": 0.79665175,
+              "OutputSeconds": 0.110920434,
+              "TotalSeconds": 0.907583054,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "BindingSeconds": 0.000203728,
+            "RecoverySeconds": 0,
+            "PublicationSeconds": 0.005968858,
+            "TotalSeconds": 0.930376396,
+            "RepairedCommitMetadata": false
+          },
+          "oracle_matches": true,
+          "output_sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "owned_device_bytes": 0,
+          "plan": {
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "Elements": 2048,
+                "Width": 4,
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Full": {
+                "Elements": 4096,
+                "Width": 4,
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Output": {
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257,
+                "HostLimit": 1048576
+              },
+              "HostLimit": 33554432,
+              "BackendHostReserve": 8388608,
+              "DeviceLimit": 0,
+              "DeviceReserve": 0
+            },
+            "Prefix": {
+              "Options": {
+                "Elements": 2048,
+                "Width": 4,
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Rows": 64,
+              "Columns": 32,
+              "TileWords": 256,
+              "HostPayloadBytes": 4096,
+              "TaylorScratchBytes": 0,
+              "Forward": {
+                "Rows": 64,
+                "Columns": 32,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 8192,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 128,
+                "WriteCalls": 128
+              },
+              "Backward": {
+                "Rows": 32,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 8192,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 128,
+                "WriteCalls": 128
+              }
+            },
+            "Full": {
+              "Options": {
+                "Elements": 4096,
+                "Width": 4,
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Rows": 64,
+              "Columns": 64,
+              "TileWords": 512,
+              "HostPayloadBytes": 8192,
+              "TaylorScratchBytes": 0,
+              "Forward": {
+                "Rows": 64,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 16384,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 256,
+                "WriteCalls": 256
+              },
+              "Backward": {
+                "Rows": 64,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 16384,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 256,
+                "WriteCalls": 256
+              }
+            },
+            "Output": {
+              "Header": {
+                "Spec": {
+                  "FieldDegree": 6,
+                  "Dimension": 2,
+                  "CurveDegree": 4
+                },
+                "Version": 1,
+                "CountBytes": 4,
+                "ExtensionBytes": 4,
+                "K": 589,
+                "N": 4096,
+                "Polynomial": 67,
+                "Delta": 32,
+                "Omega": 68,
+                "POffset": 25,
+                "SpectrumOffset": 2385,
+                "Bytes": 18769
+              },
+              "Options": {
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257,
+                "HostLimit": 1048576
+              },
+              "Buckets": 16,
+              "RecordsPerBucket": 256,
+              "RecordBytes": 32768,
+              "PackedBytes": 3072,
+              "HostPayloadBytes": 16384,
+              "ReadBytes": 81916,
+              "WriteBytes": 68608,
+              "Passes": 1
+            },
+            "InputStagingBytes": 193,
+            "CPUVectorScratchBytes": 4096,
+            "HostPayloadBytes": 8458433,
+            "DevicePayloadBytes": 0,
+            "WorkspaceBytes": 65536,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "ArtifactBytes": 18769,
+            "LocalFileBytes": 87819
+          },
+          "recovery": {
+            "HostReserveBytes": 1048576,
+            "MetadataDiskBytes": 393216,
+            "Path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-output-recovery/recovery-01/data/s6/cpu-session/encoded.bin",
+            "Recovered": true,
+            "Stats": {
+              "Coefficients": {
+                "ReadCalls": 5299,
+                "WriteCalls": 2727,
+                "ReadBytes": 904220,
+                "WriteBytes": 516224,
+                "Taylor": 19641287,
+                "Rows": 4195295,
+                "Columns": 15739319,
+                "Transpose": 741868161,
+                "Pointwise": 415011
+              },
+              "Output": {
+                "ReadBytes": 81916,
+                "WriteBytes": 68608,
+                "ReadCalls": 32,
+                "WriteCalls": 149,
+                "PackedBytes": 3072,
+                "Tag": 352144,
+                "NativeTags": 38063,
+                "Partition": 101744026,
+                "Pack": 108418,
+                "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+              },
+              "PackedInputReadCalls": 3,
+              "PackedInputReadBytes": 442,
+              "CoefficientSeconds": 0.79665175,
+              "OutputSeconds": 0.110920434,
+              "TotalSeconds": 0.907583054,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "BindingSeconds": 0.000101911,
+            "RecoverySeconds": 0.003761336,
+            "PublicationSeconds": 8.177e-06,
+            "TotalSeconds": 0.006717932,
+            "RepairedCommitMetadata": false
+          },
+          "stats": {
+            "Coefficients": {
+              "ReadCalls": 5299,
+              "WriteCalls": 2727,
+              "ReadBytes": 904220,
+              "WriteBytes": 516224,
+              "Taylor": 19641287,
+              "Rows": 4195295,
+              "Columns": 15739319,
+              "Transpose": 741868161,
+              "Pointwise": 415011
+            },
+            "Output": {
+              "ReadBytes": 81916,
+              "WriteBytes": 68608,
+              "ReadCalls": 32,
+              "WriteCalls": 149,
+              "PackedBytes": 3072,
+              "Tag": 352144,
+              "NativeTags": 38063,
+              "Partition": 101744026,
+              "Pack": 108418,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "PackedInputReadCalls": 3,
+            "PackedInputReadBytes": 442,
+            "CoefficientSeconds": 0.79665175,
+            "OutputSeconds": 0.110920434,
+            "TotalSeconds": 0.907583054,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          }
+        },
+        {
+          "backend": "cuda-hybrid",
+          "encode_calls": 1,
+          "managed": {
+            "HostReserveBytes": 1048576,
+            "MetadataDiskBytes": 393216,
+            "Path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-output-recovery/recovery-01/data/s6/cuda-hybrid-session/encoded.bin",
+            "Recovered": false,
+            "Stats": {
+              "Coefficients": {
+                "ReadCalls": 5299,
+                "WriteCalls": 2727,
+                "ReadBytes": 904220,
+                "WriteBytes": 516224,
+                "Taylor": 139818592,
+                "Rows": 5162277,
+                "Columns": 17679302,
+                "Transpose": 732185423,
+                "Pointwise": 785313
+              },
+              "Output": {
+                "ReadBytes": 81916,
+                "WriteBytes": 68608,
+                "ReadCalls": 32,
+                "WriteCalls": 149,
+                "PackedBytes": 3072,
+                "Tag": 316028,
+                "NativeTags": 35600,
+                "Partition": 91432281,
+                "Pack": 96517,
+                "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+              },
+              "PackedInputReadCalls": 3,
+              "PackedInputReadBytes": 442,
+              "CoefficientSeconds": 0.911087598,
+              "OutputSeconds": 0.10047724,
+              "TotalSeconds": 1.011578417,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "BindingSeconds": 0.000123655,
+            "RecoverySeconds": 0,
+            "PublicationSeconds": 0.005867267,
+            "TotalSeconds": 1.033793242,
+            "RepairedCommitMetadata": false
+          },
+          "oracle_matches": true,
+          "output_sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "owned_device_bytes": 80488,
+          "plan": {
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "Elements": 2048,
+                "Width": 4,
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Full": {
+                "Elements": 4096,
+                "Width": 4,
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Output": {
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257,
+                "HostLimit": 1048576
+              },
+              "HostLimit": 33554432,
+              "BackendHostReserve": 8388608,
+              "DeviceLimit": 536870912,
+              "DeviceReserve": 67108864
+            },
+            "Prefix": {
+              "Options": {
+                "Elements": 2048,
+                "Width": 4,
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Rows": 64,
+              "Columns": 32,
+              "TileWords": 256,
+              "HostPayloadBytes": 4096,
+              "TaylorScratchBytes": 0,
+              "Forward": {
+                "Rows": 64,
+                "Columns": 32,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 8192,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 128,
+                "WriteCalls": 128
+              },
+              "Backward": {
+                "Rows": 32,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 8192,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 128,
+                "WriteCalls": 128
+              }
+            },
+            "Full": {
+              "Options": {
+                "Elements": 4096,
+                "Width": 4,
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "HostLimit": 1048576,
+                "FuseLevels": 1,
+                "TaylorReads": ""
+              },
+              "Rows": 64,
+              "Columns": 64,
+              "TileWords": 512,
+              "HostPayloadBytes": 8192,
+              "TaylorScratchBytes": 0,
+              "Forward": {
+                "Rows": 64,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 16384,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 256,
+                "WriteCalls": 256
+              },
+              "Backward": {
+                "Rows": 64,
+                "Columns": 64,
+                "Width": 4,
+                "TileRows": 16,
+                "TileColumns": 16,
+                "Bytes": 16384,
+                "TileBytes": 1024,
+                "BufferBytes": 2048,
+                "ReadCalls": 256,
+                "WriteCalls": 256
+              }
+            },
+            "Output": {
+              "Header": {
+                "Spec": {
+                  "FieldDegree": 6,
+                  "Dimension": 2,
+                  "CurveDegree": 4
+                },
+                "Version": 1,
+                "CountBytes": 4,
+                "ExtensionBytes": 4,
+                "K": 589,
+                "N": 4096,
+                "Polynomial": 67,
+                "Delta": 32,
+                "Omega": 68,
+                "POffset": 25,
+                "SpectrumOffset": 2385,
+                "Bytes": 18769
+              },
+              "Options": {
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257,
+                "HostLimit": 1048576
+              },
+              "Buckets": 16,
+              "RecordsPerBucket": 256,
+              "RecordBytes": 32768,
+              "PackedBytes": 3072,
+              "HostPayloadBytes": 16384,
+              "ReadBytes": 81916,
+              "WriteBytes": 68608,
+              "Passes": 1
+            },
+            "InputStagingBytes": 193,
+            "CPUVectorScratchBytes": 4096,
+            "HostPayloadBytes": 8458433,
+            "DevicePayloadBytes": 67115008,
+            "WorkspaceBytes": 65536,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "ArtifactBytes": 18769,
+            "LocalFileBytes": 87819
+          },
+          "recovery": {
+            "HostReserveBytes": 1048576,
+            "MetadataDiskBytes": 393216,
+            "Path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-output-recovery/recovery-01/data/s6/cuda-hybrid-session/encoded.bin",
+            "Recovered": true,
+            "Stats": {
+              "Coefficients": {
+                "ReadCalls": 5299,
+                "WriteCalls": 2727,
+                "ReadBytes": 904220,
+                "WriteBytes": 516224,
+                "Taylor": 139818592,
+                "Rows": 5162277,
+                "Columns": 17679302,
+                "Transpose": 732185423,
+                "Pointwise": 785313
+              },
+              "Output": {
+                "ReadBytes": 81916,
+                "WriteBytes": 68608,
+                "ReadCalls": 32,
+                "WriteCalls": 149,
+                "PackedBytes": 3072,
+                "Tag": 316028,
+                "NativeTags": 35600,
+                "Partition": 91432281,
+                "Pack": 96517,
+                "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+              },
+              "PackedInputReadCalls": 3,
+              "PackedInputReadBytes": 442,
+              "CoefficientSeconds": 0.911087598,
+              "OutputSeconds": 0.10047724,
+              "TotalSeconds": 1.011578417,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "BindingSeconds": 5.244e-05,
+            "RecoverySeconds": 0.002949504,
+            "PublicationSeconds": 8.181e-06,
+            "TotalSeconds": 0.005662512,
+            "RepairedCommitMetadata": false
+          },
+          "stats": {
+            "Coefficients": {
+              "ReadCalls": 5299,
+              "WriteCalls": 2727,
+              "ReadBytes": 904220,
+              "WriteBytes": 516224,
+              "Taylor": 139818592,
+              "Rows": 5162277,
+              "Columns": 17679302,
+              "Transpose": 732185423,
+              "Pointwise": 785313
+            },
+            "Output": {
+              "ReadBytes": 81916,
+              "WriteBytes": 68608,
+              "ReadCalls": 32,
+              "WriteCalls": 149,
+              "PackedBytes": 3072,
+              "Tag": 316028,
+              "NativeTags": 35600,
+              "Partition": 91432281,
+              "Pack": 96517,
+              "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+            },
+            "PackedInputReadCalls": 3,
+            "PackedInputReadBytes": 442,
+            "CoefficientSeconds": 0.911087598,
+            "OutputSeconds": 0.10047724,
+            "TotalSeconds": 1.011578417,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          }
+        }
+      ],
+      "t": 4
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "139171d13920ae0768fdb01f063b21dd877918ed61255b6fea4f76ca75175ebb",
+    "complete-s6-partial.json": "63c73eed1ebd5fea3ae817d93c769d07067f6b59ce9c514254a715ec68b91262",
+    "cpu.pprof": "132c124bfa1813ea46da60fdf89c417290401ceb4ffe24da732379bce323e5ac",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "433bd06ceeb86a80b97c8ffd020e08e033de909410ac2ac20deae2db3c708b06",
+    "managed-s6-cpu-encoded.json": "6b034f3913bec3db61d34d43ef2954b01cb8ee8090fb070e640877398240d4ec",
+    "managed-s6-cuda-hybrid-encoded.json": "4abd1670d5a03f7a890e7b5baef76c429ab276f8877e9c7ffda3a804b9f72613",
+    "profile.log": "91d4552adc76d8cfe46eb121f7719e015c45f5c46c07f808a5b7b17f23a4521a",
+    "progress.jsonl": "1e6c45c86d7b0221a86a8857a82edc2e9870c5b4d927cb651fed1a85cc2d775e",
+    "recovery.log": "f1cd998493016cb7c14b0051184f2158d48e279d2ef47fc8ca1d54de899f13c4",
+    "results.json": "b09ee41cf97e197e3ae5cad24a55efbb2421ed6ae7bf1b1ea21c31873d09fb72"
+  },
+  "scope": "Genuine s6 CPU/hybrid managed output/reuse, source/revision/options/commit/raw hashes and single encoding callback. Profiled warm HPC NFS; not unfinished numerical restart/public API/remote/full s18 or laptop/SSD baseline."
+}

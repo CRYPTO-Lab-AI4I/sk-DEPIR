@@ -1,0 +1,33 @@
+File: output-recovery.test
+Build ID: 481c80ae7b3a60ff159f0f6edc8aaadf776637e4
+Type: cpu
+Time: 2026-12-07 19:36:31 CET
+Duration: 3.23s, Total samples = 420ms (13.02%)
+Showing nodes accounting for 420ms, 100% of 420ms total
+Showing top 25 nodes out of 124
+      flat  flat%   sum%        cum   cum%
+     260ms 61.90% 61.90%      260ms 61.90%  runtime.cgocall
+      50ms 11.90% 73.81%       50ms 11.90%  [libc.so.6]
+      40ms  9.52% 83.33%       40ms  9.52%  internal/runtime/syscall/linux.Syscall6
+      10ms  2.38% 85.71%       10ms  2.38%  crypto/internal/fips140/sha256.blockSHANI
+      10ms  2.38% 88.10%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+      10ms  2.38% 90.48%       30ms  7.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.coefficientFileFixture
+      10ms  2.38% 92.86%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankTaylorConversion.func1
+      10ms  2.38% 95.24%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared/field.BinaryField.Mul (inline)
+      10ms  2.38% 97.62%       10ms  2.38%  runtime.(*mspan).typePointersOfUnchecked
+      10ms  2.38%   100%       10ms  2.38%  runtime.nilinterhash
+         0     0%   100%       10ms  2.38%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%       10ms  2.38%  crypto/internal/fips140/sha256.block
+         0     0%   100%       10ms  2.38%  crypto/sha256.Sum256
+         0     0%   100%       10ms  2.38%  encoding/json.(*Encoder).Encode
+         0     0%   100%       10ms  2.38%  encoding/json/v2.MarshalEncode
+         0     0%   100%       10ms  2.38%  encoding/json/v2.lookupArshaler
+         0     0%   100%       10ms  2.38%  encoding/json/v2.makeInterfaceArshaler.func1
+         0     0%   100%       10ms  2.38%  encoding/json/v2.makeMapArshaler.func2
+         0     0%   100%       10ms  2.38%  encoding/json/v2.marshalEncode
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks32
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors32
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks.func1 (inline)
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0%   100%       10ms  2.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors.func1 (inline)

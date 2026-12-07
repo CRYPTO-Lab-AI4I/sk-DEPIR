@@ -14,6 +14,8 @@ extern "C" {
 typedef struct liftrs_canonical liftrs_canonical;
 int liftrs_canonical_create(unsigned,uint32_t,uint32_t,uint64_t,liftrs_canonical**,char*,size_t);
 int liftrs_canonical_tags(const liftrs_canonical*,const void*,size_t,unsigned,uint64_t*,size_t,uint64_t,unsigned,uint32_t*,char*,size_t);
+/* Metadata capacities, zero for null; excludes allocator/RSS and payload scratch. */
+size_t liftrs_canonical_bytes(const liftrs_canonical*);
 void liftrs_canonical_destroy(liftrs_canonical*);
 #ifdef __cplusplus
 }

@@ -1,7 +1,6 @@
 # Managed output publication and verified recovery
 
-STREAM-017. Focused Linux CPU publication/recovery tests pass; genuine CPU/hybrid
-integration pending. Internal layer; public runner/API and numerical restart are
+STREAM-017. **Verified91281: genuine CPU/hybrid publication and verified reuse passed.** Internal layer; public runner/API and numerical restart are
 not implemented. [Manager](../../encoding/liftrs-shared/streaming_commit.go),
 [code digest owner](../../encoding/liftrs-shared/streaming_code.go),
 [Linux/macOS lock](../../encoding/liftrs-shared/streaming_lock_unix.go),
@@ -117,3 +116,38 @@ combined vet/controller/resource/syntax checks passed before submission. Actual
 CPU/hybrid publication/reuse timings/results pending. Source and receipt are
 separate commits; register ignored notifier and yield without polling. Submission
 is not success, numerical restart support or full-client acceptance.
+
+
+## Verified result91281
+
+[Receipt](submission-recovery-01.json), [review script](analyze.py),
+[analysis](runs/recovery-01/analysis.json), [results](runs/recovery-01/results.json),
+[samples](runs/recovery-01/cases.json), [profile](runs/recovery-01/cpu.pprof),
+[profile summary](runs/recovery-01/profile.log), [filesystem](runs/recovery-01/filesystem.log),
+[Slurm log](slurm-91281.log). Recheck with `python3 experiments/streaming-output-recovery/analyze.py`.
+
+Sourcec1b1259b,1089 inputs,198040 retained bytes, full genuine s6/t4 packed oracle,
+source/input/revision/options/ready/final metadata, every raw SHA/profile/guard and
+exactly one encoding callback/backend independently verify. Both3072-byte outputs
+match previous genuine cases. HPC1H200/4 CPU cores/16 GiB requested RAM; worker
+RSS143.156 MiB, controller68.543 seconds. Original owners were retained by this
+fixture; recovery invoked neither encoder nor new owner construction.
+
+| Backend, genuine s6 | Original complete encoding | Managed publish invocation | Verified reuse invocation |
+|---|---|---|---|
+| CPU |0.90758 seconds |0.93038 seconds |0.00672 seconds |
+| CPU/CUDA hybrid |1.01158 seconds |1.03379 seconds |0.00566 seconds |
+
+Publish/reuse clocks exclude initial code verification/backend setup in this
+internal fixture. They include input binding and metadata/payload sync/verification
+as described above. Recovered stats retain original encoding time; it was not
+repeated. Small profiled warm NFS diagnostics; not full-s18 or laptop/SSD ETA.
+Each backend's managed plan adds1 MiB host reserve/384 KiB metadata ceiling, actual
+records much smaller. Recovery checked one442-byte input and3072-byte output.
+
+Next [public library API and managed workspace](../streaming-client-api/report.md):
+keep one allocation-free complete plan, move maintained callback adapters from
+fixtures into build-tagged factories, check reported metadata/device ownership,
+create/retain private workfiles only during fresh encoding and defer backend
+creation during completed-output recovery. Public CLI/numerical restart/remote
+and larger complete-run validation follow separately.

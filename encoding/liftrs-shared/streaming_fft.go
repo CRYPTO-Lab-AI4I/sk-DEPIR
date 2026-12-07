@@ -69,10 +69,15 @@ type fileFFTBackend[Word transposeWord] struct {
 	Window  rankTaylorApply[Word]
 	Blocks  func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
 }
-type fileFFTStats struct {
+
+// StreamingIOStats counts logical file calls/bytes and phase durations. Packed
+// input uses separate physical counters; durations exclude backend setup.
+type StreamingIOStats struct {
 	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
 	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
 }
+
+type fileFFTStats = StreamingIOStats
 
 type wordFile interface {
 	io.ReaderAt

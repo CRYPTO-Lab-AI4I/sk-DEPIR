@@ -16,40 +16,7 @@ import (
 // Adapter-only test helper: the shared schedule imports neither native backend.
 // Production callbacks must admit this explicit scratch in addition to storage.
 func cpuFileFFTBackend[Word transposeWord](m *cpp.WideMatrix, p fileFFTPlan, workers int) fileFFTBackend[Word] {
-	scratch := make([]uint64, max(min(uint64(workers), p.TileWords/p.Rows)*p.Rows, min(uint64(workers), p.TileWords/p.Columns)*p.Columns))
-	return fileFFTBackend[Word]{Degrees: m.TaylorDegrees,
-		Vectors: func(data []Word, columns, inverse bool, first, count uint64) error {
-			var err error
-			switch v := any(data).(type) {
-			case []uint32:
-				_, err = m.ApplyVectors32(v, scratch, workers, columns, inverse, first, count)
-			case []uint64:
-				_, err = m.ApplyVectors64(v, scratch, workers, columns, inverse, first, count)
-			}
-			return err
-		},
-		Window: func(data []Word, level int, q bool, block, first, count uint64) error {
-			tile := cpp.TaylorWindow{Level: level, Quotient: q, Block: block, First: first, Count: count}
-			var err error
-			switch v := any(data).(type) {
-			case []uint32:
-				_, err = m.ApplyTaylorWindow32(v, workers, tile)
-			case []uint64:
-				_, err = m.ApplyTaylorWindow64(v, workers, tile)
-			}
-			return err
-		},
-		Blocks: func(data []Word, first, end int, inverse bool) error {
-			var err error
-			switch v := any(data).(type) {
-			case []uint32:
-				_, err = m.ApplyTaylorBlocks32(v, workers, first, end, inverse)
-			case []uint64:
-				_, err = m.ApplyTaylorBlocks64(v, workers, first, end, inverse)
-			}
-			return err
-		},
-	}
+	return cppFileFFTBackend[Word](m, p, workers)
 }
 
 func fileFFTWordBytes[Word transposeWord](values []Word, width uint64) []byte {

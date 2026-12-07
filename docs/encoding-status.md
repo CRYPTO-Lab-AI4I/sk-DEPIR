@@ -2128,22 +2128,40 @@ pass; public transform-only planner/resident defaults remain unchanged.
 
 ### Managed completed-output recovery
 
-[Prepared manager](../experiments/streaming-output-recovery/report.md) binds code,
-packed input, exact options and implementation revision in a locked namespace;
-fsyncs output-ready metadata, renames payload and commits metadata last. Recovery
-rehashes saved output before reuse, skips encoding callback and can repair final
-commit metadata after payload validation. Linux CPU rename/mutation/lock/metadata
-boundary tests pass; genuine CPU/hybrid publication/reuse integration pending.
-Normal managed execution adds one packed-input checksum read and small metadata/
-fsync work; recovery adds one full output read, no transforms/copies/GPU calls.
-An extra1 MiB admitted host reserve covers64 KiB checksum staging and metadata; at most384 KiB
-metadata/temporaries plus empty lock are additional to principal disk bytes.
-Runtime trade-off unmeasured, explicit selection only. Immutable sources/trusted
-metadata and filesystem sync semantics remain assumptions; macOS not executed.
-No unfinished numerical checkpoint: partial work without a valid ready record
-is preserved and refused. Public runner/work lifecycle/numerical restart/remote
-transport remain unfinished. Full streaming s16–18 table cells stay unrun.
+[Verified91281](../experiments/streaming-output-recovery/report.md#verified-result91281):
+one genuine s6,t4 CPU/hybrid case passed source/revision/options/ready/final commit,
+independent packed oracle/every SHA/profile/guards and exactly one encoding callback.
+1089 source inputs/198040 raw bytes verify; both3072-byte outputs match. HPC1H200/
+4 CPU cores/16 GiB requested RAM; worker RSS143.156 MiB, controller68.543 seconds.
 
-Managed output publication/reuse integration **91281 submitted**, sourcec1b1259b;
-[receipt](../experiments/streaming-output-recovery/submission-recovery-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+| Genuine s6 backend | Original encoding runtime | Managed publish runtime | Verified reuse runtime |
+|---|---|---|---|
+| CPU |0.90758 seconds |0.93038 seconds |0.00672 seconds |
+| CPU/CUDA hybrid |1.01158 seconds |1.03379 seconds |0.00566 seconds |
+
+These internal managed clocks exclude initial backend setup/code scan. Small
+profiled warm NFS diagnostics, not large/client cold setup/laptop/SSD baseline.
+Reuse rehashed442-byte input/3072-byte output, no encoding or new owner creation.
+Managed overhead remains1 MiB host reserve and up to384 KiB metadata/temporaries,
+normal input checksum pass/output reread only recovery. Unfinished numerical work
+has no checkpoint; partials retained/refused. Lock/filesystem/immutability assumptions
+remain. Full streaming s16–18 cells remain unrun.
+
+### Public local streaming client API
+
+[API guide](streaming-client.md), [implementation/validation plan](../experiments/streaming-client-api/report.md).
+`PlanStreamingClient` / `EncodeStreamingClient` expose complete principal planning,
+verified local packed input, source-bound managed output and retained workfiles.
+Explicit CPU or single-GPU/CPU hybrid, scheduling/output/caps, no automatic fallback
+or slower-memory choice. Maintained factories reuse the tested callback adapters;
+reported matrix/tag metadata and CUDA setup tables must fit host reserve; both GPU
+owners share the aggregate plan. Runtime/heap/cache/context remain extra, not RSS.
+
+Public ordinary planning/recovery and genuine native CPU encoding tests pass;
+scheduled public CPU/CUDA fresh/reuse and separate CGO-disabled recovery are pending.
+Native CPU needs liftrs_cpp+cgo, fresh hybrid both tags/cgo/plugin; completed recovery
+initializes neither and supports ordinary builds. No new arithmetic/output padding
+or principal workfile/transform count. Workfiles are retained, not numerical
+checkpoints. Public command-line/remote adapters and full-size client validation
+remain unfinished; CPU arithmetic s2–20 and CUDA constructor s≤18 do not establish
+full low-memory s16–18 performance. Existing resident defaults remain unchanged.

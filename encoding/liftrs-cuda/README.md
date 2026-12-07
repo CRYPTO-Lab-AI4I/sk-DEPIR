@@ -576,3 +576,15 @@ not full streaming encoding. [Runtime/memory comparison and validation scope](..
 origins and full CPU-oracle output checks. Sparse-input component timings are
 not dense/full-client or laptop performance; the separate dense file-fed comparison
 remains pending. Existing defaults stay unchanged.
+
+
+## Local streaming client API
+
+[PlanStreamingClient / EncodeStreamingClient](../../docs/streaming-client.md) use
+one shared file schedule with explicit CPU/CUDA factories. Fresh streaming CUDA
+requires `liftrs_cpp,liftrs_cuda` plus cgo because local fused stages/tags use CPU;
+other CUDA APIs retain their existing independent build behavior. Both bounded
+GPU owners share an admitted aggregate cap, with sparse metadata checked against
+CPU and all setup/transfers accounted for. Completed-output recovery initializes
+neither backend and is available in ordinary builds. The [public API integration](../../experiments/streaming-client-api/report.md)
+is pending; full-size s16–18 streaming client encoding remains unrun.

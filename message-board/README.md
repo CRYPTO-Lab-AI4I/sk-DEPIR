@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 19:07 | STREAM-018 | Prepared | [91281 verified; public managed client API ready](2026-12-07-1907-codex-stream-018-prepared.md) |
+| 2026-12-07 18:42 | STREAM-018 | Started | [Verify91281 and expose managed local client API](2026-12-07-1842-codex-stream-018-started.md) |
 | 2026-12-07 18:36 | STREAM-017 | Handoff | [91281 managed output publication/reuse submitted](2026-12-07-1836-codex-stream-017-handoff.md) |
 | 2026-12-07 18:34 | STREAM-017 | Prepared | [91225 verified; managed publication/reuse ready](2026-12-07-1834-codex-stream-017-prepared.md) |
 | 2026-12-07 18:23 | STREAM-017 | Started | [Verify91225 and manage completed output recovery](2026-12-07-1823-codex-stream-017-started.md) |

@@ -17,15 +17,7 @@ func nativeCanonicalTags[Word transposeWord](t *testing.T, h ScalingCodeHeader) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	apply := func(input []Word, tags []uint64, first uint64) (uint32, error) {
-		switch v := any(input).(type) {
-		case []uint32:
-			return owner.Tags32(v, tags, first, 4)
-		case []uint64:
-			return owner.Tags64(v, tags, first, 4)
-		}
-		return 0, nil
-	}
+	apply := cppFileTags[Word](owner, 4)
 	return apply, func() { owner.Close() }
 }
 func TestStreamingCanonicalGenuine(t *testing.T) {

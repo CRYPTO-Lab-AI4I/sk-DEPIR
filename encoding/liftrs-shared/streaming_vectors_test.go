@@ -17,15 +17,6 @@ import (
 	cuda "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda"
 )
 
-func streamTileEvent(phase, event string, done, total uint64, unit string, fields map[string]any) {
-	if fields == nil {
-		fields = map[string]any{}
-	}
-	fields["utc"], fields["phase"], fields["event"] = time.Now().UTC().Format(time.RFC3339Nano), phase, event
-	fields["completed"], fields["total"], fields["unit"] = done, total, unit
-	_ = json.NewEncoder(os.Stdout).Encode(fields)
-}
-
 // A real file-fed dense tile, not a full domain. Decode/pack, local layout
 // conversion, kernel, transfers and durable output write all lie inside timing.
 func measureStreamingFileTile[Word transposeWord](t *testing.T, s int, cache string) map[string]any {

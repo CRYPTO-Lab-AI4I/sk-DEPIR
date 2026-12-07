@@ -205,30 +205,19 @@ func TestStreamingFileFFTIntegration(t *testing.T) {
 // Shared test adapter preserves the same explicit hybrid selection for FFT and
 // streamed-product integration; no backend switch is hidden in storage.
 func hybridFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu *cuda.VectorPreparation, width uint64, transferBytes, tileCalls *uint64) fileFFTBackend[Word] {
-	backend.Degrees = gpu.TaylorDegrees
+	backend = cudaFileFFTBackend(backend, gpu)
+	vectors, window := backend.Vectors, backend.Window
 	backend.Vectors = func(data []Word, columns, inverse bool, first, count uint64) error {
 		*transferBytes += uint64(len(data)) * width
 		*tileCalls++
-		switch v := any(data).(type) {
-		case []uint32:
-			return gpu.ApplyParallel32(v, columns, inverse, first, count)
-		case []uint64:
-			return gpu.ApplyParallel64(v, columns, inverse, first, count)
-		}
-		return fmt.Errorf("unexpected integration width")
+		return vectors(data, columns, inverse, first, count)
 	}
 	backend.Window = func(data []Word, level int, q bool, block, first, count uint64) error {
 		*transferBytes += uint64(len(data)) * width
 		*tileCalls++
-		tile := cuda.TaylorTile{Level: level, Quotient: q, Block: block, First: first, Count: count}
-		switch v := any(data).(type) {
-		case []uint32:
-			return gpu.Taylor32(v, tile)
-		case []uint64:
-			return gpu.Taylor64(v, tile)
-		}
-		return fmt.Errorf("unexpected integration width")
+		return window(data, level, q, block, first, count)
 	}
+
 	return backend
 }
 

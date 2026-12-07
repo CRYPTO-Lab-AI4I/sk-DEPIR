@@ -57,6 +57,9 @@ func TestCanonicalTagger(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		if owner.OwnedBytes() == 0 {
+			t.Fatal("missing metadata accounting")
+		}
 		first := uint64(7)
 		if s == 18 {
 			first = 1 << 34
@@ -109,6 +112,9 @@ func TestCanonicalTagger(t *testing.T) {
 			t.Fatal("invalid coefficient writes")
 		}
 		owner.Close()
+		if owner.OwnedBytes() != 0 {
+			t.Fatal("closed metadata accounting")
+		}
 		if _, e = owner.Tags64(input, tags, first, 4); e == nil {
 			t.Fatal("closed owner")
 		}

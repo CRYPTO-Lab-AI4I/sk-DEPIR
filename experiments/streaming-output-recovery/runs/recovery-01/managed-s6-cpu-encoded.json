@@ -1,0 +1,42 @@
+{
+  "HostReserveBytes": 1048576,
+  "MetadataDiskBytes": 393216,
+  "Path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-output-recovery/recovery-01/data/s6/cpu-session/encoded.bin",
+  "Recovered": false,
+  "Stats": {
+    "Coefficients": {
+      "ReadCalls": 5299,
+      "WriteCalls": 2727,
+      "ReadBytes": 904220,
+      "WriteBytes": 516224,
+      "Taylor": 19641287,
+      "Rows": 4195295,
+      "Columns": 15739319,
+      "Transpose": 741868161,
+      "Pointwise": 415011
+    },
+    "Output": {
+      "ReadBytes": 81916,
+      "WriteBytes": 68608,
+      "ReadCalls": 32,
+      "WriteCalls": 149,
+      "PackedBytes": 3072,
+      "Tag": 352144,
+      "NativeTags": 38063,
+      "Partition": 101744026,
+      "Pack": 108418,
+      "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+    },
+    "PackedInputReadCalls": 3,
+    "PackedInputReadBytes": 442,
+    "CoefficientSeconds": 0.79665175,
+    "OutputSeconds": 0.110920434,
+    "TotalSeconds": 0.907583054,
+    "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+  },
+  "BindingSeconds": 0.000203728,
+  "RecoverySeconds": 0,
+  "PublicationSeconds": 0.005968858,
+  "TotalSeconds": 0.930376396,
+  "RepairedCommitMetadata": false
+}

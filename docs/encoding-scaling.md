@@ -5001,6 +5001,47 @@ synthetic/sanitizer run. Then public runner/API and complete managed work lifecy
 optional numerical checkpoint trade-offs, remote adapters and larger representative
 complete runs under resource admission. Full streaming s16–18/time remains unmeasured.
 
-Managed output publication/reuse integration **91281 submitted**, sourcec1b1259b;
-[receipt](../experiments/streaming-output-recovery/submission-recovery-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Managed output publication/reuse **91281 verified**, sourcec1b1259b;
+[verified report](../experiments/streaming-output-recovery/report.md#verified-result91281).
+1089 inputs/198040 raw bytes/profile/guards/full oracle/every source/revision/options/
+commit checksum and exactly one encode/backend pass. s6 CPU/hybrid publish0.93038/
+1.03379 s, verified reuse0.00672/0.00566 s; original encoding0.90758/1.01158 s not
+repeated. HPC1H200/4cores16 GiB-requested;143.156 MiB worker RSS,68.543 s controller.
+Small profiled warm NFS, excludes initial source scan/backend setup; no full-s18 ETA.
+
+### STREAM-009 public library API and managed workspace
+
+[API guide](streaming-client.md), [reproducible integration](../experiments/streaming-client-api/report.md).
+Expose allocation-free complete `PlanStreamingClient` and `EncodeStreamingClient`:
+explicit backend/tile/fusion/read/output/cap settings, immutable verified local
+code/packed input, retained private workfiles and committed packed output. Move
+existing CPU/CUDA fixture adapters into maintained build-tagged factories and keep
+measurement wrappers thin. No duplicate arithmetic or CUDA kernels. Native tag
+ownership query plus matrices and bounded CUDA setup tables reconcile with host
+metadata reserve. Split aggregate device budget across both two-tile owners and
+compare sparse CPU/GPU metadata before mixing stages. Reserves/owned capacities
+are not hard process RSS; allocator/runtime/heap/cache/context headroom remains.
+
+Backend construction occurs only inside fresh encoding callback; completed-output
+recovery can run in ordinary Go builds without native/CUDA libraries or a present
+plugin. Workfiles are created exclusively after metadata admission, closed and
+retained; no implicit deletion/recomputation. Public CPU requires liftrs_cpp+cgo;
+fresh hybrid requires both tags/cgo and explicit trusted plugin/device. Source
+revision/options binding and narrower output-only recovery semantics remain.
+Public arithmetic/constructor ranges are not evidence of full-size feasibility.
+
+Ordinary public planning and pure-Go fixture recovery, genuine CPU public encode/
+retain/reuse and metadata-underestimate tests pass. Next bounded job: one genuine
+s6 CPU/CUDA public fresh/reuse, then a separately built CGO_ENABLED=0 binary recovers
+both outputs. Independent scalar/Go coordinate/bit oracle, all metadata/file SHA,
+reported ownership/caps and full timing boundaries. Public total now includes
+source verification and deferred backend setup; do not silently compare it with
+older internal encoding-only/managed clocks. Save each backend before later phases,
+retain native and ordinary profiles (ordinary may have few CPU samples).
+Same1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute subset; no extra
+kernel/synthetic/sanitizer suite for unchanged arithmetic.
+
+After evidence review, add public CLI and scale complete runs using existing
+verified artifacts. Numerical checkpoint trade-offs still need explicit choice;
+remote adapters and full-size s16–18 measurements follow within admission. Existing
+resident defaults and protocol/permutation/masking/TRL limitations unchanged.

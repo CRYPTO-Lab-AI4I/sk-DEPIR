@@ -1,0 +1,129 @@
+package liftrs
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"testing"
+)
+
+func smallPublicClientOptions(backend, plugin string) StreamingClientOptions {
+	o := StreamingClientOptions{Backend: backend, Workers: 4, Prefix: StreamingTileOptions{TileBytes: 1024, TransposeEdge: 16, FuseLevels: 1, TaylorReads: "packed"}, Full: StreamingTileOptions{TileBytes: 2048, TransposeEdge: 16, FuseLevels: 1, TaylorReads: "packed"}, Output: StreamingOutputOptions{Mode: "bucket", BucketBits: 4, TagBytes: 4096, BucketBytes: 256, ChunkBytes: 257}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20}
+	if backend == "cuda" {
+		o.CUDAPath = plugin
+		o.DeviceMemoryLimit = 512 << 20
+		o.DeviceReserve = 64 << 20
+	}
+	return o
+}
+func TestStreamingPublicPlan(t *testing.T) {
+	for _, s := range []int{16, 17, 18} {
+		h := streamingFixture(s)
+		h.Version = 2
+		if s > 16 {
+			h.Version = 3
+		}
+		scalingCodeLayout(&h)
+		for _, backend := range []string{"cpu", "cuda"} {
+			o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+			o.Prefix.TileBytes = 64 << 20
+			o.Full.TileBytes = 64 << 20
+			o.HostBufferLimit = 4 << 30
+			o.BackendHostReserve = 128 << 20
+			o.Output = StreamingOutputOptions{Mode: "bucket", BucketBits: 8, TagBytes: 64 << 20, BucketBytes: 64 << 10, ChunkBytes: 64 << 10}
+			p, err := PlanStreamingClient(h, o)
+			if err != nil {
+				t.Fatal(s, backend, err)
+			}
+			if p.EncodingHostBytes+p.ManagedHostReserveBytes > o.HostBufferLimit || p.LocalFileBytes != p.internal.LocalFileBytes+managedClientMetadataBytes {
+				t.Fatal(p)
+			}
+			o.Full.TaylorReads = ""
+			if _, err = PlanStreamingClient(h, o); err == nil {
+				t.Fatal("implicit read mode")
+			}
+		}
+	}
+}
+
+// A pure-Go oracle creates committed fixture output; public recovery must not
+// need native/CUDA code even in CGO_ENABLED=0 builds. This is not a native timing.
+func TestStreamingPublicRecovery(t *testing.T) {
+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
+		t.Skip("managed locking platforms")
+	}
+	_, raw, message, want := coefficientFileFixture(t, 4)
+	root := t.TempDir()
+	codePath, inputPath := filepath.Join(root, "code"), filepath.Join(root, "input")
+	if err := os.WriteFile(codePath, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	writePackedMessageFixture(t, inputPath, message, 4)
+	h, err := ReadScalingCodeHeader(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	options := smallPublicClientOptions("cpu", "")
+	plan, err := PlanStreamingClient(h, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, err := openStreamingCode(codePath, codeDigest(raw), ScalingCodeLimits{h.N, h.Bytes}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer code.Close()
+	file, err := os.Open(inputPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	reader, err := newPackedMessageReader(file, h.K, 4, plan.internal.Prefix.TileWords, plan.InputStagingBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected := packedCoefficientOracle(t, h, want)
+	digest := fmt.Sprintf("%x", sha256.Sum256(expected))
+	directory := filepath.Join(root, "session")
+	revision := "0000000000000000000000000000000000000000"
+	_, err = manageClientOutput(plan.internal, code, reader, directory, revision, false, func(sink *os.File) (fileClientStats, error) {
+		_, e := sink.Write(expected)
+		return fileClientStats{SHA256: digest, Output: fileOutputStats{SHA256: digest, PackedBytes: uint64(len(expected))}}, e
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, options, nil)
+	if err != nil || !result.Recovered || result.SHA256 != digest || result.BackendSetupSeconds != 0 || result.BackendOwnedDeviceBytes != 0 {
+		t.Fatal(result, err)
+	}
+	for _, path := range result.WorkspacePaths {
+		if _, e := os.Lstat(path); !os.IsNotExist(e) {
+			t.Fatal("recovery created workspace")
+		}
+	}
+}
+
+func TestStreamingPublicBackendAdmission(t *testing.T) {
+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
+		t.Skip("managed platforms")
+	}
+	if _, err := PlanStreamingClient(streamingFixture(18), StreamingClientOptions{}); err == nil {
+		t.Fatal("implicit client options")
+	}
+	if !cudaStreamingAvailable() {
+		root := t.TempDir()
+		files := StreamingClientFiles{CodePath: filepath.Join(root, "missing"), MessagePath: filepath.Join(root, "missing-input"), Directory: filepath.Join(root, "new"), CodeSHA256: fmt.Sprintf("%064d", 0), Revision: "0000000000000000000000000000000000000000"}
+		_, err := EncodeStreamingClient(files, smallPublicClientOptions("cuda", "/missing/plugin"), nil)
+		if err == nil || !strings.Contains(err.Error(), "requires") {
+			t.Fatal("unavailable CUDA selected", err)
+		}
+		if _, e := os.Lstat(files.Directory); !os.IsNotExist(e) {
+			t.Fatal("failed backend created namespace")
+		}
+	}
+}

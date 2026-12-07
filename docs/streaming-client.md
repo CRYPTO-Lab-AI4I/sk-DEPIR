@@ -1,0 +1,147 @@
+# Local streaming encoding client
+
+`PlanStreamingClient` and `EncodeStreamingClient` provide an experimental Go API
+for mathematical Lift-RS encoding from immutable local code/input files. One
+bounded schedule supports native CPU and explicit single-GPU/CPU hybrid execution.
+The two retained workfiles replace database-sized arrays; output is tightly packed
+at exactly s bits per value. No secret permutation, masking, remote download/upload
+or unfinished-transform restart is included. This is not the application PIR API
+or production-security/constant-time validation. See [current measured scope and
+capacity](encoding-status.md#public-local-streaming-client-api).
+
+## Build and backend choice
+
+Fresh CPU encoding requires cgo, a C++17 compiler and `-tags liftrs_cpp`.
+Fresh CUDA encoding requires `-tags liftrs_cpp,liftrs_cuda` and a trusted plugin
+built as described in [the CUDA guide](../encoding/liftrs-cuda/README.md).
+The explicit hybrid uses CPU fused Taylor stages/tags and CUDA windows/vectors/
+products; no unavailable-backend fallback. Ordinary builds require neither native
+nor CUDA libraries for planning or completed-output recovery. Linux is tested;
+macOS CPU/locking code is present but not executed by the HPC tests.
+
+CPU arithmetic admits s2–20 and the CUDA tile constructor through s18; full-size
+low-memory s16–18 encoding remains **unrun**. Small complete cases and larger
+individual kernels do not establish full-size performance. Backend selection
+does not change code parameters, representation or functionality. Existing
+resident APIs/defaults remain unchanged. The public CLI is not implemented yet.
+
+## Plan before execution
+
+Read `ScalingCodeHeader` from a local code file, then call `PlanStreamingClient`.
+It opens no payload files, allocates no database-sized arrays and initializes no
+backend. It checks explicit prefix/full tile/fusion/read modes, output ordering
+and complete principal host/device/storage capacities. Planning does not verify
+payloads, authenticate metadata or establish backend availability.
+
+```go
+options := liftrs.StreamingClientOptions{
+    Backend: "cpu", Workers: 4,
+    Prefix: liftrs.StreamingTileOptions{
+        TileBytes: 64 << 20, TransposeEdge: 256,
+        FuseLevels: 3, TaylorReads: "packed",
+    },
+    Full: liftrs.StreamingTileOptions{
+        TileBytes: 64 << 20, TransposeEdge: 256,
+        FuseLevels: 3, TaylorReads: "packed",
+    },
+    Output: liftrs.StreamingOutputOptions{
+        Mode: "bucket", BucketBits: 8,
+        TagBytes: 64 << 20, BucketBytes: 64 << 10, ChunkBytes: 64 << 10,
+    },
+    HostBufferLimit: 4 << 30, BackendHostReserve: 128 << 20,
+}
+plan, err := liftrs.PlanStreamingClient(header, options)
+if err != nil { return err }
+```
+
+Import `liftrs` from `github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared`.
+This explicit configuration is a large-domain capacity template, not a measured
+full-size recommendation or automatic experiment admission. Smaller domains may
+need fewer fused levels/bucket bits. `bucket` saves I/O using more RAM; `radix`
+and `coalesced` reads remain explicit alternatives. Tune from complete measured
+CPU/hybrid latency; larger settings are not always fastest.
+
+Host capacity includes packed-input staging, both backend vector scratch buffers,
+the maximum phase payload and caller-selected metadata reserve. Another1 MiB is
+admitted for managed checksumming/metadata. Native metadata is queried after
+bounded construction; insufficient reserve fails before workspace allocation.
+CUDA setup includes bounded Go field tables, checks CPU/GPU sparse metadata and
+splits the aggregate device plan across both owners. Reported backend host bytes
+are principal metadata/setup-table capacities, not scratch or RSS; resources are
+released before the function returns. Runtime/allocator/Go heap/OS cache and CUDA
+context/driver overhead need headroom. There is no hard process allocator cap.
+
+`WorkspaceBytes` is two8N-byte files. `LocalFileBytes` includes those files, full
+artifact cache, packed input/output and up to384 KiB commit metadata/temporaries;
+it excludes unrelated files and storage margin. Do not equate reported capacities
+with measured RAM or authorization to allocate more experiment resources.
+
+## Execute and retain work
+
+Supply immutable regular code/input files, trusted code SHA256, explicit code
+limits, an implementation revision and a **new** private destination directory.
+The parent must exist. Code limits are mandatory; code verification scans bounded
+buffers and checks representation/digest, not the polynomial identities established
+by trusted preprocessing. Input is exactly `ceil(K*s/8)` bytes, base values LSB
+first with zero trailing padding. No expanded uint32 input file is required.
+
+```go
+result, err := liftrs.EncodeStreamingClient(liftrs.StreamingClientFiles{
+    CodePath: codePath, CodeSHA256: trustedCodeSHA256,
+    MessagePath: packedMessagePath, Directory: newRunDirectory,
+    Revision: implementationRevision, // exact 40/64-hex source revision
+    CodeLimits: liftrs.ScalingCodeLimits{
+        MaxElements: maxElements, MaxPayloadBytes: maxCodePayloadBytes,
+    },
+}, options, progress)
+if err != nil { return err }
+// result.OutputPath names committed encoded.bin; result.SHA256 binds its bytes.
+```
+
+For CUDA set `Backend: "cuda"`, explicit `CUDAPath`/`CUDADevice`,
+`DeviceMemoryLimit` and `DeviceReserve`. Plugin paths are normalized to absolute
+paths, must exist on fresh runs and are trusted executable code. A revision is
+caller-supplied provenance; the library cannot authenticate a claimed source build.
+Neither CUDA nor a C++ dependency is introduced into ordinary Go builds.
+
+The API verifies sources, creates/retains `work-first.bin` and `work-second.bin`
+only inside the encoding callback, and closes backend owners/files before return.
+Those mutable files are not numerical checkpoints. Existing namespaces are never
+overwritten by a fresh invocation. Backend setup failure preserves the namespace
+and any partial output, with no success commit. There is no automatic workspace
+cleanup/recomputation. `progress(phase, completed, total)` reports counted work;
+throttle UI/log output and keep callbacks lightweight. Existing native progress
+logs can be enabled with `LIFTRS_CPU_PROGRESS=1` and
+`LIFTRS_GPU_TAYLOR_PROGRESS=bounded`. There is no in-process cancellation yet.
+
+## Recover completed output
+
+Set `Resume: true` with the same revision/options and identical source contents.
+Source file locations and the namespace may move; the contents and exact plan
+must match. Recovery verifies ready/final metadata and rehashes completed output,
+then returns `Recovered: true` without creating workfiles or backend owners.
+It can finish a publication interrupted after a durable output-ready record.
+An ordinary `CGO_ENABLED=0` build can recover CUDA-produced output; the original
+CUDA configuration must match, but its plugin/device need not exist on recovery.
+
+Normal managed execution adds one packed-input checksum pass and small metadata/
+fsync operations. Recovery adds a complete output checksum read. No full-size
+payload copy or extra workfile is introduced. Missing/truncated ready metadata
+means unfinished numerical work cannot resume: preserve/refuse, use a fresh
+separately admitted namespace. Public command-line/remote adapters and numerical
+checkpoint trade-offs remain subsequent work.
+
+The namespace lock releases on exit. Payloads are fsynced, ready metadata precedes
+rename, and final commit metadata is written last. Require a matching commit;
+filenames alone are not success evidence. Checks assume immutable inputs/trusted
+private metadata and filesystem sync behavior, not an adversarial filesystem.
+A torn final metadata temporary may be regenerated only after full payload/ready
+verification; useful cache/work/profile data are retained.
+
+`TotalSeconds` includes this invocation's source verification, setup, binding,
+encoding/recovery and publication. Separate fields report code verification,
+input admission, backend setup, binding, recovery and final publication. Nested
+`Encoding` stats in a recovered result describe the **original** encoding; do not
+count them as work repeated. Logical decoded input bytes and physical packed
+input counters are distinct. Nested Go duration fields serialize as nanoseconds
+in JSON; fields ending in Seconds are seconds. See [validation scripts/evidence](../experiments/streaming-client-api/report.md).

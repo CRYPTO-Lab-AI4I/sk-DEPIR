@@ -59,4 +59,5 @@ extern "C" int liftrs_canonical_tags(const liftrs_canonical *p,const void *input
     return 0;
   }catch(const std::exception &e){fail(error,cap,e.what());return 1;}
 }
+extern "C" size_t liftrs_canonical_bytes(const liftrs_canonical *p){return p?sizeof(*p)+p->step.rows.capacity()*sizeof(uint64_t):0;}
 extern "C" void liftrs_canonical_destroy(liftrs_canonical *p){delete p;}

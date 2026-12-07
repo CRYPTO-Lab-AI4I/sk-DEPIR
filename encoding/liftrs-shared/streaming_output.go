@@ -63,11 +63,16 @@ func newFileOutputPlan(h ScalingCodeHeader, o fileOutputOptions) (fileOutputPlan
 	return fileOutputPlan{h, o, b, h.N / b, recordBytes, packed, memory, width*(h.N-1) + uint64(passes+1)*recordBytes, uint64(passes+1)*recordBytes + packed, passes}, nil
 }
 
-type fileOutputStats struct {
+// StreamingOutputStats reports canonical ordering and tightly packed output.
+// NativeTags is nested in Tag; SHA256 is provisional until the enclosing client
+// succeeds and commits. Calls/bytes are logical I/O, not physical disk requests.
+type StreamingOutputStats struct {
 	ReadBytes, WriteBytes, ReadCalls, WriteCalls, PackedBytes uint64
 	Tag, NativeTags, Partition, Pack                          time.Duration
 	SHA256                                                    string
 }
+
+type fileOutputStats = StreamingOutputStats
 
 type canonicalTagApply[Word transposeWord] func([]Word, []uint64, uint64) (uint32, error)
 

@@ -86,6 +86,17 @@ func (t *CanonicalTagger) tags(input unsafe.Pointer, count, width int, tags []ui
 	return uint32(parity), nil
 }
 
+// OwnedBytes reports metadata capacities, excluding allocator/runtime overhead.
+// It returns zero for a nil or closed owner; no payload buffers are retained.
+func (t *CanonicalTagger) OwnedBytes() uint64 {
+	if t == nil {
+		return 0
+	}
+	t.mu.RLock()
+	defer t.mu.RUnlock()
+	return uint64(C.liftrs_canonical_bytes(t.handle))
+}
+
 // Close waits for active calls and frees metadata; repeated calls are safe.
 func (t *CanonicalTagger) Close() error {
 	if t == nil {

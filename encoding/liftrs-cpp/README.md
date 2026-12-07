@@ -468,3 +468,10 @@ wrappers keep their signature and behavior. [Independent scalar tests](canonical
 cover narrow/wide slots, high origins, parity, invalid generators/values/extents,
 aliases and closed handles. Sorting/packing/source authenticity remains outside
 this component, and ordinary Go builds do not need CUDA or this native package.
+
+
+The [local streaming client](../../docs/streaming-client.md) reuses the bounded
+wide matrix/vector/Taylor/product and canonical tag adapters. `CanonicalTagger.OwnedBytes`
+reports metadata capacities (zero after close), alongside existing matrix ownership
+queries; it excludes allocator/runtime/RSS and payload scratch. Client factories
+check those reports against explicit metadata reserves before workspace creation.

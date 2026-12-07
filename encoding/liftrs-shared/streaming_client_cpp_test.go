@@ -19,24 +19,6 @@ func smallClientOptions(h ScalingCodeHeader, backend string, prefix, full fileFF
 	return o
 }
 
-// Scalar coefficient fixture plus independent Go coordinates/bit-address packing.
-func packedCoefficientOracle(t *testing.T, h ScalingCodeHeader, coefficients []uint32) []byte {
-	t.Helper()
-	field, err := newWideOrbitField(h.Spec.FieldDegree, h.Polynomial)
-	if err != nil {
-		t.Fatal(err)
-	}
-	word := make([]uint32, h.N)
-	point := h.Omega
-	for j := uint64(0); j < h.N-1; j++ {
-		value := coefficients[j]
-		word[point] = value
-		word[0] ^= value
-		point = field.mul(point, h.Omega)
-	}
-	return canonicalPackedOracle(word, h.Spec.FieldDegree)
-}
-
 func TestStreamingClientCPU(t *testing.T) {
 	_, raw, message, want := coefficientFileFixture(t, 4)
 	directory := t.TempDir()

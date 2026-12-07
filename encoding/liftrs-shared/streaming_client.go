@@ -13,6 +13,8 @@ import (
 type fileClientOptions struct {
 	Backend                                                   string
 	Workers                                                   int
+	CUDADevice                                                int
+	CUDAPath                                                  string
 	Prefix, Full                                              fileFFTOptions
 	Output                                                    fileOutputOptions
 	HostLimit, BackendHostReserve, DeviceLimit, DeviceReserve uint64
@@ -38,7 +40,7 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	if o.Backend != "cpu" && o.Backend != "cuda" {
 		return p, fmt.Errorf("explicit client cpu/cuda backend required")
 	}
-	if o.Backend == "cpu" && (o.DeviceLimit != 0 || o.DeviceReserve != 0) {
+	if o.Backend == "cpu" && (o.DeviceLimit != 0 || o.DeviceReserve != 0 || o.CUDAPath != "" || o.CUDADevice != 0) {
 		return p, fmt.Errorf("CPU client device options")
 	}
 	if o.Prefix.HostLimit > o.HostLimit || o.Full.HostLimit > o.HostLimit || o.Output.HostLimit > o.HostLimit {
@@ -85,6 +87,9 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	p.HostPayloadBytes = o.HostLimit - remaining
 	if o.Backend == "cuda" {
+		if o.CUDADevice < 0 {
+			return fileClientPlan{}, fmt.Errorf("client CUDA device index")
+		}
 		// Prefix and full owners coexist, each with two lazy device tiles. Reserves
 		// cover tables/plans; no pinned staging is used by these synchronous callbacks.
 		tiles := 2 * (prefix.TileWords + full.TileWords) * uint64(h.ExtensionBytes)
@@ -104,13 +109,20 @@ type fileClientBackend[Word transposeWord] struct {
 	Tags                       canonicalTagApply[Word]
 	OwnedDeviceBytes           func() uint64
 }
-type fileClientStats struct {
+
+// StreamingClientStats describes one mathematical encoding. Complete times are
+// seconds; nested phase times are Go durations. PackedInputReadBytes replaces
+// the logical decoded input bytes in Coefficients, rather than adding to them.
+// Setup and source checksum verification are separate. SHA256 is valid on success.
+type StreamingClientStats struct {
 	Coefficients                                    fileFFTStats
 	Output                                          fileOutputStats
 	PackedInputReadCalls, PackedInputReadBytes      uint64
 	CoefficientSeconds, OutputSeconds, TotalSeconds float64
 	SHA256                                          string // Valid only after successful final source checks and sink fsync.
 }
+
+type fileClientStats = StreamingClientStats
 
 // runFileClient borrows private work/sink files and admitted, explicitly selected
 // callbacks. It never restores coefficients from fixtures between stages. Source

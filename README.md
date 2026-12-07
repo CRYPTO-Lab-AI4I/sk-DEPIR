@@ -87,9 +87,12 @@ times; medium/larger settings remain explicit candidates. [Packed message input9
 genuine CPU/hybrid input→packed-output oracles without expanded production input.
 [Complete local-file composition91225 passed](experiments/streaming-local-client/report.md#verified-result91225)
 small genuine CPU/hybrid cases with a combined resource inventory and one execution
-clock. Next [managed output publication/recovery](experiments/streaming-output-recovery/report.md)
-binds sources/options/revision and verifies completed-output reuse. Unfinished
-numerical restart and a public client runner remain unfinished. The code reader uses bounded checksum/range scans,
+clock. [Managed output publication/recovery91281 passed](experiments/streaming-output-recovery/report.md#verified-result91281)
+source/options/revision-bound CPU/hybrid output and verified reuse without encoding.
+The [experimental public Go client API](docs/streaming-client.md) now plans and owns
+the local execution/workfiles; CPU and ordinary recovery tests pass, public CUDA/
+ordinary-binary integration is pending. A public CLI, unfinished numerical restart
+and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
