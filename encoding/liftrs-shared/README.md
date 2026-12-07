@@ -996,7 +996,9 @@ if err != nil { /* report failed admission before allocating */ }
 For an explicit CUDA resource model set `Backend: "cuda"`,
 `DeviceMemoryLimit: 512 << 20` and a separately justified `DeviceReserve`
 (for example64 MiB in the initial proposed profile). Pinned staging is included
-in host-buffer totals. Device reserve is not measured context/driver usage;
+in host-buffer totals. CPUVectorScratchBytes reports explicit uint64 vector
+scratch even for four-byte stored tiles; small narrow batches can need more than
+four host tile equivalents. Device reserve is not measured context/driver usage;
 those allocations and host runtime/file cache need additional headroom. The
 first planning slice covers transform/staging buffers; ordering and source/sink
 queues still need an inventory within the same host cap. The future executor

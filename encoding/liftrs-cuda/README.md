@@ -572,4 +572,7 @@ operations. Failure returns an error, not another execution strategy. Kernels
 share the legacy host-backed parallel formulas through `parallel_vectors.cuh`,
 including eight-byte affine coordinates at s17/s18. This is a bounded component,
 not full streaming encoding. [Runtime/memory comparison and validation scope](../../experiments/streaming-batch-gpu/report.md)
-are **prepared; GPU execution remains pending**. No speedup claim or default switch.
+**passed90693** for14 normal/14 small sanitized cases, including wide high
+origins and full CPU-oracle output checks. Sparse-input component timings are
+not dense/full-client or laptop performance; the separate dense file-fed comparison
+remains pending. Existing defaults stay unchanged.

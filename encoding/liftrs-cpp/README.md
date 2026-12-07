@@ -363,3 +363,28 @@ explicit backend/budgets, ownership and trusted support/root artifacts. Source
 implementation extends through s17; bounded validation is pending and no full
 s17 cache or latency exists. The legacy CUDA adapter remains s≤16; the resident GPU server prototype now
 extends source support through s17, with CUDA/peer validation pending. Ordinary client builds remain CUDA-free.
+
+## Bounded CPU vector batches
+
+`WideMatrix.ApplyVectors32/64` processes complete local row/column vectors in
+`coefficient*count+vector` order, matching the optional CUDA vector stage.
+The immutable matrix sets global metadata; `first` selects the global vector
+origin without changing local buffer offsets. Columns use zero affine origin,
+rows use `(first+vector)*length`, including coordinates above2^32 at s18.
+This component is not a full FFT, encoder or disk implementation.
+
+Caller-owned scratch requires `min(workers,count)*length` **uint64** words;
+each active worker reuses one contiguous scratch vector for gather/transform/
+scatter. No payload arrays are allocated internally or retained. This wide
+scratch also applies to four-byte stored tiles and must be included in the
+host-memory plan. Shapes/values/aliasing are checked before input mutation;
+execution failures may leave data partial. Concurrent calls need disjoint data
+and scratch, and Close waits for all active calls.
+
+[Runnable example](vector_example_test.go), [independent polynomial/Horner tests](vector_test.go)
+cover narrow/wide values, both axes, odd dimensions, real s18 row lengths/high
+origins, inverse recovery and failed admission. CPU-only compilation needs no
+CUDA/MPI. Returned native clocks include validation/layout/arithmetic; whole
+workflow measurements must add setup, file I/O and caller allocations.
+The next [matched file-fed comparison](../../experiments/streaming-file-tiles/report.md)
+includes those data-movement costs and remains unmeasured until execution.

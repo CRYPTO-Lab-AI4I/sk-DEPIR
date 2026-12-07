@@ -20,6 +20,15 @@ void liftrs_wide_plan_destroy(liftrs_wide_plan*);
  * rows only. Apply is in-place and errors may leave private buffers partial. */
 int liftrs_wide_matrix_create(unsigned,uint32_t,uint32_t,unsigned,unsigned,liftrs_wide_matrix**,char*,size_t);
 int liftrs_wide_matrix_apply(const liftrs_wide_matrix*,uint64_t*,uint64_t*,size_t,unsigned,int,uint64_t*,uint64_t*,char*,size_t);
+/* Bounded complete row/column vectors in coefficient-major local layout.
+ * words=count*vector_length, first/count are global vector indices. width4
+ * requires s<=16; width8 supports the wide field. Caller scratch contains at
+ * least min(workers,count)*vector_length uint64 slots and is disjoint from
+ * data. No full-domain payload allocation; metadata and arithmetic reused.
+ * All extent/value checks precede data mutation; execution errors may leave
+ * data partial. scratch is borrowed mutable workspace, not a retained result. */
+int liftrs_wide_matrix_vectors(const liftrs_wide_matrix*,void*,size_t,unsigned,
+    uint64_t*,size_t,unsigned,int,int,uint64_t,uint64_t,uint64_t*,char*,size_t);
 size_t liftrs_wide_matrix_bytes(const liftrs_wide_matrix*);
 void liftrs_wide_matrix_destroy(liftrs_wide_matrix*);
 /* Complete experimental cyclic schedule. Code/message buffers are read-only

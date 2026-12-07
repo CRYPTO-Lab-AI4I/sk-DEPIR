@@ -115,6 +115,59 @@ extern "C" int liftrs_wide_matrix_apply(const liftrs_wide_matrix *m, uint64_t *d
     return 1;
   }
 }
+namespace {
+template<class Word>
+void matrix_vectors(const liftrs_wide_matrix *m, Word *data, size_t words,
+    uint64_t *scratch, size_t scratch_words, unsigned workers, bool columns,
+    bool inverse, uint64_t first, uint64_t count) {
+  const size_t length=size_t(1)<<(columns?m->dim-m->split:m->split);
+  const uint64_t jobs=(uint64_t(1)<<m->dim)/length;
+  if (!count || first>jobs || count>jobs-first || count>SIZE_MAX/length ||
+      words!=count*length || words>SIZE_MAX/sizeof(Word) ||
+      scratch_words>SIZE_MAX/sizeof(uint64_t))
+    throw std::runtime_error("bounded CPU vector extent/origin");
+  const size_t active=std::min<uint64_t>(workers,count);
+  if (active>SIZE_MAX/length || scratch_words<active*length)
+    throw std::runtime_error("bounded CPU vector scratch cap");
+  const auto a=reinterpret_cast<uintptr_t>(data), b=reinterpret_cast<uintptr_t>(scratch);
+  const size_t ab=words*sizeof(Word),bb=scratch_words*sizeof(uint64_t);
+  if (a>UINTPTR_MAX-ab || b>UINTPTR_MAX-bb || (a<b+bb && b<a+ab))
+    throw std::runtime_error("bounded CPU vector buffer overlap");
+  const auto &plan=(columns?m->columns:m->rows)->transform;
+  if (sizeof(Word)==4 && plan.f.q>(uint64_t(1)<<32))
+    throw std::runtime_error("bounded CPU vector slot width");
+  for (size_t j=0;j<words;j++)
+    if (uint64_t(data[j])>=plan.f.q)
+      throw std::runtime_error("bounded CPU vector field value");
+  // One contiguous scratch vector per active worker; no per-vector allocations.
+  // Interleaved caller layout matches the bounded GPU stage's local indexing.
+  liftrs::execution::parallel_jobs(active,unsigned(active),[&](size_t worker) {
+    uint64_t *local=scratch+worker*length;
+    for (uint64_t vector=worker;vector<count;vector+=active) {
+      for (size_t k=0;k<length;k++) local[k]=data[k*count+vector];
+      plan.apply(local,length,inverse,columns?0:(first+vector)*length);
+      for (size_t k=0;k<length;k++) data[k*count+vector]=Word(local[k]);
+    }
+  });
+}
+} // namespace
+extern "C" int liftrs_wide_matrix_vectors(const liftrs_wide_matrix *m,
+    void *data,size_t words,unsigned width,uint64_t *scratch,size_t scratch_words,
+    unsigned workers,int columns,int inverse,uint64_t first,uint64_t count,
+    uint64_t *ns,char *error,size_t capacity) {
+  try {
+    if (!m || !data || !scratch || !ns || !workers || workers>64 ||
+        (columns!=0 && columns!=1) || (inverse!=0 && inverse!=1) ||
+        (width!=4 && width!=8))
+      throw std::runtime_error("bounded CPU vector arguments");
+    const auto began=std::chrono::steady_clock::now();
+    if (width==4) matrix_vectors(m,static_cast<uint32_t *>(data),words,scratch,
+        scratch_words,workers,columns!=0,inverse!=0,first,count);
+    else matrix_vectors(m,static_cast<uint64_t *>(data),words,scratch,
+        scratch_words,workers,columns!=0,inverse!=0,first,count);
+    *ns=elapsed(began);return 0;
+  } catch (const std::exception &e) { fail(error,capacity,e.what());return 1; }
+}
 extern "C" size_t liftrs_wide_matrix_bytes(const liftrs_wide_matrix *m) {
   return m ? sizeof(*m) + m->rows->owned_bytes + m->columns->owned_bytes : 0;
 }

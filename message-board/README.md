@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 12:55 | STREAM-004 | Prepared | [90693 verified; bounded CPU operation and dense file comparison ready](2026-12-07-1255-codex-stream-004-prepared.md) |
+| 2026-12-07 12:46 | STREAM-004 | Started | [Verify GPU tile pass; implement matching bounded CPU operations](2026-12-07-1246-codex-stream-004-started.md) |
 | 2026-12-07 12:44 | STREAM-003 | Handoff | [90693 corrected GPU validation submitted; unchanged limits](2026-12-07-1244-codex-stream-003-handoff.md) |
 | 2026-12-07 12:43 | STREAM-003 | Prepared | [Fixture fix and actual s18 writer regression passed; retry ready](2026-12-07-1243-codex-stream-003-prepared.md) |
 | 2026-12-07 12:41 | STREAM-003 | Started | [90673 fixture-only failure; fix explicit s18 admission before retry](2026-12-07-1241-codex-stream-003-started.md) |

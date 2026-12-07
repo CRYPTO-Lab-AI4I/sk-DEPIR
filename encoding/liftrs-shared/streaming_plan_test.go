@@ -132,3 +132,20 @@ func TestStreamingPlanConstantPrefixAndNoPayloadAllocation(t *testing.T) {
 		t.Fatal("planning allocated payload/initialized a backend", allocations, err)
 	}
 }
+
+func TestStreamingPlanNarrowVectorScratch(t *testing.T) {
+	h := streamingFixture(16)
+	o := streamingOptions("cpu")
+	o.TileBytes = 65536 * 4
+	p, err := PlanStreamingEncoding(h, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.CPUVectorScratchBytes != 65536*8 || p.HostBufferBytes != 5*o.TileBytes+2*65536 {
+		t.Fatal("narrow storage must account for wide worker scratch", p)
+	}
+	o.HostBufferLimit = 4*o.TileBytes + 2*65536
+	if _, err = PlanStreamingEncoding(h, o); err == nil {
+		t.Fatal("insufficient scratch/liveness cap accepted")
+	}
+}

@@ -56,12 +56,12 @@ now exposes CPU/CUDA buffer requirements and batch capacity without allocating
 payloads; streaming execution remains under development.
 [Bounded CPU validation90560](experiments/streaming-batch-cpu/report.md#verified-result90560)
 passed with10.4×/15.4× vector-batch improvements at s16/s18, respectively;
-these are component timings, not full encoding speedups. An optional parallel
-GPU tile variant is implemented with [runtime validation pending](experiments/streaming-batch-gpu/report.md).
-Its first validation failed before GPU work on a fixture-admission bug; the
-[correction and always-on regression](experiments/streaming-batch-gpu/report.md#fixture-failure90673-and-correction)
-pass, and the retry retains the same resource limits.
-
+these are component timings, not full encoding speedups. The optional parallel
+[GPU tile variant passed90693](experiments/streaming-batch-gpu/report.md#verified-result90693),
+including CPU-oracle/high-origin checks and clean small sanitizers. A matching
+bounded CPU batch API is implemented. Next is the
+[dense file-fed CPU/CUDA comparison](experiments/streaming-file-tiles/report.md);
+no complete low-memory s18 encoder or updated runtime estimate is established.
 
 ## Implementation and validation history
 

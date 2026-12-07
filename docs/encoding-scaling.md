@@ -4497,3 +4497,29 @@ Corrected GPU validation **90693 submitted**, source d6f2e4c, fresh tiles-02;
 [receipt](../experiments/streaming-batch-gpu/submission-tiles-02.json).
 Existing resource limits unchanged. Actual fixture regression precedes CUDA.
 Results pending; no state polling or full-client claims.
+
+
+### STREAM-002 GPU pass and matching CPU tile operation
+
+**90693 passed**, [reviewed evidence](../experiments/streaming-batch-gpu/report.md#verified-result90693):
+14 normal/14 small sanitized cases, zero errors/leaks, CPU/Horner arrays and
+inverse/error/high-origin/allocation checks pass. Sparse s18 four-vector calls
+fall from~4.8s to3.2ms including transfers; no dense/full-client ETA follows.
+Primary device ownership19.069MiB; sampled normal RSS157.793MiB; controller70.518s.
+
+Added bounded CPU `WideMatrix.ApplyVectors32/64`, reusing immutable matrix plans,
+shared field arithmetic and worker dispatch. The layout and global origins match
+GPU vector stages. Scratch is explicit caller memory: one uint64 vector/active
+worker, including for32-bit stored tiles. The resource plan now accounts for
+that cost (small narrow batches may require five host tile equivalents instead
+of four); default64MiB client profile remains within prior host/storage budgets.
+No domain-sized array or new field algorithm is introduced.
+
+Next [matched dense file-fed comparison](../experiments/streaming-file-tiles/report.md)
+uses shared row packing and identical32-row s16/s18 inputs, including read/decode,
+layout, native CPU8workers or CUDA, encode/write/fsync. Two reversed-order samples
+and independent retained-file hashes address sparse-input and omitted-I/O gaps
+without a full encode or repeating the just-passed sanitizer suite. Shared HPC
+filesystem/cache timing is not SSD or consumer-GPU performance. Use unchanged
+1H200/16CPU16GiBhost/512MiB-owned/30min envelope, then continue reduced-I/O/Taylor
+schedule work using the full tile cost. All full streaming-mode rows remain unrun.

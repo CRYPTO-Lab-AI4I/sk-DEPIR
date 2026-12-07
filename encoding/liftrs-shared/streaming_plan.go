@@ -29,7 +29,8 @@ type StreamingTransformPlan struct {
 
 // StreamingEncodingPlan is a bounded-size resource inventory for the proposed
 // SSD encoder. It contains no database-sized arrays and allocates no workspace.
-// HostBufferBytes conservatively counts four CPU tiles or six CUDA host tiles
+// HostBufferBytes counts at least four CPU tiles (more if wide worker scratch
+// plus three I/O/layout tiles needs it) or six CUDA host tiles
 // (two pinned) plus two64KiB I/O staging buffers. DeviceBufferBytes counts four
 // CUDA tiles; DeviceReserve covers additional explicitly budgeted metadata.
 // WorkspaceFileBytes allows reuse as64-bit coordinate/value records even when
@@ -38,15 +39,15 @@ type StreamingTransformPlan struct {
 // sink queues need their own lifetime inventory within the host cap. Actual
 // backend allocations must reconcile with a complete plan before execution.
 type StreamingEncodingPlan struct {
-	Backend                                               string
-	Workers                                               int
-	FieldDegree                                           int
-	ExtensionBytes, PrefixElements, TileBytes             uint64
-	HostBufferBytes, PinnedHostBytes                      uint64
-	DeviceBufferBytes, DeviceReserve                      uint64
-	WorkspaceFileBytes, TotalWorkspaceBytes               uint64
-	ArtifactPayloadBytes, MessagePackedBytes, OutputBytes uint64
-	Transforms                                            [5]StreamingTransformPlan
+	Backend                                                 string
+	Workers                                                 int
+	FieldDegree                                             int
+	ExtensionBytes, PrefixElements, TileBytes               uint64
+	HostBufferBytes, CPUVectorScratchBytes, PinnedHostBytes uint64
+	DeviceBufferBytes, DeviceReserve                        uint64
+	WorkspaceFileBytes, TotalWorkspaceBytes                 uint64
+	ArtifactPayloadBytes, MessagePackedBytes, OutputBytes   uint64
+	Transforms                                              [5]StreamingTransformPlan
 }
 
 // PlanStreamingEncoding checks shape, tile sizes and explicit buffer caps without
@@ -88,6 +89,12 @@ func PlanStreamingEncoding(h ScalingCodeHeader, o StreamingPlanOptions) (Streami
 	p.TotalWorkspaceBytes = 2 * p.WorkspaceFileBytes
 	switch o.Backend {
 	case "cpu":
+		// Narrow storage still uses uint64 native vector scratch. Small batches
+		// can need two storage-tile equivalents; expose that extra RAM.
+		vectorLength := uint64(1) << uint(h.Spec.FieldDegree)
+		active := min(uint64(o.Workers), tile/width/vectorLength)
+		p.CPUVectorScratchBytes = active * vectorLength * 8
+		p.HostBufferBytes = max(p.HostBufferBytes, 3*tile+p.CPUVectorScratchBytes+2*65536)
 		if o.DeviceMemoryLimit != 0 || o.DeviceReserve != 0 {
 			return StreamingEncodingPlan{}, fmt.Errorf("CPU streaming plan has device options")
 		}

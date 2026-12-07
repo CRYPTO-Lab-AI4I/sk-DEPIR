@@ -1,6 +1,6 @@
 # Bounded parallel CPU/GPU vector work
 
-STREAM-002. **90673 failed during fixture generation before CUDA work; corrected retry90693 submitted. GPU runtime validation remains pending.**
+STREAM-002. **90693 passed normal and small sanitized validation on independent review. Earlier90673 fixture failure is retained below.**
 [GPU worker](check.cu), [guarded controller](run.py), [Slurm entry](run.sbatch),
 [compile probe](compile_probe.cu), [CPU component evidence](../streaming-batch-cpu/runs/batch-01/analysis.json),
 [original bottleneck audit](../streaming-bottleneck-audit/report.md).
@@ -156,3 +156,44 @@ phase needs repeating because the failed attempt never reached one.
 30min ceiling; no extra capacity. Actual fixture generation and regression run
 before CUDA. Submission is not success; hand off without monitoring and verify
 saved normal/sanitized evidence after completion. Old partial evidence retained.
+
+
+## Verified result90693
+
+[Immutable receipt](submission-tiles-02.json), [raw results](runs/tiles-02/results.json),
+[independent analysis](runs/tiles-02/analysis.json), [review script](analyze.py),
+[normal cases](runs/tiles-02/normal-results.json), [sanitizer log](runs/tiles-02/memcheck.log),
+[native CPU profile summary](runs/tiles-02/native-profile.log).
+Source d6f2e4c;987 pinned source inputs, binary, fixtures and retained native
+profiles reconcile.14 normal and14 small sanitized cases passed, with exactly
+one zero-error and zero-leak summary. Full independent CPU/Horner arrays,
+inverse/error preservation, high affine origins, exported optional ABI and
+one-extra-tile allocation ledger all pass. Large vectors have normal coverage;
+sanitizer coverage is small shapes only.
+
+HPC oneH200,16 allocated cores/16 GiB requested RAM,512 MiB aggregate owned-device
+cap. Controller **70.518 s**, including builds/oracles/profile/sanitizer; normal
+worker **25.408 s**, sanitizer **2.524 s**. Maximum sampled normal worker RSS
+**157.793 MiB**; maximum primary executor owned device payload **19.069 MiB**,
+context/driver extra. The separate optional-ABI engine is simultaneously admitted
+with the primary executor below512 MiB. No reported ownership is a whole-card peak.
+
+| Shape (four vectors) | Old complete forward | Parallel complete forward | Extra device tile |
+|---|---:|---:|---:|
+| s16 row, length65536 |0.706906 s |0.00140835 s |1 MiB |
+| s16 column, length65536 |0.695246 s |0.00118695 s |1 MiB |
+| s18 row, length262144 |4.875370 s |0.00318146 s |8 MiB |
+| s18 column, length262144 |4.832840 s |0.00327281 s |8 MiB |
+
+Times include upload, transform, synchronization and download, and are single
+fixed-order profiled samples. Large inputs are **degree-three sparse**, not a
+dense database; first-use device/context effects visibly inflate some tiny old
+samples. Do not treat component ratios as dense throughput, a whole encoder
+speedup or a laptop estimate. This confirms correctness and removes an extreme
+long-vector underparallelization issue; it does not measure SSD/Taylor/ordering
+costs. Keep both old one-tile and explicit parallel two-tile APIs, no default switch.
+
+Next [dense file-fed CPU/CUDA comparison](../streaming-file-tiles/report.md) uses
+one shared layout driver and the new bounded CPU operation. It includes local
+file decoding, layout conversion and fsync, while keeping scope distinct from
+full FFT/database encoding and consumer hardware. No new s18 ETA yet.

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-07T12:55:10.257136+00:00",
+  "scope": "CPU-only checks and combined build; no GPU/SSD benchmark yet",
+  "status": "passed",
+  "checks": [
+    "independent CPU vectors/Horner/inverse/admission and example passed1.243s",
+    "combined CPU/CUDA streaming planner and fixture regression passed",
+    "native CPU package vet passed",
+    "controller namespace/cap/coverage/hash rejection passed",
+    "Python/Slurm syntax, local doc links and diff whitespace checked"
+  ],
+  "source_sha256": {
+    "encoding/liftrs-cpp/vector.go": "89cbbc45e4d8537fd99564097ddc9e39b675c1382005c07345e7a729f90c1687",
+    "encoding/liftrs-cpp/wide_api.cpp": "9534e77836a1932cbf0716110590196eb1efedf8a63107005be403802b9d9a4d",
+    "encoding/liftrs-cpp/wide_api.h": "228315e67a61f151d7a5c148e583b40d4378506f46972ac383ffcbab95567122",
+    "encoding/liftrs-cpp/vector_test.go": "2a200f78da899044b9e2218f8a5a53401a86170cfd6082eb2818dc07713b6e2f",
+    "encoding/liftrs-shared/streaming_vectors_test.go": "836666dfb746d80387a1e31c5fee5d950946346c1ca888350c4956c73b3341c0",
+    "encoding/liftrs-shared/streaming_plan.go": "3cf0c508b5b8a3162f8af5e62684bdfa5e9f2c4e1af366b4d4c40e59e24bfd73"
+  }
+}

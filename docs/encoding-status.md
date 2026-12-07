@@ -107,8 +107,21 @@ without extra host roundtrips. [Matched GPU validation](../experiments/streaming
 **90673 failed during fixture generation before CUDA work**: the fixture used
 an s17-limited table constructor at s18. Fixture-only explicit admission and an
 always-on generation/readback regression now pass; [failure/correction evidence](../experiments/streaming-batch-gpu/report.md#fixture-failure90673-and-correction).
-GPU results remain unmeasured; **corrected retry90693 submitted**, pinned d6f2e4c, under unchanged
-1H200/16core/16GiB-host/512MiB-owned/30min limits. No new full-client ETA follows.
+**90693 passed**, pinned d6f2e4c, under unchanged
+1H200/16core/16GiB-host/512MiB-owned/30min limits.14 normal/14 small sanitizer
+cases pass, zero errors/leaks. Sparse s18 four-vector complete forward calls:
+rows4.875370→0.00318146s, columns4.832840→0.00327281s, including transfers.
+Maximum primary owned GPU payload19.069 MiB; sampled normal RSS157.793 MiB;
+controller70.518s. These are sparse fixed-order H200 component samples, not dense
+or full-client/laptop speedups. [Verified evidence](../experiments/streaming-batch-gpu/report.md#verified-result90693).
+
+Matching bounded CPU `WideMatrix.ApplyVectors32/64` operations now share the
+same layout/global-origin contract and existing native metadata/arithmetic.
+Caller scratch is explicit; narrow tiles can require two tile-equivalents of
+uint64 scratch at small batch sizes, now reflected in `PlanStreamingEncoding`.
+Independent CPU polynomial/Horner/inverse/admission tests pass. Next
+[dense file-fed CPU/CUDA measurement](../experiments/streaming-file-tiles/report.md)
+is prepared; no new full-client ETA follows.
 
 ## Current distributed preprocessing step
 

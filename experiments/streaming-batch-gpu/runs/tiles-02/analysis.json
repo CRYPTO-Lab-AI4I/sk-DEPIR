@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "job_id": "90693",
+  "revision": "d6f2e4c722845ce9fb781dc5f051a6fbb4b6ae1e",
+  "source_files_verified": 987,
+  "normal_cases": 14,
+  "small_sanitized_cases": 14,
+  "sanitizer_errors": 0,
+  "leaked_bytes": 0,
+  "controller_seconds": 70.5181540157646,
+  "large_vector_cases": [
+    {
+      "s": 16,
+      "columns": false,
+      "first": 65532,
+      "vector_length": 65536,
+      "vectors": 4,
+      "legacy_complete_seconds": 0.706906,
+      "parallel_complete_seconds": 0.00140835,
+      "component_ratio": 501.9391486491284,
+      "parallel_owned_bytes": 2919988,
+      "roundtrip_bytes": 2097152
+    },
+    {
+      "s": 16,
+      "columns": true,
+      "first": 65532,
+      "vector_length": 65536,
+      "vectors": 4,
+      "legacy_complete_seconds": 0.695246,
+      "parallel_complete_seconds": 0.00118695,
+      "component_ratio": 585.7416066388644,
+      "parallel_owned_bytes": 2919988,
+      "roundtrip_bytes": 2097152
+    },
+    {
+      "s": 18,
+      "columns": false,
+      "first": 262140,
+      "vector_length": 262144,
+      "vectors": 4,
+      "legacy_complete_seconds": 4.87537,
+      "parallel_complete_seconds": 0.00318146,
+      "component_ratio": 1532.4316508772702,
+      "parallel_owned_bytes": 19995404,
+      "roundtrip_bytes": 16777216
+    },
+    {
+      "s": 18,
+      "columns": true,
+      "first": 262140,
+      "vector_length": 262144,
+      "vectors": 4,
+      "legacy_complete_seconds": 4.83284,
+      "parallel_complete_seconds": 0.00327281,
+      "component_ratio": 1476.6637843321182,
+      "parallel_owned_bytes": 19995404,
+      "roundtrip_bytes": 16777216
+    }
+  ],
+  "maximum_owned_device_bytes": 19995404,
+  "maximum_sampled_normal_RSS_bytes": 165457920,
+  "cache_sha256": {
+    "fields.bin": "a3412487f8d43c83b93bd7d0ed1975135d4dc9dce8651f5f606026f37b24c0ee",
+    "fields.test": "33f75b105aadac68b6ed712b2b845d379ca6c02789404fead30514c82e4ef194",
+    "gpu-check": "176051b1f7ae3f55a056657da25aa3e7b0ac17e62b01820eddf042d5f7aa3957",
+    "legacy.o": "270d749bebbb79839e6a8990f58a7fc41ecbdd709617446395e80f56575dfd6a",
+    "native-profile.3369424": "a1cd02b0fb585d13a3d065cd52a78754d4d427f07f09e3a3ffa631d3f4836092",
+    "native-profile.3369736": "61c186b9aea649b51a5dd51c0c94073e7f05020a9d70c7bde4cee0ee2fb1e3b8"
+  },
+  "evidence_sha256": {
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixtures.log": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "fixtures.pprof": "f24fb78467231b445dc9bdbd4eceae9896f90cf1dde2f2353b7d906dddab451f",
+    "legacy-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "memcheck.log": "5e6b2a1d674d79baec8abf6e42089aedc2b5a0d937a6ace2d1217590074677f2",
+    "native-profile.log": "57d780a691870d4ee667a27517420281309d7318c20b469675c243acb73432e8",
+    "normal-results.json": "1cb44ac32d2fcd1e29bcfc1b5d570c927841c6243e2c773b44a05e7697386470",
+    "normal.log": "4fdbbac4b57996a7c5e95f9e7bc125a40bc8f05b3754993b1be1c5cd80f52c7b",
+    "progress.jsonl": "654cd08bdab36e6abaf1f9124902a86916072a867fc7475837d2466d825d21df",
+    "results.json": "ba13d258373755ba055a542833f241d11db1f8b68ef3f3185448d7fe95010bb1"
+  },
+  "scope": "Fixed-order component samples on oneH200; complete calls include uploads/downloads. Large-vector inputs degree-three sparse, not dense database encoding. Normal large coverage; sanitizer small only. No SSD/fullclient/laptop timing or new s18 ETA."
+}

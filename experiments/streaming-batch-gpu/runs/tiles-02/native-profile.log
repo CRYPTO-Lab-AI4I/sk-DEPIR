@@ -1,0 +1,642 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls   s/call   s/call  name    
+ 72.38      1.31     1.31        1     1.31     1.37  void cases<unsigned long>(Field const&, bool)
+ 16.02      1.60     0.29        2     0.14     0.22  void cases<unsigned int>(Field const&, bool)
+  3.87      1.67     0.07     4944     0.00     0.00  liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int)
+  3.87      1.74     0.07       80     0.00     0.00  std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool)
+  2.76      1.79     0.05       32     0.00     0.00  std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool)
+  0.55      1.80     0.01      632     0.00     0.00  unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long)
+  0.55      1.81     0.01       12     0.00     0.00  std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+  0.00      1.81     0.00     4938     0.00     0.00  liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long)
+  0.00      1.81     0.00     4798     0.00     0.00  std::vector<unsigned long, std::allocator<unsigned long> >::_M_default_append(unsigned long)
+  0.00      1.81     0.00     4606     0.00     0.00  std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long)
+  0.00      1.81     0.00     2460     0.00     0.00  liftrs::FieldT<unsigned int>::mul(unsigned int, unsigned int) const
+  0.00      1.81     0.00     2218     0.00     0.00  void std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >::_M_realloc_append<liftrs::TermT<unsigned int> >(liftrs::TermT<unsigned int>&&)
+  0.00      1.81     0.00     2145     0.00     0.00  (anonymous namespace)::check(cudaError)
+  0.00      1.81     0.00     2032     0.00     0.00  void std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >::_M_realloc_append<liftrs::TermT<unsigned long> >(liftrs::TermT<unsigned long>&&)
+  0.00      1.81     0.00     1980     0.00     0.00  liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const
+  0.00      1.81     0.00      468     0.00     0.00  unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long)
+  0.00      1.81     0.00      288     0.00     0.00  require(bool, char const*)
+  0.00      1.81     0.00      253     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const
+  0.00      1.81     0.00      221     0.00     0.00  __cudaUnregisterBinaryUtil()
+  0.00      1.81     0.00      183     0.00     0.00  __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*)
+  0.00      1.81     0.00      172     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const
+  0.00      1.81     0.00      160     0.00     0.00  std::vector<liftrs::ProductT<unsigned int>, std::allocator<liftrs::ProductT<unsigned int> > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00      144     0.00     0.00  __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*)
+  0.00      1.81     0.00      136     0.00     0.00  (anonymous namespace)::peer_registry()
+  0.00      1.81     0.00      136     0.00     0.00  (anonymous namespace)::Card::owned() const
+  0.00      1.81     0.00      110     0.00     0.00  void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned int> >(liftrs::TransformPlan<unsigned int>&)
+  0.00      1.81     0.00      110     0.00     0.00  std::vector<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >, std::allocator<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > > > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00      102     0.00     0.00  void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1})
+  0.00      1.81     0.00      100     0.00     0.00  void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool)
+  0.00      1.81     0.00       88     0.00     0.00  (anonymous namespace)::Buffer::allocate(int, unsigned long)
+  0.00      1.81     0.00       80     0.00     0.00  std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00       64     0.00     0.00  std::vector<liftrs::ProductT<unsigned long>, std::allocator<liftrs::ProductT<unsigned long> > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00       60     0.00     0.00  liftrs_cuda::preparation::Tile<unsigned int> liftrs_cuda::preparation::tile<unsigned int>(liftrs::TransformT<unsigned int> const&)
+  0.00      1.81     0.00       60     0.00     0.00  (anonymous namespace)::Buffer::clear()
+  0.00      1.81     0.00       44     0.00     0.00  void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned long> >(liftrs::TransformPlan<unsigned long>&)
+  0.00      1.81     0.00       44     0.00     0.00  std::vector<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >, std::allocator<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > > > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00       40     0.00     0.00  liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool)
+  0.00      1.81     0.00       40     0.00     0.00  void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool)
+  0.00      1.81     0.00       32     0.00     0.00  liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const
+  0.00      1.81     0.00       32     0.00     0.00  std::vector<std::vector<unsigned long, std::allocator<unsigned long> >, std::allocator<std::vector<unsigned long, std::allocator<unsigned long> > > >::_M_default_append(unsigned long)
+  0.00      1.81     0.00       30     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long)
+  0.00      1.81     0.00       30     0.00     0.00  std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+  0.00      1.81     0.00       28     0.00     0.00  (anonymous namespace)::PeerLease::~PeerLease()
+  0.00      1.81     0.00       28     0.00     0.00  void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&)
+  0.00      1.81     0.00       24     0.00     0.00  liftrs_cuda::preparation::Tile<unsigned long> liftrs_cuda::preparation::tile<unsigned long>(liftrs::TransformT<unsigned long> const&)
+  0.00      1.81     0.00       22     0.00     0.00  (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long)
+  0.00      1.81     0.00       20     0.00     0.00  (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long)
+  0.00      1.81     0.00       20     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::~Resident()
+  0.00      1.81     0.00       20     0.00     0.00  bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int)
+  0.00      1.81     0.00       16     0.00     0.00  liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool)
+  0.00      1.81     0.00       14     0.00     0.00  int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1})
+  0.00      1.81     0.00       14     0.00     0.00  int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1})
+  0.00      1.81     0.00       14     0.00     0.00  pg_destroy
+  0.00      1.81     0.00       12     0.00     0.00  (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long)
+  0.00      1.81     0.00       12     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::VectorStage<unsigned int>::download(unsigned int*, unsigned long)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long)
+  0.00      1.81     0.00       10     0.00     0.00  (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0]
+  0.00      1.81     0.00        8     0.00     0.00  (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long)
+  0.00      1.81     0.00        8     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::~Resident()
+  0.00      1.81     0.00        8     0.00     0.00  bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long)
+  0.00      1.81     0.00        8     0.00     0.00  liftrs::execution::progress_record(char const*, char const*, char const*, unsigned long, unsigned long, unsigned long, char const*)
+  0.00      1.81     0.00        8     0.00     0.00  liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long)
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::VectorStage<unsigned long>::download(unsigned long*, unsigned long)
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long)
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*)
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int)
+  0.00      1.81     0.00        4     0.00     0.00  (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long)
+  0.00      1.81     0.00        3     0.00     0.00  std::vector<unsigned int, std::allocator<unsigned int> >::vector(std::initializer_list<unsigned int>, std::allocator<unsigned int> const&)
+  0.00      1.81     0.00        1     0.00     0.00  Watch::~Watch()
+  0.00      1.81     0.00        1     0.00     0.00  unsigned int Reader::get<unsigned int>()
+
+			Call graph
+
+
+granularity: each sample hit covers 4 byte(s) for 0.55% of 1.81 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]    100.0    0.00    1.81                 main [1]
+                1.31    0.06       1/1           void cases<unsigned long>(Field const&, bool) [2]
+                0.29    0.15       2/2           void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      72/288         require(bool, char const*) [1761]
+                0.00    0.00       1/1           unsigned int Reader::get<unsigned int>() [1804]
+                0.00    0.00       1/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00       1/1           Watch::~Watch() [1803]
+-----------------------------------------------
+                1.31    0.06       1/1           main [1]
+[2]     75.7    1.31    0.06       1         void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.01       4/12          std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.00    0.01       4/14          int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [11]
+                0.00    0.01       4/14          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+                0.00    0.01       4/4           (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.01       4/16          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.00    0.00     220/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      64/288         require(bool, char const*) [1761]
+                0.00    0.00      52/172         (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+                0.00    0.00      48/144         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1767]
+                0.00    0.00      12/12          (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00       8/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00       8/8           liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const [1799]
+                0.00    0.00       8/8           (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long) [1795]
+                0.00    0.00       8/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00       8/12          (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long) [1791]
+                0.00    0.00       4/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00       4/14          pg_destroy [23]
+                0.00    0.00       4/28          (anonymous namespace)::PeerLease::~PeerLease() [1785]
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned long>::~Resident() [1796]
+                0.00    0.00       4/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00       1/3           std::vector<unsigned int, std::allocator<unsigned int> >::vector(std::initializer_list<unsigned int>, std::allocator<unsigned int> const&) [1802]
+-----------------------------------------------
+                0.29    0.15       2/2           main [1]
+[3]     24.3    0.29    0.15       2         void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.04      10/30          std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.00    0.03      10/10          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.03      10/14          int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [11]
+                0.00    0.03      10/40          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.03      10/14          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+                0.00    0.00     373/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00     152/288         require(bool, char const*) [1761]
+                0.00    0.00      71/253         (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+                0.00    0.00      61/183         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1764]
+                0.00    0.00      32/32          liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const [1782]
+                0.00    0.00      30/30          (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00      20/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00      20/20          (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long) [1789]
+                0.00    0.00      20/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00      12/22          (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long) [1788]
+                0.00    0.00      10/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00      10/14          pg_destroy [23]
+                0.00    0.00      10/28          (anonymous namespace)::PeerLease::~PeerLease() [1785]
+                0.00    0.00      10/20          (anonymous namespace)::Resident<unsigned int>::~Resident() [1790]
+                0.00    0.00      10/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00       2/3           std::vector<unsigned int, std::allocator<unsigned int> >::vector(std::initializer_list<unsigned int>, std::allocator<unsigned int> const&) [1802]
+-----------------------------------------------
+                0.02    0.02      20/80          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.05    0.06      60/80          std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+[4]      7.9    0.07    0.07      80         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+                0.06    0.00    4548/4944        liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [7]
+                0.01    0.00     572/632         unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [21]
+                0.00    0.00    1894/2218        void std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >::_M_realloc_append<liftrs::TermT<unsigned int> >(liftrs::TermT<unsigned int>&&) [1756]
+                0.00    0.00     732/4606        std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long) [1754]
+                0.00    0.00     572/2460        liftrs::FieldT<unsigned int>::mul(unsigned int, unsigned int) const [1755]
+                0.00    0.00     160/160         std::vector<liftrs::ProductT<unsigned int>, std::allocator<liftrs::ProductT<unsigned int> > >::_M_default_append(unsigned long) [1766]
+                0.00    0.00      80/100         void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool) [1773]
+                0.00    0.00      80/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00      80/110         void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned int> >(liftrs::TransformPlan<unsigned int>&) [1770]
+                0.00    0.00      80/80          std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::_M_default_append(unsigned long) [1775]
+                0.00    0.00      80/110         std::vector<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >, std::allocator<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > > > >::_M_default_append(unsigned long) [1771]
+-----------------------------------------------
+                0.00    0.04      10/30          void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.08      20/30          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+[5]      6.3    0.00    0.11      30         std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.05    0.06      60/80          std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+                0.01    0.00     396/4944        liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [7]
+                0.00    0.00     324/2218        void std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >::_M_realloc_append<liftrs::TermT<unsigned int> >(liftrs::TermT<unsigned int>&&) [1756]
+                0.00    0.00      30/110         void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned int> >(liftrs::TransformPlan<unsigned int>&) [1770]
+                0.00    0.00      30/110         std::vector<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >, std::allocator<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > > > >::_M_default_append(unsigned long) [1771]
+-----------------------------------------------
+                0.00    0.03      10/40          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.03      10/40          (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.03      10/40          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.03      10/40          void cases<unsigned int>(Field const&, bool) [3]
+[6]      6.2    0.00    0.11      40         liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.08      20/30          std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.02    0.02      20/80          std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+                0.00    0.00      60/60          liftrs_cuda::preparation::Tile<unsigned int> liftrs_cuda::preparation::tile<unsigned int>(liftrs::TransformT<unsigned int> const&) [1777]
+                0.00    0.00      60/221         __cudaUnregisterBinaryUtil() [1763]
+-----------------------------------------------
+                0.01    0.00     396/4944        std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.06    0.00    4548/4944        std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[7]      3.9    0.07    0.00    4944         liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [7]
+                0.00    0.00    3874/4606        std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long) [1754]
+-----------------------------------------------
+                0.01    0.00       8/32          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.04    0.00      24/32          std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+[8]      2.8    0.05    0.00      32         std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+                0.00    0.00    4614/4938        liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1752]
+                0.00    0.00    1780/2032        void std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >::_M_realloc_append<liftrs::TermT<unsigned long> >(liftrs::TermT<unsigned long>&&) [1758]
+                0.00    0.00     508/4798        std::vector<unsigned long, std::allocator<unsigned long> >::_M_default_append(unsigned long) [1753]
+                0.00    0.00     444/468         unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1760]
+                0.00    0.00     444/1980        liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const [1759]
+                0.00    0.00      64/64          std::vector<liftrs::ProductT<unsigned long>, std::allocator<liftrs::ProductT<unsigned long> > >::_M_default_append(unsigned long) [1776]
+                0.00    0.00      32/40          void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool) [1781]
+                0.00    0.00      32/44          void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned long> >(liftrs::TransformPlan<unsigned long>&) [1779]
+                0.00    0.00      32/44          std::vector<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >, std::allocator<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > > > >::_M_default_append(unsigned long) [1780]
+                0.00    0.00      32/32          std::vector<std::vector<unsigned long, std::allocator<unsigned long> >, std::allocator<std::vector<unsigned long, std::allocator<unsigned long> > > >::_M_default_append(unsigned long) [1783]
+-----------------------------------------------
+                0.00    0.01       4/12          void cases<unsigned long>(Field const&, bool) [2]
+                0.01    0.03       8/12          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+[9]      2.6    0.01    0.04      12         std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.04    0.00      24/32          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+                0.00    0.00     324/4938        liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1752]
+                0.00    0.00     252/2032        void std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >::_M_realloc_append<liftrs::TermT<unsigned long> >(liftrs::TermT<unsigned long>&&) [1758]
+                0.00    0.00      12/44          void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned long> >(liftrs::TransformPlan<unsigned long>&) [1779]
+                0.00    0.00      12/44          std::vector<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >, std::allocator<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > > > >::_M_default_append(unsigned long) [1780]
+-----------------------------------------------
+                0.00    0.01       4/16          (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.01       4/16          (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.01       4/16          (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.01       4/16          void cases<unsigned long>(Field const&, bool) [2]
+[10]     2.4    0.00    0.04      16         liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.01    0.03       8/12          std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.01    0.00       8/32          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+                0.00    0.00      24/24          liftrs_cuda::preparation::Tile<unsigned long> liftrs_cuda::preparation::tile<unsigned long>(liftrs::TransformT<unsigned long> const&) [1787]
+                0.00    0.00      24/221         __cudaUnregisterBinaryUtil() [1763]
+-----------------------------------------------
+                0.00    0.01       4/14          void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.03      10/14          void cases<unsigned int>(Field const&, bool) [3]
+[11]     2.2    0.00    0.04      14         int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [11]
+                0.00    0.03      10/10          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.01       4/4           (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+-----------------------------------------------
+                0.00    0.01       4/14          void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.03      10/14          void cases<unsigned int>(Field const&, bool) [3]
+[12]     2.1    0.00    0.04      14         int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+                0.00    0.03      10/10          (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [15]
+                0.00    0.01       4/4           (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [17]
+                0.00    0.00      10/22          (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long) [1788]
+                0.00    0.00      10/10          (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00      10/10          (anonymous namespace)::VectorStage<unsigned int>::download(unsigned int*, unsigned long) [1794]
+                0.00    0.00       4/12          (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long) [1791]
+                0.00    0.00       4/4           (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00       4/4           (anonymous namespace)::VectorStage<unsigned long>::download(unsigned long*, unsigned long) [1801]
+-----------------------------------------------
+                0.00    0.03      10/10          int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [11]
+[13]     1.6    0.00    0.03      10         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.03      10/40          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.00      10/20          bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [22]
+                0.00    0.00      10/632         unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [21]
+                0.00    0.00      90/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      30/60          (anonymous namespace)::Buffer::clear() [1778]
+                0.00    0.00      30/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00      30/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00      20/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00      10/100         void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool) [1773]
+                0.00    0.00      10/28          void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&) [1786]
+-----------------------------------------------
+                0.00    0.03      10/10          void cases<unsigned int>(Field const&, bool) [3]
+[14]     1.6    0.00    0.03      10         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.03      10/40          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.00      10/20          bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [22]
+                0.00    0.00      10/632         unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [21]
+                0.00    0.00      90/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      30/60          (anonymous namespace)::Buffer::clear() [1778]
+                0.00    0.00      30/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00      30/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00      20/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00      10/100         void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool) [1773]
+                0.00    0.00      10/28          void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&) [1786]
+-----------------------------------------------
+                0.00    0.03      10/10          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[15]     1.5    0.00    0.03      10         (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [15]
+                0.00    0.03      10/10          (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.00      10/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      10/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.03      10/10          (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [15]
+[16]     1.5    0.00    0.03      10         (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.03      10/40          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.00      20/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00      10/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00      10/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00      10/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.01       4/4           int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[17]     0.6    0.00    0.01       4         (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [17]
+                0.00    0.01       4/4           (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.00       4/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00       4/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.01       4/4           (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [17]
+[18]     0.6    0.00    0.01       4         (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.01       4/16          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.00    0.00       8/221         __cudaUnregisterBinaryUtil() [1763]
+                0.00    0.00       4/102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+                0.00    0.00       4/88          (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00       4/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.01       4/4           void cases<unsigned long>(Field const&, bool) [2]
+[19]     0.6    0.00    0.01       4         (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.01       4/16          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.00    0.00      36/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      20/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00       4/40          void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool) [1781]
+                0.00    0.00       4/8           bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1797]
+                0.00    0.00       4/468         unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1760]
+                0.00    0.00       4/28          void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&) [1786]
+-----------------------------------------------
+                0.00    0.01       4/4           int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [11]
+[20]     0.6    0.00    0.01       4         (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.01       4/16          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.00    0.00      36/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      20/136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00       4/40          void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool) [1781]
+                0.00    0.00       4/8           bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1797]
+                0.00    0.00       4/28          void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&) [1786]
+                0.00    0.00       4/468         unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1760]
+-----------------------------------------------
+                0.00    0.00      10/632         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      10/632         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.00      40/632         bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [22]
+                0.01    0.00     572/632         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[21]     0.6    0.01    0.00     632         unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [21]
+-----------------------------------------------
+                0.00    0.00      10/20          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      10/20          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+[22]     0.0    0.00    0.00      20         bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [22]
+                0.00    0.00      40/632         unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [21]
+-----------------------------------------------
+                0.00    0.00       4/14          void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      10/14          void cases<unsigned int>(Field const&, bool) [3]
+[23]     0.0    0.00    0.00      14         pg_destroy [23]
+                0.00    0.00      14/28          (anonymous namespace)::PeerLease::~PeerLease() [1785]
+                0.00    0.00      10/20          (anonymous namespace)::Resident<unsigned int>::~Resident() [1790]
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned long>::~Resident() [1796]
+-----------------------------------------------
+                0.00    0.00     324/4938        std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.00    0.00    4614/4938        std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1752]   0.0    0.00    0.00    4938         liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1752]
+                0.00    0.00    4290/4798        std::vector<unsigned long, std::allocator<unsigned long> >::_M_default_append(unsigned long) [1753]
+-----------------------------------------------
+                0.00    0.00     508/4798        std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+                0.00    0.00    4290/4798        liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1752]
+[1753]   0.0    0.00    0.00    4798         std::vector<unsigned long, std::allocator<unsigned long> >::_M_default_append(unsigned long) [1753]
+-----------------------------------------------
+                0.00    0.00     732/4606        std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+                0.00    0.00    3874/4606        liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int) [7]
+[1754]   0.0    0.00    0.00    4606         std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long) [1754]
+-----------------------------------------------
+                0.00    0.00     572/2460        std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+                0.00    0.00    1888/2460        liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const [1782]
+[1755]   0.0    0.00    0.00    2460         liftrs::FieldT<unsigned int>::mul(unsigned int, unsigned int) const [1755]
+-----------------------------------------------
+                0.00    0.00     324/2218        std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.00    0.00    1894/2218        std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1756]   0.0    0.00    0.00    2218         void std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >::_M_realloc_append<liftrs::TermT<unsigned int> >(liftrs::TermT<unsigned int>&&) [1756]
+-----------------------------------------------
+                0.00    0.00       4/2145        (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.00       4/2145        (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [17]
+                0.00    0.00       8/2145        (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long) [1791]
+                0.00    0.00       8/2145        (anonymous namespace)::VectorStage<unsigned long>::download(unsigned long*, unsigned long) [1801]
+                0.00    0.00      10/2145        (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.00      10/2145        (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [15]
+                0.00    0.00      20/2145        (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long) [1788]
+                0.00    0.00      20/2145        (anonymous namespace)::VectorStage<unsigned int>::download(unsigned int*, unsigned long) [1794]
+                0.00    0.00      24/2145        (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long) [1795]
+                0.00    0.00      36/2145        (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00      36/2145        (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.00      60/2145        (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long) [1789]
+                0.00    0.00      90/2145        (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      90/2145        (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.00     148/2145        (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00     148/2145        (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00     176/2145        (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00     194/2145        (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00     194/2145        (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00     220/2145        void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00     272/2145        (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00     373/2145        void cases<unsigned int>(Field const&, bool) [3]
+[1757]   0.0    0.00    0.00    2145         (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00     252/2032        std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.00    0.00    1780/2032        std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1758]   0.0    0.00    0.00    2032         void std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >::_M_realloc_append<liftrs::TermT<unsigned long> >(liftrs::TermT<unsigned long>&&) [1758]
+-----------------------------------------------
+                0.00    0.00     444/1980        std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+                0.00    0.00    1536/1980        liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const [1799]
+[1759]   0.0    0.00    0.00    1980         liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const [1759]
+-----------------------------------------------
+                0.00    0.00       4/468         (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00       4/468         (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.00      16/468         bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1797]
+                0.00    0.00     444/468         std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1760]   0.0    0.00    0.00     468         unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1760]
+-----------------------------------------------
+                0.00    0.00      64/288         void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      72/288         main [1]
+                0.00    0.00     152/288         void cases<unsigned int>(Field const&, bool) [3]
+[1761]   0.0    0.00    0.00     288         require(bool, char const*) [1761]
+-----------------------------------------------
+                0.00    0.00      40/253         (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long) [1789]
+                0.00    0.00      71/253         (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00      71/253         (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00      71/253         void cases<unsigned int>(Field const&, bool) [3]
+[1762]   0.0    0.00    0.00     253         (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+                0.00    0.00       4/8           liftrs::execution::progress_record(char const*, char const*, char const*, unsigned long, unsigned long, unsigned long, char const*) [1798]
+-----------------------------------------------
+                0.00    0.00       1/221         main [1]
+                0.00    0.00       8/221         (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.00       8/221         void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      20/221         (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.00      20/221         void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      24/221         liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+                0.00    0.00      60/221         liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+                0.00    0.00      80/221         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1763]   0.0    0.00    0.00     221         __cudaUnregisterBinaryUtil() [1763]
+-----------------------------------------------
+                0.00    0.00      61/183         (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00      61/183         (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00      61/183         void cases<unsigned int>(Field const&, bool) [3]
+[1764]   0.0    0.00    0.00     183         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1764]
+-----------------------------------------------
+                0.00    0.00      16/172         (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long) [1795]
+                0.00    0.00      52/172         (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00      52/172         (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00      52/172         void cases<unsigned long>(Field const&, bool) [2]
+[1765]   0.0    0.00    0.00     172         (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+                0.00    0.00       4/8           liftrs::execution::progress_record(char const*, char const*, char const*, unsigned long, unsigned long, unsigned long, char const*) [1798]
+-----------------------------------------------
+                0.00    0.00     160/160         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1766]   0.0    0.00    0.00     160         std::vector<liftrs::ProductT<unsigned int>, std::allocator<liftrs::ProductT<unsigned int> > >::_M_default_append(unsigned long) [1766]
+-----------------------------------------------
+                0.00    0.00      48/144         (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00      48/144         (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00      48/144         void cases<unsigned long>(Field const&, bool) [2]
+[1767]   0.0    0.00    0.00     144         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1767]
+-----------------------------------------------
+                0.00    0.00       4/136         (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00       4/136         (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00       4/136         (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [17]
+                0.00    0.00       4/136         void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      10/136         (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00      10/136         (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00      10/136         (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [15]
+                0.00    0.00      10/136         void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      20/136         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      20/136         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.00      20/136         (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00      20/136         (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+[1768]   0.0    0.00    0.00     136         (anonymous namespace)::peer_registry() [1768]
+                0.00    0.00     272/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00     136/136         (anonymous namespace)::Card::owned() const [1769]
+-----------------------------------------------
+                0.00    0.00     136/136         (anonymous namespace)::peer_registry() [1768]
+[1769]   0.0    0.00    0.00     136         (anonymous namespace)::Card::owned() const [1769]
+-----------------------------------------------
+                0.00    0.00      30/110         std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.00    0.00      80/110         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1770]   0.0    0.00    0.00     110         void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned int> >(liftrs::TransformPlan<unsigned int>&) [1770]
+-----------------------------------------------
+                0.00    0.00      30/110         std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [5]
+                0.00    0.00      80/110         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1771]   0.0    0.00    0.00     110         std::vector<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >, std::allocator<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > > > >::_M_default_append(unsigned long) [1771]
+-----------------------------------------------
+                0.00    0.00       4/102         (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.00       8/102         void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      10/102         (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.00      20/102         void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      30/102         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      30/102         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+[1772]   0.0    0.00    0.00     102         void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1772]
+-----------------------------------------------
+                0.00    0.00      10/100         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      10/100         (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+                0.00    0.00      80/100         std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1773]   0.0    0.00    0.00     100         void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool) [1773]
+-----------------------------------------------
+                0.00    0.00       4/88          (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [18]
+                0.00    0.00       4/88          void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      10/88          (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [16]
+                0.00    0.00      10/88          void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      30/88          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      30/88          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+[1774]   0.0    0.00    0.00      88         (anonymous namespace)::Buffer::allocate(int, unsigned long) [1774]
+                0.00    0.00     176/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00      80/80          std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [4]
+[1775]   0.0    0.00    0.00      80         std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::_M_default_append(unsigned long) [1775]
+-----------------------------------------------
+                0.00    0.00      64/64          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1776]   0.0    0.00    0.00      64         std::vector<liftrs::ProductT<unsigned long>, std::allocator<liftrs::ProductT<unsigned long> > >::_M_default_append(unsigned long) [1776]
+-----------------------------------------------
+                0.00    0.00      60/60          liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [6]
+[1777]   0.0    0.00    0.00      60         liftrs_cuda::preparation::Tile<unsigned int> liftrs_cuda::preparation::tile<unsigned int>(liftrs::TransformT<unsigned int> const&) [1777]
+-----------------------------------------------
+                0.00    0.00      30/60          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      30/60          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+[1778]   0.0    0.00    0.00      60         (anonymous namespace)::Buffer::clear() [1778]
+-----------------------------------------------
+                0.00    0.00      12/44          std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.00    0.00      32/44          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1779]   0.0    0.00    0.00      44         void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned long> >(liftrs::TransformPlan<unsigned long>&) [1779]
+-----------------------------------------------
+                0.00    0.00      12/44          std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [9]
+                0.00    0.00      32/44          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1780]   0.0    0.00    0.00      44         std::vector<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >, std::allocator<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > > > >::_M_default_append(unsigned long) [1780]
+-----------------------------------------------
+                0.00    0.00       4/40          (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00       4/40          (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.00      32/40          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1781]   0.0    0.00    0.00      40         void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool) [1781]
+-----------------------------------------------
+                                1376             liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const [1782]
+                0.00    0.00      32/32          void cases<unsigned int>(Field const&, bool) [3]
+[1782]   0.0    0.00    0.00      32+1376    liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const [1782]
+                0.00    0.00    1888/2460        liftrs::FieldT<unsigned int>::mul(unsigned int, unsigned int) const [1755]
+                                1376             liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const [1782]
+-----------------------------------------------
+                0.00    0.00      32/32          std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [8]
+[1783]   0.0    0.00    0.00      32         std::vector<std::vector<unsigned long, std::allocator<unsigned long> >, std::allocator<std::vector<unsigned long, std::allocator<unsigned long> > > >::_M_default_append(unsigned long) [1783]
+-----------------------------------------------
+                0.00    0.00      30/30          void cases<unsigned int>(Field const&, bool) [3]
+[1784]   0.0    0.00    0.00      30         (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1784]
+                0.00    0.00     194/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      71/253         (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+                0.00    0.00      61/183         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1764]
+                0.00    0.00      10/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.00       4/28          void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00      10/28          void cases<unsigned int>(Field const&, bool) [3]
+                0.00    0.00      14/28          pg_destroy [23]
+[1785]   0.0    0.00    0.00      28         (anonymous namespace)::PeerLease::~PeerLease() [1785]
+-----------------------------------------------
+                0.00    0.00       4/28          (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00       4/28          (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+                0.00    0.00      10/28          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [13]
+                0.00    0.00      10/28          (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [14]
+[1786]   0.0    0.00    0.00      28         void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&) [1786]
+-----------------------------------------------
+                0.00    0.00      24/24          liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [10]
+[1787]   0.0    0.00    0.00      24         liftrs_cuda::preparation::Tile<unsigned long> liftrs_cuda::preparation::tile<unsigned long>(liftrs::TransformT<unsigned long> const&) [1787]
+-----------------------------------------------
+                0.00    0.00      10/22          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+                0.00    0.00      12/22          void cases<unsigned int>(Field const&, bool) [3]
+[1788]   0.0    0.00    0.00      22         (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long) [1788]
+                0.00    0.00      20/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00      20/20          void cases<unsigned int>(Field const&, bool) [3]
+[1789]   0.0    0.00    0.00      20         (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long) [1789]
+                0.00    0.00      60/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      40/253         (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+-----------------------------------------------
+                0.00    0.00      10/20          pg_destroy [23]
+                0.00    0.00      10/20          void cases<unsigned int>(Field const&, bool) [3]
+[1790]   0.0    0.00    0.00      20         (anonymous namespace)::Resident<unsigned int>::~Resident() [1790]
+-----------------------------------------------
+                0.00    0.00       4/12          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+                0.00    0.00       8/12          void cases<unsigned long>(Field const&, bool) [2]
+[1791]   0.0    0.00    0.00      12         (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long) [1791]
+                0.00    0.00       8/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00      12/12          void cases<unsigned long>(Field const&, bool) [2]
+[1792]   0.0    0.00    0.00      12         (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1792]
+                0.00    0.00     148/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      52/172         (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+                0.00    0.00      48/144         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1767]
+                0.00    0.00       4/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.00      10/10          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[1793]   0.0    0.00    0.00      10         (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [1793]
+                0.00    0.00     194/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      71/253         (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+                0.00    0.00      61/183         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1764]
+                0.00    0.00      10/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.00      10/10          int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[1794]   0.0    0.00    0.00      10         (anonymous namespace)::VectorStage<unsigned int>::download(unsigned int*, unsigned long) [1794]
+                0.00    0.00      20/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00       8/8           void cases<unsigned long>(Field const&, bool) [2]
+[1795]   0.0    0.00    0.00       8         (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long) [1795]
+                0.00    0.00      24/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      16/172         (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+-----------------------------------------------
+                0.00    0.00       4/8           pg_destroy [23]
+                0.00    0.00       4/8           void cases<unsigned long>(Field const&, bool) [2]
+[1796]   0.0    0.00    0.00       8         (anonymous namespace)::Resident<unsigned long>::~Resident() [1796]
+-----------------------------------------------
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [20]
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [19]
+[1797]   0.0    0.00    0.00       8         bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long) [1797]
+                0.00    0.00      16/468         unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1760]
+-----------------------------------------------
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1762]
+                0.00    0.00       4/8           (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+[1798]   0.0    0.00    0.00       8         liftrs::execution::progress_record(char const*, char const*, char const*, unsigned long, unsigned long, unsigned long, char const*) [1798]
+-----------------------------------------------
+                                1008             liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const [1799]
+                0.00    0.00       8/8           void cases<unsigned long>(Field const&, bool) [2]
+[1799]   0.0    0.00    0.00       8+1008    liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const [1799]
+                0.00    0.00    1536/1980        liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const [1759]
+                                1008             liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const [1799]
+-----------------------------------------------
+                0.00    0.00       4/4           int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[1800]   0.0    0.00    0.00       4         (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [1800]
+                0.00    0.00     148/2145        (anonymous namespace)::check(cudaError) [1757]
+                0.00    0.00      52/172         (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const [1765]
+                0.00    0.00      48/144         __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1767]
+                0.00    0.00       4/136         (anonymous namespace)::peer_registry() [1768]
+-----------------------------------------------
+                0.00    0.00       4/4           int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [12]
+[1801]   0.0    0.00    0.00       4         (anonymous namespace)::VectorStage<unsigned long>::download(unsigned long*, unsigned long) [1801]
+                0.00    0.00       8/2145        (anonymous namespace)::check(cudaError) [1757]
+-----------------------------------------------
+                0.00    0.00       1/3           void cases<unsigned long>(Field const&, bool) [2]
+                0.00    0.00       2/3           void cases<unsigned int>(Field const&, bool) [3]
+[1802]   0.0    0.00    0.00       3         std::vector<unsigned int, std::allocator<unsigned int> >::vector(std::initializer_list<unsigned int>, std::allocator<unsigned int> const&) [1802]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[1803]   0.0    0.00    0.00       1         Watch::~Watch() [1803]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[1804]   0.0    0.00    0.00       1         unsigned int Reader::get<unsigned int>() [1804]
+-----------------------------------------------
+
+Index by function name
+
+   [3] void cases<unsigned int>(Field const&, bool) [1778] (anonymous namespace)::Buffer::clear() [22] bool liftrs::is_primitive<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int)
+   [2] void cases<unsigned long>(Field const&, bool) [1774] (anonymous namespace)::Buffer::allocate(int, unsigned long) [1797] bool liftrs::is_primitive<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long)
+ [1761] require(bool, char const*) [16] (anonymous namespace)::Resident<unsigned int>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int>*) [7] liftrs::ProductT<unsigned int> liftrs::constant_product<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int)
+ [1764] __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyIjNS_11preparation6MatrixIjEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned int const*, unsigned int*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned int> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [1784] (anonymous namespace)::Resident<unsigned int>::good_fill(long*, unsigned long) [1752] liftrs::ProductT<unsigned long> liftrs::constant_product<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long)
+ [1767] __device_stub__ZN11liftrs_cuda8parallel16backed_butterflyImNS_11preparation6MatrixImEEEEvPKT_PS5_mPKT0_bbbjmPKjSD_(unsigned long const*, unsigned long*, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long> const*, bool, bool, bool, unsigned int, unsigned long, unsigned int const*, unsigned int const*) [13] (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [1798] liftrs::execution::progress_record(char const*, char const*, char const*, unsigned long, unsigned long, unsigned long, char const*)
+ [1763] __cudaUnregisterBinaryUtil() [14] (anonymous namespace)::Resident<unsigned int>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [clone .constprop.0] [1769] (anonymous namespace)::Card::owned() const
+ [1777] liftrs_cuda::preparation::Tile<unsigned int> liftrs_cuda::preparation::tile<unsigned int>(liftrs::TransformT<unsigned int> const&) [1790] (anonymous namespace)::Resident<unsigned int>::~Resident() [1762] (anonymous namespace)::Resident<unsigned int>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const
+ [1787] liftrs_cuda::preparation::Tile<unsigned long> liftrs_cuda::preparation::tile<unsigned long>(liftrs::TransformT<unsigned long> const&) [18] (anonymous namespace)::Resident<unsigned long>::plan((anonymous namespace)::Card&, unsigned long, liftrs_cuda::preparation::Matrix<unsigned long>*) [1765] (anonymous namespace)::Resident<unsigned long>::event(char const*, char const*, unsigned long, unsigned long, std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >) const
+   [6] liftrs_cuda::preparation::Matrix<unsigned int> liftrs_cuda::preparation::matrix<unsigned int>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [19] (anonymous namespace)::Resident<unsigned long>::set_code(unsigned int const*, unsigned long, unsigned long const*, unsigned long, int) [1782] liftrs::TransformT<unsigned int>::recurse(unsigned int*, unsigned long, unsigned int, unsigned int, bool) const
+  [10] liftrs_cuda::preparation::Matrix<unsigned long> liftrs_cuda::preparation::matrix<unsigned long>(unsigned int, unsigned int, unsigned int, unsigned long, bool) [1792] (anonymous namespace)::Resident<unsigned long>::good_fill(long*, unsigned long) [1799] liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const
+ [1793] (anonymous namespace)::VectorStage<unsigned int>::apply_parallel(bool, bool, unsigned long, unsigned long) [20] (anonymous namespace)::Resident<unsigned long>::Resident(unsigned int, unsigned int, unsigned int, unsigned long, unsigned int const*, unsigned long, unsigned int const*, unsigned long, int const*, unsigned long, unsigned long, unsigned long) [1755] liftrs::FieldT<unsigned int>::mul(unsigned int, unsigned int) const
+ [1789] (anonymous namespace)::VectorStage<unsigned int>::apply(bool, bool, unsigned long, unsigned long) [1796] (anonymous namespace)::Resident<unsigned long>::~Resident() [1759] liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const
+ [1788] (anonymous namespace)::VectorStage<unsigned int>::upload(unsigned int const*, unsigned long) [1785] (anonymous namespace)::PeerLease::~PeerLease() [1756] void std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >::_M_realloc_append<liftrs::TermT<unsigned int> >(liftrs::TermT<unsigned int>&&)
+ [1794] (anonymous namespace)::VectorStage<unsigned int>::download(unsigned int*, unsigned long) [1803] Watch::~Watch() [1758] void std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >::_M_realloc_append<liftrs::TermT<unsigned long> >(liftrs::TermT<unsigned long>&&)
+  [15] (anonymous namespace)::VectorStage<unsigned int>::VectorStage((anonymous namespace)::Resident<unsigned int>&, unsigned long, unsigned long) [1804] unsigned int Reader::get<unsigned int>() [1766] std::vector<liftrs::ProductT<unsigned int>, std::allocator<liftrs::ProductT<unsigned int> > >::_M_default_append(unsigned long)
+ [1800] (anonymous namespace)::VectorStage<unsigned long>::apply_parallel(bool, bool, unsigned long, unsigned long) [21] unsigned int liftrs::field_power<unsigned int>(liftrs::FieldT<unsigned int> const&, unsigned int, unsigned long) [1776] std::vector<liftrs::ProductT<unsigned long>, std::allocator<liftrs::ProductT<unsigned long> > >::_M_default_append(unsigned long)
+ [1795] (anonymous namespace)::VectorStage<unsigned long>::apply(bool, bool, unsigned long, unsigned long) [1760] unsigned long liftrs::field_power<unsigned long>(liftrs::FieldT<unsigned long> const&, unsigned long, unsigned long) [1771] std::vector<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > >, std::allocator<std::vector<liftrs::TermT<unsigned int>, std::allocator<liftrs::TermT<unsigned int> > > > >::_M_default_append(unsigned long)
+ [1791] (anonymous namespace)::VectorStage<unsigned long>::upload(unsigned long const*, unsigned long) [1770] void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned int> >(liftrs::TransformPlan<unsigned int>&) [1780] std::vector<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > >, std::allocator<std::vector<liftrs::TermT<unsigned long>, std::allocator<liftrs::TermT<unsigned long> > > > >::_M_default_append(unsigned long)
+ [1801] (anonymous namespace)::VectorStage<unsigned long>::download(unsigned long*, unsigned long) [1779] void liftrs::preparation::account_plan<liftrs::TransformPlan<unsigned long> >(liftrs::TransformPlan<unsigned long>&) [1775] std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::_M_default_append(unsigned long)
+  [17] (anonymous namespace)::VectorStage<unsigned long>::VectorStage((anonymous namespace)::Resident<unsigned long>&, unsigned long, unsigned long) [5] std::unique_ptr<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> >, std::default_delete<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned int, liftrs::TransformPlan<unsigned int> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [1783] std::vector<std::vector<unsigned long, std::allocator<unsigned long> >, std::allocator<std::vector<unsigned long, std::allocator<unsigned long> > > >::_M_default_append(unsigned long)
+ [1768] (anonymous namespace)::peer_registry() [9] std::unique_ptr<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> >, std::default_delete<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > > > liftrs::preparation::build_matrix<liftrs::MatrixPlan<unsigned long, liftrs::TransformPlan<unsigned long> > >(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) [1786] void std::vector<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >, std::allocator<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > > >::_M_realloc_append<std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> > >(std::unique_ptr<(anonymous namespace)::Card, std::default_delete<(anonymous namespace)::Card> >&&)
+  [11] int (anonymous namespace)::api<pg_create::{lambda()#1}>(char*, unsigned long, pg_create::{lambda()#1}) [4] std::unique_ptr<liftrs::TransformPlan<unsigned int>, std::default_delete<liftrs::TransformPlan<unsigned int> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned int> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned int>::word_type const*, unsigned long, bool) [1754] std::vector<unsigned int, std::allocator<unsigned int> >::_M_default_append(unsigned long)
+  [12] int (anonymous namespace)::api<vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}>(char*, unsigned long, vector_stage_call(void*, void*, unsigned long, unsigned int, unsigned long, unsigned long, int, int, unsigned long, unsigned long, bool, char*, unsigned long)::{lambda()#1}) [8] std::unique_ptr<liftrs::TransformPlan<unsigned long>, std::default_delete<liftrs::TransformPlan<unsigned long> > > liftrs::preparation::build_transform<liftrs::TransformPlan<unsigned long> >(unsigned int, unsigned int, unsigned int, liftrs::TransformPlan<unsigned long>::word_type const*, unsigned long, bool) [1802] std::vector<unsigned int, std::allocator<unsigned int> >::vector(std::initializer_list<unsigned int>, std::allocator<unsigned int> const&)
+ [1757] (anonymous namespace)::check(cudaError) [1773] void liftrs::preparation::set_field<unsigned int>(liftrs::FieldT<unsigned int>&, unsigned int, unsigned int, unsigned int, bool) [1753] std::vector<unsigned long, std::allocator<unsigned long> >::_M_default_append(unsigned long)
+ [1772] void (anonymous namespace)::visit<pg_owned_bytes::{lambda(auto:1&)#1}>(void*, pg_owned_bytes::{lambda(auto:1&)#1}) [1781] void liftrs::preparation::set_field<unsigned long>(liftrs::FieldT<unsigned long>&, unsigned int, unsigned int, unsigned int, bool) [23] pg_destroy
