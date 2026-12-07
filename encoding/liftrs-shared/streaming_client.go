@@ -1,0 +1,206 @@
+package liftrs
+
+import (
+	"fmt"
+	"io"
+	"os"
+	"time"
+)
+
+// Internal complete-file prototype. The public transform-only planner remains
+// unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
+// overhead still needs process/job headroom. Neither plan establishes availability.
+type fileClientOptions struct {
+	Backend                                                   string
+	Workers                                                   int
+	Prefix, Full                                              fileFFTOptions
+	Output                                                    fileOutputOptions
+	HostLimit, BackendHostReserve, DeviceLimit, DeviceReserve uint64
+}
+type fileClientPlan struct {
+	Header                                                                             ScalingCodeHeader
+	Options                                                                            fileClientOptions
+	Prefix, Full                                                                       fileFFTPlan
+	Output                                                                             fileOutputPlan
+	InputStagingBytes, CPUVectorScratchBytes, HostPayloadBytes, DevicePayloadBytes     uint64
+	WorkspaceBytes, PackedInputBytes, PackedOutputBytes, ArtifactBytes, LocalFileBytes uint64
+}
+
+// newFileClientPlan admits all simultaneously retained backend scratch/metadata
+// and input staging plus the maximum phase payload. It allocates no size-K/N data,
+// creates no file and initializes no backend. FFT traffic is not inferred from
+// ordering traffic; exact complete I/O comes from execution counters.
+func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan, error) {
+	var p fileClientPlan
+	if o.Workers < 1 || o.Workers > 64 || o.BackendHostReserve == 0 || o.HostLimit == 0 {
+		return p, fmt.Errorf("client workers/host reserve/cap")
+	}
+	if o.Backend != "cpu" && o.Backend != "cuda" {
+		return p, fmt.Errorf("explicit client cpu/cuda backend required")
+	}
+	if o.Backend == "cpu" && (o.DeviceLimit != 0 || o.DeviceReserve != 0) {
+		return p, fmt.Errorf("CPU client device options")
+	}
+	if o.Prefix.HostLimit > o.HostLimit || o.Full.HostLimit > o.HostLimit || o.Output.HostLimit > o.HostLimit {
+		return p, fmt.Errorf("client phase caps exceed host cap")
+	}
+	// Reuse canonical cardinality validation before forming products or shifts.
+	base, err := PlanStreamingEncoding(h, StreamingPlanOptions{Backend: "cpu", Workers: o.Workers, TileBytes: o.Full.TileBytes, HostBufferLimit: o.HostLimit})
+	if err != nil {
+		return p, err
+	}
+	if o.Prefix.Elements != base.PrefixElements || o.Full.Elements != h.N || o.Prefix.Width != uint64(h.ExtensionBytes) || o.Full.Width != o.Prefix.Width {
+		return p, fmt.Errorf("client transform/code shape")
+	}
+	layout := h
+	scalingCodeLayout(&layout)
+	if layout != h || h.Version < 1 || h.Version > 3 {
+		return p, fmt.Errorf("client code layout")
+	}
+	prefix, err := newFileFFTPlan(o.Prefix)
+	if err != nil {
+		return p, err
+	}
+	full, err := newFileFFTPlan(o.Full)
+	if err != nil {
+		return p, err
+	}
+	output, err := newFileOutputPlan(h, o.Output)
+	if err != nil {
+		return p, err
+	}
+	p = fileClientPlan{Header: h, Options: o, Prefix: prefix, Full: full, Output: output, InputStagingBytes: (min(prefix.TileWords, h.K)*uint64(h.Spec.FieldDegree)+7)/8 + 1, WorkspaceBytes: 16 * h.N, PackedInputBytes: base.MessagePackedBytes, PackedOutputBytes: output.PackedBytes, ArtifactBytes: h.Bytes}
+	// The explicit hybrid retains CPU callbacks for fused local Taylor work.
+	// Inventory their existing vector scratch too, even when GPU vectors use none.
+	for _, plan := range []fileFFTPlan{prefix, full} {
+		p.CPUVectorScratchBytes += 8 * max(min(uint64(o.Workers), plan.TileWords/plan.Rows)*plan.Rows, min(uint64(o.Workers), plan.TileWords/plan.Columns)*plan.Columns)
+	}
+	phase := max(prefix.HostPayloadBytes, full.HostPayloadBytes, output.HostPayloadBytes, uint64(65536))
+	remaining := o.HostLimit
+	for _, bytes := range []uint64{p.InputStagingBytes, p.CPUVectorScratchBytes, o.BackendHostReserve, phase} {
+		if bytes > remaining {
+			return fileClientPlan{}, fmt.Errorf("complete client host cap")
+		}
+		remaining -= bytes
+	}
+	p.HostPayloadBytes = o.HostLimit - remaining
+	if o.Backend == "cuda" {
+		// Prefix and full owners coexist, each with two lazy device tiles. Reserves
+		// cover tables/plans; no pinned staging is used by these synchronous callbacks.
+		tiles := 2 * (prefix.TileWords + full.TileWords) * uint64(h.ExtensionBytes)
+		if o.DeviceReserve == 0 || o.DeviceReserve > o.DeviceLimit || tiles > o.DeviceLimit-o.DeviceReserve {
+			return fileClientPlan{}, fmt.Errorf("complete client device cap")
+		}
+		p.DevicePayloadBytes = tiles + o.DeviceReserve
+	}
+	p.LocalFileBytes = p.WorkspaceBytes + p.PackedInputBytes + p.PackedOutputBytes + p.ArtifactBytes
+	return p, nil
+}
+
+type fileClientBackend[Word transposeWord] struct {
+	Name                       string
+	Prefix, Full               fileFFTBackend[Word]
+	PrefixProduct, FullProduct func([]Word, []Word) error
+	Tags                       canonicalTagApply[Word]
+	OwnedDeviceBytes           func() uint64
+}
+type fileClientStats struct {
+	Coefficients                                    fileFFTStats
+	Output                                          fileOutputStats
+	PackedInputReadCalls, PackedInputReadBytes      uint64
+	CoefficientSeconds, OutputSeconds, TotalSeconds float64
+	SHA256                                          string // Valid only after successful final source checks and sink fsync.
+}
+
+// runFileClient borrows private work/sink files and admitted, explicitly selected
+// callbacks. It never restores coefficients from fixtures between stages. Source
+// caches and output/work must be distinct. A failed sink may contain a provisional
+// prefix: the caller must never publish it. Fsync success is NOT path publication
+// or a restart checkpoint; managed names/commit/recovery remain a separate layer.
+// Calls are sequential and owners must not be closed/mutated concurrently.
+func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile, message *packedMessageReader, first, second, sink *os.File, backend fileClientBackend[Word], notice func(string, uint64, uint64)) (stats fileClientStats, err error) {
+	began := time.Now()
+	defer func() { stats.TotalSeconds = time.Since(began).Seconds() }()
+	checked, e := newFileClientPlan(p.Header, p.Options)
+	if e != nil || checked != p || code == nil || message == nil || code.header != p.Header || message.elements != p.Header.K || message.bits != p.Header.Spec.FieldDegree || backend.Name != p.Options.Backend || backend.Tags == nil || backend.OwnedDeviceBytes == nil {
+		return stats, fmt.Errorf("client plan/source/backend")
+	}
+	admitDevice := func() error {
+		owned := backend.OwnedDeviceBytes()
+		if owned > p.DevicePayloadBytes || (p.Options.Backend == "cpu" && owned != 0) {
+			return fmt.Errorf("client backend owned-device admission")
+		}
+		return nil
+	}
+	if uint64(len(message.scratch)) != p.InputStagingBytes || message.maxWords != min(p.Prefix.TileWords, p.Header.K) {
+		return stats, fmt.Errorf("client input staging differs from plan")
+	}
+	if err = admitDevice(); err != nil {
+		return stats, err
+	}
+	if first == nil || second == nil || sink == nil {
+		return stats, fmt.Errorf("client private files required")
+	}
+	out, e := sink.Stat()
+	if e != nil {
+		return stats, e
+	}
+	if !out.Mode().IsRegular() || out.Size() != 0 {
+		return stats, fmt.Errorf("client sink must be empty regular file")
+	}
+	position, e := sink.Seek(0, io.SeekCurrent)
+	if e != nil || position != 0 {
+		return stats, fmt.Errorf("client sink position")
+	}
+	for _, file := range []*os.File{first, second, message.file} {
+		if file == nil {
+			return stats, fmt.Errorf("client source file")
+		}
+		info, e := file.Stat()
+		if e != nil {
+			return stats, e
+		}
+		if os.SameFile(out, info) {
+			return stats, fmt.Errorf("client sink aliases source/work")
+		}
+	}
+	if os.SameFile(out, code.identity) {
+		return stats, fmt.Errorf("client sink aliases code")
+	}
+	readCalls, readBytes := message.ReadCalls, message.ReadBytes
+	stage := time.Now()
+	stats.Coefficients, err = fileCyclicCoefficients(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice)
+	stats.CoefficientSeconds = time.Since(stage).Seconds()
+	stats.PackedInputReadCalls, stats.PackedInputReadBytes = message.ReadCalls-readCalls, message.ReadBytes-readBytes
+	if err != nil {
+		return stats, err
+	}
+	if err = admitDevice(); err != nil {
+		return stats, err
+	}
+	stage = time.Now()
+	stats.Output, err = fileCanonicalPacked(p.Output, first, second, sink, backend.Tags, notice)
+	if err != nil {
+		return stats, err
+	}
+	// Recheck immutable owners after all work, before declaring packed output valid.
+	if _, err = message.ReadAt(nil, 0); err != nil {
+		return stats, err
+	}
+	if err = code.useSections(first, second, func(ScalingCodeHeader, io.ReaderAt, io.ReaderAt) error { return nil }); err != nil {
+		return stats, err
+	}
+	final, e := sink.Stat()
+	if e != nil {
+		return stats, e
+	}
+	if uint64(final.Size()) != p.PackedOutputBytes {
+		return stats, fmt.Errorf("client packed sink extent")
+	}
+	if err = sink.Sync(); err != nil {
+		return stats, err
+	}
+	stats.OutputSeconds = time.Since(stage).Seconds()
+	stats.SHA256 = stats.Output.SHA256
+	return stats, nil
+}

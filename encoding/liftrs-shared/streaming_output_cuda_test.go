@@ -57,7 +57,11 @@ func measurePackedGenuine(t *testing.T, s int, cache string, packedInput ...bool
 	t.Helper()
 	// Reuse the full genuine coefficient worker, source verification, CPU/hybrid
 	// backend setup and counters rather than duplicating their orchestration.
-	row := measureVerifiedFileCoefficients(t, s, cache, packedInput...)
+	option := coefficientFixtureOptions{}
+	if len(packedInput) > 0 {
+		option.PackedInput = packedInput[0]
+	}
+	row := measureVerifiedFileCoefficients(t, s, cache, option)
 	saveCanonicalEvidence(t, fmt.Sprintf("genuine-s%d-coefficients.json", s), row)
 	directory := filepath.Join(cache, fmt.Sprintf("s%d", s))
 	raw, err := os.ReadFile(filepath.Join(directory, "online.bin"))
@@ -223,6 +227,18 @@ func TestStreamingPackedInputIntegration(t *testing.T) {
 	var cases []map[string]any
 	for _, s := range []int{4, 6} {
 		cases = append(cases, measurePackedGenuine(t, s, cache, true))
+		saveCanonicalEvidence(t, "cases.json", cases)
+	}
+}
+
+func TestStreamingCompleteClientIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_OUTPUT_OUT"), os.Getenv("PIR_STREAM_OUTPUT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit complete local CPU/hybrid client composition")
+	}
+	var cases []map[string]any
+	for _, s := range []int{4, 6} {
+		cases = append(cases, measureVerifiedFileCoefficients(t, s, cache, coefficientFixtureOptions{PackedInput: true, CompleteMode: "bucket"}))
 		saveCanonicalEvidence(t, "cases.json", cases)
 	}
 }

@@ -4919,6 +4919,38 @@ Optimize remaining transfer/batching bottlenecks from complete measurements rath
 than delaying this composition for further isolated microbenchmarks. Full streaming
 s16–18 and reliable full-s18 runtime remain unmeasured; permutation/masking deferred.
 
-Genuine packed-input integration **91185 submitted**, sourcef756064;
-[receipt](../experiments/streaming-packed-input/submission-packed-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Genuine packed-input integration **91185 verified**, sourcef756064;
+[verified report](../experiments/streaming-packed-input/report.md#verified-result91185).
+1074 source inputs/210475 raw bytes/profile/guards/all CPU-hybrid and both output
+mode codeword/bit oracles pass. s4/s6 read15/442 packed bytes in1/3 calls,
+staging16/193 bytes; coefficient CPU0.03405/0.89945 seconds, hybrid0.11330/1.03774
+seconds. HPC1H200/4cores16 GiB-requested;145.305 MiB worker RSS,71.797 s controller.
+Small profiled warm NFS diagnostics, no speedup/default/full-s18 ETA claim.
+
+### STREAM-007 compose complete execution and resource admission
+
+[Prepared shared local-file prototype](../experiments/streaming-local-client/report.md)
+executes existing packed input/coefficient/canonical output stages without fixture
+resets, one complete encoding clock, explicit backend/tile/fusion/output options.
+Before work, allocation-free plan checks both backend scratch/owners plus packed
+input staging, maximum phase payload and explicit host/device metadata reserves.
+Disk sum covers code cache, packed input/output and two8N work files; excludes
+extra test fixtures/old caches/storage margin. Reserves are admitted estimates,
+not measured native host ownership; runtime/allocator/heap/cache/context need
+headroom. Check aggregate GPU owned bytes against the plan around coefficient work.
+No new arithmetic, transforms, workfile or slower-memory default.
+
+CPU composition checks genuine scalar/Go coordinate/packed-byte oracle and rejects
+backend/sink alias/position errors before mutation. New bounded integration reuses
+s4/s6 CPU/hybrid fixture/setup/callbacks, one explicit bucket output, exact whole
+pipeline stats/physical/logical counters, raw file SHA and profiles. Same1H200/
+512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation subset; under256 KiB
+raw retention. No synthetic or kernel/sanitizer rerun for unchanged arithmetic.
+
+Successful execution requires final immutable source checks, exact output extent
+and fsync; a failed borrowed sink remains provisional. **This is not path-managed
+publication or a restart checkpoint.** After integration, implement source/code/
+option-bound managed paths/commit/recovery and public runner/API, then remote
+adapters and larger representative complete runs under resource admission. Keep
+remaining performance work tied to the complete schedule. Full low-memory s16–18,
+full-s18 runtime and secret permutation/masking remain unfinished.

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 18:17 | STREAM-016 | Prepared | [91185 verified; complete local composition ready](2026-12-07-1817-codex-stream-016-prepared.md) |
+| 2026-12-07 18:09 | STREAM-016 | Started | [Verify91185 and compose complete local file execution](2026-12-07-1809-codex-stream-016-started.md) |
 | 2026-12-07 18:05 | STREAM-015 | Handoff | [91185 genuine packed-input CPU/hybrid integration submitted](2026-12-07-1805-codex-stream-015-handoff.md) |
 | 2026-12-07 18:04 | STREAM-015 | Prepared | [91183 verified; packed-message integration ready](2026-12-07-1804-codex-stream-015-prepared.md) |
 | 2026-12-07 17:58 | STREAM-015 | Started | [Verify91183 and add bounded packed message input](2026-12-07-1758-codex-stream-015-started.md) |

@@ -1,7 +1,6 @@
 # Bounded packed message input
 
-STREAM-015. Internal adapter and focused CPU tests pass; genuine CPU/hybrid
-integration scheduled below, results pending. No public client API/default change.
+STREAM-015. **Verified91185: genuine CPU/hybrid packed input/output integration passed.** No public client API/default change.
 [Reader](../../encoding/liftrs-shared/streaming_message.go),
 [ordinary width/offset/padding/extent/mutation tests](../../encoding/liftrs-shared/streaming_message_test.go),
 [prefix source admission](../../encoding/liftrs-shared/streaming_prefix.go),
@@ -119,3 +118,36 @@ combined-tag streaming compile/tests, combined vet/controller/resource/syntax
 checks passed before submission. Actual CPU/hybrid integration timings/results
 pending. Source and receipt are separate commits; register ignored notifier and
 yield without polling. Submission is not success or full-client acceptance.
+
+
+## Verified result91185
+
+[Receipt](submission-packed-01.json), [review script](analyze.py),
+[analysis](runs/packed-01/analysis.json), [results](runs/packed-01/results.json),
+[samples](runs/packed-01/cases.json), [profile](runs/packed-01/cpu.pprof),
+[profile summary](runs/packed-01/profile.log), [filesystem](runs/packed-01/filesystem.log),
+[Slurm log](slurm-91185.log). Recheck with `python3 experiments/streaming-packed-input/analyze.py`.
+
+Sourcef756064,1074 committed inputs,210475 retained bytes, trusted code digests,
+CPU/hybrid scalar codeword/packed-byte oracles, exact physical/logical read counts,
+all files/profile/commands/guards independently verify. HPC1H200/4 CPU cores/
+16 GiB requested RAM; worker RSS145.305 MiB, controller71.797 seconds.
+
+| Genuine case | Packed input / physical reads | Extra source staging | CPU coefficient time | Hybrid coefficient time | Packed output |
+|---|---|---|---|---|---|
+| s4,t4,K29,N256 |15 bytes /1 call |16 bytes |0.03405 seconds |0.11330 seconds |128 bytes |
+| s6,t4,K589,N4096 |442 bytes /3 calls |193 bytes |0.89945 seconds |1.03774 seconds |3072 bytes |
+
+Both output modes and coefficient backends reproduce the previous genuine packed
+hashes. s6 output times CPU radix/bucket0.17658/0.09826 seconds, hybrid-label
+radix/bucket0.18606/0.10383 seconds; output itself is shared CPU work. Small
+fixed-order profiled warm NFS timings are correctness diagnostics, not a speedup
+or whole-client/laptop/full-s18 ETA. Prefix counters remain logical decoded input;
+the separate physical packed byte counts above replace those bytes. The reader
+adds metadata/locking/decode work and remains an explicit input adapter.
+
+Next [combined local-file composition and resource inventory](../streaming-local-client/report.md):
+run coefficients directly into canonical output without fixture resets, count
+both backend owners/scratch plus input/order buffers and explicit reserves, verify
+final sources/sink extent/fsync before returning the valid digest. Managed path
+publication/restart/public API and remote/full-size work follow separately.

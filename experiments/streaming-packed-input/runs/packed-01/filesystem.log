@@ -1,0 +1,2 @@
+Filesystem           Type   1K-blocks       Used   Available Use% Mounted on
+10.0.23.31:/hpc/home nfs  19531250688 7689995264 11841255424  40% /hpc/home

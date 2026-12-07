@@ -83,8 +83,10 @@ Its projected s18 RAM/I/O trade-off remains unmeasured; no large default is sele
 with22% fewer read calls/bytes, but mixed complete runtime and unchanged GPU traffic;
 it stays optional. [Bounded tile/fused-stage comparison91183 passed](experiments/streaming-tile-schedule/report.md#verified-result91183):
 hybrid calls7743→76 with matching outputs, more bounded memory and lower complete
-times; medium/larger settings remain explicit candidates. Next [packed message input](experiments/streaming-packed-input/report.md)
-decodes bounded chunks without an expanded input file; genuine CPU/hybrid integration is pending. The code reader uses bounded checksum/range scans,
+times; medium/larger settings remain explicit candidates. [Packed message input91185 passed](experiments/streaming-packed-input/report.md#verified-result91185)
+genuine CPU/hybrid input→packed-output oracles without expanded production input.
+Next [complete local-file composition](experiments/streaming-local-client/report.md)
+adds a combined resource inventory and execution clock; managed publication/restart remains unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.

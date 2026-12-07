@@ -211,7 +211,7 @@ coefficient times:s4,t4 0.0352/0.0699 s; s6,t4 0.8180/0.9332 s. Fixed-order prof
 warm NFS diagnostics, no large/default speedup claim. Wide whole-code pipeline unvalidated.
 The internal prefix boundary uses uint32 base slots; the explicit packed source adapter is described below. The local verified reader and
 coefficient composition passed genuine small CPU/hybrid checks; wide whole-code
-validation remains unmeasured. Packed source integration/remote cache remain unfinished; the canonical packed sink
+validation remains unmeasured. The packed source integration passed91185 below; remote cache remains unfinished; the canonical packed sink
 passed genuine small CPU/hybrid validation91135 below. Full streaming-mode table cells stay unrun.
 No full low-memory database encoding or new s18 ETA is established.
 
@@ -2088,20 +2088,36 @@ fastest on s18 forward. No universal default or full-s18 ETA is selected.
 
 ### Bounded packed message input
 
-[Prepared source integration](../experiments/streaming-packed-input/report.md):
-internal local immutable s-bit message reader decodes bounded aligned uint32
-chunks for the same prefix schedule. Exact extent/padding/source identity and
-underlying workfile alias checks remain. No expanded production input file or K
-array, no arithmetic change. CPU tests pass including all s2..20 offsets and
-small genuine coefficients; genuine CPU/hybrid packed input→packed output
-integration remains pending. Prefix counters describe logical decoded reads;
-physical packed counters are separate. At64 MiB transform tiles extra persistent
-input staging≤32 MiB+1 byte(s16),17 MiB+1(s17),18 MiB+1(s18), plus existing buffers.
-Decode/metadata/locking/runtime penalty is unmeasured; selection is explicit,
-no public default change. Full client planner/runner/remote transport/restart and
-full-size s16–18 streaming runs remain unfinished. Existing validation budget
-unchanged; no full-s18/laptop/SSD runtime claim.
+[Verified91185](../experiments/streaming-packed-input/report.md#verified-result91185):
+genuine s4/s6,t4 CPU/hybrid packed-input→packed-output checks pass for both output
+modes, including scalar codeword/bit-address oracle and exact physical reads.
+1074 source inputs/210475 retained bytes/profile/guards independently verify.
+HPC1H200/4 CPU cores/16 GiB requested RAM; worker RSS145.305 MiB, controller71.797 seconds.
 
-Genuine packed-input integration **91185 submitted**, sourcef756064;
-[receipt](../experiments/streaming-packed-input/submission-packed-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+| Genuine case | Packed input / physical calls | Added staging | CPU coefficient runtime | Hybrid coefficient runtime | Packed output |
+|---|---|---|---|---|---|
+| s4,t4,K29,N256 |15 bytes /1 |16 bytes |0.03405 seconds |0.11330 seconds |128 bytes |
+| s6,t4,K589,N4096 |442 bytes /3 |193 bytes |0.89945 seconds |1.03774 seconds |3072 bytes |
+
+Existing small packed output hashes match. Prefix file counters are logical
+decoded4K reads; packed physical counts replace them, not add to them. Small
+fixed-order profiled warm NFS diagnostics, no input speedup/default/laptop/SSD or
+full-s18 runtime claim. Source extent/padding/identity/underlying workfile alias
+checks remain. No expanded production input file or K array. At64 MiB transform
+tiles extra persistent input staging≤32 MiB+1 byte(s16),17 MiB+1(s17),18 MiB+1(s18),
+plus other buffers; decode/locking/metadata costs remain explicit.
+
+### Complete local-file composition
+
+[Prepared combined plan/executor](../experiments/streaming-local-client/report.md)
+reuses the same coefficient/output stages without fixture restoration, retains
+explicit backend/tiling/fusion/output options and adds one complete encoding clock.
+Allocation-free plan counts both backend scratch/owners, input staging, maximum
+phase payload, explicit host/device metadata reserves and disk extents. Reported
+principal payload is not process RSS or an allocator guarantee: runtime/heap/OS
+cache/context need headroom. GPU owned-byte reports are checked against the plan.
+CPU whole-output/admission/error tests pass, CPU/hybrid integration pending.
+Success requires final source identity, exact sink extent and fsync; borrowed
+files are not atomic path publication or restart checkpoints. Managed path
+commit/restart/public API and remote adapters follow next. Existing validation
+budget unchanged; full streaming s16–18 table cells remain unrun.

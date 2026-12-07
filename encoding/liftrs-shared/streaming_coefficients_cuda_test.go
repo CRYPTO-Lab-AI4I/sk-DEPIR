@@ -14,7 +14,12 @@ import (
 	"time"
 )
 
-func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, packedInput ...bool) map[string]any {
+type coefficientFixtureOptions struct {
+	PackedInput  bool
+	CompleteMode string
+}
+
+func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options ...coefficientFixtureOptions) map[string]any {
 	t.Helper()
 	label := fmt.Sprintf("s%d-coefficients", s)
 	setup := time.Now()
@@ -47,7 +52,11 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, packedIn
 	defer code.Close()
 	verificationSeconds := time.Since(verifyStart).Seconds()
 	h := code.header
-	usePacked := len(packedInput) > 0 && packedInput[0]
+	option := coefficientFixtureOptions{}
+	if len(options) > 0 {
+		option = options[0]
+	}
+	usePacked := option.PackedInput
 	inputPath := messagePath
 	if usePacked {
 		inputPath = filepath.Join(directory, "message-packed.bin")
@@ -94,6 +103,17 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, packedIn
 		preBackend, allBackend := pre, all
 		preMul, allMul := preProduct, allProduct
 		var fftBytes, fftCalls, h2d, d2h, productCalls uint64
+		backendName := "cpu"
+		if name == "cuda-hybrid" {
+			backendName = "cuda"
+		}
+		var clientPlan fileClientPlan
+		if option.CompleteMode != "" {
+			clientPlan, err = newFileClientPlan(h, smallClientOptions(h, backendName, prefix, full, option.CompleteMode))
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
 		if name == "cuda-hybrid" {
 			base, e := NewBinaryField(s, h.Polynomial)
 			if e != nil {
@@ -133,6 +153,42 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, packedIn
 			first.Close()
 			t.Fatal(e)
 		}
+		if option.CompleteMode != "" {
+			tags, closeTags := nativeCanonicalTags[uint32](t, h)
+			sinkPath := filepath.Join(directory, name+"-packed.bin")
+			sink, e := os.OpenFile(sinkPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
+			if e != nil {
+				t.Fatal(e)
+			}
+			owned := func() uint64 {
+				if gpuPre == nil {
+					return 0
+				}
+				return gpuPre.OwnedBytes() + gpuFull.OwnedBytes()
+			}
+			last := time.Now()
+			stats, e := runFileClient(clientPlan, code, packed, first, second, sink, fileClientBackend[uint32]{Name: backendName, Prefix: preBackend, Full: allBackend, PrefixProduct: preMul, FullProduct: allMul, Tags: tags, OwnedDeviceBytes: owned}, func(phase string, done, total uint64) {
+				if done == 0 || done == total || time.Since(last) >= 30*time.Second {
+					streamTileEvent(label+"-"+name+"-"+phase, "progress", done, total, "phase-work", nil)
+					last = time.Now()
+				}
+			})
+			sink.Close()
+			closeTags()
+			first.Close()
+			second.Close()
+			if e != nil {
+				t.Fatal(e)
+			}
+			hash, e := checkFileFFTSaved(sinkPath, packedCoefficientOracle(t, h, want))
+			if e != nil || hash != stats.SHA256 {
+				t.Fatal("complete packed oracle", e)
+			}
+			samples = append(samples, map[string]any{"backend": name, "plan": clientPlan, "stats": stats, "owned_device_bytes": owned(), "oracle_matches": true, "output_sha256": hash})
+			saveCanonicalEvidence(t, fmt.Sprintf("complete-s%d-partial.json", s), samples)
+			continue
+		}
+
 		inputReadCalls, inputReadBytes := uint64(0), uint64(0)
 		if packed != nil {
 			inputReadCalls, inputReadBytes = packed.ReadCalls, packed.ReadBytes
