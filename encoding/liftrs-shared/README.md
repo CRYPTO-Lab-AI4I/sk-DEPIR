@@ -973,3 +973,37 @@ reusing one typed MPI codec/proof adapter. Explicit stream mode avoids coordinat
 publication arrays; prefix resume skips discovery/roots in a fresh MPI process.
 Both are implemented but not yet integrated-validated. Defaults remain unchanged;
 this does not establish s18 support, elastic restart or node-failure recovery.
+
+## Streaming-client resource planning
+
+`PlanStreamingEncoding` is a planning-only API for the proposed low-memory
+CPU/CUDA client. It validates shape, field-slot width, tile size and explicit
+buffer caps, reporting SSD extents, packed sizes and independent vectors per
+batch. It loads no payload, initializes no CUDA and does not implement a
+streaming encoder. Supply a header from trusted, verified preprocessing; the
+planner does not check payload hashes, field identifiers or code identities.
+
+```go
+// h is the header returned by VerifyScalingCode for trusted code data.
+plan, err := liftrs.PlanStreamingEncoding(h, liftrs.StreamingPlanOptions{
+    Backend: "cpu", Workers: 8,
+    TileBytes: 64 << 20, HostBufferLimit: 4 << 30,
+})
+if err != nil { /* report failed admission before allocating */ }
+// plan.Transforms reports available batch jobs, not guaranteed utilization.
+```
+
+For an explicit CUDA resource model set `Backend: "cuda"`,
+`DeviceMemoryLimit: 512 << 20` and a separately justified `DeviceReserve`
+(for example64 MiB in the initial proposed profile). Pinned staging is included
+in host-buffer totals. Device reserve is not measured context/driver usage;
+those allocations and host runtime/file cache need additional headroom. The
+first planning slice covers transform/staging buffers; ordering and source/sink
+queues still need an inventory within the same host cap. The future executor
+must reconcile its complete live allocation inventory before work.
+No CPU fallback is selected implicitly. Both planners work in ordinary Go builds.
+
+A small tile can starve worker parallelism: at s16 a256 KiB tile holds only one
+complete local vector. The [retained-evidence audit](../../experiments/streaming-bottleneck-audit/report.md)
+and [next comparison](../../experiments/streaming-batch-cpu/report.md) explain why
+this capacity is exposed. Existing resident encoders and defaults are unchanged.

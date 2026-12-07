@@ -1,0 +1,21 @@
+File: encoding.test
+Build ID: 35fd46e3afdba155aa240637afa07c4a6e3ed2b9
+Type: cpu
+Time: 2026-11-13 16:57:51 CET
+Duration: 10.21hrs, Total samples = 46669.20s (126.96%)
+Showing nodes accounting for 46620.35s, 99.90% of 46669.20s total
+Dropped 99 nodes (cum <= 233.35s)
+Showing top 12 nodes out of 13
+      flat  flat%   sum%        cum   cum%
+ 33998.29s 72.85% 72.85%  33998.29s 72.85%  runtime.cgocall
+ 11036.59s 23.65% 96.50%  11036.59s 23.65%  [encoding.test]
+  1585.47s  3.40% 99.90%   1585.47s  3.40%  [libc.so.6]
+         0     0% 99.90%  33998.29s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.EncodeOnlineDisk
+         0     0% 99.90%  33998.29s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_online_encode_disk
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*ScalingCPPDiskEncoder).EncodeWithStats
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestCPPDiskOnlineWorkflow
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestCPPDiskOnlineWorkflow.func2.3
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.runScalingFirstUse
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.runScalingFirstUse.func14
+         0     0% 99.90%  33998.30s 72.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.runScalingFirstUse.func3
+         0     0% 99.90%  12667.77s 27.14%  runtime._ExternalCode

@@ -1,0 +1,78 @@
+{
+  "status": "retained-evidence audit; no new performance measurement",
+  "cpu_job": "74253",
+  "cpu_revision": "4f8041c78f7c6edb18ca108472a10a011a23e4be",
+  "source": {
+    "encoding/liftrs-cpp/disk.hpp": {
+      "revision": "4f8041c78f7c6edb18ca108472a10a011a23e4be",
+      "sha256": "0edda5119e394f4cd2045f43d971ae58f71cbbbebc67ff41f4feca0e90c03fd3"
+    },
+    "encoding/liftrs-cpp/transform.hpp": {
+      "revision": "4f8041c78f7c6edb18ca108472a10a011a23e4be",
+      "sha256": "f27fef00d622ea0b772cbd4c730eb88e418a0235619e7282404cd476e118556e"
+    }
+  },
+  "evidence_sha256": {
+    "workflow/disk/phases.json": "7bb39b1528344f7c40a7a88d95b2d41603ea6df5db8bf1e7137c45dcccef4150",
+    "workflow/disk/encode-0.pprof": "d40dd0fcae6e13f882d65e436f02677c985ae342a5e508a7a9610efc9a334d46"
+  },
+  "cpu_encoding_seconds": 36759.870907071,
+  "process_cpu_seconds": 46215.600457947,
+  "average_process_CPU_cores": 1.2572296723995602,
+  "configured_native_workers": 16,
+  "allocated_CPU_cores": 32,
+  "phase_timings": {
+    "taylor_ns": {
+      "seconds": 6327.661593701,
+      "fraction": 0.17213503305540262
+    },
+    "columns_transposes_ns": {
+      "seconds": 16307.534521641,
+      "fraction": 0.4436232804752353
+    },
+    "rows_ns": {
+      "seconds": 13707.997834587,
+      "fraction": 0.3729065825405327
+    },
+    "buffer_ns": {
+      "seconds": 45.549662459,
+      "fraction": 0.0012391137763826648
+    },
+    "pointwise_ns": {
+      "seconds": 160.9820283,
+      "fraction": 0.004379287095620188
+    },
+    "assembly_ns": {
+      "seconds": 67.216183919,
+      "fraction": 0.0018285206737782783
+    }
+  },
+  "nested_IO_seconds": 5838.190416277,
+  "nested_IO_fraction": 0.15881966590785784,
+  "IO_only_zero_cost_illustration": 1.1888057286542089,
+  "read_calls": 137344658,
+  "write_calls": 129293045,
+  "read_bytes": 4264275955860,
+  "write_bytes": 888431661204,
+  "mean_read_bytes": 31047.992822989883,
+  "mean_write_bytes": 6871.457480207076,
+  "current_tile_bytes": 262144,
+  "full_vector_words": 65536,
+  "full_vectors_per_batch": 1,
+  "candidate_64_MiB_vectors_per_batch": 256,
+  "candidate_64_MiB_four_host_tile_bytes": 268566528,
+  "gpu_small_job": "74129",
+  "gpu_small_host_backed_seconds": [
+    1.616659283,
+    1.606209082
+  ],
+  "cpu_matched_small_seconds": [
+    0.319386195,
+    0.312775349
+  ],
+  "gpu_small_first_transfer_seconds": 0.455059944,
+  "gpu_small_H2D_bytes": 456069120,
+  "gpu_small_D2H_bytes": 128913404,
+  "gpu_small_transfers_per_output_byte": 139.47070217132568,
+  "limitations": "Process CPU/wall is not a hardware counter. Phase I/O timers overlap phase clocks and include serialization/validation. Cgo pprof has no detailed native attribution. Batch analysis proves available jobs, not speedup. GPU small host-backed run is neither SSD-backed nor a consumer GPU benchmark."
+}

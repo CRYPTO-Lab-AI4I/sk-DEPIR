@@ -4416,3 +4416,23 @@ No Metal implementation, secret permutation/masking, GPU auto-selection, full
 s18 run or multi-node client work is part of these immediate changes. Ordinary
 CPU builds and existing resident modes remain functional. Experiment resource
 admission and the no-monitoring rule remain in force.
+
+
+### STREAM-000 audit and STREAM-001 first slice
+
+[Source-verified audit](../experiments/streaming-bottleneck-audit/report.md):
+74253 used about1.257 average process CPU cores, and full-size vectors filled
+its entire tile, limiting each vector batch to one job despite16 workers.
+Rows/columns together account for81.65% of wall time; nested I/O timers cover
+15.88%, not an additional phase. The old small GPU host-backed path copies about
+139x its output bytes. Prioritize useful batch parallelism and bounded data reuse,
+not an assumption that all runtime is disk wait or that GPUs are automatically faster.
+
+[`PlanStreamingEncoding`](../encoding/liftrs-shared/streaming_plan.go) now provides
+the allocation-free shape/buffer/batch inventory, with ordinary Go tests.
+It is not a streaming executor and changes no resident defaults. A64 MiB tile
+can expose multiple s16/s18 vectors inside a sub-GiB buffer budget; improvement
+must be measured, not inferred from worker capacity. Next compare identical
+native vector operations in one-vector and batched dispatch using the
+[bounded CPU component runner](../experiments/streaming-batch-cpu/report.md), then
+continue CPU/CUDA tile integration and reduced-transfer scheduling.

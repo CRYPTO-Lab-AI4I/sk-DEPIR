@@ -79,6 +79,22 @@ artifact572.723 GiB; packed output144 GiB. The old disk-mode rows below describe
 its owning input/output implementation and must not be interpreted as this new
 bounded-memory client. All existing resident CPU/GPU defaults remain available.
 
+### Streaming bottleneck audit and first resource API
+
+[Retained-evidence audit](../experiments/streaming-bottleneck-audit/report.md)
+completed: old s16 disk encoding averaged1.257 process CPU cores with16 native
+workers; full-vector tile batches offered one job. Rows consumed37.29% and
+columns/transposes44.36% of wall time; timed I/O was15.88% **nested** in phases.
+267 million file calls and the small CUDA case's139x output-size transfer volume
+identify batching, concurrency and data reuse as early priorities. No new speedup
+or optimized s18 ETA is measured.
+
+The planning-only [`PlanStreamingEncoding` API](../encoding/liftrs-shared/streaming_plan.go)
+now checks CPU/CUDA buffer caps and exposes batch parallelism without payload
+allocation/backend initialization. This does not implement streaming encoding.
+[Bounded native CPU batch comparison](../experiments/streaming-batch-cpu/report.md)
+is the next targeted measurement; all full streaming-mode cells remain unrun.
+
 ## Current distributed preprocessing step
 
 The distributed algorithms and assembled cold workflow pass genuine small-case

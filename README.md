@@ -49,6 +49,12 @@ projection and an acceptable-latency decision; fitting in RAM alone is insuffici
 GPU speedup and transfer costs are unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
+The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
+found one-vector batches limiting old disk-transform parallelism.
+[`PlanStreamingEncoding`](encoding/liftrs-shared/README.md#streaming-client-resource-planning)
+now exposes CPU/CUDA buffer requirements and batch capacity without allocating
+payloads; streaming execution remains under development.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)
