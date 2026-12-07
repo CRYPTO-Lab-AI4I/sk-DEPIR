@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 12:17 | STREAM-000 | Handoff | [90560 CPU batch comparison submitted; await saved evidence](2026-12-07-1217-codex-stream-000-handoff.md) |
 | 2026-12-07 12:16 | STREAM-000 | Prepared | [Audit completed; resource planner tested and bounded CPU comparison ready](2026-12-07-1216-codex-stream-000-prepared.md) |
 | 2026-12-07 12:03 | STREAM-000 | Started | [Audit saved bottlenecks and begin bounded streaming resource planning](2026-12-07-1203-codex-stream-000-started.md) |
 | 2026-12-07 11:58 | SCALING-207 | Completed | [Runtime optimization and scaling gates made explicit throughout](2026-12-07-1158-codex-scaling-207-completed.md) |

@@ -93,7 +93,7 @@ The planning-only [`PlanStreamingEncoding` API](../encoding/liftrs-shared/stream
 now checks CPU/CUDA buffer caps and exposes batch parallelism without payload
 allocation/backend initialization. This does not implement streaming encoding.
 [Bounded native CPU batch comparison](../experiments/streaming-batch-cpu/report.md)
-is the next targeted measurement; all full streaming-mode cells remain unrun.
+**submitted90560**, pinned e7d2781,16cores/16GiB requested RAM/zeroGPU/30min cutoff; results pending. All full streaming-mode cells remain unrun.
 
 ## Current distributed preprocessing step
 

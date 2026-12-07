@@ -4436,3 +4436,10 @@ must be measured, not inferred from worker capacity. Next compare identical
 native vector operations in one-vector and batched dispatch using the
 [bounded CPU component runner](../experiments/streaming-batch-cpu/report.md), then
 continue CPU/CUDA tile integration and reduced-transfer scheduling.
+
+
+The bounded CPU component comparison **90560 is submitted**, pinned e7d2781,
+[receipt](../experiments/streaming-batch-cpu/submission-batch-01.json).
+Existing16-core/16-GiB/zero-GPU/30-minute validation ceiling; no resource increase.
+Results pending, no full-client speedup or new s18 ETA. Await completion notification;
+no agent monitoring. Preserve all prior caches/profiles.

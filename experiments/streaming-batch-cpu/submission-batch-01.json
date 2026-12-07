@@ -1,0 +1,14 @@
+{
+  "job_id": "90560",
+  "name": "batch-01",
+  "recorded_utc": "2026-12-07T12:17:07.128493+00:00",
+  "revision": "e7d27816bacc98d1b6397bc3f7286a046c00ce3a",
+  "command": "sbatch --parsable --output=experiments/streaming-batch-cpu/slurm-%j.log experiments/streaming-batch-cpu/run.sbatch batch-01 --revision e7d2781",
+  "results": "experiments/streaming-batch-cpu/runs/batch-01",
+  "log": "experiments/streaming-batch-cpu/slurm-90560.log",
+  "cache": ".cache/liftrs/streaming-batch-cpu/batch-01",
+  "resources": "1 HPC node/16 CPU cores/16 GiB requested host RAM/12 GiB process RSS guard/8 GiB Go soft limit/zero GPUs/2 GiB new cache/4 GiB scratch/10min worker/20min controller/30min Slurm",
+  "admission": "User instruction to proceed with bounded plan; unchanged previously admitted CPU disk-component ceilings, reduced storage/runtime caps; no GPU or preprocessing-scale budget inferred",
+  "scope": "Existing wide native kernels;16 affine s16/s18 vectors; one-vector vs batched dispatch; hashes/inverse recovery; not full SSD encoding",
+  "monitoring": "Handed off; receipt-bound local completion notification only; no agent polling"
+}

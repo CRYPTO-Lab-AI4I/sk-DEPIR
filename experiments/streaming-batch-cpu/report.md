@@ -1,6 +1,6 @@
 # CPU vector-batch comparison for the streaming client
 
-STREAM-001 first measurement; **prepared, not a measured result**.
+STREAM-001 first measurement; **submitted job90560, results pending**.
 [Worker](main.go), [controller](run.py), [Slurm entry](run.sbatch),
 [reason and retained evidence](../streaming-bottleneck-audit/report.md).
 Results will be in `runs/batch-01/`; producing revision is pinned at submission.
@@ -61,3 +61,12 @@ and the producing Git commit remain durable even if node-local scratch is lost.
 After a completion notice verify receipt, worker final pass, both case hashes,
 CPU profile and limits before updating the primary reference. Jobs longer than
 30seconds are handed off; no scheduler polling or following logs after submission.
+
+
+## Submission90560
+
+[Immutable receipt](submission-batch-01.json). Producing source **e7d2781**;
+results `runs/batch-01/`, log `slurm-90560.log`. Same16-core/16-GiB/zero-GPU CPU
+validation ceiling,30-minute Slurm limit; reduced storage and worker limits.
+Submission is not success; no speedup or new s18 ETA measured yet. Hand off after
+receipt/notification registration without polling or reading live logs.
