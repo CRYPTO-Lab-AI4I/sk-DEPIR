@@ -4165,7 +4165,7 @@ the maintained result/capacity tables and this checkpoint give current status.
 
 ## Low-memory streaming-client plan (SCALING-205)
 
-**Current priority, revised SCALING-206 on 2026-12-07:** a client with limited
+**Current priority, revised SCALING-207 on 2026-12-07:** a client with limited
 RAM/compute must encode using local SSD working storage, stream public
 preprocessing into a verified cache, and emit/upload tightly packed output.
 **CPU and optional local CUDA tile execution are both initial implementation
@@ -4179,6 +4179,12 @@ until feasible mathematical encoding; they are not included in this milestone.
 [maintained status](encoding-status.md#low-memory-streaming-client-target).
 This plan specifies new work, not an already supported client or resource approval.
 
+**Objective: fast complete encoding within the client memory/storage budget.**
+Runtime optimization starts before the execution interfaces are fixed and is a
+completion gate at every stage. A correct bounded-memory port that retains the
+old multi-week cost is a diagnostic baseline, not the accepted design. The
+rough15-day CPU projection is a warning to improve, not an approved runtime target.
+
 ### Architecture and proposed acceptance target
 
 Use portable native C++ arithmetic/I/O kernels with Go orchestration; CPU-only
@@ -4187,8 +4193,11 @@ who processes bounded tiles; it does not change code parameters, representation
 or output. Target Linux/x86-64 CPU/NVIDIA clients and macOS/arm64 CPU clients.
 Apple GPU support needs a later Metal adapter; it is not supplied by CUDA and
 must not be claimed as implemented. GPU timing on HPC H200s is not a laptop-GPU
-measurement. Keep the logical encoding schedule shared; backend-specific batch
-sizes or fused local operations may differ when measurements justify them. Runtime selects the
+measurement. Share encoding semantics, storage responsibilities and kernel
+contracts, while permitting measured backend-specific tiling, operation fusion
+or alternative arithmetic schedules. Neither the old five-transform layout nor
+a particular language boundary is fixed if a verified alternative is faster.
+Avoid separate s-specific algorithms and duplicated orchestration. Runtime selects the
 field representation and file-word width, not an s17/s18-specific algorithm.
 Two SSD files replace full in-memory transform arrays; bounded batches replace
 full input/output slices. Preserve existing resident APIs and defaults. The slower
@@ -4218,6 +4227,20 @@ its earlier RSS/traffic results do not meet this new acceptance target.
 
 ### Implementation sequence and gates
 
+0. **Cost map and schedule comparison before a full port.** Reuse retained s16
+   disk profiles/counters and CPU/GPU measurements to separate arithmetic, Taylor
+   passes, transpose traffic, small file calls, transfers, coordinate ordering and
+   persistence. Inventory complete reads/writes, device round trips and live
+   buffers per operation; identify redundant passes, padding and rereads. Compare
+   blocked/fused schedules and justified algorithmic alternatives before freezing
+   the tile interface. Also identify public code-only computation that could be
+   cached or delegated to preprocessing (for example reusable prefix transforms
+   or plans); compare saved client work against extra artifact bytes, cold
+   download/setup and storage before selecting it. No database or secret work
+   is delegated by this option. Use representative measurements only where existing
+   evidence is missing. Produce a ranked bottleneck list and an s17/s18 critical-
+   path projection with unknowns, rather than a sum of overlapping kernel clocks.
+   Report cold setup separately from warm repeated encoding; include uploads.
 1. **Bounded I/O contracts and dry-run admission.** Add a streamed message reader,
    verified artifact reader with explicit offsets, bounded chunk sink and one
    resource plan. Reuse existing code specification, checksum, representation and
@@ -4228,7 +4251,9 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    metadata, in-flight work and transfer counts), overflow/extent checks and
    malformed/truncated input checks. A dry run neither opens CUDA nor allocates
    size-N arrays. Backend selection must be explicit and unavailable CUDA fails
-   clearly; no silent runtime fallback.
+   clearly; no silent runtime fallback. Include per-phase operation/pass/byte
+   counts and a cost model; parameterize the measured batch/fusion choices rather
+   than hard-coding the old slow schedule behind a new resource API.
 2. **CPU/CUDA tile executors and the shared file-backed schedule.** Generalize
    current file I/O/transform responsibilities to the validated wide arithmetic,
    retaining one schedule and width-aware storage kernels. Read message/P in tiles,
@@ -4243,13 +4268,24 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    Preserve arithmetic/dependency checks;
    measure I/O sizes/calls and compute separately. Additional CPU threads share
    the configured buffer budget rather than each allocating its own full tile pool.
+   **Runtime gate:** measure representative complete batches under the same
+   memory cap; compare CPU and CUDA including staging, transfers and synchronization.
+   Reuse loaded tiles across dependent local operations before writing them back
+   when dependencies allow. Reject a slower candidate for that workload; explicit
+   backend selection remains, with no silent fallback. Add bounded overlap only
+   when complete batch latency improves. An integrated driver must demonstrate
+   reduced dominant I/O/call/pass costs relative to the old schedule and report
+   the resulting end-to-end projection before a costly full-size run.
 3. **Canonical packed output without a full RAM word.** Mathematical coordinate
    mapping still scatters values even though secret permutation is deferred.
    Prototype64-bit tagged records and external radix ordering using the same two
    work files after transforms die. Then check consecutive canonical positions,
    pack exactly s bits/value and emit chunks. The record method adds modeled
    s18 traffic of6.64 TiB; it also doubles s16 workspace from32 to64 GiB. Compare
-   blocked alternatives if this stage dominates. It does not silently add a third
+   blocked alternatives early using a representative output workload. **Runtime
+   gate:** compare complete ordering+packing+sink time and byte counts, not only
+   sorter throughput; the five-pass tagged route is a baseline candidate, not a
+   locked algorithm. Select the lower complete cost within budget. It does not silently add a third
    work file, retain the whole output or change canonical order.
 4. **Transport, progress and recovery.** Start with file input/output for complete
    validation, then HTTP artifact download to verified local cache and a resumable
@@ -4264,11 +4300,18 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    it is not included in the default reserve. Do not reread a TiB after every
    successful pass or promise arbitrary interrupted-tile restart. Emit
    timestamped phase/pass/tile counters every30–60seconds and retain CPU profiles.
+   **Runtime gate:** measure cold download/cache validation and warm reuse,
+   output backpressure, retries and checkpoint writes. Hash while bytes already
+   pass through buffers where possible; preserve every required integrity check.
+   Bound queues and overlap delivery only if it reduces the complete critical
+   path. Do not trade shorter kernel time for unreported setup or persistence.
 5. **One combined bounded correctness/recovery validation.** Compare complete
    small genuine outputs with independent references and existing resident paths;
    compare CPU/CUDA results on identical inputs and byte-for-byte canonical/packed
    output. Use existing reduced-domain wide-field fixtures for36-bit arithmetic, not as
-   claims of a small full s18 code. Exercise zero/nonzero input, bit packing,
+   claims of a small full s18 code. Correctness comparisons accompany each
+   scheduling/kernel change, rather than waiting until final integration.
+   Exercise zero/nonzero input, bit packing,
    coordinate coverage, detached output ownership, short reads/writes, bounded
    backpressure and phase restart. Check ordinary builds remain CUDA-free. Reuse
    these checks rather than creating a separate job for every component.
@@ -4283,7 +4326,12 @@ its earlier RSS/traffic results do not meet this new acceptance target.
    measurements to budget s17 and s18; do not require redundant calibration runs
    when existing evidence covers the next shape. Present the measured/projected
    runtime and memory/time trade-offs before a costly full-size run, with generous
-   deadlines and phase recovery. Seek specific experiment admission before jobs.
+   deadlines and phase recovery. **Scaling gate:** larger admission requires
+   measured representative phase costs, pass/traffic extrapolation, memory/cache
+   headroom, cold/warm complete runtime ranges and a stated acceptable latency
+   decision. If the projection is still unsuitable, return to the dominant
+   algorithm/I/O bottleneck; do not launch merely to demonstrate low RAM. Seek
+   specific experiment admission before jobs.
 
 ### Feasibility gate and runtime expectations
 
@@ -4306,33 +4354,63 @@ not implement deferred cryptographic permutation/masking or establish TRL5.
 
 ### Next concrete work packages (SCALING-206)
 
-These are the next implementation changes, in dependency order. They specify
-reviewable deliverables; none of the proposed APIs or GPU limits is already
-implemented/admitted by this plan.
+Revised by SCALING-207: runtime is a completion gate throughout. The stable
+section link is retained. These are reviewable deliverables, not implemented
+APIs, measured client results or admitted GPU budgets.
 
-| Work | Deliverable and code location | Completion gate |
+| Work | Deliverable | Correctness/resource and runtime completion gate |
 |---|---|---|
-| STREAM-001: resource plan | Add allocation-free streaming options/plan in `encoding/liftrs-shared/`, reusing `ScalingCodeHeader` and `ScalingCodeLimits`. Include backend, total host pool, workers, tile bytes, device cap, source/work extents and output size. | s16/s17/s18 plans reject overflow/insufficient caps before allocating. CPU needs no CUDA initialization. CPU/CUDA size and lifetime ledgers are documented. |
-| STREAM-002: bounded execution seam | Reuse `encoding/liftrs-cpp/disk_matrix.hpp` / `file_io.hpp` storage logic and existing CPU/wide arithmetic; adapt `encoding/liftrs-cuda/backed.hpp` and wide kernels in `rank_storage.cuh` through a tile-only CUDA adapter. | A complete local vector/batch operation accepts bounded buffers, matrix origin, field width and direction; CPU/CUDA produce identical results for small and wide fixtures. No full host arena or hidden full-device domain. |
-| STREAM-003: one SSD encoding driver | Compose prefix forward/forward/product/inverse, prefix promotion and full forward/spectrum-product/inverse using the existing mathematical schedule. Backend changes local execution only. | Streamed input/constants; no K/N-sized host arrays. Two work files, phase counters, CPU profiles and logical disk/device traffic recorded. |
-| STREAM-004: canonical packed sink | Implement tagged coordinate ordering with the two dead transform files, then bounded bit packing and sink writes. Keep CPU implementation shared initially. | Canonical hashes match existing references; exact s-bit packing, coordinate coverage and bounded backpressure; storage/traffic match inventory. |
-| STREAM-005: delivery/recovery | Verified artifact-cache download, chunk sink/retry metadata and honest phase recovery boundaries. | Local file and simulated slow/failing sink tests pass. No premature final-publication marker. No full-size checkpoint is added without an explicit storage/time choice. |
-| STREAM-006: matched client measurement | One combined bounded CPU/CUDA suite, then a constrained full lower-size client run, using measured budgets and retained caches. | Complete-workflow RAM/cache, SSD, transfers, output hashes and runtime reported; update s17/s18 projections before full admission. |
+| **STREAM-000: bottleneck and schedule audit — first** | Reconcile existing profiles/counters with `disk_matrix.hpp`, `disk_online.hpp`, backed CUDA and wide kernels. Inventory file passes, calls, reuse windows, transfer volume, canonical ordering and checkpoint costs. Rank candidate layouts/fusion/algorithm improvements. | Distinguish measured/estimated/unknown costs; identify which bottleneck each change removes and project its impact on total encoding. No full-size port or fixed old schedule before this review. |
+| STREAM-001: resource and cost plan | Allocation-free options/plan in `encoding/liftrs-shared/`, reusing code headers/limits. Include backend, host/device pools, worker/batch choices, source/work extents and phase/pass/byte counts. | Reject overflow/insufficient caps; CPU requires no CUDA initialization. Candidate schedules expose live-buffer and traffic differences; no hidden memory/time exchange. |
+| STREAM-002: bounded CPU/CUDA operations | Reuse CPU disk/wide arithmetic and backed CUDA/wide kernels through a narrow tile contract carrying valid lengths and global origins. | Matching small/wide results; measure complete CPU/CUDA batch latency including copies/synchronization and SSD feed where relevant. Tune batching/reuse before integrating; kernel-only improvement does not pass. |
+| STREAM-003: optimized shared SSD driver | Compose the selected verified encoding operations over two work files, streaming input/constants. Reduce repeated Taylor/transpose traffic, small calls, padding and unnecessary passes where dependencies permit. | No full host arrays. Compare complete representative phases against the old schedule using identical memory/cache conditions; document reduced dominant costs and updated full-size runtime, including any regression. |
+| STREAM-004: canonical packed sink | Compare tagged ordering with a blocked alternative when justified by the cost map; reuse dead transform files and emit bounded chunks. Prototype output early rather than after all transforms are integrated. | Exact coordinate coverage/canonical hashes/s-bit packing; compare ordering+packing+sink latency and I/O. Revise total runtime and storage before selecting a route. |
+| STREAM-005: delivery/recovery | Artifact cache, chunk sink/retry metadata and honest phase recovery boundaries. | Failure/backpressure tests pass; measure cold/warm setup, hashing, checkpoint and upload latency. No premature publication or unreported full-size copy. |
+| STREAM-006: end-to-end scaling decision | One combined bounded CPU/CUDA suite and constrained lower-size client run, reusing caches/hashes. Performance measurements run throughout earlier packages, not only here. | Complete runtime and physical/logical I/O, host/cache/device peaks and transfers reconcile. Present a credible s17/s18 range and acceptable-latency decision before large admission; otherwise iterate on the bottleneck. |
 
-**Immediate next change: STREAM-001.** Define the resource/operation contract and
-small allocation-free checks before changing numerical execution. Its operation
-record must specify file/input/output extents, local vector origin and valid
-length, width, host scratch, device scratch and completion/error ownership.
-Prefer existing structs/functions plus a narrow backend call over a new general
-storage/executor framework. Public API comments and a local-file usage example
-must accompany the first implemented API.
+**Immediate next work: STREAM-000 together with the STREAM-001 inventory.** Start
+by reading saved profiles and tracing the largest repeated file/transfer passes.
+Produce a short ranked change list with baseline cost, proposed reduction, added
+memory/storage and uncertainties. Compare architectural changes before polishing
+individual arithmetic kernels. Use an admitted bounded measurement only to fill
+an actual evidence gap; do not add a calibration job when retained evidence suffices.
 
-**Then STREAM-002 for CPU and CUDA together.** First prove the same bounded
-operation works for both and measure synchronous transfer/compute costs. Resolve
-layout/origin and36-bit field handling before wiring the full SSD driver; never
-run a full-scale encode to diagnose a tile-interface mismatch. Keep worker pools,
-streams and queued transfers bounded by the resource plan. Later overlap or a
-larger batch is a measured tuning choice, not a second encoding algorithm.
+The first implementation slice then comprises the allocation-free resource/cost
+plan and one complete CPU/CUDA batch with checked file/input/output extents,
+vector origin, width and scratch/error ownership. Prefer existing structs and a
+narrow backend call to a general storage/executor framework. Public API comments
+and a local-file usage example accompany the first implemented API. Both output
+correctness and transfer-inclusive batch cost are required before driver integration.
+
+### Optimization decision record and scaling gate (SCALING-207)
+
+For each candidate, record baseline and changed measurements at matched code,
+message, memory/worker/device budgets and cache conditions. State cold setup,
+encoding phases, disk reads/writes/call sizes, GPU copies/synchronization,
+ordering/packing, checks, recovery and delivery separately, plus whole-job time.
+Use observed critical-path overlap rather than adding nested/overlapping timers.
+Account for slower CPU hardware and thermal/storage variability when projecting
+a laptop result from HPC; an H200 allocation cap is not a consumer-GPU benchmark.
+
+Prioritize: (1) fewer repeated file/transfer passes and better bounded data reuse,
+(2) larger useful batched I/O and local operation fusion, (3) backend/kernel
+parallelism and measured bounded overlap, (4) lower-cost canonical output and
+amortized setup. Reorder this list when profiles identify a different dominant
+cost. Consider truncated/pruned work or other encoding algorithms only with a
+mathematical justification and independent output checks. Do not suppress
+validation, profiling or integrity work to manufacture a speedup.
+
+A proposed improvement must lower complete latency beyond observed variability
+or disclose why a memory constraint requires the slower choice. Show its RAM,
+VRAM, SSD capacity/traffic, transfer and setup consequences before adoption.
+Resident defaults remain faster choices where they fit; slower streaming modes
+stay explicit. Storage figures and the two-file layout remain a reference design,
+not a prohibition on a better measured plan; revise the maintained model if changed.
+
+No numerical latency threshold or speculative speedup factor is asserted yet.
+The next cost review must present alternatives supported by available measurements
+and remaining uncertainty for an acceptable-runtime decision. The old ~15-day
+projection is **not accepted as practical**; it does not justify a full-size run.
 
 No Metal implementation, secret permutation/masking, GPU auto-selection, full
 s18 run or multi-node client work is part of these immediate changes. Ordinary

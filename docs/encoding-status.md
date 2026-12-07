@@ -55,6 +55,14 @@ host pool; driver/context device use is additional and unmeasured. This is not a
 GPU experiment admission or minimum physical VRAM claim. On unified-memory GPUs,
 device buffers share the host physical budget. GPU transfer cost/speedup is unknown.
 [Immediate work packages](encoding-scaling.md#next-concrete-work-packages-scaling-206).
+**Runtime optimization is a gate at every stage**, starting with existing
+profiles and a pass/traffic cost map. Measure complete CPU/CUDA operations,
+reduce dominant SSD/transfer costs, and compare output-ordering routes before
+selecting the integrated schedule. The old ~15-day projection is a warning
+baseline, not an accepted client target. Larger runs require a credible complete
+runtime range and an acceptable-latency decision, not just bounded RAM.
+[Optimization and scaling gate](encoding-scaling.md#optimization-decision-record-and-scaling-gate-scaling-207).
+
 
 | s | New streaming mode | Modeled local storage reserve | Cold download + packed upload | Runtime status |
 |---|---|---|---|---|

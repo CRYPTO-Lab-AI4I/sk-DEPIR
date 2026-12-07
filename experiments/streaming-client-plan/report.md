@@ -1,6 +1,6 @@
 # Low-memory streaming-client resource model
 
-SCALING-205; revised SCALING-206, 2026-12-07. **Design projections, not a runnable streaming encoder.**
+SCALING-205; revised SCALING-206/207, 2026-12-07. **Design projections, not a runnable streaming encoder.**
 [Model and self-checks](model.py), [generated estimates](estimates.json),
 [implementation plan](../../docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
 [maintained status](../../docs/encoding-status.md#low-memory-streaming-client-target).
@@ -131,7 +131,7 @@ is not required by the client: only its572.723 GiB encoding artifact is assumed.
 
 The existing mathematical encoder scatters coefficients into canonical grid
 positions. Simply replacing its output pointer with an append-only sink would
-produce the wrong order. The proposed bounded-memory solution is:
+produce the wrong order. The reference bounded-memory candidate, subject to runtime comparison, is:
 
 1. Once the final inverse transform completes, read its coefficient file in
    tiles, compute each canonical coordinate with the existing primitive-generator
@@ -145,9 +145,11 @@ produce the wrong order. The proposed bounded-memory solution is:
    pack exactly s bits/value, and feed bounded chunks to the output sink.
 
 This adds local traffic: about0.34 TiB at s16,1.66 TiB at s17 and6.64 TiB at s18,
-including optional packed staging writes. It is not secret permutation. An
-alternative blocked scatter is worth selecting only if measured to reduce total
-latency/traffic without increasing memory or storage beyond the admitted budget.
+including optional packed staging writes. It is not secret permutation. A
+blocked alternative must be compared early if the cost map identifies a material
+opportunity; do not lock in the five-pass route before that review. Select by
+complete ordering/packing/sink time within admitted memory/storage, and disclose
+any changed footprint or traffic.
 The formulas are a proposed record-pass inventory, not a measured sorter.
 
 ## Runtime and I/O: avoid an unjustified laptop ETA
@@ -186,13 +188,42 @@ the cost is acceptable. Smaller-code application partitioning is a separate
 possible design decision, not a silent substitute for the requested s18 encoder.
 
 
-## Immediate implementation handoff (SCALING-206)
+## Immediate implementation handoff (SCALING-206/207)
 
-[Concrete work packages](../../docs/encoding-scaling.md#next-concrete-work-packages-scaling-206):
-first allocation-free backend/resource planning (STREAM-001), then one bounded
-CPU/CUDA operation contract with narrow/wide fixtures (STREAM-002). Only after
-that comparison should the shared SSD encoder be integrated (STREAM-003), then
-canonical packing/sink, transport/recovery and matched memory-constrained runs.
-This changes the original CPU-only-first priority without claiming the CUDA tile
-client already exists. Disk/network size projections are unchanged; CPU timing
-extrapolations must not be presented as GPU estimates. No experiments submitted.
+[Concrete work packages](../../docs/encoding-scaling.md#next-concrete-work-packages-scaling-206)
+now start with **STREAM-000: bottleneck and schedule audit**, alongside the
+STREAM-001 resource/cost inventory. Reuse existing profiles before requesting
+new measurements. Rank repeated Taylor/transpose passes, tiny file calls,
+GPU round trips, zero/padded work and output ordering by complete runtime impact.
+Compare alternative layouts/fusion/justified algorithms before fixing the driver.
+Consider caching/delegating reusable public-code work to preprocessing, while
+accounting for any additional artifact bytes, cold downloads and storage; never
+delegate database/secret-dependent computation through that optimization.
+
+STREAM-002 requires matched CPU/CUDA correctness and complete batch costs,
+including transfers and synchronization. STREAM-003 must improve dominant I/O
+costs before large integration runs; STREAM-004 compares complete canonical
+ordering/packing/sink costs early. STREAM-005 accounts for setup, integrity,
+checkpoint and upload overhead. STREAM-006 is the final scaling decision, not
+the first performance evaluation.
+
+For every candidate record measured/estimated/unknown host/device memory,
+storage capacity/traffic, transfer volume, cold/warm setup and complete latency
+at matched inputs and budgets. Preserve all required checks; account for overlap
+without summing nested timers. A slower mode must be justified by the memory
+constraint and remain explicit when faster paths fit.
+
+**A correct low-RAM encoder with an unsuitable runtime is not acceptance.**
+The ~15-day old-schedule CPU extrapolation is not an accepted target. Before a
+costly s18 run, provide measured representative phase costs, revised traffic and
+a credible end-to-end range for an acceptable-runtime decision. No arbitrary
+speedup factor or laptop ETA is promised by this revision. Unknown hardware
+throughput and the current data-movement schedule are reasons for targeted
+measurement and optimization, not immediate full-scale benchmarking.
+
+Disk/network size projections remain the reference design, not proof that the
+layout is optimal. Revise this model and maintained tables if the selected
+algorithm/layout changes their requirements. No numerical implementation or
+experiment was performed during this planning revision; CPU timing extrapolations
+must not be presented as GPU estimates. Metal and secret permutation/masking
+remain deferred; no resource budget is increased.

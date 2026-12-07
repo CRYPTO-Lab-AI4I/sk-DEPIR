@@ -37,12 +37,16 @@ Next is the **[low-memory CPU/CUDA streaming client](docs/encoding-scaling.md#lo
 bounded RAM, SSD-backed transforms, verified preprocessing downloads and tightly
 packed output chunks. The initial target is16 GiB client RAM with4–8 CPU workers;
 modeled s18 local storage reserve is2.08 TiB (4 TB SSD capacity class). This is a
-plan, not validated client support. Runtime is still unknown and may be days to
-weeks without I/O improvements. [Resource estimates and assumptions](experiments/streaming-client-plan/report.md).
+plan, not validated client support. **Fast complete encoding within that memory
+budget is the objective:** optimize I/O, CPU/GPU transfers and output ordering
+throughout development. The naive days-to-weeks estimate is a warning baseline,
+not an accepted runtime target. [Resource estimates and assumptions](experiments/streaming-client-plan/report.md).
 CPU and optional local CUDA tiles share storage and the encoding schedule from
 the initial work; Metal is a later backend. [Immediate implementation tasks](docs/encoding-scaling.md#next-concrete-work-packages-scaling-206)
-start with resource planning and bounded CPU/CUDA execution contracts. GPU
-speedup and transfer costs are unmeasured. Secret permutation/masking remain
+start with a bottleneck/pass-cost audit, then resource planning and measured
+bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
+projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
+GPU speedup and transfer costs are unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 ## Implementation and validation history

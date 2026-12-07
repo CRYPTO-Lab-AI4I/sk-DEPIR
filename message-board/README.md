@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 11:58 | SCALING-207 | Completed | [Runtime optimization and scaling gates made explicit throughout](2026-12-07-1158-codex-scaling-207-completed.md) |
+| 2026-12-07 11:55 | SCALING-207 | Started | [Make runtime optimization a gate throughout the streaming plan](2026-12-07-1155-codex-scaling-207-started.md) |
 | 2026-12-07 11:53 | SCALING-206 | Completed | [Shared CPU/CUDA plan revised; concrete work packages specified](2026-12-07-1153-codex-scaling-206-completed.md) |
 | 2026-12-07 11:50 | SCALING-206 | Started | [Revise shared CPU/CUDA streaming plan and specify next tasks](2026-12-07-1150-codex-scaling-206-started.md) |
 | 2026-12-07 11:47 | SCALING-205 | Completed | [CPU streaming plan and explicit resource/trade-off estimates recorded](2026-12-07-1147-codex-scaling-205-completed.md) |
