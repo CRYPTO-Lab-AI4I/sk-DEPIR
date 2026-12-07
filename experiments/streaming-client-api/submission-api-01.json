@@ -1,0 +1,16 @@
+{
+  "job_id": "91327",
+  "name": "api-01",
+  "recorded_utc": "2026-12-07T19:09:50.604028+00:00",
+  "revision": "87b83814f2a31a4bc2ed781c26bb23fa2b180dd6",
+  "command": "sbatch --parsable --output=experiments/streaming-client-api/slurm-%j.log experiments/streaming-client-api/run.sbatch api-01 --revision 87b83814",
+  "results": "experiments/streaming-client-api/runs/api-01",
+  "log": "experiments/streaming-client-api/slurm-91327.log",
+  "cache": ".cache/liftrs/streaming-client-api/api-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB/16-core validation approval; no increase",
+  "scope": "Public API genuine s6 CPU/CUDA fresh managed encoding and retained workspace/reuse, independent scalar coordinate/packed oracle, reported metadata/device ownership and full source/commit/raw hashes. Separate CGO_ENABLED=0 binary recovers both outputs without backend construction. Not numerical restart/CLI/remote/full s18 or laptop/SSD baseline.",
+  "buffers": "Small explicit8 MiB host metadata reserve/64 MiB GPU reserve; actual capacities checked, both backend instances admitted. Managed1 MiB host checksum/metadata and384 KiB metadata ceiling included. Under256 KiB actual retained data/metadata plus plugin/two test binaries. Two profiles retained; ordinary recovery profile may be sparse. Runtime/heap/OS cache/context extra.",
+  "source_preflight_inputs": 1104,
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

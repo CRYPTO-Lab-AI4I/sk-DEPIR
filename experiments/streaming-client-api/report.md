@@ -99,3 +99,16 @@ update primary reference; add the public CLI and scale complete runs using retai
 verified fixtures. Keep remaining runtime optimization tied to whole invocation.
 Present numerical checkpoint memory/I/O/runtime trade-offs before adoption; remote
 adapters and full-size s16–18 client validation remain unfinished.
+
+
+## Submission91327
+
+[Immutable receipt](submission-api-01.json) pins87b83814;1104 committed inputs
+passed source preflight. Fresh results `runs/api-01/`, [Slurm log](slurm-91327.log),
+raw files `.cache/liftrs/streaming-client-api/api-01/data/` outside Git.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset.
+Ordinary/combined-tag streaming/public CPU/recovery/native ownership tests,
+ordinary/combined vet/controller/resource/syntax checks passed before submission.
+Actual public CPU/CUDA and separate ordinary-binary integration timings/results
+pending. Source and receipt are separate commits; register ignored notifier and
+yield without polling. Submission is not success or full-size client acceptance.

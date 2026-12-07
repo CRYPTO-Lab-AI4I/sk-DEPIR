@@ -2165,3 +2165,7 @@ or principal workfile/transform count. Workfiles are retained, not numerical
 checkpoints. Public command-line/remote adapters and full-size client validation
 remain unfinished; CPU arithmetic s2–20 and CUDA constructor s≤18 do not establish
 full low-memory s16–18 performance. Existing resident defaults remain unchanged.
+
+Public CPU/CUDA client and ordinary-binary recovery integration **91327 submitted**,
+source87b83814; [receipt](../experiments/streaming-client-api/submission-api-01.json).
+Existing limits unchanged, results pending, no polling or default change.

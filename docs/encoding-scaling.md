@@ -5045,3 +5045,7 @@ After evidence review, add public CLI and scale complete runs using existing
 verified artifacts. Numerical checkpoint trade-offs still need explicit choice;
 remote adapters and full-size s16–18 measurements follow within admission. Existing
 resident defaults and protocol/permutation/masking/TRL limitations unchanged.
+
+Public CPU/CUDA client and ordinary-binary recovery integration **91327 submitted**,
+source87b83814; [receipt](../experiments/streaming-client-api/submission-api-01.json).
+Existing limits unchanged, results pending, no polling or default change.
