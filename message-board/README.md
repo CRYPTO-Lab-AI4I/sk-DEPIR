@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-07 14:33 | STREAM-011 | Handoff | [91041 verified-code coefficient integration submitted](2026-12-07-1433-codex-stream-011-handoff.md) |
 | 2026-12-07 14:32 | STREAM-011 | Prepared | [90923 verified; genuine-code coefficient pipeline ready](2026-12-07-1432-codex-stream-011-prepared.md) |
 | 2026-12-07 14:24 | STREAM-011 | Started | [Verify90923 and compose verified-file coefficients](2026-12-07-1424-codex-stream-011-started.md) |
 | 2026-12-07 14:21 | STREAM-010 | Handoff | [90923 two-file prefix-product integration submitted](2026-12-07-1421-codex-stream-010-handoff.md) |

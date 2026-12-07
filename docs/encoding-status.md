@@ -203,6 +203,8 @@ bounded trusted-digest/range verification and immutable read-only P/spectrum
 sections feed prefix/full composition. Genuine small CPU coefficient checks match
 direct scalar P*M truncation/G*H. Scheduled CPU/hybrid full small-code coefficient
 validation remains pending; genuine wide whole-artifact pipeline unvalidated.
+[91041 submitted](../experiments/streaming-verified-coefficients/submission-coefficients-01.json), sourcecf4b33f,
+HPC1H200/512 MiB aggregate-owned/4 cores/16 GiB requested RAM, existing limits.
 Streamed inputs currently use uint32 base slots. The local verified reader and
 coefficient composition are implemented with small CPU checks; device validation
 is pending. Packed input/remote cache and canonical tightly packed sink remain unfinished. Full streaming-mode table cells stay unrun.

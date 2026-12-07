@@ -1,7 +1,7 @@
 # Verified-file cyclic coefficients
 
-STREAM-011. **Prepared; independent small CPU checks pass, scheduled CPU/CUDA
-integration unmeasured.** A receipt will pin the producing revision. This stage
+STREAM-011. **Submitted91041; independent small CPU checks pass, scheduled CPU/CUDA
+integration unmeasured.** [Receipt](submission-coefficients-01.json) pins sourcecf4b33f. This stage
 produces polynomial coefficients, not a canonical/tightly packed encoded database.
 
 ## Implementation and source trust
@@ -136,3 +136,14 @@ packed sink, checked against established codeword references. Then reduce domina
 window/transpose/GPU traffic and measure the complete client cost before larger
 admission. Packed input/remote cache and resumable upload remain separate work.
 Full low-memory s18 encoding and a credible whole-client ETA remain unvalidated.
+
+## Submission91041
+
+[Immutable receipt](submission-coefficients-01.json), sourcecf4b33f, fresh
+`runs/coefficients-01/`, [Slurm log](slurm-91041.log). Same one-H200/512 MiB aggregate
+owned/4-core16 GiB-host/30-minute validation subset. Exact committed-source
+preflight passed1046 inputs. Independent genuine CPU coefficient/convolution,
+source mutation/alias/range/digest/cap checks and legacy file regressions,
+optional-tag compilation, ordinary tests, combined vet/controller/syntax checks
+passed before submission. Source and receipt are separate commits; no agent
+monitoring. Submission is not success.

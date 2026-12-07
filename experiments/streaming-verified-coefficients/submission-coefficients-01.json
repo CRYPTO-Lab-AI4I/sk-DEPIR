@@ -1,0 +1,15 @@
+{
+  "job_id": "91041",
+  "name": "coefficients-01",
+  "recorded_utc": "2026-12-07T14:33:19.952781+00:00",
+  "revision": "cf4b33f816d2e3d77f2731aea051273dc4890737",
+  "command": "sbatch --parsable --output=experiments/streaming-verified-coefficients/slurm-%j.log experiments/streaming-verified-coefficients/run.sbatch coefficients-01 --revision cf4b33f",
+  "results": "experiments/streaming-verified-coefficients/runs/coefficients-01",
+  "log": "experiments/streaming-verified-coefficients/slurm-91041.log",
+  "cache": ".cache/liftrs/streaming-verified-coefficients/coefficients-01",
+  "resources": "HPC one H200/512 MiB aggregate owned-device cap/4 CPU cores(4 native workers)/16 GiB requested RAM/12 GiB process RSS/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Subset of existing one-H200/512-MiB/16-core validation approval, unchanged host/storage/deadline limits; no resource increase",
+  "scope": "Genuine s4/s6 t4 preprocessing, bounded trusted-digest code-file verification/read-only P and spectrum, full prefix/full coefficient composition. CPU and explicit hybrid versus direct scalar convolution. Coefficients only, not canonical packed output or full s18 encoding.",
+  "buffers": "Storage <=8 KiB plus verifier/backend/runtime costs; test-only genuine small oracle arrays guarded. Two private work files, no third workspace; tiny raw code/G/message/oracle/work/scratch fixtures retained.",
+  "monitoring": "Existing ignored receipt-bound completion notifier only; no agent polling"
+}

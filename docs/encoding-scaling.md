@@ -4763,3 +4763,10 @@ Then canonical mapping/parity and s-bit packed sink; do not call coefficient Y a
 canonical encoded database. Wide s17/s18 whole-code verification/complete coefficient
 runtime, packed input/remote artifact transport/upload remain unmeasured. Full
 streaming table rows remain unrun; TRL/security/permutation scope unchanged.
+
+
+Verified-file coefficient integration **91041 submitted**, sourcecf4b33f;
+[receipt](../experiments/streaming-verified-coefficients/submission-coefficients-01.json).
+Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/30-minute validation
+subset. Genuine s4/s6 t4, CPU/explicit hybrid, independent scalar coefficients;
+results pending, no monitoring or canonical packed/full-s18 encoding claim.
