@@ -211,3 +211,10 @@ native logging is enabled if unset, with GPU Taylor diagnostics bounded. JSON re
 alone goes to stdout. Errors retain partial work/profile; process signals may leave
 an incomplete profile. There is no in-process cancellation/numerical restart yet.
 [CLI reproduction and retained s8 reference](../experiments/streaming-client-cli/report.md).
+
+
+The [complete retained s8 CLI validation](../experiments/streaming-client-cli/report.md#verified-result91430)
+passed for CPU/CUDA and ordinary-build recovery. The [next s10 experiment](../experiments/streaming-client-s10/report.md)
+measures a larger complete case and10-bit packing; it is not full-size client
+validation. See the [scaling reference](encoding-status.md#command-line-client-and-retained-s8-validation)
+for timings, memory measures and hardware. Resident encoding defaults are unchanged.

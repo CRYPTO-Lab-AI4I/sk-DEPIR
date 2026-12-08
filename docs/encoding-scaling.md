@@ -5087,6 +5087,32 @@ larger fixture and profile complete invocation/runtime bottlenecks before resour
 increase. Remote adapters, optional numerical checkpoint trade-offs and full-size
 s16–18 streaming remain unfinished; protocol/permutation/masking/TRL goals unchanged.
 
-Retained genuine s8 CLI CPU/CUDA comparison **91430 submitted**, sourceddbaf387;
-[receipt](../experiments/streaming-client-cli/submission-cli-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Retained genuine s8 CLI comparison **91430 passed**, sourceddbaf387;
+[verified report](../experiments/streaming-client-cli/report.md#verified-result91430).
+CPU/CUDA initial CLI1.43119/2.62281 seconds, encoding1.39265/1.42559 seconds;
+CUDA setup1.16317 seconds. Ordinary command recovers both in0.01540/0.02006 seconds.
+Sampled process-group RSS28.805/154.430 MiB;2631662 raw bytes retained. All1112
+source/oracle/payload/binding/profile/guard checks pass. Small profiled warm NFS;
+transpose1.276/1.279 seconds dominates. No default or full-size feasibility change.
+
+### STREAM-011 larger complete client and invocation/I/O costs
+
+[Retained s10 experiment](../experiments/streaming-client-s10/report.md) reuses the
+verified published s10,t5,N1048576,K146641 preprocessing, no discovery rerun.
+Keep one shared fixture/runner/CLI/API/encoding implementation. Manifest explicitly
+names shape/digests and historical support-slot width, with independently checked
+source provenance. Independent Go reference and bit-address oracle test10-bit
+input/output across byte boundaries (input183302 bytes, output1310720 bytes).
+Run native CPU and CPU/CUDA fresh then ordinary command recovery; profiles and
+completed phase results retained. Increase explicit tiles64 KiB→1 MiB, transpose
+edge128→512, fused levels6→8, within the existing32 MiB principal/8 MiB metadata
+host plan and512 MiB/64 MiB-reserve GPU budget. This uses more bounded RAM to reduce
+calls; exact aggregate plan is saved before execution. Workfiles16 MiB per backend,
+raw retention under64 MiB plus binaries/plugin, below2 GiB allocation ceiling.
+No claim that changed workload/tiling isolates s-scaling or that GPU must win.
+HPC1H200/4cores16 GiB requested RAM/12 GiB RSS guard/4 GiB scratch/30-minute cutoff,
+unchanged admission. Target controller2–8 minutes excluding queue (projection;
+120-second independent reference and300-second-per-command bounds). Use measured
+phase/call/traffic and setup to choose the next runtime improvement or scale step;
+do not add unrelated validation. Numerical restart/remote adapters/full s16–18
+streaming remain unfinished, resident defaults unchanged.

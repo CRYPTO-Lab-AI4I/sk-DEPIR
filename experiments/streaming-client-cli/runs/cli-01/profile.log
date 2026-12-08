@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: 0c876481e27b62834c41a8d14a71d390d0018710
+Type: cpu
+Time: 2026-12-07 20:33:42 CET
+Duration: 2.62s, Total samples = 300ms (11.46%)
+Showing nodes accounting for 300ms, 100% of 300ms total
+Showing top 25 nodes out of 75
+      flat  flat%   sum%        cum   cum%
+     240ms 80.00% 80.00%      240ms 80.00%  runtime.cgocall
+      30ms 10.00% 90.00%       30ms 10.00%  internal/runtime/syscall/linux.Syscall6
+      10ms  3.33% 93.33%       20ms  6.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint32]
+      10ms  3.33% 96.67%       10ms  3.33%  runtime.asyncPreempt
+      10ms  3.33%   100%       10ms  3.33%  runtime.futex
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks32
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks.func1 (inline)
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_taylor
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).ApplyParallel32
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).Taylor32
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).apply
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).apply.func1 (inline)
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).taylor
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).taylor.func1 (inline)
+         0     0%   100%      210ms 70.00%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.NewPreparation
+         0     0%   100%      210ms 70.00%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.NewVectorPreparation
+         0     0%   100%      210ms 70.00%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_open
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_taylor_stage
+         0     0%   100%       10ms  3.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_vector_stage_parallel
+         0     0%   100%       70ms 23.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*streamingCodeFile).useSections
+         0     0%   100%      290ms 96.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.EncodeStreamingClient
+         0     0%   100%       70ms 23.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.applyFileFFTRegions[go.shape.uint32]
+         0     0%   100%       20ms  6.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.applyFileFFTRegions[go.shape.uint32].func2
+         0     0%   100%       20ms  6.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.applyFileFFTRegions[go.shape.uint32].func2.3

@@ -92,8 +92,11 @@ source/options/revision-bound CPU/hybrid output and verified reuse without encod
 The [experimental public Go client API](docs/streaming-client.md) now plans and owns
 the local execution/workfiles. [Public CPU/CUDA and separate ordinary-binary recovery91327 passed](experiments/streaming-client-api/report.md#verified-result91327).
 The [pir-encode command](docs/streaming-client.md#command-line-wrapper) adds explicit
-JSON configuration, header-only dry run and retained profiles; the next CLI validation
-reuses genuine s8 preprocessing with an independent Go reference. Unfinished
+JSON configuration, header-only dry run and retained profiles.
+[Complete s8 CLI validation91430 passed](experiments/streaming-client-cli/report.md#verified-result91430)
+CPU/CUDA encoding and ordinary-build recovery against an independent Go reference.
+The [next complete s10 measurement](experiments/streaming-client-s10/report.md) reuses
+retained preprocessing and tests10-bit packing with wider bounded tiles. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

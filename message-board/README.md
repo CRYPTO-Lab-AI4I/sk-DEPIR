@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 08:19 | STREAM-020 | Prepared | [91430 verified; shared retained-s10 CLI runner ready](2026-12-08-0819-codex-stream-020-prepared.md) |
+| 2026-12-07 19:36 | STREAM-020 | Started | [Verify91430 and scale retained complete CLI case to s10](2026-12-07-1936-codex-stream-020-started.md) |
 | 2026-12-07 19:33 | STREAM-019 | Handoff | [91430 CLI and retained genuine s8 encoding submitted](2026-12-07-1933-codex-stream-019-handoff.md) |
 | 2026-12-07 19:31 | STREAM-019 | Prepared | [91327 verified; CLI and retained s8 comparison ready](2026-12-07-1931-codex-stream-019-prepared.md) |
 | 2026-12-07 19:18 | STREAM-019 | Started | [Verify91327 and add CLI with retained s8 scaling fixture](2026-12-07-1918-codex-stream-019-started.md) |

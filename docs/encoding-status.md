@@ -2184,15 +2184,28 @@ s16–18 streaming remains unrun; existing resident defaults unchanged.
 creates no profiles/output/backend and does not verify payload SHA. Normal runs
 retain CPU profiles, bounded stderr progress and JSON stdout; no automatic cleanup
 or unfinished numerical restart. Command tests/ordinary/native builds pass,
-scheduled CPU/CUDA CLI validation pending.
+CPU/CUDA CLI validation and ordinary recovery **passed91430**.
 
-Next reuses checksum-verified genuine s8,t5,N65536,K7381 code/support from retained
+Validation reused checksum-verified genuine s8,t5,N65536,K7381 code/support from retained
 preprocessing, read-only; no preprocessing rerun. Independent Go orbit/prefix/
 array-FFT/canonical/bit oracle, CPU/CUDA fresh and ordinary CLI recovery.64 KiB tiles,
 6 fused levels/128 transpose edge and explicit bucket mode differ from earlier s6
 conditions, so timings cannot establish an isolated scaling ratio. Same existing
 validation budget; full-size/numerical restart/remote transport remain unfinished.
 
-Retained genuine s8 CLI CPU/CUDA comparison **91430 submitted**, sourceddbaf387;
-[receipt](../experiments/streaming-client-cli/submission-cli-01.json).
-Existing limits unchanged, results pending, no polling or default change.
+Retained genuine s8 CLI comparison **91430 passed**, sourceddbaf387;
+[verified report](../experiments/streaming-client-cli/report.md#verified-result91430).
+All1112 source inputs,2631662 raw bytes and source/input/commit/oracle/profile/guard
+checks reconcile. HPC4 CPU cores/16 GiB requested RAM, optional1 H200.
+
+| Complete s8 CLI backend | Initial runtime | Encoding runtime | Setup runtime | Ordinary CLI recovery runtime | Sampled peak process-group RSS |
+|---|---|---|---|---|---|
+| CPU |1.43119 seconds |1.39265 seconds |0.00374 seconds |0.01540 seconds |28.805 MiB |
+| CPU/CUDA |2.62281 seconds |1.42559 seconds |1.16317 seconds |0.02006 seconds |154.430 MiB |
+
+Output64 KiB matches the independent Go reference. GPU-owned0.325 MiB, context
+extra; host plan9.087 MiB plus1 MiB managed reserve, distinct from RSS. Transpose
+I/O dominates this small warm-NFS case. No full-size/laptop/SSD prediction.
+Next [retained s10 complete CLI case](../experiments/streaming-client-s10/report.md)
+uses wider tiles and10-bit packing under the same admitted limits. Full streaming
+s16–18 remain unrun; resident defaults unchanged.

@@ -1,7 +1,6 @@
 # Local-client CLI and retained s8 complete encoding
 
-STREAM-019. CLI parsing/dry-run/wrapper tests pass; scheduled CPU/CUDA encoding
-and ordinary CLI recovery pending. [Command](../../cmd/pir-encode/main.go),
+STREAM-019. CPU/CUDA CLI encoding and ordinary CLI recovery **passed91430**. [Command](../../cmd/pir-encode/main.go),
 [command tests](../../cmd/pir-encode/main_test.go), [usage](../../docs/streaming-client.md#command-line-wrapper),
 [independent Go reference fixture](../../encoding/liftrs-shared/streaming_cli_fixture_test.go),
 [runner](run.sbatch), [controller](run.py), [stdout wrapper](invoke.py),
@@ -90,5 +89,42 @@ both retained preprocessing hashes passed preflight. Fresh results `runs/cli-01/
 Same one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset. Ordinary/
 combined CLI+streaming tests, strict/dry-no-write/path/resource/wrapper regressions,
 combined vet/syntax checks passed before submission. Actual Go reference/CLI CPU/
-CUDA/recovery timings/results pending. Source and receipt are separate commits;
+CUDA/recovery results verified below. Source and receipt are separate commits;
 register ignored notifier and yield without polling. Submission is not success.
+
+## Verified result91430
+
+[Independent analyzer](analyze.py), [analysis](runs/cli-01/analysis.json),
+[saved results](runs/cli-01/results.json), [reference](runs/cli-01/fixture.json),
+[profiles/logs](runs/cli-01/), [receipt](submission-cli-01.json).
+Producer ddbaf387; all1112 source inputs,18 retained payload files totaling2631662
+bytes, preprocessing/source/input/commit/output SHA, resource guards and CPU
+profiles reconcile. Complete s8,t5,N65536,K7381 output65536 bytes matches the
+independent Go oracle. Reference runtime0.13928 seconds; excluded from CLI times.
+Controller78.757 seconds includes builds/reference/hash/profile processing.
+
+| HPC backend | Initial CLI runtime | API runtime | Encoding runtime | Backend setup runtime | Ordinary CLI recovery runtime | Sampled peak process-group RSS |
+|---|---|---|---|---|---|---|
+| CPU,4 workers |1.43119 seconds |1.42384 seconds |1.39265 seconds |0.00374 seconds |0.01540 seconds |28.805 MiB |
+| CPU/CUDA,1 H200 |2.62281 seconds |2.61714 seconds |1.42559 seconds |1.16317 seconds |0.02006 seconds |154.430 MiB |
+
+Backend-owned host capacities121.570/124.563 KiB; GPU-owned0.325 MiB, with driver/
+context extra. Admitted principal plan9.087 MiB plus1 MiB managed host reserve,
+not total RSS. Two workfiles total1 MiB per backend; all raw retained payloads
+2.510 MiB (includes reference/copied code/support/input, two sessions/metadata).
+Short recovery/dry processes had no RSS sample; zero samples are not zero RAM.
+The ordinary CGO-disabled command recovers both outputs without backend setup.
+
+Transpose time1.276/1.279 seconds dominates the small encoding clocks. The CPU
+profile has only300 ms samples during the2.623-second GPU command and cannot
+attribute NFS waiting to a kernel. These are profiled fixed-order warm HPC NFS
+measurements, not SSD/laptop/consumer-GPU timings or a full-size speedup claim.
+Next: [retained s10 complete CLI measurement](../streaming-client-s10/report.md)
+with larger admitted tiles, non-byte-aligned packing and unchanged resource budget.
+
+The shared experiment runner/reference now take a pinned fixture manifest with
+shape, trusted code/support hashes and historical support-slot width; s8 uses
+4-byte support, s10 uses8-byte support. Only test/oracle ingestion changes; public
+code readers and encoding algorithms are unchanged. Historical runs remain pinned
+to their producing revision. Reproduce the old s8 command with its original source,
+or use the current runner which writes the manifest explicitly.

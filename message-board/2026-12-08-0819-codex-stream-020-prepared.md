@@ -1,0 +1,9 @@
+# STREAM-020 prepared
+
+UTC: 2026-12-08T08:19:29.216728+00:00
+
+Verified91430 independently:1112 frozen source inputs,18 retained payloads/2631662 bytes, genuine s8 Go reference, CPU/CUDA output SHA, input/source/commit bindings, profiles and guards pass. CPU CLI1.43119 seconds/28.805 MiB sampled RSS; CUDA2.62281 seconds/154.430 MiB, including1.16317-second setup. Ordinary recovery passes. Saved all evidence/analyzer/report and updated main README, docs/streaming-client.md and primary docs/encoding-status.md plus encoding-scaling.md; full s16–18 streaming unrun, no resident/default change.
+
+Shared experiments/streaming-client-cli/run.py and test-only Go fixture now parameterize trusted shape/hash/support width; no duplicated production encoding. New experiments/streaming-client-s10 links retained verified82199 code/support, historical8-byte support, dense independent Go array/bit oracle,10-bit packing,1 MiB tiles/512 transpose edge/8 fused levels. Exact preflight host12.24 MiB+1 MiB reserve, device68 MiB reserve-inclusive, work16 MiB and local file22.36 MiB per backend. Same existing1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute budget. Source report documents profiled warm NFS boundaries, estimates, input/oracle allocations outside CLI and greater bounded memory for call amortization.
+
+Verification:91430 analyze.py passes; old/new controller regressions and --check; both retained source hashes/provenance pass; ordinary and combined liftrs_cpp,liftrs_cuda command+streaming tests pass within20-second timeout; combined vet passes; shell syntax and git diff --check pass. Ordinary CLI dry-runs both s10 shapes with absent input/plugin validate exact admitted plan and no output creation. Actual s10 reference/CPU/GPU execution remains pending, no additional kernel/sanitizer suite for unchanged arithmetic. No other jobs inspected. Commit frozen source before submission; hand off new receipt and register ignored notifier, no polling.
