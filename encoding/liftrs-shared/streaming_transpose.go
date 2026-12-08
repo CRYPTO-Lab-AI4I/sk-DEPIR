@@ -26,11 +26,20 @@ func newFileTransposePlan(rows, columns, width, tileRows, tileColumns, hostLimit
 	if tileBytes > uint64(^uint(0)>>1)/2 || 2*tileBytes > hostLimit {
 		return p, fmt.Errorf("file transpose buffer cap/platform width")
 	}
+	readCalls := rows * ((columns + tileColumns - 1) / tileColumns)
+	writeCalls := columns * ((rows + tileRows - 1) / tileRows)
+	// Whole rows occupy adjacent bytes; one I/O spans the existing tile.
+	if tileColumns == columns {
+		readCalls = (rows + tileRows - 1) / tileRows
+	}
+	if tileRows == rows {
+		writeCalls = (columns + tileColumns - 1) / tileColumns
+	}
 	return fileTransposePlan{
 		Rows: rows, Columns: columns, Width: width, TileRows: tileRows, TileColumns: tileColumns,
 		Bytes: rows * columns * width, TileBytes: tileBytes, BufferBytes: 2 * tileBytes,
-		ReadCalls:  rows * ((columns + tileColumns - 1) / tileColumns),
-		WriteCalls: columns * ((rows + tileRows - 1) / tileRows),
+		ReadCalls:  readCalls,
+		WriteCalls: writeCalls,
 	}, nil
 }
 
@@ -83,9 +92,13 @@ func transposeWordFile(p fileTransposePlan, source io.ReaderAt, destination io.W
 		for firstColumn := uint64(0); firstColumn < p.Columns; firstColumn += p.TileColumns {
 			columns := min(p.TileColumns, p.Columns-firstColumn)
 			began := time.Now()
-			for row := uint64(0); row < rows; row++ {
+			readRows := uint64(1)
+			if columns == p.Columns {
+				readRows = rows
+			}
+			for row := uint64(0); row < rows; row += readRows {
 				begin := row * columns * p.Width
-				segment := input[begin : begin+columns*p.Width]
+				segment := input[begin : begin+readRows*columns*p.Width]
 				offset := ((firstRow+row)*p.Columns + firstColumn) * p.Width
 				n, err := source.ReadAt(segment, int64(offset))
 				stats.ReadCalls++
@@ -115,9 +128,13 @@ func transposeWordFile(p fileTransposePlan, source io.ReaderAt, destination io.W
 			}
 			stats.Layout += time.Since(began)
 			began = time.Now()
-			for column := uint64(0); column < columns; column++ {
+			writeColumns := uint64(1)
+			if rows == p.Rows {
+				writeColumns = columns
+			}
+			for column := uint64(0); column < columns; column += writeColumns {
 				begin := column * rows * p.Width
-				segment := output[begin : begin+rows*p.Width]
+				segment := output[begin : begin+writeColumns*rows*p.Width]
 				offset := ((firstColumn+column)*p.Rows + firstRow) * p.Width
 				n, err := destination.WriteAt(segment, int64(offset))
 				stats.WriteCalls++

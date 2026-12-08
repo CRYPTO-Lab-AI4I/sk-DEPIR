@@ -36,11 +36,22 @@ func (m transposeMemory) WriteAt(p []byte, offset int64) (int, error) {
 
 func TestStreamingFileTranspose(t *testing.T) {
 	for _, width := range []uint64{4, 8} {
-		for _, shape := range [][4]uint64{{1, 1, 1, 1}, {1, 73, 1, 32}, {77, 1, 32, 1}, {31, 33, 7, 11}, {65, 97, 32, 64}} {
+		for _, shape := range [][4]uint64{{1, 1, 1, 1}, {1, 73, 1, 32}, {77, 1, 32, 1}, {31, 33, 7, 11}, {65, 97, 32, 64}, {31, 33, 7, 33}, {31, 33, 31, 11}, {31, 33, 31, 33}} {
 			rows, columns := shape[0], shape[1]
 			p, err := newFileTransposePlan(rows, columns, width, shape[2], shape[3], 64<<20)
 			if err != nil {
 				t.Fatal(err)
+			}
+			// Independent call expectations cover full spans and partial tail bands.
+			readCalls, writeCalls := rows*((columns+shape[3]-1)/shape[3]), columns*((rows+shape[2]-1)/shape[2])
+			if shape[3] == columns {
+				readCalls = (rows + shape[2] - 1) / shape[2]
+			}
+			if shape[2] == rows {
+				writeCalls = (columns + shape[3] - 1) / shape[3]
+			}
+			if p.ReadCalls != readCalls || p.WriteCalls != writeCalls {
+				t.Fatal("coalesced I/O plan", shape, p)
 			}
 			input, output := make(transposeMemory, p.Bytes), make(transposeMemory, p.Bytes)
 			for j := range input {
@@ -87,12 +98,15 @@ func TestStreamingFileTransposeAdmission(t *testing.T) {
 	p, _ := newFileTransposePlan(2, 2, 8, 1, 1, 16)
 	output := make(transposeMemory, p.Bytes)
 	sentinel := errors.New("injected I/O error")
-	for _, failure := range []error{nil, sentinel} {
-		if _, err := transposeWordFile(p, failingTransposeIO{failure}, output, nil); err == nil || (failure != nil && !errors.Is(err, sentinel)) {
-			t.Fatal("read failure lost", err)
-		}
-		if _, err := transposeWordFile(p, make(transposeMemory, p.Bytes), failingTransposeIO{failure}, nil); err == nil || (failure != nil && !errors.Is(err, sentinel)) {
-			t.Fatal("write failure lost", err)
+	for _, edge := range []uint64{1, 2} {
+		p, _ := newFileTransposePlan(2, 2, 8, edge, edge, 64)
+		for _, failure := range []error{nil, sentinel} {
+			if _, err := transposeWordFile(p, failingTransposeIO{failure}, output, nil); err == nil || (failure != nil && !errors.Is(err, sentinel)) {
+				t.Fatal("read failure lost", err)
+			}
+			if _, err := transposeWordFile(p, make(transposeMemory, p.Bytes), failingTransposeIO{failure}, nil); err == nil || (failure != nil && !errors.Is(err, sentinel)) {
+				t.Fatal("write failure lost", err)
+			}
 		}
 	}
 	bad := p
@@ -184,7 +198,7 @@ func (r fullEOFTransposeReader) ReadAt(p []byte, offset int64) (int, error) {
 	return n, err
 }
 func TestStreamingFileTransposeCompleteEOF(t *testing.T) {
-	p, _ := newFileTransposePlan(2, 2, 4, 1, 1, 8)
+	p, _ := newFileTransposePlan(2, 2, 4, 2, 2, 32)
 	input := transposeMemory{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
 	output := make(transposeMemory, p.Bytes)
 	if _, err := transposeWordFile(p, fullEOFTransposeReader{input}, output, nil); err != nil {

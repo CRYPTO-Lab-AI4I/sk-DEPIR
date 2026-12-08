@@ -95,8 +95,12 @@ The [pir-encode command](docs/streaming-client.md#command-line-wrapper) adds exp
 JSON configuration, header-only dry run and retained profiles.
 [Complete s8 CLI validation91430 passed](experiments/streaming-client-cli/report.md#verified-result91430)
 CPU/CUDA encoding and ordinary-build recovery against an independent Go reference.
-The [next complete s10 measurement](experiments/streaming-client-s10/report.md) reuses
-retained preprocessing and tests10-bit packing with wider bounded tiles. Unfinished
+[Complete s10 validation93924 passed](experiments/streaming-client-s10/report.md#verified-result93924)
+tightly packed10-bit CPU/CUDA output against the independent Go reference, plus
+ordinary-build recovery. GPU encoding took0.836 seconds versus CPU1.716 seconds;
+setup-inclusive CLI took1.961/1.760 seconds respectively on HPC. The
+[next shared I/O optimization](experiments/streaming-contiguous-io/report.md) targets
+transpose call count with larger explicit bounded tiles. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

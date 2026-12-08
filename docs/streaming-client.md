@@ -214,7 +214,14 @@ an incomplete profile. There is no in-process cancellation/numerical restart yet
 
 
 The [complete retained s8 CLI validation](../experiments/streaming-client-cli/report.md#verified-result91430)
-passed for CPU/CUDA and ordinary-build recovery. The [next s10 experiment](../experiments/streaming-client-s10/report.md)
-measures a larger complete case and10-bit packing; it is not full-size client
+passed for CPU/CUDA and ordinary-build recovery. The [s10 complete validation](../experiments/streaming-client-s10/report.md#verified-result93924)
+passed CPU/CUDA10-bit packing and ordinary-build recovery. It is not full-size client
 validation. See the [scaling reference](encoding-status.md#command-line-client-and-retained-s8-validation)
 for timings, memory measures and hardware. Resident encoding defaults are unchanged.
+
+The shared transpose now combines contiguous complete row bands without additional
+buffers or byte traffic for a fixed schedule. Larger tile choices remain explicit;
+[the follow-up measurement](../experiments/streaming-contiguous-io/report.md)
+compares a4 MiB/1024-edge schedule with the earlier1 MiB/512-edge case. The larger
+plan uses12 MiB more host capacity and8 MiB more GPU capacity; runtime benefit is
+unmeasured until validation. Resident and client scheduling defaults are unchanged.

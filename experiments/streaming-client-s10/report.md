@@ -1,10 +1,10 @@
 # Complete streaming client at s10
 
-STREAM-020. Prepared; no result claimed. [Runner](run.sbatch), [configuration](run.py),
+STREAM-020. **Complete CPU/CUDA CLI validation passed93924.** [Runner](run.sbatch), [configuration](run.py),
 [shared controller](../streaming-client-cli/run.py), [controller regression](test_controller.py),
 [shared independent Go reference](../../encoding/liftrs-shared/streaming_cli_fixture_test.go),
 [CLI guide](../../docs/streaming-client.md#command-line-wrapper).
-[Independent analyzer](analyze.py). Source revision/receipt and saved results will be linked after submission.
+[Independent analyzer](analyze.py). Source df242d96; [receipt](submission-s10-01.json), [saved results](runs/s10-01/results.json).
 
 ## Reuse and method
 
@@ -87,6 +87,41 @@ ordinary and combined-native tests, combined vet, shell and runner checks passed
 1117 committed source inputs and both retained preprocessing hashes passed preflight.
 [Results](runs/s10-01/), [Slurm log](slurm-93924.log), raw cache
 `.cache/liftrs/streaming-client-s10/s10-01/`. Same admitted validation budget.
-Estimated2–8 minutes after start excluding queue; actual reference/CLI timings,
-RSS and correctness remain pending. Completion notifier registered outside Git;
+The initial estimate was2–8 minutes excluding queue; measured controller77.810
+seconds and reference/CLI results are verified below. Completion notifier registered outside Git;
 no agent monitoring. Submission is not success.
+
+## Verified result93924
+
+[Independent analysis](runs/s10-01/analysis.json), [analyzer](analyze.py),
+[reference](runs/s10-01/fixture.json), [CLI reports/profiles/logs](runs/s10-01/).
+All1117 producing source files and43633483 retained raw bytes reconcile, including
+source/preprocessing/input/commit bindings and full independent Go output SHA.
+Packed input183302 bytes and packed output1310720 bytes are tight10-bit values;
+both backends match the Go bit-address reference. Reference4.09310 seconds,
+outside CLI latency. Controller77.810 seconds includes builds/reference/checks.
+All commands/guards passed. No preprocessing rerun or untracked useful-cache deletion.
+
+| HPC backend | Initial CLI runtime | API runtime | Encoding runtime | Setup runtime | Ordinary CLI recovery runtime | Sampled peak process-group RSS |
+|---|---|---|---|---|---|---|
+| CPU,4 workers |1.76015 seconds |1.75325 seconds |1.71567 seconds |0.00374 seconds |0.04546 seconds |36.285 MiB |
+| CPU/CUDA,1 H200 |1.96103 seconds |1.95648 seconds |0.83598 seconds |1.08528 seconds |0.04915 seconds |158.336 MiB |
+
+Backend-owned host capacities244.242/256.234 KiB; GPU-owned4.093 MiB, context extra.
+Principal plan12.237 MiB plus1 MiB managed host reserve, GPU plan68 MiB including
+64 MiB reserve. Workfiles16 MiB per backend; all raw retained payloads41.612 MiB.
+Short ordinary recovery samples were absent; zero samples are not zero process RAM.
+
+The GPU encoding phase was about2.05 times faster than CPU in this paired case;
+initial CLI still includes cold GPU setup and is slightly slower. These are one
+profiled fixed-order warm HPC NFS pair, not universal hardware/size speedups.
+CPU row/column computation0.588/0.421 seconds falls to0.040/0.041 seconds on GPU;
+transpose remains0.332/0.365 seconds and Taylor0.198/0.237 seconds. Coefficient
+stage still makes15157 logical reads/14510 writes. The Go CPU profile is sampled,
+not a CUDA kernel profiler or direct measurement of NFS waiting.
+
+Next [contiguous transpose I/O](../streaming-contiguous-io/report.md) combines full
+row-band reads/writes and uses an explicit4 MiB tile/1024 edge on this same retained
+shape/message. It spends12 MiB more principal host capacity and8 MiB more reserved
+GPU capacity to reduce call count; no default schedule change. Full s16–18 streaming,
+remote adapters and numerical restart remain unvalidated.

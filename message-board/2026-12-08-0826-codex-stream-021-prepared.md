@@ -1,0 +1,11 @@
+# STREAM-021 prepared
+
+UTC: 2026-12-08T08:26:31.357680+00:00
+
+Verified93924 independently:1117 producing source inputs,43633483 retained bytes, genuine s10 independent Go oracle, tightly packed183302-byte input/1310720-byte output, CPU/CUDA source/input/commit/profile/guard checks pass. CLI1.76015/1.96103 seconds, encoding1.71567/0.83598 seconds, sampled process-group RSS36.285/158.336 MiB; CUDA setup1.08528 seconds. Report/reference/client guide/main README updated, full s16–18 streaming unrun.
+
+Shared encoding/liftrs-shared/streaming_transpose.go now combines contiguous complete row bands using existing buffers. Read/write call plans and stats updated; fixed-plan bytes, capacity, layout and error semantics preserved. Tests add full/read-only/write-only spans, tail bands,4/8-byte exact mapping/calls and coalesced short-I/O/EOF/error coverage, preserving wide-offset tests. experiments/streaming-file-transpose runner/test updated for new call counts; analyzer verifies producing counters so90706 history remains valid. No public backend/default schedule change.
+
+New experiments/streaming-contiguous-io reuses shared CLI runner/reference and unchanged retained s10 sources/message, explicit4 MiB tile/1024 edge/8 fused stages. Preflight planner:25414663 host bytes+1 MiB reserve, device76 MiB reserve-inclusive, work16 MiB/backend; +12 MiB host/+8 MiB GPU compared93924, no extra disk/transforms. Same admitted1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute allocation; estimate1–4 minutes after start, actual speedup/ownership/RSS unmeasured.
+
+Verification:93924 analyzer passes; ordinary and combined liftrs_cpp,liftrs_cuda streaming+command tests pass with20-second timeout; combined vet passes; old/new shared controller/namespace/capacity checks, historical90706 producing-count verification, shell syntax and git diff --check pass. Ordinary CLI dry-runs both larger plans without creating output, current production planner unchanged. Changed arithmetic is none, no extra sanitizer/kernel suite. README checked and updated; code/API documentation updated beside contiguous-invariant implementation and in docs/streaming-client.md. Commit pinned source, submit, record receipt/register ignored notifier and yield without polling other jobs.

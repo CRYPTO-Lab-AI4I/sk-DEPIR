@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import runpy
 import tempfile
+import subprocess
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -17,7 +18,11 @@ snapshot=runpy.run_path(str(ROOT/'experiments/gpu-staged-transport/run.py'))['sn
 with tempfile.TemporaryDirectory() as temporary:
     assert snapshot(r['revision'],Path(temporary))==r['source_sha256']
 assert all(c['exit_code']==0 and c['guard'] is None for c in r['commands'])
-cases=runpy.run_path(str(HERE/'run.py'))['verify'](json.loads((RUN/'cases.json').read_text()))
+# Historical row-call counts belong to the producing implementation.
+source=subprocess.check_output(['git','show',r['revision']+':experiments/streaming-file-transpose/run.py'],cwd=ROOT,text=True)
+scope={'__file__':str(HERE/'run.py'),'__name__':'review'}
+exec(compile(source,'producing-transpose-runner','exec'),scope)
+cases=scope['verify'](json.loads((RUN/'cases.json').read_text()))
 assert cases==r['cases'] and (RUN/'cpu.pprof').stat().st_size>0
 for name,item in r['payloads'].items():
     p=Path(name)

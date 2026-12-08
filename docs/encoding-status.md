@@ -2211,8 +2211,19 @@ uses wider tiles and10-bit packing under the same admitted limits. Full streamin
 s16–18 remain unrun; resident defaults unchanged.
 
 
-Retained s10 complete CLI validation **93924 submitted**, source df242d96;
-[receipt](../experiments/streaming-client-s10/submission-s10-01.json).
-1117 source inputs/retained source hashes/preflight plan pass. Same approved
-one-H200/512 MiB-device/4core16 GiB-host/30-minute validation limits; actual
-encoding/reference results pending. Full streaming s16–18 remain unrun.
+Retained s10 complete CLI validation **93924 passed**, source df242d96;
+[verified report](../experiments/streaming-client-s10/report.md#verified-result93924).
+All1117 source inputs,43633483 raw bytes, full independent Go10-bit oracle and
+source/input/commit/profile/guard checks reconcile. HPC4 CPU cores/16 GiB requested
+RAM and optional1 H200; full streaming s16–18 remain unrun.
+
+| Complete s10 backend | Initial CLI runtime | Encoding runtime | Setup runtime | Ordinary CLI recovery runtime | Sampled peak process-group RSS |
+|---|---|---|---|---|---|
+| CPU |1.76015 seconds |1.71567 seconds |0.00374 seconds |0.04546 seconds |36.285 MiB |
+| CPU/CUDA |1.96103 seconds |0.83598 seconds |1.08528 seconds |0.04915 seconds |158.336 MiB |
+
+Input183302 bytes/output1310720 bytes, tightly packed10-bit values. GPU-owned4.093
+MiB (context extra); host plan12.237 MiB plus1 MiB managed reserve, distinct from
+RSS. Small profiled warm NFS pair, not laptop/SSD or a full-size speedup estimate.
+The [next I/O optimization](../experiments/streaming-contiguous-io/report.md) uses
+larger explicit tiles and contiguous transpose spans; resident defaults unchanged.

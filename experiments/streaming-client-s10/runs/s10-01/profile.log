@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: bf3e62cbdb255b525d186af17ee07dd9e3f52fc7
+Type: cpu
+Time: 2026-12-08 09:21:10 CET
+Duration: 1.96s, Total samples = 880ms (44.98%)
+Showing nodes accounting for 880ms, 100% of 880ms total
+Showing top 25 nodes out of 102
+      flat  flat%   sum%        cum   cum%
+     320ms 36.36% 36.36%      320ms 36.36%  runtime.cgocall
+     210ms 23.86% 60.23%      210ms 23.86%  [pir-encode]
+     130ms 14.77% 75.00%      130ms 14.77%  internal/runtime/syscall/linux.Syscall6
+      50ms  5.68% 80.68%       70ms  7.95%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint32]
+      50ms  5.68% 86.36%      110ms 12.50%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeWordFile
+      30ms  3.41% 89.77%       30ms  3.41%  runtime.memclrNoHeapPointers
+      20ms  2.27% 92.05%       20ms  2.27%  runtime.memmove
+      10ms  1.14% 93.18%       60ms  6.82%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint32]).Write
+      10ms  1.14% 94.32%       40ms  4.55%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint32]).readAt
+      10ms  1.14% 95.45%       30ms  3.41%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileCanonicalPacked[go.shape.uint32]
+      10ms  1.14% 96.59%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.partitionOutputRecords
+      10ms  1.14% 97.73%       10ms  1.14%  runtime.futex
+      10ms  1.14% 98.86%       10ms  1.14%  runtime.reentersyscall
+      10ms  1.14%   100%       10ms  1.14%  runtime.scanObject
+         0     0%   100%       80ms  9.09%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks32
+         0     0%   100%       80ms  9.09%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.NewWideMatrix
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_create
+         0     0%   100%       80ms  9.09%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_taylor
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).ApplyParallel32
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).Pointwise32
+         0     0%   100%       20ms  2.27%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).Taylor32
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).apply
+         0     0%   100%       10ms  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).pointwise
+         0     0%   100%       20ms  2.27%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).taylor

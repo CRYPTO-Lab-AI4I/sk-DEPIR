@@ -25,8 +25,8 @@ def verify(rows):
             edge=256 if s['mode']=='small'else 2048
             assert s['tile_rows']==s['tile_columns']==edge
             assert s['buffer_bytes']==2*edge*edge*r['width']<=64<<20
-            assert s['read_calls']==r['rows']*((r['columns']+edge-1)//edge)
-            assert s['write_calls']==r['columns']*((r['rows']+edge-1)//edge)
+            assert s['read_calls']==(r['rows']*((r['columns']+edge-1)//edge) if edge<r['columns']else (r['rows']+edge-1)//edge)
+            assert s['write_calls']==(r['columns']*((r['rows']+edge-1)//edge) if edge<r['rows']else (r['columns']+edge-1)//edge)
             assert s['read_bytes']==s['write_bytes']==r['bytes'] and s['coordinates_verified']
             assert s['total_seconds']>0 and s['layout_seconds']>0
             assert s['total_seconds']>=sum(s[k]for k in ('read_seconds','layout_seconds','write_seconds','sync_seconds'))

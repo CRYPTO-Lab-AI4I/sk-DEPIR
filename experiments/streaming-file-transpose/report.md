@@ -154,3 +154,12 @@ smaller tiling explicit when larger buffers cannot fit. This is a measured RAM
 increase for lower complete time, no extra pass/file/bytes/GPU transfer. No
 existing encoder defaults change. Continue [shared file FFT integration](../streaming-file-fft/report.md)
 with identical stage order across CPU and explicit CPU/CUDA compositions.
+
+
+STREAM-021 implementation update: complete contiguous row bands now use one
+read/write per existing tile instead of one per row. Current runner expectations
+reflect that change, while the independent analyzer reads the producing revision's
+verifier to preserve90706's original counters and methodology. Its saved results
+are historical and are not rewritten as measurements of the new implementation.
+The [complete s10 follow-up](../streaming-contiguous-io/report.md) measures the new
+storage calls; buffers/byte traffic/arithmetic are unchanged for a fixed schedule.
