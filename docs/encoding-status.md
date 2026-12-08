@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-07; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-08; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -39,7 +39,25 @@ preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
-**Full streaming client remains planned; bounded CPU/CUDA components are measured below.** Shared bounded-memory client encoding
+Current complete local-client measurements, **HPC4 CPU cores/16 GiB requested RAM**,
+with **1 H200 for CUDA**. Runtime includes profile flush/setup unless labelled
+encoding; RSS is sampled process-group memory, separate from principal buffers.
+
+| s | CPU streaming | CPU/CUDA streaming | Evidence/status |
+|---|---|---|---|
+|8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
+|10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
+|13 |Not run; projected encoding2–6 minutes; planned buffers26.125 MiB+1 MiB reserve, RSS unknown |Not run; follows CPU result |[Prepared within existing admission](../experiments/streaming-client-s13/report.md) |
+|16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
+
+Small warm profiled NFS cases use independent Go arithmetic/bit oracles through
+s10, plus source-bound ordinary-build recovery. They establish no laptop/SSD or
+full-size runtime estimate. At s13 a resident native64-bit reference is planned;
+it shares arithmetic and provides narrower layout/pipeline agreement. Scheduling
+remains explicit; kernel/layout/buffer trade-offs are detailed in linked reports.
+
+
+**Complete local-file CPU/CUDA streaming is validated through s10; full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -53,7 +71,7 @@ buffers/workers. Proposed CUDA profile:512 MiB owned-device cap,64 MiB tiles,
 up to256 MiB device payload and128 MiB pinned host staging included in the4 GiB
 host pool; driver/context device use is additional and unmeasured. This is not a
 GPU experiment admission or minimum physical VRAM claim. On unified-memory GPUs,
-device buffers share the host physical budget. Complete-client GPU transfer cost/speedup is unknown.
+device buffers share the host physical budget. Full-size GPU transfer cost/speedup remains unknown.
 [Immediate work packages](encoding-scaling.md#next-concrete-work-packages-scaling-206).
 **Runtime optimization is a gate at every stage**, starting with existing
 profiles and a pass/traffic cost map. Measure complete CPU/CUDA operations,
@@ -2249,8 +2267,15 @@ compares8 vs10 fused levels at the same capacities. Full s16–18 streaming unru
 no resident/default schedule change.
 
 
-Matched8/10-level Taylor schedule comparison **94084 submitted**, source0edf59a9;
-[receipt](../experiments/streaming-taylor-schedules/submission-fusion-01.json).
-1126 source inputs/retained source hashes/preflight capacities passed. Same existing
-one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
-pending. Full s16–18 streaming unrun, no resident/default schedule change.
+Matched8/10-level Taylor schedule comparison **94084 passed**, source0edf59a9;
+[verified report](../experiments/streaming-taylor-schedules/report.md#verified-result94084).
+1126 frozen inputs,79818841 raw bytes and all Go oracle/commit/profiles/guards verify.
+CPU encoding1.51470→1.42525 seconds, GPU0.56293→0.46519 seconds; setup-inclusive CLI
+CPU1.46659/GPU1.50649 seconds for10 fused levels. Sampled process-group RSS55.027/
+168.402 MiB, actual GPU-owned12.093 MiB (context extra). Same24.237 MiB+1 MiB host
+plan/76 MiB reserve-inclusive device plan. Coefficient calls488/97→32/31 reads/writes,
+read bytes170568140→87742924/write bytes105893888→88080384, identical packed output.
+One profiled warm HPC NFS sample per schedule/backend; no universal speedup claim.
+Next [retained s13 CPU streaming](../experiments/streaming-client-s13/report.md),
+then GPU, under existing per-job storage limits. Full s16–18 streaming unrun;
+no resident/default schedule change.

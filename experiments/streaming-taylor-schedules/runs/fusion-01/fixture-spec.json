@@ -1,0 +1,24 @@
+{
+  "s": 10,
+  "t": 5,
+  "k": 146641,
+  "n": 1048576,
+  "support_width": 8,
+  "code_sha256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+  "support_sha256": "21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693",
+  "origin": "distributed-discovery-restart/recovery-01/cold",
+  "provenance": "distributed-discovery-restart/runs/recovery-01/results.json",
+  "tile_bytes": 4194304,
+  "transpose_edge": 1024,
+  "fuse_levels": 8,
+  "schedules": [
+    {
+      "prefix": "f8-",
+      "fuse_levels": 8
+    },
+    {
+      "prefix": "f10-",
+      "fuse_levels": 10
+    }
+  ]
+}

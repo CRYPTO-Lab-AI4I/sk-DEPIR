@@ -5206,8 +5206,42 @@ and specify next larger complete-case source/storage/runtime admission rather th
 continuing unrelated small validation. Remote/numerical restart/full s16–18 remain.
 
 
-Matched8/10-level Taylor schedule comparison **94084 submitted**, source0edf59a9;
-[receipt](../experiments/streaming-taylor-schedules/submission-fusion-01.json).
-1126 source inputs/retained source hashes/preflight capacities passed. Same existing
-one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
-pending. Full s16–18 streaming unrun, no resident/default schedule change.
+Matched8/10-level Taylor schedule comparison **94084 passed**, source0edf59a9;
+[verified report](../experiments/streaming-taylor-schedules/report.md#verified-result94084).
+1126 frozen inputs,79818841 raw bytes and all Go oracle/commit/profiles/guards verify.
+CPU encoding1.51470→1.42525 seconds, GPU0.56293→0.46519 seconds; setup-inclusive CLI
+CPU1.46659/GPU1.50649 seconds for10 fused levels. Sampled process-group RSS55.027/
+168.402 MiB, actual GPU-owned12.093 MiB (context extra). Same24.237 MiB+1 MiB host
+plan/76 MiB reserve-inclusive device plan. Coefficient calls488/97→32/31 reads/writes,
+read bytes170568140→87742924/write bytes105893888→88080384, identical packed output.
+One profiled warm HPC NFS sample per schedule/backend; no universal speedup claim.
+Next [retained s13 CPU streaming](../experiments/streaming-client-s13/report.md),
+then GPU, under existing per-job storage limits. Full s16–18 streaming unrun;
+no resident/default schedule change.
+
+
+### STREAM-014 next larger complete case: retained s13 CPU, then GPU
+
+94084 selects full Taylor fusion where it fits (s10): native CPU blocks reduced
+file/GPU-window work without increasing buffers. Scale by deriving admitted fusion
+from each domain, not assuming fixed10 levels. At s13 the existing4 MiB tile admits
+prefix8/full7. Reuse trusted verified laptop-exported316141225-byte s13 online file,
+source/cache seals and dense seed53001913-bit input, no preprocessing rerun.
+
+[Concrete CPU-first runner/resource plan](../experiments/streaming-client-s13/report.md).
+Same4cores16 GiB requested RAM/12 GiB RSS guard/8 GiB Go soft cap/4 GiB scratch/
+30-minute cutoff, zero GPUs. Native resident64-bit reference agrees with streaming
+32-bit layout but shares arithmetic; not full independent Go proof. Validate that
+reference route on a genuine small Go fixture, retain its separate profile/RSS,
+then run larger reference outside CLI clocks. Workspace reference cap4 GiB, projected
+reference RSS under6 GiB, separate from client26.125 MiB+1 MiB buffer plan.
+
+One fresh CPU+ordinary recovery per job retains1 GiB work,104 MiB output,18.483 MiB
+input,301.495 MiB copied code and104 MiB oracle, plus metadata/binaries, under1.7 GiB
+new retention versus2 GiB cap. Combined CPU/GPU work would exceed that cap; preserve
+all CPU data and stage GPU as the next admitted single-GPU job rather than delete
+work or silently raise storage. Verify GPU plan before submission. Estimated CPU
+encoding2–6 minutes/controller3–12 minutes excluding queue; unknown NFS/shape effects,
+reference300-second/CLI600-second cutoffs/controller20-minute guard. Source preflight,
+progress/profiles and phase evidence retained. No new production algorithm/default.
+Full s16–18 streaming/remote adapters/numerical checkpoints still unvalidated.

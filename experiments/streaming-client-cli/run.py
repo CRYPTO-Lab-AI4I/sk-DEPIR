@@ -27,7 +27,7 @@ def case_schedule():
     """One shared build/reference; each explicit schedule owns separate files."""
     choices=CONFIG.get('schedules',[dict(prefix='',fuse_levels=CONFIG['fuse_levels'])])
     cases=[(dict(CONFIG,**choice),backend,choice.get('prefix','')+backend)
-           for choice in choices for backend in ('cpu','cuda')]
+           for choice in choices for backend in CONFIG.get('backends',('cpu','cuda'))]
     assert len({label for _,_,label in cases})==len(cases), 'duplicate output namespace'
     return cases
 
@@ -37,6 +37,8 @@ def verify(fixture,cases):
     packed_input=(CONFIG['k']*CONFIG['s']+7)//8;packed_output=CONFIG['n']*CONFIG['s']//8
     assert fixture['code_sha256']==CONFIG['code_sha256'] and fixture['support_sha256']==CONFIG['support_sha256']
     assert fixture['input_bytes']==packed_input and fixture['packed_output_bytes']==packed_output
+    if CONFIG.get('reference'):
+        assert fixture['reference']==CONFIG['reference'] and 0<fixture['reference_workspace_bytes']<=4<<30
     expected=case_schedule()
     assert len(cases)==len(expected)
     for row,(schedule,backend,label) in zip(cases,expected):
@@ -52,7 +54,7 @@ def verify(fixture,cases):
         assert a['BackendSetupSeconds']>0 and b['BackendSetupSeconds']==b['BackendOwnedHostBytes']==b['BackendOwnedDeviceBytes']==0
         assert 0<a['BackendOwnedHostBytes']<=p['Options']['BackendHostReserve']
         assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=p['Options']['HostBufferLimit']
-        assert p['Options']['Prefix']['FuseLevels']==schedule['fuse_levels'] and p['Options']['Full']['FuseLevels']==schedule['fuse_levels']
+        assert p['Options']['Prefix']['FuseLevels']==schedule.get('prefix_fuse_levels',schedule['fuse_levels']) and p['Options']['Full']['FuseLevels']==schedule['fuse_levels']
         assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==16*CONFIG['n']
         assert 0<=a['BackendOwnedDeviceBytes']<=p['DeviceBytes']<=512<<20
         if row['backend']=='cpu':assert a['BackendOwnedDeviceBytes']==0
@@ -62,40 +64,47 @@ def verify(fixture,cases):
 
 
 def workload(run,source,cache,out,record,env,go):
-    assert shutil.which('nvcc')
+    use_cuda='cuda'in CONFIG.get('backends',('cpu','cuda'))
+    if use_cuda:assert shutil.which('nvcc')
     data=cache/'data';data.mkdir()
     provenance=ROOT/'experiments'/CONFIG['provenance']
     previous=json.loads(provenance.read_text());assert previous['status']=='passed'
     origin=ROOT/'.cache/liftrs'/CONFIG['origin']
     record['preprocessing_source']=dict(report='experiments/'+CONFIG['provenance'].split('/')[0]+'/report.md',results=str(provenance),revision=previous['revision'],files={})
-    for original,target,expected in ((f"s{CONFIG['s']}-code.bin",'online.bin',CONFIG['code_sha256']),(f"s{CONFIG['s']}-support.bin",'support.bin',CONFIG['support_sha256'])):
+    originals=[(CONFIG.get('code_name',f"s{CONFIG['s']}-code.bin"),'online.bin',CONFIG['code_sha256'])]
+    if CONFIG['support_sha256']:originals.append((f"s{CONFIG['s']}-support.bin",'support.bin',CONFIG['support_sha256']))
+    for original,target,expected in originals:
         path=origin/original;digest=hashlib.sha256(path.read_bytes()).hexdigest()
-        assert digest==previous['cache_sha256'][origin.name+'/'+original]==expected
+        assert digest==previous['cache_sha256'][CONFIG.get('cache_prefix',origin.name+'/')+original]==expected
         shutil.copyfile(path,data/target)
         record['preprocessing_source']['files'][str(path)]=dict(bytes=path.stat().st_size,sha256=digest)
     library=cache/'libliftrs-cuda.so';binary=cache/'pir-encode';plain=cache/'pir-encode-ordinary';fixture=cache/'fixture.test'
     env['GOMAXPROCS']='4'
-    run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library],source,180)
+    if use_cuda:run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library],source,180)
     linked='-X main.sourceRevision='+record['revision']
-    run('build',[go,'build','-tags','liftrs_cpp,liftrs_cuda','-ldflags',linked,'-o',binary,'./cmd/pir-encode'],source,420)
+    run('build',[go,'build','-tags','liftrs_cpp,liftrs_cuda'if use_cuda else 'liftrs_cpp','-ldflags',linked,'-o',binary,'./cmd/pir-encode'],source,420)
     env['CGO_ENABLED']='0'
     run('ordinary-build',[go,'build','-ldflags',linked,'-o',plain,'./cmd/pir-encode'],source,420)
-    run('fixture-build',[go,'test','-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
+    native_reference=CONFIG.get('reference')=='resident-cpp'
+    env['CGO_ENABLED']='1'if native_reference else '0'
+    run('fixture-build',[go,'test',*(['-tags','liftrs_cpp']if native_reference else []),'-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
     run('filesystem',['df','-T',cache],source,15)
     manifest=out/'fixture-spec.json';manifest.write_text(json.dumps(CONFIG,indent=2)+'\n')
     env.update(PIR_STREAM_CLI_DATA=str(data),PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_CLI_FIXTURE=str(manifest))
-    run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout=120s','-test.cpuprofile='+str(out/'fixture.pprof')],source,135)
+    env['LIFTRS_CPU_PROGRESS']='1'
+    reference_seconds=CONFIG.get('reference_seconds',120)
+    run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=32<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=32<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
         recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}
         for mode,executable,args in (('dry',plain,['-dry-run']),('fresh',binary,[]),('reuse',plain,['-resume'])):
             path=out/(label+'-'+mode+'.json')
             profile=[] if mode=='dry'else ['-profile',str(out/(label+'-'+mode+'.pprof'))]
-            run(label+'-'+mode,[sys.executable,invoke,path,executable,'-config',config,*args,*profile],source,300)
+            run(label+'-'+mode,[sys.executable,invoke,path,executable,'-config',config,*args,*profile],source,CONFIG.get('cli_seconds',300))
             outputs[mode]=json.loads(path.read_text())
             assert outputs[mode]['implementation_revision']==record['revision'] and outputs[mode]['memory_mode']=='disk-stream'
             if mode=='dry':assert not (data/(label+'-session')).exists()
@@ -123,7 +132,7 @@ def workload(run,source,cache,out,record,env,go):
         assert commit['SourceSHA256']==record['payloads'][str(session/'source.json')]['sha256']
         assert commit['OutputSHA256']==record['fixture']['output_sha256']
     run('profile',[go,'tool','pprof','-top','-nodecount=25',binary,out/(record['cases'][-1]['label']+'-fresh.pprof')],source,60)
-    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, independent Go orbit/array oracle, CPU/CUDA fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
+    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, reference={CONFIG.get('reference','independent-go')}, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
 
 
 if __name__=='__main__':BASE['main'](workload)

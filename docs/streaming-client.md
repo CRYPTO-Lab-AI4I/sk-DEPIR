@@ -226,8 +226,15 @@ compares a4 MiB/1024-edge schedule with the earlier1 MiB/512-edge case. The larg
 plan uses12 MiB more host capacity and8 MiB more GPU capacity; measured small-case encoding improved from1.716→1.477 seconds on CPU and
 0.836→0.567 seconds on GPU. Resident and client scheduling defaults are unchanged.
 
-[The next schedule comparison](../experiments/streaming-taylor-schedules/report.md)
+[The passed schedule comparison94084](../experiments/streaming-taylor-schedules/report.md#verified-result94084)
 keeps these buffers fixed and increases explicit fused Taylor levels8→10. At s10
 this puts all Taylor stages in native CPU blocks, removing remaining GPU Taylor
-windows/file passes; it trades CPU versus GPU work. Its runtime effect is unmeasured,
+windows/file passes; it trades CPU versus GPU work. It reduced CPU encoding1.515→1.425 seconds and GPU0.563→0.465 seconds in the small case,
 and the supported fusion limit depends on the admitted tile and domain dimensions.
+
+The [next s13 validation](../experiments/streaming-client-s13/report.md) derives
+prefix8/full7 fused levels from larger matrix dimensions under the same4 MiB tile.
+It runs CPU first to stay within the2 GiB retained-storage limit, with GPU following.
+Its larger oracle uses resident native64-bit encoding, which shares native
+arithmetic; Go arithmetic independence is established through s10. Oracle arrays/
+RSS/timing are separate from the streaming client's buffer plan and latency.

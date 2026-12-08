@@ -102,8 +102,10 @@ setup-inclusive CLI took1.961/1.760 seconds respectively on HPC. The
 [shared I/O optimization93930 passed](experiments/streaming-contiguous-io/report.md#verified-result93930):
 coefficient reads15157→488/writes14510→97 with identical bytes/output; encoding
 CPU1.477 seconds/GPU0.567 seconds at larger explicit bounded tiles. The
-[next matched schedule comparison](experiments/streaming-taylor-schedules/report.md)
-targets remaining Taylor file passes at unchanged buffer capacities. Unfinished
+[matched Taylor comparison94084 passed](experiments/streaming-taylor-schedules/report.md#verified-result94084):
+s10 encoding CPU1.425 seconds/GPU0.465 seconds with10 fused stages at unchanged
+buffer capacity. [Next: complete s13 CPU streaming, then GPU](experiments/streaming-client-s13/report.md),
+reusing verified preprocessing within existing per-job storage limits. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete
