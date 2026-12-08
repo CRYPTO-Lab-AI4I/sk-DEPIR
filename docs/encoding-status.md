@@ -2247,3 +2247,10 @@ tiles/coalescing change together; no universal/full-size speedup claim.
 Next [matched Taylor schedules](../experiments/streaming-taylor-schedules/report.md)
 compares8 vs10 fused levels at the same capacities. Full s16–18 streaming unrun;
 no resident/default schedule change.
+
+
+Matched8/10-level Taylor schedule comparison **94084 submitted**, source0edf59a9;
+[receipt](../experiments/streaming-taylor-schedules/submission-fusion-01.json).
+1126 source inputs/retained source hashes/preflight capacities passed. Same existing
+one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
+pending. Full s16–18 streaming unrun, no resident/default schedule change.

@@ -1,0 +1,39 @@
+{
+  "job_id": "94084",
+  "name": "fusion-01",
+  "recorded_utc": "2026-12-08T08:35:13.964992+00:00",
+  "revision": "0edf59a9938970e642be5d84d7bc9295a610cf87",
+  "command": "sbatch --parsable --output=experiments/streaming-taylor-schedules/slurm-%j.log experiments/streaming-taylor-schedules/run.sbatch fusion-01 --revision 0edf59a9",
+  "results": "experiments/streaming-taylor-schedules/runs/fusion-01",
+  "log": "experiments/streaming-taylor-schedules/slurm-94084.log",
+  "cache": ".cache/liftrs/streaming-taylor-schedules/fusion-01",
+  "resources": "HPC1 H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB validation approval; no increase",
+  "scope": "Same retained genuine s10 code/support/message/reference as93930, matched8/10 fused Taylor levels at4 MiB tile/1024 edge with CPU/CUDA fresh and ordinary recovery. One build/reference, four isolated sessions. Same host/device buffers and work per run; extra retained comparison work under128 MiB total raw, below existing2 GiB cap. Runtime trade-off CPU blocks vs GPU-window/file work unknown; no defaults changed.",
+  "source_preflight_inputs": 1126,
+  "fixture": {
+    "s": 10,
+    "t": 5,
+    "k": 146641,
+    "n": 1048576,
+    "support_width": 8,
+    "code_sha256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+    "support_sha256": "21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693",
+    "origin": "distributed-discovery-restart/recovery-01/cold",
+    "provenance": "distributed-discovery-restart/runs/recovery-01/results.json",
+    "tile_bytes": 4194304,
+    "transpose_edge": 1024,
+    "fuse_levels": 8,
+    "schedules": [
+      {
+        "prefix": "f8-",
+        "fuse_levels": 8
+      },
+      {
+        "prefix": "f10-",
+        "fuse_levels": 10
+      }
+    ]
+  },
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

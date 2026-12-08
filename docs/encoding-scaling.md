@@ -5204,3 +5204,10 @@ Compare within backend and setup-inclusive CLI separately; fixed order/small war
 NFS measurements cannot establish full-size speedups. Then select measured settings
 and specify next larger complete-case source/storage/runtime admission rather than
 continuing unrelated small validation. Remote/numerical restart/full s16–18 remain.
+
+
+Matched8/10-level Taylor schedule comparison **94084 submitted**, source0edf59a9;
+[receipt](../experiments/streaming-taylor-schedules/submission-fusion-01.json).
+1126 source inputs/retained source hashes/preflight capacities passed. Same existing
+one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
+pending. Full s16–18 streaming unrun, no resident/default schedule change.

@@ -74,3 +74,12 @@ compare Taylor and complete runtimes/call/traffic and memory, then update the
 primary reference. Use the best measured schedule to prepare a larger complete
 case, reviewing retained source availability and storage/runtime admission rather
 than adding unrelated small validation. Source/receipt/results linked on submission.
+
+## Submission94084
+
+[Immutable receipt](submission-fusion-01.json), source0edf59a9,
+1126 committed inputs and retained code/support hashes passed preflight.
+[Results](runs/fusion-01/), [Slurm log](slurm-94084.log), raw retained data
+`.cache/liftrs/streaming-taylor-schedules/fusion-01/`. Existing admitted limits
+unchanged; measured correctness/runtime/ownership results pending. Estimate1–4
+minutes after start excluding queue; register ignored notifier and yield, no polling.
