@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 09:08 | STREAM-025 | Prepared | [94093 verified; explicit larger-tile s13 trial ready](2026-12-08-0908-codex-stream-025-prepared.md) |
+| 2026-12-08 09:05 | STREAM-025 | Started | [Verify94093 and target dominant Taylor work with bounded larger tiles](2026-12-08-0905-codex-stream-025-started.md) |
 | 2026-12-08 09:00 | STREAM-024 | Handoff | [94093 retained-oracle s13 GPU streaming submitted](2026-12-08-0900-codex-stream-024-handoff.md) |
 | 2026-12-08 08:58 | STREAM-024 | Prepared | [94092 verified; retained-oracle s13 GPU streaming ready](2026-12-08-0858-codex-stream-024-prepared.md) |
 | 2026-12-08 08:53 | STREAM-024 | Started | [Verify94092 and reuse retained s13 oracle for GPU streaming](2026-12-08-0853-codex-stream-024-started.md) |

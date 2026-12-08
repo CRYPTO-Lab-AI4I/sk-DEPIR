@@ -5287,9 +5287,38 @@ and specify next larger source/storage/time admission, not unrelated small tests
 Full s16–18 streaming/remote adapters/numerical restart unvalidated; defaults unchanged.
 
 
-Retained s13 GPU streaming **94093 submitted**, source5636011b;
-[receipt](../experiments/streaming-client-s13-gpu/submission-gpu-01.json).
-1134 source inputs/pinned CPU94092 result/profile/preflight capacities passed.
-Same1H200/512 MiB-device/4core16 GiB-host/2 GiB-cache/30-minute validation limits.
-CPU input/oracle retained and rechecked, no reference/preprocessing rerun. GPU
-encoding/RSS/device ownership pending; full s16–18 streaming unrun, defaults unchanged.
+Retained s13 GPU streaming **94093 passed**, source5636011b;
+[verified report](../experiments/streaming-client-s13-gpu/report.md#verified-result94093).
+1134 frozen source inputs/1.516 GiB raw data, source/input/commit/profile/guard and
+pinned CPU-oracle checks pass;104 MiB tight output matches94092. No reference rerun,
+larger oracle shares native arithmetic. HPC1 H200/4cores16 GiB requested RAM:
+CLI47.096 seconds, encoding44.786 seconds, setup0.99727 seconds, sampled streaming
+RSS186.469 MiB, actual owned GPU16.257 MiB (context extra). Ordinary recovery0.94225
+seconds. Host plan26.125 MiB+1 MiB reserve, device plan80 MiB reserve-inclusive.
+Taylor28.389 seconds dominates; same20.914 GiB coefficient reads/8.156 GiB writes.
+[Explicit larger-tile trial](../experiments/streaming-s13-large-tiles/report.md)
+spends more bounded memory to reduce Taylor/file work within existing admission;
+no default change. Full s16–18 streaming/remote adapters/numerical restart unvalidated.
+
+
+### STREAM-016 select practical client buffers before larger storage admission
+
+94093 GPU encoding44.786 seconds is dominated by Taylor28.389 seconds, versus
+vectors5.796 seconds and transpose5.341 seconds. Prepare one explicit larger-buffer
+candidate on the same s13 code/input/oracle:64 MiB tiles/4096 transpose edge,
+prefix12/full11 fused Taylor levels,512 MiB public host cap. Greater native CPU
+fusion replaces more GPU-window and file work; fewer independent CPU blocks may
+cost runtime. No default adoption or silent CPU/GPU trade. Smaller4 MiB mode retained.
+
+[Concrete resource/method plan](../experiments/streaming-s13-large-tiles/report.md).
+Principal host26.125→282.983 MiB plus1 MiB reserve, GPU plan80→320 MiB including
+unchanged64 MiB reserve. Actual ownership/context/RSS unknown. No extra transform
+or work/storage:1 GiB work and under1.7 GiB new retention, unchanged2 GiB guard.
+Same existing1H200/512 MiB owned/4core16 GiB requested/4 GiB scratch/30-minute subset.
+Projected encoding20–90 seconds/controller1–5 minutes, uncertain; CLI600-second
+cutoff and source/reuse/profiles/logs/guards retain headroom. Multiple parameters
+change together; prior baseline is not an isolated/repeated speedup experiment.
+After evidence review select explicit target-buffer settings and prepare next
+complete source/storage/time admission. s14's4 GiB workfiles cannot fit current
+2 GiB retained-data ceiling, so no larger full job submitted without reviewed
+storage agreement. Full s16–18 streaming/remote/numerical restart remain unvalidated.

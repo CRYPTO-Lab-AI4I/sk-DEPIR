@@ -239,9 +239,17 @@ Its larger oracle uses resident native64-bit encoding, which shares native
 arithmetic; Go arithmetic independence is established through s10. Oracle arrays/
 RSS/timing are separate from the streaming client's buffer plan and latency.
 
-The [GPU follow-up](../experiments/streaming-client-s13-gpu/report.md) reuses the
+The [passed GPU validation94093](../experiments/streaming-client-s13-gpu/report.md#verified-result94093) reuses the
 completed CPU run's input/oracle and historical reference profile with pinned
 checksums. The experiment controller copies/rechecks these into a new namespace;
 the client itself still consumes only verified code and packed input. No reference
 arrays are loaded by the GPU client, and copied reference clocks/memory are not
 current-job measurements. CPU work remains retained; no implicit regeneration.
+
+GPU s13 encoding passed in44.786 seconds at186.469 MiB sampled host RSS and16.257
+MiB owned device memory (context extra). [The next explicit candidate](../experiments/streaming-s13-large-tiles/report.md)
+uses64 MiB tiles/prefix12/full11 fused levels/4096 edge: host plan282.983 MiB+1 MiB
+reserve versus26.125+1 MiB, device plan320 versus80 MiB including reserves, unchanged
+work storage. More CPU block work and fewer file/GPU windows may help, but runtime
+penalty is unmeasured; the smaller validated schedule stays available. It changes
+no defaults or public backend requirements.

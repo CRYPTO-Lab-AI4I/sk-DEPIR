@@ -107,8 +107,10 @@ s10 encoding CPU1.425 seconds/GPU0.465 seconds with10 fused stages at unchanged
 buffer capacity. [Complete s13 CPU streaming94092 passed](experiments/streaming-client-s13/report.md#verified-result94092):
 2 min23 seconds encoding,66.688 MiB sampled process RSS,104 MiB tightly packed
 output agreeing with a separate resident native reference (shared arithmetic).
-[Next: s13 GPU streaming](experiments/streaming-client-s13-gpu/report.md), reusing
-verified input/oracle within existing per-job storage limits. Unfinished
+[Complete s13 GPU streaming94093 passed](experiments/streaming-client-s13-gpu/report.md#verified-result94093):
+44.786 seconds encoding,186.469 MiB sampled host RSS and16.257 MiB owned GPU memory,
+matching CPU output. The [next explicit larger-buffer trial](experiments/streaming-s13-large-tiles/report.md)
+targets dominant Taylor work within existing allocation limits. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

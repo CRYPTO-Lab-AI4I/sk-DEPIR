@@ -1,6 +1,6 @@
 # Complete GPU streaming client at s13
 
-STREAM-024. Prepared; no GPU result claimed. [Runner](run.sbatch),
+STREAM-024. **Complete s13 GPU streaming validation passed94093.** [Runner](run.sbatch),
 [configuration](run.py), [controller/reuse regression](test_controller.py),
 [shared controller](../streaming-client-cli/run.py), [analyzer](analyze.py),
 [CLI guide](../../docs/streaming-client.md#command-line-wrapper).
@@ -83,6 +83,48 @@ receipt and results linked at submission. No unrelated small validation suite.
 1134 committed inputs and pinned CPU94092 result/reference-profile hashes passed
 preflight. [Results](runs/gpu-01/), [Slurm log](slurm-94093.log), raw retained data
 `.cache/liftrs/streaming-client-s13-gpu/gpu-01/`. Existing admitted limits unchanged;
-actual GPU/reference-agreement/runtime/RSS results pending. Projected controller1–5
+actual GPU/reference-agreement/runtime/RSS results verified below. Projected controller1–5
 minutes after start excluding queue. Historical reference not rerun. Completion
 notifier registered outside Git; yield without polling.
+
+## Verified result94093
+
+[Independent analyzer](analyze.py), [analysis](runs/gpu-01/analysis.json),
+[saved results/reference/CLI profiles](runs/gpu-01/), [receipt](submission-gpu-01.json).
+All1134 frozen source inputs,1627372299 retained raw bytes, code/input/commit/profile/
+guard checks and full packed output match CPU94092 and its resident-native oracle.
+Pinned CPU-result/profile/retained source-file checks pass; no reference compilation
+or execution occurred. Copied reference timing/memory/profile remain historical,
+not current allocation. Shared native arithmetic, not independent full Go proof.
+
+| HPC4-core/1 H200 measurement | Verified result |
+|---|---|
+| Initial CLI runtime |47.096 seconds |
+| API runtime including code verification/setup |47.085 seconds |
+| Encoding runtime |44.786 seconds |
+| Backend setup runtime |0.99727 seconds |
+| Ordinary output-recovery CLI runtime |0.94225 seconds |
+| Sampled peak streaming process-group RSS |186.469 MiB |
+| Actual owned GPU memory |16.257 MiB; context/driver extra |
+| Complete controller including build/hash/profile processing |112.548 seconds |
+
+Principal host plan26.125 MiB+1 MiB managed reserve, GPU plan80 MiB including64 MiB
+reserve; native-owned host metadata635.070 KiB, distinct from RSS. Work1 GiB,
+packed input18.483 MiB/output104 MiB, total raw retention1.516 GiB. One profiled warm
+HPC NFS sample per separate CPU/GPU allocation, not isolated consumer-GPU/SSD/laptop
+or full-size speedup. Encoding143.0→44.8 seconds is about3.19 times faster in these
+measurements; initial CLI143.550→47.096 seconds includes setup/scan/profile flush.
+
+Coefficient stage: rows2.787 seconds, columns3.009 seconds, Taylor28.389 seconds,
+transpose5.341 seconds, pointwise0.934 seconds. Same504823 reads/465291 writes,
+20.914 GiB read/8.156 GiB written as CPU. Canonical output3.112 seconds. Taylor
+now accounts for about63% of encoding wall time, so further vector acceleration
+alone has limited end-to-end benefit. Go CPU profile is not a CUDA kernel profile.
+
+Next [explicit larger-tile trial](../streaming-s13-large-tiles/report.md) uses more
+bounded client RAM/device memory within existing admission to fuse more Taylor
+levels and reduce remaining file/GPU-window work. It retains the smaller validated
+setting, changes no default, and reports unknown runtime/CPU-parallelism penalty.
+After this target-buffer selection, larger full cases require reviewed storage
+admission: s14 workfiles alone exceed the current2 GiB ceiling. Full s16–18 streaming/
+remote adapters/numerical restart unvalidated.
