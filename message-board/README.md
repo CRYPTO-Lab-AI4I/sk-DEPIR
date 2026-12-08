@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 09:36 | STREAM-026 | Handoff | [s14 source ready; awaiting storage/deadline agreement](2026-12-08-0936-codex-stream-026-handoff.md) |
 | 2026-12-08 09:35 | STREAM-026 | Prepared | [94094 verified; s14 runners await storage/deadline agreement](2026-12-08-0935-codex-stream-026-prepared.md) |
 | 2026-12-08 09:13 | STREAM-026 | Started | [Verify94094 and prepare retained-oracle s14 admission](2026-12-08-0913-codex-stream-026-started.md) |
 | 2026-12-08 09:10 | STREAM-025 | Handoff | [94094 explicit larger-tile s13 trial submitted](2026-12-08-0910-codex-stream-025-handoff.md) |

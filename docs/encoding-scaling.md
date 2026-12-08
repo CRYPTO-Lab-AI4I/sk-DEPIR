@@ -5367,3 +5367,10 @@ ordinary recovery must pass. Shared hashes stream multi-GiB files rather than
 allocating workfile-sized buffers in the controller/analyzer. Profile fixture is
 current input/code verification work, not historical encoding memory/time.
 Full s16–18 streaming/remote adapters/numerical restart remain unvalidated.
+
+
+s14 CPU/GPU streaming scripts are frozen and tested at **bca26aa0**,1145 source
+inputs and both retained laptop code/oracle seals verified. [Reviewable budget](../experiments/streaming-client-s14/report.md#proposed-admitted-resources-cpu-first-gpu-after-evidence-review)
+requests8 GiB new retention,20-minute CLI/30-minute controller/40-minute Slurm
+per job;4cores16 GiB/12 GiB RSS/4 GiB scratch and optional1H200/512 MiB unchanged.
+**No s14 job submitted; resource agreement pending.** Full s16–18 streaming unrun.

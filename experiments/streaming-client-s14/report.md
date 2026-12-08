@@ -116,3 +116,14 @@ python3 -B experiments/streaming-client-s14/analyze.py gpu-01
 Review and freeze source, reconcile both retained source hashes and requested
 plans, obtain budget agreement, then submit CPU and yield with receipt/notifier.
 No job ID/results claimed. Full s16–18 streaming remains unvalidated.
+
+## Frozen readiness, awaiting agreement
+
+Prepared source **bca26aa02a72c2fcdf5b70f474f24763abb2911b**;1145 committed build inputs
+passed snapshot preflight. Both retained code/oracle digests independently match
+published cached seals. Ordinary and native/CUDA-tag streaming/CLI tests, full
+small historical-reference adapter, packing boundary/flush tests, controller
+namespace/resource/historical-reference checks, combined vet, shell and public
+CPU/GPU dry runs pass. No full-size job, job ID or scheduler receipt exists yet.
+Requested storage/deadline increases await explicit agreement; code and setup are
+reviewable, no resource admission inferred from capacity or these tests.

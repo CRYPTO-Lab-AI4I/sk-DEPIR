@@ -2329,3 +2329,10 @@ Taylor28.389→18.446 seconds, vector phases5.796→10.866 seconds; coefficient 
 504823/465291→99174/91375 reads/writes. Separate profiled warm HPC NFS samples,
 no isolated/full-size speedup claim. [Prepared s14 admission](../experiments/streaming-client-s14/report.md)
 awaits storage/deadline agreement; no s14 job submitted. Full s16–18 streaming unrun.
+
+
+s14 CPU/GPU streaming scripts are frozen and tested at **bca26aa0**,1145 source
+inputs and both retained laptop code/oracle seals verified. [Reviewable budget](../experiments/streaming-client-s14/report.md#proposed-admitted-resources-cpu-first-gpu-after-evidence-review)
+requests8 GiB new retention,20-minute CLI/30-minute controller/40-minute Slurm
+per job;4cores16 GiB/12 GiB RSS/4 GiB scratch and optional1H200/512 MiB unchanged.
+**No s14 job submitted; resource agreement pending.** Full s16–18 streaming unrun.
