@@ -232,9 +232,16 @@ this puts all Taylor stages in native CPU blocks, removing remaining GPU Taylor
 windows/file passes; it trades CPU versus GPU work. It reduced CPU encoding1.515→1.425 seconds and GPU0.563→0.465 seconds in the small case,
 and the supported fusion limit depends on the admitted tile and domain dimensions.
 
-The [next s13 validation](../experiments/streaming-client-s13/report.md) derives
+The [passed s13 CPU validation94092](../experiments/streaming-client-s13/report.md#verified-result94092) derives
 prefix8/full7 fused levels from larger matrix dimensions under the same4 MiB tile.
-It runs CPU first to stay within the2 GiB retained-storage limit, with GPU following.
+CPU encoding took142.954 seconds at66.688 MiB sampled RSS, with GPU following.
 Its larger oracle uses resident native64-bit encoding, which shares native
 arithmetic; Go arithmetic independence is established through s10. Oracle arrays/
 RSS/timing are separate from the streaming client's buffer plan and latency.
+
+The [GPU follow-up](../experiments/streaming-client-s13-gpu/report.md) reuses the
+completed CPU run's input/oracle and historical reference profile with pinned
+checksums. The experiment controller copies/rechecks these into a new namespace;
+the client itself still consumes only verified code and packed input. No reference
+arrays are loaded by the GPU client, and copied reference clocks/memory are not
+current-job measurements. CPU work remains retained; no implicit regeneration.

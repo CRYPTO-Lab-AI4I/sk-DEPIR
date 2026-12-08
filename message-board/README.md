@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 08:58 | STREAM-024 | Prepared | [94092 verified; retained-oracle s13 GPU streaming ready](2026-12-08-0858-codex-stream-024-prepared.md) |
+| 2026-12-08 08:53 | STREAM-024 | Started | [Verify94092 and reuse retained s13 oracle for GPU streaming](2026-12-08-0853-codex-stream-024-started.md) |
 | 2026-12-08 08:47 | STREAM-023 | Handoff | [94092 retained s13 CPU streaming submitted](2026-12-08-0847-codex-stream-023-handoff.md) |
 | 2026-12-08 08:45 | STREAM-023 | Prepared | [94084 verified; retained s13 CPU streaming ready within budget](2026-12-08-0845-codex-stream-023-prepared.md) |
 | 2026-12-08 08:39 | STREAM-023 | Started | [Verify94084 and prepare retained s13 CPU streaming](2026-12-08-0839-codex-stream-023-started.md) |

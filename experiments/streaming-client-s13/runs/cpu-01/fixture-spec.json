@@ -1,0 +1,23 @@
+{
+  "s": 13,
+  "t": 5,
+  "k": 11926435,
+  "n": 67108864,
+  "support_width": 0,
+  "code_sha256": "f9992fa0a354d1154e73ccf110899abd96fb3f08b532fc2ae8a8aa1cfb0b7c47",
+  "support_sha256": "",
+  "origin": "local-resources/7554a29d6de9f793",
+  "provenance": "local-calibration/resources/results.json",
+  "tile_bytes": 4194304,
+  "transpose_edge": 1024,
+  "fuse_levels": 7,
+  "code_name": "s13-online.bin",
+  "cache_prefix": "",
+  "reference": "resident-cpp",
+  "backends": [
+    "cpu"
+  ],
+  "prefix_fuse_levels": 8,
+  "reference_seconds": 300,
+  "cli_seconds": 600
+}

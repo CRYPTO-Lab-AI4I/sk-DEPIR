@@ -1,0 +1,25 @@
+=== RUN   TestStreamingCLIReferenceFixture
+{"completed":0,"event":"started","phase":"cli-reference","total":1,"unit":"references","utc":"2026-12-08T08:47:13.229503109Z"}
+{"utc":"2026-12-08T08:47:15Z","phase":"prepare-prefix","work":"encoding-operations","event":"started","completed":0,"total":10,"elapsed_ms":0}
+{"utc":"2026-12-08T08:47:15Z","phase":"prepare-prefix","work":"encoding-operations","event":"completed","completed":1,"total":10,"elapsed_ms":184}
+{"utc":"2026-12-08T08:47:15Z","phase":"prefix-p-forward","work":"encoding-operations","event":"started","completed":1,"total":10,"elapsed_ms":184}
+{"utc":"2026-12-08T08:47:33Z","phase":"prefix-p-forward","work":"encoding-operations","event":"completed","completed":2,"total":10,"elapsed_ms":17979}
+{"utc":"2026-12-08T08:47:33Z","phase":"prefix-message-forward","work":"encoding-operations","event":"started","completed":2,"total":10,"elapsed_ms":17979}
+{"utc":"2026-12-08T08:47:50Z","phase":"prefix-message-forward","work":"encoding-operations","event":"completed","completed":3,"total":10,"elapsed_ms":35706}
+{"utc":"2026-12-08T08:47:50Z","phase":"prefix-product","work":"encoding-operations","event":"started","completed":3,"total":10,"elapsed_ms":35707}
+{"utc":"2026-12-08T08:47:52Z","phase":"prefix-product","work":"encoding-operations","event":"completed","completed":4,"total":10,"elapsed_ms":37551}
+{"utc":"2026-12-08T08:47:52Z","phase":"prefix-inverse","work":"encoding-operations","event":"started","completed":4,"total":10,"elapsed_ms":37551}
+{"utc":"2026-12-08T08:48:10Z","phase":"prefix-inverse","work":"encoding-operations","event":"completed","completed":5,"total":10,"elapsed_ms":54983}
+{"utc":"2026-12-08T08:48:10Z","phase":"promote-prefix","work":"encoding-operations","event":"started","completed":5,"total":10,"elapsed_ms":54983}
+{"utc":"2026-12-08T08:48:10Z","phase":"promote-prefix","work":"encoding-operations","event":"completed","completed":6,"total":10,"elapsed_ms":55069}
+{"utc":"2026-12-08T08:48:10Z","phase":"full-forward","work":"encoding-operations","event":"started","completed":6,"total":10,"elapsed_ms":55069}
+{"utc":"2026-12-08T08:48:37Z","phase":"full-forward","work":"encoding-operations","event":"completed","completed":7,"total":10,"elapsed_ms":82218}
+{"utc":"2026-12-08T08:48:37Z","phase":"spectrum-product","work":"encoding-operations","event":"started","completed":7,"total":10,"elapsed_ms":82218}
+{"utc":"2026-12-08T08:48:38Z","phase":"spectrum-product","work":"encoding-operations","event":"completed","completed":8,"total":10,"elapsed_ms":82954}
+{"utc":"2026-12-08T08:48:38Z","phase":"full-inverse","work":"encoding-operations","event":"started","completed":8,"total":10,"elapsed_ms":82954}
+{"utc":"2026-12-08T08:49:03Z","phase":"full-inverse","work":"encoding-operations","event":"completed","completed":9,"total":10,"elapsed_ms":108610}
+{"utc":"2026-12-08T08:49:03Z","phase":"canonical-assembly","work":"encoding-operations","event":"started","completed":9,"total":10,"elapsed_ms":108610}
+{"utc":"2026-12-08T08:49:04Z","phase":"canonical-assembly","work":"encoding-operations","event":"completed","completed":10,"total":10,"elapsed_ms":109420}
+{"code_sha256":"f9992fa0a354d1154e73ccf110899abd96fb3f08b532fc2ae8a8aa1cfb0b7c47","completed":1,"event":"verified","input_bytes":19380457,"k":11926435,"n":67108864,"output_sha256":"4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369","packed_output_bytes":109051904,"phase":"cli-reference","reference":"resident-cpp","reference_seconds":114.222797892,"reference_workspace_bytes":1121447564,"s":13,"scope":"Reference uses the explicitly named backend plus independent bit-address packing; resident CPP shares native arithmetic and is not an independent Go oracle. Arrays outside streaming-client timing.","support_sha256":"","t":5,"total":1,"unit":"references","utc":"2026-12-08T08:49:07.455434481Z"}
+--- PASS: TestStreamingCLIReferenceFixture (114.23s)
+PASS

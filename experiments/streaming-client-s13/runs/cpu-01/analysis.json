@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "job_id": "94092",
+  "revision": "6d2f9d5910b5497d0ff7448344d6453fd4c3edd1",
+  "source_files_verified": 1130,
+  "retained_payload_bytes": 1627372193,
+  "controller_seconds": 318.8583882630337,
+  "cases": [
+    {
+      "backend": "cpu",
+      "label": "cpu",
+      "CLI_seconds": 143.550473428,
+      "API_seconds": 143.540466353,
+      "encoding_seconds": 142.95394312,
+      "setup_seconds": 0.004680915,
+      "recovery_CLI_seconds": 0.960464275,
+      "owned_host_bytes": 552016,
+      "owned_device_bytes": 0,
+      "peak_RSS_bytes": 69926912
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "ebe030a3be71b4f9058235ef3a6af1c37e3aa1b33a57ca0406602819a3b818f9",
+    "cpu-dry.json": "a74e39ad919b391b87e5163860adb3d922932a903619a8ee91136b2de4dda24f",
+    "cpu-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu-fresh.json": "b9b24a0a21fb100839f0a0a6ee699c90ef644bff1e079634db18b7944745f34a",
+    "cpu-fresh.log": "624d6fef98db2470a6bf7830edeead7e3efffe4ba4662b1209c5331fe70d3478",
+    "cpu-fresh.pprof": "7c62d76915641b80dcc51c90ae230ac3fb5fa694afa0708a9a8dafc903bd02cd",
+    "cpu-recipe.json": "6d0e207d159c9eb16be76c0d239b4a54a5b788047a7b0d7f3a70e13d26cb374c",
+    "cpu-reuse.json": "ec7580a85f2a7f6ed53e94a66acd5da8a351303cdf6ab8d464c1baad66356e5f",
+    "cpu-reuse.log": "b2792e8f0951440d3f8dd1bb3e67d62ace90174b5fc2af34bf90a78c439b225f",
+    "cpu-reuse.pprof": "3765f5f253f00449a00942cf7b5a1c6dced27285030bb5c8287256c51d4530f0",
+    "filesystem.log": "3be6b3a84a2db022d8b7477ec98fbfdd7d4b891ce075d474f026d0d338a89009",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-spec.json": "251841c2475384f02ec592778294b2f81cb9159be4333bc5292e23ac5446b078",
+    "fixture.json": "b7fb02617e9fa0d903b2a81d8bfb2d874617b5f2787153199db428ef206fbc89",
+    "fixture.log": "f26f82084cf10fb9773aadb9324e4355370936883f1c7679a047227bfc43b43c",
+    "fixture.pprof": "fe2b020eec07d98cfa1399395735d0f52080c0f6c696e8db0dd3d9d083d1924b",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "5b50b34c248250e193695f22ced7c8750edc5bf45381accb97e780934c82fc20",
+    "progress.jsonl": "8e5aac0c1f626ccdcccc4c6152b33c93ab8cc8b1f1608993817e18ddc2ea89ad",
+    "results.json": "a0b3efdb2922588bcc16647585faa06c19d370c34adb1d73c2f864e931929453"
+  },
+  "scope": "Public CLI, strict explicit recipe/header-only plan, retained genuine s13/t5 preprocessing reused read-only, reference=resident-cpp, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
+}

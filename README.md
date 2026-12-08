@@ -104,8 +104,11 @@ coefficient reads15157→488/writes14510→97 with identical bytes/output; encod
 CPU1.477 seconds/GPU0.567 seconds at larger explicit bounded tiles. The
 [matched Taylor comparison94084 passed](experiments/streaming-taylor-schedules/report.md#verified-result94084):
 s10 encoding CPU1.425 seconds/GPU0.465 seconds with10 fused stages at unchanged
-buffer capacity. [Next: complete s13 CPU streaming, then GPU](experiments/streaming-client-s13/report.md),
-reusing verified preprocessing within existing per-job storage limits. Unfinished
+buffer capacity. [Complete s13 CPU streaming94092 passed](experiments/streaming-client-s13/report.md#verified-result94092):
+2 min23 seconds encoding,66.688 MiB sampled process RSS,104 MiB tightly packed
+output agreeing with a separate resident native reference (shared arithmetic).
+[Next: s13 GPU streaming](experiments/streaming-client-s13-gpu/report.md), reusing
+verified input/oracle within existing per-job storage limits. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

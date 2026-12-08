@@ -1,0 +1,15 @@
+{
+  "code_sha256": "f9992fa0a354d1154e73ccf110899abd96fb3f08b532fc2ae8a8aa1cfb0b7c47",
+  "input_bytes": 19380457,
+  "k": 11926435,
+  "n": 67108864,
+  "output_sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369",
+  "packed_output_bytes": 109051904,
+  "reference": "resident-cpp",
+  "reference_seconds": 114.222797892,
+  "reference_workspace_bytes": 1121447564,
+  "s": 13,
+  "scope": "Reference uses the explicitly named backend plus independent bit-address packing; resident CPP shares native arithmetic and is not an independent Go oracle. Arrays outside streaming-client timing.",
+  "support_sha256": "",
+  "t": 5
+}

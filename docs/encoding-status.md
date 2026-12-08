@@ -47,17 +47,17 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |---|---|---|---|
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
-|13 |CPU submitted94092; projected encoding2–6 minutes; planned buffers26.125 MiB+1 MiB reserve, RSS unknown |Not run; follows CPU result |[Prepared within existing admission](../experiments/streaming-client-s13/report.md) |
+|13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |Not run; GPU follow-up prepared, plan80 MiB including reserve |[CPU passed94092](../experiments/streaming-client-s13/report.md#verified-result94092) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 Small warm profiled NFS cases use independent Go arithmetic/bit oracles through
 s10, plus source-bound ordinary-build recovery. They establish no laptop/SSD or
-full-size runtime estimate. At s13 a resident native64-bit reference is planned;
+full-size runtime estimate. At s13 the measured resident native64-bit reference agrees;
 it shares arithmetic and provides narrower layout/pipeline agreement. Scheduling
 remains explicit; kernel/layout/buffer trade-offs are detailed in linked reports.
 
 
-**Complete local-file CPU/CUDA streaming is validated through s10; full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
+**Complete local-file streaming passed through s13 on CPU and s10 on CPU/CUDA; s13 GPU validation is next. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -2281,10 +2281,15 @@ then GPU, under existing per-job storage limits. Full s16–18 streaming unrun;
 no resident/default schedule change.
 
 
-Retained s13 CPU streaming **94092 submitted**, source6d2f9d59;
-[receipt](../experiments/streaming-client-s13/submission-cpu-01.json).
-1130 source inputs/trusted retained code digest/preflight capacities passed.
-Same4core16 GiB-host/2 GiB-cache/30-minute validation limits, zero GPUs. Larger
-resident-native reference shares arithmetic; not full independent Go proof.
-Encoding/runtime/RSS pending; GPU follows this terminal notice. Full s16–18
-streaming unrun, no resident/default schedule change.
+Retained s13 CPU streaming **94092 passed**, source6d2f9d59;
+[verified report](../experiments/streaming-client-s13/report.md#verified-result94092).
+1130 frozen inputs/1.516 GiB raw data, source/input/commit/profiles/guards and
+104 MiB tightly packed output agree with resident native64-bit reference. Shared
+arithmetic, not independent full Go proof. HPC4cores16 GiB requested RAM, no GPU.
+CLI143.550 seconds/encoding142.954 seconds (2 min22.954 seconds), sampled streaming
+RSS66.688 MiB, plan26.125 MiB+1 MiB reserve, retained work1 GiB. Reference114.223
+seconds/1.497 GiB sampled RSS is a separate process outside CLI timing. Controller
+318.858 seconds. Ordinary recovery0.96046 seconds with no backend initialization.
+[GPU follow-up](../experiments/streaming-client-s13-gpu/report.md) reuses this
+verified input/oracle/profile, no reference rerun; preflight device plan80 MiB
+includes64 MiB reserve, within512 MiB cap. Full s16–18 streaming unrun; defaults unchanged.

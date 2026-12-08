@@ -5247,10 +5247,41 @@ progress/profiles and phase evidence retained. No new production algorithm/defau
 Full s16–18 streaming/remote adapters/numerical checkpoints still unvalidated.
 
 
-Retained s13 CPU streaming **94092 submitted**, source6d2f9d59;
-[receipt](../experiments/streaming-client-s13/submission-cpu-01.json).
-1130 source inputs/trusted retained code digest/preflight capacities passed.
-Same4core16 GiB-host/2 GiB-cache/30-minute validation limits, zero GPUs. Larger
-resident-native reference shares arithmetic; not full independent Go proof.
-Encoding/runtime/RSS pending; GPU follows this terminal notice. Full s16–18
-streaming unrun, no resident/default schedule change.
+Retained s13 CPU streaming **94092 passed**, source6d2f9d59;
+[verified report](../experiments/streaming-client-s13/report.md#verified-result94092).
+1130 frozen inputs/1.516 GiB raw data, source/input/commit/profiles/guards and
+104 MiB tightly packed output agree with resident native64-bit reference. Shared
+arithmetic, not independent full Go proof. HPC4cores16 GiB requested RAM, no GPU.
+CLI143.550 seconds/encoding142.954 seconds (2 min22.954 seconds), sampled streaming
+RSS66.688 MiB, plan26.125 MiB+1 MiB reserve, retained work1 GiB. Reference114.223
+seconds/1.497 GiB sampled RSS is a separate process outside CLI timing. Controller
+318.858 seconds. Ordinary recovery0.96046 seconds with no backend initialization.
+[GPU follow-up](../experiments/streaming-client-s13-gpu/report.md) reuses this
+verified input/oracle/profile, no reference rerun; preflight device plan80 MiB
+includes64 MiB reserve, within512 MiB cap. Full s16–18 streaming unrun; defaults unchanged.
+
+
+### STREAM-015 s13 GPU with verified retained CPU reference
+
+94092 establishes complete s13 streaming CPU142.954-second encoding at66.688 MiB
+sampled RSS, versus the separate resident reference1.497 GiB RSS. Rows/columns
+100.367 seconds dominate; Taylor29.782 seconds and transpose5.264 seconds remain.
+[GPU follow-up plan](../experiments/streaming-client-s13-gpu/report.md) uses identical
+code/message/4 MiB tile/1024 edge/prefix8/full7/bucket settings, swapping only the
+explicit backend. GPU plan80 MiB includes64 MiB reserve, host26.125 MiB+1 MiB reserve;
+actual ownership/context/RSS/runtime must be measured. Same existing1H200/512 MiB/
+4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation admission.
+
+Pin CPU94092 results and reference-profile digests, recheck completed job/shape/
+code and all retained input/oracle sizes+SHA, copy/recheck under a new private
+namespace before expensive builds. Retain source job/revision/paths/digests and
+label copied reference timing/profile/workspace **historical, not repeated or
+allocated in this job**. Skip reference compilation/execution; use one GPU fresh
+CLI then ordinary-build dry/recovery, retaining all phase evidence. The larger
+oracle shares native arithmetic, only narrower layout/pipeline agreement. Preserve
+CPU work; new GPU data still under1.7 GiB, existing2 GiB per-job ceiling unchanged.
+Projected GPU encoding30–120 seconds/controller1–5 minutes after start excluding
+queue, uncertain transfers/window/NFS effects;600-second CLI/20-minute controller
+cutoffs retain headroom. After terminal evidence compare complete CPU/GPU bottlenecks
+and specify next larger source/storage/time admission, not unrelated small tests.
+Full s16–18 streaming/remote adapters/numerical restart unvalidated; defaults unchanged.

@@ -1,0 +1,178 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "6d2f9d5910b5497d0ff7448344d6453fd4c3edd1",
+  "version": 1,
+  "mode": "encoded",
+  "header_only_unverified": false,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 13,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 11926435,
+      "N": 67108864,
+      "Polynomial": 8219,
+      "Delta": 1,
+      "Omega": 8194,
+      "POffset": 25,
+      "SpectrumOffset": 47705769,
+      "Bytes": 316141225
+    },
+    "Options": {
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 1024,
+        "FuseLevels": 8,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 1024,
+        "FuseLevels": 7,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "Mode": "bucket",
+        "BucketBits": 8,
+        "TagBytes": 65536,
+        "BucketBytes": 4096,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 33554432,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 27394049,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 524288,
+    "InputStagingBytes": 1703937,
+    "DeviceBytes": 0,
+    "WorkspaceBytes": 1073741824,
+    "ArtifactBytes": 316141225,
+    "PackedInputBytes": 19380457,
+    "PackedOutputBytes": 109051904,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 1518708626
+  },
+  "result": {
+    "Plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 13,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 11926435,
+        "N": 67108864,
+        "Polynomial": 8219,
+        "Delta": 1,
+        "Omega": 8194,
+        "POffset": 25,
+        "SpectrumOffset": 47705769,
+        "Bytes": 316141225
+      },
+      "Options": {
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 1024,
+          "FuseLevels": 8,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 1024,
+          "FuseLevels": 7,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 27394049,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 524288,
+      "InputStagingBytes": 1703937,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 1073741824,
+      "ArtifactBytes": 316141225,
+      "PackedInputBytes": 19380457,
+      "PackedOutputBytes": 109051904,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 1518708626
+    },
+    "OutputPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-s13/cpu-01/data/cpu-session/encoded.bin",
+    "SHA256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369",
+    "WorkspacePaths": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-s13/cpu-01/data/cpu-session/work-first.bin",
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-s13/cpu-01/data/cpu-session/work-second.bin"
+    ],
+    "Recovered": false,
+    "Encoding": {
+      "Coefficients": {
+        "ReadCalls": 504823,
+        "WriteCalls": 465291,
+        "ReadBytes": 22456568740,
+        "WriteBytes": 8757460992,
+        "Taylor": 29781677353,
+        "Rows": 56314054487,
+        "Columns": 44052757902,
+        "Transpose": 5264107291,
+        "Pointwise": 3314477760
+      },
+      "Output": {
+        "ReadBytes": 1342177276,
+        "WriteBytes": 1182793728,
+        "ReadCalls": 24576,
+        "WriteCalls": 140929,
+        "PackedBytes": 109051904,
+        "Tag": 881913625,
+        "NativeTags": 498328214,
+        "Partition": 1093327554,
+        "Pack": 1151292826,
+        "SHA256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+      },
+      "PackedInputReadCalls": 12,
+      "PackedInputReadBytes": 19380457,
+      "CoefficientSeconds": 139.665873319,
+      "OutputSeconds": 3.288057962,
+      "TotalSeconds": 142.95394312,
+      "SHA256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+    },
+    "BackendOwnedHostBytes": 552016,
+    "BackendOwnedDeviceBytes": 0,
+    "CodeVerificationSeconds": 0.440586234,
+    "InputAdmissionSeconds": 0.00321764,
+    "BackendSetupSeconds": 0.004680915,
+    "BindingSeconds": 0.106654375,
+    "RecoverySeconds": 0,
+    "PublicationSeconds": 0.006228587,
+    "TotalSeconds": 143.540466353
+  },
+  "cpu_profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-client-s13/runs/cpu-01/cpu-fresh.pprof",
+  "wall_seconds": 143.550473428
+}

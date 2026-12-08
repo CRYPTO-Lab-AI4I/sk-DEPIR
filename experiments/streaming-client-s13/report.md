@@ -1,6 +1,6 @@
 # Complete CPU streaming client at s13
 
-STREAM-023. Prepared; no new result claimed. [Runner](run.sbatch),
+STREAM-023. **Complete CPU streaming validation passed94092.** [Runner](run.sbatch),
 [configuration](run.py), [controller regression](test_controller.py),
 [shared controller](../streaming-client-cli/run.py), [analyzer](analyze.py),
 [reference fixture/regression](../../encoding/liftrs-shared/streaming_cli_fixture_test.go),
@@ -98,5 +98,46 @@ No unrelated small validation. Source/receipt/results linked after submission.
 [Results](runs/cpu-01/), [Slurm log](slurm-94092.log), raw retained data
 `.cache/liftrs/streaming-client-s13/cpu-01/`. Existing CPU-only resource subset,
 no GPU allocation or CUDA build. Actual reference/encoding/runtime/RSS/results
-pending. Estimated controller3–12 minutes after start excluding queue. Completion
+verified below. Estimated controller3–12 minutes after start excluding queue. Completion
 notifier registered outside Git; yield without polling. GPU follows evidence review.
+
+## Verified result94092
+
+[Independent evidence analyzer](analyze.py), [analysis](runs/cpu-01/analysis.json),
+[saved results/reference/CLI profiles](runs/cpu-01/), [receipt](submission-cpu-01.json).
+All1130 frozen source inputs,1627372193 retained raw bytes, code/input/commit/profile/
+resource guards and full packed output match the resident64-bit native reference.
+This shares native arithmetic: larger layout/pipeline agreement, **not an independent
+Go arithmetic proof**. Small complete Go-oracle validation remains through s10.
+
+| HPC4-core CPU measurement | Verified result |
+|---|---|
+| Initial CLI runtime |143.550 seconds (2 min23.550 seconds) |
+| API runtime including code verification/setup |143.540 seconds |
+| Encoding runtime |142.954 seconds (2 min22.954 seconds) |
+| Backend setup runtime |0.00468 seconds |
+| Ordinary output-recovery CLI runtime |0.96046 seconds |
+| Sampled peak streaming process-group RSS |66.688 MiB |
+| Resident reference runtime, outside CLI |114.223 seconds |
+| Sampled peak reference process-group RSS, separate process |1.497 GiB |
+| Complete controller including builds/reference/checks |318.858 seconds (5 min18.858 seconds) |
+
+HPC4 CPU cores/16 GiB requested RAM, no GPU/CUDA. Principal client plan26.125 MiB
+plus1 MiB managed reserve; native-owned host metadata539.078 KiB (not RSS); driver
+memory not applicable. Reference workspace1069.496 MiB, arrays/runtime extra.
+Work1 GiB, input19380457 bytes (18.483 MiB), encoded output109051904 bytes (104 MiB),
+all raw retained data1.516 GiB. Packed output SHA:
+`4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369`.
+The ordinary-build recovery revalidated source/input/output without backend setup.
+
+Coefficient stage: rows56.314 seconds, columns44.053 seconds, Taylor29.782 seconds,
+transpose5.264 seconds, pointwise3.314 seconds. It made504823 logical reads/465291
+writes,20.914 GiB read/8.156 GiB written. Canonical output took3.288 seconds with
+1.250 GiB logical reads/1.102 GiB writes; physical NFS/disk traffic is unmeasured.
+Profiles include multi-core native CPU time, not just wall time. One profiled warm
+HPC NFS sample, no laptop/SSD or full-size s16–18 projection established.
+
+Next [s13 GPU streaming](../streaming-client-s13-gpu/report.md) reuses the saved
+input/oracle/reference profile with pinned CPU-result/profile digests; preserve
+all CPU work, no reference/preprocessing rerun. GPU plan80 MiB including64 MiB
+reserve fits the existing512 MiB cap. Actual GPU runtime/memory remain unmeasured.

@@ -63,6 +63,35 @@ def verify(fixture,cases):
     return cases
 
 
+def reuse_reference(data,out,record):
+    """Copy trusted completed input/oracle, retaining its original provenance."""
+    path=ROOT/'experiments'/CONFIG['reference_results']
+    raw=path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==CONFIG['reference_results_sha256']
+    previous=json.loads(raw)
+    assert previous['status']=='passed' and previous['job_id']==CONFIG['reference_job_id']
+    fixture=previous['fixture']
+    assert tuple(fixture[k]for k in ('s','t','k','n'))==tuple(CONFIG[k]for k in ('s','t','k','n'))
+    assert fixture['code_sha256']==CONFIG['code_sha256'] and fixture['reference']==CONFIG['reference']
+    source=Path(previous['cache'])/'data'
+    provenance=dict(results=str(path),results_sha256=CONFIG['reference_results_sha256'],job_id=previous['job_id'],revision=previous['revision'],profile_kind='historical resident reference, not rerun or current-job allocation',files={})
+    for name in ('message-packed.bin','oracle-packed.bin'):
+        origin=source/name;expected=previous['payloads'][str(origin)]
+        assert origin.stat().st_size==expected['bytes']
+        with origin.open('rb')as f:assert hashlib.file_digest(f,'sha256').hexdigest()==expected['sha256']
+        if name=='oracle-packed.bin':assert expected['sha256']==fixture['output_sha256']
+        shutil.copyfile(origin,data/name)
+        with (data/name).open('rb')as f:assert hashlib.file_digest(f,'sha256').hexdigest()==expected['sha256']
+        provenance['files'][str(origin)]=expected
+    profile=path.parent/'fixture.pprof'
+    digest=hashlib.sha256(profile.read_bytes()).hexdigest()
+    assert digest==CONFIG['reference_profile_sha256']
+    shutil.copyfile(profile,out/'fixture.pprof')
+    provenance['files'][str(profile)]=dict(bytes=profile.stat().st_size,sha256=digest)
+    record['reference_source']=provenance
+    (out/'fixture.json').write_text(json.dumps(fixture,indent=2)+'\n')
+
+
 def workload(run,source,cache,out,record,env,go):
     use_cuda='cuda'in CONFIG.get('backends',('cpu','cuda'))
     if use_cuda:assert shutil.which('nvcc')
@@ -78,6 +107,8 @@ def workload(run,source,cache,out,record,env,go):
         assert digest==previous['cache_sha256'][CONFIG.get('cache_prefix',origin.name+'/')+original]==expected
         shutil.copyfile(path,data/target)
         record['preprocessing_source']['files'][str(path)]=dict(bytes=path.stat().st_size,sha256=digest)
+    reused=bool(CONFIG.get('reference_results'))
+    if reused:reuse_reference(data,out,record)
     library=cache/'libliftrs-cuda.so';binary=cache/'pir-encode';plain=cache/'pir-encode-ordinary';fixture=cache/'fixture.test'
     env['GOMAXPROCS']='4'
     if use_cuda:run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library],source,180)
@@ -87,13 +118,13 @@ def workload(run,source,cache,out,record,env,go):
     run('ordinary-build',[go,'build','-ldflags',linked,'-o',plain,'./cmd/pir-encode'],source,420)
     native_reference=CONFIG.get('reference')=='resident-cpp'
     env['CGO_ENABLED']='1'if native_reference else '0'
-    run('fixture-build',[go,'test',*(['-tags','liftrs_cpp']if native_reference else []),'-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
+    if not reused:run('fixture-build',[go,'test',*(['-tags','liftrs_cpp']if native_reference else []),'-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
     run('filesystem',['df','-T',cache],source,15)
     manifest=out/'fixture-spec.json';manifest.write_text(json.dumps(CONFIG,indent=2)+'\n')
     env.update(PIR_STREAM_CLI_DATA=str(data),PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_CLI_FIXTURE=str(manifest))
     env['LIFTRS_CPU_PROGRESS']='1'
     reference_seconds=CONFIG.get('reference_seconds',120)
-    run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
+    if not reused:run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
@@ -132,7 +163,7 @@ def workload(run,source,cache,out,record,env,go):
         assert commit['SourceSHA256']==record['payloads'][str(session/'source.json')]['sha256']
         assert commit['OutputSHA256']==record['fixture']['output_sha256']
     run('profile',[go,'tool','pprof','-top','-nodecount=25',binary,out/(record['cases'][-1]['label']+'-fresh.pprof')],source,60)
-    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, reference={CONFIG.get('reference','independent-go')}, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
+    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, reference={CONFIG.get('reference','independent-go')}, reused-reference={reused}, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
 
 
 if __name__=='__main__':BASE['main'](workload)
