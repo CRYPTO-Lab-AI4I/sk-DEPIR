@@ -2227,3 +2227,10 @@ MiB (context extra); host plan12.237 MiB plus1 MiB managed reserve, distinct fro
 RSS. Small profiled warm NFS pair, not laptop/SSD or a full-size speedup estimate.
 The [next I/O optimization](../experiments/streaming-contiguous-io/report.md) uses
 larger explicit tiles and contiguous transpose spans; resident defaults unchanged.
+
+
+Contiguous transpose I/O validation **93930 submitted**, source2131537e;
+[receipt](../experiments/streaming-contiguous-io/submission-io-01.json).
+1121 source inputs/retained source hashes/preflight capacities passed. Same existing
+one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
+pending. Full s16–18 streaming unrun, no resident/default schedule change.

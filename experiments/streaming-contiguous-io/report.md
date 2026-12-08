@@ -74,3 +74,12 @@ After terminal notice, reconcile frozen source/reference/packed output/commit/
 profile/resource evidence; compare whole pipeline times, transpose/call/traffic
 counters and actual memory with93924. Update the primary scaling reference before
 selecting the next bottleneck or a larger complete shape within resource admission.
+
+## Submission93930
+
+[Immutable receipt](submission-io-01.json), source2131537e,
+1121 committed inputs and retained code/support hashes passed preflight.
+[Results](runs/io-01/), [Slurm log](slurm-93930.log), raw retained data
+`.cache/liftrs/streaming-contiguous-io/io-01/`. Existing admitted limits unchanged;
+actual reference/encoding/memory/runtime results pending. Estimate1–4 minutes
+after start excluding queue. Register ignored notifier and yield, no agent polling.

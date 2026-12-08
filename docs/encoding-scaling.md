@@ -5158,3 +5158,10 @@ existing1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute allocation
 [Runner/resource plan](../experiments/streaming-contiguous-io/report.md). Compare
 full phase/call/byte counters and initial setup-inclusive latency before growing
 size; avoid unrelated validation suites. Full s16–18/remote/numerical restart unrun.
+
+
+Contiguous transpose I/O validation **93930 submitted**, source2131537e;
+[receipt](../experiments/streaming-contiguous-io/submission-io-01.json).
+1121 source inputs/retained source hashes/preflight capacities passed. Same existing
+one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
+pending. Full s16–18 streaming unrun, no resident/default schedule change.
