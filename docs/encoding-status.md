@@ -73,6 +73,14 @@ chunks. Metal remains a later backend. Secret permutation/masking are explicitly
 [Concrete plan](encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
 [resource model and reproduction](../experiments/streaming-client-plan/report.md).
 
+Disk allowances and RAM are separate. A per-job “retained data” cap limits files
+kept on disk (working files, copied preprocessing, input/output and benchmark
+oracles/profiles); it is not a RAM request. The pending s14 cap is8 GiB disk,
+with16 GiB requested host RAM unchanged and about6.15 GiB actual disk projected.
+A production client omits the duplicate benchmark oracle. Small s13 measurements
+use66.688 MiB CPU RSS or186.469–743.926 MiB GPU-host RSS; these do not establish
+full-size memory requirements.
+
 Target laptop profile:16 GiB RAM,4–8 workers, at most4 GiB native buffers and
 8 GiB target process RSS; cache/OS memory needs separate total-memory validation.
 CPU builds require neither CUDA nor MPI. A32 GiB small server may choose larger
@@ -105,6 +113,22 @@ or recovery generations are extra. At s18, work files are1024 GiB; encoding
 artifact572.723 GiB; packed output144 GiB. The old disk-mode rows below describe
 its owning input/output implementation and must not be interpreted as this new
 bounded-memory client. All existing resident CPU/GPU defaults remain available.
+
+For s16–18 the16 GiB host /4–8 worker /up-to8 GiB process RSS profile is an
+engineering target, not a measured minimum or validated full-size bound. Optional
+CUDA-owned buffers target at most512 MiB; physical VRAM needs additional context/
+driver space, and consumer-GPU performance is not measured. Current storage
+projections above retain the entire public code cache and final packed output.
+
+A future verified remote-source/remote-sink path could omit that full cache and
+output staging. Keeping the same two local workfiles, packed input and20% margin
+would then require roughly79 GiB /316 GiB /1.24 TiB for s16/17/18. This is only
+storage arithmetic: remote adapters/chunk authentication/traffic/retry/runtime
+are unimplemented or unmeasured, not a selected cost-free trade-off. The current
+s18 design still needs1 TiB of local working files even in that scenario. A small
+SSD laptop cannot meet that disk requirement; sufficient local/external SSD space
+is required. A16–32 GiB small server is a plausible capacity target, not demonstrated
+end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
 ### Streaming bottleneck audit and first resource API
 

@@ -1,6 +1,9 @@
 # Low-memory streaming-client resource model
 
-SCALING-205; revised SCALING-206/207, 2026-12-07. **Design projections, not a runnable streaming encoder.**
+SCALING-205; revised SCALING-206/207, 2026-12-07. **Full-size s16–18 projections; no full-size streaming measurement.**
+Complete local CPU/CUDA streaming now passes through s13; see the maintained
+status for current results. Older implementation statements below describe the
+original reference paths, not the subsequently added shared streaming client.
 [Model and self-checks](model.py), [generated estimates](estimates.json),
 [implementation plan](../../docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205),
 [maintained status](../../docs/encoding-status.md#low-memory-streaming-client-target).
@@ -20,7 +23,7 @@ artifact size is checked against the passed85695 publication. See
 [current disk schedule](../../encoding/liftrs-cpp/disk_online.hpp),
 [disk transforms](../../encoding/liftrs-cpp/disk_matrix.hpp), and
 [measured s16 disk run74253](../encoding-table/report.md#completed-disk-s16).
-The present disk encoder still owns full input/output RAM arrays, and its
+The older reference disk encoder owns full input/output RAM arrays, and its
 32-bit extension implementation stops at s16. The proposed path removes both
 arrays, supports the appropriate extension width and adds bounded canonical
 ordering; the existing disk measurement does not validate those changes.
@@ -227,3 +230,33 @@ algorithm/layout changes their requirements. No numerical implementation or
 experiment was performed during this planning revision; CPU timing extrapolations
 must not be presented as GPU estimates. Metal and secret permutation/masking
 remain deferred; no resource budget is increased.
+
+## RAM versus disk clarification (2026-12-08)
+
+Retained-file experiment caps are persistent **disk**, separate from requested
+RAM and sampled process RSS. For example, proposed s14 retention8 GiB caps an
+estimated6.148 GiB including4 GiB work and a duplicate448 MiB test oracle. Host
+request remains16 GiB /12 GiB RSS guard, not8 GiB. Real clients omit the test oracle.
+For s16–18, the profile remains16 GiB RAM/4–8 CPU workers, target RSS at most8 GiB
+and at most4 GiB native buffers;32 GiB servers may choose more. These are engineering
+targets, not measured full-size requirements. Optional CUDA-owned buffers at most
+512 MiB exclude context/driver and do not establish minimum physical VRAM. RAM
+capacity is plausible, but optimized full-size runtime remains unknown.
+
+The storage table includes full code cache, input, work, final output and20% spare.
+A future authenticated remote input/output adapter could omit full code-cache and
+output staging. Keeping input/two workfiles/20% margin yields78.853 GiB at s16,
+316.406 GiB at s17 and1269.788 GiB (1.240 TiB) at s18. This is a conditional storage
+scenario, not an implemented/validated mode or resource admission. It may incur
+repeated downloads and needs trusted chunk verification/retries; network/runtime
+costs remain unmeasured. Local1 TiB work at s18 remains. Avoid claiming practical
+laptop s18 runtime from these capacities. Reproduce the scenario from the same model:
+
+```sh
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+for row in json.loads(Path('experiments/streaming-client-plan/estimates.json').read_text())['rows']:
+    print(row['s'], 1.2*(row['packed_plaintext_GiB']+row['two_reused_work_files_GiB']), 'GiB')
+PY
+```

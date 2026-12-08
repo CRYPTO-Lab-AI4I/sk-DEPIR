@@ -113,7 +113,9 @@ matching CPU output. The [explicit larger-buffer trial94094 passed](experiments/
 40.093 seconds encoding,743.926 MiB host RSS/256.257 MiB owned GPU, a10.5% gain
 for much more memory; both settings remain explicit. [Next s14 scripts and resource plan](experiments/streaming-client-s14/report.md)
 are ready for storage/deadline agreement, with retained laptop preprocessing/output
-and bounded seed-matched input generation, no new reference encoding. Unfinished
+and bounded seed-matched input generation, no new reference encoding.
+Retained-data budgets mean **disk space**, separate from RAM; see the
+[RAM/disk sizing clarification](experiments/streaming-client-plan/report.md#ram-versus-disk-clarification-2026-12-08). Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

@@ -40,9 +40,19 @@ use streaming buffers rather than reading multi-GiB workfiles into RAM.
 
 ## Proposed admitted resources: CPU first, GPU after evidence review
 
+**“Retained data” is disk space, not RAM.** The proposed8 GiB is a per-job ceiling
+for files kept after completion:4 GiB working files, about1.19 GiB copied public
+code,85.076 MiB input,448 MiB encoded output and448 MiB extra test-reference output,
+plus binaries/profiles/metadata. Estimated actual retention is6.148 GiB; a real
+client would not need the duplicate test oracle. RAM is separately16 GiB requested
+with a12 GiB process RSS guard; these are experiment limits, not measured client
+requirements. No RAM increase is requested. The8 GiB disk/deadline request remains
+pending; a clarification question is not resource approval.
+
+
 | Per-job limit | Existing validation | Requested s14 |
 |---|---|---|
-| New retained cache/work/output |2 GiB |**8 GiB** |
+| Retained disk files: cache/work/output |2 GiB |**8 GiB** |
 | CLI worker deadline |10 minutes |**20 minutes** |
 | Controller deadline |20 minutes |**30 minutes** |
 | Slurm scheduler cutoff |30 minutes |**40 minutes** |

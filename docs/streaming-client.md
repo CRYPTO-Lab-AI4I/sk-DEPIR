@@ -260,3 +260,13 @@ new retained-storage/deadline agreement before submission. Existing verified
 laptop code/output are reused; a bounded deterministic seed71 fixture reconstructs
 only the packed input. This is benchmark data generation, not protocol randomness.
 New measurements run on HPC, with historical native reference limits documented.
+
+
+Resource labels distinguish disk from RAM. An experiment's retained-data limit is
+on-disk files kept after completion; it does not reserve that amount of RAM.
+The [s16–18 sizing model](../experiments/streaming-client-plan/report.md#ram-versus-disk-clarification-2026-12-08)
+targets16 GiB RAM with at most8 GiB process RSS, not demonstrated full-size bounds.
+Current local disk projections include preprocessing cache/input/output staging
+and two workfiles, totaling112 GiB/528 GiB/2.08 TiB including20% margin at s16/17/18.
+Remote-source/sink adapters may remove cache/staging after implementation and
+measurement, but not the current1 TiB of s18 workfiles. Runtime remains unmeasured.
