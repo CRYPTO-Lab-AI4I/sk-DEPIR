@@ -1,0 +1,29 @@
+{
+  "job_id": "93924",
+  "name": "s10-01",
+  "recorded_utc": "2026-12-08T08:20:34.117930+00:00",
+  "revision": "df242d96cf13ef3b09c5ad8066101a4a85d25e65",
+  "command": "sbatch --parsable --output=experiments/streaming-client-s10/slurm-%j.log experiments/streaming-client-s10/run.sbatch s10-01 --revision df242d96",
+  "results": "experiments/streaming-client-s10/runs/s10-01",
+  "log": "experiments/streaming-client-s10/slurm-93924.log",
+  "cache": ".cache/liftrs/streaming-client-s10/s10-01",
+  "resources": "HPC1 H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged subset of existing one-H200/512-MiB validation approval; no increase",
+  "scope": "Retained verified genuine s10/t5,N1048576,K146641, independent Go array/prefix/canonical bit oracle, tightly packed10-bit input/output. CPU/CUDA fresh, ordinary CLI dry/recovery, shared runner/API/CLI. No preprocessing rerun or full s18/laptop/SSD baseline.",
+  "source_preflight_inputs": 1117,
+  "fixture": {
+    "s": 10,
+    "t": 5,
+    "k": 146641,
+    "n": 1048576,
+    "support_width": 8,
+    "code_sha256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+    "support_sha256": "21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693",
+    "origin": "distributed-discovery-restart/recovery-01/cold",
+    "provenance": "distributed-discovery-restart/runs/recovery-01/results.json",
+    "tile_bytes": 1048576,
+    "transpose_edge": 512,
+    "fuse_levels": 8
+  },
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

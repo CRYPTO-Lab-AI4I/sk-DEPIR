@@ -2209,3 +2209,10 @@ I/O dominates this small warm-NFS case. No full-size/laptop/SSD prediction.
 Next [retained s10 complete CLI case](../experiments/streaming-client-s10/report.md)
 uses wider tiles and10-bit packing under the same admitted limits. Full streaming
 s16–18 remain unrun; resident defaults unchanged.
+
+
+Retained s10 complete CLI validation **93924 submitted**, source df242d96;
+[receipt](../experiments/streaming-client-s10/submission-s10-01.json).
+1117 source inputs/retained source hashes/preflight plan pass. Same approved
+one-H200/512 MiB-device/4core16 GiB-host/30-minute validation limits; actual
+encoding/reference results pending. Full streaming s16–18 remain unrun.

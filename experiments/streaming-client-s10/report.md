@@ -80,3 +80,13 @@ encoding host12831751 bytes plus1048576 managed reserve; GPU plan71303168 bytes
 bytes; complete local-file plan23445351 bytes per backend. These are admitted
 capacities, not measured RSS or actual GPU ownership. Source fixture/controller
 ordinary and combined-native tests, combined vet, shell and runner checks passed.
+
+## Submission93924
+
+[Immutable receipt](submission-s10-01.json), source df242d96,
+1117 committed source inputs and both retained preprocessing hashes passed preflight.
+[Results](runs/s10-01/), [Slurm log](slurm-93924.log), raw cache
+`.cache/liftrs/streaming-client-s10/s10-01/`. Same admitted validation budget.
+Estimated2–8 minutes after start excluding queue; actual reference/CLI timings,
+RSS and correctness remain pending. Completion notifier registered outside Git;
+no agent monitoring. Submission is not success.

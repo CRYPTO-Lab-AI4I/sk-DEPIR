@@ -5116,3 +5116,10 @@ unchanged admission. Target controller2–8 minutes excluding queue (projection;
 phase/call/traffic and setup to choose the next runtime improvement or scale step;
 do not add unrelated validation. Numerical restart/remote adapters/full s16–18
 streaming remain unfinished, resident defaults unchanged.
+
+
+Retained s10 complete CLI validation **93924 submitted**, source df242d96;
+[receipt](../experiments/streaming-client-s10/submission-s10-01.json).
+1117 source inputs/retained source hashes/preflight plan pass. Same approved
+one-H200/512 MiB-device/4core16 GiB-host/30-minute validation limits; actual
+encoding/reference results pending. Full streaming s16–18 remain unrun.
