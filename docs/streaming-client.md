@@ -247,9 +247,16 @@ arrays are loaded by the GPU client, and copied reference clocks/memory are not
 current-job measurements. CPU work remains retained; no implicit regeneration.
 
 GPU s13 encoding passed in44.786 seconds at186.469 MiB sampled host RSS and16.257
-MiB owned device memory (context extra). [The next explicit candidate](../experiments/streaming-s13-large-tiles/report.md)
+MiB owned device memory (context extra). [The passed explicit candidate94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094)
 uses64 MiB tiles/prefix12/full11 fused levels/4096 edge: host plan282.983 MiB+1 MiB
 reserve versus26.125+1 MiB, device plan320 versus80 MiB including reserves, unchanged
 work storage. More CPU block work and fewer file/GPU windows may help, but runtime
-penalty is unmeasured; the smaller validated schedule stays available. It changes
+penalty is measured: encoding44.786→40.093 seconds, host RSS186.469→743.926 MiB,
+owned device16.257→256.257 MiB. The smaller validated schedule stays available. It changes
 no defaults or public backend requirements.
+
+The [prepared s14 experiments](../experiments/streaming-client-s14/report.md) need
+new retained-storage/deadline agreement before submission. Existing verified
+laptop code/output are reused; a bounded deterministic seed71 fixture reconstructs
+only the packed input. This is benchmark data generation, not protocol randomness.
+New measurements run on HPC, with historical native reference limits documented.

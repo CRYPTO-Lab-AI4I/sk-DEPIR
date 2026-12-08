@@ -1,6 +1,6 @@
 # Explicit larger tiles for s13 GPU streaming
 
-STREAM-025. Prepared; no new result claimed. [Runner](run.sbatch),
+STREAM-025. **Explicit larger-buffer validation passed94094.** [Runner](run.sbatch),
 [configuration](run.py), [controller regression](test_controller.py),
 [shared controller](../streaming-client-cli/run.py), [analyzer](analyze.py),
 [public API](../../encoding/liftrs-shared/streaming_api.go).
@@ -83,6 +83,42 @@ Source/receipt/results linked after submission.
 1138 committed inputs and pinned CPU94092 result/reference-profile hashes passed
 preflight. [Results](runs/tiles-01/), [Slurm log](slurm-94094.log), raw retained data
 `.cache/liftrs/streaming-s13-large-tiles/tiles-01/`. Existing admitted limits unchanged;
-actual output-agreement/runtime/RSS/device results pending. Projected controller1–5
+actual output-agreement/runtime/RSS/device results verified below. Projected controller1–5
 minutes after start excluding queue. No default adoption/reference rerun. Completion
 notifier registered outside Git; yield without polling.
+
+## Verified result94094
+
+[Independent analyzer](analyze.py), [analysis](runs/tiles-01/analysis.json),
+[saved results/reference/CLI profiles](runs/tiles-01/), [receipt](submission-tiles-01.json).
+All1138 frozen inputs,1627372318 raw retained bytes, pinned CPU reference/code/input/
+commit/profiles/guards and104 MiB tightly packed output pass. Same output SHA as
+94092/94093. No preprocessing/reference rerun; historical native oracle shares
+arithmetic, not a full independent Go proof. Controller107.816 seconds.
+
+| s13 HPC1 H200/4core setting | Encoding runtime | Initial CLI runtime | Sampled peak process-group RSS | Owned GPU memory |
+|---|---|---|---|---|
+|4 MiB tiles,94093 |44.786 seconds |47.096 seconds |186.469 MiB |16.257 MiB |
+|64 MiB tiles,94094 |40.093 seconds |42.382 seconds |743.926 MiB |256.257 MiB |
+
+Backend setup0.98465 seconds, ordinary recovery0.95607 seconds. Larger planned host
+282.983 MiB+1 MiB reserve, device320 MiB including64 MiB reserve; actual RSS is
+larger than principal buffers and includes phase/allocator/runtime/context effects,
+which are not separately attributed. Metadata host635.070 KiB, not total memory.
+Work1 GiB/raw retained1.516 GiB unchanged. Encoding improved about10.5%, for about
+4 times host RSS and15.8 times owned device memory. Both settings remain explicit;
+use the faster measured setting when its admitted budgets fit, smaller mode when
+memory constrains it. No implicit default or consumer-GPU prediction.
+
+Taylor28.389→18.446 seconds, but rows/columns5.796→10.866 seconds; transpose5.341→5.362
+seconds. Larger batches/fusion/edge change together, and measurements are separate
+profiled warm-NFS allocations; no isolated cause/general speedup claim. Coefficient
+reads504823→99174/writes465291→91375; read bytes22456568740→9437645732, write
+bytes8757460992→6475956224. Packed input reads12→1, same19380457 bytes. Output
+ordering/packing3.146 seconds, same104 MiB output and logical output bytes.
+
+Next [concrete s14 resource plan](../streaming-client-s14/report.md) reuses verified
+laptop s14 online code/packed output and reconstructs its seed71 input in bounded
+memory, avoiding new preprocessing/reference encoding. CPU then GPU;8 GiB new
+retention and longer controller/deadline limits require agreement before submission.
+Full s16–18 streaming/remote adapters/numerical restart unvalidated.

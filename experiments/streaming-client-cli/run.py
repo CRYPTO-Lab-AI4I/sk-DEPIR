@@ -38,7 +38,9 @@ def verify(fixture,cases):
     assert fixture['code_sha256']==CONFIG['code_sha256'] and fixture['support_sha256']==CONFIG['support_sha256']
     assert fixture['input_bytes']==packed_input and fixture['packed_output_bytes']==packed_output
     if CONFIG.get('reference'):
-        assert fixture['reference']==CONFIG['reference'] and 0<fixture['reference_workspace_bytes']<=4<<30
+        assert fixture['reference']==CONFIG['reference']
+        if CONFIG['reference']=='resident-cpp':assert 0<fixture['reference_workspace_bytes']<=4<<30
+        elif CONFIG['reference']=='historical-packed':assert fixture['reference_workspace_bytes']==0 and fixture['reference_seconds']==0
     expected=case_schedule()
     assert len(cases)==len(expected)
     for row,(schedule,backend,label) in zip(cases,expected):
@@ -101,9 +103,11 @@ def workload(run,source,cache,out,record,env,go):
     origin=ROOT/'.cache/liftrs'/CONFIG['origin']
     record['preprocessing_source']=dict(report='experiments/'+CONFIG['provenance'].split('/')[0]+'/report.md',results=str(provenance),revision=previous['revision'],files={})
     originals=[(CONFIG.get('code_name',f"s{CONFIG['s']}-code.bin"),'online.bin',CONFIG['code_sha256'])]
+    if CONFIG.get('oracle_name'):originals.append((CONFIG['oracle_name'],'oracle-packed.bin',CONFIG['oracle_sha256']))
     if CONFIG['support_sha256']:originals.append((f"s{CONFIG['s']}-support.bin",'support.bin',CONFIG['support_sha256']))
     for original,target,expected in originals:
-        path=origin/original;digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        path=origin/original
+        with path.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
         assert digest==previous['cache_sha256'][CONFIG.get('cache_prefix',origin.name+'/')+original]==expected
         shutil.copyfile(path,data/target)
         record['preprocessing_source']['files'][str(path)]=dict(bytes=path.stat().st_size,sha256=digest)
@@ -124,7 +128,7 @@ def workload(run,source,cache,out,record,env,go):
     env.update(PIR_STREAM_CLI_DATA=str(data),PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_CLI_FIXTURE=str(manifest))
     env['LIFTRS_CPU_PROGRESS']='1'
     reference_seconds=CONFIG.get('reference_seconds',120)
-    if not reused:run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
+    if not reused:run('fixture',[fixture,'-test.run=^'+CONFIG.get('fixture_test','TestStreamingCLIReferenceFixture')+'$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
@@ -146,11 +150,15 @@ def workload(run,source,cache,out,record,env,go):
     record['payloads']={}
     for p in data.rglob('*'):
         if not p.is_file():continue
-        digest=hashlib.sha256(p.read_bytes()).hexdigest();size=p.stat().st_size
+
+        with p.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
+        size=p.stat().st_size
         if p.name=='online.bin':assert digest==CONFIG['code_sha256']
         elif p.name=='support.bin':assert digest==CONFIG['support_sha256']
         elif p.name in ('encoded.bin','oracle-packed.bin'):assert digest==record['fixture']['output_sha256']and size==CONFIG['n']*CONFIG['s']//8
-        elif p.name=='message-packed.bin':assert size==(CONFIG['k']*CONFIG['s']+7)//8
+        elif p.name=='message-packed.bin':
+            assert size==(CONFIG['k']*CONFIG['s']+7)//8
+            if record['fixture'].get('input_sha256'):assert digest==record['fixture']['input_sha256']
         elif p.name.startswith('work-'):assert size==8*CONFIG['n']
         elif p.name=='owner.lock':assert size==0
         else:assert p.name in ('source.json','output-ready.json','commit.json')and size<=65536
@@ -163,7 +171,7 @@ def workload(run,source,cache,out,record,env,go):
         assert commit['SourceSHA256']==record['payloads'][str(session/'source.json')]['sha256']
         assert commit['OutputSHA256']==record['fixture']['output_sha256']
     run('profile',[go,'tool','pprof','-top','-nodecount=25',binary,out/(record['cases'][-1]['label']+'-fresh.pprof')],source,60)
-    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, reference={CONFIG.get('reference','independent-go')}, reused-reference={reused}, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
+    record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, reference={CONFIG.get('reference','independent-go')}, retained-reference={reused or bool(CONFIG.get('oracle_name'))}, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
 
 
 if __name__=='__main__':BASE['main'](workload)

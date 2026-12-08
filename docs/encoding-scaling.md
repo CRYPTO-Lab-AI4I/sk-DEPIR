@@ -5324,9 +5324,46 @@ complete source/storage/time admission. s14's4 GiB workfiles cannot fit current
 storage agreement. Full s16–18 streaming/remote/numerical restart remain unvalidated.
 
 
-Explicit larger-tile s13 trial **94094 submitted**, sourceba0e895b;
-[receipt](../experiments/streaming-s13-large-tiles/submission-tiles-01.json).
-1138 source inputs/pinned CPU94092 reference/preflight capacities passed.
-Same1H200/512 MiB-device/4core16 GiB-host/2 GiB-cache/30-minute validation limits.
-Planned host282.983 MiB+1 MiB reserve/device320 MiB reserve-inclusive, same1 GiB work;
-measured benefit/penalty unknown, no default change. Full s16–18 streaming unrun.
+Explicit larger-tile s13 validation **94094 passed**, sourceba0e895b;
+[verified report](../experiments/streaming-s13-large-tiles/report.md#verified-result94094).
+1138 frozen inputs/1.516 GiB raw data, source/pinned CPU oracle/output/commit/profile/
+guards pass. Encoding44.786→40.093 seconds, CLI47.096→42.382 seconds; sampled host
+RSS186.469→743.926 MiB and owned GPU16.257→256.257 MiB, context extra. About10.5%
+faster encoding for much more memory; explicit settings retained, no automatic
+default. Plan282.983 MiB+1 MiB host/device320 MiB reserve-inclusive, work1 GiB.
+Taylor28.389→18.446 seconds, vector phases5.796→10.866 seconds; coefficient calls
+504823/465291→99174/91375 reads/writes. Separate profiled warm HPC NFS samples,
+no isolated/full-size speedup claim. [Prepared s14 admission](../experiments/streaming-client-s14/report.md)
+awaits storage/deadline agreement; no s14 job submitted. Full s16–18 streaming unrun.
+
+
+### STREAM-017 concrete s14 admission, no new reference encoding
+
+94094 gives modest10.5% GPU speed gain at64 MiB tiles for much higher measured
+RSS/device memory; keep both explicit settings. Prepare the larger complete test
+using retained verified laptop s14 online.bin and word-packed.bin, published cache
+hashes and source9ac6ae8. Same canonical output seed71 is reconstructed in a bounded
+64 KiB packed-input generator, not a resident database or new reference encoding.
+Current HPC measurements remain distinct from that laptop provenance/old resident
+result. Independent bit/Go fixture tests validate seed/packing/flush/padding and
+full retained-output adapter; historical native full output shares arithmetic.
+
+[Exact scripts/resource review](../experiments/streaming-client-s14/report.md):
+CPU first, GPU only after terminal evidence review, each separate retained namespace.
+Proposed per-job new-cache ceiling8 GiB (from2), CLI20-minute cutoff (from10),
+controller30 minutes (from20), Slurm40 minutes (from30). Same4cores16 GiB requested/
+12 GiB RSS/8 GiB Go soft cap/4 GiB scratch,0 GPUs CPU/1 H200 with512 MiB-owned cap GPU.
+No submission before explicit budget agreement. Work4 GiB/two2 GiB files; copied
+code/input/output/oracle totals6.148 GiB before binaries/profile, below8 GiB guard.
+CPU+GPU staged total retained actual about12.3 GiB; old caches never deleted.
+
+Explicit64 MiB tile/4096 edge/prefix11/full10 fused,512 MiB host cap; public dry-run
+host293 MiB+1 byte plus1 MiB reserve, device320 MiB including64 MiB reserve. Actual
+RSS/ownership/runtime unknown. CPU encoding projected8–15 minutes/controller10–20;
+GPU encoding2–8/controller3–10 minutes after start excluding queue; larger matrix/
+field and new seed prevent simple scaling. No preprocessing/expensive oracle rerun.
+Full proof checks reuse old packed word; new source/input/commit/profile/guards and
+ordinary recovery must pass. Shared hashes stream multi-GiB files rather than
+allocating workfile-sized buffers in the controller/analyzer. Profile fixture is
+current input/code verification work, not historical encoding memory/time.
+Full s16–18 streaming/remote adapters/numerical restart remain unvalidated.

@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "job_id": "94094",
+  "revision": "ba0e895b1fe451fa39c7b7b346e6a0cbe6e675dd",
+  "source_files_verified": 1138,
+  "retained_payload_bytes": 1627372318,
+  "controller_seconds": 107.81553142803023,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "cuda",
+      "CLI_seconds": 42.382138161,
+      "API_seconds": 42.370309497,
+      "encoding_seconds": 40.09294093,
+      "setup_seconds": 0.984645564,
+      "recovery_CLI_seconds": 0.956066526,
+      "owned_host_bytes": 650312,
+      "owned_device_bytes": 268704872,
+      "peak_RSS_bytes": 780062720
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "235de076a79377d0702cb790020c7f79a0fec4a0644090b513e0fca42b403d7f",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuda-dry.json": "435bea1b1ff2fcbdc59e53d050ddbe9747da0f352cd89d9c7432c06b4c4e9ab9",
+    "cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuda-fresh.json": "a1c5fd8b275d2f7d6d6961fff20eb2a81383116ebfffd3bb2f4d358efdcfc545",
+    "cuda-fresh.log": "91d17eca2be63a59e6787c23eed3c4821b7266ca3234bfd7a78bc193d5f309ec",
+    "cuda-fresh.pprof": "96c0cff05567c8969f94db6673f636d7e7a84959fd60ba904840db8b49becd60",
+    "cuda-recipe.json": "02bbb3c03d51c70d5d195572637acb64ce5ef2acdffcd47fd7c780f84d359ac4",
+    "cuda-reuse.json": "1a9b0ec452daffb267272c92dc1e075a5dd7eca19c1c52be62aaafd9393083e8",
+    "cuda-reuse.log": "453fbf05a088ad9589d4aef586fcf419ae2838d5f70d1642b43c812999dd953c",
+    "cuda-reuse.pprof": "def4786f576628bad571895f7712daf7161b1e648a4362ba8c8c3d51ce9a8fd5",
+    "filesystem.log": "5b24129785ca1f129ff49e3983fe7c39fe574c0ab7e6042a7e037b86cdccea7d",
+    "fixture-spec.json": "6d4ddfe41f90ca8ecc43461a13bfa20107246768c86cf54d845da44175d1ea02",
+    "fixture.json": "b7fb02617e9fa0d903b2a81d8bfb2d874617b5f2787153199db428ef206fbc89",
+    "fixture.pprof": "fe2b020eec07d98cfa1399395735d0f52080c0f6c696e8db0dd3d9d083d1924b",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "0f5c3b9e2f7160e3b76328f153365f44524b487712572651ac72dc71a70d88a6",
+    "progress.jsonl": "c83df1633182d69b4856de965b32c292c2b49a7261b572c8ceaa357a100226b5",
+    "results.json": "8fb197b5d76d5e2c5e97dbc1ef0182e9a21032f67988a4e0e4f0044b88abc0b0"
+  },
+  "scope": "Public CLI, strict explicit recipe/header-only plan, retained genuine s13/t5 preprocessing reused read-only, reference=resident-cpp, reused-reference=True, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline.",
+  "reference_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-client-s13/runs/cpu-01/results.json",
+    "results_sha256": "a0b3efdb2922588bcc16647585faa06c19d370c34adb1d73c2f864e931929453",
+    "job_id": "94092",
+    "revision": "6d2f9d5910b5497d0ff7448344d6453fd4c3edd1",
+    "profile_kind": "historical resident reference, not rerun or current-job allocation",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-s13/cpu-01/data/message-packed.bin": {
+        "bytes": 19380457,
+        "sha256": "01b0dd6da57273018251f7a38915ebcc2b98f87aad4aa6a05d063de7523cb5f8"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-s13/cpu-01/data/oracle-packed.bin": {
+        "bytes": 109051904,
+        "sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-client-s13/runs/cpu-01/fixture.pprof": {
+        "bytes": 12258,
+        "sha256": "fe2b020eec07d98cfa1399395735d0f52080c0f6c696e8db0dd3d9d083d1924b"
+      }
+    }
+  }
+}

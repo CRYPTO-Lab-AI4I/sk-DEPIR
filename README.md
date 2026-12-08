@@ -109,8 +109,11 @@ buffer capacity. [Complete s13 CPU streaming94092 passed](experiments/streaming-
 output agreeing with a separate resident native reference (shared arithmetic).
 [Complete s13 GPU streaming94093 passed](experiments/streaming-client-s13-gpu/report.md#verified-result94093):
 44.786 seconds encoding,186.469 MiB sampled host RSS and16.257 MiB owned GPU memory,
-matching CPU output. The [next explicit larger-buffer trial](experiments/streaming-s13-large-tiles/report.md)
-targets dominant Taylor work within existing allocation limits. Unfinished
+matching CPU output. The [explicit larger-buffer trial94094 passed](experiments/streaming-s13-large-tiles/report.md#verified-result94094):
+40.093 seconds encoding,743.926 MiB host RSS/256.257 MiB owned GPU, a10.5% gain
+for much more memory; both settings remain explicit. [Next s14 scripts and resource plan](experiments/streaming-client-s14/report.md)
+are ready for storage/deadline agreement, with retained laptop preprocessing/output
+and bounded seed-matched input generation, no new reference encoding. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

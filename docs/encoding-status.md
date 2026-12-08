@@ -47,8 +47,17 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |---|---|---|---|
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
-|13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |CLI47.096 seconds; encoding44.786 seconds; RSS186.469 MiB; owned GPU16.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94093](../experiments/streaming-client-s13-gpu/report.md#verified-result94093) passed |
+|13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
+|14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; resource agreement pending](../experiments/streaming-client-s14/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
+
+s13 GPU settings trade memory for runtime; both passed. The larger setting was
+fastest in these samples and remains explicit. H200 context/driver memory is extra.
+
+| s13 GPU tile | Encoding runtime | Sampled host RSS | Owned device memory | Work storage |
+|---|---|---|---|---|
+|4 MiB |44.786 seconds |186.469 MiB |16.257 MiB |1 GiB |
+|64 MiB |40.093 seconds |743.926 MiB |256.257 MiB |1 GiB |
 
 Small warm profiled NFS cases use independent Go arithmetic/bit oracles through
 s10, plus source-bound ordinary-build recovery. They establish no laptop/SSD or
@@ -2309,9 +2318,14 @@ spends more bounded memory to reduce Taylor/file work within existing admission;
 no default change. Full s16–18 streaming/remote adapters/numerical restart unvalidated.
 
 
-Explicit larger-tile s13 trial **94094 submitted**, sourceba0e895b;
-[receipt](../experiments/streaming-s13-large-tiles/submission-tiles-01.json).
-1138 source inputs/pinned CPU94092 reference/preflight capacities passed.
-Same1H200/512 MiB-device/4core16 GiB-host/2 GiB-cache/30-minute validation limits.
-Planned host282.983 MiB+1 MiB reserve/device320 MiB reserve-inclusive, same1 GiB work;
-measured benefit/penalty unknown, no default change. Full s16–18 streaming unrun.
+Explicit larger-tile s13 validation **94094 passed**, sourceba0e895b;
+[verified report](../experiments/streaming-s13-large-tiles/report.md#verified-result94094).
+1138 frozen inputs/1.516 GiB raw data, source/pinned CPU oracle/output/commit/profile/
+guards pass. Encoding44.786→40.093 seconds, CLI47.096→42.382 seconds; sampled host
+RSS186.469→743.926 MiB and owned GPU16.257→256.257 MiB, context extra. About10.5%
+faster encoding for much more memory; explicit settings retained, no automatic
+default. Plan282.983 MiB+1 MiB host/device320 MiB reserve-inclusive, work1 GiB.
+Taylor28.389→18.446 seconds, vector phases5.796→10.866 seconds; coefficient calls
+504823/465291→99174/91375 reads/writes. Separate profiled warm HPC NFS samples,
+no isolated/full-size speedup claim. [Prepared s14 admission](../experiments/streaming-client-s14/report.md)
+awaits storage/deadline agreement; no s14 job submitted. Full s16–18 streaming unrun.

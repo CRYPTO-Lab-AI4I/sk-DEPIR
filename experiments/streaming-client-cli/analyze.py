@@ -22,7 +22,7 @@ def analyze(here=HERE,name='cli-01',job='91430',config=None):
     for name,item in {**r['payloads'],**r['preprocessing_source']['files'],**r.get('reference_source',{}).get('files',{})}.items():
         p=Path(name)
         assert p.stat().st_size==item['bytes']
-        assert hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256']
+        with p.open('rb')as f:assert hashlib.file_digest(f,'sha256').hexdigest()==item['sha256']
     # Use the producing verifier, rather than a subsequently changed workload.
     source=__import__('subprocess').check_output(['git','show',r['revision']+':experiments/streaming-client-cli/run.py'],cwd=ROOT,text=True)
     scope={'__file__':str(ROOT/'experiments/streaming-client-cli/run.py'),'__name__':'review'}
