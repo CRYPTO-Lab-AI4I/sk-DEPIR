@@ -76,3 +76,13 @@ After terminal notice reconcile frozen source/reference-reuse provenance/packed
 output/commit/profiles/guards and update primary reference; choose the next larger
 source/storage/runtime budget from complete measured CPU/GPU bottlenecks. Source,
 receipt and results linked at submission. No unrelated small validation suite.
+
+## Submission94093
+
+[Immutable receipt](submission-gpu-01.json), source5636011b,
+1134 committed inputs and pinned CPU94092 result/reference-profile hashes passed
+preflight. [Results](runs/gpu-01/), [Slurm log](slurm-94093.log), raw retained data
+`.cache/liftrs/streaming-client-s13-gpu/gpu-01/`. Existing admitted limits unchanged;
+actual GPU/reference-agreement/runtime/RSS results pending. Projected controller1–5
+minutes after start excluding queue. Historical reference not rerun. Completion
+notifier registered outside Git; yield without polling.

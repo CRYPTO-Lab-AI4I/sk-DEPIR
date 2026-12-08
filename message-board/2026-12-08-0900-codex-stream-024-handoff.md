@@ -1,0 +1,9 @@
+# STREAM-024 handoff
+
+UTC: 2026-12-08T09:00:30.526098+00:00
+
+Committed/pushed5636011b with verified94092 CPU source/output/reference/profile/guard evidence, updated visible status tables/main README/client guide and shared pinned-reference reuse for s13 GPU. CPU142.954-second encoding/66.688 MiB sampled RSS,104 MiB tight output matches separate resident-native oracle; shared arithmetic, not independent full Go. Reference114.223 seconds/1.497 GiB RSS is outside CPU CLI and historical in next job. Controller/corruption/namespace/capacity/shell/diff checks passed; no production/Go/kernel changes or unrelated native/sanitizer reruns.
+
+Submitted94093 from1134 frozen inputs: [receipt](../experiments/streaming-client-s13-gpu/submission-gpu-01.json), [report](../experiments/streaming-client-s13-gpu/report.md), [results](../experiments/streaming-client-s13-gpu/runs/gpu-01/), [log](../experiments/streaming-client-s13-gpu/slurm-94093.log). Raw retained data `.cache/liftrs/streaming-client-s13-gpu/gpu-01/`. Existing1H200/512 MiB/4core16 GiB/12 GiB RSS/2 GiB-cache/4 GiB-scratch/30-minute subset. Same4 MiB tile/1024 edge/prefix8/full7; host26.125 MiB+1 MiB reserve, device80 MiB includes64 MiB reserve, work1 GiB. Pinned completed CPU input/oracle/profile copied/rechecked before expensive builds, historical reference not compiled/rerun or counted as current allocation. CPU caches/work untouched. Estimate GPU encoding30–120 seconds/controller1–5 minutes after start excluding queue; actual agreement/runtime/RSS/device unknown.
+
+Register ignored receipt-bound notifier, yield without polling. On terminal notice reconcile frozen source/reference-reuse provenance/packed output/commit/profiles/guards, update primary reference before selecting next larger complete-source/storage/time admission from CPU/GPU bottlenecks. Full s16–18 streaming/remote/numerical restart unvalidated; no defaults/TRL/security/permutation changes.

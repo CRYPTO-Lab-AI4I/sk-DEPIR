@@ -1,0 +1,42 @@
+{
+  "job_id": "94093",
+  "name": "gpu-01",
+  "recorded_utc": "2026-12-08T09:00:30.526098+00:00",
+  "revision": "5636011b17fc59856ef7e8e95dbc922de0304c17",
+  "command": "sbatch --parsable --output=experiments/streaming-client-s13-gpu/slurm-%j.log experiments/streaming-client-s13-gpu/run.sbatch gpu-01 --revision 5636011b",
+  "results": "experiments/streaming-client-s13-gpu/runs/gpu-01",
+  "log": "experiments/streaming-client-s13-gpu/slurm-94093.log",
+  "cache": ".cache/liftrs/streaming-client-s13-gpu/gpu-01",
+  "resources": "HPC1 H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged one-H200/512-MiB/4core16-GiB/2-GiB-cache validation subset; no increase",
+  "scope": "Same retained s13 code/input/oracle asCPU94092; CPU/CUDA hybrid CLI fresh/ordinary recovery,13-bit packed output, pinned CPU results/profile and payload digests. Historical resident-native oracle shares arithmetic and is not rerun or allocated in current job. CPU work retained; same4 MiB tile/1024 edge/prefix8/full7/bucket settings.",
+  "source_preflight_inputs": 1134,
+  "fixture": {
+    "s": 13,
+    "t": 5,
+    "k": 11926435,
+    "n": 67108864,
+    "support_width": 0,
+    "code_sha256": "f9992fa0a354d1154e73ccf110899abd96fb3f08b532fc2ae8a8aa1cfb0b7c47",
+    "support_sha256": "",
+    "origin": "local-resources/7554a29d6de9f793",
+    "provenance": "local-calibration/resources/results.json",
+    "tile_bytes": 4194304,
+    "transpose_edge": 1024,
+    "fuse_levels": 7,
+    "code_name": "s13-online.bin",
+    "cache_prefix": "",
+    "reference": "resident-cpp",
+    "backends": [
+      "cuda"
+    ],
+    "prefix_fuse_levels": 8,
+    "reference_seconds": 300,
+    "cli_seconds": 600,
+    "reference_results": "streaming-client-s13/runs/cpu-01/results.json",
+    "reference_job_id": "94092",
+    "reference_results_sha256": "a0b3efdb2922588bcc16647585faa06c19d370c34adb1d73c2f864e931929453",
+    "reference_profile_sha256": "fe2b020eec07d98cfa1399395735d0f52080c0f6c696e8db0dd3d9d083d1924b"
+  },
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

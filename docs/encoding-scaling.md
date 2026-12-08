@@ -5285,3 +5285,11 @@ queue, uncertain transfers/window/NFS effects;600-second CLI/20-minute controlle
 cutoffs retain headroom. After terminal evidence compare complete CPU/GPU bottlenecks
 and specify next larger source/storage/time admission, not unrelated small tests.
 Full s16–18 streaming/remote adapters/numerical restart unvalidated; defaults unchanged.
+
+
+Retained s13 GPU streaming **94093 submitted**, source5636011b;
+[receipt](../experiments/streaming-client-s13-gpu/submission-gpu-01.json).
+1134 source inputs/pinned CPU94092 result/profile/preflight capacities passed.
+Same1H200/512 MiB-device/4core16 GiB-host/2 GiB-cache/30-minute validation limits.
+CPU input/oracle retained and rechecked, no reference/preprocessing rerun. GPU
+encoding/RSS/device ownership pending; full s16–18 streaming unrun, defaults unchanged.
