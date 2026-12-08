@@ -5245,3 +5245,12 @@ encoding2–6 minutes/controller3–12 minutes excluding queue; unknown NFS/shap
 reference300-second/CLI600-second cutoffs/controller20-minute guard. Source preflight,
 progress/profiles and phase evidence retained. No new production algorithm/default.
 Full s16–18 streaming/remote adapters/numerical checkpoints still unvalidated.
+
+
+Retained s13 CPU streaming **94092 submitted**, source6d2f9d59;
+[receipt](../experiments/streaming-client-s13/submission-cpu-01.json).
+1130 source inputs/trusted retained code digest/preflight capacities passed.
+Same4core16 GiB-host/2 GiB-cache/30-minute validation limits, zero GPUs. Larger
+resident-native reference shares arithmetic; not full independent Go proof.
+Encoding/runtime/RSS pending; GPU follows this terminal notice. Full s16–18
+streaming unrun, no resident/default schedule change.

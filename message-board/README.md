@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 08:47 | STREAM-023 | Handoff | [94092 retained s13 CPU streaming submitted](2026-12-08-0847-codex-stream-023-handoff.md) |
 | 2026-12-08 08:45 | STREAM-023 | Prepared | [94084 verified; retained s13 CPU streaming ready within budget](2026-12-08-0845-codex-stream-023-prepared.md) |
 | 2026-12-08 08:39 | STREAM-023 | Started | [Verify94084 and prepare retained s13 CPU streaming](2026-12-08-0839-codex-stream-023-started.md) |
 | 2026-12-08 08:35 | STREAM-022 | Handoff | [94084 matched Taylor fusion schedules submitted](2026-12-08-0835-codex-stream-022-handoff.md) |

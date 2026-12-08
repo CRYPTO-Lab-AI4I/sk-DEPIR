@@ -1,0 +1,9 @@
+# STREAM-023 handoff
+
+UTC: 2026-12-08T08:47:23.454020+00:00
+
+Committed/pushed6d2f9d59 with verified94084 evidence/current results near top of primary scaling reference, README/client guide and prepared shared s13 CPU streaming/reference route. All source/independent Go packed output/commit/profiles/guards pass. Ordinary/native streaming+command regressions, new resident-reference vsGo small fixture, native vet, controller/capacity/namespace/packed-storage/shell checks pass. No production kernel/default change.
+
+Submitted94092 from1130 frozen inputs: [receipt](../experiments/streaming-client-s13/submission-cpu-01.json), [report](../experiments/streaming-client-s13/report.md), [results](../experiments/streaming-client-s13/runs/cpu-01/), [log](../experiments/streaming-client-s13/slurm-94092.log). Raw retained data `.cache/liftrs/streaming-client-s13/cpu-01/`. Same verified laptop-exported code reused on HPC, s13,t5,N67108864,K11926435. CPU-only4cores16 GiB/12 GiB RSS/2 GiB new-cache/4 GiB-scratch/30-minute subset, zero GPUs. Reference resident64-bit native+bit packing shares arithmetic, explicitly narrower than full Go; its arrays/time/profile/RSS are separate from client26.125 MiB+1 MiB plan. Work1 GiB/output104 MiB/input18.483 MiB/code301.495 MiB plus104 MiB oracle, expected under1.7 GiB new retention, old caches retained. Estimate controller3–12 minutes after start, actual correctness/runtime/RSS pending.
+
+Register ignored receipt-bound notifier, yield without polling. On terminal notice reconcile saved evidence/update primary reference, then prepare GPU streaming using retained input/oracle and check actual device/host plan within existing single-H200/512 MiB/16 GiB validation budget; preserve CPU work rather than silently increasing/deleting storage. Full s16–18 streaming/remote/numerical restart unvalidated; no TRL/security/permutation claim changes.

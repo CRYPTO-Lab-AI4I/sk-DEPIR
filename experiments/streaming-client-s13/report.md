@@ -90,3 +90,13 @@ After terminal notice, reconcile frozen source/reference/bindings/packed output/
 profiles/RSS/guards and update primary reference before submitting corresponding
 GPU streaming under the existing one-H200/512 MiB budget (review actual plan first).
 No unrelated small validation. Source/receipt/results linked after submission.
+
+## Submission94092
+
+[Immutable receipt](submission-cpu-01.json), source6d2f9d59,
+1130 committed inputs and retained s13 code/provenance hash passed preflight.
+[Results](runs/cpu-01/), [Slurm log](slurm-94092.log), raw retained data
+`.cache/liftrs/streaming-client-s13/cpu-01/`. Existing CPU-only resource subset,
+no GPU allocation or CUDA build. Actual reference/encoding/runtime/RSS/results
+pending. Estimated controller3–12 minutes after start excluding queue. Completion
+notifier registered outside Git; yield without polling. GPU follows evidence review.

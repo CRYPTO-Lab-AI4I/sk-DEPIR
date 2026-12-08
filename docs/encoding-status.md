@@ -47,7 +47,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |---|---|---|---|
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
-|13 |Not run; projected encoding2–6 minutes; planned buffers26.125 MiB+1 MiB reserve, RSS unknown |Not run; follows CPU result |[Prepared within existing admission](../experiments/streaming-client-s13/report.md) |
+|13 |CPU submitted94092; projected encoding2–6 minutes; planned buffers26.125 MiB+1 MiB reserve, RSS unknown |Not run; follows CPU result |[Prepared within existing admission](../experiments/streaming-client-s13/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 Small warm profiled NFS cases use independent Go arithmetic/bit oracles through
@@ -2279,3 +2279,12 @@ One profiled warm HPC NFS sample per schedule/backend; no universal speedup clai
 Next [retained s13 CPU streaming](../experiments/streaming-client-s13/report.md),
 then GPU, under existing per-job storage limits. Full s16–18 streaming unrun;
 no resident/default schedule change.
+
+
+Retained s13 CPU streaming **94092 submitted**, source6d2f9d59;
+[receipt](../experiments/streaming-client-s13/submission-cpu-01.json).
+1130 source inputs/trusted retained code digest/preflight capacities passed.
+Same4core16 GiB-host/2 GiB-cache/30-minute validation limits, zero GPUs. Larger
+resident-native reference shares arithmetic; not full independent Go proof.
+Encoding/runtime/RSS pending; GPU follows this terminal notice. Full s16–18
+streaming unrun, no resident/default schedule change.
