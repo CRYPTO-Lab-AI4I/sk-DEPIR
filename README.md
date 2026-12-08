@@ -99,8 +99,11 @@ CPU/CUDA encoding and ordinary-build recovery against an independent Go referenc
 tightly packed10-bit CPU/CUDA output against the independent Go reference, plus
 ordinary-build recovery. GPU encoding took0.836 seconds versus CPU1.716 seconds;
 setup-inclusive CLI took1.961/1.760 seconds respectively on HPC. The
-[next shared I/O optimization](experiments/streaming-contiguous-io/report.md) targets
-transpose call count with larger explicit bounded tiles. Unfinished
+[shared I/O optimization93930 passed](experiments/streaming-contiguous-io/report.md#verified-result93930):
+coefficient reads15157→488/writes14510→97 with identical bytes/output; encoding
+CPU1.477 seconds/GPU0.567 seconds at larger explicit bounded tiles. The
+[next matched schedule comparison](experiments/streaming-taylor-schedules/report.md)
+targets remaining Taylor file passes at unchanged buffer capacities. Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 High-window call/transfer reduction remains required before full-size encoding. No complete

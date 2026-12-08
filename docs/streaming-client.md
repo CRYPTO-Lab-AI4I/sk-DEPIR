@@ -221,7 +221,13 @@ for timings, memory measures and hardware. Resident encoding defaults are unchan
 
 The shared transpose now combines contiguous complete row bands without additional
 buffers or byte traffic for a fixed schedule. Larger tile choices remain explicit;
-[the follow-up measurement](../experiments/streaming-contiguous-io/report.md)
+[the validated follow-up](../experiments/streaming-contiguous-io/report.md#verified-result93930)
 compares a4 MiB/1024-edge schedule with the earlier1 MiB/512-edge case. The larger
-plan uses12 MiB more host capacity and8 MiB more GPU capacity; runtime benefit is
-unmeasured until validation. Resident and client scheduling defaults are unchanged.
+plan uses12 MiB more host capacity and8 MiB more GPU capacity; measured small-case encoding improved from1.716→1.477 seconds on CPU and
+0.836→0.567 seconds on GPU. Resident and client scheduling defaults are unchanged.
+
+[The next schedule comparison](../experiments/streaming-taylor-schedules/report.md)
+keeps these buffers fixed and increases explicit fused Taylor levels8→10. At s10
+this puts all Taylor stages in native CPU blocks, removing remaining GPU Taylor
+windows/file passes; it trades CPU versus GPU work. Its runtime effect is unmeasured,
+and the supported fusion limit depends on the admitted tile and domain dimensions.

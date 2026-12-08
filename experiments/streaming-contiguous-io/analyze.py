@@ -5,6 +5,7 @@ import runpy
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 if __name__=='__main__':
+    runpy.run_path(str(HERE/'compare.py'))
     import json
     receipt=json.loads((HERE/'submission-io-01.json').read_text())
     config=runpy.run_path(str(HERE/'run.py'))['CONFIG']

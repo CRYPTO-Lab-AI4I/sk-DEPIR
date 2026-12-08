@@ -2229,8 +2229,21 @@ The [next I/O optimization](../experiments/streaming-contiguous-io/report.md) us
 larger explicit tiles and contiguous transpose spans; resident defaults unchanged.
 
 
-Contiguous transpose I/O validation **93930 submitted**, source2131537e;
-[receipt](../experiments/streaming-contiguous-io/submission-io-01.json).
-1121 source inputs/retained source hashes/preflight capacities passed. Same existing
-one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
-pending. Full s16–18 streaming unrun, no resident/default schedule change.
+Contiguous transpose I/O validation **93930 passed**, source2131537e;
+[verified report](../experiments/streaming-contiguous-io/report.md#verified-result93930).
+1121 frozen inputs,43633433 raw bytes and full source/Go oracle/commit/profiles/
+guards verify. HPC4 CPU cores/16 GiB requested RAM and optional1 H200.
+
+| Complete s10,4 MiB tile backend | Initial CLI runtime | Encoding runtime | Setup runtime | Sampled peak process-group RSS | Owned GPU memory |
+|---|---|---|---|---|---|
+| CPU |1.52326 seconds |1.47716 seconds |0.00342 seconds |53.441 MiB |0 MiB |
+| CPU/CUDA |1.58827 seconds |0.56654 seconds |0.98340 seconds |167.023 MiB |12.093 MiB |
+
+Coefficient reads15157→488/writes14510→97, identical byte traffic and packed output
+versus93924. Transpose CPU0.332→0.082 seconds/GPU0.365→0.083 seconds. Principal host
+plan24.237 MiB plus1 MiB reserve, device plan76 MiB reserve-inclusive; extra runtime/
+context/cache distinct from these measures. Prior warm profiled NFS samples,
+tiles/coalescing change together; no universal/full-size speedup claim.
+Next [matched Taylor schedules](../experiments/streaming-taylor-schedules/report.md)
+compares8 vs10 fused levels at the same capacities. Full s16–18 streaming unrun;
+no resident/default schedule change.

@@ -1,6 +1,6 @@
 # Contiguous transpose I/O in complete s10 encoding
 
-STREAM-021. Prepared; no measured new result claimed. [Runner](run.sbatch),
+STREAM-021. **Complete CPU/CUDA validation passed93930.** [Runner](run.sbatch),
 [configuration](run.py), [controller regression](test_controller.py),
 [shared CLI controller](../streaming-client-cli/run.py), [analyzer](analyze.py),
 [shared transpose](../../encoding/liftrs-shared/streaming_transpose.go),
@@ -81,5 +81,39 @@ selecting the next bottleneck or a larger complete shape within resource admissi
 1121 committed inputs and retained code/support hashes passed preflight.
 [Results](runs/io-01/), [Slurm log](slurm-93930.log), raw retained data
 `.cache/liftrs/streaming-contiguous-io/io-01/`. Existing admitted limits unchanged;
-actual reference/encoding/memory/runtime results pending. Estimate1–4 minutes
+actual reference/encoding/memory/runtime results verified below. Estimate1–4 minutes
 after start excluding queue. Register ignored notifier and yield, no agent polling.
+
+## Verified result93930
+
+[Independent analyzer](analyze.py), [analysis](runs/io-01/analysis.json),
+[saved results](runs/io-01/results.json), [comparison script](compare.py),
+[93924 comparison](runs/io-01/comparison.json), [profiles/logs](runs/io-01/).
+All1121 frozen source inputs,43633433 raw retained bytes, independent Go output,
+source/input/commit/profile/resource checks pass. Both tightly packed1310720-byte
+outputs match93924 and the independent bit oracle; ordinary recovery passes.
+Controller74.298 seconds includes builds/reference/checks, outside CLI clocks.
+
+| HPC backend | Initial CLI runtime | Encoding runtime | Setup runtime | Ordinary recovery CLI runtime | Sampled peak process-group RSS | Owned GPU memory |
+|---|---|---|---|---|---|---|
+| CPU,4 workers |1.52326 seconds |1.47716 seconds |0.00342 seconds |0.03240 seconds |53.441 MiB |0 MiB |
+| CPU/CUDA,1 H200 |1.58827 seconds |0.56654 seconds |0.98340 seconds |0.03343 seconds |167.023 MiB |12.093 MiB |
+
+Backend-owned host capacities244.242/256.234 KiB; runtime/context/cache extra.
+Principal plan24.237 MiB plus1 MiB managed reserve; GPU plan76 MiB includes64 MiB
+reserve. Work storage16 MiB/backend unchanged; all raw retained payloads41.612 MiB.
+These are distinct measures; unsampled short-process RSS is not zero RAM.
+
+Coefficient read calls15157→488 and write calls14510→97 for both backends;
+read bytes170568140 and write bytes105893888 are identical. Transpose runtime
+CPU0.33222→0.08200 seconds, GPU0.36475→0.08345 seconds. Encoding CPU1.71567→1.47716
+seconds, GPU0.83598→0.56654 seconds. This is a prior baseline with both tile size
+and storage coalescing changed, not a contemporaneous repeated/isolated speedup.
+The extra bounded memory is explicit; resident/scheduling defaults unchanged.
+
+GPU Taylor runtime0.23796 seconds now exceeds transpose0.08345 seconds and combined
+rows/columns0.08857 seconds. Next [matched fusion schedules](../streaming-taylor-schedules/report.md)
+compares8 vs10 fused Taylor levels with identical tiles/caps/code/message. It trades
+remaining GPU-window/file work for CPU block work, with no additional buffer or
+workfile capacity. Runtime effect is unknown; no new default until measured.
+Full s16–18 streaming/remote adapters/numerical restart remain unvalidated.

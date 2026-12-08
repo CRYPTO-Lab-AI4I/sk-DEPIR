@@ -1,0 +1,38 @@
+[
+  {
+    "backend": "cpu",
+    "before": {
+      "read_calls": 15157,
+      "write_calls": 14510,
+      "encoding_seconds": 1.715670101,
+      "transpose_seconds": 0.332221257
+    },
+    "after": {
+      "read_calls": 488,
+      "write_calls": 97,
+      "encoding_seconds": 1.477157695,
+      "transpose_seconds": 0.082004504
+    },
+    "read_bytes": 170568140,
+    "write_bytes": 105893888,
+    "scope": "Prior baseline, new tile and storage coalescing change together; one warm profiled NFS sample per case, no isolated/general speedup."
+  },
+  {
+    "backend": "cuda",
+    "before": {
+      "read_calls": 15157,
+      "write_calls": 14510,
+      "encoding_seconds": 0.835984514,
+      "transpose_seconds": 0.364752212
+    },
+    "after": {
+      "read_calls": 488,
+      "write_calls": 97,
+      "encoding_seconds": 0.566539615,
+      "transpose_seconds": 0.083446259
+    },
+    "read_bytes": 170568140,
+    "write_bytes": 105893888,
+    "scope": "Prior baseline, new tile and storage coalescing change together; one warm profiled NFS sample per case, no isolated/general speedup."
+  }
+]

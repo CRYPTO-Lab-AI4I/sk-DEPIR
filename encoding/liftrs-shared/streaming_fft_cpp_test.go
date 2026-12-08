@@ -66,8 +66,13 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int) {
 		want[j] = Word(out)
 	}
 	for _, reads := range []string{"packed", "coalesced"} {
-		for _, fused := range []int{0, 1, 2} {
-			p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: fused, TaylorReads: reads})
+		for _, fused := range []int{0, 1, 2, dim - dim/2} {
+			// Full fusion exercises the last Taylor trigger against scalar Horner.
+			tileBytes := uint64(64) * width
+			if fused == dim-dim/2 {
+				tileBytes = n * width
+			}
+			p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileBytes, TransposeEdge: 4, HostLimit: 16 << 10, FuseLevels: fused, TaylorReads: reads})
 			if err != nil {
 				t.Fatal(err)
 			}

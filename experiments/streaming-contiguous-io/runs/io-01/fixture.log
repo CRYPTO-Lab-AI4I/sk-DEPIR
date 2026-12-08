@@ -1,0 +1,5 @@
+=== RUN   TestStreamingCLIReferenceFixture
+{"completed":0,"event":"started","phase":"cli-reference","total":1,"unit":"references","utc":"2026-12-08T08:27:57.284637734Z"}
+{"code_sha256":"3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e","completed":1,"event":"verified","input_bytes":183302,"k":146641,"n":1048576,"output_sha256":"0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2","packed_output_bytes":1310720,"phase":"cli-reference","reference_seconds":4.111861356,"s":10,"scope":"Independent Go orbit/prefix-product/array-FFT/canonical-map/bit-address oracle using retained verified code/support; fixture arrays outside client timing","support_sha256":"21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693","t":5,"total":1,"unit":"references","utc":"2026-12-08T08:28:01.39966698Z"}
+--- PASS: TestStreamingCLIReferenceFixture (4.12s)
+PASS

@@ -33,12 +33,12 @@ def analyze(here=HERE,name='cli-01',job='91430',config=None):
     assert scope['verify'](r['fixture'],json.loads((run/'cases.json').read_text()))==r['cases']
     data=Path(r['cache'])/'data'
     for row in r['cases']:
-        backend=row['backend'];fresh=row['fresh'];reuse=row['reuse']
+        backend=row['backend'];label=row.get('label',backend);fresh=row['fresh'];reuse=row['reuse']
         for mode,report in (('fresh',fresh),('reuse',reuse)):
-            assert report==json.loads((run/(backend+'-'+mode+'.json')).read_text())
+            assert report==json.loads((run/(label+'-'+mode+'.json')).read_text())
             assert report['implementation_revision']==r['revision']
             assert Path(report['cpu_profile']).stat().st_size>0
-        session=data/(backend+'-session')
+        session=data/(label+'-session')
         binding=json.loads((session/'source.json').read_text())
         commit=json.loads((session/'commit.json').read_text())
         assert commit==json.loads((session/'output-ready.json').read_text())
@@ -47,7 +47,7 @@ def analyze(here=HERE,name='cli-01',job='91430',config=None):
         assert commit['SourceSHA256']==r['payloads'][str(session/'source.json')]['sha256']
         assert commit['OutputSHA256']==r['fixture']['output_sha256']
     assert (run/'fixture.pprof').stat().st_size>0
-    result=dict(status='passed',job_id=job,revision=r['revision'],source_files_verified=len(r['source_sha256']),retained_payload_bytes=sum(x['bytes']for x in r['payloads'].values()),controller_seconds=r['elapsed_seconds'],cases=[dict(backend=row['backend'],CLI_seconds=row['fresh']['wall_seconds'],API_seconds=row['fresh']['result']['TotalSeconds'],encoding_seconds=row['fresh']['result']['Encoding']['TotalSeconds'],setup_seconds=row['fresh']['result']['BackendSetupSeconds'],recovery_CLI_seconds=row['reuse']['wall_seconds'],owned_host_bytes=row['fresh']['result']['BackendOwnedHostBytes'],owned_device_bytes=row['fresh']['result']['BackendOwnedDeviceBytes'],peak_RSS_bytes=next(c['peak_RSS_bytes']for c in r['commands']if c['label']==row['backend']+'-fresh'))for row in r['cases']],evidence_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in run.iterdir()if p.is_file()and p.name!='analysis.json'},scope=r['scope'])
+    result=dict(status='passed',job_id=job,revision=r['revision'],source_files_verified=len(r['source_sha256']),retained_payload_bytes=sum(x['bytes']for x in r['payloads'].values()),controller_seconds=r['elapsed_seconds'],cases=[dict(backend=row['backend'],label=row.get('label',row['backend']),CLI_seconds=row['fresh']['wall_seconds'],API_seconds=row['fresh']['result']['TotalSeconds'],encoding_seconds=row['fresh']['result']['Encoding']['TotalSeconds'],setup_seconds=row['fresh']['result']['BackendSetupSeconds'],recovery_CLI_seconds=row['reuse']['wall_seconds'],owned_host_bytes=row['fresh']['result']['BackendOwnedHostBytes'],owned_device_bytes=row['fresh']['result']['BackendOwnedDeviceBytes'],peak_RSS_bytes=next(c['peak_RSS_bytes']for c in r['commands']if c['label']==row.get('label',row['backend'])+'-fresh'))for row in r['cases']],evidence_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in run.iterdir()if p.is_file()and p.name!='analysis.json'},scope=r['scope'])
     (run/'analysis.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items()if k!='evidence_sha256'},indent=2))
 if __name__=='__main__':analyze()

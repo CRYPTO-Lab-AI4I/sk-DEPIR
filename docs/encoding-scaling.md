@@ -5160,8 +5160,47 @@ full phase/call/byte counters and initial setup-inclusive latency before growing
 size; avoid unrelated validation suites. Full s16–18/remote/numerical restart unrun.
 
 
-Contiguous transpose I/O validation **93930 submitted**, source2131537e;
-[receipt](../experiments/streaming-contiguous-io/submission-io-01.json).
-1121 source inputs/retained source hashes/preflight capacities passed. Same existing
-one-H200/512 MiB/4core16 GiB/30-minute validation allocation; measured results
-pending. Full s16–18 streaming unrun, no resident/default schedule change.
+Contiguous transpose I/O validation **93930 passed**, source2131537e;
+[verified report](../experiments/streaming-contiguous-io/report.md#verified-result93930).
+1121 frozen inputs,43633433 raw bytes and full source/Go oracle/commit/profiles/
+guards verify. HPC4 CPU cores/16 GiB requested RAM and optional1 H200.
+
+| Complete s10,4 MiB tile backend | Initial CLI runtime | Encoding runtime | Setup runtime | Sampled peak process-group RSS | Owned GPU memory |
+|---|---|---|---|---|---|
+| CPU |1.52326 seconds |1.47716 seconds |0.00342 seconds |53.441 MiB |0 MiB |
+| CPU/CUDA |1.58827 seconds |0.56654 seconds |0.98340 seconds |167.023 MiB |12.093 MiB |
+
+Coefficient reads15157→488/writes14510→97, identical byte traffic and packed output
+versus93924. Transpose CPU0.332→0.082 seconds/GPU0.365→0.083 seconds. Principal host
+plan24.237 MiB plus1 MiB reserve, device plan76 MiB reserve-inclusive; extra runtime/
+context/cache distinct from these measures. Prior warm profiled NFS samples,
+tiles/coalescing change together; no universal/full-size speedup claim.
+Next [matched Taylor schedules](../experiments/streaming-taylor-schedules/report.md)
+compares8 vs10 fused levels at the same capacities. Full s16–18 streaming unrun;
+no resident/default schedule change.
+
+
+### STREAM-013 complete Taylor schedule selection
+
+93930 GPU Taylor0.23796 seconds now dominates transpose0.08345 seconds and vector
+rows/columns0.08857 seconds. Use the same retained genuine s10 code/support/message,
+verified Go oracle,4 MiB tile/1024 edge and resource/output plan to compare8 vs10
+fused Taylor levels. At this size the full1024-column/1024-row block and prefix
+512-column/1024-row block fit the existing tile; fusion10 covers every Taylor stage.
+Existing native CPU fused-block implementation handles these stages, replacing
+remaining CPU/GPU per-window storage calls and GPU Taylor transfers. No extra
+arithmetic passes, buffer capacity or larger tile admission; CPU work shifts versus
+GPU work and runtime benefit is unknown. Keep both schedules explicit and retain
+the faster validated mode when capacity fits; no automatic schedule/default change.
+
+One shared build/reference, four isolated fresh cases:8-level CPU/CUDA,10-level
+CPU/CUDA; each retains profile/phase/byte/call reports, dry run and ordinary recovery.
+Store separate workfiles/commits for all four; under128 MiB raw plus binaries,
+still below2 GiB allocation cap. Same existing1H200/512 MiB/4core16 GiB/4 GiB-scratch/
+30-minute subset. Regress namespace isolation/schedule coverage and preflight full
+fusion capacity; unchanged kernels need no additional sanitizer suite.
+[Runner/resource plan](../experiments/streaming-taylor-schedules/report.md).
+Compare within backend and setup-inclusive CLI separately; fixed order/small warm
+NFS measurements cannot establish full-size speedups. Then select measured settings
+and specify next larger complete-case source/storage/runtime admission rather than
+continuing unrelated small validation. Remote/numerical restart/full s16–18 remain.

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-08 08:34 | STREAM-022 | Prepared | [93930 verified; matched full-fusion schedule comparison ready](2026-12-08-0834-codex-stream-022-prepared.md) |
+| 2026-12-08 08:30 | STREAM-022 | Started | [Verify93930 and compare complete Taylor fusion schedules](2026-12-08-0830-codex-stream-022-started.md) |
 | 2026-12-08 08:27 | STREAM-021 | Handoff | [93930 contiguous transpose I/O validation submitted](2026-12-08-0827-codex-stream-021-handoff.md) |
 | 2026-12-08 08:26 | STREAM-021 | Prepared | [93924 verified; contiguous I/O and wider-tile validation ready](2026-12-08-0826-codex-stream-021-prepared.md) |
 | 2026-12-08 08:22 | STREAM-021 | Started | [Verify93924 and coalesce contiguous transpose I/O](2026-12-08-0822-codex-stream-021-started.md) |

@@ -23,13 +23,24 @@ CONFIG=dict(s=8,t=5,k=7381,n=65536,support_width=4,code_sha256=CODE_SHA,
  tile_bytes=65536,transpose_edge=128,fuse_levels=6)
 
 
+def case_schedule():
+    """One shared build/reference; each explicit schedule owns separate files."""
+    choices=CONFIG.get('schedules',[dict(prefix='',fuse_levels=CONFIG['fuse_levels'])])
+    cases=[(dict(CONFIG,**choice),backend,choice.get('prefix','')+backend)
+           for choice in choices for backend in ('cpu','cuda')]
+    assert len({label for _,_,label in cases})==len(cases), 'duplicate output namespace'
+    return cases
+
+
 def verify(fixture,cases):
     assert tuple(fixture[k]for k in ('s','t','k','n'))==tuple(CONFIG[k]for k in ('s','t','k','n'))
     packed_input=(CONFIG['k']*CONFIG['s']+7)//8;packed_output=CONFIG['n']*CONFIG['s']//8
     assert fixture['code_sha256']==CONFIG['code_sha256'] and fixture['support_sha256']==CONFIG['support_sha256']
     assert fixture['input_bytes']==packed_input and fixture['packed_output_bytes']==packed_output
-    assert [r['backend']for r in cases]==['cpu','cuda']
-    for row in cases:
+    expected=case_schedule()
+    assert len(cases)==len(expected)
+    for row,(schedule,backend,label) in zip(cases,expected):
+        assert row['backend']==backend and row.get('label',backend)==label
         dry,fresh,reuse=row['dry'],row['fresh'],row['reuse']
         assert dry['mode']=='dry-run' and dry['header_only_unverified'] and 'cpu_profile'not in dry and 'result'not in dry
         a,b=fresh['result'],reuse['result'];p=a['Plan']
@@ -41,8 +52,8 @@ def verify(fixture,cases):
         assert a['BackendSetupSeconds']>0 and b['BackendSetupSeconds']==b['BackendOwnedHostBytes']==b['BackendOwnedDeviceBytes']==0
         assert 0<a['BackendOwnedHostBytes']<=p['Options']['BackendHostReserve']
         assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=p['Options']['HostBufferLimit']
-        assert p['Options']['Prefix']['FuseLevels']==CONFIG['fuse_levels'] and p['Options']['Full']['FuseLevels']==CONFIG['fuse_levels']
-        assert p['Options']['Full']['TileBytes']==CONFIG['tile_bytes'] and p['WorkspaceBytes']==16*CONFIG['n']
+        assert p['Options']['Prefix']['FuseLevels']==schedule['fuse_levels'] and p['Options']['Full']['FuseLevels']==schedule['fuse_levels']
+        assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==16*CONFIG['n']
         assert 0<=a['BackendOwnedDeviceBytes']<=p['DeviceBytes']<=512<<20
         if row['backend']=='cpu':assert a['BackendOwnedDeviceBytes']==0
         else:assert a['BackendOwnedDeviceBytes']>0
@@ -76,20 +87,20 @@ def workload(run,source,cache,out,record,env,go):
     run('fixture',[fixture,'-test.run=^TestStreamingCLIReferenceFixture$','-test.v','-test.timeout=120s','-test.cpuprofile='+str(out/'fixture.pprof')],source,135)
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
-    for backend in ('cpu','cuda'):
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=CONFIG['tile_bytes'],TransposeEdge=CONFIG['transpose_edge'],FuseLevels=CONFIG['fuse_levels'],TaylorReads='packed'),Full=dict(TileBytes=CONFIG['tile_bytes'],TransposeEdge=CONFIG['transpose_edge'],FuseLevels=CONFIG['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=32<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
-        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(backend+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
-        config=out/(backend+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
+    for schedule,backend,label in case_schedule():
+        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=32<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
+        config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}
         for mode,executable,args in (('dry',plain,['-dry-run']),('fresh',binary,[]),('reuse',plain,['-resume'])):
-            path=out/(backend+'-'+mode+'.json')
-            profile=[] if mode=='dry'else ['-profile',str(out/(backend+'-'+mode+'.pprof'))]
-            run(backend+'-'+mode,[sys.executable,invoke,path,executable,'-config',config,*args,*profile],source,300)
+            path=out/(label+'-'+mode+'.json')
+            profile=[] if mode=='dry'else ['-profile',str(out/(label+'-'+mode+'.pprof'))]
+            run(label+'-'+mode,[sys.executable,invoke,path,executable,'-config',config,*args,*profile],source,300)
             outputs[mode]=json.loads(path.read_text())
             assert outputs[mode]['implementation_revision']==record['revision'] and outputs[mode]['memory_mode']=='disk-stream'
-            if mode=='dry':assert not (data/(backend+'-session')).exists()
+            if mode=='dry':assert not (data/(label+'-session')).exists()
             else:assert Path(outputs[mode]['cpu_profile']).stat().st_size>0
-        record['cases'].append(dict(backend=backend,**outputs))
+        record['cases'].append(dict(backend=backend,label=label,**outputs))
         (out/'cases.json').write_text(json.dumps(record['cases'],indent=2)+'\n')
     record['cases']=verify(record['fixture'],record['cases'])
     record['payloads']={}
@@ -104,14 +115,14 @@ def workload(run,source,cache,out,record,env,go):
         elif p.name=='owner.lock':assert size==0
         else:assert p.name in ('source.json','output-ready.json','commit.json')and size<=65536
         record['payloads'][str(p)]=dict(bytes=size,sha256=digest)
-    for backend in ('cpu','cuda'):
-        session=data/(backend+'-session');binding=json.loads((session/'source.json').read_text());commit=json.loads((session/'commit.json').read_text())
+    for row in record['cases']:
+        session=data/(row['label']+'-session');binding=json.loads((session/'source.json').read_text());commit=json.loads((session/'commit.json').read_text())
         assert commit==json.loads((session/'output-ready.json').read_text())
         assert binding['Revision']==record['revision']and binding['CodeSHA256']==CONFIG['code_sha256']
         assert binding['MessageSHA256']==record['payloads'][str(data/'message-packed.bin')]['sha256']
         assert commit['SourceSHA256']==record['payloads'][str(session/'source.json')]['sha256']
         assert commit['OutputSHA256']==record['fixture']['output_sha256']
-    run('profile',[go,'tool','pprof','-top','-nodecount=25',binary,out/'cuda-fresh.pprof'],source,60)
+    run('profile',[go,'tool','pprof','-top','-nodecount=25',binary,out/(record['cases'][-1]['label']+'-fresh.pprof')],source,60)
     record['scope']=f"Public CLI, strict explicit recipe/header-only plan, retained genuine s{CONFIG['s']}/t{CONFIG['t']} preprocessing reused read-only, independent Go orbit/array oracle, CPU/CUDA fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline."
 
 
