@@ -1,0 +1,43 @@
+{
+  "job_id": "94094",
+  "name": "tiles-01",
+  "recorded_utc": "2026-12-08T09:10:30.081170+00:00",
+  "revision": "ba0e895b1fe451fa39c7b7b346e6a0cbe6e675dd",
+  "command": "sbatch --parsable --output=experiments/streaming-s13-large-tiles/slurm-%j.log experiments/streaming-s13-large-tiles/run.sbatch tiles-01 --revision ba0e895b",
+  "results": "experiments/streaming-s13-large-tiles/runs/tiles-01",
+  "log": "experiments/streaming-s13-large-tiles/slurm-94094.log",
+  "cache": ".cache/liftrs/streaming-s13-large-tiles/tiles-01",
+  "resources": "HPC1 H200/512 MiB aggregate owned-device cap/4 CPU cores/16 GiB requested RAM/12 GiB process RSS/8 GiB Go soft cap/2 GiB new cache/4 GiB scratch/20min controller/30min scheduler",
+  "admission": "Unchanged one-H200/512-MiB/4core16-GiB/2-GiB-cache validation subset; no increase",
+  "scope": "Same retained s13 code/input/oracle asCPU94092/GPU94093. Explicit64 MiB tile/4096 edge/prefix12/full11, host cap512 MiB. Planned principal282.983 MiB+1 MiB host reserve/device320 MiB reserve-inclusive versus26.125+1 MiB/80 MiB. No default adoption, runtime CPU-parallelism penalty unknown, same work1 GiB. Pinned reference reused, no rerun; historical native oracle shares arithmetic.",
+  "source_preflight_inputs": 1138,
+  "fixture": {
+    "s": 13,
+    "t": 5,
+    "k": 11926435,
+    "n": 67108864,
+    "support_width": 0,
+    "code_sha256": "f9992fa0a354d1154e73ccf110899abd96fb3f08b532fc2ae8a8aa1cfb0b7c47",
+    "support_sha256": "",
+    "origin": "local-resources/7554a29d6de9f793",
+    "provenance": "local-calibration/resources/results.json",
+    "tile_bytes": 67108864,
+    "transpose_edge": 4096,
+    "fuse_levels": 11,
+    "code_name": "s13-online.bin",
+    "cache_prefix": "",
+    "reference": "resident-cpp",
+    "backends": [
+      "cuda"
+    ],
+    "prefix_fuse_levels": 12,
+    "reference_seconds": 300,
+    "cli_seconds": 600,
+    "reference_results": "streaming-client-s13/runs/cpu-01/results.json",
+    "reference_job_id": "94092",
+    "reference_results_sha256": "a0b3efdb2922588bcc16647585faa06c19d370c34adb1d73c2f864e931929453",
+    "reference_profile_sha256": "fe2b020eec07d98cfa1399395735d0f52080c0f6c696e8db0dd3d9d083d1924b",
+    "host_limit": 536870912
+  },
+  "monitoring": "Ignored receipt-bound completion notifier only; no agent polling"
+}

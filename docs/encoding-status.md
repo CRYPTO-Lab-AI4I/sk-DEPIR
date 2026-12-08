@@ -2307,3 +2307,11 @@ Taylor28.389 seconds dominates; same20.914 GiB coefficient reads/8.156 GiB write
 [Explicit larger-tile trial](../experiments/streaming-s13-large-tiles/report.md)
 spends more bounded memory to reduce Taylor/file work within existing admission;
 no default change. Full s16–18 streaming/remote adapters/numerical restart unvalidated.
+
+
+Explicit larger-tile s13 trial **94094 submitted**, sourceba0e895b;
+[receipt](../experiments/streaming-s13-large-tiles/submission-tiles-01.json).
+1138 source inputs/pinned CPU94092 reference/preflight capacities passed.
+Same1H200/512 MiB-device/4core16 GiB-host/2 GiB-cache/30-minute validation limits.
+Planned host282.983 MiB+1 MiB reserve/device320 MiB reserve-inclusive, same1 GiB work;
+measured benefit/penalty unknown, no default change. Full s16–18 streaming unrun.

@@ -76,3 +76,13 @@ Then prepare larger complete data/storage/runtime admission; avoid unrelated sma
 validation. Current2 GiB retained-storage limit cannot fit s14's4 GiB workfiles,
 so full larger jobs need a concrete reviewed storage increase before submission.
 Source/receipt/results linked after submission.
+
+## Submission94094
+
+[Immutable receipt](submission-tiles-01.json), sourceba0e895b,
+1138 committed inputs and pinned CPU94092 result/reference-profile hashes passed
+preflight. [Results](runs/tiles-01/), [Slurm log](slurm-94094.log), raw retained data
+`.cache/liftrs/streaming-s13-large-tiles/tiles-01/`. Existing admitted limits unchanged;
+actual output-agreement/runtime/RSS/device results pending. Projected controller1–5
+minutes after start excluding queue. No default adoption/reference rerun. Completion
+notifier registered outside Git; yield without polling.
