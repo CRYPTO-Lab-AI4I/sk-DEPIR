@@ -22,6 +22,7 @@ type StreamingTileOptions struct {
 // TagBytes, per-bucket BucketBytes and packed ChunkBytes all count in the host cap.
 // Bucket mode can save I/O using more RAM; no mode is chosen automatically.
 type StreamingOutputOptions struct {
+	RecordPacking                     string `json:",omitempty"` // Optional byte suffixes require DiskMode=reuse; native remains default.
 	Mode                              string
 	BucketBits                        int
 	TagBytes, BucketBytes, ChunkBytes uint64
@@ -85,7 +86,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
 		return fileFFTOptions{InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, HostLimit: o.HostBufferLimit}
 	}
-	p, err := newFileClientPlan(h, fileClientOptions{DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
+	p, err := newFileClientPlan(h, fileClientOptions{DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {
 		return out, err
 	}

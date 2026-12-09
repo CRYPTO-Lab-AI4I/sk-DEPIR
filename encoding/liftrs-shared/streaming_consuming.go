@@ -13,8 +13,8 @@ import (
 // A node has stable identity, even when its disk slot moves. Bucket links refer
 // to node IDs; owners maps live slots back to nodes. Digests bind full tags.
 type outputChunk struct {
-	slot, next uint64
-	digest     [32]byte
+	slot, next, bucket uint64
+	digest             [32]byte
 }
 
 const noOutputChunk = ^uint64(0)
@@ -27,6 +27,15 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 	per := p.RecordsPerBucket
 	chunkBytes := min(p.Options.BucketBytes, per*8)
 	records := chunkBytes / 8
+	layout, err := newOutputRecordLayout(int(s), p.Options.BucketBits, p.Options.RecordPacking)
+	if err != nil {
+		return stats, err
+	}
+	diskChunkBytes := records * layout.width
+	encoded := []byte(nil)
+	if layout.compact {
+		encoded = make([]byte, diskChunkBytes)
+	}
 	chunks := n / records
 	nodes := make([]outputChunk, chunks)
 	owners := make([]uint64, chunks)
@@ -44,7 +53,7 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 		}
 	}
 	observe := func() {
-		work := remaining + live*chunkBytes
+		work := remaining + live*diskChunkBytes
 		stats.PeakWorkBytes = max(stats.PeakWorkBytes, work)
 		stats.PeakWorkAndOutputBytes = max(stats.PeakWorkAndOutputBytes, work+stats.PackedBytes)
 	}
@@ -57,12 +66,20 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 		if used[bucket] != chunkBytes || created >= chunks {
 			return fmt.Errorf("consuming output chunk/count")
 		}
-		if e := outputWrite(scratch, raw, live*chunkBytes, &stats); e != nil {
+		digest := sha256.Sum256(raw) // Bind original full tags before dropping a common prefix.
+		payload := raw
+		if layout.compact {
+			if e := layout.encode(raw, encoded, bucket); e != nil {
+				return e
+			}
+			payload = encoded
+		}
+		if e := outputWrite(scratch, payload, live*diskChunkBytes, &stats); e != nil {
 			return e
 		}
 		id := created
 		created++
-		nodes[id] = outputChunk{slot: live, next: noOutputChunk, digest: sha256.Sum256(raw)}
+		nodes[id] = outputChunk{slot: live, next: noOutputChunk, digest: digest, bucket: bucket}
 		owners[live] = id
 		live++
 		if tails[bucket] == noOutputChunk {
@@ -160,7 +177,26 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 	}
 	began = time.Now()
 	defer func() { stats.Pack = time.Since(began) }()
+	encoded = nil // Packing stage admits two native chunk buffers, including decode staging.
 	raw, moved := make([]byte, chunkBytes), make([]byte, chunkBytes)
+	readChunk := func(node outputChunk) ([]byte, error) {
+		payload := raw
+		if layout.compact {
+			payload = moved[:diskChunkBytes]
+		}
+		if e := outputRead(scratch, payload, node.slot*diskChunkBytes, &stats); e != nil {
+			return nil, e
+		}
+		if layout.compact {
+			if e := layout.decode(payload, raw, node.bucket); e != nil {
+				return nil, e
+			}
+		}
+		if sha256.Sum256(raw) != node.digest {
+			return nil, fmt.Errorf("consuming chunk checksum")
+		}
+		return payload, nil
+	}
 	values := make([]uint32, per)
 	hash := sha256.New()
 	packed := packedFileSink{writer: sink, buffer: make([]byte, p.Options.ChunkBytes), stats: &stats, hash: hash, s: s}
@@ -172,14 +208,11 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 		count := uint64(0)
 		for id := heads[bucket]; id != noOutputChunk; {
 			node := nodes[id]
-			if node.slot >= live || owners[node.slot] != id {
+			if node.slot >= live || owners[node.slot] != id || node.bucket != bucket {
 				return stats, fmt.Errorf("consuming chunk ownership")
 			}
-			if err = outputRead(scratch, raw, node.slot*chunkBytes, &stats); err != nil {
+			if _, err = readChunk(node); err != nil {
 				return stats, err
-			}
-			if sha256.Sum256(raw) != node.digest {
-				return stats, fmt.Errorf("consuming chunk checksum")
 			}
 			for j := uint64(0); j < chunkBytes; j += 8 {
 				record := binary.LittleEndian.Uint64(raw[j:])
@@ -198,22 +231,20 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 			// allocation assumptions. Moving preserves node identity and digest.
 			last := live - 1
 			if node.slot != last {
-				if err = outputRead(scratch, moved, last*chunkBytes, &stats); err != nil {
-					return stats, err
-				}
 				owner := owners[last]
-				if sha256.Sum256(moved) != nodes[owner].digest {
-					return stats, fmt.Errorf("consuming tail checksum")
+				payload, e := readChunk(nodes[owner])
+				if e != nil {
+					return stats, e
 				}
-				if err = outputWrite(scratch, moved, node.slot*chunkBytes, &stats); err != nil {
+				if err = outputWrite(scratch, payload, node.slot*diskChunkBytes, &stats); err != nil {
 					return stats, err
 				}
 				owners[node.slot] = owner
 				nodes[owner].slot = node.slot
-				stats.ChunkRelocationBytes += 2 * chunkBytes
+				stats.ChunkRelocationBytes += 2 * diskChunkBytes
 			}
 			live--
-			if err = scratch.Truncate(int64(live * chunkBytes)); err != nil {
+			if err = scratch.Truncate(int64(live * diskChunkBytes)); err != nil {
 				return stats, err
 			}
 			observe()

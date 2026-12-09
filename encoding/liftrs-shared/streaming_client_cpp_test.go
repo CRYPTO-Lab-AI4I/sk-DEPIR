@@ -19,7 +19,7 @@ func smallClientOptions(h ScalingCodeHeader, backend string, prefix, full fileFF
 	return o
 }
 
-func checkStreamingClientCPU(t *testing.T, reuse bool) {
+func checkStreamingClientCPU(t *testing.T, reuse bool, packing ...string) {
 	_, raw, message, want := coefficientFileFixture(t, 4)
 	directory := t.TempDir()
 	codePath := filepath.Join(directory, "code")
@@ -51,6 +51,9 @@ func checkStreamingClientCPU(t *testing.T, reuse bool) {
 		options.Full.InPlace = true
 		options.Output.Mode = "bucket"
 		options.Output.Consume = true
+		if len(packing) > 0 {
+			options.Output.RecordPacking = packing[0]
+		}
 	}
 	plan, err := newFileClientPlan(h, options)
 	if err != nil {
@@ -144,3 +147,5 @@ func checkStreamingClientCPU(t *testing.T, reuse bool) {
 
 func TestStreamingClientCPU(t *testing.T)          { checkStreamingClientCPU(t, false) }
 func TestStreamingDiskReuseClientCPU(t *testing.T) { checkStreamingClientCPU(t, true) }
+
+func TestStreamingByteRecordsClientCPU(t *testing.T) { checkStreamingClientCPU(t, true, "byte") }

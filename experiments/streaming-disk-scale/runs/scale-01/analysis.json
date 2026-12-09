@@ -1,0 +1,120 @@
+{
+  "job_id": "94476",
+  "revision": "3546d828d00c6a5fbac569763320d3d4f56f22d4",
+  "status": "verified",
+  "payload_hashes": 124,
+  "controller_seconds": 189.00467412546277,
+  "complete_encodings": 8,
+  "transform_samples": 32,
+  "rows": [
+    {
+      "backend": "cpu",
+      "disk_mode": "standard",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 1.4370844465000001,
+      "mean_CLI_seconds": 1.509224812,
+      "encoding_seconds": [
+        1.442623365,
+        1.431545528
+      ],
+      "output_seconds": [
+        0.087215888,
+        0.085201187
+      ],
+      "sampled_process_group_RSS_MiB": [
+        53.73828125,
+        52.43359375
+      ],
+      "planned_work_MiB": 16.0,
+      "observed_reuse_work_plus_output_MiB": null,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        214882760,
+        214882760
+      ]
+    },
+    {
+      "backend": "cpu",
+      "disk_mode": "reuse",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 5.300746391000001,
+      "mean_CLI_seconds": 5.3416318645,
+      "encoding_seconds": [
+        5.397587544,
+        5.203905238
+      ],
+      "output_seconds": [
+        4.024306642,
+        3.845620582
+      ],
+      "sampled_process_group_RSS_MiB": [
+        55.71875,
+        56.4296875
+      ],
+      "planned_work_MiB": 8.0,
+      "observed_reuse_work_plus_output_MiB": 8.0,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        239983048,
+        239983048
+      ]
+    },
+    {
+      "backend": "cuda",
+      "disk_mode": "standard",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 0.5002869305,
+      "mean_CLI_seconds": 1.8441496625,
+      "encoding_seconds": [
+        0.539849257,
+        0.460724604
+      ],
+      "output_seconds": [
+        0.071266587,
+        0.067899467
+      ],
+      "sampled_process_group_RSS_MiB": [
+        109.27734375,
+        154.91796875
+      ],
+      "planned_work_MiB": 16.0,
+      "observed_reuse_work_plus_output_MiB": null,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        214882760,
+        214882760
+      ]
+    },
+    {
+      "backend": "cuda",
+      "disk_mode": "reuse",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 4.7075086625,
+      "mean_CLI_seconds": 6.199002177000001,
+      "encoding_seconds": [
+        4.682081641,
+        4.732935684
+      ],
+      "output_seconds": [
+        4.288786296,
+        4.356006663
+      ],
+      "sampled_process_group_RSS_MiB": [
+        178.890625,
+        178.359375
+      ],
+      "planned_work_MiB": 8.0,
+      "observed_reuse_work_plus_output_MiB": 8.0,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        239983048,
+        239983048
+      ]
+    }
+  ],
+  "limitations": "Profiled warm HPC NFS, two complete samples per setting; shared resident transform oracle supplemented by small scalar CPU checks, historical independent Go complete oracle not rerun. Work peaks are logical payload extents; no measured full-size or physical peak, no SSD/laptop baseline."
+}

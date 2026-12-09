@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 13:19 | STREAM-031 | Prepared | [94476 measured; optional byte-record comparison ready](2026-12-09-1319-codex-stream-031-prepared.md) |
+| 2026-12-09 13:12 | STREAM-031 | Started | [Verify representative costs and isolate byte-packed records](2026-12-09-1312-codex-stream-031-started.md) |
 | 2026-12-09 13:06 | STREAM-030 | Handoff | [94476 representative comparison submitted](2026-12-09-1306-codex-stream-030-handoff.md) |
 | 2026-12-09 13:05 | STREAM-030 | Prepared | [94467 verified; representative disk comparison ready](2026-12-09-1305-codex-stream-030-prepared.md) |
 | 2026-12-09 12:59 | STREAM-030 | Started | [Verify 94467 and measure disk-reuse costs](2026-12-09-1259-codex-stream-030-started.md) |

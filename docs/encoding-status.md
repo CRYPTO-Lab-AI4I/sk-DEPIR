@@ -132,15 +132,24 @@ end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
 ### Disk reduction without recomputation: projections only
 
-**2026-12-09 validation update:** optional `-disk-mode reuse` passed genuine small
-CPU/CUDA encoding and ordinary builds/recovery in **94467**.
-[Measured evidence](../experiments/streaming-disk-reuse/report.md#verified-result-94467):
-s6 CPU encoding 1.043→2.222 seconds, GPU 1.201→2.152 seconds, logical workfile
-payload 64 KiB planned standard→32 KiB measured reuse peak (including growing
-output). Sampled suite RSS 150.391 MiB; not isolated per-mode peaks. This is a tiny
-profiled HPC NFS trial, not a full-size runtime penalty. A representative s10
-comparison and larger transforms were submitted as **94476** ([report](../experiments/streaming-disk-scale/report.md)).
-Packing remains a design; full s16–18 streaming remains unrun and defaults unchanged.
+**2026-12-09 measured update:** optional `-disk-mode reuse` passed genuine small
+CPU/CUDA encoding/recovery in 94467 and the larger **94476** comparison.
+[Evidence and resources](../experiments/streaming-disk-scale/report.md#verified-result-94476).
+The following s10 values are means of two profiled warm HPC NFS trials; RSS is
+sampled process-group memory, not principal buffers or an exact process peak.
+
+| s10 mode | CPU encoding time | CPU sampled RSS | GPU encoding time | GPU sampled RSS | Owned GPU memory | Working payload |
+|---|---|---|---|---|---|---|
+| Standard | 1.437 seconds | 52.434–53.738 MiB | 0.500 seconds | 109.277–154.918 MiB | 12.093 MiB | 16 MiB planned/retained |
+| Reuse | 5.301 seconds | 55.719–56.430 MiB | 4.708 seconds | 178.359–178.891 MiB | 12.093 MiB | 8 MiB measured, including growing output |
+
+Output ordering dominates the reuse penalty; larger 1M/2M-value field transforms
+and all 124 payload hashes passed. No full-size/laptop/SSD penalty is established.
+Standard remains the default. Next isolate optional byte suffix records at equal
+chunk counts ([prototype/validation plan](../experiments/streaming-byte-records/report.md)).
+Native field files remain unchanged: suffix packing alone projects 20/128/512 GiB
+working payload at s16/17/18; reaching 20/80/384 GiB also needs byte field storage.
+Both new packing projections remain unvalidated. Full s16–18 streaming stays unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine
@@ -161,8 +170,10 @@ cases preserve bytes/order/coverage without extra arithmetic transforms; small
 native/GPU integration passed separately in 94467, while full-size integration
 and runtime remain untested. Prefix rectangular in-place
 rearrangement adds up to3 TiB aggregate I/O at s18; chunk relocation/packing/hashes
-add CPU/I/O costs. A suggested s18 ordering layout uses 768 MiB bucket queues,
-128 MiB compact index and 64 MiB bucket values, extra to runtime/metadata.
+add CPU/I/O costs. The original suggested packed-RAM s18 layout used 768 MiB
+queues. The byte-record prototype intentionally keeps native queues (1 GiB for
+4096 buckets × 32768 records × 8 bytes), plus 128 MiB index and 64 MiB bucket
+values; runtime/metadata are extra. This isolates disk packing, not RAM packing.
 
 The dense proposal with whole code cache/input/local output and 20% reserve would
 be about 1.10 TiB at s18 if consumed chunks are reclaimed before output writes,

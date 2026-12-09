@@ -314,3 +314,22 @@ reclamation. Logical output counters include tail moves; `PeakWorkBytes` and
 page cache or snapshots. Consume-mode ordering `ReadBytes/WriteBytes` in the plan
 are zero (unknown until execution), not a claim of zero traffic. No slower mode
 is automatically selected. Packing and remote download/upload remain separate work.
+
+### Optional temporary-record packing
+
+`-disk-mode reuse -record-packing byte` (library `Output.RecordPacking="byte"`)
+is a pending-validation prototype. Empty/native remains the record default.
+It omits common bucket coordinate prefixes and unused high bits on disk only;
+full native tags are hashed before packing and reconstructed for verification.
+`BucketBytes` keeps its native queue/record count, so RAM and chunk counts stay
+comparable. Extra CPU packing/hash work is unknown until measured. The final
+codeword and preprocessed source format do not change.
+
+The [94476 representative run](../experiments/streaming-disk-scale/report.md#verified-result-94476)
+passed; s10 reuse work fell 16→8 MiB, while profiled mean encoding grew CPU
+1.437→5.301 seconds / GPU0.500→4.708 seconds on HPC NFS, dominated by output.
+Byte records project another 8→4 MiB whole-work reduction at s10 but cannot alone
+shrink the native 8-byte transform-file peak at s17/18. Native-width arithmetic
+will remain separate from any future byte field-storage codec. See the
+[byte-record experiment](../experiments/streaming-byte-records/report.md) for precise
+I/O/RAM/provenance limits. No packing mode is automatically selected.

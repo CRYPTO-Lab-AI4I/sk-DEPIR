@@ -124,13 +124,15 @@ payload of 32/128/512 GiB at s16/17/18 by combining in-place transforms with
 consuming bucket output. The [optional reuse prototype and validation results](
 experiments/streaming-disk-reuse/report.md) implement that combination through
 `pir-encode -disk-mode reuse -config recipe.json` (bucket ordering required).
-Small genuine CPU/CUDA cases and ordinary recovery **passed 94467**; tiny s6
-encoding grew from 1.04→2.22 seconds CPU / 1.20→2.15 seconds GPU while halving
-logical working payload. A [representative comparison](experiments/streaming-disk-scale/report.md)
-is next before packing. It adds I/O and index/hash work; full-size runtime and physical disk savings are
-unmeasured. Existing defaults stay. Packing is a later measured step; the
-20/80/384 GiB byte-aligned and 18/78/336 GiB dense figures remain projections.
-s14 scaling and its pending budget request are deferred.
+Small genuine cases and the [s10 comparison94476](experiments/streaming-disk-scale/report.md#verified-result-94476)
+passed CPU/CUDA correctness and ordinary recovery. At s10, reuse halved working
+payload 16→8 MiB but mean encoding rose CPU1.437→5.301 seconds / GPU0.500→4.708
+seconds, mainly output ordering (profiled warm HPC NFS, two trials). Existing
+defaults stay. [Optional byte-record packing](experiments/streaming-byte-records/report.md)
+is the next isolated prototype; native field files remain unchanged and runtime
+is pending. Full-size runtime/physical disk savings remain unmeasured. Combined
+byte field/suffix packing still projects 20/80/384 GiB; dense packing 18/78/336 GiB.
+s14 scaling and its pending budget request remain deferred.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

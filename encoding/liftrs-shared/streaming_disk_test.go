@@ -86,9 +86,10 @@ func TestStreamingDiskReuseTranspose(t *testing.T) {
 	}
 }
 
-func TestStreamingDiskReuseOutput(t *testing.T) {
+func checkStreamingDiskReuseOutput(t *testing.T, packing string) {
 	o := outputTestPlan(t, "bucket").Options
 	o.Consume = true
+	o.RecordPacking = packing
 	o.HostLimit = 32768
 	p, err := newFileOutputPlan(outputTestPlan(t, "bucket").Header, o)
 	if err != nil {
@@ -175,9 +176,12 @@ func TestStreamingDiskReuseLegacyJSON(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, name := range []string{"DiskMode", "InPlace", "Consume"} {
+	for _, name := range []string{"DiskMode", "InPlace", "Consume", "RecordPacking"} {
 		if bytes.Contains(raw, []byte(`"`+name+`"`)) {
 			t.Fatal("default binding gained field", name)
 		}
 	}
 }
+
+func TestStreamingDiskReuseOutput(t *testing.T)   { checkStreamingDiskReuseOutput(t, "") }
+func TestStreamingByteRecordsOutput(t *testing.T) { checkStreamingDiskReuseOutput(t, "byte") }

@@ -81,7 +81,11 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	p = fileClientPlan{Header: h, Options: o, Prefix: prefix, Full: full, Output: output, InputStagingBytes: (min(prefix.TileWords, h.K)*uint64(h.Spec.FieldDegree)+7)/8 + 1, WorkspaceBytes: 16 * h.N, PackedInputBytes: base.MessagePackedBytes, PackedOutputBytes: output.PackedBytes, ArtifactBytes: h.Bytes}
 	if reuse {
-		p.WorkspaceBytes = 8 * h.N
+		layout, e := newOutputRecordLayout(h.Spec.FieldDegree, o.Output.BucketBits, o.Output.RecordPacking)
+		if e != nil {
+			return fileClientPlan{}, e
+		}
+		p.WorkspaceBytes = max(uint64(h.ExtensionBytes), layout.width) * h.N
 	}
 	// The explicit hybrid retains CPU callbacks for fused local Taylor work.
 	// Inventory their existing vector scratch too, even when GPU vectors use none.

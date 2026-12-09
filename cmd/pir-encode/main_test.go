@@ -104,3 +104,18 @@ func TestDiskReuseDryRun(t *testing.T) {
 		t.Fatal("unknown disk mode")
 	}
 }
+
+func TestByteRecordsDryRun(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run", "-disk-mode", "reuse", "-record-packing", "byte"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var r report
+	if e := json.Unmarshal(out.Bytes(), &r); e != nil {
+		t.Fatal(e)
+	}
+	if r.Plan.Options.Output.RecordPacking != "byte" || r.Plan.WorkspaceBytes != 4*r.Plan.Header.N {
+		t.Fatal("record width ledger", r.Plan)
+	}
+}

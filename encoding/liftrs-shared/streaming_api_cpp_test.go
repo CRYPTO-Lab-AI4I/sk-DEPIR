@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func checkStreamingPublicCPU(t *testing.T, reuse bool) {
+func checkStreamingPublicCPU(t *testing.T, reuse bool, packing ...string) {
 	if !nativeStreamingAvailable() {
 		t.Fatal("native build not admitted")
 	}
@@ -23,6 +23,9 @@ func checkStreamingPublicCPU(t *testing.T, reuse bool) {
 	options := smallPublicClientOptions("cpu", "")
 	if reuse {
 		options.DiskMode = "reuse"
+		if len(packing) > 0 {
+			options.Output.RecordPacking = packing[0]
+		}
 	}
 	result, err := EncodeStreamingClient(files, options, nil)
 	if err != nil {
@@ -64,3 +67,5 @@ func checkStreamingPublicCPU(t *testing.T, reuse bool) {
 
 func TestStreamingPublicCPU(t *testing.T)          { checkStreamingPublicCPU(t, false) }
 func TestStreamingDiskReusePublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true) }
+
+func TestStreamingByteRecordsPublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true, "byte") }

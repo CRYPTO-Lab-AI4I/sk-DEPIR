@@ -15,7 +15,8 @@ import (
 // per-partition write buffer, ChunkBytes bounds packed sink writes. HostLimit
 // admits this stage's payload only; backend/runtime/queues/OS cache are extra.
 type fileOutputOptions struct {
-	Consume                                      bool `json:",omitempty"` // Private source/log shrink as output is produced.
+	RecordPacking                                string `json:",omitempty"` // Empty/native or explicit byte suffixes; consuming output only.
+	Consume                                      bool   `json:",omitempty"` // Private source/log shrink as output is produced.
 	Mode                                         string
 	BucketBits                                   int
 	TagBytes, BucketBytes, ChunkBytes, HostLimit uint64
@@ -39,6 +40,12 @@ func newFileOutputPlan(h ScalingCodeHeader, o fileOutputOptions) (fileOutputPlan
 	if uint64(h.ExtensionBytes) != width || o.BucketBits < 1 || o.BucketBits > 12 || o.BucketBits > 2*h.Spec.FieldDegree || o.TagBytes < 8 || o.TagBytes%8 != 0 || o.BucketBytes < 8 || o.BucketBytes%8 != 0 || o.ChunkBytes == 0 || o.HostLimit == 0 {
 		return p, fmt.Errorf("canonical output widths/buffers/digits")
 	}
+	if _, err := newOutputRecordLayout(h.Spec.FieldDegree, o.BucketBits, o.RecordPacking); err != nil {
+		return p, err
+	}
+	if !o.Consume && o.RecordPacking != "" && o.RecordPacking != "native" {
+		return p, fmt.Errorf("byte records require consuming output")
+	}
 	// Shape bounds N to2^40; these byte products fit64-bit arithmetic.
 	tile := min(o.TagBytes, 8*h.N)
 	b := uint64(1) << uint(o.BucketBits)
@@ -61,7 +68,7 @@ func newFileOutputPlan(h ScalingCodeHeader, o fileOutputOptions) (fileOutputPlan
 		if o.Mode != "bucket" || chunk&(chunk-1) != 0 {
 			return p, fmt.Errorf("consuming output requires bucket mode and power-of-two chunks")
 		}
-		// 48-byte stable node + 8-byte slot owner; admit 64 bytes per node.
+		// 56-byte stable node (including bucket prefix) + 8-byte slot owner.
 		memory = 0
 		for _, bytes := range []uint64{4 * tile, b * chunk, 64 * (8 * h.N / chunk), b * 32, 4 * (h.N / b), 2 * chunk, o.ChunkBytes} {
 			if bytes > o.HostLimit-memory {

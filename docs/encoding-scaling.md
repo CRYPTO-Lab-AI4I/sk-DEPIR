@@ -5480,3 +5480,16 @@ subsequent; defaults and original caches stay intact.
 Representative step 5 submitted as **94476**, source `3546d828`, unchanged budget.
 [Receipt/results destinations](../experiments/streaming-disk-scale/report.md).
 Completion notifier registered outside Git; no scheduler or results inspection.
+
+**94476 verified:** eight complete s10 CPU/CUDA encodings and recoveries, 32 larger
+transform samples and 124 payload hashes passed. Native reuse work 16→8 MiB;
+mean encoding CPU1.437→5.301 seconds / GPU0.500→4.708 seconds, primarily output
+ordering. No full-size penalty extrapolation. [Measured report](../experiments/streaming-disk-scale/report.md#verified-result-94476).
+Proceed to step 6 as separate substeps: byte suffix records first, at identical
+chunk counts and native field slots, then byte field storage (needed to reduce
+s17/18 total peak), then dense packing only if useful. Keep full-tag hashes before
+prefix omission, strict padding and coverage checks, explicit CLI selection and
+native defaults. [Byte-record prototype/resources](../experiments/streaming-byte-records/report.md)
+remains pending validation, unchanged experiment budget. Chunk-call/reclamation
+optimization may still be necessary regardless of packing; do not describe byte
+reduction as runtime improvement without measurement.

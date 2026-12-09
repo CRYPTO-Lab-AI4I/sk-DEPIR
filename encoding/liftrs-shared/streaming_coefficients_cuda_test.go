@@ -15,10 +15,11 @@ import (
 )
 
 type coefficientFixtureOptions struct {
-	DiskReuse    bool
-	PackedInput  bool
-	CompleteMode string
-	Managed      bool
+	RecordPacking string
+	DiskReuse     bool
+	PackedInput   bool
+	CompleteMode  string
+	Managed       bool
 }
 
 func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options ...coefficientFixtureOptions) map[string]any {
@@ -115,6 +116,7 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 			if option.DiskReuse {
 				opts.DiskMode = "reuse"
 				opts.Output.Consume = true
+				opts.Output.RecordPacking = option.RecordPacking
 			}
 			clientPlan, err = newFileClientPlan(h, opts)
 			if err != nil {

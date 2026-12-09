@@ -91,3 +91,29 @@ func TestStreamingDiskReuseScale(t *testing.T) {
 		}
 	}
 }
+
+func TestStreamingByteRecordsIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_RECORDS_OUT"), os.Getenv("PIR_RECORDS_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit temporary-record packing comparison")
+	}
+	var cases []map[string]any
+	for _, packing := range []string{"native", "byte"} {
+		directory := filepath.Join(cache, packing)
+		if e := os.Mkdir(directory, 0700); e != nil {
+			t.Fatal(e)
+		}
+		for _, s := range []int{4, 6} {
+			row := measureVerifiedFileCoefficients(t, s, directory, coefficientFixtureOptions{DiskReuse: true, RecordPacking: packing, PackedInput: true, CompleteMode: "bucket"})
+			row["record_packing"] = packing
+			cases = append(cases, row)
+			raw, e := json.MarshalIndent(cases, "", "  ")
+			if e != nil {
+				t.Fatal(e)
+			}
+			if e = os.WriteFile(filepath.Join(out, "record-cases.json"), append(raw, '\n'), 0600); e != nil {
+				t.Fatal(e)
+			}
+		}
+	}
+}

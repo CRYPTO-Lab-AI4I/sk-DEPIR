@@ -1,6 +1,6 @@
 # Representative disk-reuse CPU/CUDA comparison
 
-STREAM-030. **Submitted 94476; no measurements inspected.** The original correctness gate
+STREAM-030. **94476 passed and saved evidence verified.** The original correctness gate
 [94467](../streaming-disk-reuse/report.md#verified-result-94467) passed, but its
 tiny NFS trials were slower. This step measures a larger workload before packing.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline regressions](test_runner.py),
@@ -82,4 +82,49 @@ sbatch --parsable --output=experiments/streaming-disk-scale/slurm-%j.log \
 Both offline regressions passed: previous standard schedule results still verify,
 and a reuse schedule with a full-size workspace ledger is rejected. Runner budget,
 shell syntax, Go formatting and `git diff --check` passed during preparation.
-Actual coalesced Go/native/CUDA execution is pending the bounded job.
+Coalesced Go/native/CUDA execution subsequently passed 94476, recorded below.
+
+## Verified result 94476
+
+[Raw results](runs/scale-01/results.json), [complete CLI cases](runs/scale-01/cases.json),
+[transform cases](runs/scale-01/fft-cases.json), [analysis](runs/scale-01/analysis.json),
+[analysis script](analyze.py), [controller progress](runs/scale-01/progress.jsonl),
+[transform profile](runs/scale-01/transforms.pprof), [profile summary](runs/scale-01/transform-profile.log).
+Per-case CLI recipes, profiles, fresh/recovery JSON and native progress logs are
+retained in the results directory. Original sources remain in the receipt cache.
+
+Receipt/source revision match; all commands exited zero with no guard fired.
+All 124 retained payload hashes were independently rechecked. Eight complete
+encodings and ordinary recoveries match the original independent Go oracle;
+32 transform samples match their array oracle. Scalar CPU/guarded transpose and
+whole-square call-count regressions passed. No CUDA sanitizer was requested.
+
+| s10 setting | Mean encoding time (2 trials) | Mean CLI time | Sampled process-group RSS (two trials) | Owned GPU | Working payload |
+|---|---|---|---|---|---|
+| Standard CPU | 1.437 seconds | 1.509 seconds | 53.738 / 52.434 MiB | 0 MiB | 16 MiB planned and retained |
+| Reuse CPU | 5.301 seconds | 5.342 seconds | 55.719 / 56.430 MiB | 0 MiB | 8 MiB measured, including growing output |
+| Standard GPU | 0.500 seconds | 1.844 seconds | 109.277 / 154.918 MiB | 12.093 MiB | 16 MiB planned and retained |
+| Reuse GPU | 4.708 seconds | 6.199 seconds | 178.891 / 178.359 MiB | 12.093 MiB | 8 MiB measured, including growing output |
+
+Same 24.237 MiB principal host encoding ledger in all settings; sampled RSS is
+not a strict process peak and includes runtime/context beyond this ledger. Logical
+aggregate read/write traffic is 214882760 bytes standard vs 239983048 bytes reuse
+(11.68% more). Mean profiled encoding penalties: 3.69× CPU and 9.41× GPU. Output
+ordering accounts for 3.846–4.356 seconds of reuse versus 0.068–0.087 seconds of
+standard; coefficient stages remained comparable. Tiny chunk metadata/reclamation
+and NFS file calls are implicated, not an extra arithmetic transform. This does
+not isolate individual syscall costs or establish a laptop/SSD/full-size penalty.
+
+The larger square and rectangular transform comparisons passed at 1M/2M values,
+with reuse times generally comparable or lower in these profiled order-dependent
+trials; no controlled speedup claim. Square logical I/O/call counts are unchanged;
+rectangles add the predicted extra payload and 8192 file calls per transform in
+this configuration. Complete per-shape timings/traffic are in `fft-cases.json`.
+The bottleneck for the complete s10 reuse run is therefore currently ordering.
+
+Controller elapsed 189.005 seconds; larger-transform phase 44.219 seconds with
+301.922 MiB sampled group RSS. Retained block observations are endpoints only,
+not physical peak/reclaim or snapshot guarantees. Source fixtures/reference
+profile were reused, not recomputed. Defaults remain standard. Next isolate byte
+suffix records at equal records per chunk, so packing is not conflated with a
+chunk-count or arithmetic change; native-width field storage remains separate.

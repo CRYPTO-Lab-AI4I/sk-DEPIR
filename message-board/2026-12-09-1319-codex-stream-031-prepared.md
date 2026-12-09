@@ -1,0 +1,9 @@
+# STREAM-031 prepared
+
+UTC: 2026-12-09T13:19:19.652621+00:00
+
+94476 receipt/source/guards/cases and all 124 payload hashes verified; eight complete s10 CPU/CUDA encodings/recoveries and 32 transform samples passed. [Measured report and analysis](../experiments/streaming-disk-scale/report.md#verified-result-94476). s10 native reuse work 16→8 MiB but mean encoding CPU1.437→5.301 seconds / GPU0.500→4.708 seconds, dominated by output. Sampled process RSS and owned GPU memory explicitly separated; no full-size/physical/SSD penalty extrapolation. Saved profiles/logs/results and checked/updated README, client/scaling docs and primary reference tables.
+
+Implemented isolated optional byte suffix-record codec, public Output.RecordPacking and CLI `-record-packing byte` requiring reuse. Full tags hashed before packing; strict prefix reconstruction/padding/checksum/range/coverage and tail relocation retained. Native arithmetic/source/final word formats unchanged. Native record queues and records per chunk retained to isolate disk packing cost. Node+owner remains within admitted 64-byte index. Planner bounds max(native field width, disk record width); full s17/18 cannot save overall peak without subsequent field storage.
+
+[New experiment/resources](../experiments/streaming-byte-records/report.md) reuses the established s10 independent-oracle CLI harness with native/byte/byte/native CPU/CUDA comparisons, plus genuine s4/s6, s20 codec boundaries, malformed/ordinary/CLI/managed recovery checks. Same existing budget, no additional nodes/devices/storage agreement. Formatting, shared historical/disk schedule regressions, budget preflight, wrapper syntax and `git diff --check` passed; actual new codec/native/CUDA integration/runtime pending. Added source/API comments and documentation; caches retained. Freeze source then submit one admitted job and hand off without polling.
