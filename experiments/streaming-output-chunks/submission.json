@@ -1,0 +1,22 @@
+{
+  "job_id": "94479",
+  "name": "chunks-01",
+  "recorded_utc": "2026-12-09T14:01:55.918209+00:00",
+  "revision": "6754908cde6f204c4b36b7d2e99407ed750c423a",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-output-chunks/slurm-%j.log",
+    "experiments/streaming-output-chunks/run.sbatch",
+    "chunks-01",
+    "--revision",
+    "6754908cde6f204c4b36b7d2e99407ed750c423a"
+  ],
+  "results": "experiments/streaming-output-chunks/runs/chunks-01",
+  "log": "experiments/streaming-output-chunks/slurm-94479.log",
+  "cache": ".cache/liftrs/streaming-output-chunks/chunks-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94478 verified before configuration-only next measurement.",
+  "scope": "Paired s10 CPU/CUDA with existing BucketBytes 4096/32768, byte fields and records, retained independent Go input/oracle, ordinary recovery. Queue RAM 1/8 MiB; planned whole principal phase unchanged. No kernel changes, new arithmetic suite, larger encoding or dense packing.",
+  "scheduler_stderr": ""
+}

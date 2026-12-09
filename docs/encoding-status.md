@@ -157,7 +157,7 @@ heap and context remain additional. Standard remains default. Evidence from
 separate jobs must not be treated as an isolated speedup comparison.
 
 Next [compare existing chunk settings](../experiments/streaming-output-chunks/report.md)
-before denser bits: s10 queues 1→8 MiB, full output chunks 2048→256, same projected
+before denser bits (submitted **94479**, pending): s10 queues 1→8 MiB, full output chunks 2048→256, same projected
 3 MiB work and same admitted principal phase maximum; RSS must still be measured.
 Joint byte capacity 20/80/384 GiB at s16/17/18 is modeled, not a full-size run.
 Dense18/78/336 GiB remains a design. Full s16–18 streaming remains unrun.

@@ -5531,3 +5531,7 @@ budget ([runner/resources](../experiments/streaming-output-chunks/report.md)).
 No kernel changes or redundant wide arithmetic suite; every new encoding checks
 the independent oracle. Keep native standard default. Larger complete runs and
 dense coding remain separate, capacity/runtime/approval-dependent decisions.
+
+Configuration-only chunk comparison submitted as **94479**, source `6754908c`,
+unchanged existing validation budget. [Receipt/results destinations](../experiments/streaming-output-chunks/report.md).
+No results inspected; await completion notice before dependent decisions.

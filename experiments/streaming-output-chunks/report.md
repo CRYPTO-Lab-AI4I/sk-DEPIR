@@ -1,10 +1,13 @@
 # Reduce output chunk calls within the existing host plan
 
-STREAM-033. **Prepared; measurement pending.**
+STREAM-033. **Submitted 94479; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [shared CLI runner](../streaming-client-cli/run.py),
 [preceding field measurement](../streaming-byte-fields/report.md#verified-result-94478).
-Pinned revision/receipt/results destinations follow submission.
+Pinned source `6754908cde6f204c4b36b7d2e99407ed750c423a`.
+[Receipt](submission.json), [results destination](runs/chunks-01/),
+[Slurm log destination](slurm-94479.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 The joint byte-field/record prototype passed 94478, reducing s10 work to3 MiB
 but spending about 4 seconds in canonical output. Dense bits would save only an
