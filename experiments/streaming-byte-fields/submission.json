@@ -1,0 +1,22 @@
+{
+  "job_id": "94478",
+  "name": "fields-01",
+  "recorded_utc": "2026-12-09T13:47:31.247016+00:00",
+  "revision": "7cd4cfcf27014364ae7aadca97bcbec6634c32ab",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-byte-fields/slurm-%j.log",
+    "experiments/streaming-byte-fields/run.sbatch",
+    "fields-01",
+    "--revision",
+    "7cd4cfcf27014364ae7aadca97bcbec6634c32ab"
+  ],
+  "results": "experiments/streaming-byte-fields/runs/fields-01",
+  "log": "experiments/streaming-byte-fields/slurm-94478.log",
+  "cache": ".cache/liftrs/streaming-byte-fields/fields-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94477 verified before dependent field-byte prototype.",
+  "scope": "Optional native/byte field views at unchanged native arithmetic and byte records: paired s10 CPU/CUDA with retained independent Go input/oracle, ordinary recovery, genuine s4/s6, wide square/rectangle FFTs, scalar products, malformed/region/capacity checks. Not full-size encoding or dense packing.",
+  "scheduler_stderr": ""
+}

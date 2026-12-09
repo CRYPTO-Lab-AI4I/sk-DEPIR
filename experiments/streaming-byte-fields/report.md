@@ -1,12 +1,15 @@
 # Byte-packed temporary field storage with shared native arithmetic
 
-STREAM-032. **Prototype prepared; validation pending.**
+STREAM-032. **Submitted 94478; validation pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [field codec/view](../../encoding/liftrs-shared/streaming_fields.go),
 [region contract](../../encoding/liftrs-shared/streaming_regions.go),
 [tests](../../encoding/liftrs-shared/streaming_fields_test.go),
 [preceding record-only measurement](../streaming-byte-records/report.md#verified-result-94477).
-Pinned source and receipt/results destinations follow submission.
+Pinned source `7cd4cfcf27014364ae7aadca97bcbec6634c32ab`.
+[Receipt](submission.json), [results destination](runs/fields-01/),
+[Slurm log destination](slurm-94478.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 ## Implementation and selection
 

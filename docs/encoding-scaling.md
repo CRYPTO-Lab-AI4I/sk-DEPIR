@@ -5511,3 +5511,7 @@ prefix offsets/alias checks, padding/range validation, unaligned native spectrum
 Joint byte mode projects20/80/384 GiB at s16/17/18; full-size support/runtime/physical
 allocation remain unmeasured. Dense packing stays later, conditional on benefit;
 metadata/chunk-call overhead may still dominate regardless of packing.
+
+Byte-field substep submitted as **94478**, pinned source `7cd4cfcf`, unchanged
+existing validation budget. [Receipt/results destinations](../experiments/streaming-byte-fields/report.md).
+No results inspected; await completion notice before dependent work or dense-mode decisions.

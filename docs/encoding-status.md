@@ -155,8 +155,9 @@ native/byte controls. No full-size/laptop/SSD penalty is established.
 Next isolate optional byte fields at unchanged native arithmetic, byte records
 and chunk counts. One extra native conversion tile is admitted; source formats
 stay native. Combined fields/records project 20/80/384 GiB at s16/17/18; record-only
-packing projects20/128/512 GiB. Byte records are small-case validated, new byte
-field integration/runtime is pending; both full-size projections remain unvalidated.
+packing projects20/128/512 GiB. Byte records are small-case validated. Byte-field validation was submitted as
+**94478**; its integration/runtime is pending and both full-size projections remain
+unvalidated.
 Full s16–18 streaming stays unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
