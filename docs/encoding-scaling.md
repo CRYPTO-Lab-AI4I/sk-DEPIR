@@ -16,6 +16,9 @@ latency targets and larger experiment budgets still require agreement.
 All s18 database encoding modes remain unrun. **Current next step:** the
 [low-memory streaming client](#low-memory-streaming-client-plan-scaling-205),
 prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
+**Current focus (2026-12-08):** reduce local working disk without repeating
+arithmetic, before larger s14 jobs. [Storage audit/proofs](../experiments/streaming-workspace-study/report.md);
+the pending s14 budget request remains unapproved and deferred.
 
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
@@ -5374,3 +5377,54 @@ inputs and both retained laptop code/oracle seals verified. [Reviewable budget](
 requests8 GiB new retention,20-minute CLI/30-minute controller/40-minute Slurm
 per job;4cores16 GiB/12 GiB RSS/4 GiB scratch and optional1H200/512 MiB unchanged.
 **No s14 job submitted; resource agreement pending.** Full s16–18 streaming unrun.
+
+
+### STREAM-018 disk-first exploration without arithmetic recomputation
+
+User requests disk reduction before scaling, without repeated arithmetic. Audit
+prefix/full transforms and canonical ordering together: two field files and two
+8-byte tag streams are different peaks. Tight field packing or one-file FFT alone
+cannot remove the current final-record peak. No production changes or jobs.
+[Exact study, proofs and capacity model](../experiments/streaming-workspace-study/report.md).
+
+Prototype shared storage-only routes: (1) square in-place tile swaps plus 2:1
+prefix square-halves/row-cycle transpose, keeping original arithmetic callbacks;
+(2) fuse native tags with bucket routing, read coefficient chunks backwards and
+truncate consumed suffix, append compact bucket chunks, relocate one tail chunk
+when reclaiming a consumed slot; (3) byte field packing and omitted bucket-prefix
+bits, then consider denser bits. Original full-tag chunk digests, exact coverage,
+range/padding/duplicate and final output checks retained. No P/message/G transforms
+are rerun; first route keeps three prefix and two full transforms. GPU/CPU kernels
+and verified source cache formats remain unchanged. A future storage interface
+must distinguish compute width from disk packing, not fork arithmetic by s/backend.
+
+Native pipeline work projects 64/256/1024→32/128/512 GiB at s16/17/18. Byte field/
+suffix packing projects 20/80/384 GiB; dense 18/78/336 GiB. Full cache/input/output/
+20%-spare phase-lifetime model gives dense 46.96/273.74/1131.46 GiB, output allocated
+from space released by consumed records. These are models, not implementation
+support or physical filesystem guarantees. Existing cache/input/profile data kept;
+only newly owned private intermediate data would be consumed. No numerical restart
+checkpoint promised; current API already rejects unfinished arithmetic recovery.
+
+Trade-offs before adoption: prefix rectangular transpose adds 96/768/3072 GiB
+aggregate read+write with native slots; compacting bucket log can move each chunk
+once; packing/hash/index operations cost CPU. At s18 byte suffix layout with 32768
+records/chunk needs 768 MiB queues+ 128 MiB compact index+ 64 MiB values, not current
+measured RSS or within old 512 MiB principal cap. Future admission must inventory
+that phase within the 4 GiB client buffer target and measured whole-process memory.
+Keep faster validated path when it fits; any slower disk-saving mode remains
+explicit. Full runtime/device/cgroup/filesystem costs are unknown.
+
+Alternative public P-prefix-transform preprocessing removes one client FFT and
+lets L operand+L scratch share one N-value file, avoiding rectangle-shuffle I/O.
+But native s18 code cache grows from 572.7 to about768 GiB (195 GiB more public
+traffic/cache), plus offline preparation/format verification; not a free disk win,
+not implemented or approved. Direct random output/in-place generic permutation
+can reduce records but risk enormous random I/O; not the first prototype.
+
+Twelve small file transpose/inverse cases, twelve symbolic canonical cases,
+32/34/36-bit packing checks and corruption rejection are bounded storage proofs;
+no full FFT/PIR/GPU validation. Next integrate the first two storage changes
+modularly on genuine small CPU/GPU cases only after the user reviews the disk/I/O
+trade. Defer old s14 scaling/budget request; do not submit any larger job. Full
+s16–18 streaming and runtime remain unvalidated.

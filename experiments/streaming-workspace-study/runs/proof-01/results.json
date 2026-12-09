@@ -1,0 +1,745 @@
+{
+  "status": "passed_storage_only_proofs",
+  "environment": {
+    "kind": "HPC local bounded Python storage proof",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-117-generic-x86_64-with-glibc2.39",
+    "GPUs": 0,
+    "Slurm_jobs": 0
+  },
+  "artifacts": {
+    "canonical-s4-w4-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w4-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w4-full.packed": {
+      "bytes": 128,
+      "sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da"
+    },
+    "canonical-s4-w4-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w4-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w4-suffix.packed": {
+      "bytes": 128,
+      "sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da"
+    },
+    "canonical-s4-w8-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w8-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w8-full.packed": {
+      "bytes": 128,
+      "sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da"
+    },
+    "canonical-s4-w8-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w8-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s4-w8-suffix.packed": {
+      "bytes": 128,
+      "sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da"
+    },
+    "canonical-s5-w4-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w4-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w4-full.packed": {
+      "bytes": 640,
+      "sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da"
+    },
+    "canonical-s5-w4-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w4-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w4-suffix.packed": {
+      "bytes": 640,
+      "sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da"
+    },
+    "canonical-s5-w8-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w8-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w8-full.packed": {
+      "bytes": 640,
+      "sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da"
+    },
+    "canonical-s5-w8-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w8-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s5-w8-suffix.packed": {
+      "bytes": 640,
+      "sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da"
+    },
+    "canonical-s6-w4-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w4-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w4-full.packed": {
+      "bytes": 3072,
+      "sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c"
+    },
+    "canonical-s6-w4-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w4-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w4-suffix.packed": {
+      "bytes": 3072,
+      "sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c"
+    },
+    "canonical-s6-w8-full.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w8-full.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w8-full.packed": {
+      "bytes": 3072,
+      "sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c"
+    },
+    "canonical-s6-w8-suffix.buckets": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w8-suffix.coeff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canonical-s6-w8-suffix.packed": {
+      "bytes": 3072,
+      "sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c"
+    },
+    "reject-bucket.bin": {
+      "bytes": 256,
+      "sha256": "1c6a448d8d492554e849f09633da5b2e623e44049909c36a61dcbcdfbf0560be"
+    },
+    "reject-padding.bin": {
+      "bytes": 8192,
+      "sha256": "017b443ca2403f159b7230cdcaa3be27d7f13f590ba3c9ad09c0f98557523b39"
+    },
+    "reject-payload.bin": {
+      "bytes": 256,
+      "sha256": "1f6e4cf380c08b2deb81b969ad87ac365c29b43dea52382e024c2cbc8b314474"
+    },
+    "reject-prefix-relabel.bin": {
+      "bytes": 256,
+      "sha256": "1c6a448d8d492554e849f09633da5b2e623e44049909c36a61dcbcdfbf0560be"
+    },
+    "transpose-w4-r16-c16.bin": {
+      "bytes": 1080,
+      "sha256": "a35144516a004675de1b3d773dd4c7f0b37584174a5f48cfd9c68b063e7e9f9f"
+    },
+    "transpose-w4-r32-c16.bin": {
+      "bytes": 2104,
+      "sha256": "cdba89d1c1c77e2842a815e41f83ef3bcb8385ca1691467dc16f676505d83fb3"
+    },
+    "transpose-w4-r32-c32.bin": {
+      "bytes": 4152,
+      "sha256": "ab7c371cea549216ec25c8d0eafee4143f55085407146dd54643e334182318a3"
+    },
+    "transpose-w4-r4-c4.bin": {
+      "bytes": 120,
+      "sha256": "c5f735c82d28b85fe8f66c5ef092b5f442119faec050839e72d8037851ba24bf"
+    },
+    "transpose-w4-r64-c32.bin": {
+      "bytes": 8248,
+      "sha256": "d1f355a5ee9ac253ca0a1691408a15eff6a76b20d4d524c63c37c854fa793c3b"
+    },
+    "transpose-w4-r8-c4.bin": {
+      "bytes": 184,
+      "sha256": "5a0041e1c48307203d7dcb2b6222cdac5ce5bd08d6a0b09ce5cdda55b3866adf"
+    },
+    "transpose-w8-r16-c16.bin": {
+      "bytes": 2160,
+      "sha256": "f2781fae7c46079007f2fdd0111902f48e69043b72a13c6cd4e038bef626fe2b"
+    },
+    "transpose-w8-r32-c16.bin": {
+      "bytes": 4208,
+      "sha256": "008052d7ced84e31841d58d0b8864be9b01cfbd60260a4aae9ca226970d229ba"
+    },
+    "transpose-w8-r32-c32.bin": {
+      "bytes": 8304,
+      "sha256": "b394a4dc1bf41f3e4a80cc537e72b1f0910916bd69522b568fd2cf1f6e6f100f"
+    },
+    "transpose-w8-r4-c4.bin": {
+      "bytes": 240,
+      "sha256": "6361b6f8301fe87e2ac2a1748c2c4fb45fa53d859d12664b9649aeae8c1a7f1d"
+    },
+    "transpose-w8-r64-c32.bin": {
+      "bytes": 16496,
+      "sha256": "538cb7f782d7f01fca2f1370a1d8d6cc518d6d4a0e60b0f7bf7eceb0696d012e"
+    },
+    "transpose-w8-r8-c4.bin": {
+      "bytes": 368,
+      "sha256": "b001f16adc7f7b4f0ab4c6591a3089be68859a2626f0e6c8bba607ad153aa746"
+    }
+  },
+  "revision": "8edea4dc14b033e1c304e8c58ed74818c3607b49",
+  "source_sha256": "b25fe06c42f0b73e169e65c68b5b86784a2a94896c722b057beb7adf2bb629d1",
+  "baseline_model_sha256": "3f23b0cc2ba6923ea1707be54b41d081ae18ae7659339f69266a620683e9bbe6",
+  "transpose_cases": [
+    {
+      "width": 4,
+      "rows": 4,
+      "columns": 4,
+      "forward_read_bytes": 64,
+      "forward_write_bytes": 64,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "c5f735c82d28b85fe8f66c5ef092b5f442119faec050839e72d8037851ba24bf"
+    },
+    {
+      "width": 4,
+      "rows": 8,
+      "columns": 4,
+      "forward_read_bytes": 256,
+      "forward_write_bytes": 256,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 40,
+      "result_sha256": "5a0041e1c48307203d7dcb2b6222cdac5ce5bd08d6a0b09ce5cdda55b3866adf"
+    },
+    {
+      "width": 4,
+      "rows": 16,
+      "columns": 16,
+      "forward_read_bytes": 1024,
+      "forward_write_bytes": 1024,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "a35144516a004675de1b3d773dd4c7f0b37584174a5f48cfd9c68b063e7e9f9f"
+    },
+    {
+      "width": 4,
+      "rows": 32,
+      "columns": 16,
+      "forward_read_bytes": 4096,
+      "forward_write_bytes": 4096,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 160,
+      "result_sha256": "cdba89d1c1c77e2842a815e41f83ef3bcb8385ca1691467dc16f676505d83fb3"
+    },
+    {
+      "width": 4,
+      "rows": 32,
+      "columns": 32,
+      "forward_read_bytes": 4096,
+      "forward_write_bytes": 4096,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "ab7c371cea549216ec25c8d0eafee4143f55085407146dd54643e334182318a3"
+    },
+    {
+      "width": 4,
+      "rows": 64,
+      "columns": 32,
+      "forward_read_bytes": 16384,
+      "forward_write_bytes": 16384,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 128,
+      "row_cycle_payload_bytes": 320,
+      "result_sha256": "d1f355a5ee9ac253ca0a1691408a15eff6a76b20d4d524c63c37c854fa793c3b"
+    },
+    {
+      "width": 8,
+      "rows": 4,
+      "columns": 4,
+      "forward_read_bytes": 128,
+      "forward_write_bytes": 128,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "6361b6f8301fe87e2ac2a1748c2c4fb45fa53d859d12664b9649aeae8c1a7f1d"
+    },
+    {
+      "width": 8,
+      "rows": 8,
+      "columns": 4,
+      "forward_read_bytes": 512,
+      "forward_write_bytes": 512,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 72,
+      "result_sha256": "b001f16adc7f7b4f0ab4c6591a3089be68859a2626f0e6c8bba607ad153aa746"
+    },
+    {
+      "width": 8,
+      "rows": 16,
+      "columns": 16,
+      "forward_read_bytes": 2048,
+      "forward_write_bytes": 2048,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "f2781fae7c46079007f2fdd0111902f48e69043b72a13c6cd4e038bef626fe2b"
+    },
+    {
+      "width": 8,
+      "rows": 32,
+      "columns": 16,
+      "forward_read_bytes": 8192,
+      "forward_write_bytes": 8192,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 288,
+      "result_sha256": "008052d7ced84e31841d58d0b8864be9b01cfbd60260a4aae9ca226970d229ba"
+    },
+    {
+      "width": 8,
+      "rows": 32,
+      "columns": 32,
+      "forward_read_bytes": 8192,
+      "forward_write_bytes": 8192,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 0,
+      "result_sha256": "b394a4dc1bf41f3e4a80cc537e72b1f0910916bd69522b568fd2cf1f6e6f100f"
+    },
+    {
+      "width": 8,
+      "rows": 64,
+      "columns": 32,
+      "forward_read_bytes": 32768,
+      "forward_write_bytes": 32768,
+      "coordinate_and_inverse_checks": true,
+      "sibling_guards_preserved": true,
+      "tile_payload_bytes": 256,
+      "row_cycle_payload_bytes": 576,
+      "result_sha256": "538cb7f782d7f01fca2f1370a1d8d6cc518d6d4a0e60b0f7bf7eceb0696d012e"
+    }
+  ],
+  "canonical_cases": [
+    {
+      "s": 4,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 2048,
+      "native_single_fft_bytes": 1024,
+      "full_record_bytes": 2048,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 255,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 2816,
+      "chunk_index_entries": 16,
+      "output_bytes": 128,
+      "output_sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 4,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 1024,
+      "native_single_fft_bytes": 1024,
+      "full_record_bytes": 2048,
+      "record_bytes": 1,
+      "coefficient_values_read_once": 255,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 352,
+      "chunk_index_entries": 16,
+      "output_bytes": 128,
+      "output_sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 4,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 2048,
+      "native_single_fft_bytes": 2048,
+      "full_record_bytes": 2048,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 255,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 2816,
+      "chunk_index_entries": 16,
+      "output_bytes": 128,
+      "output_sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 4,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 2048,
+      "native_single_fft_bytes": 2048,
+      "full_record_bytes": 2048,
+      "record_bytes": 1,
+      "coefficient_values_read_once": 255,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 352,
+      "chunk_index_entries": 16,
+      "output_bytes": 128,
+      "output_sha256": "6bdfa452aee32432cd99053a990ebe23fc74a417af32143ee152276bf601c2da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 5,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 8192,
+      "native_single_fft_bytes": 4096,
+      "full_record_bytes": 8192,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 1023,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 14592,
+      "chunk_index_entries": 64,
+      "output_bytes": 640,
+      "output_sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 5,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 4096,
+      "native_single_fft_bytes": 4096,
+      "full_record_bytes": 8192,
+      "record_bytes": 2,
+      "coefficient_values_read_once": 1023,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 3648,
+      "chunk_index_entries": 64,
+      "output_bytes": 640,
+      "output_sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 5,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 8192,
+      "native_single_fft_bytes": 8192,
+      "full_record_bytes": 8192,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 1023,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 14592,
+      "chunk_index_entries": 64,
+      "output_bytes": 640,
+      "output_sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 5,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 8192,
+      "native_single_fft_bytes": 8192,
+      "full_record_bytes": 8192,
+      "record_bytes": 2,
+      "coefficient_values_read_once": 1023,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 3648,
+      "chunk_index_entries": 64,
+      "output_bytes": 640,
+      "output_sha256": "f2960bf3906a7f7b755d9a2344b05a41d9ccce4b704b6ea500b6749c189266da",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 6,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 32768,
+      "native_single_fft_bytes": 16384,
+      "full_record_bytes": 32768,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 4095,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 64768,
+      "chunk_index_entries": 256,
+      "output_bytes": 3072,
+      "output_sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 6,
+      "width": 4,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 16384,
+      "native_single_fft_bytes": 16384,
+      "full_record_bytes": 32768,
+      "record_bytes": 2,
+      "coefficient_values_read_once": 4095,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 16192,
+      "chunk_index_entries": 256,
+      "output_bytes": 3072,
+      "output_sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 6,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": false,
+      "peak_workspace_and_local_output_bytes": 32768,
+      "native_single_fft_bytes": 32768,
+      "full_record_bytes": 32768,
+      "record_bytes": 8,
+      "coefficient_values_read_once": 4095,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 64768,
+      "chunk_index_entries": 256,
+      "output_bytes": 3072,
+      "output_sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    },
+    {
+      "s": 6,
+      "width": 8,
+      "bucket_bits": 4,
+      "compact": true,
+      "peak_workspace_and_local_output_bytes": 32768,
+      "native_single_fft_bytes": 32768,
+      "full_record_bytes": 32768,
+      "record_bytes": 2,
+      "coefficient_values_read_once": 4095,
+      "parity_checks": true,
+      "per_bucket_exact_coverage": true,
+      "original_full_tag_chunk_hashes": true,
+      "chunk_relocation_bytes": 16192,
+      "chunk_index_entries": 256,
+      "output_bytes": 3072,
+      "output_sha256": "67cc1ba26f44c4690cf731a26cd47ad3b82aa7760c377d113dff63ab148c059c",
+      "scope": "Symbolic permutation supplied by harness, not a PIR/FFT run. Index memory is extra; source is consumed only after tile is in RAM."
+    }
+  ],
+  "corruption_rejections": [
+    "payload rejected",
+    "bucket rejected",
+    "prefix-relabel rejected",
+    "padding rejected"
+  ],
+  "packing_checks": [
+    {
+      "field_bits": 32,
+      "values": 258,
+      "dense_bytes": 1032,
+      "byte_aligned_bytes": 1032,
+      "roundtrip_and_range_checks": true
+    },
+    {
+      "field_bits": 34,
+      "values": 258,
+      "dense_bytes": 1097,
+      "byte_aligned_bytes": 1290,
+      "roundtrip_and_range_checks": true
+    },
+    {
+      "field_bits": 36,
+      "values": 258,
+      "dense_bytes": 1161,
+      "byte_aligned_bytes": 1290,
+      "roundtrip_and_range_checks": true
+    }
+  ],
+  "capacity_projections": [
+    {
+      "s": 16,
+      "n": 4294967296,
+      "prefix_elements": 2147483648,
+      "native_extension_bytes": 4,
+      "bucket_bits": 12,
+      "working_GiB": {
+        "current": 64.0,
+        "packing_only_byte": 48.0,
+        "packing_only_bits": 48.0,
+        "inplace_fft_only": 64.0,
+        "inplace_and_consuming_buckets": 32.0,
+        "plus_byte_fields_and_suffix": 20.0,
+        "plus_bit_fields_and_suffix": 18.0
+      },
+      "full_cache_local_reserve_GiB": {
+        "current": 111.7601786646992,
+        "packing_only_byte": 92.5601786646992,
+        "packing_only_bits": 92.5601786646992,
+        "inplace_fft_only": 111.7601786646992,
+        "inplace_and_consuming_buckets": 73.36017866469919,
+        "plus_byte_fields_and_suffix": 58.96017866469919,
+        "plus_bit_fields_and_suffix": 56.560178664699194
+      },
+      "lifetime_local_reserve_GiB": {
+        "current": 111.7601786646992,
+        "packing_only_byte": 92.5601786646992,
+        "packing_only_bits": 92.5601786646992,
+        "inplace_fft_only": 111.7601786646992,
+        "inplace_and_consuming_buckets": 63.7601786646992,
+        "plus_byte_fields_and_suffix": 49.3601786646992,
+        "plus_bit_fields_and_suffix": 46.96017866469919
+      },
+      "extra_rectangular_transpose_read_write_GiB": 96.0,
+      "index_RAM_MiB_byte_suffix_bound": 8.0,
+      "bucket_queue_MiB_byte_suffix": 640.0,
+      "notes": "All new modes are storage projections; assumes bounded compacting bucket log, no sparse holes, immediate truncation reclamation plus filesystem margin. No extra arithmetic transforms. Full cache/input/output added conservatively."
+    },
+    {
+      "s": 17,
+      "n": 17179869184,
+      "prefix_elements": 8589934592,
+      "native_extension_bytes": 8,
+      "bucket_bits": 12,
+      "working_GiB": {
+        "current": 256.0,
+        "packing_only_byte": 224.0,
+        "packing_only_bits": 204.0,
+        "inplace_fft_only": 256.0,
+        "inplace_and_consuming_buckets": 128.0,
+        "plus_byte_fields_and_suffix": 80.0,
+        "plus_bit_fields_and_suffix": 78.0
+      },
+      "full_cache_local_reserve_GiB": {
+        "current": 528.135952148214,
+        "packing_only_byte": 489.735952148214,
+        "packing_only_bits": 465.735952148214,
+        "inplace_fft_only": 528.135952148214,
+        "inplace_and_consuming_buckets": 374.535952148214,
+        "plus_byte_fields_and_suffix": 316.93595214821397,
+        "plus_bit_fields_and_suffix": 314.535952148214
+      },
+      "lifetime_local_reserve_GiB": {
+        "current": 528.135952148214,
+        "packing_only_byte": 489.735952148214,
+        "packing_only_bits": 465.735952148214,
+        "inplace_fft_only": 528.135952148214,
+        "inplace_and_consuming_buckets": 333.735952148214,
+        "plus_byte_fields_and_suffix": 276.13595214821396,
+        "plus_bit_fields_and_suffix": 273.735952148214
+      },
+      "extra_rectangular_transpose_read_write_GiB": 768.0,
+      "index_RAM_MiB_byte_suffix_bound": 32.0,
+      "bucket_queue_MiB_byte_suffix": 640.0,
+      "notes": "All new modes are storage projections; assumes bounded compacting bucket log, no sparse holes, immediate truncation reclamation plus filesystem margin. No extra arithmetic transforms. Full cache/input/output added conservatively."
+    },
+    {
+      "s": 18,
+      "n": 68719476736,
+      "prefix_elements": 34359738368,
+      "native_extension_bytes": 8,
+      "bucket_bits": 12,
+      "working_GiB": {
+        "current": 1024.0,
+        "packing_only_byte": 896.0,
+        "packing_only_bits": 864.0,
+        "inplace_fft_only": 1024.0,
+        "inplace_and_consuming_buckets": 512.0,
+        "plus_byte_fields_and_suffix": 384.0,
+        "plus_bit_fields_and_suffix": 336.0
+      },
+      "full_cache_local_reserve_GiB": {
+        "current": 2129.8560155231503,
+        "packing_only_byte": 1976.2560155231504,
+        "packing_only_bits": 1937.8560155231505,
+        "inplace_fft_only": 2129.8560155231503,
+        "inplace_and_consuming_buckets": 1515.4560155231504,
+        "plus_byte_fields_and_suffix": 1361.8560155231505,
+        "plus_bit_fields_and_suffix": 1304.2560155231506
+      },
+      "lifetime_local_reserve_GiB": {
+        "current": 2129.8560155231503,
+        "packing_only_byte": 1976.2560155231504,
+        "packing_only_bits": 1937.8560155231505,
+        "inplace_fft_only": 2129.8560155231503,
+        "inplace_and_consuming_buckets": 1342.6560155231505,
+        "plus_byte_fields_and_suffix": 1189.0560155231506,
+        "plus_bit_fields_and_suffix": 1131.4560155231504
+      },
+      "extra_rectangular_transpose_read_write_GiB": 3072.0,
+      "index_RAM_MiB_byte_suffix_bound": 128.0,
+      "bucket_queue_MiB_byte_suffix": 768.0,
+      "notes": "All new modes are storage projections; assumes bounded compacting bucket log, no sparse holes, immediate truncation reclamation plus filesystem margin. No extra arithmetic transforms. Full cache/input/output added conservatively."
+    }
+  ],
+  "limitations": "No production integration, native/GPU execution, large-size correctness, latency, RSS or filesystem-allocation guarantee. No FFT arithmetic rerun; data movement/packing/hash work is extra. Private test artifacts only; existing caches untouched."
+}

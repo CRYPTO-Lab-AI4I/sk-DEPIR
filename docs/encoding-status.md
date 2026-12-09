@@ -48,7 +48,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
-|14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; resource agreement pending](../experiments/streaming-client-s14/report.md) |
+|14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
@@ -129,6 +129,36 @@ s18 design still needs1 TiB of local working files even in that scenario. A smal
 SSD laptop cannot meet that disk requirement; sufficient local/external SSD space
 is required. A16–32 GiB small server is a plausible capacity target, not demonstrated
 end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
+
+### Disk reduction without recomputation: projections only
+
+The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
+No production encoder or default has changed. Transform scratch and output-tag
+copies are separate peaks; fixing only the former does not reduce the overall
+maximum. Proposed cumulative routes preserve the same encoding arithmetic:
+
+| s | Current working files | In-place transforms + consuming bucket log | Add byte-aligned field/suffix packing | Add dense bit packing |
+|---|---|---|---|---|
+|16 |64 GiB |32 GiB |20 GiB |18 GiB |
+|17 |256 GiB |128 GiB |80 GiB |78 GiB |
+|18 |1024 GiB |512 GiB |384 GiB |336 GiB |
+|19–20 |Exploratory |Not modeled here |Not modeled here |Not modeled here |
+
+New numbers are peak payload projections, not measured large-size support or
+resource admission. Twelve tiny transpose and twelve symbolic output-layout
+cases preserve bytes/order/coverage without extra arithmetic transforms; native/
+GPU/PIR integration and runtime remain untested. Prefix rectangular in-place
+rearrangement adds up to3 TiB aggregate I/O at s18; chunk relocation/packing/hashes
+add CPU/I/O costs. A suggested s18 ordering layout uses 768 MiB bucket queues,
+128 MiB compact index and 64 MiB bucket values, extra to runtime/metadata.
+
+The dense proposal with whole code cache/input/local output and 20% reserve would
+be about 1.10 TiB at s18 if consumed chunks are reclaimed before output writes,
+versus the current 2.08 TiB model. Filesystem reclaim/durability and runtime need
+validation. Secret permutation remains deferred; canonical codeword order cannot
+be omitted. Current validated paths stay available, new disk-saving modes would
+be explicit. s14 scaling and its pending budget request are deferred while this
+user-requested exploration takes priority; no jobs launched.
 
 ### Streaming bottleneck audit and first resource API
 

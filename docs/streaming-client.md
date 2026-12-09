@@ -270,3 +270,14 @@ Current local disk projections include preprocessing cache/input/output staging
 and two workfiles, totaling112 GiB/528 GiB/2.08 TiB including20% margin at s16/17/18.
 Remote-source/sink adapters may remove cache/staging after implementation and
 measurement, but not the current1 TiB of s18 workfiles. Runtime remains unmeasured.
+
+
+The current [disk-reduction study](../experiments/streaming-workspace-study/report.md)
+explores in-place transforms, consuming bucket output and packed temporary fields
+without repeating encoding transforms/products. It models 32/128/512 GiB working
+payload at s16/17/18 before further packing (20/80/384 GiB byte aligned, 18/78/336 GiB
+dense). Tiny file-layout proofs are not production CPU/GPU/PIR integration.
+Reclaiming private intermediate chunks can share capacity with the growing final
+output; original input/preprocessing/profile files stay intact. Added disk moves,
+CPU packing/hash/index costs and failure semantics need measurement. No default
+changes or numerical restart guarantees. s14 jobs/budget request are deferred.

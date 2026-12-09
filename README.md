@@ -118,6 +118,12 @@ Retained-data budgets mean **disk space**, separate from RAM; see the
 [RAM/disk sizing clarification](experiments/streaming-client-plan/report.md#ram-versus-disk-clarification-2026-12-08). Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
+**Current priority: reduce working disk without repeating arithmetic.** The
+[storage audit and bounded proofs](experiments/streaming-workspace-study/report.md)
+identify an in-place-transform/consuming-output route projecting s18 working
+payload 1 TiB→512 GiB; packing variants project 384/336 GiB, with extra I/O/CPU work
+and unknown runtime. These are designs, not validated encoder modes. s14 scaling
+and its pending resource increase are deferred; existing caches and defaults stay.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

@@ -1,6 +1,8 @@
 # Retained-oracle s14 streaming: resource admission pending
 
-STREAM-026. **Prepared, not submitted. New storage/deadline agreement required.**
+STREAM-026. **Prepared, not submitted; deferred for the user-requested
+[recomputation-free disk exploration](../streaming-workspace-study/report.md).
+The previous storage/deadline request remains unapproved.**
 [CPU runner](run.sbatch), [GPU runner](run-gpu.sbatch),
 [CPU configuration](run.py), [GPU configuration](run-gpu.py),
 [controller regression](test_controller.py), [shared controller](../streaming-client-cli/run.py),
