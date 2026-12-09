@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "job_id": "94484",
+  "revision": "7e5a6432057aca277fd3ce246c8d302dd36095e0",
+  "verified_source_files": 1184,
+  "verified_payloads": 9,
+  "controller_seconds": 304.40340949222445,
+  "CLI_seconds": 227.633368505,
+  "encoding_seconds": 224.482567138,
+  "coefficients_seconds": 184.758617862,
+  "output_seconds": 39.72392333,
+  "output_file_calls": 40428,
+  "sampled_group_RSS_MiB": 781.78515625,
+  "principal_host_MiB": 311.0937509536743,
+  "owned_GPU_MiB": 256.4444351196289,
+  "work_plus_output_GiB": 1.0,
+  "serialized_read_write_bytes": 108989319992,
+  "encoding_reduction_percent": 19.5073746471482,
+  "output_reduction_percent": 57.70965563853163,
+  "output_sha256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c",
+  "limitations": "Separate single profiled warm HPC NFS runs; shared native reference arithmetic. No statistical, laptop/SSD, physical-peak or full-size claim."
+}

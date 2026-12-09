@@ -1,0 +1,16 @@
+{
+  "status": "verified_existing_files",
+  "producing_revision": "3497bbd3de87176a2ae0aa6dc2e0d6f50bf089cd",
+  "producing_results": "experiments/parallel-s15/initial/results.json",
+  "files": {
+    ".cache/liftrs/parallel-s15/s15-m2-t5/online.bin": {
+      "bytes": 5162623513,
+      "sha256": "59f223d593a3706de5d6692bff9b8378b34a07936a7bf33d4fca2382e20335a3"
+    },
+    ".cache/liftrs/parallel-s15/s15-m2-t5/word-packed.bin": {
+      "bytes": 2013265920,
+      "sha256": "bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e"
+    }
+  },
+  "seconds": 12.1676265001297
+}

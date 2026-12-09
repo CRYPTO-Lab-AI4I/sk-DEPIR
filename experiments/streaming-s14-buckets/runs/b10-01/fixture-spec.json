@@ -1,0 +1,47 @@
+{
+  "s": 14,
+  "t": 5,
+  "k": 50976325,
+  "n": 268435456,
+  "support_width": 0,
+  "code_sha256": "88d5ff39c5df8bdd4aa0f85fc19833ae673df95365b4fd862bb83936e5a0adf8",
+  "support_sha256": "",
+  "origin": "parallel-s14/s14-m2-t5",
+  "provenance": "parallel-s14/cached/results.json",
+  "tile_bytes": 67108864,
+  "transpose_edge": 4096,
+  "fuse_levels": 10,
+  "code_name": "online.bin",
+  "cache_prefix": "",
+  "reference": "historical-packed",
+  "backends": [
+    "cuda"
+  ],
+  "prefix_fuse_levels": 11,
+  "reference_seconds": 120,
+  "cli_seconds": 600,
+  "oracle_name": null,
+  "oracle_sha256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c",
+  "message_seed": 71,
+  "fixture_test": "TestStreamingSeededInputFixture",
+  "host_limit": 536870912,
+  "borrow_code": true,
+  "fixture_checks": null,
+  "schedules": [
+    {
+      "prefix": "b10-",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "native",
+      "bucket_bits": 10,
+      "bucket_bytes": 262144,
+      "tag_bytes": 4194304,
+      "fuse_levels": 10
+    }
+  ],
+  "reference_results": "streaming-disk-s14-gpu/runs/disk-01/results.json",
+  "reference_results_sha256": "8137048ad78ea66c329ee2ff504170feab11c6f76428b1119c5cc23b3c96f4b5",
+  "reference_job_id": "94483",
+  "reference_profile_sha256": "1c80d0b48f87e074ff9be8edf40c8ad30657750cd8de86d5a088758ca0c08f45",
+  "reference_profile_kind": "Historical retained-output checks and seeded-input preparation; no reference encoding or current-job allocation"
+}

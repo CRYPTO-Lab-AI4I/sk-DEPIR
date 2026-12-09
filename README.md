@@ -136,16 +136,19 @@ extra principal host scratch; immutable artifacts/native arithmetic unchanged.
 s10 encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds, same3 MiB work,
 queue RAM1→8 MiB but unchanged principal phase maximum. [Complete s13 disk saving94480 passed](experiments/streaming-disk-s13/report.md#verified-result-94480):
 work 1 GiB→256 MiB, batched encoding 156 seconds CPU /55 seconds GPU, sampled
-RSS85.609/205.457 MiB, matching the retained canonical output. Next is
+RSS85.609/205.457 MiB, matching the retained canonical output.
 [GPU s14 disk saving94483 passed](experiments/streaming-disk-s14-gpu/report.md#verified-result-94483):
 encoding 278.886 seconds, sampled host RSS780.992 MiB, owned GPU 256.444 MiB and
 1 GiB work, matching retained 448 MiB output. Code was borrowed read-only; no
-preprocessing/reference rerun. [Next bucket batching](experiments/streaming-s14-buckets/report.md)
-keeps queue RAM/disk width fixed while reducing calls. CPU s14/old standard
+preprocessing/reference rerun. [Fixed-RAM bucket batching 94484 passed](experiments/streaming-s14-buckets/report.md#verified-result-94484):
+encoding fell to 224.483 seconds, output calls 139756→40428, sampled host RSS
+781.785 MiB; same 1 GiB work and 256.444 MiB owned GPU memory. Full output and
+ordinary recovery match. [Next s15 GPU trial](experiments/streaming-disk-s15-gpu/report.md)
+is prepared, awaiting larger disk/buffer/deadline admission. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
-18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured;
-s14 scaling and its pending budget remain deferred.
+18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.
+The older standard-layout s14 resource request remains deferred.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

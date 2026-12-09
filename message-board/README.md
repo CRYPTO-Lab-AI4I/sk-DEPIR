@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 15:06 | STREAM-037 | Completed | [s14 batching verified; s15 admission prepared](2026-12-09-1506-codex-stream-037-completed.md) |
+| 2026-12-09 15:00 | STREAM-037 | Started | [Verify s14 batching and prepare next scale](2026-12-09-1500-codex-stream-037-started.md) |
 | 2026-12-09 14:54 | STREAM-036 | Handoff | [94484 fixed-RAM bucket comparison submitted](2026-12-09-1454-codex-stream-036-handoff.md) |
 | 2026-12-09 14:51 | STREAM-036 | Prepared | [s14 GPU passed; fixed-RAM bucket optimization ready](2026-12-09-1451-codex-stream-036-prepared.md) |
 | 2026-12-09 14:47 | STREAM-036 | Started | [Verify s14 GPU; reduce calls at fixed queue RAM](2026-12-09-1447-codex-stream-036-started.md) |

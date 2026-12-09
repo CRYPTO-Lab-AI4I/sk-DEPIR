@@ -1,0 +1,71 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "7e5a6432057aca277fd3ce246c8d302dd36095e0",
+  "version": 1,
+  "mode": "dry-run",
+  "header_only_unverified": true,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 14,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 50976325,
+      "N": 268435456,
+      "Polynomial": 16427,
+      "Delta": 512,
+      "Omega": 16386,
+      "POffset": 25,
+      "SpectrumOffset": 203905329,
+      "Bytes": 1277647153
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 11,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 10,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 10,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 536870912,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s14-buckets/b10-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 326205441,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 1048576,
+    "InputStagingBytes": 29360129,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 1073741824,
+    "ArtifactBytes": 1277647153,
+    "PackedInputBytes": 89208569,
+    "PackedOutputBytes": 469762048,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 2910752810
+  },
+  "wall_seconds": 0.009491236
+}

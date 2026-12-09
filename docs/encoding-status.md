@@ -50,7 +50,8 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
 |13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
-|14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI282.249 seconds; encoding278.886 seconds; sampled RSS780.992 MiB; owned GPU256.444 MiB; measured work1 GiB |[Passed94483; canonical hash and ordinary recovery](../experiments/streaming-disk-s14-gpu/report.md#verified-result-94483) |
+|14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
+|15 reuse/byte records |Not run |Not run; projected encoding 15–40 minutes, planned host buffers 1083.688 MiB; device plan 320 MiB including reserve; projected work 5 GiB; RSS unknown |[Prepared; resource admission pending](../experiments/streaming-disk-s15-gpu/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
@@ -68,7 +69,7 @@ it shares arithmetic and provides narrower layout/pipeline agreement. Scheduling
 remains explicit; kernel/layout/buffer trade-offs are detailed in linked reports.
 
 
-**Complete local-file CPU and CPU/CUDA streaming passed through s13. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
+**Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s14. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -181,12 +182,20 @@ in place; no new reference encoding. Principal host 311.563 MiB and source stora
 remain separate from measured RSS/newly allocated data. CPU s14/old standard
 larger requests remain unapproved.
 
-Next [fewer buckets/larger chunks at fixed queue RAM](../experiments/streaming-s14-buckets/report.md):
-Submitted **94484** (pending):4096→1024 buckets,64→256 KiB per queue, same256 MiB queues,4-byte records and
-1 GiB work. Header-only host 311.094 MiB/device320 MiB with reserve; actual new
-runtime pending. No library/default changes. Joint byte capacity 20/80/384 GiB at
-s16/17/18 remains modeled; dense18/78/336 GiB remains a design. Full s16–18
-streaming remains unrun.
+[Fixed-RAM bucket batching passed 94484](../experiments/streaming-s14-buckets/report.md#verified-result-94484):
+4096→1024 buckets and 64→256 KiB per queue, same 256 MiB queue total, four-byte
+records and 1 GiB work. Encoding fell 278.886→224.483 seconds; output ordering
+93.931→39.724 seconds; output file calls 139756→40428. Coefficients stayed near
+185 seconds and now dominate. Sampled host RSS 781.785 MiB, principal host buffers
+311.094 MiB, owned GPU memory 256.444 MiB; device plan 320 MiB includes reserve.
+Full canonical output and ordinary recovery, all nine payload hashes and 1184
+pinned source-file hashes passed. These are separate single profiled HPC NFS runs,
+not an isolated/statistical speedup. Defaults unchanged. The next
+[s15 GPU configuration](../experiments/streaming-disk-s15-gpu/report.md) is prepared,
+not submitted: projected 5 GiB work, 1083.688 MiB principal host buffers, unchanged
+GPU limits; larger disk/buffer/deadline admission pending. Joint byte capacity
+20/80/384 GiB at s16/17/18 remains modeled; dense 18/78/336 GiB remains a design.
+Full s16–18 streaming remains unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine

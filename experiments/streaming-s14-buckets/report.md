@@ -1,18 +1,17 @@
 # S14 GPU bucket batching at fixed queue RAM and disk width
 
-STREAM-036. **Submitted 94484; measurement pending.**
+STREAM-036. **Passed and independently rechecked saved evidence for job 94484.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [reused header check](preflight.py), [saved preflight](preflight.json),
 [offline regression](test_runner.py), [preceding run](../streaming-disk-s14-gpu/report.md#verified-result-94483).
 Pinned source `7e5a6432057aca277fd3ce246c8d302dd36095e0`.
 [Receipt](submission.json), [results destination](runs/b10-01/),
-[Slurm log destination](slurm-94484.log). Destinations may not exist before the
-worker starts. Local completion notifier registered outside Git; no agent polling.
+[Slurm log destination](slurm-94484.log). Local completion notifier delivered the terminal notice; no other jobs were polled.
 
 Full s14 GPU disk-saving encoding passed 94483 in 278.886 seconds with 93.931 seconds
 in output. This follow-up changes only existing explicit grouping/chunk parameters:
 
-| Parameter/model | Passed94483 | Proposed |
+| Parameter/model | Passed 94483 | Passed 94484 |
 |---|---|---|
 | Bucket position bits |12 |10 |
 | Buckets |4096 |1024 |
@@ -22,7 +21,7 @@ in output. This follow-up changes only existing explicit grouping/chunk paramete
 | Full log chunks/releases |32768 |8192 |
 | Record suffix bits |30 |32 |
 | Serialized record slot |4 bytes |4 bytes |
-| Work + growing output |1 GiB measured |1 GiB projected |
+| Work + growing output |1 GiB measured |1 GiB measured |
 | Principal host encoding plan |311.563 MiB |311.094 MiB |
 | Managed reserve |1 MiB |1 MiB |
 | Owned GPU plan with reserve |320 MiB |320 MiB |
@@ -74,5 +73,51 @@ sbatch --parsable --output=experiments/streaming-s14-buckets/slurm-%j.log \
 ```
 
 Exact-budget/queue/slot/count regression, header plan and runner-budget check passed.
-Shell syntax and `git diff --check` passed; actual latency/RSS pending. No new
+Shell syntax and `git diff --check` passed; measured results follow. No new
 resource approval or automatic agent monitoring.
+
+## Verified result 94484
+
+[Analyzer](analyze.py), [saved analysis](runs/b10-01/analysis.json),
+[complete results](runs/b10-01/results.json), [profile](runs/b10-01/profile.log),
+[progress](runs/b10-01/progress.jsonl), [receipt](submission.json).
+Pinned producing source `7e5a6432057aca277fd3ce246c8d302dd36095e0`.
+Command: `python3 -B experiments/streaming-s14-buckets/analyze.py`.
+The analyzer reconstructed all 1184 pinned source-file hashes, rechecked all nine
+owned payloads and original/borrowed/reference source hashes, verified fixture,
+CLI and saved case agreement, and checked source-bound output commit and recovery.
+All commands exited zero with no resource guard triggered. Ordinary recovery
+initialized no backend and repeated no encoding. Existing caches remain intact.
+
+| HPC measurement | Previous 94483, b12 | New 94484, b10 |
+|---|---|---|
+| Encoding runtime |278.886 seconds |224.483 seconds |
+| Coefficient construction |184.954 seconds |184.759 seconds |
+| Output ordering and packing |93.931 seconds |39.724 seconds |
+| CLI wall time |282.249 seconds |227.633 seconds |
+| Sampled process-group RSS |780.992 MiB |781.785 MiB |
+| Principal host buffers |311.563 MiB |311.094 MiB |
+| Owned GPU memory |256.444 MiB |256.444 MiB |
+| Work plus growing output extent |1 GiB |1 GiB |
+| Output read/write calls |139756 |40428 |
+| Total serialized coefficient/output I/O |108991286072 bytes |108989319992 bytes |
+
+Same canonical 448 MiB output SHA-256:
+`f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c`.
+Controller including builds, retained-input staging, verification, profiling and
+recovery took 304.403 seconds; this is separate from fresh encoding/CLI latency.
+The observed encoding reduction is 19.5%, output reduction 57.7%, largely with
+fewer calls rather than fewer serialized bytes. These are separate single profiled
+warm HPC NFS runs; no statistical or isolated speedup, laptop/SSD performance or
+physical memory peak is established. Driver/context GPU memory is additional.
+Native reference arithmetic is partially shared, not a fully independent Go
+reference at s14. CPU s14 and full streaming s16–18 remain unrun.
+
+Coefficient construction now accounts for 82.3% of encoding. Its overlapping
+instrumented Taylor phase is 106.774 seconds; the profile also exposes native
+work, Go row ranking, copies and syscall costs. Do not add these nested timings
+or treat aggregate CPU samples as wall time. Stop this bucket sweep: b10 is the
+smallest prefix retaining four-byte s14 records. The next complete scale is the
+[prepared s15 GPU trial](../streaming-disk-s15-gpu/report.md), subject to new disk,
+host-buffer and deadline admission. Standard defaults remain unchanged; further
+runtime work should target coefficient construction and measured traffic.

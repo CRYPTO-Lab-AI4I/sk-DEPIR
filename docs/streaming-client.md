@@ -391,3 +391,30 @@ read-only, no reference regenerated. Next compare fewer/larger buckets with
 identical total queues and 4-byte slots ([plan](../experiments/streaming-s14-buckets/report.md));
 root capacities/runtime remain explicit. CPU s14 longer deadline and older standard
 layout budgets remain unapproved. No full-size/laptop/SSD/physical-peak inference.
+
+
+### Fixed-RAM s14 batching verified; next complete scale (STREAM-037)
+
+[94484 passed](../experiments/streaming-s14-buckets/report.md#verified-result-94484):
+full s14 GPU canonical output and ordinary recovery, all nine owned payload hashes,
+original/reference hashes and 1184 pinned source-file hashes verified. Encoding
+224.483 seconds versus previous 278.886 seconds; output ordering 39.724 versus
+93.931 seconds, file calls 40428 versus 139756. Queue RAM stays 256 MiB, work plus
+growing output 1 GiB, owned GPU memory 256.444 MiB. Sampled host RSS 781.785 MiB;
+principal host buffers 311.094 MiB are separate. Single profiled warm HPC NFS runs,
+no statistical/laptop/SSD or full-size claim. Defaults unchanged.
+
+Stop the bucket sweep: fewer prefix bits would widen s14 records beyond four
+bytes. Coefficient construction now dominates (184.759 seconds, 82.3% of encoding).
+Prepare one complete s15 GPU run using existing kernels and retained laptop code/
+output, then use its phase/profile/traffic evidence for runtime optimization.
+[Exact next configuration, trade-offs and resource request](../experiments/streaming-disk-s15-gpu/report.md).
+Projected work 5 GiB, principal host buffers 1083.688 MiB, device plan 320 MiB
+including reserve. Larger queue buffers trade host RAM for fewer file calls;
+transform fusion must decrease to fit the same 64 MiB tile at the larger shape.
+Expected encoding 15–40 minutes is a rough projection, not a measured bound.
+The new 12 GiB data cap, 2 GiB explicit host-buffer limit and 60/75/90-minute
+CLI/controller/scheduler limits require admission; no submission yet. No duplicate
+preprocessing/reference encoding. CPU s14 longer cutoff remains unapproved;
+CPU through s13 and GPU through s14 are the complete streaming checkpoints.
+Dense packing remains conditional, standard remains default, full s16–18 unrun.

@@ -16,7 +16,7 @@ import (
 // Deterministic experiment input only: this is not protocol randomness. Match
 // the retained laptop seed71 message without an expanded database array.
 func writeSeededPackedFixture(writer io.Writer, s int, count uint64, seed int64, notice func(uint64, uint64)) (uint64, string, error) {
-	if s < 2 || s > 14 || count == 0 || count > 1<<28 {
+	if s < 2 || s > 15 || count == 0 || count > 1<<28 {
 		return 0, "", fmt.Errorf("seeded fixture bounds")
 	}
 	hash := sha256.New()
@@ -80,7 +80,7 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 	}
 	defer code.Close()
 	h := code.header
-	if h.Spec != (Spec{spec.S, 2, spec.T}) || h.K != spec.K || h.N != spec.N || spec.S > 14 {
+	if h.Spec != (Spec{spec.S, 2, spec.T}) || h.K != spec.K || h.N != spec.N || spec.S > 15 {
 		t.Fatal("historical fixture shape")
 	}
 	oracle, err := os.Open(filepath.Join(directory, "oracle-packed.bin"))
@@ -129,7 +129,7 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 }
 
 func TestStreamingSeededPacking(t *testing.T) {
-	for _, s := range []int{4, 13, 14} {
+	for _, s := range []int{4, 13, 14, 15} {
 		for _, count := range []uint64{1, 17, 100003} {
 			var out bytes.Buffer
 			n, digest, err := writeSeededPackedFixture(&out, s, count, 71, nil)
