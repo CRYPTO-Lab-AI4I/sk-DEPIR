@@ -139,7 +139,7 @@ s6 CPU encoding 1.043→2.222 seconds, GPU 1.201→2.152 seconds, logical workfi
 payload 64 KiB planned standard→32 KiB measured reuse peak (including growing
 output). Sampled suite RSS 150.391 MiB; not isolated per-mode peaks. This is a tiny
 profiled HPC NFS trial, not a full-size runtime penalty. A representative s10
-comparison and larger transforms are [prepared](../experiments/streaming-disk-scale/report.md).
+comparison and larger transforms were submitted as **94476** ([report](../experiments/streaming-disk-scale/report.md)).
 Packing remains a design; full s16–18 streaming remains unrun and defaults unchanged.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).

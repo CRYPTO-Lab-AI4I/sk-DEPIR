@@ -5476,3 +5476,7 @@ budget ([runner/resources](../experiments/streaming-disk-scale/report.md)). One
 whole-square coalescing change removes redundant file calls at unchanged byte
 traffic/RAM/arithmetic; focused checks accompany that source. Packing remains
 subsequent; defaults and original caches stay intact.
+
+Representative step 5 submitted as **94476**, source `3546d828`, unchanged budget.
+[Receipt/results destinations](../experiments/streaming-disk-scale/report.md).
+Completion notifier registered outside Git; no scheduler or results inspection.

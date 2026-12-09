@@ -1,0 +1,22 @@
+{
+  "job_id": "94476",
+  "name": "scale-01",
+  "recorded_utc": "2026-12-09T13:06:09.095684+00:00",
+  "revision": "3546d828d00c6a5fbac569763320d3d4f56f22d4",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-disk-scale/slurm-%j.log",
+    "experiments/streaming-disk-scale/run.sbatch",
+    "scale-01",
+    "--revision",
+    "3546d828d00c6a5fbac569763320d3d4f56f22d4"
+  ],
+  "results": "experiments/streaming-disk-scale/runs/scale-01",
+  "log": "experiments/streaming-disk-scale/slurm-94476.log",
+  "cache": ".cache/liftrs/streaming-disk-scale/scale-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset. 94467 completed and passed before this dependent submission.",
+  "scope": "Eight complete s10 CPU/CUDA standard/reuse CLI runs with retained independent Go input/oracle, ordinary recovery, plus dimension20/21 s16/s18 field transforms; no full-size encoding or new preprocessing.",
+  "scheduler_stderr": ""
+}

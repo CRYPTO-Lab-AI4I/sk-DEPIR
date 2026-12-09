@@ -1,12 +1,15 @@
 # Representative disk-reuse CPU/CUDA comparison
 
-STREAM-030. **Prepared; no measurements yet.** The original correctness gate
+STREAM-030. **Submitted 94476; no measurements inspected.** The original correctness gate
 [94467](../streaming-disk-reuse/report.md#verified-result-94467) passed, but its
 tiny NFS trials were slower. This step measures a larger workload before packing.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline regressions](test_runner.py),
 [shared CLI runner](../streaming-client-cli/run.py),
 [transform harness](../../encoding/liftrs-shared/streaming_disk_cuda_test.go).
-Source revision/receipt/results destinations will be recorded on submission.
+Pinned source `3546d828d00c6a5fbac569763320d3d4f56f22d4`.
+[Receipt](submission.json), [results destination](runs/scale-01/),
+[Slurm log destination](slurm-94476.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 ## Workload and what changes
 
