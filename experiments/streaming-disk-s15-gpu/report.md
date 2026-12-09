@@ -1,13 +1,13 @@
 # Complete s15 GPU streaming with disk reuse
 
-STREAM-037. **Prepared, not submitted. Resource admission pending.**
+STREAM-037. **Approved by the user on 2026-12-09; submission being prepared.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [header preflight](preflight.py),
 [saved preflight](preflight.json), [budget/layout regression](test_runner.py),
 [verified existing source seals](source-check.json),
 [shared runner](../streaming-client-cli/run.py),
 [seeded input fixture](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
 Prepared from revision `4aeec90c` plus this change; submission must pin the committed
-revision and save its receipt. No new GPU experiment has been submitted.
+revision and save its receipt. No numerical result is claimed before the job completes.
 
 ## Why this step
 
@@ -101,12 +101,12 @@ records, while lower fusion can add passes. This motivates a one-hour encoding
 cutoff and additional controller/scheduler headroom. Sampled host RSS and actual
 serialized traffic remain unknown. No full-size s16–18 estimate is established.
 
-## Resource request, not authorization
+## Approved experiment resources
 
 AGENTS.md requires resource review: “Capacity estimates are not implementation
 support or authorization to increase experiment budgets.” The existing 2 GiB
 new-data / 10-minute worker envelope cannot hold 5 GiB of work or the projected
-runtime. Approval is required before submission.
+runtime. The user approved this exact request on 2026-12-09; submission uses the limits below.
 
 | Per-job limit | Existing validation | Proposed one s15 GPU job |
 |---|---|---|
@@ -146,7 +146,7 @@ python3 -B -m unittest discover -s experiments/streaming-disk-s15-gpu -p test_ru
 python3 -B experiments/streaming-disk-s15-gpu/preflight.py
 python3 -B experiments/streaming-disk-s15-gpu/run.py --check
 bash -n experiments/streaming-disk-s15-gpu/run.sbatch
-# Only after approval; pin the producing source commit:
+# Pin the producing source commit:
 module load slurm/slurm/25.05
 sbatch --parsable --output=experiments/streaming-disk-s15-gpu/slurm-%j.log \
  experiments/streaming-disk-s15-gpu/run.sbatch disk-01 --revision <commit>
@@ -156,5 +156,5 @@ Python budget/layout regression, strict ordinary header plan, runner budget chec
 shell syntax and original code/oracle seals passed. Header preflight creates no
 output, numerical arrays or GPU context; it is not numerical validation. The
 extended Go packing regression and actual complete encoding remain **unrun**;
-the focused check is explicitly first in the future allocation. Retain the prior
+the focused check is explicitly first in the approved allocation. Retain the prior
 verified path and report any failure instead of claiming full-size support.

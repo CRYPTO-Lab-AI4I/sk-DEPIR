@@ -418,3 +418,41 @@ CLI/controller/scheduler limits require admission; no submission yet. No duplica
 preprocessing/reference encoding. CPU s14 longer cutoff remains unapproved;
 CPU through s13 and GPU through s14 are the complete streaming checkpoints.
 Dense packing remains conditional, standard remains default, full s16–18 unrun.
+
+
+### Approved runtime optimization sequence (STREAM-038)
+
+The user approved the [s15 GPU profile and its exact resource plan](../experiments/streaming-disk-s15-gpu/report.md)
+on 2026-12-09: one H200, four CPU cores, 16 GiB requested RAM / 12 GiB RSS guard,
+2 GiB library host-buffer cap, 512 MiB owned GPU cap, 12 GiB new retained data,
+4 GiB scratch, 60/75/90-minute CLI/controller/scheduler deadlines. This approval
+covers the prepared profile; it does not authorize full s18 encoding or arbitrary
+budget increases. Keep existing CPU/optional GPU backends and explicit modes.
+
+1. Run the complete s15 GPU encoding, retaining profiles, setup/integrity costs,
+   phase/work counters, logical I/O/calls, host/device ledgers and canonical
+   output/recovery checks. Yield after submission; inspect only after completion.
+2. Use that evidence to rank coefficient costs. Before larger full databases,
+   measure representative s18-width CPU and GPU operations with bounded arrays:
+   Taylor windows/fused blocks, vector rearrangement/transform, transpose and
+   file traffic where relevant. Reuse earlier wide references and launch checks;
+   add no redundant full suite. Record exact shapes/resources before submission,
+   remaining within admitted small-validation limits or requesting any increase.
+3. Optimize the dominant coefficient operations: fewer intermediate file passes,
+   fewer copies/rearrangements and unnecessary CPU/device round trips. Evaluate
+   bounded overlap only where measurements justify extra buffers. Keep each
+   candidate small, shared by backend where applicable, readable and documented.
+4. Check changed arithmetic/storage boundaries, then compare complete operations
+   and a representative end-to-end case against the retained baseline at matched
+   parameters. Include setup, verification, transfers and I/O; no kernel-only
+   speedup claims. Save completed evidence before later phases.
+5. Update the primary scaling reference and CPU/GPU s15–18 projections before
+   choosing the next full size. Target around one day GPU-assisted s18 and a few
+   days CPU-only as optimization goals, not estimates or acceptance already met.
+   Do not launch a projected multi-day full encoding merely because RAM fits.
+
+For every material memory/time trade-off disclose host/device savings or growth,
+extra computation/transfers/I/O, disk and complete latency (measured/projected/
+unknown). Retain the fastest validated fitting default. Slower disk/memory-saving
+modes remain explicit; do not silently trade runtime for capacity or preprocessed
+artifact size/downloads. Remote adapters and secret permutation remain deferred.

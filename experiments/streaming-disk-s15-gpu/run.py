@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepared complete s15 GPU streaming; new storage/deadline admission required."""
+"""Approved complete s15 GPU streaming with explicit disk reuse and profiling."""
 from pathlib import Path
 import runpy
 
