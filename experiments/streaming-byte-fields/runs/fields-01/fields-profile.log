@@ -1,0 +1,33 @@
+File: byte-fields.test
+Build ID: 6f5659aa78a0fa86ba82d0efa36269f27da44190
+Type: cpu
+Time: 2026-12-09 14:49:53 CET
+Duration: 21.77s, Total samples = 1.75s ( 8.04%)
+Showing nodes accounting for 1.72s, 98.29% of 1.75s total
+Showing top 25 nodes out of 240
+      flat  flat%   sum%        cum   cum%
+     0.66s 37.71% 37.71%      0.66s 37.71%  runtime.cgocall
+     0.37s 21.14% 58.86%      0.37s 21.14%  internal/runtime/syscall/linux.Syscall6
+     0.28s 16.00% 74.86%      0.28s 16.00%  [byte-fields.test]
+     0.06s  3.43% 78.29%      0.06s  3.43%  [libc.so.6]
+     0.05s  2.86% 81.14%      0.06s  3.43%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.03s  1.71% 82.86%      0.08s  4.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint64]).readAt
+     0.03s  1.71% 84.57%      0.03s  1.71%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+     0.03s  1.71% 86.29%      0.03s  1.71%  runtime.memclrNoHeapPointers
+     0.02s  1.14% 87.43%      0.11s  6.29%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint64]
+     0.02s  1.14% 88.57%      0.02s  1.14%  runtime.futex
+     0.02s  1.14% 89.71%      0.03s  1.71%  runtime.scanObjectsSmall
+     0.02s  1.14% 90.86%      0.02s  1.14%  runtime.unlock2
+     0.01s  0.57% 91.43%      0.02s  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+     0.01s  0.57% 92.00%      0.02s  1.14%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint32]).readAt
+     0.01s  0.57% 92.57%      0.01s  0.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint64]).Write
+     0.01s  0.57% 93.14%      0.07s  4.00%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.coefficientFileFixture
+     0.01s  0.57% 93.71%      0.01s  0.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.01s  0.57% 94.29%      0.84s 48.00%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.measureFileFFTIntegration[go.shape.uint64]
+     0.01s  0.57% 94.86%      0.31s 17.71%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5
+     0.01s  0.57% 95.43%      0.01s  0.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared/field.QuadraticField.Mul
+     0.01s  0.57% 96.00%      0.01s  0.57%  internal/sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).Load
+     0.01s  0.57% 96.57%      0.01s  0.57%  runtime.(*mspan).init
+     0.01s  0.57% 97.14%      0.01s  0.57%  runtime.(*spanSet).push
+     0.01s  0.57% 97.71%      0.01s  0.57%  runtime.asyncPreempt
+     0.01s  0.57% 98.29%      0.01s  0.57%  runtime.bgsweep

@@ -1,0 +1,9 @@
+# STREAM-033 prepared: byte fields verified; output chunk comparison
+
+UTC: 2026-12-09T14:00:23.641621+00:00
+
+94478 receipt/source/command guards and all136 retained payload hashes verified. Eight complete s10 CPU/CUDA encodings/recoveries, eight genuine small samples, sixteen wide s18-field transforms and scalar/view/region/ordinary/source-binding tests passed. [Measured report and analysis](../experiments/streaming-byte-fields/report.md#verified-result-94478). Joint byte work4→3 MiB; matched mean CPU5.408→6.265 seconds /GPU4.366→5.305 seconds, one extra4 MiB principal tile, serialized traffic22.80% lower. No full-size/physical/laptop/SSD extrapolation. Results/profiles/logs/caches retained and README/primary reference/client/scaling docs updated.
+
+Recorded next decision in plan: address measured chunk-call bottleneck before conditional dense codec. [Configuration-only experiment](../experiments/streaming-output-chunks/report.md) changes existing s10 Output.BucketBytes4096→32768, queues1→8 MiB/chunks2048→256, same projected3 MiB work. Native arithmetic, field/record storage, tiles/fusion/source/oracle unchanged; FFT still dominates principal28.237 MiB host phase, but actual heap/RSS may increase. No library/API/kernel/default change. Shared CLI harness now admits/verifies the explicit bucket size. Every new CPU/CUDA run validates independent oracle and ordinary recovery, without redundant wide-kernel reruns.
+
+Preparation checks: existing shared historical/new-disk schedule regressions and budget preflight passed, shell syntax and `git diff --check` passed. Actual larger-queue latency/RSS pending. Existing one-H200/4-core/16-GiB/512-MiB-device/2-GiB-cache/4-GiB-scratch/20-minute-controller/30-minute-scheduler limits unchanged. Freeze source then submit and hand off without polling.

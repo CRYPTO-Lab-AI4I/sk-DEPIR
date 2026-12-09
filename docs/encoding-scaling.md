@@ -5515,3 +5515,19 @@ metadata/chunk-call overhead may still dominate regardless of packing.
 Byte-field substep submitted as **94478**, pinned source `7cd4cfcf`, unchanged
 existing validation budget. [Receipt/results destinations](../experiments/streaming-byte-fields/report.md).
 No results inspected; await completion notice before dependent work or dense-mode decisions.
+
+**94478 verified:** 136 retained payload hashes, eight s10 CLI encodings/recoveries,
+eight genuine small CPU/CUDA samples, sixteen wide s18-field transform samples,
+scalar products/FFTs and region/ordinary checks passed. Byte fields reduce work
+4→3 MiB but mean CPU 5.408→6.265 seconds / GPU 4.366→5.305 seconds and require 4 MiB
+extra principal host scratch for a4 MiB tile. [Evidence](../experiments/streaming-byte-fields/report.md#verified-result-94478).
+
+Before the conditional dense-bit substep, address the measured output chunk-call
+bottleneck with existing explicit settings: s10 queues 1→8 MiB and output chunks
+2048→256, same byte representation/arithmetic and planned3 MiB work. The FFT still
+dominates the admitted host phase; retained heap/RSS may grow. Compare paired
+CPU/CUDA CLI latency, phases, calls/I/O, profiles and recovery under the unchanged
+budget ([runner/resources](../experiments/streaming-output-chunks/report.md)).
+No kernel changes or redundant wide arithmetic suite; every new encoding checks
+the independent oracle. Keep native standard default. Larger complete runs and
+dense coding remain separate, capacity/runtime/approval-dependent decisions.

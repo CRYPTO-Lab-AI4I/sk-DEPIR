@@ -129,11 +129,14 @@ passed CPU/CUDA correctness and ordinary recovery, but reuse was slower than
 standard, mainly output ordering. [Byte records94477 passed](experiments/streaming-byte-records/report.md#verified-result-94477):
 s10 work fell another 8→4 MiB with similar profiled encoding time (CPU 5.385→5.473
 seconds / GPU 4.366→4.284 seconds, two warm HPC NFS trials). Standard stays default.
-[Optional byte field storage](experiments/streaming-byte-fields/report.md) is the
-next prototype: shared native arithmetic/artifacts, one extra bounded conversion
-tile, runtime pending. Combined byte fields/records still project 20/80/384 GiB at
-s16/17/18; dense packing 18/78/336 GiB remains a design. Full-size runtime/physical
-disk savings remain unmeasured. s14 scaling and its pending budget remain deferred.
+[Byte field storage94478 passed](experiments/streaming-byte-fields/report.md#verified-result-94478):
+s10 work 4→3 MiB, mean CPU 5.408→6.265 seconds / GPU 4.366→5.305 seconds with 4 MiB
+extra principal host scratch; immutable artifacts/native arithmetic unchanged.
+[Next: chunk-call reduction](experiments/streaming-output-chunks/report.md) measures
+an existing queue-size option before denser bits. No standard default changes.
+Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
+18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured;
+s14 scaling and its pending budget remain deferred.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

@@ -1,6 +1,6 @@
 # Byte-packed temporary field storage with shared native arithmetic
 
-STREAM-032. **Submitted 94478; validation pending.**
+STREAM-032. **94478 passed; saved evidence verified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [field codec/view](../../encoding/liftrs-shared/streaming_fields.go),
 [region contract](../../encoding/liftrs-shared/streaming_regions.go),
@@ -102,7 +102,45 @@ sbatch --parsable --output=experiments/streaming-byte-fields/slurm-%j.log \
 ```
 
 Shared historical/new-disk CLI schedule regressions and budget preflight passed;
-Go formatting, wrapper syntax and `git diff --check` passed. Actual new field-view
-integration/runtime remains pending. After completion verify receipt/source/hashes,
+Go formatting, wrapper syntax and `git diff --check` passed. The new field-view integration/runtime subsequently passed94478, recorded below. After completion verify receipt/source/hashes,
 case oracles, profiles, guards and counters, update primary reference before any
 larger workload or dense-mode decision. Defaults and prior caches remain intact.
+
+## Verified result 94478
+
+[Raw results](runs/fields-01/results.json), [CLI cases](runs/fields-01/cases.json),
+[genuine/wide cases](runs/fields-01/field-cases.json),
+[analysis](runs/fields-01/analysis.json), [analysis script](analyze.py),
+[validation log](runs/fields-01/validation.log), [ordinary builds](runs/fields-01/ordinary.log),
+[profile](runs/fields-01/fields.pprof), [profile summary](runs/fields-01/fields-profile.log).
+Per-case recipes, native progress logs and fresh/recovery JSON/profiles are retained.
+
+Receipt/source/commands/guards match. All136 payload hashes independently verified.
+Eight complete s10 CPU/CUDA encodings and ordinary recoveries, eight genuine s4/s6
+samples and sixteen wide s18-field forward/inverse CPU/CUDA transform samples match
+their oracles. Scalar Horner/prefix/product, unaligned native spectrum, serialized
+product-byte counters, physical region guards/overlap, invalid padding/overflow,
+legacy JSON, public CPU and managed recovery checks passed. No sanitizer requested.
+
+| s10 setting (byte records throughout) | Mean encoding (2 trials) | Mean CLI | Sampled process-group RSS (two trials) | Principal host plan | Owned GPU | Work + growing output |
+|---|---|---|---|---|---|---|
+| Native fields CPU |5.408 seconds |5.476 seconds |54.707 /53.086 MiB |24.237 MiB |0 MiB |4 MiB |
+| Byte fields CPU |6.265 seconds |6.306 seconds |55.227 /69.309 MiB |28.237 MiB |0 MiB |3 MiB |
+| Native fields GPU |4.366 seconds |5.731 seconds |180.848 /180.289 MiB |24.237 MiB |12.093 MiB |4 MiB |
+| Byte fields GPU |5.305 seconds |6.665 seconds |189.727 /182.500 MiB |28.237 MiB |12.093 MiB |3 MiB |
+
+Byte fields reduce work another 25% and serialized aggregate traffic
+219052488→169098488 bytes (22.80%), but profiled mean encoding grows 15.85% CPU /
+21.52% GPU. Principal host reserve grows 4 MiB as planned; sampled RSS is not a
+strict peak and includes runtime/heap/context. Coefficient stages grow CPU about
+1.364→2.114 seconds / GPU 0.434→1.180 seconds. This is measured conversion cost on
+this HPC NFS workload, not a full-size or laptop/SSD penalty estimate. No new mode
+is automatically selected. Controller elapsed 167.943 seconds.
+
+Output still costs roughly4 seconds, so next test the existing explicit chunk
+setting before investing in denser bits. At s10, native bucket queues 4→32 KiB
+reduce full output chunks 2048→256 with 1→8 MiB total queues. The FFT still dominates
+the admitted phase maximum; retained heap/RSS may increase and must be measured.
+No arithmetic/storage-kernel rewrite or resource-budget increase is needed.
+Full s16–18 streaming/runtime/physical allocation remain unmeasured; byte-mode
+capacity 20/80/384 GiB remains a projection, dense18/78/336 GiB remains a design.

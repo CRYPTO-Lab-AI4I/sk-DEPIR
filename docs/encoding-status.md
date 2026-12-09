@@ -130,7 +130,7 @@ SSD laptop cannot meet that disk requirement; sufficient local/external SSD spac
 is required. A16–32 GiB small server is a plausible capacity target, not demonstrated
 end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
-### Disk reduction without recomputation: projections only
+### Disk reduction without recomputation
 
 **2026-12-09 measured update:** optional `-disk-mode reuse` passed genuine small
 CPU/CUDA encoding/recovery in 94467 and the larger **94476** comparison.
@@ -143,22 +143,24 @@ sampled process-group memory, not principal buffers or an exact process peak.
 | Standard | 1.437 seconds | 52.434–53.738 MiB | 0.500 seconds | 109.277–154.918 MiB | 12.093 MiB | 16 MiB planned/retained | 94476 |
 | Reuse/native records | 5.385 seconds | 54.422–55.520 MiB | 4.366 seconds | 174.711–179.715 MiB | 12.093 MiB | 8 MiB measured, including growing output | 94477 |
 | Reuse/byte records | 5.473 seconds | 53.875–54.953 MiB | 4.284 seconds | 177.977–178.145 MiB | 12.093 MiB | 4 MiB measured, including growing output | 94477 |
-| Reuse/byte records + fields | Pending | Unknown | Pending | Unknown | Same native tile plan, unmeasured | 3 MiB projected | [Prototype](../experiments/streaming-byte-fields/report.md) |
+| Reuse/byte records + fields | 6.265 seconds | 55.227–69.309 MiB | 5.305 seconds | 182.500–189.727 MiB | 12.093 MiB | 3 MiB measured, including growing output | 94478 |
 
-Byte record results [passed94477](../experiments/streaming-byte-records/report.md#verified-result-94477):
-all 104 payload hashes, genuine encodings, boundary/padding/prefix/coverage checks
-and ordinary recovery passed. Native and byte record runtime was similar across
-two trials; no demonstrated speedup. Standard remains default. Historical94476
-native reuse timings remain saved in its report; rows above use matched94477
-native/byte controls. No full-size/laptop/SSD penalty is established.
+Byte record results [passed 94477](../experiments/streaming-byte-records/report.md#verified-result-94477),
+including all 104 payload hashes and ordinary recovery. Its native/byte runtimes
+were similar; two trials do not establish a speedup.
+[Joint byte fields passed 94478](../experiments/streaming-byte-fields/report.md#verified-result-94478),
+including all 136 hashes, wide transforms, scalar and region checks. In that job,
+native-field controls were 5.408 seconds CPU / 4.366 seconds GPU: field packing
+added 15.85% CPU / 21.52% GPU time for another 25% disk reduction. The principal
+host plan grew 24.237→28.237 MiB (one conversion tile), beyond which runtime,
+heap and context remain additional. Standard remains default. Evidence from
+separate jobs must not be treated as an isolated speedup comparison.
 
-Next isolate optional byte fields at unchanged native arithmetic, byte records
-and chunk counts. One extra native conversion tile is admitted; source formats
-stay native. Combined fields/records project 20/80/384 GiB at s16/17/18; record-only
-packing projects20/128/512 GiB. Byte records are small-case validated. Byte-field validation was submitted as
-**94478**; its integration/runtime is pending and both full-size projections remain
-unvalidated.
-Full s16–18 streaming stays unrun.
+Next [compare existing chunk settings](../experiments/streaming-output-chunks/report.md)
+before denser bits: s10 queues 1→8 MiB, full output chunks 2048→256, same projected
+3 MiB work and same admitted principal phase maximum; RSS must still be measured.
+Joint byte capacity 20/80/384 GiB at s16/17/18 is modeled, not a full-size run.
+Dense18/78/336 GiB remains a design. Full s16–18 streaming remains unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine
@@ -176,7 +178,7 @@ maximum. Proposed cumulative routes preserve the same encoding arithmetic:
 New numbers are peak payload projections, not measured large-size support or
 resource admission. Twelve tiny transpose and twelve symbolic output-layout
 cases preserve bytes/order/coverage without extra arithmetic transforms; small
-native/GPU integration passed separately in 94467, while full-size integration
+native/ GPU integration passed separately in 94467, while full-size integration
 and runtime remain untested. Prefix rectangular in-place
 rearrangement adds up to3 TiB aggregate I/O at s18; chunk relocation/packing/hashes
 add CPU/I/O costs. The original suggested packed-RAM s18 layout used 768 MiB

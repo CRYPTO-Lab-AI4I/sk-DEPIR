@@ -1,0 +1,90 @@
+{
+  "job_id": "94478",
+  "revision": "7cd4cfcf27014364ae7aadca97bcbec6634c32ab",
+  "status": "verified",
+  "payload_hashes": 136,
+  "controller_seconds": 167.94293469935656,
+  "rows": [
+    {
+      "backend": "cpu",
+      "field_packing": "native",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 5.408165319,
+      "mean_CLI_seconds": 5.4764670725,
+      "sampled_process_group_RSS_MiB": [
+        54.7109375,
+        53.08984375
+      ],
+      "observed_work_plus_output_MiB": 4.0,
+      "planned_encoding_host_MiB": 24.237311363220215,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        219052488,
+        219052488
+      ]
+    },
+    {
+      "backend": "cpu",
+      "field_packing": "byte",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 6.2651155945,
+      "mean_CLI_seconds": 6.305652001,
+      "sampled_process_group_RSS_MiB": [
+        55.234375,
+        69.30859375
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        169098488,
+        169098488
+      ]
+    },
+    {
+      "backend": "cuda",
+      "field_packing": "native",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 4.36562116,
+      "mean_CLI_seconds": 5.7312290145,
+      "sampled_process_group_RSS_MiB": [
+        180.8515625,
+        180.28515625
+      ],
+      "observed_work_plus_output_MiB": 4.0,
+      "planned_encoding_host_MiB": 24.237311363220215,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        219052488,
+        219052488
+      ]
+    },
+    {
+      "backend": "cuda",
+      "field_packing": "byte",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 5.305202972,
+      "mean_CLI_seconds": 6.664506235,
+      "sampled_process_group_RSS_MiB": [
+        189.73046875,
+        182.49609375
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        169098488,
+        169098488
+      ]
+    }
+  ],
+  "limitations": "Two profiled warm HPC NFS trials per mode/backend. Same native arithmetic/queues/tile, byte records throughout. Native-byte views add per-call conversion/allocations. Successful serialized-byte counters do not count filesystem metadata or exact error-path traffic. No full-size/laptop/SSD/physical-peak result."
+}

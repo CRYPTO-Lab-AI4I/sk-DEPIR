@@ -336,8 +336,8 @@ I/O/RAM/provenance limits. No packing mode is automatically selected.
 
 ### Optional temporary-field packing
 
-`-disk-mode reuse -record-packing byte -field-packing byte` selects a new,
-pending-validation field-storage prototype (library `FieldPacking="byte"`).
+`-disk-mode reuse -record-packing byte -field-packing byte` selects an optional,
+small-case validated field-storage prototype (library `FieldPacking="byte"`).
 The shared private-file view exposes native bytes to unchanged CPU/CUDA arithmetic
 and stores ceil(2s/8)-byte slots, checking range, padding, alignment and physical
 region overlap. Immutable preprocessing and the final packed codeword stay unchanged.
@@ -357,3 +357,11 @@ validated byte records/native fields at 4 MiB s10 work versus 8 MiB native recor
 with roughly unchanged 5.4-second CPU /4.3-second GPU encoding on profiled HPC NFS.
 Dense packing, metadata-call optimization and larger runs remain subsequent,
 measurement-driven decisions; no faster or cost-free field mode is claimed.
+
+The field view subsequently passed [94478](../experiments/streaming-byte-fields/report.md#verified-result-94478),
+including scalar references and wide CPU/CUDA transforms. At s10, measured work
+fell 4→3 MiB and matched mean encoding rose CPU 5.408→6.265 seconds / GPU 4.366→5.305
+seconds, with 4 MiB more principal conversion scratch. Full-size latency/support
+remains unmeasured. Next compare the existing `Output.BucketBytes` setting for
+metadata/call reduction ([resource trade-off](../experiments/streaming-output-chunks/report.md));
+dense packing remains deferred until the runtime bottleneck is better addressed.
