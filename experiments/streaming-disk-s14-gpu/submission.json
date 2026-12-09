@@ -1,0 +1,22 @@
+{
+  "job_id": "94483",
+  "name": "disk-01",
+  "recorded_utc": "2026-12-09T14:37:53.928208+00:00",
+  "revision": "d39557c897d001f218821ee3ae746a36a5463bf2",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-disk-s14-gpu/slurm-%j.log",
+    "experiments/streaming-disk-s14-gpu/run.sbatch",
+    "disk-01",
+    "--revision",
+    "d39557c897d001f218821ee3ae746a36a5463bf2"
+  ],
+  "results": "experiments/streaming-disk-s14-gpu/runs/disk-01",
+  "log": "experiments/streaming-disk-s14-gpu/slurm-94483.log",
+  "cache": ".cache/liftrs/streaming-disk-s14-gpu/disk-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 10-minute CLI, 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94480 verified and GPU preflight fits existing caps. Existing immutable 1.19 GiB code is borrowed read-only, not newly allocated. CPU and older standard s14 budget increases remain unapproved.",
+  "scope": "One full s14 reuse/byte-record GPU encoding plus ordinary recovery; native fields, verified old code and 448 MiB historical native oracle, bounded seed71 input generation only. Work1 GiB and host311.563 MiB/device320 MiB plans; no new preprocessing/reference encoding or full s16\u201318.",
+  "scheduler_stderr": ""
+}

@@ -5570,3 +5570,8 @@ byte-width conversion at s14. [Exact runner/resources](../experiments/streaming-
 No CPU/old standard s14 submission: longer CPU deadline and larger standard-layout
 request remain unapproved. No preprocessing/reference encoding repeated. Keep
 native default; dense/larger full-size work remain evidence/admission decisions.
+
+GPU-only s14 disk-saving trial submitted as **94483**, source `d39557c8`, unchanged
+existing validation limits and borrowed original preprocessing.
+[Receipt/results destinations](../experiments/streaming-disk-s14-gpu/report.md).
+No results inspected; CPU/older standard s14 budget increases remain unapproved.

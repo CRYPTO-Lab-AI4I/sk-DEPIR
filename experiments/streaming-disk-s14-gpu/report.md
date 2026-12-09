@@ -1,12 +1,15 @@
 # Complete s14 GPU disk-saving trial within existing resource limits
 
-STREAM-035. **Prepared; measurement pending.**
+STREAM-035. **Submitted 94483; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [preflight](preflight.py),
 [saved header-only plan](preflight.json), [runner regression](test_runner.py),
 [shared experiment harness](../streaming-client-cli/run.py),
 [seeded/borrowed-code fixture](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go),
 [preceding s13 result](../streaming-disk-s13/report.md#verified-result-94480).
-Pinned source and receipt/results destinations follow submission.
+Pinned source `d39557c897d001f218821ee3ae746a36a5463bf2`.
+[Receipt](submission.json), [results destination](runs/disk-01/),
+[Slurm log destination](slurm-94483.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 ## Why this differs from the older s14 request
 
