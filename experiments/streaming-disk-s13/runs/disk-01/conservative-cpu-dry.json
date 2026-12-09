@@ -1,0 +1,71 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "675578b6777166d8b3a7c6d34e781f1511b9527e",
+  "version": 1,
+  "mode": "dry-run",
+  "header_only_unverified": true,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 13,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 11926435,
+      "N": 67108864,
+      "Polynomial": 8219,
+      "Delta": 1,
+      "Omega": 8194,
+      "POffset": 25,
+      "SpectrumOffset": 47705769,
+      "Bytes": 316141225
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 1024,
+        "FuseLevels": 8,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 1024,
+        "FuseLevels": 7,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 8,
+        "TagBytes": 65536,
+        "BucketBytes": 32768,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 67108864,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 27402241,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 524288,
+    "InputStagingBytes": 1703937,
+    "DeviceBytes": 0,
+    "WorkspaceBytes": 268435456,
+    "ArtifactBytes": 316141225,
+    "PackedInputBytes": 19380457,
+    "PackedOutputBytes": 109051904,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 713402258
+  },
+  "wall_seconds": 0.056544312
+}

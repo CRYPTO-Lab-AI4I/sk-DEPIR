@@ -134,9 +134,12 @@ s10 work 4→3 MiB, mean CPU 5.408→6.265 seconds / GPU 4.366→5.305 seconds w
 extra principal host scratch; immutable artifacts/native arithmetic unchanged.
 [Chunk batching94479 passed](experiments/streaming-output-chunks/report.md#verified-result-94479):
 s10 encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds, same3 MiB work,
-queue RAM1→8 MiB but unchanged principal phase maximum. Next is
-[complete s13 disk-saving validation](experiments/streaming-disk-s13/report.md)
-using retained input/oracle and explicit batching/RAM presets. Defaults stay.
+queue RAM1→8 MiB but unchanged principal phase maximum. [Complete s13 disk saving94480 passed](experiments/streaming-disk-s13/report.md#verified-result-94480):
+work 1 GiB→256 MiB, batched encoding 156 seconds CPU /55 seconds GPU, sampled
+RSS85.609/205.457 MiB, matching the retained canonical output. Next is
+[GPU-only s14 within existing budgets](experiments/streaming-disk-s14-gpu/report.md),
+borrowing immutable preprocessing instead of copying it. The older CPU/standard
+s14 resource request remains unapproved. Defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured;
 s14 scaling and its pending budget remain deferred.

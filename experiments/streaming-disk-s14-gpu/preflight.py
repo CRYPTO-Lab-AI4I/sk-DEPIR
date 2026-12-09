@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Header-only GPU s14 budget check with retained ordinary CLI, no work/context."""
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import tempfile
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+
+def check():
+    study=runpy.run_path(str(HERE/'run.py'));config=study['CONFIG']
+    budget=study['CLI']['BASE']['main'].__globals__['BUDGET']
+    assert (budget['GPUs'],budget['cache_GiB'],budget['worker_seconds'],budget['controller_seconds'],budget['scheduler_seconds'])==(1,2,600,1200,1800)
+    old=json.loads((ROOT/'experiments/streaming-disk-s13/submission.json').read_text());revision=old['revision']
+    changed=subprocess.check_output(['git','diff','--name-only',revision,'HEAD','--','encoding/liftrs-shared','cmd/pir-encode'],cwd=ROOT,text=True).splitlines()
+    assert all(p.endswith('_test.go')for p in changed),'production CLI/library must match retained planner binary'
+    binary=ROOT/old['cache']/'pir-encode-ordinary'
+    with binary.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
+    schedule,backend,label=study['CLI']['case_schedule']()[0];assert backend=='cuda'
+    with tempfile.TemporaryDirectory()as temporary:
+        options=dict(Backend='cuda',Workers=4,DiskMode='reuse',FieldPacking='native',Prefix=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=11,TaylorReads='packed'),Full=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=10,TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=12,TagBytes=4<<20,BucketBytes=65536,ChunkBytes=65536,RecordPacking='byte'),HostBufferLimit=512<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20,DeviceReserve=64<<20,CUDADevice=0,CUDAPath=str(ROOT/old['cache']/'libliftrs-cuda.so'))
+        code=ROOT/'.cache/liftrs'/config['origin']/config['code_name']
+        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code),CodeSHA256=config['code_sha256'],MessagePath=str(Path(temporary)/'future-message.bin'),Directory=str(Path(temporary)/'unused'),Revision=revision,CodeLimits=dict(MaxElements=config['n'],MaxPayloadBytes=8*config['n'])),options=options)
+        path=Path(temporary)/'recipe.json';path.write_text(json.dumps(recipe))
+        result=subprocess.run([binary,'-config',path,'-dry-run'],cwd=ROOT,capture_output=True,text=True,check=True,timeout=10)
+        report=json.loads(result.stdout);p=report['plan']
+        assert report['header_only_unverified'] and p['WorkspaceBytes']==1<<30 and p['DeviceBytes']==320<<20
+        assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=512<<20
+        assert not Path(recipe['files']['Directory']).exists()
+    return dict(status='passed_header_only_unverified',binary_source_revision=revision,binary_sha256=digest,production_source_diff_empty=True,backend_initializations=0,borrowed_code=dict(path=str(code),bytes=code.stat().st_size,counted_new_bytes=0),recipe=recipe,plan=p,limitations='Capacity/header-only check, no code identity/backend/context/physical resource validation. Newly allocated private files remain fully counted by existing guards; pre-existing code remains owned at original path and reverified in worker.')
+
+if __name__=='__main__':
+    result=check();(HERE/'preflight.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(host_MiB=result['plan']['EncodingHostBytes']/2**20,work_GiB=result['plan']['WorkspaceBytes']/2**30,device_plan_MiB=result['plan']['DeviceBytes']/2**20)))

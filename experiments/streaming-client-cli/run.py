@@ -61,6 +61,7 @@ def verify(fixture,cases):
         assert p['Options'].get('DiskMode','')==disk_mode
         packing=schedule.get('record_packing','')
         assert p['Options']['Output'].get('RecordPacking','')==packing
+        assert p['Options']['Output']['BucketBits']==schedule.get('bucket_bits',8)
         assert p['Options']['Output']['BucketBytes']==schedule.get('bucket_bytes',4096)
         assert p['Options']['Output']['TagBytes']==schedule.get('tag_bytes',65536)
         record_width=(3*CONFIG['s']-p['Options']['Output']['BucketBits']+7)//8 if packing=='byte'else 8
@@ -117,6 +118,7 @@ def workload(run,source,cache,out,record,env,go):
     previous=json.loads(provenance.read_text());assert previous['status']=='passed'
     origin=ROOT/'.cache/liftrs'/CONFIG['origin']
     record['preprocessing_source']=dict(report='experiments/'+CONFIG['provenance'].split('/')[0]+'/report.md',results=str(provenance),revision=previous['revision'],files={})
+    code_path=data/'online.bin'
     originals=[(CONFIG.get('code_name',f"s{CONFIG['s']}-code.bin"),'online.bin',CONFIG['code_sha256'])]
     if CONFIG.get('oracle_name'):originals.append((CONFIG['oracle_name'],'oracle-packed.bin',CONFIG['oracle_sha256']))
     if CONFIG['support_sha256']:originals.append((f"s{CONFIG['s']}-support.bin",'support.bin',CONFIG['support_sha256']))
@@ -124,9 +126,13 @@ def workload(run,source,cache,out,record,env,go):
         path=origin/original
         with path.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
         assert digest==previous['cache_sha256'][CONFIG.get('cache_prefix',origin.name+'/')+original]==expected
-        shutil.copyfile(path,data/target)
+        if target=='online.bin'and CONFIG.get('borrow_code'):
+            code_path=path.resolve()
+            record['borrowed_code']=dict(path=str(code_path),bytes=path.stat().st_size,sha256=digest,scope='Existing immutable preprocessing, read in place, no new copy or exemption for newly allocated data')
+        else:shutil.copyfile(path,data/target)
         record['preprocessing_source']['files'][str(path)]=dict(bytes=path.stat().st_size,sha256=digest)
     reused=bool(CONFIG.get('reference_results'))
+    assert not (reused and CONFIG.get('fixture_checks')), 'fixture checks require its build'
     if reused:reuse_reference(data,out,record)
     library=cache/'libliftrs-cuda.so';binary=cache/'pir-encode';plain=cache/'pir-encode-ordinary';fixture=cache/'fixture.test'
     env['GOMAXPROCS']='4'
@@ -140,18 +146,19 @@ def workload(run,source,cache,out,record,env,go):
     if not reused:run('fixture-build',[go,'test',*(['-tags','liftrs_cpp']if native_reference else []),'-c','-o',fixture,'./encoding/liftrs-shared'],source,180)
     run('filesystem',['df','-T',cache],source,15)
     manifest=out/'fixture-spec.json';manifest.write_text(json.dumps(CONFIG,indent=2)+'\n')
-    env.update(PIR_STREAM_CLI_DATA=str(data),PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_CLI_FIXTURE=str(manifest))
+    env.update(PIR_STREAM_CLI_DATA=str(data),PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_CLI_FIXTURE=str(manifest),PIR_STREAM_CLI_CODE=str(code_path))
     env['LIFTRS_CPU_PROGRESS']='1'
     reference_seconds=CONFIG.get('reference_seconds',120)
+    if CONFIG.get('fixture_checks'):run('fixture-checks',[fixture,'-test.run='+CONFIG['fixture_checks'],'-test.v','-test.timeout=60s','-test.cpuprofile='+str(out/'fixture-checks.pprof')],source,75)
     if not reused:run('fixture',[fixture,'-test.run=^'+CONFIG.get('fixture_test','TestStreamingCLIReferenceFixture')+'$','-test.v','-test.timeout='+str(reference_seconds)+'s','-test.cpuprofile='+str(out/'fixture.pprof')],source,reference_seconds+15)
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
         if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']
-        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
+        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code_path),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}
         for mode,executable,args in (('dry',plain,['-dry-run']),('fresh',binary,[]),('reuse',plain,['-resume'])):

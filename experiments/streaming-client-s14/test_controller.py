@@ -18,7 +18,7 @@ for filename,backend in (('run.py','cpu'),('run-gpu.py','cuda')):
  assert 1277647153+input_bytes+2*output_bytes+16*c['n']<7<<30
  fixture={k:c[k]for k in ('s','t','k','n','code_sha256','support_sha256')}
  fixture.update(input_bytes=input_bytes,packed_output_bytes=output_bytes,output_sha256=c['oracle_sha256'],reference='historical-packed',reference_workspace_bytes=0,reference_seconds=0)
- p=dict(Options=dict(BackendHostReserve=8<<20,HostBufferLimit=512<<20,Prefix=dict(FuseLevels=11),Full=dict(FuseLevels=10,TileBytes=64<<20)),EncodingHostBytes=300<<20,ManagedHostReserveBytes=1<<20,WorkspaceBytes=16*c['n'],DeviceBytes=0 if backend=='cpu'else 320<<20)
+ p=dict(Header=dict(ExtensionBytes=4),Options=dict(Output=dict(BucketBits=8,TagBytes=65536,BucketBytes=4096),BackendHostReserve=8<<20,HostBufferLimit=512<<20,Prefix=dict(FuseLevels=11),Full=dict(FuseLevels=10,TileBytes=64<<20)),EncodingHostBytes=300<<20,ManagedHostReserveBytes=1<<20,WorkspaceBytes=16*c['n'],DeviceBytes=0 if backend=='cpu'else 320<<20)
  a=dict(Recovered=False,SHA256=c['oracle_sha256'],OutputPath='/'+backend+'/encoded.bin',Encoding=dict(PackedInputReadBytes=input_bytes,Output=dict(PackedBytes=output_bytes)),BackendSetupSeconds=1,BackendOwnedHostBytes=100,BackendOwnedDeviceBytes=0 if backend=='cpu'else 100,Plan=p,TotalSeconds=2)
  b=dict(a,Recovered=True,BackendSetupSeconds=0,BackendOwnedHostBytes=0,BackendOwnedDeviceBytes=0)
  cases=[dict(backend=backend,label=backend,dry=dict(mode='dry-run',header_only_unverified=True),fresh=dict(mode='encoded',result=a,wall_seconds=3),reuse=dict(mode='recovered',result=b,wall_seconds=3))]

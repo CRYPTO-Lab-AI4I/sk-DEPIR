@@ -1,6 +1,6 @@
 # Complete s13 disk-saving CPU/CUDA validation and batching
 
-STREAM-034. **Submitted 94480; measurement pending.**
+STREAM-034. **94480 passed; saved evidence verified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [header-only preflight](preflight.py), [saved preflight](preflight.json),
 [runner regression](test_runner.py), [shared CLI harness](../streaming-client-cli/run.py),
@@ -97,5 +97,40 @@ sbatch --parsable --output=experiments/streaming-disk-s13/slurm-%j.log \
 ```
 
 Offline shared/new runner regressions, budget preflight, read-only header plans,
-shell syntax and `git diff --check` passed. Actual s13 disk-saving encoding is
-pending; no full-size support, physical allocation or laptop/SSD timing implied.
+shell syntax and `git diff --check` passed. The s13 disk-saving execution subsequently passed94480, recorded below. No full
+s16–18 support, physical allocation or laptop/SSD timing implied.
+
+## Verified result 94480
+
+[Raw results](runs/disk-01/results.json), [CLI cases](runs/disk-01/cases.json),
+[analysis](runs/disk-01/analysis.json), [analysis script](analyze.py),
+[progress](runs/disk-01/progress.jsonl), [profile summary](runs/disk-01/profile.log).
+Fresh/recovery profiles, native phase logs and recipes are retained in the same folder.
+
+Receipt/source/commands/guards match. All31 retained payload hashes rechecked.
+Four complete s13 CPU/CUDA encodings and ordinary recoveries match 94092's retained
+resident-C++ output (shared arithmetic, not an independent full Go reference).
+No reference or preprocessing was recomputed. Output is 104 MiB tightly packed.
+
+| Preset/backend | Encoding | Coefficients | Output | Full CLI | Sampled process-group RSS | Principal host plan | Owned GPU | Work + growing output |
+|---|---|---|---|---|---|---|---|---|
+| Conservative CPU |189.572 seconds |142.359 seconds |47.212 seconds |190.893 seconds |62.441 MiB |26.133 MiB |0 MiB |256 MiB |
+| Batched CPU |156.073 seconds |142.379 seconds |13.695 seconds |156.543 seconds |85.609 MiB |59.695 MiB |0 MiB |256 MiB |
+| Conservative GPU |90.129 seconds |41.146 seconds |48.983 seconds |91.928 seconds |188.141 MiB |26.133 MiB |16.257 MiB |256 MiB |
+| Batched GPU |55.299 seconds |41.982 seconds |13.317 seconds |57.061 seconds |205.457 MiB |59.695 MiB |16.257 MiB |256 MiB |
+
+Work is one-quarter of standard1 GiB (logical live extents, not a physical block
+peak). The explicit larger tag/queue preset improves total encoding 1.21× CPU /
+1.63× GPU in these single profiled warm HPC NFS trials, with 33.563 MiB higher
+principal host payload and higher sampled RSS. Two knobs changed together;
+no isolated cause/statistical/laptop/SSD gain claimed. Coefficient cost stayed
+similar; output calls 75504→18276, output time47–49→13–14 seconds. Serialized
+traffic 34275609504→34274036640 bytes is nearly unchanged. Controller elapsed
+575.320 seconds. No resource guard fired; actual sampling is not an exact RSS peak.
+
+Standard historical s13 CPU 142.954 seconds / GPU 44.786 seconds (4 MiB tile) and
+40.093 seconds (64 MiB GPU tile) remain separate job evidence. Native standard
+stays default; lower disk trades runtime and queue RAM explicitly. Full s16–18
+streaming remains unrun. Next GPU-only s14 can fit the existing new-data budget
+by reading verified retained code in place and consuming work, with exact capacity
+preflight. The older standard s14/longer CPU deadline request remains unapproved.

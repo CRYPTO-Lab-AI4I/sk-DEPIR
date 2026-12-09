@@ -1,0 +1,70 @@
+{
+  "job_id": "94480",
+  "revision": "675578b6777166d8b3a7c6d34e781f1511b9527e",
+  "status": "verified",
+  "payload_hashes": 31,
+  "controller_seconds": 575.3198046162724,
+  "rows": [
+    {
+      "label": "conservative-cpu",
+      "backend": "cpu",
+      "CLI_seconds": 190.893316369,
+      "encoding_seconds": 189.572096326,
+      "coefficients_seconds": 142.359158483,
+      "output_seconds": 47.212387332,
+      "sampled_process_group_RSS_MiB": 62.44140625,
+      "observed_work_plus_output_MiB": 256.0,
+      "planned_encoding_host_MiB": 26.132813453674316,
+      "owned_GPU_MiB": 0.0,
+      "output_file_calls": 75504,
+      "serialized_read_write_bytes": 34275609504,
+      "output_sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+    },
+    {
+      "label": "conservative-cuda",
+      "backend": "cuda",
+      "CLI_seconds": 91.928196534,
+      "encoding_seconds": 90.129445048,
+      "coefficients_seconds": 41.146020296,
+      "output_seconds": 48.983403183,
+      "sampled_process_group_RSS_MiB": 188.140625,
+      "observed_work_plus_output_MiB": 256.0,
+      "planned_encoding_host_MiB": 26.132813453674316,
+      "owned_GPU_MiB": 16.256935119628906,
+      "output_file_calls": 75504,
+      "serialized_read_write_bytes": 34275609504,
+      "output_sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+    },
+    {
+      "label": "batched-cpu",
+      "backend": "cpu",
+      "CLI_seconds": 156.543533192,
+      "encoding_seconds": 156.073321096,
+      "coefficients_seconds": 142.378749915,
+      "output_seconds": 13.694557097,
+      "sampled_process_group_RSS_MiB": 85.60546875,
+      "observed_work_plus_output_MiB": 256.0,
+      "planned_encoding_host_MiB": 59.695313453674316,
+      "owned_GPU_MiB": 0.0,
+      "output_file_calls": 18276,
+      "serialized_read_write_bytes": 34274036640,
+      "output_sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+    },
+    {
+      "label": "batched-cuda",
+      "backend": "cuda",
+      "CLI_seconds": 57.061389154,
+      "encoding_seconds": 55.299131859,
+      "coefficients_seconds": 41.98228778,
+      "output_seconds": 13.316814605,
+      "sampled_process_group_RSS_MiB": 205.46484375,
+      "observed_work_plus_output_MiB": 256.0,
+      "planned_encoding_host_MiB": 59.695313453674316,
+      "owned_GPU_MiB": 16.256935119628906,
+      "output_file_calls": 18276,
+      "serialized_read_write_bytes": 34274036640,
+      "output_sha256": "4f29904e0411134780c88b4fc12fd2b37696272110e8a074a389a6d6afc81369"
+    }
+  ],
+  "limitations": "One profiled warm HPC NFS run per two-knob preset/backend; historical resident-C++ oracle shares arithmetic and was not rerun. No isolated/statistical speedup, physical peak or laptop/SSD/full s16\u201318 inference."
+}

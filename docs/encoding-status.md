@@ -48,8 +48,9 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
-|13 reuse/byte records |Pending; work256 MiB projected; principal host26.133/59.695 MiB; runtime/RSS unknown |Pending; same work/host; GPU plan80 MiB including reserve; runtime/RSS unknown |[Submitted 94480; preflight passed](../experiments/streaming-disk-s13/report.md) |
+|13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
+|14 reuse/byte records |Not run; longer CPU deadline remains unapproved |Prepared GPU-only; work1 GiB projected; principal host311.563 MiB; GPU plan320 MiB with reserve; runtime/RSS unknown |[Existing-budget GPU trial](../experiments/streaming-disk-s14-gpu/report.md), distinct from old standard proposal |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
@@ -165,13 +166,20 @@ still dominates. Matched small-chunk means were6.273 seconds CPU/5.344 seconds
 GPU; larger chunks yielded2.23×/2.93× encoding improvement on profiled HPC NFS.
 Sampled RSS does not establish a strict peak or memory decrease.
 
-Next [larger complete s13 disk-saving validation](../experiments/streaming-disk-s13/report.md)
-reuses existing code/input/oracle and compares explicit batching presets. Preflight
-predicts 256 MiB work vs standard 1 GiB, principal host 26.133/59.695 MiB, no backend
-initialization; actual runs pending. Native fields at s13 already have minimal
-byte width, so no redundant field conversion is selected. Standard defaults stay.
-Joint byte capacity 20/80/384 GiB at s16/17/18 remains modeled, not a full-size run.
-Dense18/78/336 GiB remains a design. Full s16–18 streaming remains unrun.
+Complete s13 disk saving [passed 94480](../experiments/streaming-disk-s13/report.md#verified-result-94480):
+work 256 MiB versus standard1 GiB, batched encoding 156.073 seconds CPU /55.299
+seconds GPU, sampled RSS85.609/205.457 MiB. All31 payload hashes and four complete
+encodings/recoveries passed. Conservative results189.572/90.129 seconds use26.133
+MiB principal host; batching uses 59.695 MiB. Same-job presets change two parameters;
+historical standard timings remain separate. No default changes.
+
+Next [GPU-only s14 disk saving](../experiments/streaming-disk-s14-gpu/report.md)
+borrows verified original preprocessing read-only, projects 1 GiB work and about 1.55
+GiB new files within the existing 2 GiB cap. Header-only plan 311.563 MiB host +1 MiB
+managed /320 MiB GPU reserve-inclusive; actual runtime/RSS pending. CPU s14 and
+old standard-layout larger budgets remain unapproved. Joint byte capacity 20/80/384
+GiB at s16/17/18 is modeled, not a full-size run. Dense18/78/336 GiB remains a
+design. Full s16–18 streaming remains unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine

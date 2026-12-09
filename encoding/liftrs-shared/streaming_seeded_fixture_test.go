@@ -69,7 +69,12 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 		t.Fatal(err)
 	}
 	start := time.Now()
-	code, err := openStreamingCode(filepath.Join(directory, "online.bin"), spec.CodeSHA, ScalingCodeLimits{spec.N, 8 * spec.N}, func(done, total uint64) { streamTileEvent("historical-code", "progress", done, total, "bytes", nil) })
+	// An admitted experiment may borrow retained code read-only instead of copying it.
+	codePath := os.Getenv("PIR_STREAM_CLI_CODE")
+	if codePath == "" {
+		codePath = filepath.Join(directory, "online.bin")
+	}
+	code, err := openStreamingCode(codePath, spec.CodeSHA, ScalingCodeLimits{spec.N, 8 * spec.N}, func(done, total uint64) { streamTileEvent("historical-code", "progress", done, total, "bytes", nil) })
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -146,7 +151,7 @@ func TestStreamingSeededPacking(t *testing.T) {
 
 // Exercise the complete retained-output adapter with an independent genuine Go
 // word before using a larger historical native output in an admitted experiment.
-func TestStreamingHistoricalPackedFixture(t *testing.T) {
+func checkStreamingHistoricalPackedFixture(t *testing.T, borrowed bool) {
 	reference, raw, _, _ := coefficientFileFixture(t, 4)
 	h, err := ReadScalingCodeHeader(bytes.NewReader(raw))
 	if err != nil {
@@ -163,8 +168,16 @@ func TestStreamingHistoricalPackedFixture(t *testing.T) {
 	}
 	oracle := canonicalPackedOracle(word, 4)
 	data, out := t.TempDir(), t.TempDir()
+	codePath := filepath.Join(data, "online.bin")
+	if borrowed {
+		codePath = filepath.Join(t.TempDir(), "retained-code.bin")
+	}
 	for name, value := range map[string][]byte{"online.bin": raw, "oracle-packed.bin": oracle} {
-		if err = os.WriteFile(filepath.Join(data, name), value, 0600); err != nil {
+		path := filepath.Join(data, name)
+		if name == "online.bin" {
+			path = codePath
+		}
+		if err = os.WriteFile(path, value, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -173,6 +186,7 @@ func TestStreamingHistoricalPackedFixture(t *testing.T) {
 	if err = os.WriteFile(spec, manifest, 0600); err != nil {
 		t.Fatal(err)
 	}
+	t.Setenv("PIR_STREAM_CLI_CODE", codePath)
 	t.Setenv("PIR_STREAM_CLI_DATA", data)
 	t.Setenv("PIR_STREAM_OUTPUT_OUT", out)
 	t.Setenv("PIR_STREAM_CLI_FIXTURE", spec)
@@ -192,7 +206,21 @@ func TestStreamingHistoricalPackedFixture(t *testing.T) {
 	if err = json.Unmarshal(saved, &metadata); err != nil {
 		t.Fatal(err)
 	}
+	retained, e := os.ReadFile(codePath)
+	if e != nil || !bytes.Equal(retained, raw) {
+		t.Fatal("borrowed source mutated", e)
+	}
+	if borrowed {
+		if _, e = os.Stat(filepath.Join(data, "online.bin")); !os.IsNotExist(e) {
+			t.Fatal("unexpected code copy", e)
+		}
+	}
 	if metadata["reference"] != "historical-packed" || metadata["reference_seconds"] != float64(0) {
 		t.Fatal("reference rerun/mislabel")
 	}
 }
+
+func TestStreamingHistoricalPackedFixture(t *testing.T) {
+	checkStreamingHistoricalPackedFixture(t, false)
+}
+func TestStreamingBorrowedPackedFixture(t *testing.T) { checkStreamingHistoricalPackedFixture(t, true) }

@@ -5554,3 +5554,19 @@ stays deferred, dense bits conditional on benefit and runtime evidence.
 Larger complete s13 disk-saving validation submitted as **94480**, source
 `675578b6`, unchanged existing budget. [Receipt/results destinations](../experiments/streaming-disk-s13/report.md).
 No results inspected; await completion notice before dependent implementation/scaling.
+
+**94480 verified:** 31 payload hashes and four complete s13 encodings/recoveries
+pass. Batched CPU 156.073 seconds / GPU 55.299 seconds, sampled RSS85.609/205.457 MiB,
+owned GPU 16.257 MiB, work 256 MiB vs standard1 GiB. Same-job conservative preset
+189.572/90.129 seconds; batching host plan 26.133→59.695 MiB. Historical native
+reference shares arithmetic, not rerun. [Measured report](../experiments/streaming-disk-s13/report.md#verified-result-94480).
+Proceed GPU-only s14 under existing new-cache/deadline limits using read-only
+original code (1.19 GiB not newly allocated), seeded packed input 85.076 MiB and
+copied 448 MiB historical oracle, reuse/byte records with 4096 buckets. Preflight
+work 1 GiB, host 311.563 MiB +managed 1 MiB, device320 MiB; all newly owned files about
+1.55 GiB guarded by 2 GiB limit. Shared experiment harness records borrowed source
+path/hash and fixture tests unchanged bytes/no code copy. Native fields need no
+byte-width conversion at s14. [Exact runner/resources](../experiments/streaming-disk-s14-gpu/report.md).
+No CPU/old standard s14 submission: longer CPU deadline and larger standard-layout
+request remain unapproved. No preprocessing/reference encoding repeated. Keep
+native default; dense/larger full-size work remain evidence/admission decisions.

@@ -375,3 +375,11 @@ retained reference data and compares explicit tag/queue batching. Its native
 fields already occupy4-byte slots, so select native fields and byte records;
 prototype work 256 MiB and host 26.133/59.695 MiB are header-only projections until
 that job is checked. Dense packing stays conditional; standard remains default.
+
+Complete s13 disk saving [passed 94480](../experiments/streaming-disk-s13/report.md#verified-result-94480):
+work 256 MiB, batched156.073-second CPU /55.299-second GPU encoding, sampled
+RSS85.609/205.457 MiB and unchanged 16.257 MiB owned GPU, matching retained output.
+The batched principal host plan 59.695 MiB remains separate from RSS. Next GPU-only
+[s14 trial](../experiments/streaming-disk-s14-gpu/report.md) borrows original verified
+code read-only and counts all newly allocated files under existing guards; it
+projects 1 GiB work and does not authorize the deferred longer CPU deadline.
