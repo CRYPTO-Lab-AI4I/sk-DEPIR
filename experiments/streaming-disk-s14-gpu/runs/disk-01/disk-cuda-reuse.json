@@ -1,0 +1,187 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "d39557c897d001f218821ee3ae746a36a5463bf2",
+  "version": 1,
+  "mode": "recovered",
+  "header_only_unverified": false,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 14,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 50976325,
+      "N": 268435456,
+      "Polynomial": 16427,
+      "Delta": 512,
+      "Omega": 16386,
+      "POffset": 25,
+      "SpectrumOffset": 203905329,
+      "Bytes": 1277647153
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 11,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 10,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 65536,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 536870912,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s14-gpu/disk-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 326696961,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 1048576,
+    "InputStagingBytes": 29360129,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 1073741824,
+    "ArtifactBytes": 1277647153,
+    "PackedInputBytes": 89208569,
+    "PackedOutputBytes": 469762048,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 2910752810
+  },
+  "result": {
+    "Plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 14,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 50976325,
+        "N": 268435456,
+        "Polynomial": 16427,
+        "Delta": 512,
+        "Omega": 16386,
+        "POffset": 25,
+        "SpectrumOffset": 203905329,
+        "Bytes": 1277647153
+      },
+      "Options": {
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 11,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 10,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 65536,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 536870912,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s14-gpu/disk-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 326696961,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 1048576,
+      "InputStagingBytes": 29360129,
+      "DeviceBytes": 335544320,
+      "WorkspaceBytes": 1073741824,
+      "ArtifactBytes": 1277647153,
+      "PackedInputBytes": 89208569,
+      "PackedOutputBytes": 469762048,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 2910752810
+    },
+    "OutputPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s14-gpu/disk-01/data/disk-cuda-session/encoded.bin",
+    "SHA256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c",
+    "WorkspacePaths": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s14-gpu/disk-01/data/disk-cuda-session/work-first.bin",
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s14-gpu/disk-01/data/disk-cuda-session/work-second.bin"
+    ],
+    "Recovered": true,
+    "Encoding": {
+      "Coefficients": {
+        "ReadCalls": 678779,
+        "WriteCalls": 571475,
+        "ReadBytes": 69465115452,
+        "WriteBytes": 33688354816,
+        "Taylor": 106412331225,
+        "Rows": 23235103795,
+        "Columns": 23855557853,
+        "Transpose": 23604562922,
+        "Pointwise": 4035628295
+      },
+      "Output": {
+        "ReadBytes": 3220897788,
+        "WriteBytes": 2616918016,
+        "ReadCalls": 66038,
+        "WriteCalls": 73718,
+        "PackedBytes": 469762048,
+        "Tag": 10897771748,
+        "NativeTags": 838644829,
+        "Partition": 0,
+        "Pack": 82925259776,
+        "PeakWorkBytes": 1073741824,
+        "PeakWorkAndOutputBytes": 1073741824,
+        "ChunkRelocationBytes": 2146828288,
+        "SHA256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c"
+      },
+      "PackedInputReadCalls": 4,
+      "PackedInputReadBytes": 89208569,
+      "CoefficientSeconds": 184.954422174,
+      "OutputSeconds": 93.931425553,
+      "TotalSeconds": 278.88588073,
+      "SHA256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c"
+    },
+    "BackendOwnedHostBytes": 0,
+    "BackendOwnedDeviceBytes": 0,
+    "CodeVerificationSeconds": 1.729822377,
+    "InputAdmissionSeconds": 0.006403432,
+    "BackendSetupSeconds": 0,
+    "BindingSeconds": 0.067014911,
+    "RecoverySeconds": 1.960446445,
+    "PublicationSeconds": 0.000049487,
+    "TotalSeconds": 3.767113054
+  },
+  "cpu_profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-disk-s14-gpu/runs/disk-01/disk-cuda-reuse.pprof",
+  "wall_seconds": 3.772846116
+}

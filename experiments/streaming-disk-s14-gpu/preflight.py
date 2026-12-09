@@ -10,8 +10,8 @@ import tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 
-def check():
-    study=runpy.run_path(str(HERE/'run.py'));config=study['CONFIG']
+def check(study_path=None):
+    study=runpy.run_path(str(study_path or HERE/'run.py'));config=study['CONFIG']
     budget=study['CLI']['BASE']['main'].__globals__['BUDGET']
     assert (budget['GPUs'],budget['cache_GiB'],budget['worker_seconds'],budget['controller_seconds'],budget['scheduler_seconds'])==(1,2,600,1200,1800)
     old=json.loads((ROOT/'experiments/streaming-disk-s13/submission.json').read_text());revision=old['revision']
@@ -21,7 +21,7 @@ def check():
     with binary.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
     schedule,backend,label=study['CLI']['case_schedule']()[0];assert backend=='cuda'
     with tempfile.TemporaryDirectory()as temporary:
-        options=dict(Backend='cuda',Workers=4,DiskMode='reuse',FieldPacking='native',Prefix=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=11,TaylorReads='packed'),Full=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=10,TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=12,TagBytes=4<<20,BucketBytes=65536,ChunkBytes=65536,RecordPacking='byte'),HostBufferLimit=512<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20,DeviceReserve=64<<20,CUDADevice=0,CUDAPath=str(ROOT/old['cache']/'libliftrs-cuda.so'))
+        options=dict(Backend='cuda',Workers=4,DiskMode='reuse',FieldPacking='native',Prefix=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=11,TaylorReads='packed'),Full=dict(TileBytes=64<<20,TransposeEdge=4096,FuseLevels=10,TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule['bucket_bits'],TagBytes=schedule['tag_bytes'],BucketBytes=schedule['bucket_bytes'],ChunkBytes=65536,RecordPacking='byte'),HostBufferLimit=512<<20,BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20,DeviceReserve=64<<20,CUDADevice=0,CUDAPath=str(ROOT/old['cache']/'libliftrs-cuda.so'))
         code=ROOT/'.cache/liftrs'/config['origin']/config['code_name']
         recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code),CodeSHA256=config['code_sha256'],MessagePath=str(Path(temporary)/'future-message.bin'),Directory=str(Path(temporary)/'unused'),Revision=revision,CodeLimits=dict(MaxElements=config['n'],MaxPayloadBytes=8*config['n'])),options=options)
         path=Path(temporary)/'recipe.json';path.write_text(json.dumps(recipe))

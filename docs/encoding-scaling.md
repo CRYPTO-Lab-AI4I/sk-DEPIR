@@ -5575,3 +5575,16 @@ GPU-only s14 disk-saving trial submitted as **94483**, source `d39557c8`, unchan
 existing validation limits and borrowed original preprocessing.
 [Receipt/results destinations](../experiments/streaming-disk-s14-gpu/report.md).
 No results inspected; CPU/older standard s14 budget increases remain unapproved.
+
+**94483 verified:**all 9 newly owned payload hashes and borrowed code hash, copied/
+borrowed fixture regressions, full s14 GPU canonical output and ordinary recovery
+pass. Encoding278.886 seconds (coefficients184.954/output 93.931), sampled host
+RSS780.992 MiB, owned GPU 256.444 MiB, work 1 GiB vs standard4 GiB. [Evidence](../experiments/streaming-disk-s14-gpu/report.md#verified-result-94483).
+Next use existing b12/64-KiB→b10/256-KiB bucket parameters: queue total256 MiB and
+record slots 4 bytes stay fixed, chunks 32768→8192, work 1 GiB. Header host 311.563→
+311.094 MiB, same320 MiB device plan. Reuse94483 prepared input/oracle/profile;
+source profile is retained-output/input-preparation, not reference encoding.
+[Exact config/unchanged resources](../experiments/streaming-s14-buckets/report.md).
+No kernel changes/redundant suite; no CPU longer cutoff or larger-data approval
+inferred. Update primary reference after measured evidence, then consider larger
+database admission or remaining runtime/dense work from measurements.

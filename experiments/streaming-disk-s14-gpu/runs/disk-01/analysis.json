@@ -1,0 +1,27 @@
+{
+  "job_id": "94483",
+  "revision": "d39557c897d001f218821ee3ae746a36a5463bf2",
+  "status": "verified",
+  "owned_payload_hashes": 9,
+  "borrowed_code_verified": {
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/parallel-s14/s14-m2-t5/online.bin",
+    "bytes": 1277647153,
+    "sha256": "88d5ff39c5df8bdd4aa0f85fc19833ae673df95365b4fd862bb83936e5a0adf8",
+    "scope": "Existing immutable preprocessing, read in place, no new copy or exemption for newly allocated data"
+  },
+  "controller_seconds": 369.65340119227767,
+  "s": 14,
+  "backend": "cuda",
+  "CLI_seconds": 282.248833886,
+  "encoding_seconds": 278.88588073,
+  "coefficients_seconds": 184.954422174,
+  "output_seconds": 93.931425553,
+  "sampled_process_group_RSS_MiB": 780.9921875,
+  "planned_encoding_host_MiB": 311.5625009536743,
+  "owned_GPU_MiB": 256.4444351196289,
+  "observed_work_plus_output_GiB": 1.0,
+  "serialized_read_write_bytes": 108991286072,
+  "output_file_calls": 139756,
+  "output_sha256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c",
+  "limitations": "Single profiled warm HPC NFS run; historical native output shares arithmetic and was not recomputed. Borrowed source remains existing storage, not newly allocated. No full-size/laptop/SSD/physical-peak result."
+}

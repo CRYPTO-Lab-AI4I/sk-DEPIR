@@ -137,9 +137,12 @@ s10 encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds, same3 MiB wo
 queue RAM1→8 MiB but unchanged principal phase maximum. [Complete s13 disk saving94480 passed](experiments/streaming-disk-s13/report.md#verified-result-94480):
 work 1 GiB→256 MiB, batched encoding 156 seconds CPU /55 seconds GPU, sampled
 RSS85.609/205.457 MiB, matching the retained canonical output. Next is
-[GPU-only s14 within existing budgets](experiments/streaming-disk-s14-gpu/report.md),
-borrowing immutable preprocessing instead of copying it. The older CPU/standard
-s14 resource request remains unapproved. Defaults stay.
+[GPU s14 disk saving94483 passed](experiments/streaming-disk-s14-gpu/report.md#verified-result-94483):
+encoding 278.886 seconds, sampled host RSS780.992 MiB, owned GPU 256.444 MiB and
+1 GiB work, matching retained 448 MiB output. Code was borrowed read-only; no
+preprocessing/reference rerun. [Next bucket batching](experiments/streaming-s14-buckets/report.md)
+keeps queue RAM/disk width fixed while reducing calls. CPU s14/old standard
+resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured;
 s14 scaling and its pending budget remain deferred.

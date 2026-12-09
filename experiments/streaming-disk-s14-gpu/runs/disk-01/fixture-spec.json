@@ -1,0 +1,42 @@
+{
+  "s": 14,
+  "t": 5,
+  "k": 50976325,
+  "n": 268435456,
+  "support_width": 0,
+  "code_sha256": "88d5ff39c5df8bdd4aa0f85fc19833ae673df95365b4fd862bb83936e5a0adf8",
+  "support_sha256": "",
+  "origin": "parallel-s14/s14-m2-t5",
+  "provenance": "parallel-s14/cached/results.json",
+  "tile_bytes": 67108864,
+  "transpose_edge": 4096,
+  "fuse_levels": 10,
+  "code_name": "online.bin",
+  "cache_prefix": "",
+  "reference": "historical-packed",
+  "backends": [
+    "cuda"
+  ],
+  "prefix_fuse_levels": 11,
+  "reference_seconds": 120,
+  "cli_seconds": 600,
+  "oracle_name": "word-packed.bin",
+  "oracle_sha256": "f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c",
+  "message_seed": 71,
+  "fixture_test": "TestStreamingSeededInputFixture",
+  "host_limit": 536870912,
+  "borrow_code": true,
+  "fixture_checks": "^TestStreaming(SeededPacking|HistoricalPackedFixture|BorrowedPackedFixture)$",
+  "schedules": [
+    {
+      "prefix": "disk-",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "native",
+      "bucket_bits": 12,
+      "bucket_bytes": 65536,
+      "tag_bytes": 4194304,
+      "fuse_levels": 10
+    }
+  ]
+}

@@ -383,3 +383,11 @@ The batched principal host plan 59.695 MiB remains separate from RSS. Next GPU-o
 [s14 trial](../experiments/streaming-disk-s14-gpu/report.md) borrows original verified
 code read-only and counts all newly allocated files under existing guards; it
 projects 1 GiB work and does not authorize the deferred longer CPU deadline.
+
+GPU s14 then [passed 94483](../experiments/streaming-disk-s14-gpu/report.md#verified-result-94483):
+278.886-second encoding, sampled RSS780.992 MiB, owned GPU 256.444 MiB and 1 GiB
+work, retained 448 MiB canonical output/recovery matched. Original code was borrowed
+read-only, no reference regenerated. Next compare fewer/larger buckets with
+identical total queues and 4-byte slots ([plan](../experiments/streaming-s14-buckets/report.md));
+root capacities/runtime remain explicit. CPU s14 longer deadline and older standard
+layout budgets remain unapproved. No full-size/laptop/SSD/physical-peak inference.

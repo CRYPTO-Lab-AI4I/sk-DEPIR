@@ -1,6 +1,6 @@
 # Complete s14 GPU disk-saving trial within existing resource limits
 
-STREAM-035. **Submitted 94483; measurement pending.**
+STREAM-035. **94483 passed; saved evidence verified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [preflight](preflight.py),
 [saved header-only plan](preflight.json), [runner regression](test_runner.py),
 [shared experiment harness](../streaming-client-cli/run.py),
@@ -102,3 +102,47 @@ Shared historical/new-disk regressions, repaired old standard-template mock,
 new exact-budget/preset test, header preflight, formatting, shell syntax and
 `git diff --check` passed. Actual borrowed fixture and s14 encoding are pending
 in the admitted job. Update primary table after saved evidence verification.
+
+## Verified result 94483
+
+[Raw results](runs/disk-01/results.json), [CLI case](runs/disk-01/cases.json),
+[analysis](runs/disk-01/analysis.json), [analysis script](analyze.py),
+[fixture regressions](runs/disk-01/fixture-checks.log),
+[fixture preparation](runs/disk-01/fixture.log),
+[ordinary recovery](runs/disk-01/disk-cuda-reuse.json),
+[progress](runs/disk-01/progress.jsonl), [profile summary](runs/disk-01/profile.log).
+Fresh/recovery profiles, recipe and native phase logs remain in the results folder.
+
+Receipt/source/commands/guards match. All9 newly owned payload hashes and the
+borrowed original code hash independently rechecked. Copied and borrowed small
+fixture regressions passed; no code copy appeared in the borrowed data directory
+and source bytes remained unchanged. The full GPU s14 output exactly matches
+`f56ca77b8b50416105b711f5d0399bee9fcd2f4fbd975587478ed2f22e9ed08c`.
+Ordinary recovery passed with zero backend setup and no encoding rerun.
+
+| HPC GPU s14 measurement | Result |
+|---|---|
+| Encoding |278.886 seconds (4 min38.886 seconds) |
+| Coefficient stages |184.954 seconds |
+| Canonical output |93.931 seconds |
+| Full CLI |282.249 seconds |
+| Controller elapsed |369.653 seconds |
+| Sampled process-group RSS |780.992 MiB |
+| Principal host plan |311.563 MiB (+1 MiB managed) |
+| Owned GPU |256.444 MiB (320 MiB reserve-inclusive plan) |
+| Measured work + growing output |1 GiB vs standard4 GiB |
+| Tight output |448 MiB |
+| Serialized read/write traffic |108991286072 bytes |
+| Output read/write calls |139756 |
+
+No guard fired, no preprocessing/reference encoding rerun and no original cache
+changed. RSS is sampled rather than an exact peak; successful payload counters
+exclude filesystem metadata/truncations/physical allocation. Single profiled warm
+HPC NFS result, not laptop/SSD performance or full s16–18 support. CPU s14 remains
+unrun; longer CPU/old standard budget requests are still unapproved.
+
+Next reduce bucket bits 12→10 and increase each queue64→256 KiB. Total queue RAM
+stays256 MiB and suffix records still round to4 bytes (30→32 bits), so work stays
+1 GiB. Chunk releases32768→8192, planned host 311.563→311.094 MiB, same GPU/native
+tiles. This parameter-only follow-up targets the measured94-second output stage;
+no default change or isolated per-knob claim. Reuse prepared input/oracle/profile.

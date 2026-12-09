@@ -92,7 +92,7 @@ def reuse_reference(data,out,record):
     assert fixture['code_sha256']==CONFIG['code_sha256']
     if CONFIG.get('reference'):assert fixture.get('reference')==CONFIG['reference']
     source=Path(previous['cache'])/'data'
-    provenance=dict(results=str(path),results_sha256=CONFIG['reference_results_sha256'],job_id=previous['job_id'],revision=previous['revision'],profile_kind='historical '+fixture.get('reference','independent-go')+' reference, not rerun or current-job allocation',files={})
+    provenance=dict(results=str(path),results_sha256=CONFIG['reference_results_sha256'],job_id=previous['job_id'],revision=previous['revision'],profile_kind=CONFIG.get('reference_profile_kind','historical '+fixture.get('reference','independent-go')+' reference, not rerun or current-job allocation'),files={})
     for name in ('message-packed.bin','oracle-packed.bin'):
         origin=source/name;expected=previous['payloads'][str(origin)]
         assert origin.stat().st_size==expected['bytes']
