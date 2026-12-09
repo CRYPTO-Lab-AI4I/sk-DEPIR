@@ -144,7 +144,7 @@ preprocessing/reference rerun. [Fixed-RAM bucket batching 94484 passed](experime
 encoding fell to 224.483 seconds, output calls 139756→40428, sampled host RSS
 781.785 MiB; same 1 GiB work and 256.444 MiB owned GPU memory. Full output and
 ordinary recovery match. [Next s15 GPU trial](experiments/streaming-disk-s15-gpu/report.md)
-is approved for profiling within its recorded limits. Follow-up targets coefficient
+was submitted as **94536** for profiling within its approved limits. Follow-up targets coefficient
 construction and representative s18-width CPU/GPU measurements before larger runs. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense

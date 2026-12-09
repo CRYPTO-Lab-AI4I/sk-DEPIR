@@ -1,13 +1,16 @@
 # Complete s15 GPU streaming with disk reuse
 
-STREAM-037. **Approved by the user on 2026-12-09; submission being prepared.**
+STREAM-037. **Submitted as job 94536; measurement pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [header preflight](preflight.py),
 [saved preflight](preflight.json), [budget/layout regression](test_runner.py),
 [verified existing source seals](source-check.json),
 [shared runner](../streaming-client-cli/run.py),
 [seeded input fixture](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
-Prepared from revision `4aeec90c` plus this change; submission must pin the committed
-revision and save its receipt. No numerical result is claimed before the job completes.
+Pinned producing source `b22471b7a3bd4687c0f6446b369ba813273b1a62`.
+[Submission receipt](submission.json), [results destination](runs/disk-01/),
+[Slurm log destination](slurm-94536.log). Completion notifier registered outside
+Git; no agent monitoring. Destinations may not exist before the worker starts.
+No numerical result is claimed before completion and evidence review.
 
 ## Why this step
 

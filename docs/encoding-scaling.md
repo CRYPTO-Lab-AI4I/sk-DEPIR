@@ -5658,3 +5658,9 @@ extra computation/transfers/I/O, disk and complete latency (measured/projected/
 unknown). Retain the fastest validated fitting default. Slower disk/memory-saving
 modes remain explicit; do not silently trade runtime for capacity or preprocessed
 artifact size/downloads. Remote adapters and secret permutation remain deferred.
+
+
+Approved s15 profiling submitted as **94536**, pinned source `b22471b7`.
+[Receipt/results/log destinations](../experiments/streaming-disk-s15-gpu/report.md).
+Completion notifier registered outside Git. No monitoring or results inspected;
+wait for terminal notice before dependent measurements/optimization decisions.

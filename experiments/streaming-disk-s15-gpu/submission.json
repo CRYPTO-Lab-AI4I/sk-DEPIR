@@ -1,0 +1,22 @@
+{
+  "job_id": "94536",
+  "name": "disk-01",
+  "recorded_utc": "2026-12-09T18:00:14.375302+00:00",
+  "revision": "b22471b7a3bd4687c0f6446b369ba813273b1a62",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-disk-s15-gpu/slurm-%j.log",
+    "experiments/streaming-disk-s15-gpu/run.sbatch",
+    "disk-01",
+    "--revision",
+    "b22471b7a3bd4687c0f6446b369ba813273b1a62"
+  ],
+  "results": "experiments/streaming-disk-s15-gpu/runs/disk-01",
+  "log": "experiments/streaming-disk-s15-gpu/slurm-94536.log",
+  "cache": ".cache/liftrs/streaming-disk-s15-gpu/disk-01",
+  "resources": "HPC: 1 H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 2 GiB library host-buffer cap; 512 MiB aggregate owned-device cap with 64 MiB reserve; 12 GiB new retained cache, 4 GiB scratch; 60-minute CLI, 75-minute controller, 90-minute scheduler",
+  "admission": "User explicitly approved prepared s15 profile and coefficient optimization/s18-width follow-up on 2026-12-09; no full s18 encoding or arbitrary resource increase authorized.",
+  "scope": "One full s15 GPU encoding plus ordinary-build completed-output recovery. Borrow original code read-only, copy retained oracle, generate only bounded packed seed71 input; focused degree15 packing regression first. Profile coefficient construction and complete setup/I/O/output costs. No new preprocessing/reference encoding.",
+  "scheduler_stderr": ""
+}
