@@ -15,6 +15,7 @@ import (
 )
 
 type coefficientFixtureOptions struct {
+	DiskReuse    bool
 	PackedInput  bool
 	CompleteMode string
 	Managed      bool
@@ -71,11 +72,11 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 	var source io.ReaderAt = messageFile
 	var packed *packedMessageReader
 	l := uint64(1) << uint(bits.Len64(2*h.K-2))
-	prefix, err := newFileFFTPlan(fileFFTOptions{Elements: l, Width: 4, TileBytes: 1024, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
+	prefix, err := newFileFFTPlan(fileFFTOptions{InPlace: option.DiskReuse, Elements: l, Width: 4, TileBytes: 1024, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
-	full, err := newFileFFTPlan(fileFFTOptions{Elements: h.N, Width: 4, TileBytes: 2048, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
+	full, err := newFileFFTPlan(fileFFTOptions{InPlace: option.DiskReuse, Elements: h.N, Width: 4, TileBytes: 2048, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +111,12 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 		}
 		var clientPlan fileClientPlan
 		if option.CompleteMode != "" {
-			clientPlan, err = newFileClientPlan(h, smallClientOptions(h, backendName, prefix, full, option.CompleteMode))
+			opts := smallClientOptions(h, backendName, prefix, full, option.CompleteMode)
+			if option.DiskReuse {
+				opts.DiskMode = "reuse"
+				opts.Output.Consume = true
+			}
+			clientPlan, err = newFileClientPlan(h, opts)
 			if err != nil {
 				t.Fatal(err)
 			}

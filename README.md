@@ -119,11 +119,15 @@ Retained-data budgets mean **disk space**, separate from RAM; see the
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
 **Current priority: reduce working disk without repeating arithmetic.** The
-[storage audit and bounded proofs](experiments/streaming-workspace-study/report.md)
-identify an in-place-transform/consuming-output route projecting s18 working
-payload 1 TiB→512 GiB; packing variants project 384/336 GiB, with extra I/O/CPU work
-and unknown runtime. These are designs, not validated encoder modes. s14 scaling
-and its pending resource increase are deferred; existing caches and defaults stay.
+[storage study](experiments/streaming-workspace-study/report.md) projects working
+payload of 32/128/512 GiB at s16/17/18 by combining in-place transforms with
+consuming bucket output. The [optional reuse prototype and validation plan](
+experiments/streaming-disk-reuse/report.md) implement that combination through
+`pir-encode -disk-mode reuse -config recipe.json` (bucket ordering required).
+It adds I/O and index/hash work; full-size runtime and physical disk savings are
+unmeasured. Existing defaults stay. Packing is a later measured step; the
+20/80/384 GiB byte-aligned and 18/78/336 GiB dense figures remain projections.
+s14 scaling and its pending budget request are deferred.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

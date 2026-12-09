@@ -11,6 +11,7 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	DiskMode                                                  string `json:",omitempty"` // Empty/standard or explicit reuse; never auto-selected.
 	Backend                                                   string
 	Workers                                                   int
 	CUDADevice                                                int
@@ -36,6 +37,13 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	var p fileClientPlan
 	if o.Workers < 1 || o.Workers > 64 || o.BackendHostReserve == 0 || o.HostLimit == 0 {
 		return p, fmt.Errorf("client workers/host reserve/cap")
+	}
+	if o.DiskMode != "" && o.DiskMode != "standard" && o.DiskMode != "reuse" {
+		return p, fmt.Errorf("explicit standard/reuse disk mode")
+	}
+	reuse := o.DiskMode == "reuse"
+	if o.Prefix.InPlace != reuse || o.Full.InPlace != reuse || o.Output.Consume != reuse {
+		return p, fmt.Errorf("client disk mode differs from phase options")
 	}
 	if o.Backend != "cpu" && o.Backend != "cuda" {
 		return p, fmt.Errorf("explicit client cpu/cuda backend required")
@@ -72,6 +80,9 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 		return p, err
 	}
 	p = fileClientPlan{Header: h, Options: o, Prefix: prefix, Full: full, Output: output, InputStagingBytes: (min(prefix.TileWords, h.K)*uint64(h.Spec.FieldDegree)+7)/8 + 1, WorkspaceBytes: 16 * h.N, PackedInputBytes: base.MessagePackedBytes, PackedOutputBytes: output.PackedBytes, ArtifactBytes: h.Bytes}
+	if reuse {
+		p.WorkspaceBytes = 8 * h.N
+	}
 	// The explicit hybrid retains CPU callbacks for fused local Taylor work.
 	// Inventory their existing vector scratch too, even when GPU vectors use none.
 	for _, plan := range []fileFFTPlan{prefix, full} {

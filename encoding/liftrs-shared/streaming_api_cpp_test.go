@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestStreamingPublicCPU(t *testing.T) {
+func checkStreamingPublicCPU(t *testing.T, reuse bool) {
 	if !nativeStreamingAvailable() {
 		t.Fatal("native build not admitted")
 	}
@@ -21,6 +21,9 @@ func TestStreamingPublicCPU(t *testing.T) {
 	writePackedMessageFixture(t, inputPath, message, 4)
 	files := StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: filepath.Join(root, "session"), Revision: "0000000000000000000000000000000000000000", CodeLimits: ScalingCodeLimits{256, 1 << 20}}
 	options := smallPublicClientOptions("cpu", "")
+	if reuse {
+		options.DiskMode = "reuse"
+	}
 	result, err := EncodeStreamingClient(files, options, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -34,7 +37,11 @@ func TestStreamingPublicCPU(t *testing.T) {
 	}
 	for _, path := range result.WorkspacePaths {
 		info, e := os.Stat(path)
-		if e != nil || uint64(info.Size()) != result.Plan.WorkspaceBytes/2 {
+		expected := result.Plan.WorkspaceBytes / 2
+		if reuse {
+			expected = 0
+		}
+		if e != nil || uint64(info.Size()) != expected {
 			t.Fatal("retained workspace", e)
 		}
 	}
@@ -54,3 +61,6 @@ func TestStreamingPublicCPU(t *testing.T) {
 		t.Fatal("work allocated before metadata admission")
 	}
 }
+
+func TestStreamingPublicCPU(t *testing.T)          { checkStreamingPublicCPU(t, false) }
+func TestStreamingDiskReusePublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true) }

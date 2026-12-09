@@ -1,0 +1,57 @@
+//go:build liftrs_cpp && liftrs_cuda && cgo
+
+package liftrs
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+// Share the established genuine-code and transform harnesses. No coefficient
+// fixture is restored between phases of an encoding; standard/reuse each start
+// from the same immutable code and packed message. Save each completed case.
+func TestStreamingDiskReuseIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_DISK_REUSE_OUT"), os.Getenv("PIR_DISK_REUSE_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit bounded CPU/CUDA disk comparison")
+	}
+	result := map[string]any{"scope": "small genuine encoding; 32/64-bit square/rectangular transforms, not full s16–18", "transforms": []map[string]any{}, "encodings": []map[string]any{}}
+	save := func() {
+		raw, e := json.MarshalIndent(result, "", "  ")
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = os.WriteFile(filepath.Join(out, "cases.json"), append(raw, '\n'), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	for _, reuse := range []bool{false, true} {
+		directory := filepath.Join(cache, fmt.Sprintf("reuse-%t", reuse))
+		if e := os.Mkdir(directory, 0700); e != nil {
+			t.Fatal(e)
+		}
+		config := fileFFTIntegrationConfig{reuse, "packed", 1024, 16, 2}
+		for _, dim := range []int{10, 11} {
+			for _, s := range []int{16, 18} {
+				var row map[string]any
+				if s == 16 {
+					row = measureFileFFTIntegration[uint32](t, s, dim, directory, config)
+				} else {
+					row = measureFileFFTIntegration[uint64](t, s, dim, directory, config)
+				}
+				row["reuse"] = reuse
+				result["transforms"] = append(result["transforms"].([]map[string]any), row)
+				save()
+			}
+		}
+		for _, s := range []int{4, 6} {
+			row := measureVerifiedFileCoefficients(t, s, directory, coefficientFixtureOptions{DiskReuse: reuse, PackedInput: true, CompleteMode: "bucket"})
+			row["reuse"] = reuse
+			result["encodings"] = append(result["encodings"].([]map[string]any), row)
+			save()
+		}
+	}
+}

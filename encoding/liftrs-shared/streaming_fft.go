@@ -16,6 +16,7 @@ import (
 // separately. CPU/device callback scratch is extra.
 type fileFFTOptions struct {
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
+	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
 	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
 }
@@ -52,6 +53,16 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 		return p, fmt.Errorf("file FFT host buffer cap")
 	}
 	edge := o.TransposeEdge
+	if o.InPlace && edge&(edge-1) != 0 {
+		return p, fmt.Errorf("in-place transpose edge must be a power of two")
+	}
+	flags := uint64(0)
+	if o.InPlace && rows != columns {
+		flags = 2 * columns
+	}
+	if flags > o.HostLimit-4*tileBytes-scratch {
+		return p, fmt.Errorf("in-place row flags exceed host cap")
+	}
 	forward, err := newFileTransposePlan(rows, columns, o.Width, min(rows, edge), min(columns, edge), 2*tileBytes)
 	if err != nil {
 		return p, err
@@ -60,7 +71,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -179,7 +190,8 @@ func (fileTaylorLink[Word]) ReceiveWindow(int, taylorPacket, []Word) error {
 }
 
 // applyFileFFT consumes two private work files. Input/output canonical row order
-// is always in first; second is reusable transpose scratch. They must be distinct
+// is always in first; second is reusable transpose scratch (empty for InPlace).
+// They must be distinct
 // regular files, never reusable code artifacts. Errors leave work partial; no
 // publication or restart claim. Final file sync is the caller's responsibility.
 // This shares Taylor/pass and separable stage order with resident/distributed
@@ -209,14 +221,21 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 	if _, err = fileFFTDegrees(p, backend); err != nil {
 		return stats, err
 	}
-	if err = second.Truncate(int64(p.Options.Elements * width)); err != nil {
+	scratchBytes := p.Options.Elements * width
+	if p.Options.InPlace {
+		scratchBytes = 0
+	}
+	if err = second.Truncate(int64(scratchBytes)); err != nil {
 		return stats, err
 	}
 	input, e := newFileRegion(first, 0, p.Options.Elements*width)
 	if e != nil {
 		return stats, e
 	}
-	scratch, e := newFileRegion(second, 0, p.Options.Elements*width)
+	scratch := input
+	if !p.Options.InPlace {
+		scratch, e = newFileRegion(second, 0, p.Options.Elements*width)
+	}
 	if e != nil {
 		return stats, e
 	}
@@ -224,7 +243,8 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 }
 
 // applyFileFFTRegions shares the same transform body with whole-file execution.
-// It checks disjoint extents, never truncates an owning file, and preserves bytes
+// It checks disjoint extents (or the identical region for explicit InPlace),
+// never truncates an owning file, and preserves bytes
 // outside both admitted regions. Prefix siblings therefore survive scratch use.
 func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64)) (fileFFTStats, error) {
 	var stats fileFFTStats
@@ -237,7 +257,15 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
 		return stats, fmt.Errorf("file FFT region plan/callback/width")
 	}
-	if err = checkFileRegions(first, second); err != nil {
+	if p.Options.InPlace {
+		if first != second {
+			return stats, fmt.Errorf("in-place FFT requires identical region")
+		}
+		_, err = newFileRegion(first.file, first.offset, first.bytes)
+	} else {
+		err = checkFileRegions(first, second)
+	}
+	if err != nil {
 		return stats, err
 	}
 	degrees, err := fileFFTDegrees(p, backend)
@@ -331,7 +359,14 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	transpose := func(plan fileTransposePlan, source, destination fileRegion, phase string) error {
 		began := time.Now()
 		defer func() { stats.Transpose += time.Since(began) }()
-		current, e := transposeWordFile(plan, source, destination, func(done, total uint64) { notify(phase, done, total) })
+		var current fileTransposeStats
+		var e error
+		progress := func(done, total uint64) { notify(phase, done, total) }
+		if p.Options.InPlace {
+			current, e = transposeFileInPlace(plan, source, progress)
+		} else {
+			current, e = transposeWordFile(plan, source, destination, progress)
+		}
 		stats.ReadCalls += current.ReadCalls
 		stats.WriteCalls += current.WriteCalls
 		stats.ReadBytes += current.ReadBytes

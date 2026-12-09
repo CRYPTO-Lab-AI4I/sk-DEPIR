@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int) {
+func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int, inPlace ...bool) {
 	poly, err := BinaryPolynomial(s)
 	if err != nil {
 		t.Fatal(err)
@@ -28,7 +28,7 @@ func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int) {
 	// K17 gives L64, so two sibling prefix operands fit in an N256 file.
 	const n = 256
 	l := uint64(1) << uint(bits.Len64(uint64(2*k-2)))
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: l, Width: width, TileBytes: 32 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 1})
+	p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(inPlace) > 0 && inPlace[0], Elements: l, Width: width, TileBytes: 32 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,7 +83,11 @@ func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int) {
 		t.Fatal("missing I/O")
 	}
 	info, _ := second.Stat()
-	if info.Size() != int64(n)*int64(width) {
+	expectedScratch := int64(n) * int64(width)
+	if p.Options.InPlace {
+		expectedScratch = 0
+	}
+	if info.Size() != expectedScratch {
 		t.Fatal("scratch was truncated by region FFT")
 	}
 }
@@ -165,4 +169,11 @@ func TestStreamingPrefixFailureAdmission(t *testing.T) {
 		}
 	}
 
+}
+
+func TestStreamingDiskReusePrefixCPU(t *testing.T) {
+	for _, k := range []int{2, 9, 17} {
+		checkFilePrefixCPU[uint32](t, 16, k, true)
+		checkFilePrefixCPU[uint64](t, 18, k, true)
+	}
 }

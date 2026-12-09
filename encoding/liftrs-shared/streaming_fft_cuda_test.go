@@ -17,6 +17,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	InPlace         bool
 	ReadMode        string
 	TileWords, Edge uint64
 	Fused           int
@@ -39,7 +40,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		readMode = tuning[0].ReadMode
 		tileWords, edge, fused = tuning[0].TileWords, tuning[0].Edge, tuning[0].Fused
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
+	p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -236,9 +237,9 @@ func TestStreamingTaylorReadsComparison(t *testing.T) {
 		}
 		for _, s := range []int{16, 18} {
 			if s == 16 {
-				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, fileFFTIntegrationConfig{reads, 8192, 64, 3}))
+				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, fileFFTIntegrationConfig{false, reads, 8192, 64, 3}))
 			} else {
-				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, fileFFTIntegrationConfig{reads, 8192, 64, 3}))
+				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, fileFFTIntegrationConfig{false, reads, 8192, 64, 3}))
 			}
 			data, err := json.MarshalIndent(cases, "", "  ")
 			if err != nil {
@@ -259,7 +260,7 @@ func TestStreamingTileScheduleComparison(t *testing.T) {
 		t.Skip("explicit bounded tile/fusion comparison")
 	}
 	var cases []map[string]any
-	for _, config := range []fileFFTIntegrationConfig{{"packed", 8192, 64, 3}, {"packed", 65536, 128, 6}, {"packed", 262144, 256, 8}} {
+	for _, config := range []fileFFTIntegrationConfig{{false, "packed", 8192, 64, 3}, {false, "packed", 65536, 128, 6}, {false, "packed", 262144, 256, 8}} {
 		directory := filepath.Join(cache, fmt.Sprintf("tile%d-fused%d", config.TileWords, config.Fused))
 		if err := os.Mkdir(directory, 0700); err != nil {
 			t.Fatal(err)

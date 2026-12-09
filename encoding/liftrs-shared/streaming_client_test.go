@@ -57,3 +57,33 @@ func TestStreamingClientPlan(t *testing.T) {
 		}
 	}
 }
+
+func TestStreamingDiskReuseCapacity(t *testing.T) {
+	for _, s := range []int{16, 17, 18} {
+		h := streamingFixture(s)
+		h.Version = 2
+		if s > 16 {
+			h.Version = 3
+		}
+		scalingCodeLayout(&h)
+		o := clientFixtureOptions(h, "cpu")
+		o.DiskMode = "reuse"
+		o.Prefix.InPlace = true
+		o.Full.InPlace = true
+		o.Output.Consume = true
+		p, e := newFileClientPlan(h, o)
+		if e != nil || p.WorkspaceBytes != 8*h.N || p.HostPayloadBytes > o.HostLimit {
+			t.Fatal(s, p, e)
+		}
+		bad := o
+		bad.Output.Consume = false
+		if _, e = newFileClientPlan(h, bad); e == nil {
+			t.Fatal("partial reuse mode accepted")
+		}
+		bad = o
+		bad.Output.HostLimit = p.Output.HostPayloadBytes - 1
+		if _, e = newFileClientPlan(h, bad); e == nil {
+			t.Fatal("index/queue cap ignored")
+		}
+	}
+}

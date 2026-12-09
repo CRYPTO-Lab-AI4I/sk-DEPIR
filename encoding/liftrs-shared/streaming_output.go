@@ -15,6 +15,7 @@ import (
 // per-partition write buffer, ChunkBytes bounds packed sink writes. HostLimit
 // admits this stage's payload only; backend/runtime/queues/OS cache are extra.
 type fileOutputOptions struct {
+	Consume                                      bool `json:",omitempty"` // Private source/log shrink as output is produced.
 	Mode                                         string
 	BucketBits                                   int
 	TagBytes, BucketBytes, ChunkBytes, HostLimit uint64
@@ -55,21 +56,40 @@ func newFileOutputPlan(h ScalingCodeHeader, o fileOutputOptions) (fileOutputPlan
 	default:
 		return p, fmt.Errorf("explicit radix/bucket output mode required")
 	}
+	if o.Consume {
+		chunk := min(o.BucketBytes, 8*h.N/b)
+		if o.Mode != "bucket" || chunk&(chunk-1) != 0 {
+			return p, fmt.Errorf("consuming output requires bucket mode and power-of-two chunks")
+		}
+		// 48-byte stable node + 8-byte slot owner; admit 64 bytes per node.
+		memory = 0
+		for _, bytes := range []uint64{4 * tile, b * chunk, 64 * (8 * h.N / chunk), b * 32, 4 * (h.N / b), 2 * chunk, o.ChunkBytes} {
+			if bytes > o.HostLimit-memory {
+				return p, fmt.Errorf("consuming output host cap")
+			}
+			memory += bytes
+		}
+	}
 	if memory > o.HostLimit {
 		return p, fmt.Errorf("canonical output memory cap")
 	}
 	recordBytes := 8 * h.N
 	packed := (h.N*uint64(h.Spec.FieldDegree) + 7) / 8
-	return fileOutputPlan{h, o, b, h.N / b, recordBytes, packed, memory, width*(h.N-1) + uint64(passes+1)*recordBytes, uint64(passes+1)*recordBytes + packed, passes}, nil
+	readBytes, writeBytes := width*(h.N-1)+uint64(passes+1)*recordBytes, uint64(passes+1)*recordBytes+packed
+	if o.Consume {
+		readBytes, writeBytes = 0, 0
+	} // Relocation depends on chunk arrival order; execution counts it.
+	return fileOutputPlan{h, o, b, h.N / b, recordBytes, packed, memory, readBytes, writeBytes, passes}, nil
 }
 
 // StreamingOutputStats reports canonical ordering and tightly packed output.
 // NativeTags is nested in Tag; SHA256 is provisional until the enclosing client
 // succeeds and commits. Calls/bytes are logical I/O, not physical disk requests.
 type StreamingOutputStats struct {
-	ReadBytes, WriteBytes, ReadCalls, WriteCalls, PackedBytes uint64
-	Tag, NativeTags, Partition, Pack                          time.Duration
-	SHA256                                                    string
+	ReadBytes, WriteBytes, ReadCalls, WriteCalls, PackedBytes   uint64
+	Tag, NativeTags, Partition, Pack                            time.Duration
+	PeakWorkBytes, PeakWorkAndOutputBytes, ChunkRelocationBytes uint64 `json:",omitempty"`
+	SHA256                                                      string
 }
 
 type fileOutputStats = StreamingOutputStats
@@ -232,6 +252,8 @@ func (p *packedFileSink) value(v uint32) error {
 // No full codeword/map is held in RAM. Bucket mode admits one explicit N/B
 // base-value block; radix mode holds only tiles/bucket queues. Source provenance
 // and exact field/generator callback agreement remain the caller's responsibility.
+// Consume instead fuses tagging/partitioning and reclaims source/log chunks;
+// its data-dependent relocation traffic is reported by execution, not Read/WriteBytes.
 func fileCanonicalPacked[Word transposeWord](p fileOutputPlan, coefficients, scratch *os.File, sink io.Writer, tag canonicalTagApply[Word], notice func(string, uint64, uint64)) (stats fileOutputStats, err error) {
 	checked, e := newFileOutputPlan(p.Header, p.Options)
 	if e != nil || checked != p || coefficients == nil || scratch == nil || sink == nil || tag == nil {
@@ -267,6 +289,9 @@ func fileCanonicalPacked[Word transposeWord](p fileOutputPlan, coefficients, scr
 		if os.SameFile(a, info) || os.SameFile(b, info) {
 			return stats, fmt.Errorf("canonical sink aliases workspace")
 		}
+	}
+	if p.Options.Consume {
+		return fileConsumingOutput(p, coefficients, scratch, sink, tag, notice)
 	}
 	notify := func(phase string, done, total uint64) {
 		if notice != nil {

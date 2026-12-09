@@ -5428,3 +5428,35 @@ no full FFT/PIR/GPU validation. Next integrate the first two storage changes
 modularly on genuine small CPU/GPU cases only after the user reviews the disk/I/O
 trade. Defer old s14 scaling/budget request; do not submit any larger job. Full
 s16–18 streaming and runtime remain unvalidated.
+
+### STREAM-019 implementation sequence after the disk audit
+
+User approved proceeding with the disk-reduction prototype, not a larger resource
+allocation. Keep the existing faster streaming path as default.
+
+1. Add a shared, byte-preserving in-place transpose for square and 2:1 prefix
+   matrices, including bounded row-cycle flags and region/sibling checks. Reuse
+   the existing Taylor/vector/product callbacks for both CPU and CUDA.
+2. Add consuming bucket output: tag each coefficient once, truncate its consumed
+   private suffix, hash and append fixed chunks, reclaim consumed slots by moving
+   at most one live tail chunk. Keep exact coverage/range/parity/source/sink checks.
+3. Connect both changes as one explicit disk-saving mode, preserving defaults.
+   Admit tile/queue/index/value/hash memory and conservatively retain output staging
+   in capacity plans until measured lifecycle evidence supports removing it.
+4. Validate genuine small CPU/CUDA encodings and square/rectangular transforms,
+   including 32/64-bit slots, independent output oracles, malformed data and sibling
+   preservation. Compare identical workloads with the existing path; retain profiles,
+   useful phase/progress logs, logical I/O and peak file extents. Hand off long jobs.
+5. Measure a representative size within the existing budget before scaling. Report
+   extra reads/writes, total latency, host/device memory and filesystem allocation.
+   Update the primary scaling reference; no s16–18 support inferred from small cases.
+6. Then implement/measure byte-aligned temporary-field and bucket-suffix packing
+   separately; consider dense packing only when its incremental disk saving merits
+   its CPU cost. Keep arithmetic width separate from storage width and unchanged
+   verified source formats. Remote adapters and the secret permutation remain deferred.
+
+Expected working payload remains 32/128/512 GiB before packing at s16/17/18; these
+are projections. Rectangular transposes add up to 3 TiB aggregate I/O at s18; chunk
+relocation, hashes and indexing add work. Unknown full-size runtime is not free.
+No slower mode becomes an automatic fallback. s14 scaling and its pending budget
+remain deferred while this work proceeds.

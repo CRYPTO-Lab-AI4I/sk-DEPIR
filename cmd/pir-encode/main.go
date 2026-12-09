@@ -119,6 +119,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	f.SetOutput(stderr)
 	config := f.String("config", "", "version1 JSON recipe; relative paths resolve beside it")
 	dry := f.Bool("dry-run", false, "print unverified header/capacity plan; no backend, profile or output writes")
+	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
 	resume := f.Bool("resume", false, "verify/reuse completed output; no unfinished numerical restart")
 	profilePath := f.String("profile", "", "fresh CPU profile; default unique file beside destination")
 	if err = f.Parse(args); err != nil {
@@ -130,6 +131,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	r, err := readRecipe(*config)
 	if err != nil {
 		return err
+	}
+	if *diskMode != "" {
+		r.Options.DiskMode = *diskMode
 	}
 	if *resume {
 		r.Files.Resume = true

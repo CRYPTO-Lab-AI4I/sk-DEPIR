@@ -281,3 +281,33 @@ Reclaiming private intermediate chunks can share capacity with the growing final
 output; original input/preprocessing/profile files stay intact. Added disk moves,
 CPU packing/hash/index costs and failure semantics need measurement. No default
 changes or numerical restart guarantees. s14 jobs/budget request are deferred.
+
+### Optional disk reuse prototype
+
+`pir-encode -config recipe.json -disk-mode reuse` selects a new experimental
+storage route; library callers set `StreamingClientOptions.DiskMode = "reuse"`.
+Empty or `"standard"` retains the existing path. Reuse requires `Output.Mode =
+"bucket"`, power-of-two `BucketBytes` and power-of-two transpose edges. It uses
+unchanged arithmetic callbacks and verified source formats for CPU and CUDA.
+Small genuine integration validation is pending; full s16–18 streaming remains unrun.
+See the [implementation/measurement report](../experiments/streaming-disk-reuse/report.md).
+
+Square transforms swap paired tiles; 2:1 prefix rectangles additionally shuffle
+rows. Canonical output reads coefficients backwards, truncates only the consumed
+private suffix and routes each tag once into hashed bucket chunks. Consuming a
+chunk moves at most one live tail chunk into its slot before shrinking the log.
+The original code cache and packed plaintext remain untouched. Coverage, range,
+parity, source binding, final SHA and managed publication checks stay required.
+No unfinished numerical restart is added; consuming intermediate files sacrifices
+post-failure access to those values. Completed-output recovery remains available.
+
+The allocation-free plan includes both log queues and a conservative 64-byte
+index entry per chunk, plus bucket values, tiles and row flags. Choose chunk sizes
+within the host budget; tiny queues can imply an impractically large index.
+`WorkspaceBytes` projects `8*N` rather than `16*N`; `LocalFileBytes` conservatively
+adds the whole output/cache/input and metadata rather than assuming physical
+reclamation. Logical output counters include tail moves; `PeakWorkBytes` and
+`PeakWorkAndOutputBytes` measure live file payload extents, not allocated blocks,
+page cache or snapshots. Consume-mode ordering `ReadBytes/WriteBytes` in the plan
+are zero (unknown until execution), not a claim of zero traffic. No slower mode
+is automatically selected. Packing and remote download/upload remain separate work.

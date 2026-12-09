@@ -19,7 +19,7 @@ func smallClientOptions(h ScalingCodeHeader, backend string, prefix, full fileFF
 	return o
 }
 
-func TestStreamingClientCPU(t *testing.T) {
+func checkStreamingClientCPU(t *testing.T, reuse bool) {
 	_, raw, message, want := coefficientFileFixture(t, 4)
 	directory := t.TempDir()
 	codePath := filepath.Join(directory, "code")
@@ -44,7 +44,15 @@ func TestStreamingClientCPU(t *testing.T) {
 	defer input.Close()
 	prefix, _ := newFileFFTPlan(fileFFTOptions{Elements: 64, Width: 4, TileBytes: 256, TransposeEdge: 4, HostLimit: 1 << 20, FuseLevels: 1})
 	full, _ := newFileFFTPlan(fileFFTOptions{Elements: h.N, Width: 4, TileBytes: 512, TransposeEdge: 4, HostLimit: 1 << 20, FuseLevels: 1})
-	plan, err := newFileClientPlan(h, smallClientOptions(h, "cpu", prefix, full, "radix"))
+	options := smallClientOptions(h, "cpu", prefix, full, "radix")
+	if reuse {
+		options.DiskMode = "reuse"
+		options.Prefix.InPlace = true
+		options.Full.InPlace = true
+		options.Output.Mode = "bucket"
+		options.Output.Consume = true
+	}
+	plan, err := newFileClientPlan(h, options)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -133,3 +141,6 @@ func TestStreamingClientCPU(t *testing.T) {
 	}
 
 }
+
+func TestStreamingClientCPU(t *testing.T)          { checkStreamingClientCPU(t, false) }
+func TestStreamingDiskReuseClientCPU(t *testing.T) { checkStreamingClientCPU(t, true) }

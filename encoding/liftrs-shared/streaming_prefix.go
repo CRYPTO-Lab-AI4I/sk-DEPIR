@@ -76,7 +76,11 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if err = first.Truncate(int64(fullElements * width)); err != nil {
 		return stats, err
 	}
-	if err = second.Truncate(int64(fullElements * width)); err != nil {
+	scratchBytes := fullElements * width
+	if prefix.Options.InPlace {
+		scratchBytes = 0
+	}
+	if err = second.Truncate(int64(scratchBytes)); err != nil {
 		return stats, err
 	}
 	left, err := newFileRegion(first, 0, l*width)
@@ -87,7 +91,10 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if err != nil {
 		return stats, err
 	}
-	scratch, err := newFileRegion(second, 0, l*width)
+	scratch := left
+	if !prefix.Options.InPlace {
+		scratch, err = newFileRegion(second, 0, l*width)
+	}
 	if err != nil {
 		return stats, err
 	}
@@ -154,7 +161,11 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	values, input = nil, nil
 	store.raw = nil
 	run := func(region fileRegion, inverse bool, phase string) error {
-		result, e := applyFileFFTRegions(prefix, region, scratch, inverse, backend, func(stage string, done, total uint64) { notify(phase+"-"+stage, done, total) })
+		temporary := scratch
+		if prefix.Options.InPlace {
+			temporary = region
+		}
+		result, e := applyFileFFTRegions(prefix, region, temporary, inverse, backend, func(stage string, done, total uint64) { notify(phase+"-"+stage, done, total) })
 		addFileFFTStats(&stats, result)
 		return e
 	}

@@ -31,7 +31,7 @@ func fileFFTWordBytes[Word transposeWord](values []Word, width uint64) []byte {
 	return raw
 }
 
-func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int) {
+func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int, inPlace ...bool) {
 	t.Helper()
 	poly, err := BinaryPolynomial(s)
 	if err != nil {
@@ -72,7 +72,7 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int) {
 			if fused == dim-dim/2 {
 				tileBytes = n * width
 			}
-			p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: tileBytes, TransposeEdge: 4, HostLimit: 16 << 10, FuseLevels: fused, TaylorReads: reads})
+			p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(inPlace) > 0 && inPlace[0], Elements: n, Width: width, TileBytes: tileBytes, TransposeEdge: 4, HostLimit: 16 << 10, FuseLevels: fused, TaylorReads: reads})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -143,4 +143,11 @@ func checkFileFFTSaved(path string, expected []byte) (string, error) {
 		return "", fmt.Errorf("file FFT saved bytes differ: %s", path)
 	}
 	return fmt.Sprintf("%x", sha256.Sum256(raw)), nil
+}
+
+func TestStreamingDiskReuseFFTCPU(t *testing.T) {
+	for _, dim := range []int{6, 7} {
+		checkFileFFTCPU[uint32](t, 4, dim, true)
+		checkFileFFTCPU[uint64](t, 18, dim, true)
+	}
 }

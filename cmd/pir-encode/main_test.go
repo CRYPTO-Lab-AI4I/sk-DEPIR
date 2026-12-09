@@ -85,3 +85,22 @@ func TestRecipeAdmission(t *testing.T) {
 		t.Fatal("unbounded recipe")
 	}
 }
+
+func TestDiskReuseDryRun(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run", "-disk-mode", "reuse"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var r report
+	if e := json.Unmarshal(out.Bytes(), &r); e != nil {
+		t.Fatal(e)
+	}
+	if r.Plan.Options.DiskMode != "reuse" || r.Plan.WorkspaceBytes != 8*r.Plan.Header.N {
+		t.Fatal("disk selection/ledger", r.Plan)
+	}
+	out.Reset()
+	if e := run([]string{"-config", path, "-dry-run", "-disk-mode", "auto"}, &out, &logs); e == nil {
+		t.Fatal("unknown disk mode")
+	}
+}

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 12:55 | STREAM-029 | Prepared | [Joint optional disk-reuse prototype ready for bounded validation](2026-12-09-1255-codex-stream-029-prepared.md) |
+| 2026-12-09 12:44 | STREAM-029 | Started | [Implement joint disk-reuse prototype](2026-12-09-1244-codex-stream-029-started.md) |
 | 2026-12-08 16:06 | STREAM-028 | Completed | [Disk-reduction options and bounded proofs](2026-12-08-1606-codex-stream-028-completed.md) |
 | 2026-12-08 15:44 | STREAM-028 | Started | [Explore recomputation-free scratch-disk reductions](2026-12-08-1544-codex-stream-028-started.md) |
 | 2026-12-08 15:28 | STREAM-027 | Completed | [Disk/RAM distinction and s16–18 client resources clarified](2026-12-08-1528-codex-stream-027-completed.md) |

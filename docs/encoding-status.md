@@ -132,8 +132,16 @@ end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
 ### Disk reduction without recomputation: projections only
 
+**2026-12-09 implementation update:** the optional `-disk-mode reuse` prototype
+now connects both storage changes for shared CPU/CUDA arithmetic. Genuine small-case
+validation and a matched comparison are being prepared in
+[streaming-disk-reuse](../experiments/streaming-disk-reuse/report.md); no passing
+production integration or full-size measurement yet. Defaults are unchanged.
+Packing remains a design, not an implemented mode.
+
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
-No production encoder or default has changed. Transform scratch and output-tag
+The study measured no production encoder; the optional prototype is pending
+validation and no default has changed. Transform scratch and output-tag
 copies are separate peaks; fixing only the former does not reduce the overall
 maximum. Proposed cumulative routes preserve the same encoding arithmetic:
 
