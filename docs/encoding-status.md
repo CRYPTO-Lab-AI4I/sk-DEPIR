@@ -182,7 +182,7 @@ remain separate from measured RSS/newly allocated data. CPU s14/old standard
 larger requests remain unapproved.
 
 Next [fewer buckets/larger chunks at fixed queue RAM](../experiments/streaming-s14-buckets/report.md):
-4096→1024 buckets,64→256 KiB per queue, same256 MiB queues,4-byte records and
+Submitted **94484** (pending):4096→1024 buckets,64→256 KiB per queue, same256 MiB queues,4-byte records and
 1 GiB work. Header-only host 311.094 MiB/device320 MiB with reserve; actual new
 runtime pending. No library/default changes. Joint byte capacity 20/80/384 GiB at
 s16/17/18 remains modeled; dense18/78/336 GiB remains a design. Full s16–18

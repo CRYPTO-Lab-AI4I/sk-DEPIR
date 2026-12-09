@@ -1,0 +1,22 @@
+{
+  "job_id": "94484",
+  "name": "b10-01",
+  "recorded_utc": "2026-12-09T14:53:35.111317+00:00",
+  "revision": "7e5a6432057aca277fd3ce246c8d302dd36095e0",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s14-buckets/slurm-%j.log",
+    "experiments/streaming-s14-buckets/run.sbatch",
+    "b10-01",
+    "--revision",
+    "7e5a6432057aca277fd3ce246c8d302dd36095e0"
+  ],
+  "results": "experiments/streaming-s14-buckets/runs/b10-01",
+  "log": "experiments/streaming-s14-buckets/slurm-94484.log",
+  "cache": ".cache/liftrs/streaming-s14-buckets/b10-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 10-minute CLI, 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94483 verified and header preflight fits existing caps. Fixed256 MiB total queues/4-byte slots/1 GiB work. CPU/older standard s14 budget increases remain unapproved.",
+  "scope": "One full GPU s14 encoding plus ordinary recovery at b10/256-KiB queues vs prior b12/64-KiB, original code borrowed, prepared input/oracle/profile 94483 copied with hashes. No input generation, preprocessing/reference recomputation, kernel changes or larger encoding.",
+  "scheduler_stderr": ""
+}

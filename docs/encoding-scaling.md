@@ -5588,3 +5588,8 @@ source profile is retained-output/input-preparation, not reference encoding.
 No kernel changes/redundant suite; no CPU longer cutoff or larger-data approval
 inferred. Update primary reference after measured evidence, then consider larger
 database admission or remaining runtime/dense work from measurements.
+
+Fixed-queue-RAM s14 bucket preset submitted as **94484**, source `7e5a6432`,
+unchanged existing validation limits; prepared input/oracle/profile reused.
+[Receipt/results destinations](../experiments/streaming-s14-buckets/report.md).
+No results inspected; CPU/older standard s14 budget increases remain unapproved.

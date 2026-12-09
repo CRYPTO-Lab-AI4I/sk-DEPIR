@@ -1,10 +1,13 @@
 # S14 GPU bucket batching at fixed queue RAM and disk width
 
-STREAM-036. **Prepared; measurement pending.**
+STREAM-036. **Submitted 94484; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [reused header check](preflight.py), [saved preflight](preflight.json),
 [offline regression](test_runner.py), [preceding run](../streaming-disk-s14-gpu/report.md#verified-result-94483).
-Pinned source and receipt/results destinations follow submission.
+Pinned source `7e5a6432057aca277fd3ce246c8d302dd36095e0`.
+[Receipt](submission.json), [results destination](runs/b10-01/),
+[Slurm log destination](slurm-94484.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 Full s14 GPU disk-saving encoding passed 94483 in 278.886 seconds with 93.931 seconds
 in output. This follow-up changes only existing explicit grouping/chunk parameters:
