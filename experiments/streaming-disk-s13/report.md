@@ -1,0 +1,98 @@
+# Complete s13 disk-saving CPU/CUDA validation and batching
+
+STREAM-034. **Prepared; measurement pending.**
+[Runner](run.py), [Slurm wrapper](run.sbatch),
+[header-only preflight](preflight.py), [saved preflight](preflight.json),
+[runner regression](test_runner.py), [shared CLI harness](../streaming-client-cli/run.py),
+[preceding chunk measurement](../streaming-output-chunks/report.md#verified-result-94479).
+Source revision/receipt/results destinations follow submission.
+
+## Retained workload and scope
+
+Reuse genuine s13/t5 (K11926435, N67108864), verified online code, 19380457-byte
+packed input and 109051904-byte packed output. Original preprocessing provenance
+is retained laptop/local-resources data; these measurements are HPC. The input,
+oracle and original fixture profile are copied and hash-checked from
+[94092](../streaming-client-s13/runs/cpu-01/results.json), with result/profile
+hashes pinned in the runner. Its resident-C++ reference shares native arithmetic;
+this is not an independent Go oracle. Small independent scalar/Go checks were
+already passed in earlier gates. No preprocessing/reference encoding is rerun.
+
+Both CPU and optional CUDA execute the same whole streaming mathematics, reuse
+storage and byte temporary records; native field storage is explicit. At s13,
+ceil(26/8)=4 bytes already equals the native slot width, so field-byte conversion
+cannot save disk and is not included. Expected workfile peak is 256 MiB versus the
+standard 1 GiB; output remains tightly packed 13-bit symbols and must match the
+retained canonical SHA. Each fresh run is followed by ordinary-build recovery.
+No fixture restores between encoding stages, no numerical restart/secret permutation.
+
+## Explicit existing-parameter presets
+
+All arithmetic/native tile sizes4 MiB, prefix/full fusion8/7 and256 buckets stay
+fixed. Compare the following existing API options:
+
+| Preset | TagBytes | BucketBytes per queue | Total queues | Full log chunks | Coefficient-consumption tiles/truncates | Principal encoding host plan |
+|---|---|---|---|---|---|---|
+| Conservative |64 KiB |32 KiB |8 MiB |16384 |8192 |26.133 MiB |
+| Batched |4 MiB |128 KiB |32 MiB |4096 |128 |59.695 MiB |
+
+Larger tag batches reduce coefficient reads/tag calls/source truncates; larger
+bucket chunks reduce flush/read/relocation/release calls. Both change together,
+so this compares complete presets, not isolated single-knob attribution. Actual
+moved byte volume depends on arrival order and must be measured. Backend/native
+buffers, queues and tags count in the host ledger;1 MiB managed reserve is extra.
+Root HostBufferLimit is explicitly64 MiB in both cases. Runtime/heap/context/RSS
+are additional; planned payload is not measured peak. GPU owned buffers remain
+unchanged (80 MiB plan including reserve, historically16.257 MiB actual).
+
+Read-only preflight used the retained ordinary binary at 6754908c, checked that
+production library/CLI source is unchanged since that revision, and recorded its
+binary SHA. Header-only CPU/CUDA plans fit64 MiB and predict256 MiB work. It
+initialized no backend/ GPU context, created no output/work and does not certify
+code identities or resource availability. Full source hashes are checked again
+inside the admitted worker, before encoding.
+
+## Existing budget and methodology
+
+Unchanged HPC: 1 H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB process RSS guard /
+8 GiB Go soft cap; 512 MiB aggregate owned-device cap; 2 GiB new retained cache /
+4 GiB scratch; 20-minute controller / 30-minute scheduler. Existing module, snapshot,
+preflight and guarded builds; no GPU/node/RAM/storage increase. Parameters are
+inside admitted host budget, not permission for bigger allocations or full s17/18.
+
+One fresh profiled run per preset/backend, conservative CPU/ GPU then batched
+CPU/ GPU. This is a larger correctness/scaling and preset diagnostic, not a
+statistical speedup baseline. Source verification/setup/CLI/encoding/phase time,
+file extents, logical calls/serialized bytes, owned GPU and sampled process RSS
+are reported separately. Historical standard s13 timings are different jobs;
+comparisons must retain that limitation. Every new encoding matches the saved
+reference and every completed-output recovery must avoid backend initialization.
+Save completed cases, profiles and partial results before later phases.
+
+New data estimate: code about 304 MiB, input about 18.5 MiB, oracle104 MiB, four
+outputs416 MiB, plus at most256 MiB live work and small binaries/metadata: under
+about 1.2 GiB, within the 2 GiB retained-data guard. Consumed workfiles finish empty;
+original caches/profiles stay intact. Historical complete s13 standard calls were
+143 seconds CPU /40 seconds GPU; four current cases are expected within the
+existing1200-second controller with 600-second per-CLI cutoffs and build headroom,
+not a promised ETA. Job-side guards/phase progress persist, no agent monitoring.
+
+No new library/kernel representation changes warrant rerunning the whole small
+suite. The inherited CPU-only preset required an explicit GPU budget override;
+the focused offline regression now checks one GPU, four cores, backend cases and
+both exact presets. After completion inspect receipt/source/oracles/hashes/
+profiles/guards, update primary table, then choose s14 admission, more runtime
+work or dense packing by measured benefit. Full s16–18 streaming remains unrun.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-disk-s13 -p test_runner.py
+python3 -B experiments/streaming-disk-s13/preflight.py
+python3 -B experiments/streaming-disk-s13/run.py --check
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-disk-s13/slurm-%j.log \
+ experiments/streaming-disk-s13/run.sbatch disk-01 --revision <commit>
+```
+
+Offline shared/new runner regressions, budget preflight, read-only header plans,
+shell syntax and `git diff --check` passed. Actual s13 disk-saving encoding is
+pending; no full-size support, physical allocation or laptop/SSD timing implied.

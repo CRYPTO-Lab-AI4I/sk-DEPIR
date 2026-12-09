@@ -1,0 +1,106 @@
+{
+  "job_id": "94479",
+  "revision": "6754908cde6f204c4b36b7d2e99407ed750c423a",
+  "status": "verified",
+  "payload_hashes": 60,
+  "controller_seconds": 124.3802085109055,
+  "rows": [
+    {
+      "backend": "cpu",
+      "queue_choice": "small",
+      "samples": 2,
+      "s": 10,
+      "mean_encoding_seconds": 6.273143193999999,
+      "mean_output_seconds": 4.1731919275,
+      "mean_CLI_seconds": 6.317072141500001,
+      "sampled_process_group_RSS_MiB": [
+        63.24609375,
+        73.3359375
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 0.0,
+      "output_file_calls": [
+        8560,
+        8560
+      ],
+      "logical_read_write_bytes": [
+        169098488,
+        169098488
+      ]
+    },
+    {
+      "backend": "cpu",
+      "queue_choice": "large",
+      "samples": 2,
+      "s": 10,
+      "mean_encoding_seconds": 2.808501745,
+      "mean_output_seconds": 0.6318002105,
+      "mean_CLI_seconds": 2.8483464840000003,
+      "sampled_process_group_RSS_MiB": [
+        73.70703125,
+        46.64453125
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 0.0,
+      "output_file_calls": [
+        1398,
+        1398
+      ],
+      "logical_read_write_bytes": [
+        169000184,
+        169000184
+      ]
+    },
+    {
+      "backend": "cuda",
+      "queue_choice": "small",
+      "samples": 2,
+      "s": 10,
+      "mean_encoding_seconds": 5.3441306495,
+      "mean_output_seconds": 4.111903461000001,
+      "mean_CLI_seconds": 6.7206671275000005,
+      "sampled_process_group_RSS_MiB": [
+        183.3984375,
+        180.37109375
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 12.092872619628906,
+      "output_file_calls": [
+        8560,
+        8560
+      ],
+      "logical_read_write_bytes": [
+        169098488,
+        169098488
+      ]
+    },
+    {
+      "backend": "cuda",
+      "queue_choice": "large",
+      "samples": 2,
+      "s": 10,
+      "mean_encoding_seconds": 1.826835692,
+      "mean_output_seconds": 0.6607762335,
+      "mean_CLI_seconds": 3.230583113,
+      "sampled_process_group_RSS_MiB": [
+        191.54296875,
+        179.89453125
+      ],
+      "observed_work_plus_output_MiB": 3.0,
+      "planned_encoding_host_MiB": 28.237311363220215,
+      "owned_GPU_MiB": 12.092872619628906,
+      "output_file_calls": [
+        1398,
+        1398
+      ],
+      "logical_read_write_bytes": [
+        169000184,
+        169000184
+      ]
+    }
+  ],
+  "limitations": "Two profiled warm HPC NFS trials per setting/backend. Queues grow 1\u21928 MiB but FFT dominates planned peak; sampling is not an exact RSS peak. Successful serialized bytes/calls omit filesystem metadata, snapshots and physical peak. No full-size/laptop/SSD extrapolation."
+}

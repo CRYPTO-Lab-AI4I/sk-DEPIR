@@ -1,0 +1,11 @@
+# STREAM-034 prepared: chunk gains verified; complete s13 disk-saving runs
+
+UTC: 2026-12-09T14:14:09.667976+00:00
+
+94479 receipt/revision/guards and all60 payload hashes verified. Eight complete s10 CPU/CUDA encodings and ordinary recoveries passed. [Measured report and analysis](../experiments/streaming-output-chunks/report.md#verified-result-94479). Chunk batching CPU6.273→2.809 seconds /GPU5.344→1.827 seconds, output calls8560→1398, unchanged3 MiB work/principal28.237 MiB host phase; queues1→8 MiB and RSS sampled, no exact peak claim. Updated README/primary tables/client/scaling plan; original caches/profiles retained.
+
+[New larger complete s13 experiment](../experiments/streaming-disk-s13/report.md) reuses verified94092 input/historical resident-C++ oracle/profile (shared arithmetic, not independent Go), no preprocessing/reference recomputation. Native fields need no byte-width conversion at s13; byte records/reuse. Four fresh runs plus ordinary recovery: conservative/batched tags+bucket chunks, CPU/CUDA. Presets jointly compare existing knobs, not isolated single-knob attribution. Work256 MiB projected vs standard1 GiB; host preflight26.133/59.695 MiB +managed1 MiB fit explicit64 MiB cap; device plan80 MiB.
+
+[Read-only preflight](../experiments/streaming-disk-s13/preflight.json) used retained ordinary binary6754908c, verified no production code diff since it, initialized no backend/GPU/context/work, checked both CPU/CUDA plans. Original input/oracle hashes checked. Focused runner regression catches inherited CPU-only GPU-budget metadata and validates four cases/exact presets. Shared regressions, new runner test, budget check, shell syntax and `git diff --check` passed. Actual s13 disk-saving encoding/runtime pending.
+
+Same one-H200/4-core/16-GiB/512-MiB-device/2-GiB-cache/4-GiB-scratch/20-minute-controller/30-minute-scheduler limits. New retained data estimate under1.2 GiB including maximum live work; expected case times fit existing deadlines with saved partial evidence, not promised ETA. No kernel changes/redundant wide unit suite. Freeze source then submit/register notifier and hand off without polling. Dense/s14/full s16–18 remain separate future decisions.

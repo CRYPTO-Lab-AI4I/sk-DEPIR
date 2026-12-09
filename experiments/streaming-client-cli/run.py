@@ -62,6 +62,7 @@ def verify(fixture,cases):
         packing=schedule.get('record_packing','')
         assert p['Options']['Output'].get('RecordPacking','')==packing
         assert p['Options']['Output']['BucketBytes']==schedule.get('bucket_bytes',4096)
+        assert p['Options']['Output']['TagBytes']==schedule.get('tag_bytes',65536)
         record_width=(3*CONFIG['s']-p['Options']['Output']['BucketBits']+7)//8 if packing=='byte'else 8
         field_packing=schedule.get('field_packing','')
         assert p['Options'].get('FieldPacking','')==field_packing
@@ -146,7 +147,7 @@ def workload(run,source,cache,out,record,env,go):
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
         if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']

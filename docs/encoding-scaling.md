@@ -5535,3 +5535,18 @@ dense coding remain separate, capacity/runtime/approval-dependent decisions.
 Configuration-only chunk comparison submitted as **94479**, source `6754908c`,
 unchanged existing validation budget. [Receipt/results destinations](../experiments/streaming-output-chunks/report.md).
 No results inspected; await completion notice before dependent decisions.
+
+**94479 verified:** 60 payload hashes, eight s10 complete CPU/CUDA encodings and
+ordinary recoveries pass. Larger chunks reduce output calls 8560→1398; mean
+encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds at unchanged 3 MiB work.
+Queues1→8 MiB, same28.237 MiB principal maximum, actual sampled heap/context
+remain separate. [Evidence](../experiments/streaming-output-chunks/report.md#verified-result-94479).
+Proceed to larger complete s13 validation within the existing2 GiB data budget:
+reuse 94092 input/historical resident-C++ oracle/profile, no new reference. Compare
+explicit conservative/batched TagBytes/BucketBytes together, native fields (no
+byte-width saving at s13), byte records/reuse, four total CPU/CUDA fresh runs plus
+ordinary recovery. Preflight host 26.133→59.695 MiB, work 256 MiB; source path/hash
+and64 MiB cap checks before submission. [Plan/resources](../experiments/streaming-disk-s13/report.md).
+No kernel changes/redundant wide suite; dataset scaling and preset costs, not
+single-knob or unprofiled performance attribution. s14 larger resource request
+stays deferred, dense bits conditional on benefit and runtime evidence.

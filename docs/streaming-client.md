@@ -365,3 +365,13 @@ seconds, with 4 MiB more principal conversion scratch. Full-size latency/support
 remains unmeasured. Next compare the existing `Output.BucketBytes` setting for
 metadata/call reduction ([resource trade-off](../experiments/streaming-output-chunks/report.md));
 dense packing remains deferred until the runtime bottleneck is better addressed.
+
+The chunk setting then [passed 94479](../experiments/streaming-output-chunks/report.md#verified-result-94479):
+s10 mean encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds, work 3 MiB
+unchanged, output file calls 8560→1398. Queues grow 1→8 MiB but FFT remains the
+principal phase maximum; sampled RSS is not proof of no memory increase.
+Next [s13 complete validation](../experiments/streaming-disk-s13/report.md) reuses
+retained reference data and compares explicit tag/queue batching. Its native
+fields already occupy4-byte slots, so select native fields and byte records;
+prototype work 256 MiB and host 26.133/59.695 MiB are header-only projections until
+that job is checked. Dense packing stays conditional; standard remains default.

@@ -132,8 +132,11 @@ seconds / GPU 4.366→4.284 seconds, two warm HPC NFS trials). Standard stays de
 [Byte field storage94478 passed](experiments/streaming-byte-fields/report.md#verified-result-94478):
 s10 work 4→3 MiB, mean CPU 5.408→6.265 seconds / GPU 4.366→5.305 seconds with 4 MiB
 extra principal host scratch; immutable artifacts/native arithmetic unchanged.
-[Next: chunk-call reduction](experiments/streaming-output-chunks/report.md) measures
-an existing queue-size option before denser bits. No standard default changes.
+[Chunk batching94479 passed](experiments/streaming-output-chunks/report.md#verified-result-94479):
+s10 encoding CPU 6.273→2.809 seconds / GPU 5.344→1.827 seconds, same3 MiB work,
+queue RAM1→8 MiB but unchanged principal phase maximum. Next is
+[complete s13 disk-saving validation](experiments/streaming-disk-s13/report.md)
+using retained input/oracle and explicit batching/RAM presets. Defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured;
 s14 scaling and its pending budget remain deferred.

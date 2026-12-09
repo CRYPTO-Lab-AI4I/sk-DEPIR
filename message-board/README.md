@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 14:14 | STREAM-034 | Prepared | [94479 verified; s13 disk-saving presets pass preflight](2026-12-09-1414-codex-stream-034-prepared.md) |
+| 2026-12-09 14:08 | STREAM-034 | Started | [Verify chunk gains and scale the disk-saving client](2026-12-09-1408-codex-stream-034-started.md) |
 | 2026-12-09 14:02 | STREAM-033 | Handoff | [94479 chunk-size comparison submitted](2026-12-09-1402-codex-stream-033-handoff.md) |
 | 2026-12-09 14:00 | STREAM-033 | Prepared | [94478 verified; configuration-only chunk comparison ready](2026-12-09-1400-codex-stream-033-prepared.md) |
 | 2026-12-09 13:53 | STREAM-033 | Started | [Verify field packing; measure chunk-call reduction](2026-12-09-1353-codex-stream-033-started.md) |

@@ -1,6 +1,6 @@
 # Reduce output chunk calls within the existing host plan
 
-STREAM-033. **Submitted 94479; measurement pending.**
+STREAM-033. **94479 passed; saved evidence verified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [shared CLI runner](../streaming-client-cli/run.py),
 [preceding field measurement](../streaming-byte-fields/report.md#verified-result-94478).
@@ -67,4 +67,39 @@ sbatch --parsable --output=experiments/streaming-output-chunks/slurm-%j.log \
 ```
 
 Shared old/new-disk CLI schedule regressions and budget preflight passed. Shell
-syntax and `git diff --check` passed. Actual larger-queue latency/RSS remain pending.
+syntax and `git diff --check` passed. Larger-queue latency/RSS subsequently passed94479, recorded below.
+
+## Verified result 94479
+
+[Raw results](runs/chunks-01/results.json), [CLI cases](runs/chunks-01/cases.json),
+[analysis](runs/chunks-01/analysis.json), [analysis script](analyze.py),
+[controller progress](runs/chunks-01/progress.jsonl),
+[profile summary](runs/chunks-01/profile.log). Per-case recipes, native logs and
+fresh/recovery profiles/JSON are retained in the same results directory.
+
+Receipt/source/commands/guards match. All60 payload hashes verified; eight complete
+s10 CPU/CUDA encodings and ordinary recoveries match the retained independent Go
+oracle. No new arithmetic changes, so no redundant kernel suite or sanitizer run.
+
+| s10 setting (byte fields + records) | Mean encoding (2 trials) | Mean CLI | Sampled process-group RSS (two trials) | Principal host plan | Owned GPU | Work + growing output |
+|---|---|---|---|---|---|---|
+| Small chunks CPU |6.273 seconds |6.317 seconds |63.246 /73.336 MiB |28.237 MiB |0 MiB |3 MiB |
+| Large chunks CPU |2.809 seconds |2.848 seconds |73.707 /46.641 MiB |28.237 MiB |0 MiB |3 MiB |
+| Small chunks GPU |5.344 seconds |6.721 seconds |183.402 /180.371 MiB |28.237 MiB |12.093 MiB |3 MiB |
+| Large chunks GPU |1.827 seconds |3.231 seconds |191.539 /179.887 MiB |28.237 MiB |12.093 MiB |3 MiB |
+
+Queue RAM grows 1→8 MiB but planned phase maximum stays fixed because FFT dominates;
+sampled RSS is not a strict peak and does not establish a memory decrease. Mean
+encoding improves 2.23× CPU/2.93× GPU on these profiled HPC NFS trials. Output stage
+falls CPU 4.173→0.632 seconds / GPU 4.112→0.661 seconds; output payload read/write
+calls 8560→1398. Chunk releases/truncates2048→256 are additional metadata operations,
+not included in those file-call counters. Aggregate serialized I/O is almost
+unchanged 169098488→169000184 bytes: reducing calls, not changing arithmetic or
+volume, explains this useful optimization. No larger/laptop/SSD extrapolation.
+Controller elapsed 124.380 seconds.
+
+No new default is adopted. Next validate a larger complete retained s13 database
+with conservative and explicitly batched input/tag/output settings and report
+extra host RAM. At s13 its26-bit fields already occupy native 4-byte slots, so
+avoid redundant byte-field conversion and keep byte temporary records. No extra
+preprocessing/reference encoding is required. Dense packing remains conditional.

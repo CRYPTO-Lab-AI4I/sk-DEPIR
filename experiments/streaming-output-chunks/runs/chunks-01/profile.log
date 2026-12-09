@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: a3e49a4711ef823edae718a1b8193328960d4ada
+Type: cpu
+Time: 2026-12-09 15:03:40 CET
+Duration: 6.66s, Total samples = 1.33s (19.96%)
+Showing nodes accounting for 1.33s, 100% of 1.33s total
+Showing top 25 nodes out of 129
+      flat  flat%   sum%        cum   cum%
+     0.39s 29.32% 29.32%      0.39s 29.32%  runtime.cgocall
+     0.30s 22.56% 51.88%      0.30s 22.56%  [pir-encode]
+     0.15s 11.28% 63.16%      0.15s 11.28%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.14s 10.53% 73.68%      0.14s 10.53%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.09s  6.77% 80.45%      0.09s  6.77%  internal/runtime/syscall/linux.Syscall6
+     0.05s  3.76% 84.21%      0.05s  3.76%  crypto/internal/fips140/sha256.blockSHANI
+     0.05s  3.76% 87.97%      0.05s  3.76%  runtime.memclrNoHeapPointers
+     0.02s  1.50% 89.47%      0.13s  9.77%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint32]).readAt
+     0.02s  1.50% 90.98%      0.05s  3.76%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint32]
+     0.02s  1.50% 92.48%      0.13s  9.77%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5
+     0.01s  0.75% 93.23%      0.01s  0.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*packedFileSink).value
+     0.01s  0.75% 93.98%      0.14s 10.53%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32]
+     0.01s  0.75% 94.74%      0.03s  2.26%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func4
+     0.01s  0.75% 95.49%      0.01s  0.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.filePrefixProduct[go.shape.uint32].func2
+     0.01s  0.75% 96.24%      0.01s  0.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.readScalingCodeValues
+     0.01s  0.75% 96.99%      0.01s  0.75%  runtime.(*mheap).freeSpanLocked
+     0.01s  0.75% 97.74%      0.01s  0.75%  runtime.futex
+     0.01s  0.75% 98.50%      0.01s  0.75%  runtime.procyieldAsm
+     0.01s  0.75% 99.25%      0.01s  0.75%  runtime.scanframeworker
+     0.01s  0.75%   100%      0.01s  0.75%  runtime.typePointers.next
+         0     0%   100%      0.05s  3.76%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%      0.05s  3.76%  crypto/internal/fips140/sha256.block
+         0     0%   100%      0.04s  3.01%  crypto/sha256.Sum256
+         0     0%   100%      0.01s  0.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).Tags32
+         0     0%   100%      0.01s  0.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).tags

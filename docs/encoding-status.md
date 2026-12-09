@@ -48,6 +48,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
+|13 reuse/byte records |Pending; work256 MiB projected; principal host26.133/59.695 MiB; runtime/RSS unknown |Pending; same work/host; GPU plan80 MiB including reserve; runtime/RSS unknown |[Prepared with header-only preflight](../experiments/streaming-disk-s13/report.md) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
@@ -144,6 +145,7 @@ sampled process-group memory, not principal buffers or an exact process peak.
 | Reuse/native records | 5.385 seconds | 54.422–55.520 MiB | 4.366 seconds | 174.711–179.715 MiB | 12.093 MiB | 8 MiB measured, including growing output | 94477 |
 | Reuse/byte records | 5.473 seconds | 53.875–54.953 MiB | 4.284 seconds | 177.977–178.145 MiB | 12.093 MiB | 4 MiB measured, including growing output | 94477 |
 | Reuse/byte records + fields | 6.265 seconds | 55.227–69.309 MiB | 5.305 seconds | 182.500–189.727 MiB | 12.093 MiB | 3 MiB measured, including growing output | 94478 |
+| Reuse/byte records + fields, larger chunks | 2.809 seconds | 46.641–73.707 MiB | 1.827 seconds | 179.887–191.539 MiB | 12.093 MiB | 3 MiB measured, including growing output | 94479 |
 
 Byte record results [passed 94477](../experiments/streaming-byte-records/report.md#verified-result-94477),
 including all 104 payload hashes and ordinary recovery. Its native/byte runtimes
@@ -156,10 +158,19 @@ host plan grew 24.237→28.237 MiB (one conversion tile), beyond which runtime,
 heap and context remain additional. Standard remains default. Evidence from
 separate jobs must not be treated as an isolated speedup comparison.
 
-Next [compare existing chunk settings](../experiments/streaming-output-chunks/report.md)
-before denser bits (submitted **94479**, pending): s10 queues 1→8 MiB, full output chunks 2048→256, same projected
-3 MiB work and same admitted principal phase maximum; RSS must still be measured.
-Joint byte capacity 20/80/384 GiB at s16/17/18 is modeled, not a full-size run.
+Larger chunks [passed 94479](../experiments/streaming-output-chunks/report.md#verified-result-94479):
+all 60 hashes and eight complete encodings/recoveries passed. Output file calls
+8560→1398; queues 1→8 MiB but principal host plan stays28.237 MiB because FFT
+still dominates. Matched small-chunk means were6.273 seconds CPU/5.344 seconds
+GPU; larger chunks yielded2.23×/2.93× encoding improvement on profiled HPC NFS.
+Sampled RSS does not establish a strict peak or memory decrease.
+
+Next [larger complete s13 disk-saving validation](../experiments/streaming-disk-s13/report.md)
+reuses existing code/input/oracle and compares explicit batching presets. Preflight
+predicts 256 MiB work vs standard 1 GiB, principal host 26.133/59.695 MiB, no backend
+initialization; actual runs pending. Native fields at s13 already have minimal
+byte width, so no redundant field conversion is selected. Standard defaults stay.
+Joint byte capacity 20/80/384 GiB at s16/17/18 remains modeled, not a full-size run.
 Dense18/78/336 GiB remains a design. Full s16–18 streaming remains unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
