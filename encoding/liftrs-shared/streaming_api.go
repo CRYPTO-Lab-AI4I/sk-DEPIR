@@ -36,6 +36,7 @@ type StreamingOutputOptions struct {
 // not hard RSS limits. Allow runtime, allocator, heap, OS cache and GPU context
 // headroom beyond principal buffers. No fallback or automatic slower mode.
 type StreamingClientOptions struct {
+	FieldPacking                                                          string `json:",omitempty"` // Optional byte temporary fields; native arithmetic/artifacts stay unchanged.
 	DiskMode                                                              string `json:",omitempty"` // Empty/standard keeps current path; reuse requires bucket output.
 	Backend                                                               string
 	Workers                                                               int
@@ -83,10 +84,14 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 	if err != nil {
 		return out, err
 	}
-	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
-		return fileFFTOptions{InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, HostLimit: o.HostBufferLimit}
+	fieldBits := 0
+	if o.FieldPacking == "byte" {
+		fieldBits = 2 * h.Spec.FieldDegree
 	}
-	p, err := newFileClientPlan(h, fileClientOptions{DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
+	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
+		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, HostLimit: o.HostBufferLimit}
+	}
+	p, err := newFileClientPlan(h, fileClientOptions{FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {
 		return out, err
 	}

@@ -1,0 +1,11 @@
+# STREAM-032 prepared: verified byte records and optional byte fields
+
+UTC: 2026-12-09T13:44:59.508547+00:00
+
+94477 receipt/source/command guards and all 104 retained payload hashes verified. Eight complete s10 encodings/recoveries, eight genuine small CPU/CUDA samples and codec/padding/prefix/coverage/capacity/legacy/ordinary/CLI/managed checks passed. [Measured report and analysis](../experiments/streaming-byte-records/report.md#verified-result-94477). Work 8→4 MiB, mean CPU5.385→5.473 seconds / GPU4.366→4.284 seconds; no demonstrated runtime gain. README/primary tables/client/scaling docs updated; original caches/profiles retained.
+
+Implemented new optional field byte view shared by prefix/full FFT, transpose, pointwise and consuming output. Physical base offsets/extents are distinct from logical native-byte offsets; physical alias/sibling checks and successful serialized I/O counters updated. Strict range/padding/alignment and complete tile encode-before-write checks. CPU/CUDA arithmetic, immutable source format and tight final output unchanged. Public FieldPacking/CLI `-field-packing byte` require reuse, default/native unchanged; zero fields omitted from JSON for source-binding compatibility. One extra conversion tile and packed product scratch admitted, no domain-size array.
+
+[Prepared experiment](../experiments/streaming-byte-fields/report.md) compares byte records plus native/byte field slots on retained independent-oracle s10 inputs, adds pure views, physical region guards, scalar 32/64-bit FFT/prefix/product and unaligned native spectrum, wide s18-field CPU/CUDA square/rectangle transforms, genuine small complete encodings, public/managed/ordinary recovery and CLI checks. Byte fields project joint 20/80/384 GiB at s16/17/18, not measured large support; s10 4→3 MiB plus about4 MiB extra principal host scratch. Runtime/heap cost pending.
+
+Shared runner offline regressions and budget preflight passed; formatting, wrapper syntax and `git diff --check` passed. Actual new field-view execution awaits admitted job; no false pass claim. Existing one-H200/4-core/16-GiB/512-MiB-device/2-GiB-cache/4-GiB-scratch/20-minute-controller/30-minute-scheduler limits unchanged. Freeze source, submit, register local notifier and hand off without polling. Dense packing remains later, conditional on benefit.

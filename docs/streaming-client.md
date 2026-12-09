@@ -318,7 +318,7 @@ is automatically selected. Packing and remote download/upload remain separate wo
 ### Optional temporary-record packing
 
 `-disk-mode reuse -record-packing byte` (library `Output.RecordPacking="byte"`)
-is a pending-validation prototype. Empty/native remains the record default.
+passed small-case validation94477. Empty/native remains the record default.
 It omits common bucket coordinate prefixes and unused high bits on disk only;
 full native tags are hashed before packing and reconstructed for verification.
 `BucketBytes` keeps its native queue/record count, so RAM and chunk counts stay
@@ -333,3 +333,27 @@ shrink the native 8-byte transform-file peak at s17/18. Native-width arithmetic
 will remain separate from any future byte field-storage codec. See the
 [byte-record experiment](../experiments/streaming-byte-records/report.md) for precise
 I/O/RAM/provenance limits. No packing mode is automatically selected.
+
+### Optional temporary-field packing
+
+`-disk-mode reuse -record-packing byte -field-packing byte` selects a new,
+pending-validation field-storage prototype (library `FieldPacking="byte"`).
+The shared private-file view exposes native bytes to unchanged CPU/CUDA arithmetic
+and stores ceil(2s/8)-byte slots, checking range, padding, alignment and physical
+region overlap. Immutable preprocessing and the final packed codeword stay unchanged.
+Native/empty is the default. Byte fields require reuse; combine byte records to
+remove the output-log peak too. All choices remain explicit and bound to recovery.
+
+The adapter reserves an extra native tile for conversion; CPU pack/unpack and
+per-I/O allocations may cost runtime. Source read formats, native host queues and
+device transfers do not shrink. Successful byte counters describe serialized
+payload; call counts exclude filesystem metadata. At s10, the projection is 4→3 MiB
+working payload with about 4 MiB extra principal host scratch for a 4 MiB tile.
+At s17/18, joint byte field/record work projects80/384 GiB, still unmeasured.
+[Validation plan and scope](../experiments/streaming-byte-fields/report.md).
+
+[94477](../experiments/streaming-byte-records/report.md#verified-result-94477) already
+validated byte records/native fields at 4 MiB s10 work versus 8 MiB native records,
+with roughly unchanged 5.4-second CPU /4.3-second GPU encoding on profiled HPC NFS.
+Dense packing, metadata-call optimization and larger runs remain subsequent,
+measurement-driven decisions; no faster or cost-free field mode is claimed.

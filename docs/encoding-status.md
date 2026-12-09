@@ -138,20 +138,26 @@ CPU/CUDA encoding/recovery in 94467 and the larger **94476** comparison.
 The following s10 values are means of two profiled warm HPC NFS trials; RSS is
 sampled process-group memory, not principal buffers or an exact process peak.
 
-| s10 mode | CPU encoding time | CPU sampled RSS | GPU encoding time | GPU sampled RSS | Owned GPU memory | Working payload |
-|---|---|---|---|---|---|---|
-| Standard | 1.437 seconds | 52.434–53.738 MiB | 0.500 seconds | 109.277–154.918 MiB | 12.093 MiB | 16 MiB planned/retained |
-| Reuse | 5.301 seconds | 55.719–56.430 MiB | 4.708 seconds | 178.359–178.891 MiB | 12.093 MiB | 8 MiB measured, including growing output |
+| s10 mode | CPU encoding time | CPU sampled RSS | GPU encoding time | GPU sampled RSS | Owned GPU memory | Working payload | Evidence |
+|---|---|---|---|---|---|---|---|
+| Standard | 1.437 seconds | 52.434–53.738 MiB | 0.500 seconds | 109.277–154.918 MiB | 12.093 MiB | 16 MiB planned/retained | 94476 |
+| Reuse/native records | 5.385 seconds | 54.422–55.520 MiB | 4.366 seconds | 174.711–179.715 MiB | 12.093 MiB | 8 MiB measured, including growing output | 94477 |
+| Reuse/byte records | 5.473 seconds | 53.875–54.953 MiB | 4.284 seconds | 177.977–178.145 MiB | 12.093 MiB | 4 MiB measured, including growing output | 94477 |
+| Reuse/byte records + fields | Pending | Unknown | Pending | Unknown | Same native tile plan, unmeasured | 3 MiB projected | [Prototype](../experiments/streaming-byte-fields/report.md) |
 
-Output ordering dominates the reuse penalty; larger 1M/2M-value field transforms
-and all 124 payload hashes passed. No full-size/laptop/SSD penalty is established.
-Standard remains the default. Next isolate optional byte suffix records at equal
-chunk counts ([prototype/validation plan](../experiments/streaming-byte-records/report.md)).
-Native field files remain unchanged: suffix packing alone projects 20/128/512 GiB
-working payload at s16/17/18; reaching 20/80/384 GiB also needs byte field storage.
-Byte-record validation was submitted as **94477**; field packing is not yet
-implemented. Both full-size packing projections remain unvalidated. Full s16–18
-streaming stays unrun.
+Byte record results [passed94477](../experiments/streaming-byte-records/report.md#verified-result-94477):
+all 104 payload hashes, genuine encodings, boundary/padding/prefix/coverage checks
+and ordinary recovery passed. Native and byte record runtime was similar across
+two trials; no demonstrated speedup. Standard remains default. Historical94476
+native reuse timings remain saved in its report; rows above use matched94477
+native/byte controls. No full-size/laptop/SSD penalty is established.
+
+Next isolate optional byte fields at unchanged native arithmetic, byte records
+and chunk counts. One extra native conversion tile is admitted; source formats
+stay native. Combined fields/records project 20/80/384 GiB at s16/17/18; record-only
+packing projects20/128/512 GiB. Byte records are small-case validated, new byte
+field integration/runtime is pending; both full-size projections remain unvalidated.
+Full s16–18 streaming stays unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine
@@ -245,7 +251,7 @@ All full streaming-mode table cells remain **unrun**; no new s18 ETA.
 
 [Complete-block Taylor fusion90705](../experiments/streaming-taylor-blocks/report.md#verified-result90705)
 **passed**, pinned1c95aef:1003 source inputs/profile/360 MiB file SHA checks pass,
-no guard events. HPC8 native workers/16 allocated cores,16 GiB requested RAM,
+no guard events. HPC8 native workers/16 allocated cores, 16 GiB requested RAM,
 zero GPUs. Four local s18 levels,64 MiB values +64 MiB serialization:
 per-level0.646–0.706 s →fused0.141–0.213 s (paired3.04–5.01× component improvement).
 Sampled worker RSS158.867 MiB, controller37.727 s. s16 equivalent:
@@ -258,7 +264,7 @@ unrun; no resident default or new full ETA.
 
 [Bounded file transpose90706](../experiments/streaming-file-transpose/report.md#verified-result90706)
 **passed**, pinnedf97bff2:1010 build inputs/profile/480 MiB file SHA checks pass,
-no guard events. HPC4 allocated CPU cores,16 GiB requested RAM,zero GPUs. At8-byte
+no guard events. HPC4 allocated CPU cores, 16 GiB requested RAM,zero GPUs. At8-byte
 width on2048×4096 slots, complete time3.905–3.973→0.164–0.166 s, with workspace
 1→64 MiB; logical calls65536→8192, same64 MiB read +64 MiB write. Sampled worker
 RSS151.555 MiB, controller41.684 s.4-byte equivalent0.938–1.496→0.118–0.122 s,
@@ -871,7 +877,7 @@ four-H200 hybrid versus sixteen-H200 distributed preprocessing.
 streaming the final spectrum projects final s18 host arrays **889.446 → 377.447 GiB**
 with a 1 MiB tile. This is a final-stage projection, **not peak RSS or demonstrated
 s18 feasibility**: discovery (~770.893 GiB) and device product arrays (1536 GiB)
-are unchanged, and other intermediates/cache/headroom remain. **Bounded validation76704 passed** on HPCgnode04 (4H200,4 CPU cores,8 GiB host
+are unchanged, and other intermediates/cache/headroom remain. **Bounded validation76704 passed** on HPCgnode04 (4H200, 4 CPU cores,8 GiB host
 request;3 min59 s whole job). Independent scalar s8/s17 cases and CUDA memcheck
 pass;561 source/43 evidence/74cache files reconcile. For a32 MiB spectrum with
 1 MiB tiles, resident transform/download/hash-write takes222–242 ms; stream takes
@@ -882,7 +888,7 @@ saving is established. [Results and boundaries](../experiments/preprocessing-mem
 The [explicit export integration](../experiments/preprocessing-export/report.md)
 is implemented with shared P/G verification, atomic publication and command-owned
 support/recovery release; **bounded complete export validation76710 passed** on HPCgnode04
-(4H200,4CPU,8 GiB host request;5 min28 s whole job). Independent/resident canonical
+(4H200, 4CPU,8 GiB host request;5 min28 s whole job). Independent/resident canonical
 and G bytes, atomic publication, restart/corruption/failure checks and four-GPU
 API/CLI memcheck pass;568source/74evidence/169cache identities reconcile. With that release, final s18
 export-stage arrays project **256.001 GiB** with1 MiB tile, versus377.447 GiB
@@ -935,7 +941,7 @@ retention brings the payload envelope to1478.170 GiB before storage headroom.
 No GPU count reduces canonical data size. No full-size runtime forecast follows
 from the small-component ratios; root construction dominated fulls17.
 Distributed prototyping is selected. The [shared root boundary](../experiments/preprocessing-root-boundary/report.md)
-**passed bounded backend/recovery validation77126** (HPCgnode13,4H200,4CPU,
+**passed bounded backend/recovery validation77126** (HPCgnode13,4H200, 4CPU,
 8GiB host request,4min9s). Native/GPU canonical/root/recovery/race and CUDA memcheck
 pass. This establishes correctness, not a measured memory saving.
 A [two-node host-memory exchange](../experiments/preprocessing-transport/report.md)
@@ -953,7 +959,7 @@ saving is established; existing CPU/GPU resident results remain unchanged.
 ### Current root-worker result: matched subset validation77213
 
 The [matched bitmap/search comparison](../experiments/root-subset-validation/report.md#completed-matched-comparison-scaling-112)
-**passed job77213** on HPCgnode02 (4H200,4CPU,8GiB requested host RAM;8min11s
+**passed job77213** on HPCgnode02 (4H200, 4CPU,8GiB requested host RAM;8min11s
 whole job). Complete CPU coefficients, scalar-root witnesses, output hashes,
 exhaustive/admission/wide-index/race tests and both small CUDA memchecks pass.
 601source/51evidence/164cache identities reconcile, with the single explicit
@@ -2412,6 +2418,6 @@ awaits storage/deadline agreement; no s14 job submitted. Full s16–18 streaming
 
 s14 CPU/GPU streaming scripts are frozen and tested at **bca26aa0**,1145 source
 inputs and both retained laptop code/oracle seals verified. [Reviewable budget](../experiments/streaming-client-s14/report.md#proposed-admitted-resources-cpu-first-gpu-after-evidence-review)
-requests8 GiB new retention,20-minute CLI/30-minute controller/40-minute Slurm
+requests8 GiB new retention,20-minute CLI/ 30-minute controller/40-minute Slurm
 per job;4cores16 GiB/12 GiB RSS/4 GiB scratch and optional1H200/512 MiB unchanged.
 **No s14 job submitted; resource agreement pending.** Full s16–18 streaming unrun.

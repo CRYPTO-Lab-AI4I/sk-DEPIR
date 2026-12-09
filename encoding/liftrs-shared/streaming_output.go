@@ -15,6 +15,7 @@ import (
 // per-partition write buffer, ChunkBytes bounds packed sink writes. HostLimit
 // admits this stage's payload only; backend/runtime/queues/OS cache are extra.
 type fileOutputOptions struct {
+	FieldBits                                    int    `json:",omitempty"` // Optional byte field view for private coefficients, never the source artifact.
 	RecordPacking                                string `json:",omitempty"` // Empty/native or explicit byte suffixes; consuming output only.
 	Consume                                      bool   `json:",omitempty"` // Private source/log shrink as output is produced.
 	Mode                                         string
@@ -45,6 +46,9 @@ func newFileOutputPlan(h ScalingCodeHeader, o fileOutputOptions) (fileOutputPlan
 	}
 	if !o.Consume && o.RecordPacking != "" && o.RecordPacking != "native" {
 		return p, fmt.Errorf("byte records require consuming output")
+	}
+	if o.FieldBits != 0 && (!o.Consume || o.FieldBits != 2*h.Spec.FieldDegree) {
+		return p, fmt.Errorf("field output storage requires matching consuming view")
 	}
 	// Shape bounds N to2^40; these byte products fit64-bit arithmetic.
 	tile := min(o.TagBytes, 8*h.N)
@@ -103,10 +107,10 @@ type fileOutputStats = StreamingOutputStats
 
 type canonicalTagApply[Word transposeWord] func([]Word, []uint64, uint64) (uint32, error)
 
-func outputRead(file *os.File, raw []byte, offset uint64, stats *fileOutputStats) error {
+func outputRead(file io.ReaderAt, raw []byte, offset uint64, stats *fileOutputStats) error {
 	n, err := file.ReadAt(raw, int64(offset))
 	stats.ReadCalls++
-	stats.ReadBytes += uint64(n)
+	stats.ReadBytes += storedTransferBytes(file, n)
 	if n != len(raw) || (err != nil && err != io.EOF) {
 		if err == nil {
 			err = io.ErrUnexpectedEOF
@@ -285,7 +289,7 @@ func fileCanonicalPacked[Word transposeWord](p fileOutputPlan, coefficients, scr
 	if e != nil {
 		return stats, e
 	}
-	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(n*width) {
+	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(n*fileFFTOptions{Width: width, FieldBits: p.Options.FieldBits}.storedWidth()) {
 		return stats, fmt.Errorf("canonical private files/extent/alias")
 	}
 	if file, ok := sink.(*os.File); ok {

@@ -3,6 +3,7 @@
 package liftrs
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
@@ -17,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	FieldPacking    bool
 	InPlace         bool
 	ReadMode        string
 	TileWords, Edge uint64
@@ -40,7 +42,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		readMode = tuning[0].ReadMode
 		tileWords, edge, fused = tuning[0].TileWords, tuning[0].Edge, tuning[0].Fused
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
+	fieldBits := 0
+	if len(tuning) > 0 && tuning[0].FieldPacking {
+		fieldBits = 2 * s
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +121,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &tileCalls)
 		}
 		firstPath, secondPath := filepath.Join(directory, name+"-work.bin"), filepath.Join(directory, name+"-scratch.bin")
-		if err = os.WriteFile(firstPath, inputBytes, 0600); err != nil {
+		if err = writeFieldFFTFixture(firstPath, inputBytes, fieldBits); err != nil {
 			t.Fatal(err)
 		}
 		first, e := os.OpenFile(firstPath, os.O_RDWR, 0600)
@@ -154,7 +160,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			if inverse {
 				check = inputBytes
 			}
-			hash, e := checkFileFFTSaved(firstPath, check)
+			decoded, e := readFieldFFTFixture(firstPath, n*width, fieldBits)
+			if e == nil && !bytes.Equal(decoded, check) {
+				e = fmt.Errorf("field view transform oracle")
+			}
+			hash := fmt.Sprintf("%x", sha256.Sum256(decoded))
 			if e != nil {
 				first.Close()
 				second.Close()
@@ -178,7 +188,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {
@@ -237,9 +247,9 @@ func TestStreamingTaylorReadsComparison(t *testing.T) {
 		}
 		for _, s := range []int{16, 18} {
 			if s == 16 {
-				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, fileFFTIntegrationConfig{false, reads, 8192, 64, 3}))
+				cases = append(cases, measureFileFFTIntegration[uint32](t, s, 20, directory, fileFFTIntegrationConfig{ReadMode: reads, TileWords: 8192, Edge: 64, Fused: 3}))
 			} else {
-				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, fileFFTIntegrationConfig{false, reads, 8192, 64, 3}))
+				cases = append(cases, measureFileFFTIntegration[uint64](t, s, 20, directory, fileFFTIntegrationConfig{ReadMode: reads, TileWords: 8192, Edge: 64, Fused: 3}))
 			}
 			data, err := json.MarshalIndent(cases, "", "  ")
 			if err != nil {
@@ -260,7 +270,7 @@ func TestStreamingTileScheduleComparison(t *testing.T) {
 		t.Skip("explicit bounded tile/fusion comparison")
 	}
 	var cases []map[string]any
-	for _, config := range []fileFFTIntegrationConfig{{false, "packed", 8192, 64, 3}, {false, "packed", 65536, 128, 6}, {false, "packed", 262144, 256, 8}} {
+	for _, config := range []fileFFTIntegrationConfig{{ReadMode: "packed", TileWords: 8192, Edge: 64, Fused: 3}, {ReadMode: "packed", TileWords: 65536, Edge: 128, Fused: 6}, {ReadMode: "packed", TileWords: 262144, Edge: 256, Fused: 8}} {
 		directory := filepath.Join(cache, fmt.Sprintf("tile%d-fused%d", config.TileWords, config.Fused))
 		if err := os.Mkdir(directory, 0700); err != nil {
 			t.Fatal(err)

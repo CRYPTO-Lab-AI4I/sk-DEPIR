@@ -16,7 +16,7 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 	if err != nil || checked != p || region.bytes != p.Bytes {
 		return stats, fmt.Errorf("in-place transpose plan/region")
 	}
-	if _, err = newFileRegion(region.file, region.offset, region.bytes); err != nil {
+	if err = validateFileRegion(region); err != nil {
 		return stats, err
 	}
 	c := min(p.Rows, p.Columns)
@@ -27,7 +27,7 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 	read := func(raw []byte, offset uint64) error {
 		n, e := region.ReadAt(raw, int64(offset))
 		stats.ReadCalls++
-		stats.ReadBytes += uint64(n)
+		stats.ReadBytes += storedTransferBytes(region, n)
 		if n != len(raw) || (e != nil && e != io.EOF) {
 			if e == nil {
 				e = io.ErrUnexpectedEOF
@@ -39,7 +39,7 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 	write := func(raw []byte, offset uint64) error {
 		n, e := region.WriteAt(raw, int64(offset))
 		stats.WriteCalls++
-		stats.WriteBytes += uint64(n)
+		stats.WriteBytes += storedTransferBytes(region, n)
 		if n != len(raw) && e == nil {
 			e = io.ErrShortWrite
 		}

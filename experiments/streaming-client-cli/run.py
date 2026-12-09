@@ -62,7 +62,10 @@ def verify(fixture,cases):
         packing=schedule.get('record_packing','')
         assert p['Options']['Output'].get('RecordPacking','')==packing
         record_width=(3*CONFIG['s']-p['Options']['Output']['BucketBits']+7)//8 if packing=='byte'else 8
-        work=(max(p['Header']['ExtensionBytes'],record_width)if disk_mode=='reuse'else 16)*CONFIG['n']
+        field_packing=schedule.get('field_packing','')
+        assert p['Options'].get('FieldPacking','')==field_packing
+        field_width=(2*CONFIG['s']+7)//8 if field_packing=='byte'else p['Header']['ExtensionBytes']
+        work=(max(field_width,record_width)if disk_mode=='reuse'else 16)*CONFIG['n']
         assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==work
         if disk_mode=='reuse':
             output=a['Encoding']['Output']
@@ -144,6 +147,7 @@ def workload(run,source,cache,out,record,env,go):
     for schedule,backend,label in case_schedule():
         options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
+        if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
         if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']
         recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')

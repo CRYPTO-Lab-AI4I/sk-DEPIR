@@ -176,7 +176,7 @@ func TestStreamingDiskReuseLegacyJSON(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, name := range []string{"DiskMode", "InPlace", "Consume", "RecordPacking"} {
+	for _, name := range []string{"DiskMode", "InPlace", "Consume", "RecordPacking", "FieldPacking", "FieldBits"} {
 		if bytes.Contains(raw, []byte(`"`+name+`"`)) {
 			t.Fatal("default binding gained field", name)
 		}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "memory_mode": "disk-stream",
+  "files": {
+    "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-byte-records/records-01/data/online.bin",
+    "CodeSHA256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+    "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-byte-records/records-01/data/message-packed.bin",
+    "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-byte-records/records-01/data/native-a-cuda-session",
+    "Revision": "85ef650aec8f6ed3b2f8b152dcb8cded0d629e17",
+    "CodeLimits": {
+      "MaxElements": 1048576,
+      "MaxPayloadBytes": 8388608
+    }
+  },
+  "options": {
+    "Backend": "cuda",
+    "Workers": 4,
+    "Prefix": {
+      "TileBytes": 4194304,
+      "TransposeEdge": 1024,
+      "FuseLevels": 10,
+      "TaylorReads": "packed"
+    },
+    "Full": {
+      "TileBytes": 4194304,
+      "TransposeEdge": 1024,
+      "FuseLevels": 10,
+      "TaylorReads": "packed"
+    },
+    "Output": {
+      "Mode": "bucket",
+      "BucketBits": 8,
+      "TagBytes": 65536,
+      "BucketBytes": 4096,
+      "ChunkBytes": 65536,
+      "RecordPacking": "native"
+    },
+    "HostBufferLimit": 33554432,
+    "BackendHostReserve": 8388608,
+    "DeviceMemoryLimit": 536870912,
+    "DeviceReserve": 67108864,
+    "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-byte-records/records-01/libliftrs-cuda.so",
+    "CUDADevice": 0,
+    "DiskMode": "reuse"
+  }
+}

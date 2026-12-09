@@ -1471,7 +1471,7 @@ H2D/D2H transfers and launches. Runtime cost is unknown, never treated as free.
 [Component experiment](../experiments/gpu-host-backed/report.md) checks Go/resident
 agreement, inverse, batch tails, admission and exact allocation through2^22 values;
 full s16 metadata only. First job budgets: oneH20016CPU,16 GiB host request,
-12 GiB RSS,512 MiB device cap,20-minute controller/30-minute Slurm deadline.
+12 GiB RSS,512 MiB device cap,20-minute controller/ 30-minute Slurm deadline.
 These are lower than previous admitted limits. Existing resident paths remain
 default; any slower backed encoding later needs explicit CLI selection and
 memory/time admission. Gate2 remains incomplete until online integration and
@@ -4443,7 +4443,7 @@ continue CPU/CUDA tile integration and reduced-transfer scheduling.
 
 The bounded CPU component comparison **90560 is submitted**, pinned e7d2781,
 [receipt](../experiments/streaming-batch-cpu/submission-batch-01.json).
-Existing16-core/16-GiB/zero-GPU/30-minute validation ceiling; no resource increase.
+Existing16-core/16-GiB/zero-GPU/ 30-minute validation ceiling; no resource increase.
 Results pending, no full-client speedup or new s18 ETA. Await completion notification;
 no agent monitoring. Preserve all prior caches/profiles.
 
@@ -4601,7 +4601,7 @@ The CPU-only experiment stays within16 allocated cores/8 active workers,
 
 Complete-block Taylor component **90705 passed** (review below), source1c95aef;
 [receipt](../experiments/streaming-taylor-blocks/submission-blocks-01.json).
-CPU-only existing16core/16 GiB-host/30-minute envelope,8 active native workers.
+CPU-only existing16core/16 GiB-host/ 30-minute envelope,8 active native workers.
 No agent monitoring or full-client runtime claim.
 
 
@@ -4626,7 +4626,7 @@ layout/write/fsync costs and hashes. At8-byte width, larger tiles trade1 MiB→
 no extra file or pass. Runtime is unknown; select by complete timings and do not
 silently pick smaller/slower tiles when admitted faster buffers fit. One CPU I/O
 worker/4 allocated cores (within the16-core ceiling),16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,
-20-minute controller/30-minute scheduler,zero GPUs; unchanged resource ceiling.
+20-minute controller/ 30-minute scheduler,zero GPUs; unchanged resource ceiling.
 
 After this component, integrate selected local groups, high-level source windows,
 vector stages and transposes into one file-backed FFT with complete byte/pass/
@@ -4660,7 +4660,7 @@ new native admission/high-block tests preserve prior matrix regressions.
 
 Next run true s4/s6 plus2^20-point s16/s18 subdomains under existing bounded1H200/
 512 MiB-owned,4 cores/16 GiB requested RAM/12 GiB RSS,2 GiB cache/4 GiB scratch,
-20-minute controller/30-minute scheduler. Keep all source/profile/I/O/phase/owned
+20-minute controller/ 30-minute scheduler. Keep all source/profile/I/O/phase/owned
 memory and oracle/hash evidence. Small tiles here force integration coverage;
 this is not a tile-performance competition or full-size admission. After verified
 FFT composition, integrate streamed prefix/pointwise products, verified code
@@ -4669,7 +4669,7 @@ sections and canonical tightly packed sink. No full streaming encoder is claimed
 
 Shared file-FFT integration **90709 passed** (review below), source41aad8e;
 [receipt](../experiments/streaming-file-fft/submission-fft-01.json). Existing
-one-H200/512 MiB-owned/4-core16 GiB-host/30-minute validation envelope. CPU and
+one-H200/512 MiB-owned/4-core16 GiB-host/ 30-minute validation envelope. CPU and
 explicit hybrid, full s4/s6 and bounded s16/s18 subdomains; verified below,
 no agent monitoring or full-encoding ETA.
 
@@ -4695,7 +4695,7 @@ tiles, no extra workspace. CPU reuses the existing parallel field-product helper
 CUDA kernel unchanged. Verify forward FFT/product/inverse against independent
 scalar polynomial convolution on2^18-point s16/s18 subdomains, exact retained
 hashes, transfer/I/O counts, explicit storage and unchanged one-H200512 MiB/
-4core16 GiB-host/30-minute approval subset. This adds missing arithmetic without
+4core16 GiB-host/ 30-minute approval subset. This adds missing arithmetic without
 locking the integration tile size or accepting current high-window overhead.
 Afterward compose prefix/truncation, verified code-section loading and canonical
 tightly packed sink; full low-memory database encoding remains unrun.
@@ -4703,7 +4703,7 @@ tightly packed sink; full low-memory database encoding remains unrun.
 
 Streamed spectrum-file product **90832 passed** (review below), sourceb4a236f;
 [receipt](../experiments/streaming-file-product/submission-product-01.json).
-Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation envelope.
+Existing one-H200/512 MiB-owned/4core16 GiB-host/ 30-minute validation envelope.
 CPU/explicit hybrid,2^18-point s16/s18 subdomains with independent scalar oracle;
 No agent monitoring or full-encoding ETA.
 
@@ -4730,14 +4730,14 @@ K1 remains unsupported in this adapter; resident support unchanged.
 Independent CPU convolution tests pass s4/s16/s18 andK2/9/17 with odd/even splits;
 region bounds/alias/truncation and metadata-before-resize regressions pass. Next
 scheduled check usesK8193,L32768 (odd dimension15),N262144 at both widths, CPU
-and explicit hybrid, same1H200512 MiB/4core16 GiB-host/30-minute validation subset.
+and explicit hybrid, same1H200512 MiB/4core16 GiB-host/ 30-minute validation subset.
 Then verified code-section loading, full coefficient composition and canonical
 tightly packed sink; maintain high-window I/O/GPU traffic optimization gate.
 
 
 Two-file prefix-product integration **90923 passed** (review below), source847289b;
 [receipt](../experiments/streaming-prefix-product/submission-prefix-01.json).
-Existing one-H200/512 MiB-owned/4core16 GiB-host/30-minute validation subset,
+Existing one-H200/512 MiB-owned/4core16 GiB-host/ 30-minute validation subset,
 no added work file. CPU/explicit hybrid, odd prefix dimension15 and promoted
 2^18-point s16/s18 subdomains; verified below, no monitoring/full-encoding ETA.
 
@@ -4759,7 +4759,7 @@ One cold checksum/range scan, no P/spectrum resident arrays; per-operation ident
 checks are metadata only. Wire prefix/full stages to genuine code sections and
 retain Y=G*((P*M) mod X^K) in coefficient order. CPU small direct-convolution checks
 pass; next scheduled s4/s6 t4 true-code CPU/hybrid test validates the complete
-coefficient pipeline under existing1H200512 MiB/4core16 GiB-host/30-minute limits.
+coefficient pipeline under existing1H200512 MiB/4core16 GiB-host/ 30-minute limits.
 A first cheap s3,t2 fixture failed2L≤N admission; t4 fixture fits, no rule relaxed.
 
 Then canonical mapping/parity and s-bit packed sink; do not call coefficient Y a
@@ -4770,7 +4770,7 @@ streaming table rows remain unrun; TRL/security/permutation scope unchanged.
 
 Verified-file coefficient integration **91041 passed** (review below), sourcecf4b33f;
 [receipt](../experiments/streaming-verified-coefficients/submission-coefficients-01.json).
-Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/30-minute validation
+Existing one-H200/512 MiB aggregate-owned/4core16 GiB-host/ 30-minute validation
 subset. Genuine s4/s6 t4, CPU/explicit hybrid, independent scalar coefficients;
 Verified below; no monitoring or canonical packed/full-s18 encoding claim.
 
@@ -4866,7 +4866,7 @@ native scratch/metadata/runtime/oracles/cache. Device two-tile payload64 KiB→
 Larger bounded memory may amortize calls and avoid intermediate Taylor I/O and
 transfers; additional local CPU work can reduce GPU benefit. Setup/runtime are
 unmeasured; defaults unchanged and small budgets remain supported. Existing
-one-H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute subset suffices;
+one-H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute subset suffices;
 288 MiB raw retention. The test fixture explicitly admits32 MiB storage payload
 so the8 MiB wide plan fits; allocation-free admission regression covers all rows.
 
@@ -4911,7 +4911,7 @@ Bounded next job reuses genuine s4/s6,t4 CPU/hybrid coefficient and both canonic
 output modes/oracles, saves each case and checks exact packed physical bytes/calls.
 Raw uint32 message/oracle files are retained **test fixtures outside sample clocks**.
 No synthetic ordering rerun needed. Same1H200/512 MiB/4core16 GiB/2 GiB-cache/
-4 GiB-scratch/30-minute validation subset; under256 KiB raw fixture retention.
+4 GiB-scratch/ 30-minute validation subset; under256 KiB raw fixture retention.
 Remote download/upload and restart are not implemented by a local ReaderAt.
 
 After validation compose the reusable complete local client runner/API with explicit
@@ -4947,7 +4947,7 @@ CPU composition checks genuine scalar/Go coordinate/packed-byte oracle and rejec
 backend/sink alias/position errors before mutation. New bounded integration reuses
 s4/s6 CPU/hybrid fixture/setup/callbacks, one explicit bucket output, exact whole
 pipeline stats/physical/logical counters, raw file SHA and profiles. Same1H200/
-512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation subset; under256 KiB
+512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute validation subset; under256 KiB
 raw retention. No synthetic or kernel/sanitizer rerun for unchanged arithmetic.
 
 Successful execution requires final immutable source checks, exact output extent
@@ -4999,7 +4999,7 @@ commit repair, revision/options mismatch, concurrent locks, payload corruption,
 strict metadata and preserved unfinished output. Next bounded job uses only one
 representative s6,t4 CPU/hybrid case with existing kernels/oracles, normal publish
 then committed-output verification, exactly one encode callback. Same1H200/
-512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation subset. No extra
+512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute validation subset. No extra
 synthetic/sanitizer run. Then public runner/API and complete managed work lifecycle,
 optional numerical checkpoint trade-offs, remote adapters and larger representative
 complete runs under resource admission. Full streaming s16–18/time remains unmeasured.
@@ -5041,7 +5041,7 @@ reported ownership/caps and full timing boundaries. Public total now includes
 source verification and deferred backend setup; do not silently compare it with
 older internal encoding-only/managed clocks. Save each backend before later phases,
 retain native and ordinary profiles (ordinary may have few CPU samples).
-Same1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute subset; no extra
+Same1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute subset; no extra
 kernel/synthetic/sanitizer suite for unchanged arithmetic.
 
 After evidence review, add public CLI and scale complete runs using existing
@@ -5082,7 +5082,7 @@ One CPU/CUDA fresh then ordinary CLI recovery; plain binary also dry-runs each.
 No synthetic/kernel/sanitizer rerun. Source/revision/input/commit/JSON/stdout-stderr/
 all payload SHA/profile/guard checks persist completed arms before later phases.
 
-Same1H200/4core16 GiB-host/12 GiB-RSS/2 GiB-cache/4 GiB-scratch/30-minute validation
+Same1H200/4core16 GiB-host/12 GiB-RSS/2 GiB-cache/4 GiB-scratch/ 30-minute validation
 subset. New raw retention under4 MiB plus binaries/plugin, old caches untouched.
 Sixteen-fold larger domain than s6, but curve/input/tiling change too; no isolated
 scaling/speedup claim. After evidence review update reference, select next retained
@@ -5113,7 +5113,7 @@ host plan and512 MiB/64 MiB-reserve GPU budget. This uses more bounded RAM to re
 calls; exact aggregate plan is saved before execution. Workfiles16 MiB per backend,
 raw retention under64 MiB plus binaries/plugin, below2 GiB allocation ceiling.
 No claim that changed workload/tiling isolates s-scaling or that GPU must win.
-HPC1H200/4cores16 GiB requested RAM/12 GiB RSS guard/4 GiB scratch/30-minute cutoff,
+HPC1H200/4cores16 GiB requested RAM/12 GiB RSS guard/4 GiB scratch/ 30-minute cutoff,
 unchanged admission. Target controller2–8 minutes excluding queue (projection;
 120-second independent reference and300-second-per-command bounds). Use measured
 phase/call/traffic and setup to choose the next runtime improvement or scale step;
@@ -5157,7 +5157,7 @@ including the unchanged64 MiB metadata reserve (actual ownership/context extra).
 Workspace/storage remains16 MiB per backend; no extra transforms or disk passes.
 Larger batches may change native/GPU invocation and transfer counts, which must
 be measured; runtime remains unknown and no new tile default is selected. Same
-existing1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute allocation.
+existing1H200/512 MiB/4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute allocation.
 [Runner/resource plan](../experiments/streaming-contiguous-io/report.md). Compare
 full phase/call/byte counters and initial setup-inclusive latency before growing
 size; avoid unrelated validation suites. Full s16–18/remote/numerical restart unrun.
@@ -5273,7 +5273,7 @@ sampled RSS, versus the separate resident reference1.497 GiB RSS. Rows/columns
 code/message/4 MiB tile/1024 edge/prefix8/full7/bucket settings, swapping only the
 explicit backend. GPU plan80 MiB includes64 MiB reserve, host26.125 MiB+1 MiB reserve;
 actual ownership/context/RSS/runtime must be measured. Same existing1H200/512 MiB/
-4core16 GiB/2 GiB-cache/4 GiB-scratch/30-minute validation admission.
+4core16 GiB/2 GiB-cache/4 GiB-scratch/ 30-minute validation admission.
 
 Pin CPU94092 results and reference-profile digests, recheck completed job/shape/
 code and all retained input/oracle sizes+SHA, copy/recheck under a new private
@@ -5317,7 +5317,7 @@ cost runtime. No default adoption or silent CPU/GPU trade. Smaller4 MiB mode ret
 Principal host26.125→282.983 MiB plus1 MiB reserve, GPU plan80→320 MiB including
 unchanged64 MiB reserve. Actual ownership/context/RSS unknown. No extra transform
 or work/storage:1 GiB work and under1.7 GiB new retention, unchanged2 GiB guard.
-Same existing1H200/512 MiB owned/4core16 GiB requested/4 GiB scratch/30-minute subset.
+Same existing1H200/512 MiB owned/4core16 GiB requested/4 GiB scratch/ 30-minute subset.
 Projected encoding20–90 seconds/controller1–5 minutes, uncertain; CLI600-second
 cutoff and source/reuse/profiles/logs/guards retain headroom. Multiple parameters
 change together; prior baseline is not an isolated/repeated speedup experiment.
@@ -5374,7 +5374,7 @@ Full s16–18 streaming/remote adapters/numerical restart remain unvalidated.
 
 s14 CPU/GPU streaming scripts are frozen and tested at **bca26aa0**,1145 source
 inputs and both retained laptop code/oracle seals verified. [Reviewable budget](../experiments/streaming-client-s14/report.md#proposed-admitted-resources-cpu-first-gpu-after-evidence-review)
-requests8 GiB new retention,20-minute CLI/30-minute controller/40-minute Slurm
+requests8 GiB new retention,20-minute CLI/ 30-minute controller/40-minute Slurm
 per job;4cores16 GiB/12 GiB RSS/4 GiB scratch and optional1H200/512 MiB unchanged.
 **No s14 job submitted; resource agreement pending.** Full s16–18 streaming unrun.
 
@@ -5497,3 +5497,17 @@ reduction as runtime improvement without measurement.
 Byte-record substep submitted as **94477**, pinned source `85ef650a`, unchanged
 existing budget. [Receipt/results destinations](../experiments/streaming-byte-records/report.md).
 No results inspected; await completion notice before dependent implementation.
+
+**94477 verified:** 104 payload hashes, eight s10 CLI encodings/recoveries, eight
+genuine small native/byte CPU/CUDA samples and codec/coverage/ordinary tests pass.
+Byte records halved s10 work 8→4 MiB; mean CPU 5.385→5.473 seconds / GPU 4.366→4.284
+seconds, no demonstrated runtime gain. [Measured report](../experiments/streaming-byte-records/report.md#verified-result-94477).
+Step 6 now proceeds to optional byte field storage through a shared native-byte
+file view, preserving callback arithmetic and immutable artifact formats. Admit
+one extra conversion tile and report successful serialized I/O. Correct physical
+prefix offsets/alias checks, padding/range validation, unaligned native spectrum,
+32/64-bit scalar references and ordinary recovery are required.
+[Prototype and unchanged validation resources](../experiments/streaming-byte-fields/report.md).
+Joint byte mode projects20/80/384 GiB at s16/17/18; full-size support/runtime/physical
+allocation remain unmeasured. Dense packing stays later, conditional on benefit;
+metadata/chunk-call overhead may still dominate regardless of packing.

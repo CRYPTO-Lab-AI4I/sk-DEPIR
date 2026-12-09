@@ -10,10 +10,13 @@ import (
 // fileRegion borrows an already sized private file extent. Offsets passed through
 // ReaderAt/WriterAt are region-relative; metadata/affine coordinates remain local
 // to the transform domain. The owning file is neither truncated nor closed.
+// Optional byte-field views keep these API offsets logical/native and the base
+// offset physical; storedBytes translates extents for admission and alias checks.
 // This lets two prefix operands share a file without an additional work file.
 type fileRegion struct {
 	file          *os.File
 	offset, bytes uint64
+	fieldBits     int
 }
 
 func newFileRegion(file *os.File, offset, bytes uint64) (fileRegion, error) {
@@ -28,11 +31,14 @@ func newFileRegion(file *os.File, offset, bytes uint64) (fileRegion, error) {
 	if !info.Mode().IsRegular() || info.Size() < int64(offset+bytes) {
 		return r, fmt.Errorf("file region truncated/not regular")
 	}
-	return fileRegion{file, offset, bytes}, nil
+	return fileRegion{file: file, offset: offset, bytes: bytes}, nil
 }
 func (r fileRegion) ReadAt(p []byte, offset int64) (int, error) {
 	if offset < 0 || uint64(offset) > r.bytes || uint64(len(p)) > r.bytes-uint64(offset) {
 		return 0, io.ErrUnexpectedEOF
+	}
+	if r.fieldBits != 0 {
+		return r.readFields(p, offset)
 	}
 	return r.file.ReadAt(p, int64(r.offset)+offset)
 }
@@ -40,13 +46,15 @@ func (r fileRegion) WriteAt(p []byte, offset int64) (int, error) {
 	if offset < 0 || uint64(offset) > r.bytes || uint64(len(p)) > r.bytes-uint64(offset) {
 		return 0, io.ErrShortWrite
 	}
+	if r.fieldBits != 0 {
+		return r.writeFields(p, offset)
+	}
 	return r.file.WriteAt(p, int64(r.offset)+offset)
 }
 func checkFileRegions(a, b fileRegion) error {
 	for _, r := range []fileRegion{a, b} {
-		checked, err := newFileRegion(r.file, r.offset, r.bytes)
-		if err != nil || checked != r {
-			return fmt.Errorf("invalid file region")
+		if e := validateFileRegion(r); e != nil {
+			return e
 		}
 	}
 	x, err := a.file.Stat()
@@ -57,7 +65,7 @@ func checkFileRegions(a, b fileRegion) error {
 	if err != nil {
 		return err
 	}
-	if os.SameFile(x, y) && a.offset < b.offset+b.bytes && b.offset < a.offset+a.bytes {
+	if os.SameFile(x, y) && a.offset < b.offset+b.storedBytes(b.bytes) && b.offset < a.offset+a.storedBytes(a.bytes) {
 		return fmt.Errorf("overlapping file regions")
 	}
 	return nil

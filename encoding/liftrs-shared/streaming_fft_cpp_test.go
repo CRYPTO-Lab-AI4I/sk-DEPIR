@@ -65,6 +65,10 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int, inPlace ...bo
 		}
 		want[j] = Word(out)
 	}
+	fieldBits := 0
+	if len(inPlace) > 1 && inPlace[1] {
+		fieldBits = 2 * s
+	}
 	for _, reads := range []string{"packed", "coalesced"} {
 		for _, fused := range []int{0, 1, 2, dim - dim/2} {
 			// Full fusion exercises the last Taylor trigger against scalar Horner.
@@ -72,13 +76,13 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int, inPlace ...bo
 			if fused == dim-dim/2 {
 				tileBytes = n * width
 			}
-			p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(inPlace) > 0 && inPlace[0], Elements: n, Width: width, TileBytes: tileBytes, TransposeEdge: 4, HostLimit: 16 << 10, FuseLevels: fused, TaylorReads: reads})
+			p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(inPlace) > 0 && inPlace[0], Elements: n, Width: width, TileBytes: tileBytes, TransposeEdge: 4, HostLimit: 16 << 10, FuseLevels: fused, TaylorReads: reads})
 			if err != nil {
 				t.Fatal(err)
 			}
 			directory := t.TempDir()
 			aPath, bPath := filepath.Join(directory, "first"), filepath.Join(directory, "second")
-			if err = os.WriteFile(aPath, fileFFTWordBytes(input, width), 0600); err != nil {
+			if err = writeFieldFFTFixture(aPath, fileFFTWordBytes(input, width), fieldBits); err != nil {
 				t.Fatal(err)
 			}
 			a, err := os.OpenFile(aPath, os.O_RDWR, 0600)
@@ -101,7 +105,7 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int, inPlace ...bo
 				if e != nil {
 					t.Fatal("file FFT", s, dim, fused, inverse, e)
 				}
-				raw, e := os.ReadFile(aPath)
+				raw, e := readFieldFFTFixture(aPath, n*width, fieldBits)
 				if e != nil {
 					t.Fatal(e)
 				}
@@ -112,7 +116,7 @@ func checkFileFFTCPU[Word transposeWord](t *testing.T, s, dim int, inPlace ...bo
 				if !reflect.DeepEqual(raw, fileFFTWordBytes(expected, width)) {
 					t.Fatal("file FFT/Horner/inverse mismatch", s, dim, fused, inverse)
 				}
-				if stats.ReadBytes < 4*n*width || stats.WriteBytes < 4*n*width {
+				if stats.ReadBytes < 4*n*p.Options.storedWidth() || stats.WriteBytes < 4*n*p.Options.storedWidth() {
 					t.Fatal("missing file stages", stats)
 				}
 			}
@@ -149,5 +153,12 @@ func TestStreamingDiskReuseFFTCPU(t *testing.T) {
 	for _, dim := range []int{6, 7} {
 		checkFileFFTCPU[uint32](t, 4, dim, true)
 		checkFileFFTCPU[uint64](t, 18, dim, true)
+	}
+}
+
+func TestStreamingByteFieldsFFTCPU(t *testing.T) {
+	for _, dim := range []int{6, 7} {
+		checkFileFFTCPU[uint32](t, 4, dim, true, true)
+		checkFileFFTCPU[uint64](t, 18, dim, true, true)
 	}
 }

@@ -24,6 +24,11 @@ const noOutputChunk = ^uint64(0)
 // the managed client's existing commit rules remain the publication boundary.
 func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scratch *os.File, sink io.Writer, tag canonicalTagApply[Word], notice func(string, uint64, uint64)) (stats fileOutputStats, err error) {
 	n, s, width := p.Header.N, uint(p.Header.Spec.FieldDegree), uint64(p.Header.ExtensionBytes)
+	storedWidth := fileFFTOptions{Width: width, FieldBits: p.Options.FieldBits}.storedWidth()
+	inputRegion, e := newFieldRegion(coefficients, 0, n*width, p.Options.FieldBits)
+	if e != nil {
+		return stats, e
+	}
 	per := p.RecordsPerBucket
 	chunkBytes := min(p.Options.BucketBytes, per*8)
 	records := chunkBytes / 8
@@ -46,7 +51,7 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 		tails[j] = noOutputChunk
 	}
 	buffers := make([]byte, p.Buckets*chunkBytes)
-	live, created, remaining := uint64(0), uint64(0), n*width
+	live, created, remaining := uint64(0), uint64(0), n*storedWidth
 	notify := func(phase string, done, total uint64) {
 		if notice != nil {
 			notice(phase, done, total)
@@ -124,7 +129,7 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 			count := min(tile, end)
 			first := end - count
 			input := raw[:count*width]
-			if e := outputRead(coefficients, input, first*width, &stats); e != nil {
+			if e := outputRead(inputRegion, input, first*width, &stats); e != nil {
 				return e
 			}
 			for j := uint64(0); j < count; j++ {
@@ -141,10 +146,10 @@ func fileConsumingOutput[Word transposeWord](p fileOutputPlan, coefficients, scr
 				return e
 			}
 			parity ^= part
-			if e = coefficients.Truncate(int64(first * width)); e != nil {
+			if e = coefficients.Truncate(int64(first * storedWidth)); e != nil {
 				return e
 			}
-			remaining = first * width
+			remaining = first * storedWidth
 			observe()
 			for _, record := range tags[:count] {
 				if e = add(record); e != nil {

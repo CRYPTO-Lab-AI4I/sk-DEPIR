@@ -25,6 +25,9 @@ func checkStreamingPublicCPU(t *testing.T, reuse bool, packing ...string) {
 		options.DiskMode = "reuse"
 		if len(packing) > 0 {
 			options.Output.RecordPacking = packing[0]
+			if len(packing) > 1 {
+				options.FieldPacking = packing[1]
+			}
 		}
 	}
 	result, err := EncodeStreamingClient(files, options, nil)
@@ -69,3 +72,5 @@ func TestStreamingPublicCPU(t *testing.T)          { checkStreamingPublicCPU(t, 
 func TestStreamingDiskReusePublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true) }
 
 func TestStreamingByteRecordsPublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true, "byte") }
+
+func TestStreamingByteFieldsPublicCPU(t *testing.T) { checkStreamingPublicCPU(t, true, "byte", "byte") }

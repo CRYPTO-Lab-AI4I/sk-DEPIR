@@ -19,6 +19,7 @@ import (
 func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k uint64, s int, first, second *os.File, pSource, message io.ReaderAt, backend fileFFTBackend[Word], product func([]Word, []Word) error, notice func(string, uint64, uint64)) (fileFFTStats, error) {
 	var stats fileFFTStats
 	width := prefix.Options.Width
+	storedWidth := prefix.Options.storedWidth()
 	l := prefix.Options.Elements
 	var zero Word
 	storageWidth := uint64(8)
@@ -33,7 +34,7 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if k > 1 && k <= 1<<39 {
 		expected = uint64(1) << uint(bits.Len64(2*k-2))
 	}
-	if k < 2 || expected != l || fullElements < 2*l || fullElements > 1<<40 || fullElements&(fullElements-1) != 0 || s < 2 || s > 20 || fullElements > uint64(1)<<uint(2*s) || width != expectedWidth || storageWidth != width || first == nil || second == nil || pSource == nil || message == nil || product == nil || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (prefix.Options.FuseLevels > 0 && backend.Blocks == nil) {
+	if k < 2 || expected != l || fullElements < 2*l || fullElements > 1<<40 || fullElements&(fullElements-1) != 0 || s < 2 || s > 20 || fullElements > uint64(1)<<uint(2*s) || width != expectedWidth || storageWidth != width || (prefix.Options.FieldBits != 0 && prefix.Options.FieldBits != 2*s) || first == nil || second == nil || pSource == nil || message == nil || product == nil || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (prefix.Options.FuseLevels > 0 && backend.Blocks == nil) {
 		return stats, fmt.Errorf("prefix count/domain/source/backend/width")
 	}
 	checked, err := newFileFFTPlan(prefix.Options)
@@ -73,27 +74,27 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if _, err = fileFFTDegrees(prefix, backend); err != nil {
 		return stats, err
 	}
-	if err = first.Truncate(int64(fullElements * width)); err != nil {
+	if err = first.Truncate(int64(fullElements * storedWidth)); err != nil {
 		return stats, err
 	}
-	scratchBytes := fullElements * width
+	scratchBytes := fullElements * storedWidth
 	if prefix.Options.InPlace {
 		scratchBytes = 0
 	}
 	if err = second.Truncate(int64(scratchBytes)); err != nil {
 		return stats, err
 	}
-	left, err := newFileRegion(first, 0, l*width)
+	left, err := newFieldRegion(first, 0, l*width, prefix.Options.FieldBits)
 	if err != nil {
 		return stats, err
 	}
-	right, err := newFileRegion(first, l*width, l*width)
+	right, err := newFieldRegion(first, l*storedWidth, l*width, prefix.Options.FieldBits)
 	if err != nil {
 		return stats, err
 	}
 	scratch := left
 	if !prefix.Options.InPlace {
-		scratch, err = newFileRegion(second, 0, l*width)
+		scratch, err = newFieldRegion(second, 0, l*width, prefix.Options.FieldBits)
 	}
 	if err != nil {
 		return stats, err
@@ -185,7 +186,7 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	}
 	// Retain only K base-field coefficients; overwrite the sibling operand/dead
 	// prefix tail, then the remaining full-domain tail, with bounded zero writes.
-	promoted, err := newFileRegion(first, 0, fullElements*width)
+	promoted, err := newFieldRegion(first, 0, fullElements*width, prefix.Options.FieldBits)
 	if err != nil {
 		return stats, err
 	}

@@ -11,6 +11,7 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	FieldPacking                                              string `json:",omitempty"` // Native default or explicit byte field storage, requiring reuse.
 	DiskMode                                                  string `json:",omitempty"` // Empty/standard or explicit reuse; never auto-selected.
 	Backend                                                   string
 	Workers                                                   int
@@ -40,6 +41,16 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	if o.DiskMode != "" && o.DiskMode != "standard" && o.DiskMode != "reuse" {
 		return p, fmt.Errorf("explicit standard/reuse disk mode")
+	}
+	if o.FieldPacking != "" && o.FieldPacking != "native" && o.FieldPacking != "byte" {
+		return p, fmt.Errorf("explicit native/byte field packing")
+	}
+	fieldBits := 0
+	if o.FieldPacking == "byte" {
+		fieldBits = 2 * h.Spec.FieldDegree
+	}
+	if (fieldBits != 0 && o.DiskMode != "reuse") || o.Prefix.FieldBits != fieldBits || o.Full.FieldBits != fieldBits || o.Output.FieldBits != fieldBits {
+		return p, fmt.Errorf("client field storage differs from phase options")
 	}
 	reuse := o.DiskMode == "reuse"
 	if o.Prefix.InPlace != reuse || o.Full.InPlace != reuse || o.Output.Consume != reuse {
@@ -85,7 +96,7 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 		if e != nil {
 			return fileClientPlan{}, e
 		}
-		p.WorkspaceBytes = max(uint64(h.ExtensionBytes), layout.width) * h.N
+		p.WorkspaceBytes = max(full.Options.storedWidth(), layout.width) * h.N
 	}
 	// The explicit hybrid retains CPU callbacks for fused local Taylor work.
 	// Inventory their existing vector scratch too, even when GPU vectors use none.

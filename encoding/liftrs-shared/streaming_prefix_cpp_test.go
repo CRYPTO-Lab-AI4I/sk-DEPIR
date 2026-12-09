@@ -5,6 +5,7 @@ package liftrs
 import (
 	"bytes"
 	"encoding/binary"
+	"fmt"
 	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
 	"math/bits"
 	"os"
@@ -28,7 +29,11 @@ func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int, inPlace ...b
 	// K17 gives L64, so two sibling prefix operands fit in an N256 file.
 	const n = 256
 	l := uint64(1) << uint(bits.Len64(uint64(2*k-2)))
-	p, err := newFileFFTPlan(fileFFTOptions{InPlace: len(inPlace) > 0 && inPlace[0], Elements: l, Width: width, TileBytes: 32 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 1})
+	fieldBits := 0
+	if len(inPlace) > 1 && inPlace[1] {
+		fieldBits = 2 * s
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(inPlace) > 0 && inPlace[0], Elements: l, Width: width, TileBytes: 32 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -76,7 +81,11 @@ func checkFilePrefixCPU[Word transposeWord](t *testing.T, s, k int, inPlace ...b
 	if err != nil {
 		t.Fatal("two-file prefix", s, err)
 	}
-	if _, err = checkFileFFTSaved(path, fileFFTWordBytes(want, width)); err != nil {
+	if raw, e := readFieldFFTFixture(path, n*width, fieldBits); e != nil || !bytes.Equal(raw, fileFFTWordBytes(want, width)) {
+		err = e
+		if err == nil {
+			err = fmt.Errorf("packed prefix oracle")
+		}
 		t.Fatal(err)
 	}
 	if stats.ReadCalls == 0 || stats.WriteCalls == 0 {
@@ -175,5 +184,12 @@ func TestStreamingDiskReusePrefixCPU(t *testing.T) {
 	for _, k := range []int{2, 9, 17} {
 		checkFilePrefixCPU[uint32](t, 16, k, true)
 		checkFilePrefixCPU[uint64](t, 18, k, true)
+	}
+}
+
+func TestStreamingByteFieldsPrefixCPU(t *testing.T) {
+	for _, k := range []int{9, 17} {
+		checkFilePrefixCPU[uint32](t, 4, k, true, true)
+		checkFilePrefixCPU[uint64](t, 18, k, true, true)
 	}
 }

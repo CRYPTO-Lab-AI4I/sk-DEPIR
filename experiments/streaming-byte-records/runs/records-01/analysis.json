@@ -1,0 +1,82 @@
+{
+  "job_id": "94477",
+  "revision": "85ef650aec8f6ed3b2f8b152dcb8cded0d629e17",
+  "status": "verified",
+  "payload_hashes": 104,
+  "controller_seconds": 151.30742593482137,
+  "rows": [
+    {
+      "backend": "cpu",
+      "record_packing": "native",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 5.3849144120000005,
+      "mean_CLI_seconds": 5.449534681499999,
+      "sampled_process_group_RSS_MiB": [
+        54.421875,
+        55.51953125
+      ],
+      "observed_work_plus_output_MiB": 8.0,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        239983048,
+        239983048
+      ]
+    },
+    {
+      "backend": "cpu",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 5.4733206545,
+      "mean_CLI_seconds": 5.5124816254999995,
+      "sampled_process_group_RSS_MiB": [
+        54.953125,
+        53.875
+      ],
+      "observed_work_plus_output_MiB": 4.0,
+      "owned_GPU_MiB": 0.0,
+      "logical_read_write_bytes": [
+        219052488,
+        219052488
+      ]
+    },
+    {
+      "backend": "cuda",
+      "record_packing": "native",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 4.366124001999999,
+      "mean_CLI_seconds": 5.7257015485,
+      "sampled_process_group_RSS_MiB": [
+        174.7109375,
+        179.71484375
+      ],
+      "observed_work_plus_output_MiB": 8.0,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        239983048,
+        239983048
+      ]
+    },
+    {
+      "backend": "cuda",
+      "record_packing": "byte",
+      "s": 10,
+      "samples": 2,
+      "mean_encoding_seconds": 4.283826204,
+      "mean_CLI_seconds": 5.7057745015000005,
+      "sampled_process_group_RSS_MiB": [
+        178.14453125,
+        177.9765625
+      ],
+      "observed_work_plus_output_MiB": 4.0,
+      "owned_GPU_MiB": 12.092872619628906,
+      "logical_read_write_bytes": [
+        219052488,
+        219052488
+      ]
+    }
+  ],
+  "limitations": "Two profiled warm HPC NFS trials per mode/backend. Same chunk counts/native field slots, no demonstrated runtime gain; work is logical file lengths, not physical allocation. No full-size/laptop/SSD measurement."
+}

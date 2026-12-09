@@ -124,15 +124,16 @@ payload of 32/128/512 GiB at s16/17/18 by combining in-place transforms with
 consuming bucket output. The [optional reuse prototype and validation results](
 experiments/streaming-disk-reuse/report.md) implement that combination through
 `pir-encode -disk-mode reuse -config recipe.json` (bucket ordering required).
-Small genuine cases and the [s10 comparison94476](experiments/streaming-disk-scale/report.md#verified-result-94476)
-passed CPU/CUDA correctness and ordinary recovery. At s10, reuse halved working
-payload 16→8 MiB but mean encoding rose CPU1.437→5.301 seconds / GPU0.500→4.708
-seconds, mainly output ordering (profiled warm HPC NFS, two trials). Existing
-defaults stay. [Optional byte-record packing](experiments/streaming-byte-records/report.md)
-is the next isolated prototype; native field files remain unchanged and runtime
-is pending. Full-size runtime/physical disk savings remain unmeasured. Combined
-byte field/suffix packing still projects 20/80/384 GiB; dense packing 18/78/336 GiB.
-s14 scaling and its pending budget request remain deferred.
+The [s10 comparison94476](experiments/streaming-disk-scale/report.md#verified-result-94476)
+passed CPU/CUDA correctness and ordinary recovery, but reuse was slower than
+standard, mainly output ordering. [Byte records94477 passed](experiments/streaming-byte-records/report.md#verified-result-94477):
+s10 work fell another 8→4 MiB with similar profiled encoding time (CPU 5.385→5.473
+seconds / GPU 4.366→4.284 seconds, two warm HPC NFS trials). Standard stays default.
+[Optional byte field storage](experiments/streaming-byte-fields/report.md) is the
+next prototype: shared native arithmetic/artifacts, one extra bounded conversion
+tile, runtime pending. Combined byte fields/records still project 20/80/384 GiB at
+s16/17/18; dense packing 18/78/336 GiB remains a design. Full-size runtime/physical
+disk savings remain unmeasured. s14 scaling and its pending budget remain deferred.
 High-window call/transfer reduction remains required before full-size encoding. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 

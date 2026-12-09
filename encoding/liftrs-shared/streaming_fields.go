@@ -1,0 +1,172 @@
+package liftrs
+
+import (
+	"encoding/binary"
+	"fmt"
+	"io"
+	"math"
+	"os"
+)
+
+// fieldByteLayout is temporary extension-field storage, independent of native
+// arithmetic words and immutable preprocessing. Values use exactly 2s bits;
+// byte rounding leaves padding that is checked, never silently masked.
+type fieldByteLayout struct {
+	bits           int
+	native, stored uint64
+}
+
+func newFieldByteLayout(bits int) (fieldByteLayout, error) {
+	if bits < 4 || bits > 40 || bits%2 != 0 {
+		return fieldByteLayout{}, fmt.Errorf("field storage bits")
+	}
+	width := uint64(4)
+	if bits > 32 {
+		width = 8
+	}
+	return fieldByteLayout{bits, width, uint64((bits + 7) / 8)}, nil
+}
+func (p fieldByteLayout) encode(native, stored []byte) error {
+	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
+		return fmt.Errorf("field encode extent")
+	}
+	for j := uint64(0); j < uint64(len(native))/p.native; j++ {
+		var value uint64
+		if p.native == 4 {
+			value = uint64(binary.LittleEndian.Uint32(native[j*p.native:]))
+		} else {
+			value = binary.LittleEndian.Uint64(native[j*p.native:])
+		}
+		if value >= uint64(1)<<uint(p.bits) {
+			return fmt.Errorf("field value exceeds storage bits")
+		}
+		for k := uint64(0); k < p.stored; k++ {
+			stored[j*p.stored+k] = byte(value)
+			value >>= 8
+		}
+	}
+	return nil
+}
+func (p fieldByteLayout) decode(stored, native []byte) error {
+	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
+		return fmt.Errorf("field decode extent")
+	}
+	for j := uint64(0); j < uint64(len(native))/p.native; j++ {
+		var value uint64
+		for k := p.stored; k > 0; k-- {
+			value = value<<8 | uint64(stored[j*p.stored+k-1])
+		}
+		if value >= uint64(1)<<uint(p.bits) {
+			return fmt.Errorf("field nonzero padding bits")
+		}
+		if p.native == 4 {
+			binary.LittleEndian.PutUint32(native[j*p.native:], uint32(value))
+		} else {
+			binary.LittleEndian.PutUint64(native[j*p.native:], value)
+		}
+	}
+	return nil
+}
+
+// newFieldRegion presents native-byte offsets over compact physical slots.
+// Offset is physical; bytes is logical. The region stays comparable so existing
+// plan/alias/sibling checks remain shared. Zero bits retains the original view.
+func newFieldRegion(file *os.File, offset, bytes uint64, bits int) (fileRegion, error) {
+	if bytes > math.MaxInt64 {
+		return fileRegion{}, fmt.Errorf("field logical extent")
+	}
+	if bits == 0 {
+		return newFileRegion(file, offset, bytes)
+	}
+	layout, e := newFieldByteLayout(bits)
+	if e != nil {
+		return fileRegion{}, e
+	}
+	if bytes%layout.native != 0 {
+		return fileRegion{}, fmt.Errorf("field region alignment")
+	}
+	r, e := newFileRegion(file, offset, bytes/layout.native*layout.stored)
+	if e != nil {
+		return r, e
+	}
+	r.bytes = bytes
+	r.fieldBits = bits
+	return r, nil
+}
+func validateFileRegion(r fileRegion) error {
+	checked, e := newFieldRegion(r.file, r.offset, r.bytes, r.fieldBits)
+	if e != nil || checked != r {
+		return fmt.Errorf("invalid file region")
+	}
+	return nil
+}
+func (r fileRegion) storedBytes(bytes uint64) uint64 {
+	if r.fieldBits == 0 {
+		return bytes
+	}
+	p, e := newFieldByteLayout(r.fieldBits)
+	if e != nil {
+		return 0
+	} // Invalid views return an error before transferring payload.
+	return bytes / p.native * p.stored
+}
+func (r fileRegion) readFields(native []byte, offset int64) (int, error) {
+	p, e := newFieldByteLayout(r.fieldBits)
+	if e != nil {
+		return 0, e
+	}
+	if uint64(offset)%p.native != 0 || uint64(len(native))%p.native != 0 {
+		return 0, fmt.Errorf("field read alignment")
+	}
+	raw := make([]byte, r.storedBytes(uint64(len(native))))
+	n, e := r.file.ReadAt(raw, int64(r.offset+r.storedBytes(uint64(offset))))
+	if n != len(raw) || (e != nil && e != io.EOF) {
+		if e == nil {
+			e = io.ErrUnexpectedEOF
+		}
+		return 0, e
+	}
+	if e = p.decode(raw, native); e != nil {
+		return 0, e
+	}
+	return len(native), nil
+}
+func (r fileRegion) writeFields(native []byte, offset int64) (int, error) {
+	p, e := newFieldByteLayout(r.fieldBits)
+	if e != nil {
+		return 0, e
+	}
+	if uint64(offset)%p.native != 0 || uint64(len(native))%p.native != 0 {
+		return 0, fmt.Errorf("field write alignment")
+	}
+	raw := make([]byte, r.storedBytes(uint64(len(native))))
+	if e = p.encode(native, raw); e != nil {
+		return 0, e
+	} // Validate entire tile before mutating its private backing.
+	n, e := r.file.WriteAt(raw, int64(r.offset+r.storedBytes(uint64(offset))))
+	if n != len(raw) {
+		if e == nil {
+			e = io.ErrShortWrite
+		}
+		return 0, e
+	}
+	if e != nil {
+		return 0, e
+	}
+	return len(native), nil
+}
+
+// Successful byte counters describe serialized file payload, not the native
+// bytes returned by a decoding view. Calls are still logical, not physical IOPS.
+func storedTransferBytes(file any, n int) uint64 {
+	if r, ok := file.(fileRegion); ok {
+		return r.storedBytes(uint64(n))
+	}
+	return uint64(n)
+}
+func (o fileFFTOptions) storedWidth() uint64 {
+	if o.FieldBits == 0 {
+		return o.Width
+	}
+	return uint64((o.FieldBits + 7) / 8)
+}

@@ -19,7 +19,7 @@ func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix,
 		return stats, fmt.Errorf("coefficient code/input/products")
 	}
 	err := code.useSections(first, second, func(h ScalingCodeHeader, p, spectrum io.ReaderAt) error {
-		if full.Options.Elements != h.N || full.Options.Width != uint64(h.ExtensionBytes) || prefix.Options.Width != full.Options.Width {
+		if full.Options.Elements != h.N || full.Options.Width != uint64(h.ExtensionBytes) || prefix.Options.Width != full.Options.Width || prefix.Options.FieldBits != full.Options.FieldBits || (full.Options.FieldBits != 0 && full.Options.FieldBits != 2*h.Spec.FieldDegree) {
 			return fmt.Errorf("coefficient plans differ from code")
 		}
 		checked, e := newFileFFTPlan(full.Options)
@@ -54,7 +54,7 @@ func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix,
 			if notice != nil {
 				notice("full-spectrum-product", done, total)
 			}
-		})
+		}, full.Options.FieldBits)
 		addFileFFTStats(&stats, current)
 		if e != nil {
 			return e

@@ -11,10 +11,11 @@ import (
 )
 
 // Internal storage plan, not an encoding/code authenticator. Callback metadata
-// must describe this exact canonical binary domain. Four tiles cover two live
+// must describe this exact canonical binary domain. Four native tiles cover two live
 // storage tiles plus transpose workspace; optional Taylor staging is admitted
-// separately. CPU/device callback scratch is extra.
+// separately. Byte fields reserve a fifth conversion tile. CPU/device scratch is extra.
 type fileFFTOptions struct {
+	FieldBits                                            int `json:",omitempty"` // Optional byte storage; width/tile capacity remains native.
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
@@ -32,6 +33,12 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	n := o.Elements
 	if n < 4 || n > 1<<40 || n&(n-1) != 0 || (o.Width != 4 && o.Width != 8) || o.TileBytes == 0 || o.TileBytes%o.Width != 0 || o.TransposeEdge == 0 {
 		return p, fmt.Errorf("file FFT shape/width/tile")
+	}
+	if o.FieldBits != 0 {
+		layout, e := newFieldByteLayout(o.FieldBits)
+		if e != nil || layout.native != o.Width {
+			return p, fmt.Errorf("file FFT field storage/native width")
+		}
 	}
 	dim := bits.Len64(n) - 1
 	columns := uint64(1) << uint(dim/2)
@@ -60,8 +67,12 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if o.InPlace && rows != columns {
 		flags = 2 * columns
 	}
-	if flags > o.HostLimit-4*tileBytes-scratch {
-		return p, fmt.Errorf("in-place row flags exceed host cap")
+	conversion := uint64(0)
+	if o.FieldBits != 0 {
+		conversion = tileBytes
+	}
+	if conversion > o.HostLimit-4*tileBytes-scratch || flags > o.HostLimit-4*tileBytes-scratch-conversion {
+		return p, fmt.Errorf("file FFT conversion/row flags exceed host cap")
 	}
 	forward, err := newFileTransposePlan(rows, columns, o.Width, min(rows, edge), min(columns, edge), 2*tileBytes)
 	if err != nil {
@@ -71,7 +82,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags + conversion, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -82,7 +93,8 @@ type fileFFTBackend[Word transposeWord] struct {
 }
 
 // StreamingIOStats counts logical file calls/bytes and phase durations. Packed
-// input uses separate physical counters; durations exclude backend setup.
+// input uses separate counters; durations exclude backend setup. Byte counts
+// include serialized payload after optional field conversion, not filesystem metadata.
 type StreamingIOStats struct {
 	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
 	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
@@ -119,7 +131,7 @@ func (s *fileWordStore[Word]) readAt(source io.ReaderAt, byteOffset uint64, targ
 	raw := s.raw[:size]
 	n, err := source.ReadAt(raw, int64(byteOffset))
 	s.stats.ReadCalls++
-	s.stats.ReadBytes += uint64(n)
+	s.stats.ReadBytes += storedTransferBytes(source, n)
 	if n != len(raw) || (err != nil && err != io.EOF) {
 		if err == nil {
 			err = io.ErrUnexpectedEOF
@@ -150,7 +162,7 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 	}
 	n, err := s.file.WriteAt(raw, int64(offset*s.width))
 	s.stats.WriteCalls++
-	s.stats.WriteBytes += uint64(n)
+	s.stats.WriteBytes += storedTransferBytes(s.file, n)
 	if n != len(raw) && err == nil {
 		err = io.ErrShortWrite
 	}
@@ -215,26 +227,26 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 	if err != nil {
 		return stats, err
 	}
-	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(p.Options.Elements*width) {
+	if !a.Mode().IsRegular() || !b.Mode().IsRegular() || os.SameFile(a, b) || a.Size() != int64(p.Options.Elements*p.Options.storedWidth()) {
 		return stats, fmt.Errorf("file FFT work files/extent/alias")
 	}
 	if _, err = fileFFTDegrees(p, backend); err != nil {
 		return stats, err
 	}
-	scratchBytes := p.Options.Elements * width
+	scratchBytes := p.Options.Elements * p.Options.storedWidth()
 	if p.Options.InPlace {
 		scratchBytes = 0
 	}
 	if err = second.Truncate(int64(scratchBytes)); err != nil {
 		return stats, err
 	}
-	input, e := newFileRegion(first, 0, p.Options.Elements*width)
+	input, e := newFieldRegion(first, 0, p.Options.Elements*width, p.Options.FieldBits)
 	if e != nil {
 		return stats, e
 	}
 	scratch := input
 	if !p.Options.InPlace {
-		scratch, e = newFileRegion(second, 0, p.Options.Elements*width)
+		scratch, e = newFieldRegion(second, 0, p.Options.Elements*width, p.Options.FieldBits)
 	}
 	if e != nil {
 		return stats, e
@@ -254,14 +266,14 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	if _, ok := any(zero).(uint32); ok {
 		width = 4
 	}
-	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
+	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || first.fieldBits != p.Options.FieldBits || second.fieldBits != p.Options.FieldBits || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
 		return stats, fmt.Errorf("file FFT region plan/callback/width")
 	}
 	if p.Options.InPlace {
 		if first != second {
 			return stats, fmt.Errorf("in-place FFT requires identical region")
 		}
-		_, err = newFileRegion(first.file, first.offset, first.bytes)
+		err = validateFileRegion(first)
 	} else {
 		err = checkFileRegions(first, second)
 	}

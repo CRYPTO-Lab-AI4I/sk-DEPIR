@@ -1,6 +1,6 @@
 # Byte-packed temporary records, independent of arithmetic width
 
-STREAM-031. **Submitted 94477; validation pending.**
+STREAM-031. **94477 passed; saved evidence verified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [record codec](../../encoding/liftrs-shared/streaming_records.go),
 [consuming output](../../encoding/liftrs-shared/streaming_consuming.go),
@@ -93,5 +93,41 @@ sbatch --parsable --output=experiments/streaming-byte-records/slurm-%j.log \
 ```
 
 The shared historical/new-disk CLI schedule regressions and budget preflight pass.
-Go formatting, wrapper syntax and `git diff --check` pass. Actual native/byte codec
-integration and runtime remain pending; capacity estimates authorize no larger job.
+Go formatting, wrapper syntax and `git diff --check` pass. Native/byte codec integration and matched small runtime subsequently passed
+94477, recorded below. Capacity estimates authorize no larger job.
+
+## Verified result 94477
+
+[Raw results](runs/records-01/results.json), [CLI cases](runs/records-01/cases.json),
+[genuine small cases](runs/records-01/record-cases.json),
+[analysis](runs/records-01/analysis.json), [analysis script](analyze.py),
+[validation log](runs/records-01/validation.log), [ordinary builds](runs/records-01/ordinary.log),
+[profile](runs/records-01/records.pprof), [profile summary](runs/records-01/records-profile.log).
+Per-case recipes, native progress logs and fresh/recovery profiles/JSON are retained.
+
+Receipt and source revision match; all commands passed without guards. Independently
+verified all 104 retained payload hashes. Eight complete s10 encodings and ordinary
+recoveries plus eight genuine s4/s6 native/byte CPU/CUDA samples match their oracles.
+Codec boundary/padding/prefix binding, coverage/checksum/failing sink, capacity,
+legacy JSON, public CPU and managed recovery checks passed. No sanitizer requested.
+
+| s10 setting | Mean encoding (2 trials) | Mean CLI | Sampled process-group RSS (two trials) | Owned GPU | Measured work + growing output |
+|---|---|---|---|---|---|
+| Reuse/native CPU | 5.385 seconds | 5.449 seconds | 54.422 / 55.520 MiB | 0 MiB | 8 MiB |
+| Reuse/byte records CPU | 5.473 seconds | 5.513 seconds | 54.953 / 53.875 MiB | 0 MiB | 4 MiB |
+| Reuse/native GPU | 4.366 seconds | 5.726 seconds | 174.711 / 179.715 MiB | 12.093 MiB | 8 MiB |
+| Reuse/byte records GPU | 4.284 seconds | 5.706 seconds | 178.145 / 177.977 MiB | 12.093 MiB | 4 MiB |
+
+Same 24.237 MiB principal encoding host ledger and chunk counts. Byte records
+reduce logical aggregate traffic 239983048→219052488 bytes (8.72%). CPU timing
+increased 1.64%, GPU decreased 1.88%; two warm profiled NFS trials do not establish
+a runtime gain. Output remains about four seconds, consistent with packing not
+removing metadata/truncation call costs. Total controller elapsed 151.307 seconds,
+small validation 10.931 seconds. Sampled memory is not a strict peak or isolated
+allocator measurement; physical allocation/reclaim and SSD/laptop remain unknown.
+
+Record-only byte mode is now small-case validated, explicitly optional. s16–18
+full workloads remain unrun. Next optional byte field storage must preserve native
+CPU/CUDA arithmetic and immutable artifacts while converting only private file
+payload. It needs extra bounded conversion scratch and padding/range/region checks;
+its runtime and full-size support remain unmeasured. Dense packing stays later.

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 13:44 | STREAM-032 | Prepared | [94477 verified; byte-field view ready for validation](2026-12-09-1344-codex-stream-032-prepared.md) |
+| 2026-12-09 13:27 | STREAM-032 | Started | [Verify byte records and integrate optional field storage](2026-12-09-1327-codex-stream-032-started.md) |
 | 2026-12-09 13:21 | STREAM-031 | Handoff | [94477 byte-record comparison submitted](2026-12-09-1321-codex-stream-031-handoff.md) |
 | 2026-12-09 13:19 | STREAM-031 | Prepared | [94476 measured; optional byte-record comparison ready](2026-12-09-1319-codex-stream-031-prepared.md) |
 | 2026-12-09 13:12 | STREAM-031 | Started | [Verify representative costs and isolate byte-packed records](2026-12-09-1312-codex-stream-031-started.md) |

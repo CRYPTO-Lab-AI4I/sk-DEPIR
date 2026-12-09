@@ -15,6 +15,7 @@ import (
 )
 
 type coefficientFixtureOptions struct {
+	FieldPacking  bool
 	RecordPacking string
 	DiskReuse     bool
 	PackedInput   bool
@@ -73,11 +74,15 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 	var source io.ReaderAt = messageFile
 	var packed *packedMessageReader
 	l := uint64(1) << uint(bits.Len64(2*h.K-2))
-	prefix, err := newFileFFTPlan(fileFFTOptions{InPlace: option.DiskReuse, Elements: l, Width: 4, TileBytes: 1024, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
+	fieldBits := 0
+	if option.FieldPacking {
+		fieldBits = 2 * s
+	}
+	prefix, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: option.DiskReuse, Elements: l, Width: 4, TileBytes: 1024, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
-	full, err := newFileFFTPlan(fileFFTOptions{InPlace: option.DiskReuse, Elements: h.N, Width: 4, TileBytes: 2048, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
+	full, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: option.DiskReuse, Elements: h.N, Width: 4, TileBytes: 2048, TransposeEdge: 16, HostLimit: 1 << 20, FuseLevels: 1})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,6 +122,10 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 				opts.DiskMode = "reuse"
 				opts.Output.Consume = true
 				opts.Output.RecordPacking = option.RecordPacking
+				if option.FieldPacking {
+					opts.FieldPacking = "byte"
+					opts.Output.FieldBits = 2 * s
+				}
 			}
 			clientPlan, err = newFileClientPlan(h, opts)
 			if err != nil {

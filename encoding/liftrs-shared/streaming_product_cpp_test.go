@@ -3,6 +3,7 @@
 package liftrs
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
@@ -61,22 +62,29 @@ func streamingProductFixture[Word transposeWord](t *testing.T, s, dim int) ([]Wo
 
 // Cheap no-device end-to-end file product preflight for the same scalar fixture,
 // FFT schedule and unaligned read-only section; no full resident FFT oracle.
-func TestStreamingFileProductCPU(t *testing.T) {
-	left, spectrum, want := streamingProductFixture[uint32](t, 4, 8)
+func checkStreamingFileProductCPU[Word transposeWord](t *testing.T, s int, packing bool) {
+	left, spectrum, want := streamingProductFixture[Word](t, s, 8)
 	width, n := uint64(4), uint64(len(left))
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 2})
+	if s > 16 {
+		width = 8
+	}
+	fieldBits := 0
+	if packing {
+		fieldBits = 2 * s
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{InPlace: packing, FieldBits: fieldBits, Elements: n, Width: width, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 4096, FuseLevels: 2})
 	if err != nil {
 		t.Fatal(err)
 	}
-	poly, _ := BinaryPolynomial(4)
-	m, err := cpp.NewWideMatrix(4, poly, 8, 4)
+	poly, _ := BinaryPolynomial(s)
+	m, err := cpp.NewWideMatrix(s, poly, 8, 4)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer m.Close()
 	directory := t.TempDir()
 	path := filepath.Join(directory, "work")
-	if err = os.WriteFile(path, fileFFTWordBytes(left, width), 0600); err != nil {
+	if err = writeFieldFFTFixture(path, fileFFTWordBytes(left, width), fieldBits); err != nil {
 		t.Fatal(err)
 	}
 	work, err := os.OpenFile(path, os.O_RDWR, 0600)
@@ -98,17 +106,28 @@ func TestStreamingFileProductCPU(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer source.Close()
-	backend := cpuFileFFTBackend[uint32](m, p, 4)
+	backend := cpuFileFFTBackend[Word](m, p, 4)
 	if _, err = applyFileFFT(p, work, scratch, false, backend, nil); err != nil {
 		t.Fatal(err)
 	}
-	if _, err = filePointwise(work, source, 53, n, p.TileWords, 3*p.TileWords*width, func(a, b []uint32) error { _, e := m.Pointwise32(a, b, 4); return e }, nil); err != nil {
-		t.Fatal(err)
+	cap := 3 * p.TileWords * width
+	if packing {
+		cap = 4 * p.TileWords * width
+	}
+	stats, e := filePointwise(work, source, 53, n, p.TileWords, cap, cppFileProduct[Word](m, 4), nil, fieldBits)
+	if e != nil || stats.ReadBytes != n*(width+p.Options.storedWidth()) || stats.WriteBytes != n*p.Options.storedWidth() {
+		t.Fatal("product physical payload", stats, e)
 	}
 	if _, err = applyFileFFT(p, work, scratch, true, backend, nil); err != nil {
 		t.Fatal(err)
 	}
-	if _, err = checkFileFFTSaved(path, fileFFTWordBytes(want, width)); err != nil {
-		t.Fatal(err)
+	if raw, e := readFieldFFTFixture(path, n*width, fieldBits); e != nil || !bytes.Equal(raw, fileFFTWordBytes(want, width)) {
+		t.Fatal("product scalar oracle", e)
 	}
+}
+
+func TestStreamingFileProductCPU(t *testing.T) { checkStreamingFileProductCPU[uint32](t, 4, false) }
+func TestStreamingByteFieldsProductCPU(t *testing.T) {
+	checkStreamingFileProductCPU[uint32](t, 16, true)
+	checkStreamingFileProductCPU[uint64](t, 18, true)
 }

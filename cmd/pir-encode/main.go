@@ -119,6 +119,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	f.SetOutput(stderr)
 	config := f.String("config", "", "version1 JSON recipe; relative paths resolve beside it")
 	dry := f.Bool("dry-run", false, "print unverified header/capacity plan; no backend, profile or output writes")
+	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
 	resume := f.Bool("resume", false, "verify/reuse completed output; no unfinished numerical restart")
@@ -132,6 +133,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	r, err := readRecipe(*config)
 	if err != nil {
 		return err
+	}
+	if *fieldPacking != "" {
+		r.Options.FieldPacking = *fieldPacking
 	}
 	if *recordPacking != "" {
 		r.Options.Output.RecordPacking = *recordPacking

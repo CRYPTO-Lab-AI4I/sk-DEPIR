@@ -33,7 +33,7 @@ func TestStreamingDiskReuseIntegration(t *testing.T) {
 		if e := os.Mkdir(directory, 0700); e != nil {
 			t.Fatal(e)
 		}
-		config := fileFFTIntegrationConfig{reuse, "packed", 1024, 16, 2}
+		config := fileFFTIntegrationConfig{InPlace: reuse, ReadMode: "packed", TileWords: 1024, Edge: 16, Fused: 2}
 		for _, dim := range []int{10, 11} {
 			for _, s := range []int{16, 18} {
 				var row map[string]any
@@ -69,7 +69,7 @@ func TestStreamingDiskReuseScale(t *testing.T) {
 		if e := os.Mkdir(directory, 0700); e != nil {
 			t.Fatal(e)
 		}
-		config := fileFFTIntegrationConfig{reuse, "packed", 65536, 256, 6}
+		config := fileFFTIntegrationConfig{InPlace: reuse, ReadMode: "packed", TileWords: 65536, Edge: 256, Fused: 6}
 		for _, dim := range []int{20, 21} {
 			for _, s := range []int{16, 18} {
 				var row map[string]any
@@ -114,6 +114,42 @@ func TestStreamingByteRecordsIntegration(t *testing.T) {
 			if e = os.WriteFile(filepath.Join(out, "record-cases.json"), append(raw, '\n'), 0600); e != nil {
 				t.Fatal(e)
 			}
+		}
+	}
+}
+
+func TestStreamingByteFieldsIntegration(t *testing.T) {
+	out, cache := os.Getenv("PIR_FIELDS_OUT"), os.Getenv("PIR_FIELDS_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit temporary field storage comparison")
+	}
+	result := map[string]any{"encodings": []map[string]any{}, "transforms": []map[string]any{}}
+	save := func() {
+		raw, e := json.MarshalIndent(result, "", "  ")
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = os.WriteFile(filepath.Join(out, "field-cases.json"), append(raw, '\n'), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	for _, packed := range []bool{false, true} {
+		directory := filepath.Join(cache, fmt.Sprintf("field-byte-%t", packed))
+		if e := os.Mkdir(directory, 0700); e != nil {
+			t.Fatal(e)
+		}
+		config := fileFFTIntegrationConfig{FieldPacking: packed, InPlace: true, ReadMode: "packed", TileWords: 8192, Edge: 64, Fused: 3}
+		for _, dim := range []int{14, 15} {
+			row := measureFileFFTIntegration[uint64](t, 18, dim, directory, config)
+			row["field_byte"] = packed
+			result["transforms"] = append(result["transforms"].([]map[string]any), row)
+			save()
+		}
+		for _, s := range []int{4, 6} {
+			row := measureVerifiedFileCoefficients(t, s, directory, coefficientFixtureOptions{FieldPacking: packed, DiskReuse: true, RecordPacking: "byte", PackedInput: true, CompleteMode: "bucket"})
+			row["field_byte"] = packed
+			result["encodings"] = append(result["encodings"].([]map[string]any), row)
+			save()
 		}
 	}
 }

@@ -102,7 +102,7 @@ func transposeWordFile(p fileTransposePlan, source io.ReaderAt, destination io.W
 				offset := ((firstRow+row)*p.Columns + firstColumn) * p.Width
 				n, err := source.ReadAt(segment, int64(offset))
 				stats.ReadCalls++
-				stats.ReadBytes += uint64(n)
+				stats.ReadBytes += storedTransferBytes(source, n)
 				if n != len(segment) || (err != nil && err != io.EOF) {
 					stats.Read += time.Since(began)
 					if err == nil {
@@ -138,7 +138,7 @@ func transposeWordFile(p fileTransposePlan, source io.ReaderAt, destination io.W
 				offset := ((firstColumn+column)*p.Rows + firstRow) * p.Width
 				n, err := destination.WriteAt(segment, int64(offset))
 				stats.WriteCalls++
-				stats.WriteBytes += uint64(n)
+				stats.WriteBytes += storedTransferBytes(destination, n)
 				if err != nil || n != len(segment) {
 					stats.Write += time.Since(began)
 					if err == nil {

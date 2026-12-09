@@ -119,3 +119,18 @@ func TestByteRecordsDryRun(t *testing.T) {
 		t.Fatal("record width ledger", r.Plan)
 	}
 }
+
+func TestByteFieldsDryRun(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run", "-disk-mode", "reuse", "-record-packing", "byte", "-field-packing", "byte"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var r report
+	if e := json.Unmarshal(out.Bytes(), &r); e != nil {
+		t.Fatal(e)
+	}
+	if r.Plan.Options.FieldPacking != "byte" || r.Plan.WorkspaceBytes != r.Plan.Header.N {
+		t.Fatal("field width ledger", r.Plan)
+	}
+}

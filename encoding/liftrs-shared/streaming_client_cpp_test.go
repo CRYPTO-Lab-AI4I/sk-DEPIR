@@ -53,6 +53,12 @@ func checkStreamingClientCPU(t *testing.T, reuse bool, packing ...string) {
 		options.Output.Consume = true
 		if len(packing) > 0 {
 			options.Output.RecordPacking = packing[0]
+			if len(packing) > 1 {
+				options.FieldPacking = packing[1]
+				options.Prefix.FieldBits = 2 * h.Spec.FieldDegree
+				options.Full.FieldBits = options.Prefix.FieldBits
+				options.Output.FieldBits = options.Prefix.FieldBits
+			}
 		}
 	}
 	plan, err := newFileClientPlan(h, options)
@@ -149,3 +155,5 @@ func TestStreamingClientCPU(t *testing.T)          { checkStreamingClientCPU(t, 
 func TestStreamingDiskReuseClientCPU(t *testing.T) { checkStreamingClientCPU(t, true) }
 
 func TestStreamingByteRecordsClientCPU(t *testing.T) { checkStreamingClientCPU(t, true, "byte") }
+
+func TestStreamingByteFieldsClientCPU(t *testing.T) { checkStreamingClientCPU(t, true, "byte", "byte") }
