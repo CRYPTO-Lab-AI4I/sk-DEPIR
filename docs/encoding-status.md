@@ -134,7 +134,7 @@ end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
 **2026-12-09 implementation update:** the optional `-disk-mode reuse` prototype
 now connects both storage changes for shared CPU/CUDA arithmetic. Genuine small-case
-validation and a matched comparison are being prepared in
+validation and a matched comparison were submitted as **94467** in
 [streaming-disk-reuse](../experiments/streaming-disk-reuse/report.md); no passing
 production integration or full-size measurement yet. Defaults are unchanged.
 Packing remains a design, not an implemented mode.

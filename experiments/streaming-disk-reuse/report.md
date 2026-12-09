@@ -4,7 +4,11 @@ STREAM-029. **Implemented prototype, validation pending.** No passing encoding o
 large-size result is claimed. [Plan](../../docs/encoding-scaling.md#stream-019-implementation-sequence-after-the-disk-audit),
 [capacity/audit](../streaming-workspace-study/report.md), [runner](run.py),
 [Slurm wrapper](run.sbatch), [integration test](../../encoding/liftrs-shared/streaming_disk_cuda_test.go).
-Source revision and receipt/results links are recorded on submission.
+Submitted **94467**, pinned source `2574b7ae93f939e03b9562b0cc4e7a1651cb76a6`.
+[Submission receipt](submission.json), [results destination](runs/reuse-01/),
+[Slurm log destination](slurm-94467.log). These destination links may not exist
+until the worker starts. No scheduler state or results inspected after submission;
+local completion notifier registered outside Git.
 
 ## Implementation and invariants
 

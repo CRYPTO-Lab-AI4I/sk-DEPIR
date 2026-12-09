@@ -1,0 +1,22 @@
+{
+  "job_id": "94467",
+  "name": "reuse-01",
+  "recorded_utc": "2026-12-09T12:56:26.156740+00:00",
+  "revision": "2574b7ae93f939e03b9562b0cc4e7a1651cb76a6",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-disk-reuse/slurm-%j.log",
+    "experiments/streaming-disk-reuse/run.sbatch",
+    "reuse-01",
+    "--revision",
+    "2574b7ae93f939e03b9562b0cc4e7a1651cb76a6"
+  ],
+  "results": "experiments/streaming-disk-reuse/runs/reuse-01",
+  "log": "experiments/streaming-disk-reuse/slurm-94467.log",
+  "cache": ".cache/liftrs/streaming-disk-reuse/reuse-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing one-H200 streaming validation subset; no resource increase.",
+  "scope": "Matched small genuine s4/s6 complete CPU/CUDA encodings; square/rectangular s16/s18 field transforms on 1024/2048 elements; ordinary builds/CLI and source-binding regressions. Not full s16\u201318 encoding.",
+  "scheduler_stderr": ""
+}

@@ -5460,3 +5460,7 @@ are projections. Rectangular transposes add up to 3 TiB aggregate I/O at s18; ch
 relocation, hashes and indexing add work. Unknown full-size runtime is not free.
 No slower mode becomes an automatic fallback. s14 scaling and its pending budget
 remain deferred while this work proceeds.
+
+Implementation source `2574b7ae` was submitted as **94467** within the unchanged
+one-H200 streaming validation budget. [Receipt/report](../experiments/streaming-disk-reuse/report.md).
+No results inspected; await completion notice before dependent work or scaling.
