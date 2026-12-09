@@ -13,7 +13,7 @@ import (
 
 func TestStreamingDiskReuseTranspose(t *testing.T) {
 	for _, width := range []uint64{4, 8} {
-		for _, shape := range [][2]uint64{{16, 16}, {32, 16}, {16, 32}} {
+		for _, shape := range [][2]uint64{{4, 4}, {8, 4}, {4, 8}, {16, 16}, {32, 16}, {16, 32}} {
 			rows, cols := shape[0], shape[1]
 			n := rows * cols
 			input := make([]byte, n*width)
@@ -60,6 +60,15 @@ func TestStreamingDiskReuseTranspose(t *testing.T) {
 			passes := uint64(1)
 			if rows != cols {
 				passes = 2
+			}
+			if min(rows, cols) == 4 {
+				calls := uint64(1)
+				if rows != cols {
+					calls = 10
+				}
+				if stats.ReadCalls != calls || stats.WriteCalls != calls {
+					t.Fatal("whole square was split into row calls", stats)
+				}
 			}
 			if stats.ReadBytes != passes*n*width || stats.WriteBytes != passes*n*width {
 				t.Fatal("transpose traffic", stats)

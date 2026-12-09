@@ -1,0 +1,28 @@
+File: disk-reuse.test
+Build ID: 4515d881f814f548b7ee6cf8a209e55c4a6eda0d
+Type: cpu
+Time: 2026-12-09 13:57:24 CET
+Duration: 13.86s, Total samples = 1.05s ( 7.58%)
+Showing nodes accounting for 1.05s, 100% of 1.05s total
+Showing top 20 nodes out of 199
+      flat  flat%   sum%        cum   cum%
+     0.48s 45.71% 45.71%      0.48s 45.71%  runtime.cgocall
+     0.28s 26.67% 72.38%      0.28s 26.67%  internal/runtime/syscall/linux.Syscall6
+     0.07s  6.67% 79.05%      0.07s  6.67%  [disk-reuse.test]
+     0.03s  2.86% 81.90%      0.03s  2.86%  [libc.so.6]
+     0.03s  2.86% 84.76%      0.05s  4.76%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+     0.03s  2.86% 87.62%      0.03s  2.86%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared/field.QuadraticField.Mul
+     0.02s  1.90% 89.52%      0.02s  1.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newBoundedPreparationProducts
+     0.01s  0.95% 90.48%      0.01s  0.95%  encoding/json/jsontext.(*encoderState).reformatObject
+     0.01s  0.95% 91.43%      0.02s  1.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+     0.01s  0.95% 92.38%      0.01s  0.95%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.Product.Mul
+     0.01s  0.95% 93.33%      0.02s  1.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.karatsuba
+     0.01s  0.95% 94.29%      0.01s  0.95%  runtime.(*unwinder).initAt
+     0.01s  0.95% 95.24%      0.01s  0.95%  runtime.SetFinalizer
+     0.01s  0.95% 96.19%      0.01s  0.95%  runtime.exitsyscallTryGetP
+     0.01s  0.95% 97.14%      0.01s  0.95%  runtime.mapassign_faststr
+     0.01s  0.95% 98.10%      0.01s  0.95%  runtime.memmove
+     0.01s  0.95% 99.05%      0.01s  0.95%  runtime.scanblock
+     0.01s  0.95%   100%      0.25s 23.81%  syscall.Syscall6
+         0     0%   100%      0.02s  1.90%  encoding/json.(*Encoder).Encode
+         0     0%   100%      0.02s  1.90%  encoding/json.MarshalIndent

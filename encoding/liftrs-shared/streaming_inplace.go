@@ -105,6 +105,9 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 	err = func() error {
 		a, b := make([]byte, edge*edge*p.Width), make([]byte, edge*edge*p.Width)
 		load := func(raw []byte, base, r, col uint64) error {
+			if edge == c {
+				return read(raw, base*p.Width)
+			} // One contiguous square, not c separate row reads.
 			for j := uint64(0); j < edge; j++ {
 				if e := read(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width); e != nil {
 					return e
@@ -113,6 +116,9 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 			return nil
 		}
 		save := func(raw []byte, base, r, col uint64) error {
+			if edge == c {
+				return write(raw, base*p.Width)
+			}
 			for j := uint64(0); j < edge; j++ {
 				if e := write(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width); e != nil {
 					return e

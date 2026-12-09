@@ -121,10 +121,13 @@ retaining no P/spectrum payload arrays.
 **Current priority: reduce working disk without repeating arithmetic.** The
 [storage study](experiments/streaming-workspace-study/report.md) projects working
 payload of 32/128/512 GiB at s16/17/18 by combining in-place transforms with
-consuming bucket output. The [optional reuse prototype and validation plan](
+consuming bucket output. The [optional reuse prototype and validation results](
 experiments/streaming-disk-reuse/report.md) implement that combination through
 `pir-encode -disk-mode reuse -config recipe.json` (bucket ordering required).
-It adds I/O and index/hash work; full-size runtime and physical disk savings are
+Small genuine CPU/CUDA cases and ordinary recovery **passed 94467**; tiny s6
+encoding grew from 1.04→2.22 seconds CPU / 1.20→2.15 seconds GPU while halving
+logical working payload. A [representative comparison](experiments/streaming-disk-scale/report.md)
+is next before packing. It adds I/O and index/hash work; full-size runtime and physical disk savings are
 unmeasured. Existing defaults stay. Packing is a later measured step; the
 20/80/384 GiB byte-aligned and 18/78/336 GiB dense figures remain projections.
 s14 scaling and its pending budget request are deferred.

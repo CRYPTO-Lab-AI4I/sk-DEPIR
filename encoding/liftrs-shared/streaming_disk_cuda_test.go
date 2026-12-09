@@ -55,3 +55,39 @@ func TestStreamingDiskReuseIntegration(t *testing.T) {
 		}
 	}
 }
+
+// Larger bounded transform traffic, independent of the complete s10 CLI trial.
+// This measures the new storage version; 94467 remains the original tiny proof.
+func TestStreamingDiskReuseScale(t *testing.T) {
+	out, cache := os.Getenv("PIR_DISK_SCALE_OUT"), os.Getenv("PIR_DISK_SCALE_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit representative disk I/O measurement")
+	}
+	var cases []map[string]any
+	for _, reuse := range []bool{false, true} {
+		directory := filepath.Join(cache, fmt.Sprintf("reuse-%t", reuse))
+		if e := os.Mkdir(directory, 0700); e != nil {
+			t.Fatal(e)
+		}
+		config := fileFFTIntegrationConfig{reuse, "packed", 65536, 256, 6}
+		for _, dim := range []int{20, 21} {
+			for _, s := range []int{16, 18} {
+				var row map[string]any
+				if s == 16 {
+					row = measureFileFFTIntegration[uint32](t, s, dim, directory, config)
+				} else {
+					row = measureFileFFTIntegration[uint64](t, s, dim, directory, config)
+				}
+				row["reuse"] = reuse
+				cases = append(cases, row)
+				raw, e := json.MarshalIndent(cases, "", "  ")
+				if e != nil {
+					t.Fatal(e)
+				}
+				if e = os.WriteFile(filepath.Join(out, "fft-cases.json"), append(raw, '\n'), 0600); e != nil {
+					t.Fatal(e)
+				}
+			}
+		}
+	}
+}

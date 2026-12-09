@@ -1,7 +1,7 @@
 # Optional streaming disk reuse: shared CPU/CUDA prototype
 
-STREAM-029. **Implemented prototype, validation pending.** No passing encoding or
-large-size result is claimed. [Plan](../../docs/encoding-scaling.md#stream-019-implementation-sequence-after-the-disk-audit),
+STREAM-029. **Small-case validation passed job 94467.** Full-size runtime/physical allocation
+remain unmeasured. [Plan](../../docs/encoding-scaling.md#stream-019-implementation-sequence-after-the-disk-audit),
 [capacity/audit](../streaming-workspace-study/report.md), [runner](run.py),
 [Slurm wrapper](run.sbatch), [integration test](../../encoding/liftrs-shared/streaming_disk_cuda_test.go).
 Submitted **94467**, pinned source `2574b7ae93f939e03b9562b0cc4e7a1651cb76a6`.
@@ -103,7 +103,45 @@ Runner preflight (`--check`), shell syntax (`bash -n`), Go formatting and
 work ([recorded evidence](../streaming-client-api/runs/api-01/results.json)); the
 new suite retains existing 180/420/615-second phase bounds and controller headroom.
 No extra calibration job is needed for these small existing workload shapes.
-Actual Go/native/CUDA/ordinary-build execution awaits the submitted validation;
-no benchmark result is implied. After the completion notice, inspect saved receipts,
-logs, cases, profiles and hashes once, update the primary reference, then choose a
-representative size within the existing budget before implementing packing.
+Go/native/CUDA/ordinary-build execution and saved evidence subsequently passed
+94467, as recorded below. A representative measurement within the existing budget
+remains next before packing.
+
+## Verified result 94467
+
+[Raw results](runs/reuse-01/results.json), [per-case evidence](runs/reuse-01/cases.json),
+[analysis](runs/reuse-01/analysis.json), [analysis script](analyze.py),
+[validation log](runs/reuse-01/validation.log), [ordinary builds](runs/reuse-01/ordinary.log),
+[profile](runs/reuse-01/cpu.pprof), [profile summary](runs/reuse-01/profile.log),
+[controller progress](runs/reuse-01/progress.jsonl), [Slurm log](slurm-94467.log).
+
+Receipt and producing revision matched; all 108 retained payload hashes and the
+binary hash rechecked. All eight complete encoding samples and 32 transform
+samples passed their oracles; guarded byte/scalar/coverage/checksum/source-binding,
+CLI and recovery regressions passed. The older `TestStreamingCanonicalIntegration`
+opt-in suite skipped because its separate environment was unset; the dedicated
+new genuine complete integration did run. No CUDA sanitizer was requested.
+
+| Genuine size | Mode | CPU encoding time | GPU encoding time | Working-file payload |
+|---|---|---|---|---|
+| s4 (256 symbols) | Standard | 0.0380 seconds | 0.0398 seconds | 4 KiB planned; retained after output |
+| s4 (256 symbols) | Reuse | 0.0681 seconds | 0.0721 seconds | 2 KiB measured peak, including growing output |
+| s6 (4096 symbols) | Standard | 1.0431 seconds | 1.2007 seconds | 64 KiB planned; retained after output |
+| s6 (4096 symbols) | Reuse | 2.2217 seconds | 2.1523 seconds | 32 KiB measured peak, including growing output |
+
+All hashes match across modes/backends for a given input. Source/code hashes and
+packed oracles are saved in the raw evidence; consumed files finish at zero length.
+At s6, logical aggregate reads+writes grew 1,570,968→1,664,664 bytes (5.96%); tiny
+encoding latency grew 2.13× CPU/1.79× GPU. Timings are profiled single trials on
+HPC NFS; call latency/shape/setup dominate these tiny tests. They are not s16–18
+penalty estimates. Larger square-tile coalescing and a representative measurement
+are next, before packing or default adoption.
+
+Controller elapsed 84.908 seconds, validation phase 14.164 seconds; sampled
+validation process-group RSS 150.391 MiB. This is not a per-mode memory comparison.
+Owned GPU memory stayed below the 512 MiB cap; exact per-case values are in the
+raw results. The profile includes fixtures and all validation, mostly cgo/syscall
+work, and is diagnostic rather than an encoder-only CPU breakdown. Filesystem:
+HPC `/hpc/home` NFS. Allocation blocks/snapshots and laptop/SSD performance remain
+unknown. Reproduce the verification with `python3 -B experiments/streaming-disk-reuse/analyze.py`;
+large cache files remain at the receipt location, outside Git.

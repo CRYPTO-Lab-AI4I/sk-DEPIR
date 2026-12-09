@@ -57,7 +57,12 @@ def verify(fixture,cases):
         assert 0<a['BackendOwnedHostBytes']<=p['Options']['BackendHostReserve']
         assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=p['Options']['HostBufferLimit']
         assert p['Options']['Prefix']['FuseLevels']==schedule.get('prefix_fuse_levels',schedule['fuse_levels']) and p['Options']['Full']['FuseLevels']==schedule['fuse_levels']
-        assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==16*CONFIG['n']
+        disk_mode=schedule.get('disk_mode','')
+        assert p['Options'].get('DiskMode','')==disk_mode
+        assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==(8 if disk_mode=='reuse'else 16)*CONFIG['n']
+        if disk_mode=='reuse':
+            output=a['Encoding']['Output']
+            assert 0<output['PeakWorkBytes']<=8*CONFIG['n'] and output['PeakWorkAndOutputBytes']<=8*CONFIG['n']
         assert 0<=a['BackendOwnedDeviceBytes']<=p['DeviceBytes']<=512<<20
         if row['backend']=='cpu':assert a['BackendOwnedDeviceBytes']==0
         else:assert a['BackendOwnedDeviceBytes']>0
@@ -74,9 +79,10 @@ def reuse_reference(data,out,record):
     assert previous['status']=='passed' and previous['job_id']==CONFIG['reference_job_id']
     fixture=previous['fixture']
     assert tuple(fixture[k]for k in ('s','t','k','n'))==tuple(CONFIG[k]for k in ('s','t','k','n'))
-    assert fixture['code_sha256']==CONFIG['code_sha256'] and fixture['reference']==CONFIG['reference']
+    assert fixture['code_sha256']==CONFIG['code_sha256']
+    if CONFIG.get('reference'):assert fixture.get('reference')==CONFIG['reference']
     source=Path(previous['cache'])/'data'
-    provenance=dict(results=str(path),results_sha256=CONFIG['reference_results_sha256'],job_id=previous['job_id'],revision=previous['revision'],profile_kind='historical resident reference, not rerun or current-job allocation',files={})
+    provenance=dict(results=str(path),results_sha256=CONFIG['reference_results_sha256'],job_id=previous['job_id'],revision=previous['revision'],profile_kind='historical '+fixture.get('reference','independent-go')+' reference, not rerun or current-job allocation',files={})
     for name in ('message-packed.bin','oracle-packed.bin'):
         origin=source/name;expected=previous['payloads'][str(origin)]
         assert origin.stat().st_size==expected['bytes']
@@ -133,6 +139,7 @@ def workload(run,source,cache,out,record,env,go):
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
         options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=8,TagBytes=65536,BucketBytes=4096,ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(data/'online.bin'),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}
@@ -159,7 +166,9 @@ def workload(run,source,cache,out,record,env,go):
         elif p.name=='message-packed.bin':
             assert size==(CONFIG['k']*CONFIG['s']+7)//8
             if record['fixture'].get('input_sha256'):assert digest==record['fixture']['input_sha256']
-        elif p.name.startswith('work-'):assert size==8*CONFIG['n']
+        elif p.name.startswith('work-'):
+            schedule=next(schedule for schedule,backend,label in case_schedule()if p.parent.name==label+'-session')
+            assert size==(0 if schedule.get('disk_mode')=='reuse'else 8*CONFIG['n'])
         elif p.name=='owner.lock':assert size==0
         else:assert p.name in ('source.json','output-ready.json','commit.json')and size<=65536
         record['payloads'][str(p)]=dict(bytes=size,sha256=digest)

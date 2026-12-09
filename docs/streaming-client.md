@@ -289,7 +289,10 @@ storage route; library callers set `StreamingClientOptions.DiskMode = "reuse"`.
 Empty or `"standard"` retains the existing path. Reuse requires `Output.Mode =
 "bucket"`, power-of-two `BucketBytes` and power-of-two transpose edges. It uses
 unchanged arithmetic callbacks and verified source formats for CPU and CUDA.
-Small genuine integration validation is pending; full s16–18 streaming remains unrun.
+Small genuine s4/s6 CPU/CUDA integration and ordinary recovery passed 94467;
+full s16–18 streaming remains unrun. Tiny NFS cases were 1.8–2.1× slower at s6;
+this does not estimate a full-size penalty. The next
+[representative measurement](../experiments/streaming-disk-scale/report.md) precedes packing.
 See the [implementation/measurement report](../experiments/streaming-disk-reuse/report.md).
 
 Square transforms swap paired tiles; 2:1 prefix rectangles additionally shuffle

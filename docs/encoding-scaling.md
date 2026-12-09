@@ -5464,3 +5464,15 @@ remain deferred while this work proceeds.
 Implementation source `2574b7ae` was submitted as **94467** within the unchanged
 one-H200 streaming validation budget. [Receipt/report](../experiments/streaming-disk-reuse/report.md).
 No results inspected; await completion notice before dependent work or scaling.
+
+**94467 verified:** all eight genuine complete samples and 32 transform samples,
+unit/ordinary/CLI/managed recovery checks passed; 108 payload hashes and binary
+hash rechecked. Tiny s6 CPU 1.043→2.222 seconds / GPU 1.201→2.152 seconds while
+logical working peak halves to 32 KiB. No full-size runtime claim. See
+[verified evidence](../experiments/streaming-disk-reuse/report.md#verified-result-94467).
+Next execute step 5 using retained s10 independent-oracle data, paired reverse
+ordering and larger s16/s18-field 1024K/2048K-element transforms under the same
+budget ([runner/resources](../experiments/streaming-disk-scale/report.md)). One
+whole-square coalescing change removes redundant file calls at unchanged byte
+traffic/RAM/arithmetic; focused checks accompany that source. Packing remains
+subsequent; defaults and original caches stay intact.

@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-09 13:05 | STREAM-030 | Prepared | [94467 verified; representative disk comparison ready](2026-12-09-1305-codex-stream-030-prepared.md) |
+| 2026-12-09 12:59 | STREAM-030 | Started | [Verify 94467 and measure disk-reuse costs](2026-12-09-1259-codex-stream-030-started.md) |
 | 2026-12-09 12:57 | STREAM-029 | Handoff | [94467 submitted; await completion without polling](2026-12-09-1257-codex-stream-029-handoff.md) |
 | 2026-12-09 12:55 | STREAM-029 | Prepared | [Joint optional disk-reuse prototype ready for bounded validation](2026-12-09-1255-codex-stream-029-prepared.md) |
 | 2026-12-09 12:44 | STREAM-029 | Started | [Implement joint disk-reuse prototype](2026-12-09-1244-codex-stream-029-started.md) |

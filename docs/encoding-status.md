@@ -132,16 +132,19 @@ end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
 
 ### Disk reduction without recomputation: projections only
 
-**2026-12-09 implementation update:** the optional `-disk-mode reuse` prototype
-now connects both storage changes for shared CPU/CUDA arithmetic. Genuine small-case
-validation and a matched comparison were submitted as **94467** in
-[streaming-disk-reuse](../experiments/streaming-disk-reuse/report.md); no passing
-production integration or full-size measurement yet. Defaults are unchanged.
-Packing remains a design, not an implemented mode.
+**2026-12-09 validation update:** optional `-disk-mode reuse` passed genuine small
+CPU/CUDA encoding and ordinary builds/recovery in **94467**.
+[Measured evidence](../experiments/streaming-disk-reuse/report.md#verified-result-94467):
+s6 CPU encoding 1.043→2.222 seconds, GPU 1.201→2.152 seconds, logical workfile
+payload 64 KiB planned standard→32 KiB measured reuse peak (including growing
+output). Sampled suite RSS 150.391 MiB; not isolated per-mode peaks. This is a tiny
+profiled HPC NFS trial, not a full-size runtime penalty. A representative s10
+comparison and larger transforms are [prepared](../experiments/streaming-disk-scale/report.md).
+Packing remains a design; full s16–18 streaming remains unrun and defaults unchanged.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
-The study measured no production encoder; the optional prototype is pending
-validation and no default has changed. Transform scratch and output-tag
+The study modeled capacity; the prototype subsequently passed small genuine
+validation in 94467 and no default has changed. Transform scratch and output-tag
 copies are separate peaks; fixing only the former does not reduce the overall
 maximum. Proposed cumulative routes preserve the same encoding arithmetic:
 
@@ -154,8 +157,9 @@ maximum. Proposed cumulative routes preserve the same encoding arithmetic:
 
 New numbers are peak payload projections, not measured large-size support or
 resource admission. Twelve tiny transpose and twelve symbolic output-layout
-cases preserve bytes/order/coverage without extra arithmetic transforms; native/
-GPU/PIR integration and runtime remain untested. Prefix rectangular in-place
+cases preserve bytes/order/coverage without extra arithmetic transforms; small
+native/GPU integration passed separately in 94467, while full-size integration
+and runtime remain untested. Prefix rectangular in-place
 rearrangement adds up to3 TiB aggregate I/O at s18; chunk relocation/packing/hashes
 add CPU/I/O costs. A suggested s18 ordering layout uses 768 MiB bucket queues,
 128 MiB compact index and 64 MiB bucket values, extra to runtime/metadata.
@@ -166,7 +170,7 @@ versus the current 2.08 TiB model. Filesystem reclaim/durability and runtime nee
 validation. Secret permutation remains deferred; canonical codeword order cannot
 be omitted. Current validated paths stay available, new disk-saving modes would
 be explicit. s14 scaling and its pending budget request are deferred while this
-user-requested exploration takes priority; no jobs launched.
+user-requested disk work takes priority; only bounded validation jobs are admitted.
 
 ### Streaming bottleneck audit and first resource API
 
