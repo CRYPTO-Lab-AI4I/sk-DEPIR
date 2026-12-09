@@ -1,0 +1,22 @@
+{
+  "job_id": "94480",
+  "name": "disk-01",
+  "recorded_utc": "2026-12-09T14:14:42.433985+00:00",
+  "revision": "675578b6777166d8b3a7c6d34e781f1511b9527e",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-disk-s13/slurm-%j.log",
+    "experiments/streaming-disk-s13/run.sbatch",
+    "disk-01",
+    "--revision",
+    "675578b6777166d8b3a7c6d34e781f1511b9527e"
+  ],
+  "results": "experiments/streaming-disk-s13/runs/disk-01",
+  "log": "experiments/streaming-disk-s13/slurm-94480.log",
+  "cache": ".cache/liftrs/streaming-disk-s13/disk-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94479 verified. Explicit CPU/CUDA header-only preflight fits 64 MiB root buffer cap.",
+  "scope": "Four complete s13 disk-saving CPU/CUDA runs: conservative/batched existing tag and chunk parameters, native fields and byte records, retained historical resident-C++ input/oracle/profile 94092, ordinary recovery. Planned work256 MiB and principal host26.133/59.695 MiB. No new preprocessing/reference encoding, full s16\u201318 run or dense mode.",
+  "scheduler_stderr": ""
+}

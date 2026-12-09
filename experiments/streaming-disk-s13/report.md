@@ -1,11 +1,14 @@
 # Complete s13 disk-saving CPU/CUDA validation and batching
 
-STREAM-034. **Prepared; measurement pending.**
+STREAM-034. **Submitted 94480; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [header-only preflight](preflight.py), [saved preflight](preflight.json),
 [runner regression](test_runner.py), [shared CLI harness](../streaming-client-cli/run.py),
 [preceding chunk measurement](../streaming-output-chunks/report.md#verified-result-94479).
-Source revision/receipt/results destinations follow submission.
+Pinned source `675578b6777166d8b3a7c6d34e781f1511b9527e`.
+[Receipt](submission.json), [results destination](runs/disk-01/),
+[Slurm log destination](slurm-94480.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 ## Retained workload and scope
 

@@ -48,7 +48,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
-|13 reuse/byte records |Pending; work256 MiB projected; principal host26.133/59.695 MiB; runtime/RSS unknown |Pending; same work/host; GPU plan80 MiB including reserve; runtime/RSS unknown |[Prepared with header-only preflight](../experiments/streaming-disk-s13/report.md) |
+|13 reuse/byte records |Pending; work256 MiB projected; principal host26.133/59.695 MiB; runtime/RSS unknown |Pending; same work/host; GPU plan80 MiB including reserve; runtime/RSS unknown |[Submitted 94480; preflight passed](../experiments/streaming-disk-s13/report.md) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 

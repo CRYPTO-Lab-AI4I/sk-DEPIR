@@ -5550,3 +5550,7 @@ and64 MiB cap checks before submission. [Plan/resources](../experiments/streamin
 No kernel changes/redundant wide suite; dataset scaling and preset costs, not
 single-knob or unprofiled performance attribution. s14 larger resource request
 stays deferred, dense bits conditional on benefit and runtime evidence.
+
+Larger complete s13 disk-saving validation submitted as **94480**, source
+`675578b6`, unchanged existing budget. [Receipt/results destinations](../experiments/streaming-disk-s13/report.md).
+No results inspected; await completion notice before dependent implementation/scaling.
