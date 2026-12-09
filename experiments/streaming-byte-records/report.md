@@ -1,12 +1,15 @@
 # Byte-packed temporary records, independent of arithmetic width
 
-STREAM-031. **Prototype prepared; validation pending.**
+STREAM-031. **Submitted 94477; validation pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch),
 [record codec](../../encoding/liftrs-shared/streaming_records.go),
 [consuming output](../../encoding/liftrs-shared/streaming_consuming.go),
 [codec/capacity tests](../../encoding/liftrs-shared/streaming_records_test.go),
 [preceding measurement](../streaming-disk-scale/report.md#verified-result-94476).
-Pinned revision/receipt/results destinations follow submission.
+Pinned source `85ef650aec8f6ed3b2f8b152dcb8cded0d629e17`.
+[Receipt](submission.json), [results destination](runs/records-01/),
+[Slurm log destination](slurm-94477.log). Destinations may not exist before the
+worker starts. Local completion notifier registered outside Git; no agent polling.
 
 ## Choice and invariant
 

@@ -149,7 +149,9 @@ Standard remains the default. Next isolate optional byte suffix records at equal
 chunk counts ([prototype/validation plan](../experiments/streaming-byte-records/report.md)).
 Native field files remain unchanged: suffix packing alone projects 20/128/512 GiB
 working payload at s16/17/18; reaching 20/80/384 GiB also needs byte field storage.
-Both new packing projections remain unvalidated. Full s16–18 streaming stays unrun.
+Byte-record validation was submitted as **94477**; field packing is not yet
+implemented. Both full-size packing projections remain unvalidated. Full s16–18
+streaming stays unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine

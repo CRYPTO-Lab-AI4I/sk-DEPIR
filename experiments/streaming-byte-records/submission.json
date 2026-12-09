@@ -1,0 +1,22 @@
+{
+  "job_id": "94477",
+  "name": "records-01",
+  "recorded_utc": "2026-12-09T13:21:03.154428+00:00",
+  "revision": "85ef650aec8f6ed3b2f8b152dcb8cded0d629e17",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-byte-records/slurm-%j.log",
+    "experiments/streaming-byte-records/run.sbatch",
+    "records-01",
+    "--revision",
+    "85ef650aec8f6ed3b2f8b152dcb8cded0d629e17"
+  ],
+  "results": "experiments/streaming-byte-records/runs/records-01",
+  "log": "experiments/streaming-byte-records/slurm-94477.log",
+  "cache": ".cache/liftrs/streaming-byte-records/records-01",
+  "resources": "HPC: 1 H200, 512 MiB aggregate owned-device cap; 4 CPU cores, 16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap; 2 GiB new retained cache, 4 GiB scratch; 20-minute controller, 30-minute scheduler",
+  "admission": "Unchanged existing streaming validation subset; 94476 verified before dependent packing prototype.",
+  "scope": "Optional byte suffix records at equal records/chunk and native field slots: s10 CPU/CUDA comparison using retained independent Go input/oracle, ordinary recovery, genuine s4/s6, codec/invalid-payload/capacity checks. Not full-size encoding or field storage packing.",
+  "scheduler_stderr": ""
+}

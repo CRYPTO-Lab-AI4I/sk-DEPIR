@@ -5493,3 +5493,7 @@ native defaults. [Byte-record prototype/resources](../experiments/streaming-byte
 remains pending validation, unchanged experiment budget. Chunk-call/reclamation
 optimization may still be necessary regardless of packing; do not describe byte
 reduction as runtime improvement without measurement.
+
+Byte-record substep submitted as **94477**, pinned source `85ef650a`, unchanged
+existing budget. [Receipt/results destinations](../experiments/streaming-byte-records/report.md).
+No results inspected; await completion notice before dependent implementation.
