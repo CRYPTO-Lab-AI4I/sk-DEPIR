@@ -35,7 +35,9 @@ arithmetic/native fields,64 MiB tiles, prefix/full fusion11/10,4 MiB tags and fi
 Reuse input/oracle/profile from[94483 saved evidence](../streaming-disk-s14-gpu/runs/disk-01/results.json)
 with pinned result/profile hashes. Its fixture profile covers retained-code/output
 verification and seed71 input generation, not a reference encoding; the new job
-records that provenance. No input regeneration, preprocessing or reference encoding.
+records that provenance. No input regeneration, preprocessing or reference encoding. The older direct
+oracle-copy preset is disabled here; the pinned completed-result adapter supplies
+the oracle once, avoiding a redundant copy.
 Borrow original verified1.19 GiB preprocessing read-only; newly owned copied input,
 oracle, private work/output/binaries stay within 2 GiB new-cache guard. Original
 source is still part of accessible client storage, not a new disk saving claim.

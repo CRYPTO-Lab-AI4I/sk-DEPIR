@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 PREVIOUS=runpy.run_path(str(ROOT/'experiments/streaming-disk-s14-gpu/run.py'))
 CLI=PREVIOUS['CLI']
-CONFIG=dict(PREVIOUS['CONFIG'],fixture_checks=None,
+CONFIG=dict(PREVIOUS['CONFIG'],fixture_checks=None,oracle_name=None,
     reference_results='streaming-disk-s14-gpu/runs/disk-01/results.json',
     reference_results_sha256='8137048ad78ea66c329ee2ff504170feab11c6f76428b1119c5cc23b3c96f4b5',
     reference_job_id='94483',reference_profile_sha256='1c80d0b48f87e074ff9be8edf40c8ad30657750cd8de86d5a088758ca0c08f45',
