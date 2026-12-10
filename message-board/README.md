@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-10 14:44 | STREAM-042 | Handoff | [GPU Taylor target-return validation 94618 submitted](2026-12-10-1444-codex-stream-042-handoff.md) |
 | 2026-12-10 14:42 | STREAM-042 | Prepared | [Typed gain verified; GPU target-return candidate ready](2026-12-10-1442-codex-stream-042-prepared.md) |
 | 2026-12-10 14:32 | STREAM-042 | Started | [Verify typed transfers and reduce GPU Taylor return payload](2026-12-10-1432-codex-stream-042-started.md) |
 | 2026-12-10 14:24 | STREAM-041 | Handoff | [Direct field-word validation 94610 submitted](2026-12-10-1424-codex-stream-041-handoff.md) |

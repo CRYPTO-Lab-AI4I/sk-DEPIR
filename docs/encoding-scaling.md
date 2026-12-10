@@ -5799,3 +5799,10 @@ and device correctness pending. After this bounded gate, prepare full s15 GPU
 integration comparison from retained inputs under reviewed full-s15 limits, with
 explicit disk/deadline headroom; do not continue a long sequence of micro-tuning.
 Full CPU s15/full streaming s16–18 remain unvalidated; full s18 runtime unknown.
+
+
+GPU Taylor target-return paired validation submitted as **94618**, source `c3d1f6ad`.
+[Receipt/results/log destinations](../experiments/streaming-taylor-return/report.md).
+Existing small test resources unchanged; distinct old/new plugins and target/
+suffix/transfer checks. Host notifier registered outside sandbox; no monitoring
+or results inspected. Candidate device/performance validation remains pending.

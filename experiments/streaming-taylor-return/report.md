@@ -1,13 +1,17 @@
 # Return only changed GPU Taylor target words
 
-STREAM-042. **Prepared; numerical/performance validation pending.**
+STREAM-042. **Submitted as 94618; numerical/performance validation pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [paired controller](../streaming-field-codec/run.py), [analyzer](analyze.py),
 [CUDA API](../../encoding/liftrs-cuda/preparation.cu),
 [prefix download guard](../../encoding/liftrs-cuda/vector_stage.cuh),
 [focused target/suffix check](../../encoding/liftrs-shared/streaming_taylor_return_test.go),
 [updated transfer adapter](../../encoding/liftrs-shared/streaming_fft_cuda_test.go).
-Source will be pinned in the receipt. Public symbols, snapshot layout, recurrence,
+Pinned source `c3d1f6adf4873258b8a459f593ce14eb4ca24960`.
+[Receipt](submission.json), [results destination](runs/return-01/),
+[Slurm log destination](slurm-94618.log); destinations may not exist before worker
+startup. Host notifier registered outside Git with tools/receipt preflight; no
+monitoring or result claim. Public symbols, snapshot layout, recurrence,
 host/device allocation and CPU-only dependencies stay unchanged.
 
 ## Why this follows the checked field-word improvement

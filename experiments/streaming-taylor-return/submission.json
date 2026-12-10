@@ -1,0 +1,22 @@
+{
+  "job_id": "94618",
+  "name": "return-01",
+  "recorded_utc": "2026-12-10T14:43:26.000342+00:00",
+  "revision": "c3d1f6adf4873258b8a459f593ce14eb4ca24960",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-taylor-return/slurm-%j.log",
+    "experiments/streaming-taylor-return/run.sbatch",
+    "return-01",
+    "--revision",
+    "c3d1f6adf4873258b8a459f593ce14eb4ca24960"
+  ],
+  "results": "experiments/streaming-taylor-return/runs/return-01",
+  "log": "experiments/streaming-taylor-return/slurm-94618.log",
+  "cache": ".cache/liftrs/streaming-taylor-return/return-01",
+  "resources": "HPC one H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 512 MiB aggregate owned device cap, focused target check <=64 MiB owner; 2 GiB new retained cache, 4 GiB scratch; 600-second numerical suite plus 15-second profile flush grace per version, 1200-second controller, 1800-second scheduler",
+  "admission": "Approved coefficient optimization follow-up, unchanged small-validation resources. No larger full-s15 budget or full s18 admission assumed.",
+  "scope": "Paired verified typed-field baseline5f9edf46/current GPU Taylor target-only return, separately compiled/sealed CUDA libraries. Same CPU/hybrid forward/inverse subdomains; focused 32/64-bit target/suffix and >2^32 global coordinates, new D2H accounting, ordinary CPU checks, profiles. No new layout/default/ABI or full database.",
+  "scheduler_stderr": ""
+}
