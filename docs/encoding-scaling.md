@@ -5687,3 +5687,9 @@ New field packing costs one extra 8 MiB host conversion tile (32→40 MiB file
 buffers) and unknown latency in exchange for 37.5% smaller temporary field slots.
 This is not full s18 geometry or a full-database ETA. Use results to select a
 small coefficient optimization before another full database scale.
+
+
+Bounded coefficient diagnostic submitted as **94581**, pinned source `a0c0e213`.
+[Receipt/results/log destinations](../experiments/streaming-coefficient-profile/report.md).
+Existing one-H200/4-core/16-GiB-host/2-GiB-cache/30-minute scheduler subset unchanged.
+Completion notifier registered outside Git; no monitoring/results inspected.

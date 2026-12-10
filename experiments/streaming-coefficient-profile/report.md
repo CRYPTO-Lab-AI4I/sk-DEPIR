@@ -1,11 +1,15 @@
 # Bounded coefficient-phase diagnostics at s15 and s18 field widths
 
-STREAM-039. **Prepared; measurement pending.**
+STREAM-039. **Submitted as 94581; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline evidence checks](test_controller.py),
 [test-only callback clocks and worker](../../encoding/liftrs-shared/streaming_coefficient_profile_test.go),
 [reused file FFT/oracle fixture](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
 [shared guarded controller](../streaming-batch-cpu/run.py).
-Source will be pinned in the submission receipt. No new production arithmetic,
+Producing source `a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97`.
+[Receipt](submission.json), [results destination](runs/profile-01/),
+[Slurm log destination](slurm-94581.log). Destinations may not exist before the
+worker starts. Ignored local notifier registered; no agent monitoring.
+No new production arithmetic,
 GPU ABI, default, storage algorithm or protocol behavior is introduced.
 
 ## Evidence motivating the measurement

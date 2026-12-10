@@ -2479,3 +2479,9 @@ five-byte s18 storage. Separate CPU fused-block/vector/window callback time from
 surrounding file/rearrangement phases before optimizing. Host file buffers
 16/32/40 MiB; one GPU, existing 2 GiB cache and 10-minute worker subset. Not full
 36-dimensional s18 geometry or a replacement for end-to-end scaling evidence.
+
+
+Bounded coefficient diagnostic submitted as **94581**, pinned source `a0c0e213`.
+[Receipt/results/log destinations](../experiments/streaming-coefficient-profile/report.md).
+Existing one-H200/4-core/16-GiB-host/2-GiB-cache/30-minute scheduler subset unchanged.
+Completion notifier registered outside Git; no monitoring/results inspected.

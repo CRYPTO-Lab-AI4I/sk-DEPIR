@@ -1,0 +1,22 @@
+{
+  "job_id": "94581",
+  "name": "profile-01",
+  "recorded_utc": "2026-12-10T09:57:21.585535+00:00",
+  "revision": "a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-coefficient-profile/slurm-%j.log",
+    "experiments/streaming-coefficient-profile/run.sbatch",
+    "profile-01",
+    "--revision",
+    "a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97"
+  ],
+  "results": "experiments/streaming-coefficient-profile/runs/profile-01",
+  "log": "experiments/streaming-coefficient-profile/slurm-94581.log",
+  "cache": ".cache/liftrs/streaming-coefficient-profile/profile-01",
+  "resources": "HPC one H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 512 MiB owned device cap; 2 GiB new retained cache, 4 GiB scratch; 600-second worker plus 15-second profile flush grace, 1200-second controller, 1800-second scheduler",
+  "admission": "Approved coefficient optimization and representative s18-width follow-up; unchanged existing small validation subset, not the larger s15 limits or full s18 admission.",
+  "scope": "Three 2^22-point file FFT cases, CPU and explicit hybrid, forward/inverse: s15/native/f9 and s18/native-or-byte/f5. Test-only callback timing/counts, shared native resident oracle, file/source hashes and profiles. No production arithmetic/ABI/default change.",
+  "scheduler_stderr": ""
+}
