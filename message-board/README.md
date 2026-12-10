@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-10 14:42 | STREAM-042 | Prepared | [Typed gain verified; GPU target-return candidate ready](2026-12-10-1442-codex-stream-042-prepared.md) |
+| 2026-12-10 14:32 | STREAM-042 | Started | [Verify typed transfers and reduce GPU Taylor return payload](2026-12-10-1432-codex-stream-042-started.md) |
 | 2026-12-10 14:24 | STREAM-041 | Handoff | [Direct field-word validation 94610 submitted](2026-12-10-1424-codex-stream-041-handoff.md) |
 | 2026-12-10 14:22 | STREAM-041 | Prepared | [Codec gains verified; typed field-word candidate ready](2026-12-10-1422-codex-stream-041-prepared.md) |
 | 2026-12-10 14:14 | STREAM-041 | Started | [Verify codec gains and remove redundant field-word conversion](2026-12-10-1414-codex-stream-041-started.md) |

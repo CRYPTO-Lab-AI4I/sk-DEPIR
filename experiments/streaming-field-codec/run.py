@@ -13,6 +13,7 @@ BASE = PREVIOUS['BASE']
 BASE['main'].__globals__['HERE'] = HERE
 BASELINE = 'a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97'
 VERIFY = PREVIOUS['verify']
+PER_VERSION_LIBRARY = False
 CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$'
 ORDINARY_CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$'
 SCOPE = 'Paired fixed-order profiled warm HPC NFS old/current field codec. Same CPU/hybrid 2^22-point subdomains, callbacks, serialized format, I/O and transfers. No full-size encoding, physical peak, statistical/unprofiled/SSD/laptop speedup. Production change only five-byte temporary-field encode/decode.'
@@ -42,12 +43,18 @@ def workload(run, source, cache, out, record, env, go):
     record['baseline_revision'] = BASELINE
     record['baseline_source_sha256'] = snapshot(BASELINE, old_source)
     library = cache / 'libliftrs-cuda.so'
-    run('cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], source, 180)
+    if not PER_VERSION_LIBRARY:run('cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], source, 180)
     run('filesystem', ['df', '-T', cache], source, 15)
     env.update(PIR_GPU_PREPARATION_LIBRARY=str(library), LIFTRS_CPU_PROGRESS='1', LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     versions = {}
     for name, tree in (('baseline', old_source), ('candidate', source)):
         binary = cache / (name + '.test')
+        if PER_VERSION_LIBRARY:
+            library = cache / (name + '-cuda.so')
+            run(name + '-cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], tree, 180)
+            env['PIR_GPU_PREPARATION_LIBRARY'] = str(library)
+            with library.open('rb') as stream: digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            record.setdefault('libraries', {})[name] = dict(path=str(library), bytes=library.stat().st_size, sha256=digest, source_revision=BASELINE if name=='baseline' else record['revision'])
         run(name + '-build', [go, 'test', '-tags', 'liftrs_cpp,liftrs_cuda', '-c', '-o', binary, './encoding/liftrs-shared'], tree, 420)
         if name == 'candidate':
             run('codec-checks', [binary, '-test.run=' + CHECKS, '-test.v', '-test.timeout=30s'], tree, 45)

@@ -110,7 +110,7 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		preBackend, allBackend := pre, all
 		preMul, allMul := preProduct, allProduct
-		var fftBytes, fftCalls, h2d, d2h, productCalls uint64
+		var fftBytes, fftDownload, fftCalls, h2d, d2h, productCalls uint64
 		backendName := "cpu"
 		if name == "cuda-hybrid" {
 			backendName = "cuda"
@@ -149,8 +149,8 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 				return owner
 			}
 			gpuPre, gpuFull = makeGPU(prefix), makeGPU(full)
-			preBackend = hybridFileFFTBackend(pre, gpuPre, 4, &fftBytes, &fftCalls)
-			allBackend = hybridFileFFTBackend(all, gpuFull, 4, &fftBytes, &fftCalls)
+			preBackend = hybridFileFFTBackend(pre, gpuPre, 4, &fftBytes, &fftDownload, &fftCalls)
+			allBackend = hybridFileFFTBackend(all, gpuFull, 4, &fftBytes, &fftDownload, &fftCalls)
 			product := func(owner *cuda.VectorPreparation) func([]uint32, []uint32) error {
 				return func(a, b []uint32) error {
 					h2d += 2 * uint64(len(a)) * 4
@@ -280,7 +280,7 @@ func measureVerifiedFileCoefficients(t *testing.T, s int, cache string, options 
 		if packed != nil {
 			physicalCalls, physicalBytes = packed.ReadCalls-inputReadCalls, packed.ReadBytes-inputReadBytes
 		}
-		samples = append(samples, map[string]any{"packed_input_read_calls": physicalCalls, "packed_input_read_bytes": physicalBytes, "backend": name, "total_seconds": seconds, "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftBytes + d2h, "gpu_tile_calls": fftCalls + productCalls, "owned_device_bytes": owned, "output_sha256": hash, "oracle_matches": true})
+		samples = append(samples, map[string]any{"packed_input_read_calls": physicalCalls, "packed_input_read_bytes": physicalBytes, "backend": name, "total_seconds": seconds, "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftDownload + d2h, "gpu_taylor_source_return_bytes_saved": fftBytes - fftDownload, "gpu_tile_calls": fftCalls + productCalls, "owned_device_bytes": owned, "output_sha256": hash, "oracle_matches": true})
 		first.Close()
 		second.Close()
 		streamTileEvent(phase, "verified", h.N, h.N, "coefficients", map[string]any{"total_seconds": seconds})

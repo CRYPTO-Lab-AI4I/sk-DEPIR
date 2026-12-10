@@ -1185,7 +1185,7 @@ extern "C" int pg_taylor_stage(void *handle, void *values, size_t words,
       using Word = typename std::decay_t<decltype(stage)>::word_type;
       stage.upload(static_cast<Word *>(values), words);
       stage.taylor(level, quotient != 0, block, first, count);
-      stage.download(static_cast<Word *>(values), words);
+      stage.download_prefix(static_cast<Word *>(values), count);
     });
   });
 }

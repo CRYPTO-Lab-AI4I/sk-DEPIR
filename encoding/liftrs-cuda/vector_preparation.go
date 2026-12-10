@@ -206,7 +206,8 @@ func (v *VectorPreparation) taylor(data unsafe.Pointer, words, width int, tile T
 // Taylor32 updates a packed target/source snapshot using the shared recurrence.
 // Layout is Count target words then Count source words per TaylorDegrees term;
 // source windows extending beyond the block end must be zero-padded. Only the
-// first Count words change. Other source words are preserved, not retained.
+// first Count words change and are downloaded; read-only sources are uploaded
+// but kept unchanged on the host. No source or target pointer is retained.
 func (v *VectorPreparation) Taylor32(data []uint32, tile TaylorTile) error {
 	err := v.taylor(preparationPointer(data), len(data), 4, tile)
 	runtime.KeepAlive(data)

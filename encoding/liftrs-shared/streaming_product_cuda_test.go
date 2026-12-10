@@ -64,7 +64,7 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 	var samples []map[string]any
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		backend := cpu
-		var h2d, d2h, calls, fftPayload, fftCalls uint64
+		var h2d, d2h, calls, fftPayload, fftDownload, fftCalls uint64
 		product := func(a, b []Word) error {
 			var e error
 			switch x := any(a).(type) {
@@ -88,7 +88,7 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 			if e != nil {
 				t.Fatal(e)
 			}
-			backend = hybridFileFFTBackend(cpu, gpu, width, &fftPayload, &fftCalls)
+			backend = hybridFileFFTBackend(cpu, gpu, width, &fftPayload, &fftDownload, &fftCalls)
 			product = func(a, b []Word) error {
 				h2d += 2 * uint64(len(a)) * width
 				d2h += uint64(len(a)) * width
@@ -162,7 +162,7 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 				t.Fatal("owned device cap")
 			}
 		}
-		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "pointwise_seconds": point.Pointwise.Seconds(), "pointwise_read_calls": point.ReadCalls, "pointwise_write_calls": point.WriteCalls, "pointwise_read_bytes": point.ReadBytes, "pointwise_write_bytes": point.WriteBytes, "fft_read_bytes": forward.ReadBytes + inverse.ReadBytes, "fft_write_bytes": forward.WriteBytes + inverse.WriteBytes, "output_sha256": hash, "oracle_matches": true, "owned_device_bytes": owned, "gpu_H2D_payload_bytes": h2d + fftPayload, "gpu_D2H_payload_bytes": d2h + fftPayload, "gpu_tile_calls": calls + fftCalls})
+		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "pointwise_seconds": point.Pointwise.Seconds(), "pointwise_read_calls": point.ReadCalls, "pointwise_write_calls": point.WriteCalls, "pointwise_read_bytes": point.ReadBytes, "pointwise_write_bytes": point.WriteBytes, "fft_read_bytes": forward.ReadBytes + inverse.ReadBytes, "fft_write_bytes": forward.WriteBytes + inverse.WriteBytes, "output_sha256": hash, "oracle_matches": true, "owned_device_bytes": owned, "gpu_H2D_payload_bytes": h2d + fftPayload, "gpu_D2H_payload_bytes": d2h + fftDownload, "gpu_taylor_source_return_bytes_saved": fftPayload - fftDownload, "gpu_tile_calls": calls + fftCalls})
 		streamTileEvent(label, "verified", n, n, "values", map[string]any{"total_seconds": seconds})
 		work.Close()
 		scratch.Close()

@@ -32,7 +32,8 @@ def verify(rows):
             if s['backend']=='cpu':assert s['gpu_H2D_payload_bytes']==s['gpu_D2H_payload_bytes']==s['gpu_tile_calls']==s['owned_device_bytes']==0
             else:
                 assert s['owned_device_bytes']>0 and s['gpu_tile_calls']>0
-                assert s['gpu_H2D_payload_bytes']-s['gpu_D2H_payload_bytes']==4*(r['prefix_elements']+r['n'])
+                assert s.get('gpu_taylor_source_return_bytes_saved',0)>=0
+                assert s['gpu_H2D_payload_bytes']-s['gpu_D2H_payload_bytes']==4*(r['prefix_elements']+r['n'])+s.get('gpu_taylor_source_return_bytes_saved',0)
         for k in ('read_calls','write_calls','read_bytes','write_bytes'):
             assert samples[0][k]==samples[1][k]
     return rows

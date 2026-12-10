@@ -150,9 +150,11 @@ encoding **17 min 20 s**, sampled host RSS **1592.770 MiB**, owned GPU memory
 s18-width five-byte fields reduced file bytes 37.5% but increased sampled complete
 CPU/hybrid transform time 35%/89%. [Shared field codec 94603 passed](experiments/streaming-field-codec/report.md#verified-result-94603):
 bounded s18-width packed transforms improved **15.6% CPU /25.9% hybrid**, with
-identical format, I/O and GPU work. [Direct field-word validation 94610 submitted](experiments/streaming-field-words/report.md)
-will test removal of an intermediate conversion/allocation using existing staging;
-paired correctness/performance validation comes before larger full runs. CPU s14/old standard
+identical format, I/O and GPU work. [Direct field-word transfers 94610 passed](experiments/streaming-field-words/report.md#verified-result-94610):
+another **14.6% CPU /29.5% hybrid** reduction in the paired packed-field transform,
+with the same format, I/O and GPU work. [Next GPU Taylor return test](experiments/streaming-taylor-return/report.md)
+removes copying read-only source windows back to the host, then returns to full
+s15 integration validation. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

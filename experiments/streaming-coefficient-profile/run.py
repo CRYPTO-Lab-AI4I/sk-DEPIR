@@ -31,13 +31,16 @@ def verify(rows):
             assert sum(v['seconds'] for v in c.values()) <= a['total_seconds']
             assert a['total_seconds'] >= sum(a[k] for k in ('taylor_seconds', 'rows_seconds', 'columns_seconds', 'transpose_seconds'))
             assert a['read_calls'] > 0 and a['write_calls'] > 0
-            assert a['gpu_H2D_payload_bytes'] == a['gpu_D2H_payload_bytes']
+            saved = a.get('gpu_taylor_source_return_bytes_saved', 0)
+            assert saved >= 0 and a['gpu_H2D_payload_bytes'] - a['gpu_D2H_payload_bytes'] == saved
             if a['backend'] == 'cpu':
                 assert a['owned_device_bytes'] == a['gpu_tile_calls'] == a['gpu_H2D_payload_bytes'] == 0
             else:
                 assert 0 < a['owned_device_bytes'] <= 512 << 20
                 assert a['gpu_tile_calls'] == c['vectors']['calls'] + c['windows']['calls']
                 assert a['gpu_H2D_payload_bytes'] == width * (c['vectors']['words'] + c['windows']['words'])
+                targets = c['windows'].get('target_words', c['windows']['words'])
+                assert a['gpu_D2H_payload_bytes'] == width * (c['vectors']['words'] + targets)
         for inverse in (False, True):
             pair = [a for a in samples if a['inverse'] == inverse]
             for k in ('read_calls', 'write_calls', 'read_bytes', 'write_bytes'):

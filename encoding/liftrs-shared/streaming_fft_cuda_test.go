@@ -97,7 +97,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	}()
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		backend := cpu
-		var transferBytes, tileCalls uint64
+		var transferBytes, downloadBytes, tileCalls uint64
 		if name == "cuda-hybrid" {
 			base, e := NewBinaryField(s, h.Polynomial)
 			if e != nil {
@@ -124,7 +124,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			// Explicit hybrid: CPU handles admitted fused local Taylor groups;
 			// CUDA handles high source windows and parallel vector transforms.
 			// This is a declared composition, not an unavailable-backend fallback.
-			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &tileCalls)
+			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &downloadBytes, &tileCalls)
 		}
 		var callbackProfile *fileCallbackProfile
 		if len(tuning) > 0 && tuning[0].ProfileCallbacks {
@@ -148,7 +148,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 				callbackProfile.reset()
 			}
 			label := fmt.Sprintf("s%d-dim%d-%s-inverse%t", s, dim, name, inverse)
-			startBytes, startCalls := transferBytes, tileCalls
+			startBytes, startDownload, startCalls := transferBytes, downloadBytes, tileCalls
 			last := time.Now()
 			start := last
 			streamTileEvent(label, "started", 0, n, "values", nil)
@@ -195,7 +195,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 					t.Fatal("owned device cap")
 				}
 			}
-			sample := map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": transferBytes - startBytes, "gpu_tile_calls": tileCalls - startCalls}
+			sample := map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": downloadBytes - startDownload, "gpu_taylor_source_return_bytes_saved": (transferBytes - startBytes) - (downloadBytes - startDownload), "gpu_tile_calls": tileCalls - startCalls}
 			if callbackProfile != nil {
 				sample["callbacks"] = callbackProfile.values()
 			}
@@ -232,16 +232,18 @@ func TestStreamingFileFFTIntegration(t *testing.T) {
 
 // Shared test adapter preserves the same explicit hybrid selection for FFT and
 // streamed-product integration; no backend switch is hidden in storage.
-func hybridFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu *cuda.VectorPreparation, width uint64, transferBytes, tileCalls *uint64) fileFFTBackend[Word] {
+func hybridFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu *cuda.VectorPreparation, width uint64, transferBytes, downloadBytes, tileCalls *uint64) fileFFTBackend[Word] {
 	backend = cudaFileFFTBackend(backend, gpu)
 	vectors, window := backend.Vectors, backend.Window
 	backend.Vectors = func(data []Word, columns, inverse bool, first, count uint64) error {
 		*transferBytes += uint64(len(data)) * width
+		*downloadBytes += uint64(len(data)) * width
 		*tileCalls++
 		return vectors(data, columns, inverse, first, count)
 	}
 	backend.Window = func(data []Word, level int, q bool, block, first, count uint64) error {
 		*transferBytes += uint64(len(data)) * width
+		*downloadBytes += count * width
 		*tileCalls++
 		return window(data, level, q, block, first, count)
 	}

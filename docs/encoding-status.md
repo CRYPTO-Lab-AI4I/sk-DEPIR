@@ -72,8 +72,10 @@ remains explicit; kernel/layout/buffer trade-offs are detailed in linked reports
 Latest component evidence: [s18-width coefficient diagnostic 94581 passed](../experiments/streaming-coefficient-profile/report.md#verified-result-94581).
 The shared codec improvement [passed paired validation 94603](../experiments/streaming-field-codec/report.md#verified-result-94603):
 15.6% CPU /25.9% hybrid time reduction on bounded packed-field transforms.
-[Direct field-word transfers](../experiments/streaming-field-words/report.md) are
-the next candidate; full s18 encoding remains unrun.
+[Direct field-word transfers passed 94610](../experiments/streaming-field-words/report.md#verified-result-94610):
+another 14.6% CPU /29.5% hybrid reduction in paired packed-field transforms.
+[GPU Taylor target-only return](../experiments/streaming-taylor-return/report.md)
+is the next candidate, followed by full s15 integration. Full s18 remains unrun.
 
 **Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
@@ -2566,3 +2568,34 @@ Direct field-word paired validation submitted as **94610**, source `5f9edf46`.
 Existing small validation resources unchanged. Host notifier registered outside
 sandbox with tools/receipt preflight; no agent monitoring or results inspected.
 Candidate validation pending; full streaming s16–18 remain unrun.
+
+
+### Typed field transfers verified; GPU Taylor return candidate (STREAM-042)
+
+[94610 passed](../experiments/streaming-field-words/report.md#verified-result-94610):
+1206 candidate/1199 baseline source hashes,48 payload hashes,24 bounded transforms,
+typed field/counter/padding/backing preservation and ordinary CPU checks, profiles
+and exact output/I/O/callback/transfer/owned-device identities passed. Controller
+182.778 seconds; sampled RSS401.699/399.918 MiB, unchanged conservative host plans.
+
+| s18-width packed transform | Baseline | Candidate | Observed time reduction |
+|---|---|---|---|
+| CPU |4.429 seconds |3.781 seconds |14.6% |
+| Hybrid |2.333 seconds |1.644 seconds |29.5% |
+
+Native controls varied at most~2.2%; means pool one forward/inverse in fixed order,
+profiled warm HPC NFS. Retain checked direct field-word transfer. No compounding
+cross-job percentages, statistical/full-size/laptop/SSD/physical-peak claim.
+
+Next [GPU Taylor target-only return](../experiments/streaming-taylor-return/report.md)
+downloads only changed Count targets, retaining read-only source windows already
+on host. No upload/kernel/buffer/file/layout/ABI change. Ordinary vector downloads
+keep exact-loaded-extent checks. Counter adapters/callers distinguish H2D/D2H and
+record Taylor return savings; missing fields preserve historical zero-savings model.
+Compare separate old/new source-built plugins and identical CPU/hybrid workloads,
+plus focused target/suffix validation at both widths and full-domain metadata with
+coordinates above2^32, inside the existing small validation budget. New performance
+and device correctness pending. After this bounded gate, prepare full s15 GPU
+integration comparison from retained inputs under reviewed full-s15 limits, with
+explicit disk/deadline headroom; do not continue a long sequence of micro-tuning.
+Full CPU s15/full streaming s16–18 remain unvalidated; full s18 runtime unknown.

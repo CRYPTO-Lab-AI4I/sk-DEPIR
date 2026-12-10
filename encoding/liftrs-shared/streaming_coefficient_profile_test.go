@@ -15,19 +15,21 @@ import (
 // exclude the executor's file I/O and rankVectorRows packing. Timings are nested
 // inside FFT phases and must not be added to them. No production callback changes.
 type fileCallbackMeasurement struct {
-	Calls   uint64  `json:"calls"`
-	Words   uint64  `json:"words"`
-	Seconds float64 `json:"seconds"`
+	Calls       uint64  `json:"calls"`
+	Words       uint64  `json:"words"`
+	TargetWords uint64  `json:"target_words"`
+	Seconds     float64 `json:"seconds"`
 }
 type fileCallbackProfile struct {
 	samples map[string]fileCallbackMeasurement
 }
 
 func (p *fileCallbackProfile) reset() { p.samples = make(map[string]fileCallbackMeasurement) }
-func (p *fileCallbackProfile) record(name string, words int, began time.Time) {
+func (p *fileCallbackProfile) record(name string, words int, targets uint64, began time.Time) {
 	v := p.samples[name]
 	v.Calls++
 	v.Words += uint64(words)
+	v.TargetWords += targets
 	v.Seconds += time.Since(began).Seconds()
 	p.samples[name] = v
 }
@@ -44,17 +46,17 @@ func profileFileCallbacks[Word transposeWord](backend fileFFTBackend[Word]) (fil
 	vectors, window, blocks := backend.Vectors, backend.Window, backend.Blocks
 	backend.Vectors = func(data []Word, columns, inverse bool, first, count uint64) error {
 		began := time.Now()
-		defer p.record("vectors", len(data), began)
+		defer p.record("vectors", len(data), uint64(len(data)), began)
 		return vectors(data, columns, inverse, first, count)
 	}
 	backend.Window = func(data []Word, level int, q bool, block, first, count uint64) error {
 		began := time.Now()
-		defer p.record("windows", len(data), began)
+		defer p.record("windows", len(data), count, began)
 		return window(data, level, q, block, first, count)
 	}
 	backend.Blocks = func(data []Word, first, end int, inverse bool) error {
 		began := time.Now()
-		defer p.record("CPU_fused_blocks", len(data), began)
+		defer p.record("CPU_fused_blocks", len(data), 0, began)
 		return blocks(data, first, end, inverse)
 	}
 	return backend, p
@@ -85,6 +87,9 @@ func TestStreamingCallbackProfile(t *testing.T) {
 		if v := saved[name]; v.Calls != 1 || v.Words != 2 || v.Seconds < 0 {
 			t.Fatal(name, v)
 		}
+	}
+	if saved["windows"].TargetWords != 1 || saved["vectors"].TargetWords != 2 {
+		t.Fatal("target word counters")
 	}
 	p.reset()
 	if len(p.values()) != 0 || len(saved) != 3 {

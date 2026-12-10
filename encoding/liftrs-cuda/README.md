@@ -358,6 +358,12 @@ do not change resident defaults or establish fulls18 feasibility.
 `Taylor32`/`Taylor64` update a `TaylorTile` snapshot in the same capped storage;
 the caller supplies target words followed by one equally sized source window per
 term. Unused source prefixes and beyond-block suffixes may be zero-filled.
+The current plugin uploads the full snapshot but downloads only the first
+`Count` updated target words. The source suffix stays unchanged on the host;
+no additional host/device buffer or ABI argument is needed. Ordinary vector
+transforms still download their complete loaded tile. Transfer measurements must
+count uploads and downloads separately; an older compatible plugin may return
+the entire snapshot with the same output values.
 Global scheduling/barriers remain the caller's responsibility, not implicit API
 behavior. Given a populated snapshot and validated target extent:
 

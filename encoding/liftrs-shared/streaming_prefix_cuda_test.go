@@ -81,7 +81,7 @@ func measureFilePrefix[Word transposeWord](t *testing.T, s int, cache string) ma
 	var samples []map[string]any
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		backend := cpu
-		var fftBytes, fftCalls, h2d, d2h, productCalls uint64
+		var fftBytes, fftDownload, fftCalls, h2d, d2h, productCalls uint64
 		product := func(left, right []Word) error {
 			var e error
 			switch a := any(left).(type) {
@@ -105,7 +105,7 @@ func measureFilePrefix[Word transposeWord](t *testing.T, s int, cache string) ma
 			if e != nil {
 				t.Fatal(e)
 			}
-			backend = hybridFileFFTBackend(cpu, gpu, width, &fftBytes, &fftCalls)
+			backend = hybridFileFFTBackend(cpu, gpu, width, &fftBytes, &fftDownload, &fftCalls)
 			product = func(left, right []Word) error {
 				h2d += 2 * uint64(len(left)) * width
 				d2h += uint64(len(left)) * width
@@ -166,7 +166,7 @@ func measureFilePrefix[Word transposeWord](t *testing.T, s int, cache string) ma
 				t.Fatal("device cap")
 			}
 		}
-		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "pointwise_seconds": stats.Pointwise.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "oracle_matches": true, "owned_device_bytes": owned, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftBytes + d2h, "gpu_tile_calls": fftCalls + productCalls, "work_bytes": n * width, "scratch_bytes": n * width})
+		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "pointwise_seconds": stats.Pointwise.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "oracle_matches": true, "owned_device_bytes": owned, "gpu_H2D_payload_bytes": fftBytes + h2d, "gpu_D2H_payload_bytes": fftDownload + d2h, "gpu_taylor_source_return_bytes_saved": fftBytes - fftDownload, "gpu_tile_calls": fftCalls + productCalls, "work_bytes": n * width, "scratch_bytes": n * width})
 		first.Close()
 		second.Close()
 		streamTileEvent(label, "verified", n, n, "values", map[string]any{"total_seconds": seconds})

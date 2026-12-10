@@ -217,6 +217,13 @@ public:
   void download(Word *data, size_t words) {
     if (!data || !loaded_ || words != loaded_)
       throw std::runtime_error("vector stage download extent");
+    download_prefix(data, words);
+  }
+  // Taylor changes only its target prefix; source windows stay unchanged on
+  // the host. Keep ordinary vector downloads' exact-loaded-extent guard above.
+  void download_prefix(Word *data, size_t words) {
+    if (!data || !loaded_ || !words || words > loaded_)
+      throw std::runtime_error("vector stage prefix download extent");
     CurrentDevice restore;
     select();
     check(cudaMemcpy(data, card().x.data, words * sizeof(Word), cudaMemcpyDeviceToHost));

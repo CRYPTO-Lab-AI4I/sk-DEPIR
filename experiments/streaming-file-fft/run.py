@@ -28,7 +28,8 @@ def verify(rows, shapes=((4,8),(6,12),(16,20),(18,20)), schedules=None):
         for s in samples:
             assert s['oracle_matches'] and s['output_sha256']==(r['input_sha256']if s['inverse']else r['forward_sha256'])
             assert 0<=s['owned_device_bytes']<=512<<20
-            assert s['gpu_H2D_payload_bytes']==s['gpu_D2H_payload_bytes']
+            saved=s.get('gpu_taylor_source_return_bytes_saved',0)
+            assert saved>=0 and s['gpu_H2D_payload_bytes']-s['gpu_D2H_payload_bytes']==saved
             if s['backend']=='cpu':assert s['owned_device_bytes']==s['gpu_tile_calls']==s['gpu_H2D_payload_bytes']==0
             else:assert s['owned_device_bytes']>0 and s['gpu_tile_calls']>0 and s['gpu_H2D_payload_bytes']>0
             assert s['total_seconds']>0 and s['total_seconds']>=sum(s[k]for k in ('taylor_seconds','rows_seconds','columns_seconds','transpose_seconds'))
