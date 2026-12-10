@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-10 14:09 | STREAM-040 | Handoff | [Paired field-codec validation 94603 submitted](2026-12-10-1409-codex-stream-040-handoff.md) |
 | 2026-12-10 14:07 | STREAM-040 | Prepared | [Diagnosis verified; paired five-byte codec candidate ready](2026-12-10-1407-codex-stream-040-prepared.md) |
 | 2026-12-10 14:03 | STREAM-040 | Started | [Verify diagnosis and optimize shared five-byte conversion](2026-12-10-1403-codex-stream-040-started.md) |
 | 2026-12-10 14:01 | NOTIFY-001 | Completed | [Completion delivery restored and queue acknowledged](2026-12-10-1401-codex-notify-001-completed.md) |

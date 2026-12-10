@@ -1,12 +1,16 @@
 # Shared five-byte field conversion: paired validation
 
-STREAM-040. **Prepared; measured speedup unknown.**
+STREAM-040. **Submitted as 94603; measured speedup unknown.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline paired-evidence regression](test_controller.py),
 [shared field codec](../../encoding/liftrs-shared/streaming_fields.go),
 [scalar-format regression](../../encoding/liftrs-shared/streaming_field_codec_test.go),
 [existing region/atomic-backing checks](../../encoding/liftrs-shared/streaming_fields_test.go),
 [unchanged FFT diagnostic fixture](../../encoding/liftrs-shared/streaming_coefficient_profile_test.go).
-Source will be pinned in its submission receipt. No new public mode or API.
+Pinned source `549e57272cee2025af5a199a89e90df0e867208e`.
+[Receipt](submission.json), [results destination](runs/codec-01/),
+[Slurm log destination](slurm-94603.log); destinations may not exist before worker
+startup. Host-environment completion notifier registered outside Git, tool/receipt
+preflight passed. No monitoring or result claim. No new public mode or API.
 
 ## Why this optimization
 

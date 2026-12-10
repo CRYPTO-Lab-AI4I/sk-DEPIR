@@ -148,8 +148,8 @@ encoding **17 min 20 s**, sampled host RSS **1592.770 MiB**, owned GPU memory
 **256.819 MiB**, working disk **5 GiB**, full canonical output and recovery matched.
 [Coefficient diagnostic 94581 passed](experiments/streaming-coefficient-profile/report.md#verified-result-94581):
 s18-width five-byte fields reduced file bytes 37.5% but increased sampled complete
-CPU/hybrid transform time 35%/89%. [Next shared codec optimization](experiments/streaming-field-codec/report.md)
-preserves storage/memory/arithmetic and measures matched baseline/current costs
+CPU/hybrid transform time 35%/89%. [Paired codec validation 94603 submitted](experiments/streaming-field-codec/report.md)
+preserves storage/memory/arithmetic and will measure matched baseline/current costs
 before larger full runs. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense

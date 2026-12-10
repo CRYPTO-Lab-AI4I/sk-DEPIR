@@ -2522,3 +2522,10 @@ format/corruption and ordinary-build checks plus matched old/current CPU/hybrid
 transforms. One allocation, existing 2 GiB cache and 30-minute scheduler subset;
 raw retention at most 1280 MiB plus binaries, no full database or budget increase.
 Full s15 remains the measured GPU encoding checkpoint; CPU s15/full s16–18 unrun.
+
+
+Paired shared-field codec validation submitted as **94603**, source `549e5727`.
+[Receipt/results/log destinations](../experiments/streaming-field-codec/report.md).
+Existing small validation resources unchanged. Notifier launched outside sandbox
+with registration/tools preflight; no agent monitoring or results inspected.
+Candidate performance/correctness validation pending; full s18 remains unrun.
