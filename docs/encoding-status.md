@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-08; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-10; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -51,7 +51,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
-|15 reuse/byte records |Not run |CLI 1049.295 seconds; encoding 1040.193 seconds (17 min 20 s); sampled host RSS 1592.770 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94536; canonical output and ordinary recovery](../experiments/streaming-disk-s15-gpu/report.md#verified-result-94536) |
+|15 reuse/byte records |Not run; [prepared CPU-only run, longer deadline admission pending](../experiments/streaming-s15-cpu/report.md) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
@@ -75,10 +75,14 @@ The shared codec improvement [passed paired validation 94603](../experiments/str
 [Direct field-word transfers passed 94610](../experiments/streaming-field-words/report.md#verified-result-94610):
 another 14.6% CPU /29.5% hybrid reduction in paired packed-field transforms.
 [GPU Taylor target-only return passed 94618](../experiments/streaming-taylor-return/report.md#verified-result-94618):
-14.1% native /8.0% packed hybrid transform improvement; sampled RSS rose and needs
-full-run accounting. [Full s15 integration pair](../experiments/streaming-s15-integration/report.md)
-is the next gate. The s15 table row remains the earlier measured full run until
-new evidence is reconciled; full s18 remains unrun.
+14.1% native /8.0% packed hybrid transform improvement.
+[Complete s15 integration94621 passed](../experiments/streaming-s15-integration/report.md#verified-result-94621):
+encoding1000.832→933.521 seconds (6.73% faster), sampled host RSS1610.168→1599.695 MiB,
+unchanged256.819 MiB owned GPU buffers and5 GiB work. The bounded RSS rise did not
+recur in the full pair. One profiled fixed-order HPC NFS pair; no statistical or
+laptop/SSD conclusion. The primary table above uses this verified result.
+Next fill the CPU-only s15 gap, then prepare/admit full s16 GPU streaming; full
+s18 remains unrun and its runtime remains an estimate.
 
 **Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
@@ -2648,4 +2652,20 @@ Full s15 GPU integration pair submitted as **94621**, source `e0781f2f`.
 Reviewed full-s15 one-H200/4-core/16-GiB-host/12-GiB-cache/90-minute scheduler
 limits unchanged; two complete encodings plus ordinary recovery. Host notifier
 registered outside sandbox. No monitoring/results inspected; existing measured
-s15 row remains94536 until new evidence is reconciled.
+At submission the s15 row retained94536; verified94621 now supersedes it (STREAM-044 below).
+
+
+### Complete s15 GPU integration verified; CPU scaling measurement next (STREAM-044)
+
+[94621 passed](../experiments/streaming-s15-integration/report.md#verified-result-94621).
+The primary streaming table now records the target-return result: encoding
+**15 min 34 s**, sampled host RSS **1599.695 MiB**, owned GPU buffers **256.819 MiB**,
+work plus growing output **5 GiB**. Both complete outputs and ordinary recovery
+matched. The full fixed-order pair improved encoding time by **6.73%**; it did
+not reproduce the bounded test's RSS increase. Earlier pending submission notes
+are superseded by this verified result.
+
+[CPU-only s15 run prepared](../experiments/streaming-s15-cpu/report.md), not submitted;
+its longer deadlines need admission. Full streaming s16–18 remain unrun. See the
+[concrete next steps and capacity boundaries](encoding-scaling.md#complete-s15-gpu-integration-verified-cpu-scaling-measurement-next-stream-044)
+for CPU s15 followed by GPU s16. No revised measured full s18 runtime is established.

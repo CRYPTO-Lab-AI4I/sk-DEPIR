@@ -1,15 +1,14 @@
 # Complete s15 GPU integration: full-return versus target-return plugin
 
-STREAM-043. **Submitted as 94621; full integration measurement pending.**
+STREAM-043/044. **94621 passed; complete paired s15 integration verified.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [capacity preflight](preflight.py), [saved plan](preflight.json), [analyzer](analyze.py),
 [shared CLI runner](../streaming-client-cli/run.py),
 [original full s15 result](../streaming-disk-s15-gpu/report.md#verified-result-94536).
 Pinned source `e0781f2f8b6503344ca8d5e2b43b1f54d18c835e`.
 [Receipt](submission.json), [results destination](runs/paired-01/),
-[Slurm log destination](slurm-94621.log). Destinations may not exist before worker
-startup. Host notifier registered outside Git with tools/receipt preflight; no
-monitoring or result claim. This is the recorded full-integration gate,
+[Slurm log destination](slurm-94621.log). Saved evidence and profiles are retained. The terminal notice triggered offline
+verification; no other scheduler jobs were inspected. This is the recorded full-integration gate,
 not another component sweep and not full s18 encoding.
 
 ## Why this follows the bounded validation
@@ -120,6 +119,53 @@ sbatch --parsable --output=experiments/streaming-s15-integration/slurm-%j.log \
 ```
 
 Offline budget/source/schedule/path regressions, retained header-capacity plan,
-Python/shell syntax, report links and diff check passed. Full current-source
-CLI/plugin builds, numerical encoding and recovery remain unrun before allocation.
+Python/shell syntax, report links and diff check passed. The submitted allocation subsequently passed current-source builds, both complete
+encodings and ordinary recovery; see the verified result below.
 Reuse the now-verified bounded kernels; no redundant GPU calibration/sanitizer job.
+
+
+## Verified result 94621
+
+Source `e0781f2f8b6503344ca8d5e2b43b1f54d18c835e`, HPC gnode01, four CPU
+cores, one H200; requested host RAM 16 GiB, process-group RSS guard 12 GiB.
+[Analysis](runs/paired-01/analysis.json), [raw results](runs/paired-01/results.json),
+[cases](runs/paired-01/cases.json), [progress](runs/paired-01/progress.jsonl),
+[Slurm log](slurm-94621.log). Reproduce verification with
+`python3 -B experiments/streaming-s15-integration/analyze.py`.
+
+| Measurement | Full-return plugin | Target-return plugin |
+|---|---|---|
+| Encoding |1000.832 seconds (16 min 41 s) |933.521 seconds (15 min 34 s) |
+| Fresh CLI, including setup/checks |1008.749 seconds |941.122 seconds |
+| Coefficient phase |829.229 seconds |761.836 seconds |
+| Taylor work within coefficients |558.752 seconds |501.298 seconds |
+| Output phase |171.603 seconds |171.684 seconds |
+| Sampled process-group peak RSS |1610.168 MiB |1599.695 MiB |
+| Owned GPU buffers |256.819 MiB |256.819 MiB |
+| Observed work plus growing output |5 GiB |5 GiB |
+| Ordinary-build recovery CLI |15.089 seconds |14.983 seconds |
+
+Observed complete encoding improvement **6.73%**. The previously observed bounded
+RSS rise did not recur here; sampled RSS is not a physical peak measurement.
+Both output files are 2013265920 bytes (1.875 GiB), with SHA256
+`bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e`.
+Coefficient I/O remains 404718298612 bytes read and 153007226880 bytes written,
+2951992 reads and2131419 writes per case. Full output equality, source/commit
+binding, ordinary-build recovery, both plugin/source seals,1216 current source
+file hashes,16 owned payload seals and retained input/oracle/profile/code seals
+passed. All commands exited zero; no resource guard fired. Complete controller
+wall time 2091.356 seconds (34 min 51 s), including builds, copied-input verification,
+two encodings, recovery, profile processing and final checksums.
+
+One fixed-order profiled warm HPC NFS pair; no statistical speedup, unprofiled
+baseline, laptop/SSD or consumer-GPU result. The historical native reference
+shares arithmetic. The bounded transfer reductions are not measured full-run
+bus counters and must not be multiplied into complete speedup. Input/code data,
+profiles and both outputs remain at `.cache/liftrs/streaming-s15-integration/paired-01`;
+original preprocessing is borrowed read-only. Slower disk saving remains explicit.
+
+Next fill the CPU-only s15 gap using the same options and retained fixture:
+[prepared CPU run and resource plan](../streaming-s15-cpu/report.md). Then proceed
+to full s16 GPU streaming with a separately prepared/admitted storage budget;
+its20 GiB workspace exceeds the current12 GiB new-retained-data cap. Full streaming
+s16–18 and revised full s18 runtime remain unmeasured.

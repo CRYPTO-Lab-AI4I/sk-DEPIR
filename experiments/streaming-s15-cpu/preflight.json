@@ -1,0 +1,70 @@
+{
+  "status": "passed_capacity_only",
+  "binary_source_revision": "e0781f2f8b6503344ca8d5e2b43b1f54d18c835e",
+  "binary_sha256": "e2ddd282b78821e496a628134987fb557ebabd8ec48c4747d44a546924b50301",
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 15,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 216914047,
+      "N": 1073741824,
+      "Polynomial": 32771,
+      "Delta": 1,
+      "Omega": 32770,
+      "POffset": 25,
+      "SpectrumOffset": 867656217,
+      "Bytes": 5162623513
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 10,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 9,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1136328705,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 2097152,
+    "InputStagingBytes": 31457281,
+    "DeviceBytes": 0,
+    "WorkspaceBytes": 5368709120,
+    "ArtifactBytes": 5162623513,
+    "PackedInputBytes": 406713839,
+    "PackedOutputBytes": 2013265920,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 12951705608
+  },
+  "projected_peak_new_payload_bytes": 7788688879,
+  "limitations": "Retained 94621 header planner, not a CPU numerical encoding or current-source build. No work files/GPU allocated. Shared worker repeats dry planning before encoding."
+}

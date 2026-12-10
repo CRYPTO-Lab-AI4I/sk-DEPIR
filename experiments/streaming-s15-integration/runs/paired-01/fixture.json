@@ -1,0 +1,18 @@
+{
+  "code_sha256": "59f223d593a3706de5d6692bff9b8378b34a07936a7bf33d4fca2382e20335a3",
+  "input_bytes": 406713839,
+  "input_preparation_seconds": 16.975670154,
+  "input_sha256": "9701da2df9a9e2f91089cea862b90e65cf308b0374b7602ce1c8614528381e00",
+  "k": 216914047,
+  "message_seed": 71,
+  "n": 1073741824,
+  "output_sha256": "bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e",
+  "packed_output_bytes": 2013265920,
+  "reference": "historical-packed",
+  "reference_seconds": 0,
+  "reference_workspace_bytes": 0,
+  "s": 15,
+  "scope": "Retained verified laptop packed output; only deterministic seed-matched input generated with bounded buffers. No reference encoding or full arithmetic independence claim.",
+  "support_sha256": "",
+  "t": 5
+}

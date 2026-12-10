@@ -5845,4 +5845,51 @@ Full s15 GPU integration pair submitted as **94621**, source `e0781f2f`.
 Reviewed full-s15 one-H200/4-core/16-GiB-host/12-GiB-cache/90-minute scheduler
 limits unchanged; two complete encodings plus ordinary recovery. Host notifier
 registered outside sandbox. No monitoring/results inspected; existing measured
-s15 row remains94536 until new evidence is reconciled.
+At submission the s15 row retained94536; verified94621 now supersedes it (STREAM-044 below).
+
+
+### Complete s15 GPU integration verified; CPU scaling measurement next (STREAM-044)
+
+[94621 passed](../experiments/streaming-s15-integration/report.md#verified-result-94621),
+source `e0781f2f`, HPC gnode01/four CPU cores/one H200/16 GiB requested host RAM.
+The same current Go/C++ CLI with separately built baseline/target CUDA plugins
+encoded the complete database in1000.832→933.521 seconds (**6.73% faster**).
+Coefficients 829.229→761.836 seconds; Taylor 558.752→501.298 seconds;
+output 171.603→171.684 seconds. Fresh CLI 1008.749→941.122 seconds;
+ordinary-build recovery 15.089→14.983 seconds. Sampled host RSS 1610.168→1599.695 MiB;
+owned GPU memory 256.819 MiB and observed 5 GiB work plus growing output unchanged.
+The bounded RSS rise did not repeat. Both complete 1.875 GiB outputs, source/commit
+bindings, 1216 current source hashes, plugin seals, 16 payloads and retained
+input/oracle/profile/code checks passed; no guard fired. Controller 34 min 51 s.
+Retain profiles and caches. One profiled fixed-order warm HPC NFS pair, historical
+native oracle shares arithmetic; not a statistical/unprofiled/laptop/SSD result.
+Do not compound bounded kernel percentages into full encoding speedup.
+
+The main streaming table and README now show 94621 rather than a pending result.
+Earlier submission notes above describe their historical state and are superseded
+by this verified result. Full CPU s15/full streaming s16–18 remain unrun.
+
+Next [complete CPU-only s15 measurement](../experiments/streaming-s15-cpu/report.md)
+is prepared with the same streaming schedule and sealed 94536 fixture, original
+code borrowed. No CUDA allocation/build, preprocessing, reference encoding or
+input generation. Proposed 4 cores/16 GiB requested host RAM/12 GiB RSS guard/
+2 GiB library buffers/12 GiB new retained data/4 GiB scratch; projected new payload
+7.254 GiB. Estimated 45–90 minutes, not a bound; CLI/controller/scheduler cutoffs
+3/4/5 hours. Routing/budget/wrapper and retained-header capacity checks passed.
+**Longer CPU deadlines require resource admission before submission.** Disk-heavy
+jobs remain sequential. This fills the measured CPU gap before relying on CPU
+runtime extrapolations for larger clients; no new numerical implementation.
+
+Then prepare a full s16 GPU streaming run from retained verified HPC code/output,
+keeping CPU/GPU backends shared and explicit. Work 20 GiB alone exceeds the current
+12 GiB new-retained-data cap. An input 1.711 GiB plus oracle 8 GiB yields about 29.711 GiB
+new payload peak; original 19.422 GiB code is borrowed, not free storage. Prepare
+source-separated oracle provenance, generic seeded input writing and exact header
+preflight before proposing an allocation with storage/deadline headroom. Preliminary
+GPU runtime remains 1–3 hours, not a bound; owned device/host requirements must be
+rechecked. No s16 job or increased budget is admitted by this plan.
+
+No new full s18 runtime estimate is established by s15; current broad s16–18
+ranges remain projections. Larger coefficient geometry, field widths and I/O must
+be measured. Continue runtime optimization using those complete scaling profiles
+rather than extending the component-only measurement chain.
