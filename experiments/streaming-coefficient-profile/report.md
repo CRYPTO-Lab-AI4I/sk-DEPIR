@@ -1,6 +1,6 @@
 # Bounded coefficient-phase diagnostics at s15 and s18 field widths
 
-STREAM-039. **Submitted as 94581; measurement pending.**
+STREAM-039. **Passed and verified from saved evidence for job 94581.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline evidence checks](test_controller.py),
 [test-only callback clocks and worker](../../encoding/liftrs-shared/streaming_coefficient_profile_test.go),
 [reused file FFT/oracle fixture](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
@@ -111,3 +111,44 @@ After terminal notice verify receipt/source/hashes/guards/profiles/cases, update
 the primary reference, then optimize the dominant measured coefficient operation.
 Disclose any host/device/transfer/disk/setup/runtime trade-off. Keep faster fitting
 defaults and optional slower storage modes; full s18 runtime remains unknown.
+
+
+## Verified result 94581
+
+[Analyzer](analyze.py), [saved analysis](runs/profile-01/analysis.json),
+[results](runs/profile-01/results.json), [samples](runs/profile-01/cases.json),
+[profile](runs/profile-01/profile.log), [receipt](submission.json).
+Pinned source `a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97`.
+Command: `python3 -B experiments/streaming-coefficient-profile/analyze.py`.
+All 1194 source-file hashes, 24 retained payload hashes, callback/transfer/file
+identities, full-byte oracles/inverse checks, instrumentation regression, profiles
+and command guards passed. Controller 124.510 seconds; numerical suite 48.100
+seconds; sampled worker RSS 375.805 MiB. No guard triggered. Profiles/raw files
+retained; no original cache deleted. Completion notification delivered after the
+sandbox launch was corrected, not an experiment failure.
+
+The following means pool one forward and one inverse; they are descriptive
+summaries, not repeated-trial latency estimates. All use 2^22 values on warm HPC NFS.
+
+| Case | CPU complete transform | Hybrid complete transform | Hybrid CPU fused blocks | Hybrid GPU windows | Hybrid GPU vectors | Serialized I/O per direction |
+|---|---|---|---|---|---|---|
+| s15 native |2.846 seconds |0.948 seconds |0.406 seconds |0.105 seconds |0.019 seconds |402636800 bytes |
+| s18 native |4.117 seconds |1.853 seconds |0.214 seconds |0.430 seconds |0.027 seconds |1744732160 bytes |
+| s18 five-byte fields |5.562 seconds |3.509 seconds |0.231 seconds |0.517 seconds |0.028 seconds |1090457600 bytes |
+
+s18 byte views reduce serialized file volume 37.5%, with identical file calls,
+callback counts/words and GPU transfer bytes (1878458368 bytes each direction).
+CPU complete time grows 35.1%, hybrid 89.3%. These packed/native comparisons use
+matched geometry/fusion; s15/s18 use different fusion and are not an isolated width
+comparison. Owned device buffers 8.410 MiB at s15 /19.069 MiB at s18, driver/context
+extra. Packed file-executor buffers grow 32→40 MiB; field files shrink 8→5 bytes/value.
+
+In the native s18 hybrid, CPU fused blocks occupy about 11.6% of measured complete
+time; even removing them entirely could only improve this sample about 13%.
+They are more significant in s15 (42.8%), so do not generalize one geometry to
+all sizes. Wide GPU windows and surrounding file/conversion work remain material.
+The profile directly identifies fieldByteLayout encode/decode CPU work. Choose
+[shared five-byte conversion optimization](../streaming-field-codec/report.md)
+first: preserve format, allocations, validations and kernels; compare old/current
+complete CPU/hybrid transforms in one allocation. No promise of a full-size
+speedup or narrowed s18 ETA. Full database encodings s16–18 remain unrun.

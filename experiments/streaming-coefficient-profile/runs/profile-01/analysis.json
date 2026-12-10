@@ -1,0 +1,72 @@
+{
+  "status": "verified",
+  "job_id": "94581",
+  "revision": "a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97",
+  "source_files": 1194,
+  "payloads": 24,
+  "controller_seconds": 124.50964303594083,
+  "sampled_worker_RSS_MiB": 375.8046875,
+  "rows": [
+    {
+      "label": "s15-native",
+      "backend": "cpu",
+      "mean_seconds": 2.8457934395,
+      "mean_CPU_fused_seconds": 0.361423974,
+      "mean_window_seconds": 0.15807066799999997,
+      "mean_vector_seconds": 1.832739689,
+      "serialized_bytes_per_direction": 402636800,
+      "owned_device_MiB": 0.0
+    },
+    {
+      "label": "s15-native",
+      "backend": "cuda-hybrid",
+      "mean_seconds": 0.9480230215,
+      "mean_CPU_fused_seconds": 0.406168589,
+      "mean_window_seconds": 0.1047868395,
+      "mean_vector_seconds": 0.0188562645,
+      "serialized_bytes_per_direction": 402636800,
+      "owned_device_MiB": 8.409717559814453
+    },
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "mean_seconds": 4.1174794045,
+      "mean_CPU_fused_seconds": 0.213900894,
+      "mean_window_seconds": 0.6189347574999998,
+      "mean_vector_seconds": 2.0371264184999998,
+      "serialized_bytes_per_direction": 1744732160,
+      "owned_device_MiB": 0.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "mean_seconds": 1.8532054945,
+      "mean_CPU_fused_seconds": 0.2141124935,
+      "mean_window_seconds": 0.43028590650000004,
+      "mean_vector_seconds": 0.027364541,
+      "serialized_bytes_per_direction": 1744732160,
+      "owned_device_MiB": 19.069103240966797
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "mean_seconds": 5.5622850095,
+      "mean_CPU_fused_seconds": 0.249696325,
+      "mean_window_seconds": 0.6635304510000001,
+      "mean_vector_seconds": 1.8926112280000003,
+      "serialized_bytes_per_direction": 1090457600,
+      "owned_device_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "mean_seconds": 3.508549424,
+      "mean_CPU_fused_seconds": 0.23117156349999998,
+      "mean_window_seconds": 0.5172905425000001,
+      "mean_vector_seconds": 0.027504095500000002,
+      "serialized_bytes_per_direction": 1090457600,
+      "owned_device_MiB": 19.069103240966797
+    }
+  ],
+  "limitations": "Means pool one forward and one inverse, not repeated latency trials; fixed-order profiled warm HPC NFS subdomains, native shared oracle. No full-size geometry/runtime or exact physical peak."
+}

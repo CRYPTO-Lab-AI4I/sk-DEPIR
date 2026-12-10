@@ -479,3 +479,35 @@ New field packing costs one extra 8 MiB host conversion tile (32→40 MiB file
 buffers) and unknown latency in exchange for 37.5% smaller temporary field slots.
 This is not full s18 geometry or a full-database ETA. Use results to select a
 small coefficient optimization before another full database scale.
+
+
+### Coefficient diagnosis verified; shared five-byte conversion (STREAM-040)
+
+[94581 passed](../experiments/streaming-coefficient-profile/report.md#verified-result-94581):
+all 1194 pinned source hashes, 24 payload hashes, 12 complete bounded transforms,
+CPU/hybrid oracles and inverse checks, callback/transfer identities and guards
+passed. Sampled RSS 375.805 MiB, owned GPU 8.410/19.069 MiB. Means pool one forward
+and inverse on 2^22 values, not repeated latency trials or complete global domains.
+
+| Case | CPU transform | Hybrid transform | Hybrid CPU fused blocks | Serialized I/O per direction |
+|---|---|---|---|---|
+| s15 native |2.846 seconds |0.948 seconds |0.406 seconds |402636800 bytes |
+| s18 native |4.117 seconds |1.853 seconds |0.214 seconds |1744732160 bytes |
+| s18 five-byte fields |5.562 seconds |3.509 seconds |0.231 seconds |1090457600 bytes |
+
+Packed fields save 37.5% serialized file volume but add 35% CPU /89% hybrid time
+in these samples; field encode/decode is visible in the profile. CPU fused blocks
+are only about 11.6% of this s18 native hybrid sample, so defer GPU fused-block
+implementation until higher-impact shared costs are addressed. This does not
+establish full s18 bottleneck shares or runtime.
+
+[Next paired codec experiment](../experiments/streaming-field-codec/report.md)
+replaces the five per-byte iterations with little-endian four-byte operations
+plus the fifth byte. Preserve field range/padding checks, full-tile validation
+before backing writes, serialized representation, memory/I/O/callback work and
+native defaults. Shared CPU/optional GPU view; no new API/mode/ABI/dependency.
+Other widths stay unchanged. Speedup unmeasured; candidate must pass scalar
+format/corruption and ordinary-build checks plus matched old/current CPU/hybrid
+transforms. One allocation, existing 2 GiB cache and 30-minute scheduler subset;
+raw retention at most 1280 MiB plus binaries, no full database or budget increase.
+Full s15 remains the measured GPU encoding checkpoint; CPU s15/full s16–18 unrun.

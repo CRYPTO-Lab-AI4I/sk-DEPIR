@@ -30,6 +30,22 @@ func (p fieldByteLayout) encode(native, stored []byte) error {
 	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
 		return fmt.Errorf("field encode extent")
 	}
+	// The large-domain compact view uses five-byte slots. Move the low
+	// four bytes together instead of looping over five individual bytes.
+	if p.native == 8 && p.stored == 5 {
+		limit := uint64(1) << uint(p.bits)
+		for len(native) > 0 {
+			value := binary.LittleEndian.Uint64(native[:8])
+			if value >= limit {
+				return fmt.Errorf("field value exceeds storage bits")
+			}
+			slot := stored[:5]
+			binary.LittleEndian.PutUint32(slot[:4], uint32(value))
+			slot[4] = byte(value >> 32)
+			native, stored = native[8:], stored[5:]
+		}
+		return nil
+	}
 	for j := uint64(0); j < uint64(len(native))/p.native; j++ {
 		var value uint64
 		if p.native == 4 {
@@ -50,6 +66,19 @@ func (p fieldByteLayout) encode(native, stored []byte) error {
 func (p fieldByteLayout) decode(stored, native []byte) error {
 	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
 		return fmt.Errorf("field decode extent")
+	}
+	if p.native == 8 && p.stored == 5 {
+		limit := uint64(1) << uint(p.bits)
+		for len(native) > 0 {
+			slot := stored[:5]
+			value := uint64(binary.LittleEndian.Uint32(slot[:4])) | uint64(slot[4])<<32
+			if value >= limit {
+				return fmt.Errorf("field nonzero padding bits")
+			}
+			binary.LittleEndian.PutUint64(native[:8], value)
+			native, stored = native[8:], stored[5:]
+		}
+		return nil
 	}
 	for j := uint64(0); j < uint64(len(native))/p.native; j++ {
 		var value uint64

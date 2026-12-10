@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Paired old/current five-byte field conversion with unchanged FFT arithmetic."""
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import shutil
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PREVIOUS = runpy.run_path(str(ROOT / 'experiments/streaming-coefficient-profile/run.py'))
+BASE = PREVIOUS['BASE']
+BASE['main'].__globals__['HERE'] = HERE
+BASELINE = 'a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97'
+VERIFY = PREVIOUS['verify']
+
+
+def compare(versions):
+    assert set(versions) == {'baseline', 'candidate'}
+    old, new = (VERIFY(versions[name]) for name in ('baseline', 'candidate'))
+    # File representation, kernel work, coverage and transfers must stay identical.
+    for a, b in zip(old, new):
+        for key in ('label', 's', 'dimension', 'elements', 'width', 'stored_width', 'field_storage_bits', 'storage_host_payload_bytes', 'input_sha256', 'forward_sha256'):
+            assert a[key] == b[key]
+        for x, y in zip(a['samples'], b['samples']):
+            for key in ('backend', 'inverse', 'output_sha256', 'owned_device_bytes', 'read_calls', 'write_calls', 'read_bytes', 'write_bytes', 'gpu_tile_calls', 'gpu_H2D_payload_bytes', 'gpu_D2H_payload_bytes'):
+                assert x[key] == y[key]
+            for name in x['callbacks']:
+                assert x['callbacks'][name]['calls'] == y['callbacks'][name]['calls']
+                assert x['callbacks'][name]['words'] == y['callbacks'][name]['words']
+    return versions
+
+
+def workload(run, source, cache, out, record, env, go):
+    assert shutil.which('nvcc')
+    env['GOMAXPROCS'] = '4'
+    old_source = source.parent / 'baseline-source'; old_source.mkdir()
+    snapshot = runpy.run_path(str(ROOT / 'experiments/gpu-staged-transport/run.py'))['snapshot']
+    record['baseline_revision'] = BASELINE
+    record['baseline_source_sha256'] = snapshot(BASELINE, old_source)
+    library = cache / 'libliftrs-cuda.so'
+    run('cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], source, 180)
+    run('filesystem', ['df', '-T', cache], source, 15)
+    env.update(PIR_GPU_PREPARATION_LIBRARY=str(library), LIFTRS_CPU_PROGRESS='1', LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
+    versions = {}
+    for name, tree in (('baseline', old_source), ('candidate', source)):
+        binary = cache / (name + '.test')
+        run(name + '-build', [go, 'test', '-tags', 'liftrs_cpp,liftrs_cuda', '-c', '-o', binary, './encoding/liftrs-shared'], tree, 420)
+        if name == 'candidate':
+            run('codec-checks', [binary, '-test.run=^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$', '-test.v', '-test.timeout=30s'], tree, 45)
+        data, destination = cache / name, out / name
+        data.mkdir(); destination.mkdir()
+        env.update(PIR_STREAM_FFT_OUT=str(destination), PIR_STREAM_FFT_CACHE=str(data))
+        run(name, [binary, '-test.run=^TestStreamingCoefficientProfile$', '-test.v', '-test.timeout=600s', '-test.cpuprofile=' + str(destination / 'cpu.pprof')], tree, 615)
+        versions[name] = VERIFY(json.loads((destination / 'cases.json').read_text()))
+        run(name + '-profile', [go, 'tool', 'pprof', '-top', '-nodecount=30', binary, destination / 'cpu.pprof'], tree, 60)
+    record['cases'] = compare(versions)
+    env['CGO_ENABLED'] = '0'
+    env.pop('PIR_STREAM_FFT_OUT'); env.pop('PIR_STREAM_FFT_CACHE')
+    run('ordinary-checks', [go, 'test', './encoding/liftrs-shared', '-run', '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$', '-count=1', '-timeout=30s'], source, 180)
+    record['payloads'] = {}
+    for name in versions:
+        for path in (cache / name).rglob('*'):
+            if path.is_file():
+                with path.open('rb') as stream: digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+                record['payloads'][str(path)] = dict(bytes=path.stat().st_size, sha256=digest)
+    record['scope'] = 'Paired fixed-order profiled warm HPC NFS old/current field codec. Same CPU/hybrid 2^22-point subdomains, callbacks, serialized format, I/O and transfers. No full-size encoding, physical peak, statistical/unprofiled/SSD/laptop speedup. Production change only five-byte temporary-field encode/decode.'
+
+
+if __name__ == '__main__':
+    BASE['main'](workload)
