@@ -1,0 +1,22 @@
+{
+  "job_id": "94610",
+  "name": "words-01",
+  "recorded_utc": "2026-12-10T14:23:25.315971+00:00",
+  "revision": "5f9edf46040885915c51eaace53d6f314084e2c0",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-field-words/slurm-%j.log",
+    "experiments/streaming-field-words/run.sbatch",
+    "words-01",
+    "--revision",
+    "5f9edf46040885915c51eaace53d6f314084e2c0"
+  ],
+  "results": "experiments/streaming-field-words/runs/words-01",
+  "log": "experiments/streaming-field-words/slurm-94610.log",
+  "cache": ".cache/liftrs/streaming-field-words/words-01",
+  "resources": "HPC one H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 512 MiB owned device cap; 2 GiB new retained cache, 4 GiB scratch; 600-second numerical worker plus 15-second profile flush grace per version, 1200-second controller, 1800-second scheduler",
+  "admission": "Approved coefficient optimization follow-up, unchanged small-validation resources. No larger full-s15 budget or full s18 admission assumed.",
+  "scope": "Paired verified codec baseline549e5727/current direct five-byte field-word transfers. Same three CPU/hybrid forward/inverse subdomains; source/output/I/O/callback/transfer checks, typed region/counter/corruption and ordinary CPU regressions, profiles. No new layout/default/ABI or full database.",
+  "scheduler_stderr": ""
+}

@@ -1,12 +1,16 @@
 # Direct temporary-field transfers to integer word tiles
 
-STREAM-041. **Prepared; numerical/performance validation pending.**
+STREAM-041. **Submitted as 94610; numerical/performance validation pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [reused paired runner](../streaming-field-codec/run.py), [analyzer](analyze.py),
 [typed field I/O](../../encoding/liftrs-shared/streaming_field_words.go),
 [word-store integration](../../encoding/liftrs-shared/streaming_fft.go),
 [boundary/corruption regression](../../encoding/liftrs-shared/streaming_field_words_test.go).
-Source will be pinned in the receipt. No new public mode, kernel, ABI or layout.
+Pinned source `5f9edf46040885915c51eaace53d6f314084e2c0`.
+[Receipt](submission.json), [results destination](runs/words-01/),
+[Slurm log destination](slurm-94610.log). Destinations may not exist before worker
+startup. Host notifier registered outside Git with tools/receipt preflight; no
+monitoring or result claim. No new public mode, kernel, ABI or layout.
 
 ## Why this follows the verified conversion change
 

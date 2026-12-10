@@ -5761,3 +5761,10 @@ buffers/layout/API. Conservative host plans stay because generic transpose/byte
 views still need scratch. New candidate correctness/performance pending paired
 validation against verified549e5727, within the same small resource envelope.
 Full s15 remains the measured GPU encoding checkpoint; CPU s15/full s16–18 unrun.
+
+
+Direct field-word paired validation submitted as **94610**, source `5f9edf46`.
+[Receipt/results/log destinations](../experiments/streaming-field-words/report.md).
+Existing small validation resources unchanged. Host notifier registered outside
+sandbox with tools/receipt preflight; no agent monitoring or results inspected.
+Candidate validation pending; full streaming s16–18 remain unrun.
