@@ -152,9 +152,11 @@ CPU/hybrid transform time 35%/89%. [Shared field codec 94603 passed](experiments
 bounded s18-width packed transforms improved **15.6% CPU /25.9% hybrid**, with
 identical format, I/O and GPU work. [Direct field-word transfers 94610 passed](experiments/streaming-field-words/report.md#verified-result-94610):
 another **14.6% CPU /29.5% hybrid** reduction in the paired packed-field transform,
-with the same format, I/O and GPU work. [GPU Taylor return validation 94618 submitted](experiments/streaming-taylor-return/report.md)
-will test removal of read-only source-window downloads, followed by full s15
-integration validation. CPU s14/old standard
+with the same format, I/O and GPU work. [GPU Taylor target return 94618 passed](experiments/streaming-taylor-return/report.md#verified-result-94618):
+s18-width return payload fell88.4%, with bounded hybrid time reductions14.1%
+(native fields)/8.0% (packed fields), unchanged upload/file work. Sampled host RSS
+increased; [full s15 integration comparison](experiments/streaming-s15-integration/report.md)
+will measure complete old/new-plugin encoding and memory under reviewed limits. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

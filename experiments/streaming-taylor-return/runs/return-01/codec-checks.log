@@ -1,0 +1,17 @@
+=== RUN   TestStreamingCallbackProfile
+--- PASS: TestStreamingCallbackProfile (0.03s)
+=== RUN   TestStreamingFieldCodecFiveBytes
+--- PASS: TestStreamingFieldCodecFiveBytes (0.01s)
+=== RUN   TestStreamingFieldWordsIO
+--- PASS: TestStreamingFieldWordsIO (0.00s)
+=== RUN   TestStreamingByteFieldsView
+--- PASS: TestStreamingByteFieldsView (0.00s)
+=== RUN   TestStreamingByteFieldsCapacity
+--- PASS: TestStreamingByteFieldsCapacity (0.00s)
+=== RUN   TestStreamingTaylorTargetReturn
+{"utc":"2026-12-10T14:45:54Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":2,"total":2,"elapsed_ms":1,"unit":"windows"}
+{"utc":"2026-12-10T14:45:54Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":25,"total":25,"elapsed_ms":1,"unit":"coefficients"}
+{"utc":"2026-12-10T14:45:54Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":2,"total":2,"elapsed_ms":0,"unit":"windows"}
+{"utc":"2026-12-10T14:45:54Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":34,"total":34,"elapsed_ms":0,"unit":"coefficients"}
+--- PASS: TestStreamingTaylorTargetReturn (0.59s)
+PASS

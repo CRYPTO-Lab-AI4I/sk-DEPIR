@@ -32,6 +32,13 @@ def case_schedule():
     return cases
 
 
+def case_cuda_library(cache,schedule):
+    """Keep experiment plugin variants inside their admitted cache namespace."""
+    name=schedule.get('cuda_library','libliftrs-cuda.so')
+    assert Path(name).name==name and name.endswith('.so'), 'owned CUDA library filename'
+    return cache/name
+
+
 def verify(fixture,cases):
     assert tuple(fixture[k]for k in ('s','t','k','n'))==tuple(CONFIG[k]for k in ('s','t','k','n'))
     packed_input=(CONFIG['k']*CONFIG['s']+7)//8;packed_output=CONFIG['n']*CONFIG['s']//8
@@ -64,6 +71,8 @@ def verify(fixture,cases):
         assert p['Options']['Output']['BucketBits']==schedule.get('bucket_bits',8)
         assert p['Options']['Output']['BucketBytes']==schedule.get('bucket_bytes',4096)
         assert p['Options']['Output']['TagBytes']==schedule.get('tag_bytes',65536)
+        if backend=='cuda' and schedule.get('cuda_library'):
+            assert Path(p['Options']['CUDAPath']).name==schedule['cuda_library']
         record_width=(3*CONFIG['s']-p['Options']['Output']['BucketBits']+7)//8 if packing=='byte'else 8
         field_packing=schedule.get('field_packing','')
         assert p['Options'].get('FieldPacking','')==field_packing
@@ -137,6 +146,14 @@ def workload(run,source,cache,out,record,env,go):
     library=cache/'libliftrs-cuda.so';binary=cache/'pir-encode';plain=cache/'pir-encode-ordinary';fixture=cache/'fixture.test'
     env['GOMAXPROCS']='4'
     if use_cuda:run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library],source,180)
+    if use_cuda and any(s.get('cuda_library') for s,_,_ in case_schedule()):
+        record['libraries']={}
+        for schedule,backend,_ in case_schedule():
+            if backend!='cuda':continue
+            path=case_cuda_library(cache,schedule)
+            with path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+            record['libraries'][path.name]=dict(path=str(path),bytes=path.stat().st_size,sha256=digest,source_revision=record.get('library_source_revisions',{}).get(path.name,record['revision']))
+
     linked='-X main.sourceRevision='+record['revision']
     run('build',[go,'build','-tags','liftrs_cpp,liftrs_cuda'if use_cuda else 'liftrs_cpp','-ldflags',linked,'-o',binary,'./cmd/pir-encode'],source,420)
     env['CGO_ENABLED']='0'
@@ -155,6 +172,7 @@ def workload(run,source,cache,out,record,env,go):
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
         options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        if backend=='cuda':options['CUDAPath']=str(case_cuda_library(cache,schedule))
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
         if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']

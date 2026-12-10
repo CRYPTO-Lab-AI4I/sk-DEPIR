@@ -1,6 +1,6 @@
 # Return only changed GPU Taylor target words
 
-STREAM-042. **Submitted as 94618; numerical/performance validation pending.**
+STREAM-042. **Passed and verified from saved evidence for job 94618.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [paired controller](../streaming-field-codec/run.py), [analyzer](analyze.py),
 [CUDA API](../../encoding/liftrs-cuda/preparation.cu),
@@ -116,3 +116,49 @@ reference. If validated, move to a complete s15 GPU integration comparison using
 retained inputs and the already reviewed full-s15 resource envelope, with a
 concrete storage/deadline check before submission. Stop component tuning at this
 gate; do not infer a full s18 speedup or launch a larger budget without admission.
+
+
+## Verified result 94618
+
+[Analyzer](analyze.py), [analysis](runs/return-01/analysis.json),
+[results/plugin seals](runs/return-01/results.json),
+[baseline profile](runs/return-01/baseline-profile.log),
+[candidate profile](runs/return-01/candidate-profile.log), [receipt](submission.json).
+Candidate `c3d1f6adf4873258b8a459f593ce14eb4ca24960`, baseline
+`5f9edf46040885915c51eaace53d6f314084e2c0`.
+Command: `python3 -B experiments/streaming-taylor-return/analyze.py`.
+Both source maps (1211/1206 files), separate plugin size/SHA/source seals,48 raw
+payload hashes,24 bounded transforms, focused target/suffix/error/global-coordinate
+checks, ordinary CPU checks, exact output/file/upload/callback/device work and D2H
+delta passed. All commands zero/no guards. Controller199.931 seconds. Retain the
+checked target-prefix download; other vector downloads keep their exact guard.
+
+Means pool one forward and one inverse, not repeated latency trials:
+
+| Case | CPU baseline→candidate | Hybrid baseline→candidate | Hybrid time reduction |
+|---|---|---|---|
+| s15 native |2.765→2.768 seconds |0.913→0.905 seconds |0.9%, small/noisy |
+| s18 native |3.962→3.904 seconds |1.834→1.576 seconds |14.1% |
+| s18 five-byte fields |3.756→3.709 seconds |1.663→1.531 seconds |8.0% |
+
+s18 upload remains1878458368 bytes per transform; return payload falls from
+1878458368 to218054656 bytes (**88.4% less D2H**,44.2% less combined transfer payload).
+s15 return335446016→58712064 bytes, upload unchanged335446016 bytes. These are exact
+synchronous API copy volumes from pinned implementations, not hardware bus counts.
+File I/O, callback calls/words, owned GPU allocations and numerical outputs match.
+CPU differences≤1.5% are controls, not established CPU speedups from a GPU change.
+
+Sampled group RSS rose **376.637→460.305 MiB**, despite unchanged owned-buffer
+ledgers. Heap/driver/context and fixed-order effects are not separated; do not
+claim unchanged physical memory or a necessary84 MiB allocation increase. The
+full integration comparison records host RSS/setup again under existing limits.
+No full-size/statistical/unprofiled/laptop/SSD claim. All raw files/profiles and
+old caches retained. This gate establishes target/suffix correctness at both
+widths and bounded whole-transform benefit, not full s18 encoding feasibility.
+
+Proceed to [complete s15 GPU integration](../streaming-s15-integration/report.md)
+with retained94536 input/oracle/profile, same current CLI and separately compiled
+old/new plugins. Peak new payload9.129 GiB plus binaries fits the reviewed12 GiB
+full-s15 cap; two~17-minute encodings fit75-minute controller/90-minute scheduler
+with headroom. No more component sweep before that integration evidence. Full
+CPU s15/full streaming s16–18 remain unrun.

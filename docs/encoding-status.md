@@ -74,8 +74,11 @@ The shared codec improvement [passed paired validation 94603](../experiments/str
 15.6% CPU /25.9% hybrid time reduction on bounded packed-field transforms.
 [Direct field-word transfers passed 94610](../experiments/streaming-field-words/report.md#verified-result-94610):
 another 14.6% CPU /29.5% hybrid reduction in paired packed-field transforms.
-[GPU Taylor target-only return](../experiments/streaming-taylor-return/report.md)
-is the next candidate, followed by full s15 integration. Full s18 remains unrun.
+[GPU Taylor target-only return passed 94618](../experiments/streaming-taylor-return/report.md#verified-result-94618):
+14.1% native /8.0% packed hybrid transform improvement; sampled RSS rose and needs
+full-run accounting. [Full s15 integration pair](../experiments/streaming-s15-integration/report.md)
+is the next gate. The s15 table row remains the earlier measured full run until
+new evidence is reconciled; full s18 remains unrun.
 
 **Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
@@ -2606,3 +2609,35 @@ GPU Taylor target-return paired validation submitted as **94618**, source `c3d1f
 Existing small test resources unchanged; distinct old/new plugins and target/
 suffix/transfer checks. Host notifier registered outside sandbox; no monitoring
 or results inspected. Candidate device/performance validation remains pending.
+
+
+### GPU Taylor return verified; full s15 integration gate (STREAM-043)
+
+[94618 passed](../experiments/streaming-taylor-return/report.md#verified-result-94618):
+1211/1206 source hashes, both compiled plugin seals,48 payload hashes,24 bounded
+transforms, target/suffix/error/high-coordinate and ordinary CPU checks, exact
+output/file/upload/callback/device identity and D2H delta passed. Controller199.931s.
+
+| s18-width hybrid transform | Baseline | Target-only return | Observed time reduction |
+|---|---|---|---|
+| Native fields |1.834 seconds |1.576 seconds |14.1% |
+| Five-byte fields |1.663 seconds |1.531 seconds |8.0% |
+
+Upload1878458368 bytes unchanged; D2H1878458368→218054656 bytes (88.4% lower,
+44.2% lower combined API payload). Owned GPU buffers/file work unchanged. Sampled
+RSS376.637→460.305 MiB, cause not isolated; do not infer physical peak or no host
+cost. Means pool one forward/inverse, fixed-order profiled warm HPC NFS, shared
+native oracle, not statistical/full-size/laptop/SSD results. Retain checked return
+path and move from components to complete encoding.
+
+[Full s15 GPU integration pair](../experiments/streaming-s15-integration/report.md)
+uses sealed94536 input/oracle/profile and original code borrowed, no preprocessing,
+reference encoding or input generation. Same current CLI/parameters with separate
+source-built old/new CUDA plugins, two complete encodings and ordinary recovery.
+Project9.129 GiB peak new payload plus binaries under12 GiB cap,35–45 minutes total
+(not a bound) under60/75/90-minute CLI/controller/scheduler limits. Hardware/memory
+limits stay reviewed one H200/4cores/16GiB requested RAM/12GiB RSS/2GiB library/
+512MiB owned GPU/4GiB scratch. Sealed plugins/current-source dry plan before work;
+capacity-only older-header reference and offline routing/budget checks passed.
+Full integration performance/correctness pending. Update primary table after
+terminal evidence; no component-percentage multiplication or full s18 ETA yet.
