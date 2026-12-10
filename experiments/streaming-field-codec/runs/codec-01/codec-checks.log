@@ -1,0 +1,9 @@
+=== RUN   TestStreamingCallbackProfile
+--- PASS: TestStreamingCallbackProfile (0.07s)
+=== RUN   TestStreamingFieldCodecFiveBytes
+--- PASS: TestStreamingFieldCodecFiveBytes (0.00s)
+=== RUN   TestStreamingByteFieldsView
+--- PASS: TestStreamingByteFieldsView (0.00s)
+=== RUN   TestStreamingByteFieldsCapacity
+--- PASS: TestStreamingByteFieldsCapacity (0.00s)
+PASS

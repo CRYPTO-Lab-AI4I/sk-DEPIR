@@ -13,6 +13,9 @@ BASE = PREVIOUS['BASE']
 BASE['main'].__globals__['HERE'] = HERE
 BASELINE = 'a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97'
 VERIFY = PREVIOUS['verify']
+CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$'
+ORDINARY_CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$'
+SCOPE = 'Paired fixed-order profiled warm HPC NFS old/current field codec. Same CPU/hybrid 2^22-point subdomains, callbacks, serialized format, I/O and transfers. No full-size encoding, physical peak, statistical/unprofiled/SSD/laptop speedup. Production change only five-byte temporary-field encode/decode.'
 
 
 def compare(versions):
@@ -47,7 +50,7 @@ def workload(run, source, cache, out, record, env, go):
         binary = cache / (name + '.test')
         run(name + '-build', [go, 'test', '-tags', 'liftrs_cpp,liftrs_cuda', '-c', '-o', binary, './encoding/liftrs-shared'], tree, 420)
         if name == 'candidate':
-            run('codec-checks', [binary, '-test.run=^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$', '-test.v', '-test.timeout=30s'], tree, 45)
+            run('codec-checks', [binary, '-test.run=' + CHECKS, '-test.v', '-test.timeout=30s'], tree, 45)
         data, destination = cache / name, out / name
         data.mkdir(); destination.mkdir()
         env.update(PIR_STREAM_FFT_OUT=str(destination), PIR_STREAM_FFT_CACHE=str(data))
@@ -57,14 +60,14 @@ def workload(run, source, cache, out, record, env, go):
     record['cases'] = compare(versions)
     env['CGO_ENABLED'] = '0'
     env.pop('PIR_STREAM_FFT_OUT'); env.pop('PIR_STREAM_FFT_CACHE')
-    run('ordinary-checks', [go, 'test', './encoding/liftrs-shared', '-run', '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$', '-count=1', '-timeout=30s'], source, 180)
+    run('ordinary-checks', [go, 'test', './encoding/liftrs-shared', '-run', ORDINARY_CHECKS, '-count=1', '-timeout=30s'], source, 180)
     record['payloads'] = {}
     for name in versions:
         for path in (cache / name).rglob('*'):
             if path.is_file():
                 with path.open('rb') as stream: digest = hashlib.file_digest(stream, 'sha256').hexdigest()
                 record['payloads'][str(path)] = dict(bytes=path.stat().st_size, sha256=digest)
-    record['scope'] = 'Paired fixed-order profiled warm HPC NFS old/current field codec. Same CPU/hybrid 2^22-point subdomains, callbacks, serialized format, I/O and transfers. No full-size encoding, physical peak, statistical/unprofiled/SSD/laptop speedup. Production change only five-byte temporary-field encode/decode.'
+    record['scope'] = SCOPE
 
 
 if __name__ == '__main__':

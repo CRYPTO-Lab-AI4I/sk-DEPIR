@@ -1,6 +1,6 @@
 # Shared five-byte field conversion: paired validation
 
-STREAM-040. **Submitted as 94603; measured speedup unknown.**
+STREAM-040. **Passed and verified from saved evidence for job 94603.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline paired-evidence regression](test_controller.py),
 [shared field codec](../../encoding/liftrs-shared/streaming_fields.go),
 [scalar-format regression](../../encoding/liftrs-shared/streaming_field_codec_test.go),
@@ -98,3 +98,39 @@ execution remain unrun before allocation; worker runs them under guards. After
 terminal notice verify both pinned sources, raw hashes, guards, profiles and
 identical work, update the main reference, then retain/revise the candidate using
 complete costs. More complex transfer/pass/GPU work should follow measured benefit.
+
+
+## Verified result 94603
+
+[Analyzer](analyze.py), [analysis](runs/codec-01/analysis.json),
+[results](runs/codec-01/results.json), [baseline profile](runs/codec-01/baseline-profile.log),
+[candidate profile](runs/codec-01/candidate-profile.log), [receipt](submission.json).
+Candidate source `549e57272cee2025af5a199a89e90df0e867208e`, baseline
+`a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97`.
+Command: `python3 -B experiments/streaming-field-codec/analyze.py`.
+All 1199 candidate and 1194 baseline source hashes, 48 raw payload hashes,
+24 complete bounded transforms, exact output/I/O/callback/transfer/owned-device
+identities, profiles and zero-exit/no-guard commands passed. New scalar-format,
+corruption, existing region/invalid-write and ordinary CGO-disabled checks passed.
+Controller 198.953 seconds, sampled worker RSS 375.832 MiB baseline /378.344 MiB
+candidate. No data or memory increase in the implementation; sampled RSS reflects
+heap/runtime variability. Existing profiles/caches remain intact.
+
+Means below pool one forward and one inverse, not repeated latency trials.
+
+| Case | CPU baseline→candidate | Hybrid baseline→candidate |
+|---|---|---|
+| s15 native control |2.840→2.795 seconds |0.917→0.939 seconds |
+| s18 native control |3.918→3.995 seconds |1.804→1.835 seconds |
+| s18 five-byte fields |5.355→4.518 seconds (15.6% lower) |3.271→2.424 seconds (25.9% lower) |
+
+Native controls varied about −1.6% to +2.4%; do not present those differences as a
+speedup/regression established by a single pair. The packed gain is materially
+larger in this diagnostic, with the same format/capacity/I/O/transfer work. Retain
+the checked codec change. This does not establish a full s18 encoding speedup,
+statistical confidence, unprofiled/laptop/SSD latency or exact physical memory peak.
+The generic byte-field view still allocates a packed buffer and converts to native
+bytes, then fileWordStore decodes those bytes again into integers. Next
+[direct field-word transfers](../streaming-field-words/report.md) reuse existing
+staging while preserving all error/offset/write/counter invariants, paired against
+this verified codec revision. CPU s15/full streaming s16–18 remain unrun.

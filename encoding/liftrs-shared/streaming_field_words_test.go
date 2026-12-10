@@ -1,0 +1,117 @@
+package liftrs
+
+import (
+	"bytes"
+	"io"
+	"math"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+func TestStreamingFieldWordsIO(t *testing.T) {
+	for _, bits := range []int{34, 36, 38, 40} {
+		limit := uint64(1) << uint(bits)
+		values := make([]uint64, 32)
+		for j := range values {
+			values[j] = uint64(j) * 0x9e3779b97f4a7c15 & (limit - 1)
+		}
+		values[0] = limit - 1
+		scalar := func(words []uint64) []byte {
+			raw := make([]byte, 5*len(words))
+			for j, v := range words {
+				for k := 0; k < 5; k++ {
+					raw[5*j+k] = byte(v >> uint(8*k))
+				}
+			}
+			return raw
+		}
+		guard := bytes.Repeat([]byte{231}, 17)
+		contents := append(append(append([]byte{}, guard...), scalar(values)...), guard...)
+		path := filepath.Join(t.TempDir(), "fields")
+		if err := os.WriteFile(path, contents, 0600); err != nil {
+			t.Fatal(err)
+		}
+		file, err := os.OpenFile(path, os.O_RDWR, 0600)
+		if err != nil {
+			t.Fatal(err)
+		}
+		region, err := newFieldRegion(file, 17, uint64(len(values)*8), bits)
+		if err != nil {
+			file.Close()
+			t.Fatal(err)
+		}
+		stats := fileFFTStats{}
+		store := fileWordStore[uint64]{region, make([]byte, len(values)*8), 8, &stats}
+		got := make([]uint64, 17)
+		if err = store.Read(3, got); err != nil || !slices.Equal(got, values[3:20]) {
+			t.Fatal("typed read", bits, err)
+		}
+		if stats.ReadCalls != 1 || stats.ReadBytes != 85 {
+			t.Fatal("serialized read counters", stats)
+		}
+		update := []uint64{0, limit - 1, 17, 31}
+		if err = store.Write(7, update); err != nil {
+			t.Fatal("typed write", bits, err)
+		}
+		if stats.WriteCalls != 1 || stats.WriteBytes != 20 {
+			t.Fatal("serialized write counters", stats)
+		}
+		copy(values[7:], update)
+		want := append(append(append([]byte{}, guard...), scalar(values)...), guard...)
+		after, _ := os.ReadFile(path)
+		if !bytes.Equal(after, want) {
+			t.Fatal("slot offset/sibling guard", bits)
+		}
+		// Invalid final values must not write even the earlier valid values.
+		if err = store.Write(0, []uint64{1, limit}); err == nil {
+			t.Fatal("overflow admitted", bits)
+		}
+		after, _ = os.ReadFile(path)
+		if !bytes.Equal(after, want) || stats.WriteBytes != 20 {
+			t.Fatal("invalid write mutated backing/counters", bits)
+		}
+		if err = store.Read(31, make([]uint64, 2)); err != io.ErrUnexpectedEOF {
+			t.Fatal("region read bound", bits, err)
+		}
+		if err = store.Write(31, make([]uint64, 2)); err != io.ErrShortWrite {
+			t.Fatal("region write bound", bits, err)
+		}
+		if err = store.readAt(region, 1, make([]uint64, 1)); err == nil {
+			t.Fatal("unaligned offset", bits)
+		}
+		if err = store.Read(math.MaxUint64, got[:1]); err == nil {
+			t.Fatal("offset overflow", bits)
+		}
+		tiny := store
+		tiny.raw = make([]byte, 7)
+		if err = tiny.Read(0, got[:1]); err == nil {
+			t.Fatal("native staging bound", bits)
+		}
+		if err = store.Read(0, nil); err != nil {
+			t.Fatal("empty read", bits, err)
+		}
+		if err = store.Write(32, nil); err != nil {
+			t.Fatal("empty write", bits, err)
+		}
+		if bits < 40 {
+			offset := int64(17 + 31*5 + 4)
+			if _, err = file.WriteAt([]byte{byte(1 << uint(bits-32))}, offset); err != nil {
+				t.Fatal(err)
+			}
+			got[0], got[1] = 99, 100
+			if err = store.Read(30, got[:2]); err == nil || got[0] != 99 || got[1] != 100 {
+				t.Fatal("padding admitted or destination changed", bits)
+			}
+		}
+		if err = file.Truncate(17 + 31*5); err != nil {
+			t.Fatal(err)
+		}
+		got[0] = 99
+		if err = store.Read(31, got[:1]); err == nil || got[0] != 99 {
+			t.Fatal("truncated slot", bits, err)
+		}
+		file.Close()
+	}
+}

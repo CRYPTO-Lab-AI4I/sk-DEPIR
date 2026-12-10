@@ -70,9 +70,10 @@ remains explicit; kernel/layout/buffer trade-offs are detailed in linked reports
 
 
 Latest component evidence: [s18-width coefficient diagnostic 94581 passed](../experiments/streaming-coefficient-profile/report.md#verified-result-94581).
-Five-byte storage's conversion penalty is the next shared CPU/GPU optimization
-([paired candidate test](../experiments/streaming-field-codec/report.md)); this is
-bounded subdomain evidence, not a full s18 encoding result.
+The shared codec improvement [passed paired validation 94603](../experiments/streaming-field-codec/report.md#verified-result-94603):
+15.6% CPU /25.9% hybrid time reduction on bounded packed-field transforms.
+[Direct field-word transfers](../experiments/streaming-field-words/report.md) are
+the next candidate; full s18 encoding remains unrun.
 
 **Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
@@ -2529,3 +2530,32 @@ Paired shared-field codec validation submitted as **94603**, source `549e5727`.
 Existing small validation resources unchanged. Notifier launched outside sandbox
 with registration/tools preflight; no agent monitoring or results inspected.
 Candidate performance/correctness validation pending; full s18 remains unrun.
+
+
+### Five-byte conversion validated; direct field-word candidate (STREAM-041)
+
+[94603 passed](../experiments/streaming-field-codec/report.md#verified-result-94603):
+all 1199 candidate/1194 baseline source hashes, 48 raw payload hashes, 24 bounded
+transforms, scalar/corruption/view/ordinary CPU checks and exact output/I/O/
+callback/transfer/owned-device identities passed. Controller 198.953 seconds;
+sampled RSS 375.832/378.344 MiB. Means pool one forward+inverse, fixed-order
+profiled warm HPC NFS; shared native oracle, not statistical/full-size/SSD/laptop
+or physical peak evidence.
+
+| s18-width five-byte case | Baseline | Candidate | Observed time reduction |
+|---|---|---|---|
+| CPU transform |5.355 seconds |4.518 seconds |15.6% |
+| Hybrid transform |3.271 seconds |2.424 seconds |25.9% |
+
+Native controls varied at most about 2.4%; format, memory plan, serialized bytes,
+file/callback work and GPU allocations/transfers are unchanged. Retain the checked
+codec implementation. Next [typed private field transfers](../experiments/streaming-field-words/report.md)
+avoid the allocated packed buffer/native-byte intermediary in fileWordStore using
+existing staging. Both CPU/optional GPU paths remain shared, ordinary builds
+CUDA-free, other readers/widths/native defaults untouched. Preserve full padding
+validation before read-destination mutation, bounds/offset checks, invalid-write
+backing preservation and counters. No unsafe/native-endian casts or new bulk
+buffers/layout/API. Conservative host plans stay because generic transpose/byte
+views still need scratch. New candidate correctness/performance pending paired
+validation against verified549e5727, within the same small resource envelope.
+Full s15 remains the measured GPU encoding checkpoint; CPU s15/full s16–18 unrun.

@@ -128,6 +128,16 @@ func (s *fileWordStore[Word]) readAt(source io.ReaderAt, byteOffset uint64, targ
 	if byteOffset > math.MaxInt64 || size > uint64(len(s.raw)) || size > math.MaxInt64-byteOffset {
 		return fmt.Errorf("file word read extent")
 	}
+	// A compact private region can decode directly into words using the existing
+	// staging buffer, avoiding an allocated packed buffer and a native-byte pass.
+	if region, ok := source.(fileRegion); ok && region.fieldBits > 32 && s.width == 8 {
+		if words, ok := any(target).([]uint64); ok {
+			n, err := region.readFieldWords(words, s.raw, byteOffset)
+			s.stats.ReadCalls++
+			s.stats.ReadBytes += storedTransferBytes(source, n)
+			return err
+		}
+	}
 	raw := s.raw[:size]
 	n, err := source.ReadAt(raw, int64(byteOffset))
 	s.stats.ReadCalls++
@@ -151,6 +161,14 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 	size := uint64(len(source)) * s.width
 	if offset > math.MaxInt64/s.width || size > uint64(len(s.raw)) || size > math.MaxInt64-offset*s.width {
 		return fmt.Errorf("file word write extent")
+	}
+	if region, ok := s.file.(fileRegion); ok && region.fieldBits > 32 && s.width == 8 {
+		if words, ok := any(source).([]uint64); ok {
+			n, err := region.writeFieldWords(words, s.raw, offset*s.width)
+			s.stats.WriteCalls++
+			s.stats.WriteBytes += storedTransferBytes(s.file, n)
+			return err
+		}
 	}
 	raw := s.raw[:size]
 	for j, v := range source {

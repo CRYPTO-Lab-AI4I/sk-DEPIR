@@ -16,6 +16,18 @@ type fieldByteLayout struct {
 	native, stored uint64
 }
 
+// Five-byte slots hold 34..40 significant bits. Callers validate the field
+// range before storing and after loading; these helpers only move slot bytes.
+func fieldUint40LE(raw []byte) uint64 {
+	raw = raw[:5]
+	return uint64(binary.LittleEndian.Uint32(raw[:4])) | uint64(raw[4])<<32
+}
+func putFieldUint40LE(raw []byte, value uint64) {
+	raw = raw[:5]
+	binary.LittleEndian.PutUint32(raw[:4], uint32(value))
+	raw[4] = byte(value >> 32)
+}
+
 func newFieldByteLayout(bits int) (fieldByteLayout, error) {
 	if bits < 4 || bits > 40 || bits%2 != 0 {
 		return fieldByteLayout{}, fmt.Errorf("field storage bits")
@@ -39,9 +51,7 @@ func (p fieldByteLayout) encode(native, stored []byte) error {
 			if value >= limit {
 				return fmt.Errorf("field value exceeds storage bits")
 			}
-			slot := stored[:5]
-			binary.LittleEndian.PutUint32(slot[:4], uint32(value))
-			slot[4] = byte(value >> 32)
+			putFieldUint40LE(stored, value)
 			native, stored = native[8:], stored[5:]
 		}
 		return nil
@@ -70,8 +80,7 @@ func (p fieldByteLayout) decode(stored, native []byte) error {
 	if p.native == 8 && p.stored == 5 {
 		limit := uint64(1) << uint(p.bits)
 		for len(native) > 0 {
-			slot := stored[:5]
-			value := uint64(binary.LittleEndian.Uint32(slot[:4])) | uint64(slot[4])<<32
+			value := fieldUint40LE(stored)
 			if value >= limit {
 				return fmt.Errorf("field nonzero padding bits")
 			}
