@@ -155,7 +155,7 @@ another **14.6% CPU /29.5% hybrid** reduction in the paired packed-field transfo
 with the same format, I/O and GPU work. [GPU Taylor target return 94618 passed](experiments/streaming-taylor-return/report.md#verified-result-94618):
 s18-width return payload fell88.4%, with bounded hybrid time reductions14.1%
 (native fields)/8.0% (packed fields), unchanged upload/file work. Sampled host RSS
-increased; [full s15 integration comparison](experiments/streaming-s15-integration/report.md)
+increased; [full s15 integration comparison 94621 submitted](experiments/streaming-s15-integration/report.md)
 will measure complete old/new-plugin encoding and memory under reviewed limits. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense

@@ -5838,3 +5838,11 @@ limits stay reviewed one H200/4cores/16GiB requested RAM/12GiB RSS/2GiB library/
 capacity-only older-header reference and offline routing/budget checks passed.
 Full integration performance/correctness pending. Update primary table after
 terminal evidence; no component-percentage multiplication or full s18 ETA yet.
+
+
+Full s15 GPU integration pair submitted as **94621**, source `e0781f2f`.
+[Receipt/results/log destinations](../experiments/streaming-s15-integration/report.md).
+Reviewed full-s15 one-H200/4-core/16-GiB-host/12-GiB-cache/90-minute scheduler
+limits unchanged; two complete encodings plus ordinary recovery. Host notifier
+registered outside sandbox. No monitoring/results inspected; existing measured
+s15 row remains94536 until new evidence is reconciled.

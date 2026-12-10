@@ -1,0 +1,22 @@
+{
+  "job_id": "94621",
+  "name": "paired-01",
+  "recorded_utc": "2026-12-10T15:03:30.091807+00:00",
+  "revision": "e0781f2f8b6503344ca8d5e2b43b1f54d18c835e",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s15-integration/slurm-%j.log",
+    "experiments/streaming-s15-integration/run.sbatch",
+    "paired-01",
+    "--revision",
+    "e0781f2f8b6503344ca8d5e2b43b1f54d18c835e"
+  ],
+  "results": "experiments/streaming-s15-integration/runs/paired-01",
+  "log": "experiments/streaming-s15-integration/slurm-94621.log",
+  "cache": ".cache/liftrs/streaming-s15-integration/paired-01",
+  "resources": "HPC one H200, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 2 GiB library host-buffer cap; 512 MiB owned device cap with 64 MiB reserve; 12 GiB new retained cache, 4 GiB scratch; 60-minute CLI per encoding, 75-minute controller, 90-minute scheduler",
+  "admission": "Recorded full-s15 integration follow-up after approved coefficient optimizations and bounded gate94618. Hardware/memory/storage/deadlines unchanged from reviewed full-s15 envelope; concrete paired peak9.129GiB plus binaries and expected35-45min fit existing limits. No CPU/full s16-18 admission.",
+  "scope": "Two complete s15 GPU streaming encodings with same current CLI and parameters but separately built old/full-return baseline5f9edf46 and current/target-return CUDA libraries. Sealed94536 input/oracle/profile reused, original code borrowed, full canonical output and ordinary recovery per case. No preprocessing/reference/input generation.",
+  "scheduler_stderr": ""
+}

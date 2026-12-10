@@ -1,11 +1,15 @@
 # Complete s15 GPU integration: full-return versus target-return plugin
 
-STREAM-043. **Prepared; full integration measurement pending.**
+STREAM-043. **Submitted as 94621; full integration measurement pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [capacity preflight](preflight.py), [saved plan](preflight.json), [analyzer](analyze.py),
 [shared CLI runner](../streaming-client-cli/run.py),
 [original full s15 result](../streaming-disk-s15-gpu/report.md#verified-result-94536).
-Source will be pinned in the receipt. This is the recorded full-integration gate,
+Pinned source `e0781f2f8b6503344ca8d5e2b43b1f54d18c835e`.
+[Receipt](submission.json), [results destination](runs/paired-01/),
+[Slurm log destination](slurm-94621.log). Destinations may not exist before worker
+startup. Host notifier registered outside Git with tools/receipt preflight; no
+monitoring or result claim. This is the recorded full-integration gate,
 not another component sweep and not full s18 encoding.
 
 ## Why this follows the bounded validation

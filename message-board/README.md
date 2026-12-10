@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-10 15:04 | STREAM-043 | Handoff | [Full s15 GPU integration pair 94621 submitted](2026-12-10-1504-codex-stream-043-handoff.md) |
 | 2026-12-10 15:02 | STREAM-043 | Prepared | [GPU return verified; full s15 integration pair ready](2026-12-10-1502-codex-stream-043-prepared.md) |
 | 2026-12-10 14:50 | STREAM-043 | Started | [Verify GPU return and prepare full s15 integration comparison](2026-12-10-1450-codex-stream-043-started.md) |
 | 2026-12-10 14:44 | STREAM-042 | Handoff | [GPU Taylor target-return validation 94618 submitted](2026-12-10-1444-codex-stream-042-handoff.md) |
