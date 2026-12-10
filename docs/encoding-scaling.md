@@ -5618,7 +5618,8 @@ Expected encoding 15–40 minutes is a rough projection, not a measured bound.
 The new 12 GiB data cap, 2 GiB explicit host-buffer limit and 60/75/90-minute
 CLI/controller/scheduler limits require admission; no submission yet. No duplicate
 preprocessing/reference encoding. CPU s14 longer cutoff remains unapproved;
-CPU through s13 and GPU through s14 are the complete streaming checkpoints.
+At the STREAM-037 checkpoint, CPU through s13 and GPU through s14 were validated;
+GPU through s15 has since passed 94536 (see STREAM-039 below).
 Dense packing remains conditional, standard remains default, full s16–18 unrun.
 
 
@@ -5664,3 +5665,25 @@ Approved s15 profiling submitted as **94536**, pinned source `b22471b7`.
 [Receipt/results/log destinations](../experiments/streaming-disk-s15-gpu/report.md).
 Completion notifier registered outside Git. No monitoring or results inspected;
 wait for terminal notice before dependent measurements/optimization decisions.
+
+
+### Verified s15; bounded coefficient diagnosis (STREAM-039)
+
+[94536 passed](../experiments/streaming-disk-s15-gpu/report.md#verified-result-94536):
+1040.193 seconds encoding, 865.929 seconds coefficients, 174.264 seconds output;
+sampled host RSS 1592.770 MiB, owned GPU buffers 256.819 MiB, work 5 GiB. All saved
+source/payload/commit/recovery checks pass; CPU s15 and full streaming s16–18 unrun.
+Taylor phase is 571.722 seconds, including CPU fused blocks, GPU windows and I/O.
+Do not treat unresolved native CPU samples or overlapping phases as wall-time shares.
+
+Proceed with the approved [bounded coefficient diagnostic](../experiments/streaming-coefficient-profile/report.md):
+2^22-point s15/native and s18/native-or-five-byte fields, in-place FFTs, CPU and
+explicit hybrid. Reuse shared executor/oracle, add test-only callback timing and
+error/argument/count regression. Measure complete transforms and synchronous
+callback costs/transfers, keeping file/layout costs visible. No production kernel,
+ABI or default change. Existing one-H200/4-core/16-GiB-host/512-MiB-device/
+2-GiB-cache/10-minute-worker validation subset; raw retention at most 640 MiB.
+New field packing costs one extra 8 MiB host conversion tile (32→40 MiB file
+buffers) and unknown latency in exchange for 37.5% smaller temporary field slots.
+This is not full s18 geometry or a full-database ETA. Use results to select a
+small coefficient optimization before another full database scale.

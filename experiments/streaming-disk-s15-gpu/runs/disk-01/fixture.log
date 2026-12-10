@@ -1,0 +1,8 @@
+=== RUN   TestStreamingSeededInputFixture
+{"completed":0,"event":"progress","phase":"historical-code","total":5162623513,"unit":"bytes","utc":"2026-12-09T18:01:27.525786695Z"}
+{"completed":5162623513,"event":"progress","phase":"historical-code","total":5162623513,"unit":"bytes","utc":"2026-12-09T18:01:34.463709788Z"}
+{"completed":5162623513,"event":"progress","phase":"historical-code","total":5162623513,"unit":"bytes","utc":"2026-12-09T18:01:34.463811326Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":216914047,"unit":"values","utc":"2026-12-09T18:01:41.520980333Z"}
+{"completed":216914047,"event":"progress","phase":"seeded-input","total":216914047,"unit":"values","utc":"2026-12-09T18:01:44.4501804Z"}
+--- PASS: TestStreamingSeededInputFixture (16.98s)
+PASS

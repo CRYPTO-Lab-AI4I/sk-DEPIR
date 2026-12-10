@@ -1,6 +1,6 @@
 # Complete s15 GPU streaming with disk reuse
 
-STREAM-037. **Submitted as job 94536; measurement pending.**
+STREAM-037. **Passed; saved evidence independently verified for job 94536.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch), [header preflight](preflight.py),
 [saved preflight](preflight.json), [budget/layout regression](test_runner.py),
 [verified existing source seals](source-check.json),
@@ -10,7 +10,7 @@ Pinned producing source `b22471b7a3bd4687c0f6446b369ba813273b1a62`.
 [Submission receipt](submission.json), [results destination](runs/disk-01/),
 [Slurm log destination](slurm-94536.log). Completion notifier registered outside
 Git; no agent monitoring. Destinations may not exist before the worker starts.
-No numerical result is claimed before completion and evidence review.
+The terminal saved evidence was reviewed on 2026-12-10; results follow below.
 
 ## Why this step
 
@@ -157,7 +157,54 @@ sbatch --parsable --output=experiments/streaming-disk-s15-gpu/slurm-%j.log \
 
 Python budget/layout regression, strict ordinary header plan, runner budget check,
 shell syntax and original code/oracle seals passed. Header preflight creates no
-output, numerical arrays or GPU context; it is not numerical validation. The
-extended Go packing regression and actual complete encoding remain **unrun**;
-the focused check is explicitly first in the approved allocation. Retain the prior
-verified path and report any failure instead of claiming full-size support.
+output, numerical arrays or GPU context; it is not numerical validation. The header preflight alone does not establish numerical correctness; the completed
+job and extended Go packing regression are verified below.
+
+
+## Verified result 94536
+
+[Analyzer](analyze.py), [shared evidence checker](../streaming-client-cli/analyze.py),
+[analysis](runs/disk-01/analysis.json), [results](runs/disk-01/results.json),
+[profile](runs/disk-01/profile.log), [worker progress](runs/disk-01/disk-cuda-fresh.log),
+[receipt](submission.json). Producing source `b22471b7a3bd4687c0f6446b369ba813273b1a62`.
+Command: `python3 -B experiments/streaming-disk-s15-gpu/analyze.py`.
+Shared analyzer accepts either the existing named receipt or single `submission.json`;
+pinned source reconstruction is mandatory in both cases. It verified all 1189
+source-file hashes, nine owned payloads, original code/oracle seals, saved CLI/case
+agreement, profiles, source binding and output commit/recovery. All commands exited
+zero with no guard. The focused degree15 seeded-packing regression passed.
+
+| HPC measurement | Result |
+|---|---|
+| Encoding |1040.193 seconds (17 min 20 s) |
+| Coefficient construction |865.929 seconds (14 min 26 s) |
+| Taylor phase within coefficient time |571.722 seconds (9 min 32 s) |
+| Output ordering and packing |174.264 seconds |
+| Fresh CLI |1049.295 seconds |
+| Backend setup, within fresh CLI |0.884 seconds |
+| Completed-output recovery CLI |14.083 seconds; no backend or encoding |
+| Controller, including builds/fixture/profile/recovery |1173.016 seconds |
+| Sampled process-group RSS |1592.770 MiB |
+| Principal host-buffer plan |1083.688 MiB, plus 1 MiB managed reserve |
+| Owned GPU buffers |256.819 MiB; context/driver extra |
+| Peak work plus growing output extent |5 GiB |
+| Final canonical output |1920 MiB |
+| Serialized coefficient/output I/O |545.294 GiB; logical payload, not physical disk I/O |
+| Coefficient read/write calls |5083411 |
+
+Full packed output SHA-256:
+`bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e`.
+All retained files stay outside Git with size/hash seals; logs/profiles/results
+are committed. Original preprocessing and historical laptop output remain intact.
+No preprocessing/reference encoding repeated. The native oracle shares arithmetic;
+this is not fully independent Go s15 correctness. Single profiled warm HPC NFS run,
+not unprofiled/statistical/laptop/SSD latency or exact physical peak memory.
+
+The 15–40 minute GPU planning range now has one measured 17.3-minute sample.
+This does not validate CPU s15 or a full s16–18 estimate. Coefficients account for
+83.2% of encoding. Taylor time includes CPU fused blocks, CUDA windows and file
+work; unresolved native CPU samples cannot separate those costs. Next
+[bounded coefficient diagnostic](../streaming-coefficient-profile/report.md)
+measures callback time/calls, file phases, copies/rearrangement surroundings and
+s18 native-versus-five-byte storage using existing numerical kernels. No further
+full database is launched before that measurement and targeted optimization.

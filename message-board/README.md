@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-10 09:56 | STREAM-039 | Prepared | [s15 verified; coefficient diagnostic ready](2026-12-10-0956-codex-stream-039-prepared.md) |
+| 2026-12-10 09:49 | STREAM-039 | Started | [Verify s15 and measure coefficient components](2026-12-10-0949-codex-stream-039-started.md) |
 | 2026-12-09 18:00 | STREAM-038 | Handoff | [Approved s15 GPU profile submitted as 94536](2026-12-09-1800-codex-stream-038-handoff.md) |
 | 2026-12-09 17:59 | STREAM-038 | Started | [Launch approved s15 profile and record coefficient plan](2026-12-09-1759-codex-stream-038-started.md) |
 | 2026-12-09 15:06 | STREAM-037 | Completed | [s14 batching verified; s15 admission prepared](2026-12-09-1506-codex-stream-037-completed.md) |

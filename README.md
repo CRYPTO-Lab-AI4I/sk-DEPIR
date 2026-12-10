@@ -143,9 +143,12 @@ encoding 278.886 seconds, sampled host RSS780.992 MiB, owned GPU 256.444 MiB and
 preprocessing/reference rerun. [Fixed-RAM bucket batching 94484 passed](experiments/streaming-s14-buckets/report.md#verified-result-94484):
 encoding fell to 224.483 seconds, output calls 139756→40428, sampled host RSS
 781.785 MiB; same 1 GiB work and 256.444 MiB owned GPU memory. Full output and
-ordinary recovery match. [Next s15 GPU trial](experiments/streaming-disk-s15-gpu/report.md)
-was submitted as **94536** for profiling within its approved limits. Follow-up targets coefficient
-construction and representative s18-width CPU/GPU measurements before larger runs. CPU s14/old standard
+ordinary recovery match. [Complete s15 GPU encoding passed 94536](experiments/streaming-disk-s15-gpu/report.md#verified-result-94536):
+encoding **17 min 20 s**, sampled host RSS **1592.770 MiB**, owned GPU memory
+**256.819 MiB**, working disk **5 GiB**, full canonical output and recovery matched.
+[Next coefficient diagnostic](experiments/streaming-coefficient-profile/report.md)
+separates CPU fused blocks, GPU calls and file phases on bounded s18-width cases
+before larger full runs. CPU s14/old standard
 resource requests remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

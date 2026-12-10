@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "job_id": "94536",
+  "revision": "b22471b7a3bd4687c0f6446b369ba813273b1a62",
+  "source_files_verified": 1189,
+  "retained_payload_bytes": 4433251161,
+  "controller_seconds": 1173.0156092019752,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "disk-cuda",
+      "CLI_seconds": 1049.294890632,
+      "API_seconds": 1049.278721412,
+      "encoding_seconds": 1040.192977505,
+      "setup_seconds": 0.88365182,
+      "recovery_CLI_seconds": 14.082983094,
+      "owned_host_bytes": 1207640,
+      "owned_device_bytes": 269294696,
+      "peak_RSS_bytes": 1670139904
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "38b5d42d9cb67a97d8468a88a7caf3ccfab67c0b1eb7639b87be8e148711411f",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disk-cuda-dry.json": "ed5efeeaa518f23f31df10b9e00317c797797d5a2ae82007b1a4a7734d99e44d",
+    "disk-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disk-cuda-fresh.json": "5a843c294534eca4d41b99cfa176dd6062ea63d3b0ccde840c0672352873a82e",
+    "disk-cuda-fresh.log": "c135887e36ede896fd7d3f09facc117cff26f1213436ceab850a0339b62d8351",
+    "disk-cuda-fresh.pprof": "653a1f5368d14171610bceca1336c03bd3ff0d05f8897d90762fac897ce611fb",
+    "disk-cuda-recipe.json": "eec032adae81917426e601b7947ddc248899138de2378cc7486f7947ecf26d47",
+    "disk-cuda-reuse.json": "bccd7a4ae5bbbdd926ec5cc8430c7b14ad756470f83715391744be15acbe63bc",
+    "disk-cuda-reuse.log": "ec8a1c8b734fada7a381fbe68651888520d6b02af97d1979b11fcdadd37f4bfd",
+    "disk-cuda-reuse.pprof": "0c288d6b313b8432ec8c3691a533165b6838aa738558e9e23a07f5683527bd00",
+    "filesystem.log": "d6ef4326473a457d64b7e002670cb68236a83d2b3374fbba6604fb95d97f9d5b",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-checks.log": "fc84743bad277c6ff036855c06f641ae0a58299eeaf9ea30c58b7444d763da8e",
+    "fixture-checks.pprof": "b57cb4f3cacf6d0682da8f09c8a19a6cc7a808a74c3a8d69f19ee5fb052cc6c2",
+    "fixture-spec.json": "f6cd4ffe642ce9f15c83523c44e4dde93640875aaeb1536acdf83d214d3f581d",
+    "fixture.json": "1e119d33f35d4a6f896b7b7e8b430216f81ff5968a93c227c099d07e4375833b",
+    "fixture.log": "705892987c2c8c8539cf06ea3a41edbfdd425727dddfd2e77c982c832875fb5a",
+    "fixture.pprof": "a750806ae9c01f4c55173813fdef79747b98458f89fc196c7d72a8e6e3961d6a",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "b80a2ac176ea25f73b4bfe3e049a1daec5d0cf133ea3c22cad5c0968ce81c4cd",
+    "progress.jsonl": "40a373b8d06844a29e033e43816bc0296c409bdbce7921b76dc2761f4a6b57ef",
+    "results.json": "ea7198b948e6f5506a3fc499e46163f1f067e6e5bd4e9b3eed3296528578e142"
+  },
+  "scope": "Public CLI, strict explicit recipe/header-only plan, retained genuine s15/t5 preprocessing reused read-only, reference=historical-packed, retained-reference=True, explicit backend fresh then CGO-disabled CLI recovery. Profiled warm HPC NFS; changed size/curve/tiling/message versus s6, no isolated speedup/full s18 or laptop/SSD baseline.",
+  "reference_source": null
+}

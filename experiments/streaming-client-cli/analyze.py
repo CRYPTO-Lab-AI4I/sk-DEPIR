@@ -11,13 +11,16 @@ ROOT=HERE.parents[1]
 def analyze(here=HERE,name='cli-01',job='91430',config=None):
     run=here/'runs'/name
     r=json.loads((run/'results.json').read_text())
-    receipt=json.loads((here/('submission-'+name+'.json')).read_text())
+    receipt_path=here/('submission-'+name+'.json')
+    if not receipt_path.exists():receipt_path=here/'submission.json'
+    receipt=json.loads(receipt_path.read_text())
     assert r['status']=='passed' and r['job_id']==receipt['job_id']==job
     assert r['revision']==receipt['revision']
     snapshot=runpy.run_path(str(ROOT/'experiments/gpu-staged-transport/run.py'))['snapshot']
     with tempfile.TemporaryDirectory() as d:
         assert snapshot(r['revision'],Path(d))==r['source_sha256']
-    assert len(r['source_sha256'])==receipt['source_preflight_inputs']
+    if 'source_preflight_inputs' in receipt:
+        assert len(r['source_sha256'])==receipt['source_preflight_inputs']
     assert all(c['exit_code']==0 and c['guard']is None for c in r['commands'])
     for name,item in {**r['payloads'],**r['preprocessing_source']['files'],**r.get('reference_source',{}).get('files',{})}.items():
         p=Path(name)

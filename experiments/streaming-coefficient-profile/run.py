@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Bounded s15/s18 file-FFT coefficient diagnostics, CPU and explicit hybrid."""
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import shutil
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+BASE = runpy.run_path(str(ROOT / 'experiments/streaming-file-fft/run.py'))['BASE']
+BASE['main'].__globals__['HERE'] = HERE
+BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
+
+
+def verify(rows):
+    expected = [('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)]
+    assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
+    for r in rows:
+        width = 4 if r['s'] == 15 else 8
+        assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, 1 << 20)
+        assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
+        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * (1 << 20) * width
+        samples = r['samples']
+        assert len(samples) == 4 and {(a['backend'], a['inverse']) for a in samples} == {(b, i) for b in ('cpu', 'cuda-hybrid') for i in (False, True)}
+        for a in samples:
+            assert a['oracle_matches'] and a['output_sha256'] == (r['input_sha256'] if a['inverse'] else r['forward_sha256'])
+            c = a['callbacks']
+            assert set(c) == {'vectors', 'windows', 'CPU_fused_blocks'}
+            assert all(v['calls'] > 0 and v['words'] > 0 and v['seconds'] >= 0 for v in c.values())
+            assert sum(v['seconds'] for v in c.values()) <= a['total_seconds']
+            assert a['total_seconds'] >= sum(a[k] for k in ('taylor_seconds', 'rows_seconds', 'columns_seconds', 'transpose_seconds'))
+            assert a['read_calls'] > 0 and a['write_calls'] > 0
+            assert a['gpu_H2D_payload_bytes'] == a['gpu_D2H_payload_bytes']
+            if a['backend'] == 'cpu':
+                assert a['owned_device_bytes'] == a['gpu_tile_calls'] == a['gpu_H2D_payload_bytes'] == 0
+            else:
+                assert 0 < a['owned_device_bytes'] <= 512 << 20
+                assert a['gpu_tile_calls'] == c['vectors']['calls'] + c['windows']['calls']
+                assert a['gpu_H2D_payload_bytes'] == width * (c['vectors']['words'] + c['windows']['words'])
+        for inverse in (False, True):
+            pair = [a for a in samples if a['inverse'] == inverse]
+            for k in ('read_calls', 'write_calls', 'read_bytes', 'write_bytes'):
+                assert pair[0][k] == pair[1][k]
+    return rows
+
+
+def workload(run, source, cache, out, record, env, go):
+    assert shutil.which('nvcc')
+    env['GOMAXPROCS'] = '4'
+    library, binary = cache / 'libliftrs-cuda.so', cache / 'coefficients.test'
+    run('cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], source, 180)
+    run('build', [go, 'test', '-tags', 'liftrs_cpp,liftrs_cuda', '-c', '-o', binary, './encoding/liftrs-shared'], source, 420)
+    run('instrumentation-check', [binary, '-test.run=^TestStreamingCallbackProfile$', '-test.v', '-test.timeout=20s'], source, 30)
+    run('filesystem', ['df', '-T', cache], source, 15)
+    data = cache / 'data'; data.mkdir()
+    env.update(PIR_STREAM_FFT_OUT=str(out), PIR_STREAM_FFT_CACHE=str(data), PIR_GPU_PREPARATION_LIBRARY=str(library), LIFTRS_CPU_PROGRESS='1', LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
+    run('coefficients', [binary, '-test.run=^TestStreamingCoefficientProfile$', '-test.v', '-test.timeout=600s', '-test.cpuprofile=' + str(out / 'cpu.pprof')], source, 615)
+    record['cases'] = verify(json.loads((out / 'cases.json').read_text()))
+    record['payloads'] = {}
+    for p in data.rglob('*'):
+        if p.is_file():
+            with p.open('rb') as stream: digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            record['payloads'][str(p)] = dict(bytes=p.stat().st_size, sha256=digest)
+    assert (out / 'cpu.pprof').stat().st_size > 0
+    run('profile', [go, 'tool', 'pprof', '-top', '-nodecount=30', binary, out / 'cpu.pprof'], source, 60)
+    record['scope'] = 'Instrumented profiled warm HPC NFS 2^22-point subdomains: s15/native/f9 and s18/native-or-byte/f5, CPU and explicit CPU-fused/CUDA-window-vector hybrid. Native resident oracle, inverse and serialized output checks; no complete s18 encoding, global36 geometry, laptop/SSD or kernel-only speedup.'
+
+
+if __name__ == '__main__':
+    BASE['main'](workload)

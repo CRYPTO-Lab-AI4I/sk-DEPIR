@@ -18,11 +18,13 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
-	FieldPacking    bool
-	InPlace         bool
-	ReadMode        string
-	TileWords, Edge uint64
-	Fused           int
+	FieldPacking     bool
+	ProfileCallbacks bool
+	HostLimit        uint64
+	InPlace          bool
+	ReadMode         string
+	TileWords, Edge  uint64
+	Fused            int
 }
 
 func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string, tuning ...fileFFTIntegrationConfig) map[string]any {
@@ -46,7 +48,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	if len(tuning) > 0 && tuning[0].FieldPacking {
 		fieldBits = 2 * s
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: 32 << 20, FuseLevels: fused, TaylorReads: readMode})
+	hostLimit := uint64(32 << 20)
+	if len(tuning) > 0 && tuning[0].HostLimit != 0 {
+		hostLimit = tuning[0].HostLimit
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -120,6 +126,10 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			// This is a declared composition, not an unavailable-backend fallback.
 			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &tileCalls)
 		}
+		var callbackProfile *fileCallbackProfile
+		if len(tuning) > 0 && tuning[0].ProfileCallbacks {
+			backend, callbackProfile = profileFileCallbacks(backend)
+		}
 		firstPath, secondPath := filepath.Join(directory, name+"-work.bin"), filepath.Join(directory, name+"-scratch.bin")
 		if err = writeFieldFFTFixture(firstPath, inputBytes, fieldBits); err != nil {
 			t.Fatal(err)
@@ -134,6 +144,9 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			t.Fatal(e)
 		}
 		for _, inverse := range []bool{false, true} {
+			if callbackProfile != nil {
+				callbackProfile.reset()
+			}
 			label := fmt.Sprintf("s%d-dim%d-%s-inverse%t", s, dim, name, inverse)
 			startBytes, startCalls := transferBytes, tileCalls
 			last := time.Now()
@@ -182,7 +195,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 					t.Fatal("owned device cap")
 				}
 			}
-			samples = append(samples, map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": transferBytes - startBytes, "gpu_tile_calls": tileCalls - startCalls})
+			sample := map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": transferBytes - startBytes, "gpu_tile_calls": tileCalls - startCalls}
+			if callbackProfile != nil {
+				sample["callbacks"] = callbackProfile.values()
+			}
+			samples = append(samples, sample)
 			streamTileEvent(label, "verified", n, n, "values", map[string]any{"total_seconds": seconds})
 		}
 		first.Close()
