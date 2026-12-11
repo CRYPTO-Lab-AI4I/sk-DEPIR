@@ -1,0 +1,113 @@
+{
+  "status": "failed",
+  "job_id": "94774",
+  "revision": "e679884a632c8b14af0fc7edd179480982d5a2bd",
+  "baseline_revision": "d09f3734fb2998d1a4c45de8551587b6238cb5a2",
+  "partial_baseline": "verified",
+  "source_files": 1255,
+  "baseline_source_files": 1248,
+  "baseline_samples": 12,
+  "payloads": {
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cpu-forward.bin": {
+      "bytes": 16777216,
+      "sha256": "d59e22bf6a864659568a0e7f468f06fc63595edf220f68c152fe2d7e602d0fb2"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cpu-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cpu-work.bin": {
+      "bytes": 16777216,
+      "sha256": "8a4678243f92c69e61d02f1b12d9cb7d7a36d4ef4546e417375ed13bca3be9c9"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cuda-hybrid-forward.bin": {
+      "bytes": 16777216,
+      "sha256": "d59e22bf6a864659568a0e7f468f06fc63595edf220f68c152fe2d7e602d0fb2"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cuda-hybrid-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/cuda-hybrid-work.bin": {
+      "bytes": 16777216,
+      "sha256": "8a4678243f92c69e61d02f1b12d9cb7d7a36d4ef4546e417375ed13bca3be9c9"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/input.bin": {
+      "bytes": 16777216,
+      "sha256": "8a4678243f92c69e61d02f1b12d9cb7d7a36d4ef4546e417375ed13bca3be9c9"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s16-native/s16-dim22/oracle.bin": {
+      "bytes": 16777216,
+      "sha256": "d59e22bf6a864659568a0e7f468f06fc63595edf220f68c152fe2d7e602d0fb2"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cpu-forward.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cpu-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cpu-work.bin": {
+      "bytes": 20971520,
+      "sha256": "66b5a72268f22cad23ceba3811249ac7be1609054c2c2d9fb0eeffd07cd7f209"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cuda-hybrid-forward.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cuda-hybrid-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/cuda-hybrid-work.bin": {
+      "bytes": 20971520,
+      "sha256": "66b5a72268f22cad23ceba3811249ac7be1609054c2c2d9fb0eeffd07cd7f209"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/input.bin": {
+      "bytes": 33554432,
+      "sha256": "e439e583213506cd1d9ecc4f41a603f11232900177d8c2263e0f5bf87934c093"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-byte/s18-dim22/oracle.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cpu-forward.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cpu-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cpu-work.bin": {
+      "bytes": 33554432,
+      "sha256": "e439e583213506cd1d9ecc4f41a603f11232900177d8c2263e0f5bf87934c093"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cuda-hybrid-forward.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cuda-hybrid-scratch.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/cuda-hybrid-work.bin": {
+      "bytes": 33554432,
+      "sha256": "e439e583213506cd1d9ecc4f41a603f11232900177d8c2263e0f5bf87934c093"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/input.bin": {
+      "bytes": 33554432,
+      "sha256": "e439e583213506cd1d9ecc4f41a603f11232900177d8c2263e0f5bf87934c093"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-io/io-01/baseline/s18-native/s18-dim22/oracle.bin": {
+      "bytes": 33554432,
+      "sha256": "e9e64cf5e1c62d0120787aba6bb82ce2a2465cb7d328a82ec56947a03d1f0712"
+    }
+  },
+  "candidate_numerical": "not run",
+  "candidate_focused_io_tests": "passed",
+  "failure": "Quick-check NativeIO.* selected stateful benchmark using baseline fixture environment.",
+  "controller_seconds": 137.87782367691398,
+  "limitations": "Overall failure, no baseline/candidate speedup comparison; compact inverse payload checks were performed by worker, retained files hashed here. No full-size encoding result."
+}

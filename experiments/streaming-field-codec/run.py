@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import runpy
 import shutil
 
@@ -37,7 +38,15 @@ def compare(versions):
     return versions
 
 
+def check_test_selection(checks, ordinary_checks, profile_test):
+    """Quick checks must never select the stateful numerical benchmark."""
+    for pattern in (checks, ordinary_checks):
+        if re.search(pattern, profile_test):
+            raise ValueError('quick checks select benchmark: ' + profile_test)
+
+
 def workload(run, source, cache, out, record, env, go):
+    check_test_selection(CHECKS, ORDINARY_CHECKS, PROFILE_TEST)
     assert shutil.which('nvcc')
     env['GOMAXPROCS'] = '4'
     old_source = source.parent / 'baseline-source'; old_source.mkdir()
@@ -69,6 +78,9 @@ def workload(run, source, cache, out, record, env, go):
             record.setdefault('libraries', {})[name] = dict(path=str(library), bytes=library.stat().st_size, sha256=digest, source_revision=BASELINE if name=='baseline' else record['revision'])
         run(name + '-build', [go, 'test', '-tags', 'liftrs_cpp,liftrs_cuda', '-c', '-o', binary, './encoding/liftrs-shared'], tree, 420)
         if name == 'candidate':
+            # A quick check must not inherit the previous benchmark's files.
+            env.pop('PIR_STREAM_FFT_OUT', None)
+            env.pop('PIR_STREAM_FFT_CACHE', None)
             run('codec-checks', [binary, '-test.run=' + CHECKS, '-test.v', '-test.timeout=30s'], tree, 45)
         data, destination = cache / name, out / name
         data.mkdir(); destination.mkdir()

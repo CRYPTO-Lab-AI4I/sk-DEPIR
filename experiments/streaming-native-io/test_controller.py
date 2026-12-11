@@ -1,6 +1,7 @@
 """Check matched-work invariants and unchanged small-experiment resources."""
 import copy
 from pathlib import Path
+import re
 import runpy
 import unittest
 
@@ -19,6 +20,21 @@ def paired():
 
 
 class ControllerTests(unittest.TestCase):
+    def test_quick_checks_cannot_run_benchmark(self):
+        g = STUDY['workload'].__globals__
+        check = g['check_test_selection']
+        check(g['CHECKS'], g['ORDINARY_CHECKS'], g['PROFILE_TEST'])
+        for key in ('CHECKS', 'ORDINARY_CHECKS'):
+            pattern = g[key]
+            self.assertIsNone(re.search(pattern, 'TestStreamingNativeIOProfile'))
+            for name in ('TestStreamingNativeIO', 'TestStreamingNativeIOErrors', 'TestStreamingFieldWordsIO'):
+                self.assertIsNotNone(re.search(pattern, name))
+        # Reproduce94774's overly broad regex before allocating/building anything.
+        with self.assertRaisesRegex(ValueError, 'quick checks select benchmark'):
+            check('^TestStreaming(NativeIO.*|FieldWordsIO)$', g['ORDINARY_CHECKS'], g['PROFILE_TEST'])
+        with self.assertRaises(ValueError):
+            check(g['CHECKS'], '.*', g['PROFILE_TEST'])
+
     def test_budget_and_shared_fixture(self):
         budget = STUDY['BASE']['main'].__globals__['BUDGET']
         self.assertEqual((budget['GPUs'],budget['cpus'],budget['host_GiB'],budget['rss_GiB'],budget['cache_GiB'],budget['scratch_GiB']), (1,4,16,12,2,4))

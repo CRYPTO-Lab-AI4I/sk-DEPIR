@@ -11,3 +11,11 @@ Budget:1 H200,4 cores,16GiB requested RAM/12GiB RSS,2GiB retained/4GiB scratch,
 512MiB owned device cap,600s worker/1200s controller/1800s scheduler; unchanged.
 GPU/tagged builds and complete bounded numerical validation run inside allocation.
 Big-endian scalar codec exercised on the HPC little-endian host; no big-endian hardware run.
+
+STREAM-054,2026-12-11 after failure notice94774:
+PASS: analyze.py --partial;1255/1248 source maps,fixture/plugin,12 baseline samples,24 payload hashes456MiB. Overall failure retained; no candidate numerical comparison.
+PASS: native-I/O controller3 tests, prior field-codec controller1 test.
+PASS: actual retained tagged candidate binary lists exactly7 corrected quick tests and passes all7; benchmark excluded, no GPU use.
+PASS: run.py --check with unchanged budget.
+Exact NativeIO(Errors)? selection plus shared early-overlap guard and environment clearing prevent duplicate benchmark launch.
+No numerical source changed; original source correctness checks remain applicable.

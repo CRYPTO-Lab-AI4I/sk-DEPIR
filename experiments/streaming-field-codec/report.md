@@ -148,3 +148,15 @@ seals plugin path/size/hash/source revision. The analyzer verifies optional fixt
 and plugin provenance and accepts the expected focused-check name for the study.
 [Controller regression](../streaming-taylor-batches/test_controller.py) checks
 resource/fixture selection and rejects output/traffic/callback regressions.
+
+
+## Paired-runner quick-check isolation (STREAM-054)
+
+The shared runner now validates that quick/ordinary test selections exclude its
+stateful numerical profile test before any source copying or builds. It clears
+`PIR_STREAM_FFT_OUT`/`PIR_STREAM_FFT_CACHE` before candidate quick checks. This
+prevents the [native-I/O94774 selection failure](../streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
+exact/overlapping patterns have a [focused regression](../streaming-native-io/test_controller.py).
+Numerical work, saved historical measurements and resource budgets are unchanged.
+The post-run analyzer optionally accepts `receipt_name` for a separate retry
+receipt, preserving `submission.json` as the default for existing callers.

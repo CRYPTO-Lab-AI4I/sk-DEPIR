@@ -23,8 +23,8 @@ compare.__globals__['VERIFY'] = verify
 workload.__globals__.update(BASELINE=BASELINE, VERIFY=verify,
     PROFILE_TEST='TestStreamingNativeIOProfile',
     SHARED_FIXTURE='encoding/liftrs-shared/streaming_native_io_profile_test.go',
-    CHECKS='^TestStreaming(NativeIO.*|FieldWordsIO|FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$',
-    ORDINARY_CHECKS='^TestStreaming(NativeIO.*|FieldWordsIO|FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$',
+    CHECKS='^TestStreaming(NativeIO(Errors)?|FieldWordsIO|FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$',
+    ORDINARY_CHECKS='^TestStreaming(NativeIO(Errors)?|FieldWordsIO|FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$',
     SCOPE='Matched fixed-order baseline/candidate profiled warm HPC NFS full bounded forward/inverse CPU/hybrid transforms: s16/native and s18/native-or-five-byte, dimension22. Shared injected fixture and sealed CUDA plugin. Identical numerical work, source/oracle/hashes/file calls/bytes/GPU transfers/owned buffers. Candidate removes scalar native serialization on little-endian hosts; read staging and failure semantics retained. No full-size, statistical, laptop/SSD or physical-memory-minimum claim.')
 BASE['main'].__globals__['HERE'] = HERE
 

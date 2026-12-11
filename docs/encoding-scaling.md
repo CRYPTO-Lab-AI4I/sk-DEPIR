@@ -6167,3 +6167,14 @@ Existing one-H200/four-core/16-GiB-host/512-MiB-owned-device/2-GiB-retained/
 4-GiB-scratch/30-minute-scheduler limits unchanged. Native32/64-bit and compact
 CPU/hybrid controls, exact same arithmetic, files and transfers. No full s17/s18
 run, job monitoring, result claim or changed runtime projection.
+
+
+### Native-I/O quick-check failure corrected (STREAM-054)
+
+[94774 partial evidence verified](../experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction):
+12 baseline samples passed, candidate focused tests passed, candidate numerical
+benchmark unrun. Broad quick-test regex accidentally selected the benchmark using
+baseline fixture paths. Overall failure retained, no guards tripped, no speedup
+or changed s18 projection. Exact selection, early overlap rejection and quick-test
+environment isolation now covered by a focused regression; same-budget fresh
+`io-02` retry prepared. No new numerical change or full s17/s18 admission.

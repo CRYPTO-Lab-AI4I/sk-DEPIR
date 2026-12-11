@@ -10,10 +10,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
-def analyze(here=HERE, name='codec-01', job='94603', check='TestStreamingFieldCodecFiveBytes'):
+def analyze(here=HERE, name='codec-01', job='94603', check='TestStreamingFieldCodecFiveBytes', receipt_name='submission.json'):
     out = here / 'runs' / name
     r = json.loads((out / 'results.json').read_text())
-    receipt = json.loads((here / 'submission.json').read_text())
+    receipt = json.loads((here / receipt_name).read_text())
     study = runpy.run_path(str(here / 'run.py'))
     assert r['status'] == 'passed' and r['job_id'] == receipt['job_id'] == job
     assert r['revision'] == receipt['revision'] and r['baseline_revision'] == study['BASELINE']

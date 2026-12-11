@@ -1,7 +1,7 @@
 # Bulk native streaming file I/O
 
 STREAM-053. Candidate implemented; **ordinary-build correctness checks passed,
-CPU/GPU timing pending; job94774 submitted**. No full-size result or speedup is claimed.
+CPU/GPU timing pending;94774 failed before candidate measurements**. No full-size result or speedup is claimed.
 
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline controller tests](test_controller.py),
 [post-run analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
@@ -107,9 +107,9 @@ bash -n experiments/streaming-native-io/run.sbatch
 # Submit only a pinned committed candidate, within the existing small admission.
 module load slurm/slurm/25.05
 sbatch --parsable --output=experiments/streaming-native-io/slurm-%j.log \
- experiments/streaming-native-io/run.sbatch io-01 --revision <candidate-commit>
+ experiments/streaming-native-io/run.sbatch io-02 --revision <candidate-commit>
 # After completion notification, verify and reconcile saved evidence.
-python3 -B experiments/streaming-native-io/analyze.py
+python3 -B experiments/streaming-native-io/analyze.py --receipt submission-io-02.json
 ```
 
 [Local check record](checks.txt). Ordinary Go native/compact-field/capacity/Taylor
@@ -137,3 +137,39 @@ were checked. Actual source/plugin/full payload checks repeat inside the allocat
 Existing one-H200/four-core/16-GiB-host/2-GiB-cache/30-minute envelope unchanged.
 Host completion notifier registered outside Git. No scheduler state, logs or
 results inspected; wait for its completion notice before analysis.
+
+
+## Failed94774, preserved partial evidence and selector correction
+
+[Failed results](runs/io-01/results.json), [quick-check failure](runs/io-01/codec-checks.log),
+[baseline samples](runs/io-01/baseline/cases.json), [baseline profile](runs/io-01/baseline/cpu.pprof),
+[partial verification](runs/io-01/partial-analysis.json). Overall worker failed after
+137.878 seconds; no resource guard tripped. Both builds and all12 baseline
+CPU/hybrid forward/inverse cases completed. All candidate focused native I/O,
+compact-field and callback checks passed. Candidate numerical timing did not run.
+
+Cause: `NativeIO.*` in quick-check selection also matched the stateful
+`TestStreamingNativeIOProfile`. The shared controller still had the baseline
+fixture paths in its environment, so that extra test attempted to recreate an
+existing baseline directory. This is a preventable test-controller failure, not
+a failed arithmetic comparison or evidence of insufficient resources.
+
+The correction uses exact `NativeIO(Errors)?` selection. The shared paired runner
+also rejects either quick-check regex when it selects the numerical benchmark,
+before source copying/builds/GPU work, and unsets fixture output/cache variables
+before quick checks. A focused regression reproduces the old broad pattern,
+rejects overlap in either selection, and confirms the wanted tests remain selected.
+The retained tagged binary listed exactly7 quick tests and passed all7 with the
+new selection; no GPU or benchmark work was performed for that check.
+
+`python3 -B experiments/streaming-native-io/analyze.py --partial` verified receipt,
+1255 candidate/1248 baseline source hashes, injected fixture/plugin seals, baseline
+sample coverage, full native input/forward files and all24 retained payload hashes
+(456 MiB); compact inverse decoding/oracle checks were performed by the worker.
+No speedup comparison is available. The first receipt remains immutable at
+[submission.json](submission.json). Fresh retry name`io-02`, separate receipt
+`submission-io-02.json`, fresh results/cache namespaces, same original numerical
+baseline, plugin, workload and resource envelope. Repeat the40-second baseline
+in the same allocation as the candidate for a matched pair, preserving old files.
+The full-result analyzer now accepts an explicit receipt filename; historical
+callers keep their default. No numerical implementation or budget changed.
