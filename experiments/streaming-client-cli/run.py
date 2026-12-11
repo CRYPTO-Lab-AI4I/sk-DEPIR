@@ -6,6 +6,8 @@ from pathlib import Path
 import runpy
 import shutil
 import sys
+import time
+import datetime
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -119,6 +121,41 @@ def reuse_reference(data,out,record):
     (out/'fixture.json').write_text(json.dumps(fixture,indent=2)+'\n')
 
 
+
+def copy_retained_oracle(data,record):
+    """Seal an oracle produced separately from code preprocessing; copy once.
+
+    This is benchmark data, not a client input or another reference encoding.
+    Hash while copying in bounded chunks and report actual byte progress.
+    """
+    spec=CONFIG['oracle_source']
+    manifest=ROOT/'experiments'/spec['results']
+    raw=manifest.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==spec['results_sha256']
+    previous=json.loads(raw)
+    expected=CONFIG['oracle_sha256']
+    assert previous['status']=='passed' and previous['cache_sha256'][spec['cache_key']]==expected
+    path=ROOT/'.cache/liftrs'/spec['path']
+    size=path.stat().st_size
+    assert size==CONFIG['n']*CONFIG['s']//8
+    digest=hashlib.sha256();done=0;began=last=time.monotonic()
+    def progress(kind):
+        print(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            phase='retained-oracle-copy',event=kind,completed_bytes=done,total_bytes=size,
+            elapsed_seconds=time.monotonic()-began)),flush=True)
+    progress('started')
+    with path.open('rb') as source, (data/'oracle-packed.bin').open('xb') as target:
+        while block:=source.read(8<<20):
+            target.write(block);digest.update(block);done+=len(block)
+            if time.monotonic()-last>=30:
+                progress('progress');last=time.monotonic()
+    assert done==size and digest.hexdigest()==expected
+    record['oracle_source']=dict(results=str(manifest),results_sha256=spec['results_sha256'],
+        revision=previous['revision'],job_id=previous['job_id'],
+        files={str(path):dict(bytes=size,sha256=expected)})
+    progress('completed')
+
+
 def workload(run,source,cache,out,record,env,go):
     use_cuda='cuda'in CONFIG.get('backends',('cpu','cuda'))
     if use_cuda:assert shutil.which('nvcc')
@@ -140,6 +177,9 @@ def workload(run,source,cache,out,record,env,go):
             record['borrowed_code']=dict(path=str(code_path),bytes=path.stat().st_size,sha256=digest,scope='Existing immutable preprocessing, read in place, no new copy or exemption for newly allocated data')
         else:shutil.copyfile(path,data/target)
         record['preprocessing_source']['files'][str(path)]=dict(bytes=path.stat().st_size,sha256=digest)
+    if CONFIG.get('oracle_source'):
+        assert not CONFIG.get('oracle_name') and not CONFIG.get('reference_results')
+        copy_retained_oracle(data,record)
     reused=bool(CONFIG.get('reference_results'))
     assert not (reused and CONFIG.get('fixture_checks')), 'fixture checks require its build'
     if reused:reuse_reference(data,out,record)

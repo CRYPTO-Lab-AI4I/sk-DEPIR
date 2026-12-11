@@ -51,8 +51,10 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
-|15 reuse/byte records |Not run; [CPU-only run94713 submitted; results pending](../experiments/streaming-s15-cpu/report.md) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
+|15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Not run; projected encoding 1–3 hours; header plan host buffers + managed reserve 1097.688 MiB, device payload + reserve 320 MiB, work 20 GiB; RSS/actual device usage unmeasured |[GPU run prepared; expanded storage/time admission pending](../experiments/streaming-s16-gpu/report.md) |
+|17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
+|18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
 fastest in these samples and remains explicit. H200 context/driver memory is extra.
@@ -81,10 +83,13 @@ encoding1000.832→933.521 seconds (6.73% faster), sampled host RSS1610.168→15
 unchanged256.819 MiB owned GPU buffers and5 GiB work. The bounded RSS rise did not
 recur in the full pair. One profiled fixed-order HPC NFS pair; no statistical or
 laptop/SSD conclusion. The primary table above uses this verified result.
-Next fill the CPU-only s15 gap, then prepare/admit full s16 GPU streaming; full
-s18 remains unrun and its runtime remains an estimate.
+[CPU s15 passed94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713):
+53 min 58 s encoding, sampled host RSS 1480.527 MiB and 5 GiB work. The separate
+GPU run encoded in 15 min 34 s (observed 3.47-fold time ratio; single profiled HPC
+NFS jobs, not an isolated hardware speedup). Next admit the prepared full s16 GPU
+run; full s18 remains unrun and its runtime remains an estimate.
 
-**Complete local-file CPU streaming passed through s13; optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
+**Complete local-file CPU and optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -2665,7 +2670,29 @@ matched. The full fixed-order pair improved encoding time by **6.73%**; it did
 not reproduce the bounded test's RSS increase. Earlier pending submission notes
 are superseded by this verified result.
 
-[CPU-only s15 run94713 submitted](../experiments/streaming-s15-cpu/report.md) after
-explicit deadline/resource approval on December 11; results pending. Full streaming s16–18 remain unrun. See the
+[CPU-only s15 run94713 passed](../experiments/streaming-s15-cpu/report.md#verified-result-94713)
+after explicit resource approval on December 11; its measured result is in the
+primary table above. Full streaming s16–18 remain unrun. See the
 [concrete next steps and capacity boundaries](encoding-scaling.md#complete-s15-gpu-integration-verified-cpu-scaling-measurement-next-stream-044)
 for CPU s15 followed by GPU s16. No revised measured full s18 runtime is established.
+
+
+### Complete CPU s15 verified; GPU s16 prepared (STREAM-046)
+
+[94713 passed](../experiments/streaming-s15-cpu/report.md#verified-result-94713):
+1221 source hashes, nine payloads, retained source/input/oracle/profile seals,
+complete output/source binding and ordinary recovery checked. No guard fired.
+Encoding **53 min 58 s**, sampled host RSS **1480.527 MiB**, zero GPUs,
+observed work plus growing output **5 GiB**. Primary table and README updated.
+Profiles/caches retained. HPC four cores/16 GiB requested RAM, single profiled warm
+NFS measurement; no laptop/SSD or physical-memory peak claim.
+
+[GPU s16 run prepared](../experiments/streaming-s16-gpu/report.md), not submitted.
+It reuses the shared implementation and existing HPC preprocessing/reference,
+adds generic bounded seed-input generation and independently sealed oracle
+provenance. Proposed one H200/four cores/16 GiB RAM/12 GiB RSS guard,48 GiB new
+retained files/4 GiB scratch,4/5/6-hour CLI/controller/scheduler cutoffs. The host/
+device caps stay unchanged; increased disk/deadlines need resource admission.
+Header plan:1097.688 MiB host including managed reserve,320 MiB device including
+reserve,20 GiB work; total new payload peak projected29.711 GiB. CPU/GPU libraries
+and full s16 numerical work still require validation in the admitted allocation.

@@ -13,7 +13,7 @@ assert g['HERE']==Path(__file__).resolve().parent and g['BUDGET']['GPUs']==1 and
 fixture=dict(s=8,t=5,k=7381,n=65536,code_sha256=m['CODE_SHA'],support_sha256=m['SUPPORT_SHA'],input_bytes=7381,packed_output_bytes=65536,output_sha256='oracle')
 cases=[]
 for backend in ('cpu','cuda'):
- p=dict(Options=dict(BackendHostReserve=8<<20,HostBufferLimit=32<<20,Prefix=dict(FuseLevels=6),Full=dict(FuseLevels=6,TileBytes=65536)),EncodingHostBytes=10<<20,ManagedHostReserveBytes=1<<20,WorkspaceBytes=16*65536,DeviceBytes=0 if backend=='cpu'else 64<<20)
+ p=dict(Header=dict(ExtensionBytes=4),Options=dict(Output=dict(BucketBits=8,BucketBytes=4096,TagBytes=65536),BackendHostReserve=8<<20,HostBufferLimit=32<<20,Prefix=dict(FuseLevels=6),Full=dict(FuseLevels=6,TileBytes=65536)),EncodingHostBytes=10<<20,ManagedHostReserveBytes=1<<20,WorkspaceBytes=16*65536,DeviceBytes=0 if backend=='cpu'else 64<<20)
  a=dict(Recovered=False,SHA256='oracle',OutputPath='/'+backend+'/encoded.bin',Encoding=dict(PackedInputReadBytes=7381,Output=dict(PackedBytes=65536)),BackendSetupSeconds=1,BackendOwnedHostBytes=4096,BackendOwnedDeviceBytes=0 if backend=='cpu'else 100,Plan=p,TotalSeconds=2)
  b=dict(a,Recovered=True,BackendSetupSeconds=0,BackendOwnedHostBytes=0,BackendOwnedDeviceBytes=0)
  cases.append(dict(backend=backend,dry=dict(mode='dry-run',header_only_unverified=True),fresh=dict(mode='encoded',result=a,wall_seconds=3),reuse=dict(mode='recovered',result=b,wall_seconds=3)))

@@ -1,0 +1,72 @@
+{
+  "status": "passed_capacity_only",
+  "binary_source_revision": "e0781f2f8b6503344ca8d5e2b43b1f54d18c835e",
+  "binary_sha256": "e2ddd282b78821e496a628134987fb557ebabd8ec48c4747d44a546924b50301",
+  "code_file_bytes": 20854558905,
+  "oracle_file_bytes": 8589934592,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 16,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 2,
+      "CountBytes": 8,
+      "ExtensionBytes": 4,
+      "K": 918672421,
+      "N": 4294967296,
+      "Polynomial": 65581,
+      "Delta": 2048,
+      "Omega": 65536,
+      "POffset": 33,
+      "SpectrumOffset": 3674689721,
+      "Bytes": 20854558905
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 9,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 8,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1149960193,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 4194304,
+    "InputStagingBytes": 33554433,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 21474836480,
+    "ArtifactBytes": 20854558905,
+    "PackedInputBytes": 1837344842,
+    "PackedOutputBytes": 8589934592,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 52757068035
+  },
+  "projected_peak_new_payload_bytes": 31902115914,
+  "limitations": "Retained 94621 header planner and prior HPC checksum manifests, not a current full-file checksum reread/numerical encoding. No payload/GPU/work allocation. Approved worker must hash both large retained sources and repeat current-source planning before work."
+}

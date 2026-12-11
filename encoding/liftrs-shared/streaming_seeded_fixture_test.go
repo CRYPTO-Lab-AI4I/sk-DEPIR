@@ -14,9 +14,10 @@ import (
 )
 
 // Deterministic experiment input only: this is not protocol randomness. Match
-// the retained laptop seed71 message without an expanded database array.
+// retained seed71 messages without an expanded database array. The degree/count
+// bounds cover the scaling study; actual run admission is separate.
 func writeSeededPackedFixture(writer io.Writer, s int, count uint64, seed int64, notice func(uint64, uint64)) (uint64, string, error) {
-	if s < 2 || s > 15 || count == 0 || count > 1<<28 {
+	if s < 2 || s > 20 || count == 0 || count > 1<<40 {
 		return 0, "", fmt.Errorf("seeded fixture bounds")
 	}
 	hash := sha256.New()
@@ -59,14 +60,21 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 		t.Fatal(err)
 	}
 	var spec struct {
-		S, T      int
-		K, N      uint64
-		CodeSHA   string `json:"code_sha256"`
-		OracleSHA string `json:"oracle_sha256"`
-		Seed      int64  `json:"message_seed"`
+		S, T        int
+		K, N        uint64
+		CodeSHA     string `json:"code_sha256"`
+		OracleSHA   string `json:"oracle_sha256"`
+		Seed        int64  `json:"message_seed"`
+		Environment string `json:"reference_environment"`
 	}
 	if err = json.Unmarshal(raw, &spec); err != nil {
 		t.Fatal(err)
+	}
+	if spec.Environment == "" {
+		spec.Environment = "laptop" // Preserve the provenance of older manifests.
+	}
+	if spec.Environment != "HPC" && spec.Environment != "laptop" {
+		t.Fatal("historical reference environment")
 	}
 	start := time.Now()
 	// An admitted experiment may borrow retained code read-only instead of copying it.
@@ -80,7 +88,7 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 	}
 	defer code.Close()
 	h := code.header
-	if h.Spec != (Spec{spec.S, 2, spec.T}) || h.K != spec.K || h.N != spec.N || spec.S > 15 {
+	if h.Spec != (Spec{spec.S, 2, spec.T}) || h.K != spec.K || h.N != spec.N || spec.S < 2 || spec.S > 20 {
 		t.Fatal("historical fixture shape")
 	}
 	oracle, err := os.Open(filepath.Join(directory, "oracle-packed.bin"))
@@ -118,7 +126,7 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 	if count != (h.K*uint64(spec.S)+7)/8 {
 		t.Fatal("packed input extent")
 	}
-	row := map[string]any{"s": spec.S, "t": spec.T, "k": spec.K, "n": spec.N, "code_sha256": spec.CodeSHA, "support_sha256": "", "input_bytes": count, "input_sha256": digest, "packed_output_bytes": info.Size(), "output_sha256": spec.OracleSHA, "reference": "historical-packed", "reference_workspace_bytes": 0, "reference_seconds": 0, "input_preparation_seconds": time.Since(start).Seconds(), "message_seed": spec.Seed, "scope": "Retained verified laptop packed output; only deterministic seed-matched input generated with bounded buffers. No reference encoding or full arithmetic independence claim."}
+	row := map[string]any{"s": spec.S, "t": spec.T, "k": spec.K, "n": spec.N, "code_sha256": spec.CodeSHA, "support_sha256": "", "input_bytes": count, "input_sha256": digest, "packed_output_bytes": info.Size(), "output_sha256": spec.OracleSHA, "reference": "historical-packed", "reference_workspace_bytes": 0, "reference_seconds": 0, "input_preparation_seconds": time.Since(start).Seconds(), "message_seed": spec.Seed, "scope": fmt.Sprintf("Retained verified %s packed output; only deterministic seed-matched input generated with bounded buffers. No reference encoding or full arithmetic independence claim.", spec.Environment)}
 	saved, err := json.MarshalIndent(row, "", "  ")
 	if err != nil {
 		t.Fatal(err)
@@ -129,7 +137,7 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 }
 
 func TestStreamingSeededPacking(t *testing.T) {
-	for _, s := range []int{4, 13, 14, 15} {
+	for _, s := range []int{4, 13, 14, 15, 16, 20} {
 		for _, count := range []uint64{1, 17, 100003} {
 			var out bytes.Buffer
 			n, digest, err := writeSeededPackedFixture(&out, s, count, 71, nil)
@@ -145,6 +153,18 @@ func TestStreamingSeededPacking(t *testing.T) {
 			if !bytes.Equal(out.Bytes(), want) || n != uint64(len(want)) || digest != fmt.Sprintf("%x", sha256.Sum256(want)) {
 				t.Fatal("seed/order/padding/flush mismatch", s, count)
 			}
+		}
+	}
+}
+
+func TestStreamingSeededPackingBounds(t *testing.T) {
+	for _, c := range []struct {
+		s int
+		n uint64
+	}{{1, 1}, {21, 1}, {16, 0}, {16, 1<<40 + 1}} {
+		var out bytes.Buffer
+		if _, _, err := writeSeededPackedFixture(&out, c.s, c.n, 71, nil); err == nil || out.Len() != 0 {
+			t.Fatal("invalid bounds wrote data", c)
 		}
 	}
 }
@@ -181,7 +201,11 @@ func checkStreamingHistoricalPackedFixture(t *testing.T, borrowed bool) {
 			t.Fatal(err)
 		}
 	}
-	manifest, _ := json.Marshal(map[string]any{"s": 4, "t": h.Spec.CurveDegree, "k": h.K, "n": h.N, "code_sha256": fmt.Sprintf("%x", sha256.Sum256(raw)), "oracle_sha256": fmt.Sprintf("%x", sha256.Sum256(oracle)), "message_seed": 71})
+	manifestEnvironment, wantEnvironment := "", "laptop"
+	if borrowed {
+		manifestEnvironment, wantEnvironment = "HPC", "HPC"
+	}
+	manifest, _ := json.Marshal(map[string]any{"s": 4, "t": h.Spec.CurveDegree, "k": h.K, "n": h.N, "code_sha256": fmt.Sprintf("%x", sha256.Sum256(raw)), "oracle_sha256": fmt.Sprintf("%x", sha256.Sum256(oracle)), "message_seed": 71, "reference_environment": manifestEnvironment})
 	spec := filepath.Join(out, "spec.json")
 	if err = os.WriteFile(spec, manifest, 0600); err != nil {
 		t.Fatal(err)
@@ -214,6 +238,9 @@ func checkStreamingHistoricalPackedFixture(t *testing.T, borrowed bool) {
 		if _, e = os.Stat(filepath.Join(data, "online.bin")); !os.IsNotExist(e) {
 			t.Fatal("unexpected code copy", e)
 		}
+	}
+	if !bytes.Contains([]byte(metadata["scope"].(string)), []byte(wantEnvironment)) {
+		t.Fatal("reference environment mislabel")
 	}
 	if metadata["reference"] != "historical-packed" || metadata["reference_seconds"] != float64(0) {
 		t.Fatal("reference rerun/mislabel")

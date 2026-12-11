@@ -1,6 +1,6 @@
 # Complete s15 CPU streaming measurement
 
-STREAM-044/045. **Approved and submitted as 94713; numerical results pending.**
+STREAM-044/045. **94713 passed; complete CPU-only encoding and ordinary recovery verified.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [offline regression](test_controller.py), [capacity preflight](preflight.py),
 [saved capacity plan](preflight.json), [analyzer](analyze.py),
@@ -9,11 +9,11 @@ STREAM-044/045. **Approved and submitted as 94713; numerical results pending.**
 Pinned source `7ef6b21047b15221c2009f11389f1e417e1f0234`;
 [receipt](submission.json), results destination `runs/cpu-01/`,
 new data `.cache/liftrs/streaming-s15-cpu/cpu-01`, scheduler output
-`slurm-94713.log`. Result destinations may not exist before worker startup.
+`slurm-94713.log`. Saved results, profiles and logs are now retained.
 User approved the exact prepared limits on December 11, 2026. Source snapshot
 preflight verified1221 files; reviewed runner/wrapper match the pinned commit.
 Completion notifier registered outside Git with host tools/receipt preflight;
-no scheduler/job-log inspection or numerical result claim.
+the terminal notice triggered saved-evidence verification without polling other jobs.
 
 ## Purpose and methodology
 
@@ -52,7 +52,8 @@ labelled reused rather than rerun. Resource observations alone are not progress.
 | Rough encoding estimate |45–90 minutes; not a bound |
 
 The time estimate extrapolates the measured s13 CPU case and full s15 GPU work;
-full CPU s15 is unmeasured. Three hours per encoding and four hours controller
+full CPU s15 was unmeasured at planning; the verified result is below.
+Three hours per encoding and four hours controller
 allow substantial setup/verification headroom; limits do not guarantee completion.
 The user approved these longer CPU deadlines on December 11, 2026.
 No GPU quota charge;
@@ -86,6 +87,51 @@ python3 -B experiments/streaming-s15-cpu/analyze.py
 ```
 
 Offline budget/routing regression, retained-header capacity check, runner budget
-self-check and shell syntax passed. Complete CPU encoding/recovery and current
-CPU builds remain unrun. This job does not validate remote adapters, laptop/SSD
+self-check and shell syntax passed. The allocation subsequently passed complete CPU encoding/recovery and builds,
+as verified below. This job does not validate remote adapters, laptop/SSD
 performance, physical peak memory or full streaming s16–18.
+
+
+## Verified result 94713
+
+[Analysis](runs/cpu-01/analysis.json), [raw results](runs/cpu-01/results.json),
+[cases](runs/cpu-01/cases.json), [phase progress](runs/cpu-01/progress.jsonl),
+[CPU profile summary](runs/cpu-01/profile.log), [Slurm log](slurm-94713.log).
+Source `7ef6b21047b15221c2009f11389f1e417e1f0234`, HPC four CPU cores,
+16 GiB requested RAM, zero GPUs; Go1.27.3/GCC14.2.0/native CPU kernels.
+
+| Measurement | Measured result |
+|---|---|
+| Encoding |3238.081 seconds (53 min 58 s) |
+| Fresh CLI including setup/checks/profile flush |3246.569 seconds (54 min 7 s) |
+| Coefficient phase |3050.948 seconds |
+| Taylor / row / column work within coefficients |670.111 /1203.463 /959.202 seconds |
+| Output phase |187.133 seconds |
+| Sampled peak process-group RSS |1480.527 MiB |
+| Planned principal host buffers |1083.688 MiB; runtime/reserves separate |
+| Owned CPU backend metadata / GPU buffers |0.777 MiB /0 bytes |
+| Observed work plus growing output |5 GiB |
+| Ordinary-build recovery CLI |16.735 seconds |
+| Complete controller wall time |3360.576 seconds (56 min 1 s) |
+
+All commands exited zero; no resource guard fired. Verified1221 producing source
+hashes, nine owned payloads, original code and retained input/oracle/profile seals,
+full output SHA/extent and source/commit binding. Output is2013265920 bytes
+(1.875 GiB), SHA256
+`bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e`,
+matching both GPU plugin cases94621. Coefficient I/O404718298612 bytes read /
+153007226880 bytes written,2951992 reads /2131419 writes, identical to that GPU run.
+Retain input/output under `.cache/liftrs/streaming-s15-cpu/cpu-01`; preprocessing
+remains borrowed. Files are disk storage, not RAM.
+
+The target-return GPU case encoded in933.521 seconds: an observed3.47-fold lower
+encoding time than CPU here, with identical work/layout. These are separate single
+profiled warm HPC NFS jobs, not an isolated/statistical hardware speedup or a laptop/
+SSD/consumer-GPU baseline. Most CPU encoding time is row/column transforms; GPU
+acceleration is useful for this workload. Native pprof/cgocall sample totals are
+CPU time across workers, not wall time and not evidence that Go wrapper overhead
+dominates. Retain the modular CPU path without CUDA.
+
+The main scaling table and README now record this measured CPU case. Next prepare
+[full s16 GPU streaming](../streaming-s16-gpu/report.md) with the verified existing
+HPC code and separately produced oracle. No full s16–18 streaming run is established.

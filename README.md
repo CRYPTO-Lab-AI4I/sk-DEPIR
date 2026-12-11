@@ -158,8 +158,12 @@ s18-width return payload fell88.4%, with bounded hybrid time reductions14.1%
 [Complete s15 GPU integration94621 passed](experiments/streaming-s15-integration/report.md#verified-result-94621):
 encoding 16 min 41 s→15 min 34 s (6.73% faster), sampled host RSS 1599.695 MiB,
 owned GPU 256.819 MiB, 5 GiB work; full output and ordinary recovery agree. The
-bounded RSS increase did not recur. [CPU-only s15 measurement94713 submitted](experiments/streaming-s15-cpu/report.md),
-with approved deadlines; results pending. CPU s14/old standard resource requests
+bounded RSS increase did not recur. [Complete CPU-only s15 measurement94713 passed](experiments/streaming-s15-cpu/report.md#verified-result-94713):
+encoding **53 min 58 s**, sampled host RSS **1480.527 MiB**, zero GPU memory and
+**5 GiB work**, with the same complete output and ordinary recovery. This is a
+profiled HPC four-core measurement, not a laptop/SSD estimate.
+[GPU s16 streaming run prepared](experiments/streaming-s16-gpu/report.md), pending
+expanded storage/deadline approval. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

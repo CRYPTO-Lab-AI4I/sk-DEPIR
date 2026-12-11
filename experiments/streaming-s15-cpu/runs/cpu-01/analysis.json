@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "job_id": "94713",
+  "revision": "7ef6b21047b15221c2009f11389f1e417e1f0234",
+  "source_files_verified": 1221,
+  "retained_payload_bytes": 4433251053,
+  "controller_seconds": 3360.576276464388,
+  "cases": [
+    {
+      "backend": "cpu",
+      "label": "disk-cpu",
+      "CLI_seconds": 3246.568691035,
+      "API_seconds": 3246.55297234,
+      "encoding_seconds": 3238.081044024,
+      "setup_seconds": 0.011285644,
+      "recovery_CLI_seconds": 16.734850283,
+      "owned_host_bytes": 814432,
+      "owned_device_bytes": 0,
+      "peak_RSS_bytes": 1552445440
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "419a40c7ca02deba403e303b0f5706bd1bf9653115a9261a885bc62aee36b7ae",
+    "disk-cpu-dry.json": "fe4ce1769ddcab15722a04bcbe1d5ef53c94b6fbae6aaf5bd6285494f0173d90",
+    "disk-cpu-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disk-cpu-fresh.json": "3756a3457dd6efbe05c202dc2a50a55713486225598d812c9e40d0b446bfa492",
+    "disk-cpu-fresh.log": "5e0e43c6d7385e57b5c5632844d5124370e35fdcd1aa7c35ed28dfdac3abd5a9",
+    "disk-cpu-fresh.pprof": "d1a9f0ee07148cc476fdbc35df571f5fb493d19355df26a4a138fff102f7a4ee",
+    "disk-cpu-recipe.json": "387f17630bae13de0949defc6167f75318834bb442e147024174da0a09a6c32e",
+    "disk-cpu-reuse.json": "49f6e648340d4fa9164eafb6065d2a0e2cc0de8b1cbd0d646688533182c422ed",
+    "disk-cpu-reuse.log": "164e34d98c434173b48b1b1b4b8b97a26166783b67b9765f3775484b554474cc",
+    "disk-cpu-reuse.pprof": "aa6bfc5703a77204430b404a79bce55e2cce90e98dad7f5006eed24f4ee237e1",
+    "filesystem.log": "da58619823e95aa98361d853d097049066aeab6b79090c1c13e266770ff178b2",
+    "fixture-spec.json": "abb459e5aedf72c8e3cc21739a74450c4b21af7772ff71c23e38fa0fb4cf9346",
+    "fixture.json": "1e119d33f35d4a6f896b7b7e8b430216f81ff5968a93c227c099d07e4375833b",
+    "fixture.pprof": "a750806ae9c01f4c55173813fdef79747b98458f89fc196c7d72a8e6e3961d6a",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "986fcf45da0499bad9f96e53416c93242eb1c6c86051c695ad341dfa9e3b452b",
+    "progress.jsonl": "933d3e78c05efc58551e72f936cd6bb7d41fddbc64417e0d9547888f87ea1dc2",
+    "results.json": "54da4efd542a756d73770e88085c5dd6308d589c2c6e96f473b078e179f48e23"
+  },
+  "scope": "Complete profiled s15 CPU-only streaming encoding and ordinary-build recovery, sealed 94536 input/oracle/profile reused, original code borrowed read-only. Same disk/tile/bucket options as GPU integration94621. Historical native oracle shares arithmetic. Warm HPC NFS, no CUDA build/allocation, no preprocessing/reference encoding/input generation, no full s16-18/laptop/SSD/physical-peak result.",
+  "reference_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-disk-s15-gpu/runs/disk-01/results.json",
+    "results_sha256": "ea7198b948e6f5506a3fc499e46163f1f067e6e5bd4e9b3eed3296528578e142",
+    "job_id": "94536",
+    "revision": "b22471b7a3bd4687c0f6446b369ba813273b1a62",
+    "profile_kind": "Historical seed71 input preparation and retained-source checks from 94536; no reference encoding or current-job allocation",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s15-gpu/disk-01/data/message-packed.bin": {
+        "bytes": 406713839,
+        "sha256": "9701da2df9a9e2f91089cea862b90e65cf308b0374b7602ce1c8614528381e00"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-disk-s15-gpu/disk-01/data/oracle-packed.bin": {
+        "bytes": 2013265920,
+        "sha256": "bddc120cd9fc2d8c29743a2f9b83a17cb104f256d7e2fbc7e809533658373a2e"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-disk-s15-gpu/runs/disk-01/fixture.pprof": {
+        "bytes": 7370,
+        "sha256": "a750806ae9c01f4c55173813fdef79747b98458f89fc196c7d72a8e6e3961d6a"
+      }
+    }
+  }
+}

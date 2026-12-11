@@ -128,3 +128,27 @@ shape, trusted code/support hashes and historical support-slot width; s8 uses
 code readers and encoding algorithms are unchanged. Historical runs remain pinned
 to their producing revision. Reproduce the old s8 command with its original source,
 or use the current runner which writes the manifest explicitly.
+
+
+## Separately retained benchmark oracle (STREAM-046)
+
+The [s16 experiment](../streaming-s16-gpu/report.md) borrows preprocessing from
+one verified HPC producer and copies an output oracle from another. Optional
+`oracle_source` pins that separate result-manifest SHA, passing status, sealed
+file hash and exact output extent; it is mutually exclusive with the older
+same-source `oracle_name` and completed-streaming `reference_results` routes.
+The shared runner copies/hash-checks in bounded chunks with byte progress, uses
+an exclusive destination and records producer revision/job/file evidence.
+A mismatch prevents encoding; failed partial files are retained for diagnosis.
+The shared analyzer checks the retained source and producer manifest in addition
+to the copied payload and canonical output. Existing configurations retain their
+original paths. [Focused regression](../streaming-s16-gpu/test_controller.py)
+covers copy/no-overwrite and corrupt manifest/source rejection. No public client
+API, protocol behavior or encoding arithmetic changes.
+
+The older synthetic CLI-controller fixture lacked the output-option/header fields
+now checked by the shared verifier. Its regression failed on the missing field;
+the fixture now includes the existing standard layout's output settings and
+four-byte extension slot width. No verifier check was removed or relaxed. The
+controller/wrapper assertions pass again; this was stale test evidence, not a
+failure in the completed94713 encoding.

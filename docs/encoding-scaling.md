@@ -5902,3 +5902,42 @@ Limits: HPC four CPU cores, zero GPUs,16 GiB requested RAM/12 GiB RSS guard,
 CLI/controller/scheduler cutoffs. Numerical results pending; source snapshot
 and reviewed launch paths checked. Completion notifier registered outside Git.
 No job monitoring or other-job inspection. Full streaming s16–18 remain unrun.
+
+
+### Complete CPU s15 verified; GPU s16 prepared (STREAM-046)
+
+[CPU94713 passed](../experiments/streaming-s15-cpu/report.md#verified-result-94713),
+source `7ef6b210`: complete encoding3238.081 seconds (53 min 58 s),
+fresh CLI3246.569 seconds, recovery16.735 seconds, controller56 min 1 s.
+Sampled host RSS1480.527 MiB, zero GPUs, observed work plus growing output5 GiB.
+All1221 source hashes, nine payloads, retained code/input/oracle/profile and full
+canonical output/commit/recovery checks passed; no guard fired. Row/column work
+accounts for2162.664 seconds of3050.948-second coefficients. GPU94621 encoded in
+933.521 seconds with the same layout/output; observed3.47-fold time ratio across
+single profiled warm HPC NFS jobs, not a statistical/isolated hardware speedup.
+Retain both CPU and optional GPU paths. Update the primary table rather than
+leaving the CPU submission pending. Earlier pending notes are superseded here.
+
+Next [full GPU s16 streaming runner and resource plan](../experiments/streaming-s16-gpu/report.md)
+is concrete and preflighted. Borrow verified HPC preprocessing, copy separately
+sealed historical native oracle, generate only the packed seed71 input in bounded
+buffers; no preprocessing or reference encoding rerun. Generic fixture bounds
+cover the scaling study without claiming unrun sizes. Oracle copy checks its own
+producer manifest/file SHA and emits bounded byte progress. This avoids assigning
+code provenance to the later producer's symlink; shared numerical code is unchanged.
+Focused Go degree16/20 packing/bounds/HPC-historical provenance checks passed;
+Python copy/bad-manifest/bad-source/no-overwrite/budget tests passed.
+
+Propose one H200/four CPU cores/16 GiB requested RAM/12 GiB RSS guard/2 GiB library
+buffers/512 MiB owned device cap (64 MiB reserve),48 GiB new retained data/4 GiB
+scratch. Header-only retained planner checks20 GiB work,1097.688 MiB host including
+managed reserve,320 MiB device including reserve. Projected29.711 GiB new payload
+includes input1.711 GiB and benchmark oracle8 GiB; final8 GiB output overlaps work.
+Original19.422 GiB code remains real existing storage. No useful cache is removed.
+CLI/controller/scheduler cutoffs4/5/6 hours, rough1–3-hour encoding estimate, not a
+bound. **New disk/deadline limits require admission before submission.** In that
+allocation repeat full input/source SHA, current-source builds/planning, focused
+fixture checks, then full output identity/recovery; save profiles/progress/partial
+results. No separate calibration job needed. Keep disk-heavy jobs sequential.
+Full streaming s16–18 and laptop/SSD/physical-memory behavior remain unvalidated;
+current larger runtime ranges remain projections, not revised full s18 ETA.
