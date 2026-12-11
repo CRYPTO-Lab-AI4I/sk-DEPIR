@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 09:02 | STREAM-045 | Handoff | [Approved CPU-only s15 streaming job94713 submitted](2026-12-11-0902-codex-stream-045-handoff.md) |
+| 2026-12-11 09:00 | STREAM-045 | Started | [Submit approved CPU-only s15 streaming run](2026-12-11-0900-codex-stream-045-started.md) |
 | 2026-12-10 15:52 | STREAM-044 | Prepared | [Full s15 GPU integration verified; CPU run awaits deadline admission](2026-12-10-1552-codex-stream-044-prepared.md) |
 | 2026-12-10 15:48 | STREAM-044 | Started | [Verify full s15 integration and prepare CPU measurement](2026-12-10-1548-codex-stream-044-started.md) |
 | 2026-12-10 15:04 | STREAM-043 | Handoff | [Full s15 GPU integration pair 94621 submitted](2026-12-10-1504-codex-stream-043-handoff.md) |

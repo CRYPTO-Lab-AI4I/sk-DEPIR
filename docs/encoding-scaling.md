@@ -5893,3 +5893,12 @@ No new full s18 runtime estimate is established by s15; current broad s16–18
 ranges remain projections. Larger coefficient geometry, field widths and I/O must
 be measured. Continue runtime optimization using those complete scaling profiles
 rather than extending the component-only measurement chain.
+
+
+CPU-only s15 measurement **94713 submitted** (STREAM-045), source `7ef6b210`,
+after explicit approval on December 11, 2026. [Receipt and resource plan](../experiments/streaming-s15-cpu/report.md).
+Limits: HPC four CPU cores, zero GPUs,16 GiB requested RAM/12 GiB RSS guard,
+2 GiB library buffers,12 GiB new retained files/4 GiB scratch,3/4/5-hour
+CLI/controller/scheduler cutoffs. Numerical results pending; source snapshot
+and reviewed launch paths checked. Completion notifier registered outside Git.
+No job monitoring or other-job inspection. Full streaming s16–18 remain unrun.

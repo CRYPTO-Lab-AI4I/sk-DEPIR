@@ -51,7 +51,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
-|15 reuse/byte records |Not run; [prepared CPU-only run, longer deadline admission pending](../experiments/streaming-s15-cpu/report.md) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
+|15 reuse/byte records |Not run; [CPU-only run94713 submitted; results pending](../experiments/streaming-s15-cpu/report.md) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
 |16–18 |Full streaming not run |Full streaming not run |Resident results above are different modes |
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
@@ -2665,7 +2665,7 @@ matched. The full fixed-order pair improved encoding time by **6.73%**; it did
 not reproduce the bounded test's RSS increase. Earlier pending submission notes
 are superseded by this verified result.
 
-[CPU-only s15 run prepared](../experiments/streaming-s15-cpu/report.md), not submitted;
-its longer deadlines need admission. Full streaming s16–18 remain unrun. See the
+[CPU-only s15 run94713 submitted](../experiments/streaming-s15-cpu/report.md) after
+explicit deadline/resource approval on December 11; results pending. Full streaming s16–18 remain unrun. See the
 [concrete next steps and capacity boundaries](encoding-scaling.md#complete-s15-gpu-integration-verified-cpu-scaling-measurement-next-stream-044)
 for CPU s15 followed by GPU s16. No revised measured full s18 runtime is established.

@@ -1,14 +1,19 @@
 # Complete s15 CPU streaming measurement
 
-STREAM-044. **Prepared; not submitted. Longer deadline admission pending.**
+STREAM-044/045. **Approved and submitted as 94713; numerical results pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [offline regression](test_controller.py), [capacity preflight](preflight.py),
 [saved capacity plan](preflight.json), [analyzer](analyze.py),
 [shared runner](../streaming-client-cli/run.py),
 [shared verifier](../streaming-client-cli/analyze.py).
-The producing revision will be pinned in the submission receipt after admission.
-Results will be `runs/cpu-01/`, new data `.cache/liftrs/streaming-s15-cpu/cpu-01`,
-and scheduler output `slurm-<job>.log`; these destinations do not exist yet.
+Pinned source `7ef6b21047b15221c2009f11389f1e417e1f0234`;
+[receipt](submission.json), results destination `runs/cpu-01/`,
+new data `.cache/liftrs/streaming-s15-cpu/cpu-01`, scheduler output
+`slurm-94713.log`. Result destinations may not exist before worker startup.
+User approved the exact prepared limits on December 11, 2026. Source snapshot
+preflight verified1221 files; reviewed runner/wrapper match the pinned commit.
+Completion notifier registered outside Git with host tools/receipt preflight;
+no scheduler/job-log inspection or numerical result claim.
 
 ## Purpose and methodology
 
@@ -33,7 +38,7 @@ Profile the fresh/recovery client and save native timestamped work counters plus
 30-second controller resource observations; historical fixture profiling is
 labelled reused rather than rerun. Resource observations alone are not progress.
 
-## Proposed allocation and headroom
+## Approved allocation and headroom
 
 | Resource | Requested or enforced limit |
 |---|---|
@@ -49,8 +54,8 @@ labelled reused rather than rerun. Resource observations alone are not progress.
 The time estimate extrapolates the measured s13 CPU case and full s15 GPU work;
 full CPU s15 is unmeasured. Three hours per encoding and four hours controller
 allow substantial setup/verification headroom; limits do not guarantee completion.
-The existing reviewed CPU/GPU integration envelope does not admit these longer
-CPU deadlines. No submission before user resource agreement. No GPU quota charge;
+The user approved these longer CPU deadlines on December 11, 2026.
+No GPU quota charge;
 the `gpuq` wrapper has no GPU resource request, following existing CPU-only jobs.
 
 At most 5 GiB work plus growing output, 1.875 GiB benchmark oracle and 0.379 GiB

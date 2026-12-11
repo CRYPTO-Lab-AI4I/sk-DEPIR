@@ -1,0 +1,23 @@
+{
+  "job_id": "94713",
+  "name": "cpu-01",
+  "recorded_utc": "2026-12-11T09:01:17.285342+00:00",
+  "revision": "7ef6b21047b15221c2009f11389f1e417e1f0234",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s15-cpu/slurm-%j.log",
+    "experiments/streaming-s15-cpu/run.sbatch",
+    "cpu-01",
+    "--revision",
+    "7ef6b21047b15221c2009f11389f1e417e1f0234"
+  ],
+  "results": "experiments/streaming-s15-cpu/runs/cpu-01",
+  "log": "experiments/streaming-s15-cpu/slurm-94713.log",
+  "cache": ".cache/liftrs/streaming-s15-cpu/cpu-01",
+  "source_preflight_inputs": 1221,
+  "resources": "HPC zero GPUs, one node, 4 CPU cores, 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 2 GiB library host buffers / 8 MiB backend reserve; 12 GiB new retained files / 4 GiB scratch; 3-hour CLI / 4-hour controller / 5-hour scheduler cutoffs",
+  "admission": "User explicitly approved the prepared CPU-only s15 limits on 2026-12-11. No increase beyond the reviewed plan.",
+  "scope": "Complete CPU-only s15 streaming using sealed94536 input/oracle/profile and original code borrowed, same tile/bucket/reuse options as94621. Full output equality and ordinary-build recovery, profiles/guarded progress. No CUDA allocation/build, preprocessing, reference encoding or input generation.",
+  "scheduler_stderr": ""
+}
