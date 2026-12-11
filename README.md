@@ -167,7 +167,7 @@ encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**, owned GPU memor
 **257.569 MiB**, working disk **20 GiB**, full tight output **8 GiB**. Full source/
 plugin/file/output/recovery checks passed. [Larger bounded Taylor batches](experiments/streaming-taylor-batches/report.md)
 are the next runtime candidate, reusing already allocated tiles on CPU and GPU;
-device/performance validation pending. CPU s14/old standard resource requests
+comparison94754 submitted; device/performance validation pending. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Working storage is measured at 20 GiB for s16; optional combined byte layouts
 project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18

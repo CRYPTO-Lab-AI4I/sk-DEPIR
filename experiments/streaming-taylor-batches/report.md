@@ -1,6 +1,6 @@
 # Larger bounded Taylor batches
 
-STREAM-049. **Prepared; device/performance validation pending.**
+STREAM-049. **Submitted as 94754; device/performance validation pending.**
 [Paired runner](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
 [common numerical verifier](../streaming-coefficient-profile/run.py),
@@ -8,7 +8,8 @@ STREAM-049. **Prepared; device/performance validation pending.**
 [admission/dataflow regression](../../encoding/liftrs-shared/streaming_taylor_batch_test.go),
 [shared scheduler](../../encoding/liftrs-shared/distributed_taylor.go),
 [file executor](../../encoding/liftrs-shared/streaming_fft.go).
-Source will be pinned in the receipt. Results destination `runs/batches-01/`,
+Pinned source `477a245b7fed87d94773e86859b12f8b490cc098`; [receipt](submission.json).
+Results destination `runs/batches-01/`,
 raw files `.cache/liftrs/streaming-taylor-batches/batches-01/`; no numerical result
 claimed before completion.
 
@@ -104,3 +105,12 @@ representative; full global geometry and whole-encoding costs remain distinct.
 After this gate, keep or revert the candidate using measured whole-transform
 costs and prepare a complete s16 integration follow-up under its existing limits.
 No full s17 budget is admitted by this study.
+
+
+Submitted94754 after1235 candidate/1229 pristine-baseline source inputs and exact
+runner/wrapper/shared-fixture paths passed preflight. The fixture was absent in
+baseline and its byte-identical injection was checked before submission. Existing
+small-test resource envelope unchanged. Host completion notifier registered
+outside Git; no monitoring/results or other-job inspection after submission.
+Result/log destinations remain pending worker completion; submission is not a
+performance result. Full s16 integration follow-up waits for this gate.

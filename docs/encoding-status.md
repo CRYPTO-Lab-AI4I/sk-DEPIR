@@ -2750,3 +2750,10 @@ coalesced-staging limits remain. Planned allocation/I/O/transfer work is unchang
 performance pending. Compare s16/s17 native/packed fields inside the existing
 small budget; no full s17 allocation admitted. Earlier pending audit/submission
 notes describe historical state and are superseded by this verified result.
+
+
+Bounded Taylor batch comparison **94754 submitted**, source `477a245b`;
+[receipt and exact resource/fixture plan](../experiments/streaming-taylor-batches/report.md).
+Existing one-H200/four-core/16-GiB-host/512-MiB-device/2-GiB-cache small-validation
+budget unchanged. No device/performance result yet, no monitoring or full s17
+allocation. The verified s16 table remains tied to source `ab3968b5`.

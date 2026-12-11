@@ -1,0 +1,29 @@
+{
+  "job_id": "94754",
+  "name": "batches-01",
+  "recorded_utc": "2026-12-11T13:18:17.401748+00:00",
+  "revision": "477a245b7fed87d94773e86859b12f8b490cc098",
+  "baseline_revision": "b6472ab3ca18f3aa99f0727b45d63c26ecf95cab",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-taylor-batches/slurm-%j.log",
+    "experiments/streaming-taylor-batches/run.sbatch",
+    "batches-01",
+    "--revision",
+    "477a245b7fed87d94773e86859b12f8b490cc098"
+  ],
+  "results": "experiments/streaming-taylor-batches/runs/batches-01",
+  "log": "experiments/streaming-taylor-batches/slurm-94754.log",
+  "cache": ".cache/liftrs/streaming-taylor-batches/batches-01",
+  "source_preflight_inputs": 1235,
+  "baseline_preflight_inputs": 1229,
+  "shared_fixture": {
+    "path": "encoding/liftrs-shared/streaming_taylor_batch_profile_test.go",
+    "sha256": "a5b4d60c5904a9cf97d3756366cef8255eb2671c99a07d1d12b86a3597a6d22f"
+  },
+  "resources": "HPC one H200 / 4 CPU cores / 16 GiB requested RAM / 12 GiB process RSS guard / 8 GiB Go soft cap; 512 MiB owned device cap, context extra; 2 GiB new retained cache / 4 GiB scratch; 600-second numerical test per version plus15-second profile flush grace / 1200-second controller / 1800-second scheduler",
+  "admission": "Recorded obvious Taylor runtime optimization after independent s16 audit; within the existing admitted one-GPU small-validation subset. No resource increase or full s17 budget.",
+  "scope": "Paired baseline/candidate s16/s17 2^22-point CPU/hybrid forward/inverse transforms, native/packed fields, exact shared benchmark-only fixture injected into pristine baseline and sealed current CUDA plugin. Candidate batches more words inside existing admitted tile; distributed/coalesced staging limits preserved. No full-size/database/preprocessing run.",
+  "scheduler_stderr": ""
+}

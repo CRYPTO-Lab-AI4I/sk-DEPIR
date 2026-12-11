@@ -6015,3 +6015,12 @@ or complete database. After the measured gate keep/revert and move to complete
 s16 integration under its reviewed limits; do not extend a component-only chain.
 Full s17 admission still needs explicit native128 versus packed80 GiB storage/time
 trade-off and source/output provenance plan. Full s17–18 streaming unrun.
+
+
+Taylor batch comparison **94754 submitted**, pinned candidate `477a245b`,
+baseline `b6472ab3`; [receipt/report](../experiments/streaming-taylor-batches/report.md).
+1235 candidate/1229 pristine-baseline inputs and the exact injected benchmark
+fixture were checked before submission. Existing small validation envelope
+unchanged. Notifier registered outside Git; no monitoring/results or other-job
+inspection. Wait for completion notice, then keep/revert using measured whole
+transform time and exact output/work invariants; full s16 integration follows.
