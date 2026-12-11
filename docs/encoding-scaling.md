@@ -6159,3 +6159,11 @@ No file pass, buffer, transfer, arithmetic or representation change.
 [Bounded paired validation](../experiments/streaming-native-io/report.md) must measure
 complete CPU/GPU transforms before claiming any gain or changing projections.
 Full s17 resource choice remains pending; no full s18 encoding has run.
+
+
+Bounded native-I/O comparison **94774 submitted**, source `e679884a`;
+[receipt and results destinations](../experiments/streaming-native-io/report.md#submission-94774).
+Existing one-H200/four-core/16-GiB-host/512-MiB-owned-device/2-GiB-retained/
+4-GiB-scratch/30-minute-scheduler limits unchanged. Native32/64-bit and compact
+CPU/hybrid controls, exact same arithmetic, files and transfers. No full s17/s18
+run, job monitoring, result claim or changed runtime projection.

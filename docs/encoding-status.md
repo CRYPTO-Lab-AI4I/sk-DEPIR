@@ -60,7 +60,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
 Native file-I/O candidate implemented for shared CPU/GPU execution; performance
-pending [bounded paired validation](../experiments/streaming-native-io/report.md).
+pending [bounded paired job94774](../experiments/streaming-native-io/report.md#submission-94774).
 No measured time, memory, disk requirement or default Taylor batch changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:

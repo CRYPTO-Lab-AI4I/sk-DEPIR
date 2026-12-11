@@ -1,0 +1,24 @@
+{
+  "job_id": "94774",
+  "name": "io-01",
+  "recorded_utc": "2026-12-11T18:44:14.845673+00:00",
+  "revision": "e679884a632c8b14af0fc7edd179480982d5a2bd",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-io/slurm-%j.log",
+    "experiments/streaming-native-io/run.sbatch",
+    "io-01",
+    "--revision",
+    "e679884a632c8b14af0fc7edd179480982d5a2bd"
+  ],
+  "results": "experiments/streaming-native-io/runs/io-01",
+  "log": "experiments/streaming-native-io/slurm-94774.log",
+  "cache": ".cache/liftrs/streaming-native-io/io-01",
+  "source_preflight_inputs": 1255,
+  "baseline_revision": "d09f3734fb2998d1a4c45de8551587b6238cb5a2",
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker per version plus15-second profile flush /1200-second controller /1800-second scheduler",
+  "admission": "Existing admitted bounded validation envelope, unchanged resources. User requested concrete streaming optimization implementation; compare native I/O against prior source with existing CPU/hybrid forward/inverse fixture pattern. No full s17 or s18 admission.",
+  "scope": "Matched fixed-order baseline/candidate profiled warm HPC NFS full bounded forward/inverse CPU/hybrid transforms: s16/native and s18/native-or-five-byte, dimension22. Shared injected fixture and sealed CUDA plugin. Identical numerical work, source/oracle/hashes/file calls/bytes/GPU transfers/owned buffers. Candidate removes scalar native serialization on little-endian hosts; read staging and failure semantics retained. No full-size, statistical, laptop/SSD or physical-memory-minimum claim.",
+  "scheduler_stderr": ""
+}

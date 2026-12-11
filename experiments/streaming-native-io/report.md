@@ -1,7 +1,7 @@
 # Bulk native streaming file I/O
 
 STREAM-053. Candidate implemented; **ordinary-build correctness checks passed,
-CPU/GPU timing pending**. No full-size result or speedup is claimed.
+CPU/GPU timing pending; job94774 submitted**. No full-size result or speedup is claimed.
 
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline controller tests](test_controller.py),
 [post-run analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
@@ -123,3 +123,17 @@ These paths are planned destinations until submission/worker completion, not
 claims of successful results. Large payloads are retained outside Git at
 `.cache/liftrs/streaming-native-io/io-01/`; regenerate through the pinned command.
 No original caches/profiles are deleted. Host notifier remains ignored outside Git.
+
+
+## Submission 94774
+
+[Receipt](submission.json), [results destination](runs/io-01/),
+[Slurm log destination](slurm-94774.log). Candidate revision
+`e679884a632c8b14af0fc7edd179480982d5a2bd`, baseline
+`d09f3734fb2998d1a4c45de8551587b6238cb5a2`.
+1255 candidate build inputs were source-snapshotted and checked before submission;
+fixture paths, fresh result/cache namespace, local toolchain and notifier tools
+were checked. Actual source/plugin/full payload checks repeat inside the allocation.
+Existing one-H200/four-core/16-GiB-host/2-GiB-cache/30-minute envelope unchanged.
+Host completion notifier registered outside Git. No scheduler state, logs or
+results inspected; wait for its completion notice before analysis.
