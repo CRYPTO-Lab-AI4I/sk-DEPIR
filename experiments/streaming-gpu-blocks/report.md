@@ -1,6 +1,6 @@
 # GPU execution of complete fused Taylor blocks
 
-STREAM-057. Prototype implemented; not validated on GPU yet. CPU blocks and
+STREAM-057. Prototype implemented; job94797 submitted, not validated on GPU yet. CPU blocks and
 current client defaults stay unchanged. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regressions](test_controller.py), [analyzer](analyze.py),
 [bounded API](../../encoding/liftrs-cuda/vector_taylor.go),
@@ -146,3 +146,16 @@ results`runs/blocks-01/results.json`/`cases.json`,profile`runs/blocks-01/cpu.ppr
 Slurm log`slurm-<job>.log` are destinations,not results yet. Payloads outside Git:
 `.cache/liftrs/streaming-gpu-blocks/blocks-01/data/`; regenerate through pinned
 command. Preserve previous caches/profiles; notifier remains ignored outside Git.
+
+
+## Submission94797
+
+[Receipt](submission.json), [results destination](runs/blocks-01/),
+[Slurm log destination](slurm-94797.log). Source
+`5c15db7a8e58c47c0fb15fb352fcf4c7e2bd043a`;1275 build inputs checked.
+Exact quick/numerical selection,fresh paths,tools including nvcc/compute-sanitizer
+and storage headroom passed preflight. Existing one-H200/four-core/16-GiB-host/
+512-MiB-device/2-GiB-retained/4-GiB-scratch/30-minute envelope unchanged.
+Normal global36 parity,small exact-allocation memcheck and API checks precede
+complete profiled transforms. Host notifier registered outside Git;no job state/
+logs/results inspected. Current client defaults remain CPU fused blocks.

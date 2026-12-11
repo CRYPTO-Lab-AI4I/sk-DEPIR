@@ -87,7 +87,7 @@ prior FFT peak. Complete times were mixed:
 
 HPC4 workers/one H200,2^20-point composed products,independent scalar oracle,
 fixed order/profiled warm NFS. Retain the prototype privately,no client default.
-Next [GPU fused blocks](../experiments/streaming-gpu-blocks/report.md) reuse the
+Next [GPU fused blocks94797, submitted](../experiments/streaming-gpu-blocks/report.md#submission94797) reuse the
 existing kernel/owned tile,with one added block upload/download per callback.
 CPU blocks stay default. No full encoding time,disk requirement or s18 ETA changed.
 

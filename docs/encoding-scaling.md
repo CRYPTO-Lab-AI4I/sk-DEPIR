@@ -6250,3 +6250,10 @@ API. No extra device tile/host buffer/file work; each callback adds one full
 upload/download. CPU reference/default stays; global36 metadata parity and
 small exact-allocation memcheck precede complete CPU/hybrid transform timing.
 Existing bounded resource envelope unchanged; no full s17/s18 admission.
+
+
+GPU complete-block comparison **94797 submitted**,source`5c15db7a`,
+[receipt/results](../experiments/streaming-gpu-blocks/report.md#submission94797).
+1275 build inputs/selection/tools including compute-sanitizer checked. Existing
+bounded resource envelope unchanged;normal parity/global36 metadata and small
+memcheck precede timing. Host notifier registered outside Git,no monitoring.

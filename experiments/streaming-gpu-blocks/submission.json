@@ -1,0 +1,23 @@
+{
+  "job_id": "94797",
+  "name": "blocks-01",
+  "recorded_utc": "2026-12-11T19:46:29.311390+00:00",
+  "revision": "5c15db7a8e58c47c0fb15fb352fcf4c7e2bd043a",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-gpu-blocks/slurm-%j.log",
+    "experiments/streaming-gpu-blocks/run.sbatch",
+    "blocks-01",
+    "--revision",
+    "5c15db7a8e58c47c0fb15fb352fcf4c7e2bd043a"
+  ],
+  "results": "experiments/streaming-gpu-blocks/runs/blocks-01",
+  "log": "experiments/streaming-gpu-blocks/slurm-94797.log",
+  "cache": ".cache/liftrs/streaming-gpu-blocks/blocks-01",
+  "source_preflight_inputs": 1275,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker plus15-second profile flush /1200-second controller /1800-second scheduler;focused64MiB owner and small memcheck inside same allocation",
+  "admission": "Existing admitted bounded validation envelope unchanged. Recorded optimization step4 tests optional GPU fused Taylor blocks,existing kernel and device tile. Adds exactly one buffer upload/download per fused-block call;CPU/default retained. No full s17/s18/client integration or larger budget.",
+  "scope": "One current binary and sealed plugin,CPU-block/GPU-block modes dimension22 CPU controls/hybrid forward/inverse at s16/native and s18/native-or-five-byte. Native CPU block parity,global36 metadata and small exact-allocation memcheck precede timing; exact source/hash/file/callback/transfer/allocation checks. No full-size/statistical/SSD/consumer-GPU ETA claim.",
+  "scheduler_stderr": ""
+}
