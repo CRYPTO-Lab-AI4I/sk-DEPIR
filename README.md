@@ -192,7 +192,7 @@ No further batch-only sweep is planned. Current s18 GPU model is about 47 hours
 (coarse 36–120 hours), CPU 4–12 days; full s18 streaming remains unrun.
 The first native-I/O comparison94774 stopped at a quick-test selection error
 after its baseline passed. [Correction and preserved partial evidence](experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
-no candidate timing or additional speedup is claimed.
+same-budget retry94775 submitted; no candidate timing or additional speedup is claimed.
 
 ## Implementation and validation history
 

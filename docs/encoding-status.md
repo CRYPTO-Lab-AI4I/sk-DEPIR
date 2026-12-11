@@ -62,7 +62,7 @@ at most 4 days (stretch 48 hours); these are goals, not estimates or passed resu
 Native file-I/O candidate implemented for shared CPU/GPU execution; performance
 pending [corrected bounded comparison](../experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction).
 94774 failed in quick-test selection after all baseline cases; no candidate timing
-or speedup comparison. Exact selection/preflight isolation corrected; retry prepared.
+or speedup comparison. Exact selection/preflight isolation corrected; [same-budget retry94775 submitted](../experiments/streaming-native-io/report.md#retry94775-submitted).
 No measured time, memory, disk requirement or default Taylor batch changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:

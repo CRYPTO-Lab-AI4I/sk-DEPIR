@@ -1,7 +1,7 @@
 # Bulk native streaming file I/O
 
 STREAM-053. Candidate implemented; **ordinary-build correctness checks passed,
-CPU/GPU timing pending;94774 failed before candidate measurements**. No full-size result or speedup is claimed.
+CPU/GPU timing pending;94774 failed before candidate measurements, corrected retry94775 submitted**. No full-size result or speedup is claimed.
 
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline controller tests](test_controller.py),
 [post-run analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
@@ -173,3 +173,19 @@ baseline, plugin, workload and resource envelope. Repeat the40-second baseline
 in the same allocation as the candidate for a matched pair, preserving old files.
 The full-result analyzer now accepts an explicit receipt filename; historical
 callers keep their default. No numerical implementation or budget changed.
+
+
+## Retry94775 submitted
+
+[Retry receipt](submission-io-02.json), [results destination](runs/io-02/),
+[Slurm log destination](slurm-94775.log). Source
+`5066b01543f20c9253ce212cef5f579f5efb645b`; unchanged numerical baseline
+`d09f3734fb2998d1a4c45de8551587b6238cb5a2`.
+1255 candidate source inputs and exact test-selection preflight checked before
+submission. Existing hardware/memory/storage/deadline limits unchanged; original
+receipt, partial output/profile and failure logs retained. Host notifier registered
+outside Git. No job monitoring or numerical result claim.
+
+After completion: `python3 -B experiments/streaming-native-io/analyze.py --receipt submission-io-02.json`.
+Verify both source maps, fixture/plugin/payload/source-bound output, command/resource
+checks and complete timings before deciding any speedup or integration follow-up.

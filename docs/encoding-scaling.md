@@ -6178,3 +6178,10 @@ baseline fixture paths. Overall failure retained, no guards tripped, no speedup
 or changed s18 projection. Exact selection, early overlap rejection and quick-test
 environment isolation now covered by a focused regression; same-budget fresh
 `io-02` retry prepared. No new numerical change or full s17/s18 admission.
+
+
+Corrected bounded comparison **94775 submitted**, source`5066b015`, fresh`io-02`
+namespace and [separate retry receipt](../experiments/streaming-native-io/submission-io-02.json).
+1255 build inputs/selection guard checked. Same one-H200/four-core/16-GiB-host/
+512-MiB-device/2-GiB-cache/30-minute-scheduler limits. Original94774 evidence
+preserved; completion notifier registered outside Git, no monitoring or results.

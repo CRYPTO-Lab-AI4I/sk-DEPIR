@@ -1,0 +1,26 @@
+{
+  "job_id": "94775",
+  "name": "io-02",
+  "recorded_utc": "2026-12-11T18:52:28.478640+00:00",
+  "revision": "5066b01543f20c9253ce212cef5f579f5efb645b",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-io/slurm-%j.log",
+    "experiments/streaming-native-io/run.sbatch",
+    "io-02",
+    "--revision",
+    "5066b01543f20c9253ce212cef5f579f5efb645b"
+  ],
+  "results": "experiments/streaming-native-io/runs/io-02",
+  "log": "experiments/streaming-native-io/slurm-94775.log",
+  "cache": ".cache/liftrs/streaming-native-io/io-02",
+  "source_preflight_inputs": 1255,
+  "baseline_revision": "d09f3734fb2998d1a4c45de8551587b6238cb5a2",
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker per version plus15-second profile flush /1200-second controller /1800-second scheduler",
+  "admission": "Same existing admitted bounded validation envelope. Retry94774 after exact test selection, shared early overlap rejection and quick-check environment isolation; focused regression and retained tagged quick tests pass. No numerical/resource increase or full s17/s18 run.",
+  "previous_job_id": "94774",
+  "previous_receipt": "experiments/streaming-native-io/submission.json",
+  "scope": "Matched fixed-order baseline/candidate profiled warm HPC NFS full bounded forward/inverse CPU/hybrid transforms: s16/native and s18/native-or-five-byte, dimension22. Shared injected fixture and sealed CUDA plugin. Identical numerical work, source/oracle/hashes/file calls/bytes/GPU transfers/owned buffers. Candidate removes scalar native serialization on little-endian hosts; read staging and failure semantics retained. No full-size, statistical, laptop/SSD or physical-memory-minimum claim.",
+  "scheduler_stderr": ""
+}
