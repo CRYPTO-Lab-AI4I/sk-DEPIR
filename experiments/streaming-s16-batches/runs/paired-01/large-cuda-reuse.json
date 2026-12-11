@@ -1,0 +1,191 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "0546df60fc4bb7a729ccaec723a6cf26a372106f",
+  "version": 1,
+  "mode": "recovered",
+  "header_only_unverified": false,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 16,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 2,
+      "CountBytes": 8,
+      "ExtensionBytes": 4,
+      "K": 918672421,
+      "N": 4294967296,
+      "Polynomial": 65581,
+      "Delta": 2048,
+      "Omega": 65536,
+      "POffset": 33,
+      "SpectrumOffset": 3674689721,
+      "Bytes": 20854558905
+    },
+    "Options": {
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 9,
+        "TaylorReads": "packed",
+        "TaylorWords": 16777216
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 8,
+        "TaylorReads": "packed",
+        "TaylorWords": 16777216
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-batches/paired-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1149960193,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 4194304,
+    "InputStagingBytes": 33554433,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 21474836480,
+    "ArtifactBytes": 20854558905,
+    "PackedInputBytes": 1837344842,
+    "PackedOutputBytes": 8589934592,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 52757068035
+  },
+  "result": {
+    "Plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "Options": {
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 9,
+          "TaylorReads": "packed",
+          "TaylorWords": 16777216
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 8,
+          "TaylorReads": "packed",
+          "TaylorWords": 16777216
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-batches/paired-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 1149960193,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 4194304,
+      "InputStagingBytes": 33554433,
+      "DeviceBytes": 335544320,
+      "WorkspaceBytes": 21474836480,
+      "ArtifactBytes": 20854558905,
+      "PackedInputBytes": 1837344842,
+      "PackedOutputBytes": 8589934592,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 52757068035
+    },
+    "OutputPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-batches/paired-01/data/large-cuda-session/encoded.bin",
+    "SHA256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9",
+    "WorkspacePaths": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-batches/paired-01/data/large-cuda-session/work-first.bin",
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-batches/paired-01/data/large-cuda-session/work-second.bin"
+    ],
+    "Recovered": true,
+    "Encoding": {
+      "Coefficients": {
+        "ReadCalls": 8106612,
+        "WriteCalls": 7773694,
+        "ReadBytes": 2177832317372,
+        "WriteBytes": 685044531200,
+        "Taylor": 2805504798546,
+        "Rows": 532311780494,
+        "Columns": 575420831572,
+        "Transpose": 549746742565,
+        "Pointwise": 68552108138
+      },
+      "Output": {
+        "ReadBytes": 60128395260,
+        "WriteBytes": 51538460672,
+        "ReadCalls": 270329,
+        "WriteCalls": 393209,
+        "PackedBytes": 8589934592,
+        "Tag": 245312159417,
+        "NativeTags": 14221946471,
+        "Partition": 0,
+        "Pack": 598732392713,
+        "PeakWorkBytes": 21474836480,
+        "PeakWorkAndOutputBytes": 21474836480,
+        "ChunkRelocationBytes": 42947379200,
+        "SHA256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+      },
+      "PackedInputReadCalls": 55,
+      "PackedInputReadBytes": 1837344842,
+      "CoefficientSeconds": 4587.128045222,
+      "OutputSeconds": 844.62351648,
+      "TotalSeconds": 5431.751594478,
+      "SHA256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+    },
+    "BackendOwnedHostBytes": 0,
+    "BackendOwnedDeviceBytes": 0,
+    "CodeVerificationSeconds": 21.986017854,
+    "InputAdmissionSeconds": 0.000596884,
+    "BackendSetupSeconds": 0,
+    "BindingSeconds": 1.6521514449999999,
+    "RecoverySeconds": 38.455868632,
+    "PublicationSeconds": 0.000051679,
+    "TotalSeconds": 62.099746094
+  },
+  "cpu_profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-batches/runs/paired-01/large-cuda-reuse.pprof",
+  "wall_seconds": 62.107702349
+}

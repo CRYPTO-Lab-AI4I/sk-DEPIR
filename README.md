@@ -169,8 +169,10 @@ plugin/file/output/recovery checks passed. [Larger bounded Taylor batches](exper
 passed correctness in94754 but had mixed whole-transform timings (s16 GPU7.7% faster;
 large CPU/wide-GPU regressions coincided with unchanged-transpose spikes). The
 validated smaller batch remains default; [`TaylorWords` tuning](docs/streaming-client.md#explicit-taylor-batch-tuning)
-is explicit and backend independent. [Full s16 comparison94755 submitted](experiments/streaming-s16-batches/report.md)
-compares both batch sizes under existing approved limits; full integration pending. CPU s14/old standard resource requests
+is explicit and backend independent. [Full s16 comparison94755 completed](experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending):
+worker reports78 min 31 s for small batches versus90 min 32 s for large (15.3% slower),
+with matching output and equal planned allocations/data bytes. Small batches stay
+default. Independent source/plugin/file audit is pending as a CPU-only job. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Working storage is measured at 20 GiB for s16; optional combined byte layouts
 project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18

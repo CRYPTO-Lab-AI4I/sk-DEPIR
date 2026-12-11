@@ -56,6 +56,18 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
+Latest full s16 pair94755 has **worker status passed; independent file audit pending**:
+
+| Batch setting | Worker encoding time | Sampled host RSS | Owned GPU | Work plus growing output |
+|---|---|---|---|---|
+| Small2^20 |1 h 18 min 31 s |1377.012 MiB |257.569 MiB |20 GiB |
+| Large2^24 |1 h 30 min 32 s |1351.418 MiB |257.569 MiB |20 GiB |
+
+[Saved pair evidence](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending).
+Large batches were15.3% slower in this fixed-order pair. Unchanged phases also
+slowed; no isolated cause or general speedup is claimed. Keep the small default.
+The primary verified row remains94747 until the new independent audit passes.
+
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
 fastest in these samples and remains explicit. H200 context/driver memory is extra.
 
@@ -2805,3 +2817,25 @@ retained. Existing one-H200/four-core/16-GiB-host/48-GiB-cache/6-hour-scheduler
 envelope unchanged; expected pair2.5–3.5 hours, projected37.711 GiB new payload.
 1239 source inputs and sealed reference/profile checked before submission. Host
 notifier registered outside Git; no monitoring/results/other-job inspection.
+
+
+### Full s16 batch pair completed; keep small default (STREAM-051)
+
+[94755 worker passed both cases](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending),
+all commands zero/no guards, receipt/plan/output/recovery/data-byte metadata consistent.
+Small2^20 encoded4710.514 seconds (1 h 18 min 31 s); large2^24 encoded5431.752 seconds
+(1 h 30 min 32 s),15.3% slower. Sampled host RSS1377.012/1351.418 MiB, owned GPU
+257.569 MiB each, work20 GiB each, tight output8 GiB each. Read/write calls fell
+but bytes were identical. Unchanged rows/columns/transpose/output also slowed;
+do not assign all regression to batching or discard those phases. Small default
+retained; large TaylorWords remains explicit experimental tuning.
+
+Independent producing-source/plugin/file/output/recovery audit must read54.845 GiB,
+so hand off zero-GPU CPU validation within existing four-core/16-GiB-host/
+4-GiB-address-space/8-minute-worker/10-minute-scheduler limits. Reuse shared audit
+with receipt-derived job/case context and path regression; no numerical rerun or
+large new cache. Do not mark the pair independently verified until completion.
+After audit, advance full s17 readiness using small batches: code/oracle provenance,
+loader payload bounds, backend metadata reserve, tile/fusion geometry and concrete
+native128/packed80-GiB storage/time/deadline admission. Full s17 budget remains
+unapproved, packed full runtime unknown. No further batch-size-only sweep.

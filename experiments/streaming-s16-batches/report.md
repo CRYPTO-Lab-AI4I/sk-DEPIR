@@ -1,6 +1,6 @@
 # Full s16 encoding: explicit Taylor batch comparison
 
-STREAM-050. **Submitted as 94755; full integration performance pending.**
+STREAM-050. **94755 completed; both worker cases passed. Independent file audit pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline checks](test_controller.py),
 [analyzer](analyze.py), [shared CLI controller](../streaming-client-cli/run.py).
 Pinned source `0546df60fc4bb7a729ccaec723a6cf26a372106f`; [receipt](submission.json).
@@ -100,3 +100,61 @@ Existing approved full-s16 limits unchanged; two cases fit the reviewed48-GiB ca
 and5/6-hour controller/scheduler headroom. Host completion notifier registered
 outside Git; no monitoring/results or other-job inspection after submission.
 The current verified primary s16 result remains94747 until this pair is reconciled.
+
+
+## Worker result 94755; independent audit pending
+
+[Raw results](runs/paired-01/results.json), [cases](runs/paired-01/cases.json),
+[phase progress](runs/paired-01/progress.jsonl), [Slurm log](slurm-94755.log).
+Both encodings and ordinary recovery have worker status passed. Receipt/revision,
+selected plans, output/recovery metadata and equal serialized-byte totals passed
+handler consistency checks. All commands exited zero and no resource guard fired.
+Independent full source/plugin/payload readback remains pending.
+
+| Worker measurement | Small:2^20 words | Large:2^24 words |
+|---|---|---|
+| Encoding |4710.514 seconds (1 h 18 min 31 s) |5431.752 seconds (1 h 30 min 32 s) |
+| Fresh CLI including setup/checks/profile flush |4733.352 seconds |5454.782 seconds |
+| Coefficient phase |3927.547 seconds |4587.128 seconds |
+| Taylor work within coefficients |2572.308 seconds |2805.505 seconds |
+| Row / column phases |377.687 /401.926 seconds |532.312 /575.421 seconds |
+| Transpose phase |447.623 seconds |549.747 seconds |
+| Output phase |782.967 seconds |844.624 seconds |
+| Sampled peak process-group RSS |1377.012 MiB |1351.418 MiB |
+| Owned GPU buffers |257.569 MiB |257.569 MiB |
+| Observed work plus growing output |20 GiB |20 GiB |
+| Tight output |8 GiB |8 GiB |
+| Ordinary-build recovery CLI |60.993 seconds |62.108 seconds |
+
+Large batches took **15.3% longer** in this complete pair. Coefficient read calls
+13551732→8106612 and writes8318974→7773694, but bytes remain2177832317372 read /
+685044531200 written. Output bytes/calls also identical. Both outputs report the
+expected full SHA256. Controller10471.587 seconds (2 h 54 min 32 s), including
+builds, copied-reference/source verification, both encodings, recovery and profiles.
+
+Unchanged vector/transpose/output phases also slowed in the second arm; this is
+not an isolated causal measurement of batch size. Retain the result and all phase
+costs; do not subtract unrelated-phase differences or promote the earlier small
+subdomain gain. Smaller default stays. Larger TaylorWords remains explicit,
+experimental tuning; no reduced-memory benefit or general speedup is established.
+The current verified primary s16 measurement remains94747 until audit completion.
+
+The independent saved-file inventory is58889008454 bytes (54.845 GiB), expected to
+exceed30 seconds. Use [the CPU-only audit wrapper](verify.py), [Slurm runner](verify.sbatch),
+and [shared verifier](../streaming-s16-gpu/verify.py): zero GPUs/four cores/16 GiB
+requested RAM/4 GiB address-space cap,480-second worker plus15-second kill grace/
+600-second scheduler cutoff, small metadata/logs only. Same existing CPU budget,
+no numerical rerun or data copy. The shared audit accepts the experiment context
+and source list; job/case derive from its own receipt rather than hardcoded94747.
+[Context/path regression](../streaming-s16-gpu/test_verify.py) passed. Every original
+extent/SHA/output/source/recovery check remains, with bounded byte progress. Save
+audit status separately from immutable benchmark evidence. No new profile needed
+for checksum-only work; numerical profiles retained.
+
+After the audit, proceed toward full s17 readiness/admission using the small
+validated default. Review actual retained code/oracle extents/checksums, loader
+payload limits, full-width backend metadata reserve, tile/fusion geometry and
+storage/deadline headroom before submission. Present native128 versus optional
+packed80 GiB work and unknown full runtime trade-off for a user decision. Further
+runtime work should target measured data movement/fused arithmetic, not assume
+that fewer calls alone improve latency. No full s17 budget is admitted here.

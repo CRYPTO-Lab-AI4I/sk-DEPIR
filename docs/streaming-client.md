@@ -644,3 +644,10 @@ The CLI uses the same `TaylorWords` field inside each recipe's `options.Prefix`
 and `options.Full`; omit it to keep the default. For eight-byte slots a64-MiB tile
 can hold at most2^23 words. [Full s16 comparison](../experiments/streaming-s16-batches/report.md)
 measures complete encoding with2^20 and2^24 explicitly; no general speedup is claimed.
+
+
+The complete s16 pair94755 subsequently reported larger batches15.3% slower,
+with identical planned/device allocations and data bytes; independent audit is
+pending. Unchanged phases also slowed, so causality is not isolated. Keep zero/
+default small batches; larger TaylorWords is experimental, not a recommended
+speedup. [Complete worker measurements](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending).

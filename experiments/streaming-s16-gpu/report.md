@@ -235,3 +235,14 @@ Next [larger bounded Taylor batches](../streaming-taylor-batches/report.md) targ
 the measured53.7% Taylor share and compare s17 native/packed fields before a full
 s17 resource proposal. This does not claim that a component gain is a complete
 encoding gain, nor admit a larger full run.
+
+
+## Reused audit context (STREAM-051)
+
+The CPU-only audit runner now accepts an experiment directory/source list, keeping
+its original defaults. Target benchmark ID/case name derive from that experiment's
+receipt; case paths are checked before use. The full s16 batch pair reuses this
+same audit rather than duplicating source/file/output verification. Existing limits,
+progress, source seals and separate verification records remain unchanged.
+[Context/path regression](test_verify.py), [pair wrapper](../streaming-s16-batches/verify.py).
+Historical94753 remains tied to its recorded source; no old evidence was rewritten.
