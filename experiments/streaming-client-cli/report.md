@@ -164,3 +164,15 @@ with start/completion events. No heartbeat is labelled progress. The
 progress totals. Large audits run as CPU-only scheduler jobs under the same
 long-job handoff rule; see [s16 verification runner](../streaming-s16-gpu/verify.py).
 No encoding behavior or existing checks changed.
+
+
+## Explicit per-transform Taylor tuning (STREAM-050)
+
+The shared recipe builder accepts explicit schedule `taylor_words` and optional
+`prefix_taylor_words`, mapping them to public `TaylorWords` in Full/Prefix. Absent
+values preserve existing recipes and default batch size. The verifier checks
+both selected values in saved plans, along with existing allocation/output/source
+invariants. [Usage/default/admission](../../docs/streaming-client.md#explicit-taylor-batch-tuning),
+[public API regression](../../encoding/liftrs-shared/streaming_api_test.go),
+[full s16 reuse/resource regression](../streaming-s16-batches/test_controller.py).
+This setting is backend independent; no alternate encoding algorithm is added.

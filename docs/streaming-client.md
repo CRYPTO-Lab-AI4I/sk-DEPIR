@@ -607,13 +607,40 @@ terminal evidence; no component-percentage multiplication or full s18 ETA yet.
 
 ### Bounded Taylor batch candidate
 
-The file executor's packed Taylor path can reuse the tile already admitted by
-its host/device plan, up to2^24 words, rather than restricting every call to2^20.
+The file executor's packed Taylor path can explicitly reuse more of the tile
+already admitted by its host/device plan, up to2^24 words. The default retains
+the validated min(tile,2^20) limit.
 CPU and optional CUDA share this schedule. Coalesced reads remain limited by their
 existing staging buffer; multi-rank transfers retain their2^20-word cap. This
 adds no planned buffers, changes no representation and introduces no new CLI mode.
-[Larger-batch validation](../experiments/streaming-taylor-batches/report.md) is
-pending; full encoding timings remain tied to the measured source revisions.
+[Larger-batch validation](../experiments/streaming-taylor-batches/report.md#verified-result-94754)
+passed correctness with mixed performance; full encoding timings remain tied to
+the measured source revisions.
 Do not infer a full encoding speedup until the candidate passes comparison and
 integration measurement. Existing resident paths and explicit disk-saving modes
 retain their role.
+
+
+### Explicit Taylor batch tuning
+
+`StreamingTileOptions.TaylorWords` controls the maximum target/source snapshot
+words for that transform, independently of s and CPU/CUDA backend. Zero (or an
+omitted JSON field) retains the validated smaller limit. A positive value must
+fit the admitted tile and remain at most2^24; coalesced reads must also fit their
+existing staging buffer. Planning rejects larger values before work. This changes
+only batch granularity, not arithmetic or serialization, and allocates no new
+planned buffers. Larger batches are experimental: fewer calls did not produce
+uniform CPU/wide-GPU gains in94754.
+
+For an already admitted64-MiB tile with four-byte slots, explicitly select the
+candidate for both transforms:
+
+```go
+options.Prefix.TaylorWords = 1 << 24
+options.Full.TaylorWords = 1 << 24
+```
+
+The CLI uses the same `TaylorWords` field inside each recipe's `options.Prefix`
+and `options.Full`; omit it to keep the default. For eight-byte slots a64-MiB tile
+can hold at most2^23 words. [Full s16 comparison](../experiments/streaming-s16-batches/report.md)
+measures complete encoding with2^20 and2^24 explicitly; no general speedup is claimed.

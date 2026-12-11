@@ -1,6 +1,6 @@
 # Larger bounded Taylor batches
 
-STREAM-049. **Submitted as 94754; device/performance validation pending.**
+STREAM-049. **94754 passed correctness; performance is mixed. Larger batches remain explicit tuning.**
 [Paired runner](run.py), [Slurm wrapper](run.sbatch), [offline regression](test_controller.py),
 [analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
 [common numerical verifier](../streaming-coefficient-profile/run.py),
@@ -114,3 +114,48 @@ small-test resource envelope unchanged. Host completion notifier registered
 outside Git; no monitoring/results or other-job inspection after submission.
 Result/log destinations remain pending worker completion; submission is not a
 performance result. Full s16 integration follow-up waits for this gate.
+
+
+## Verified result 94754
+
+[Analysis](runs/batches-01/analysis.json), [results](runs/batches-01/results.json),
+[baseline cases](runs/batches-01/baseline/cases.json),
+[candidate cases](runs/batches-01/candidate/cases.json), [Slurm log](slurm-94754.log).
+Source477a245b/baselineb6472ab3: all1235/1229 pristine source hashes, injected
+fixture and shared CUDA plugin seals,48 retained payloads (912 MiB),24 complete
+CPU/GPU forward/inverse outputs, transfer/serialized-byte/allocation/callback-work
+invariants passed. Window calls115→32 per transform (72.2% fewer), file read
+calls17382→16717 and writes16502→16419; data bytes unchanged. No guard fired.
+Controller187.432 seconds; sampled baseline/candidate group RSS527.797/500.664 MiB.
+
+| Case / backend | Mean complete transform, baseline → candidate | Taylor phase, baseline → candidate |
+|---|---|---|
+| s16 native CPU |3.013 →4.497 seconds (49.3% slower) |0.853 →0.783 seconds |
+| s16 native GPU hybrid |0.972 →0.897 seconds (7.7% faster) |0.699 →0.629 seconds |
+| s17 native CPU |3.568 →3.598 seconds (0.8% slower) |1.238 →1.121 seconds |
+| s17 native GPU hybrid |1.373 →2.137 seconds (55.6% slower) |0.949 →0.950 seconds |
+| s17 byte CPU |3.402 →3.364 seconds (1.1% faster) |1.053 →1.011 seconds |
+| s17 byte GPU hybrid |1.251 →1.303 seconds (4.1% slower) |0.853 →0.909 seconds |
+
+Each mean pools one forward and one inverse, not statistical replicates. The two
+largest complete regressions coincide with spikes in the unchanged transpose:
+s16 CPU forward0.092→3.241 seconds and s17 native GPU forward0.156→1.657 seconds.
+These spikes are measured and retained, not subtracted. Source of that variance
+is not isolated. Taylor itself improves for s16 CPU/GPU and s17 CPU, is flat for
+s17 native GPU and slower for s17 byte GPU. Fewer calls do not establish a general
+speedup; neither is there evidence to attribute all regression to batching.
+
+Decision: restore the validated default limit (min(tile,2^20)). Add optional,
+backend-independent `StreamingTileOptions.TaylorWords`; explicit larger values
+must fit the admitted tile and coalesced staging and never exceed2^24. Zero is
+omitted from metadata JSON and preserves existing defaults. Same shared scheduler,
+no extra buffers/representation/arithmetic change. Full s16 integration selects
+2^20 and2^24 explicitly in one allocation; do not silently enable large windows
+for all CPU/wide GPU clients based on this study.
+
+[Full s16 integration pair](../streaming-s16-batches/report.md) follows the recorded
+integration gate under unchanged full-s16 limits, reusing sealed input/oracle/profile.
+Two complete encodings compare whole CLI/phase/IO/resource/output/recovery costs.
+Replay94754 using its pinned477a245b source: it measured the provisional automatic
+batch candidate before the validated default was restored. Subsequent source
+requires explicit TaylorWords tuning; the historical result is not relabelled.

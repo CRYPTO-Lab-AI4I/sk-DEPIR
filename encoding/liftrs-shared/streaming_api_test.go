@@ -127,3 +127,30 @@ func TestStreamingPublicBackendAdmission(t *testing.T) {
 		}
 	}
 }
+
+func TestStreamingPublicTaylorWords(t *testing.T) {
+	h := streamingFixture(16)
+	h.Version = 2
+	scalingCodeLayout(&h)
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+		o.Prefix.TileBytes, o.Full.TileBytes = 64<<20, 64<<20
+		o.HostBufferLimit = 4 << 30
+		old, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		o.Prefix.TaylorWords, o.Full.TaylorWords = 1<<24, 1<<24
+		p, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.internal.Prefix.taylorCapacity() != 1<<24 || p.EncodingHostBytes != old.EncodingHostBytes || p.DeviceBytes != old.DeviceBytes || p.WorkspaceBytes != old.WorkspaceBytes {
+			t.Fatal("public tuning/allocation mismatch", backend)
+		}
+		o.Full.TaylorWords++
+		if _, err = PlanStreamingClient(h, o); err == nil {
+			t.Fatal("invalid public batch admitted")
+		}
+	}
+}

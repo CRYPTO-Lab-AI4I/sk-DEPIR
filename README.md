@@ -166,8 +166,11 @@ profiled HPC four-core measurement, not a laptop/SSD estimate.
 encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**, owned GPU memory
 **257.569 MiB**, working disk **20 GiB**, full tight output **8 GiB**. Full source/
 plugin/file/output/recovery checks passed. [Larger bounded Taylor batches](experiments/streaming-taylor-batches/report.md)
-are the next runtime candidate, reusing already allocated tiles on CPU and GPU;
-comparison94754 submitted; device/performance validation pending. CPU s14/old standard resource requests
+passed correctness in94754 but had mixed whole-transform timings (s16 GPU7.7% faster;
+large CPU/wide-GPU regressions coincided with unchanged-transpose spikes). The
+validated smaller batch remains default; [`TaylorWords` tuning](docs/streaming-client.md#explicit-taylor-batch-tuning)
+is explicit and backend independent. [Full s16 comparison prepared](experiments/streaming-s16-batches/report.md)
+will compare both batch sizes under existing approved limits; full integration pending. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Working storage is measured at 20 GiB for s16; optional combined byte layouts
 project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18

@@ -19,18 +19,27 @@ func TestStreamingTaylorBatchAdmission(t *testing.T) {
 		}
 	}
 	for _, mode := range []string{"packed", "coalesced"} {
-		p, err := newFileFFTPlan(fileFFTOptions{Elements: 1 << 32, Width: 4, TileBytes: 64 << 20, TransposeEdge: 4096, HostLimit: 512 << 20, TaylorReads: mode})
-		if err != nil {
-			t.Fatal(err)
+		o := fileFFTOptions{Elements: 1 << 32, Width: 4, TileBytes: 64 << 20, TransposeEdge: 4096, HostLimit: 512 << 20, TaylorReads: mode}
+		p, err := newFileFFTPlan(o)
+		if err != nil || p.taylorCapacity() != 1<<20 {
+			t.Fatal("validated default changed", mode, p, err)
 		}
-		want := uint64(maxLocalTaylorWords)
+		before := p.HostPayloadBytes
+		o.TaylorWords = maxLocalTaylorWords
+		p, err = newFileFFTPlan(o)
 		if mode == "coalesced" {
-			want = 1 << 20
+			if err == nil {
+				t.Fatal("coalesced staging exceeded")
+			}
+		} else if err != nil || p.taylorCapacity() != maxLocalTaylorWords || p.HostPayloadBytes != before {
+			t.Fatal("explicit batch changed allocation", p, err)
 		}
-		if p.taylorCapacity() != want || p.HostPayloadBytes != 256<<20+p.TaylorScratchBytes {
-			t.Fatal("workspace/staging admission changed", mode, p)
+		o.TaylorWords = maxLocalTaylorWords + 1
+		if _, err = newFileFFTPlan(o); err == nil {
+			t.Fatal("oversized batch admitted")
 		}
 	}
+
 }
 
 // Identical source/target work must survive different ticket boundaries. These

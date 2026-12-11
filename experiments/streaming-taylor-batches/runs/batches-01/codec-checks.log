@@ -1,0 +1,7 @@
+=== RUN   TestStreamingCallbackProfile
+--- PASS: TestStreamingCallbackProfile (0.01s)
+=== RUN   TestStreamingTaylorBatchAdmission
+--- PASS: TestStreamingTaylorBatchAdmission (0.01s)
+=== RUN   TestStreamingTaylorLargeBatch
+--- PASS: TestStreamingTaylorLargeBatch (0.12s)
+PASS

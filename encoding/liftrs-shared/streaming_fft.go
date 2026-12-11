@@ -19,6 +19,7 @@ type fileFFTOptions struct {
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
+	TaylorWords                                          uint64 `json:",omitempty"` // Zero preserves the validated one-million-word default.
 	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
 }
 type fileFFTPlan struct {
@@ -54,6 +55,9 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	scratch := uint64(0)
 	if o.TaylorReads == "coalesced" {
 		scratch = min(tile, 1<<20) * o.Width
+	}
+	if o.TaylorWords > min(tile, uint64(maxLocalTaylorWords)) || (o.TaylorReads == "coalesced" && o.TaylorWords > scratch/o.Width) {
+		return p, fmt.Errorf("Taylor batch exceeds admitted tile/staging")
 	}
 	tileBytes := tile * o.Width
 	if tileBytes > math.MaxUint64/4 || 4*tileBytes > o.HostLimit || scratch > o.HostLimit-4*tileBytes {
@@ -412,11 +416,15 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	return stats, err
 }
 
-// Packed snapshots reuse the already admitted tile instead of imposing the
-// distributed one-million-word limit. Coalesced reads also need staging: keep
+// Explicit larger packed snapshots reuse the already admitted tile. Zero keeps
+// the validated one-million-word limit. Coalesced reads also need staging: keep
 // their capacity within the separately planned scratch, without adding buffers.
 func (p fileFFTPlan) taylorCapacity() uint64 {
-	capacity := min(p.TileWords, uint64(maxLocalTaylorWords))
+	limit := p.Options.TaylorWords
+	if limit == 0 {
+		limit = 1 << 20
+	}
+	capacity := min(p.TileWords, limit)
 	if p.Options.TaylorReads == "coalesced" {
 		capacity = min(capacity, p.TaylorScratchBytes/p.Options.Width)
 	}

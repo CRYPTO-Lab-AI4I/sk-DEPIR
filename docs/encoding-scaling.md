@@ -6024,3 +6024,42 @@ fixture were checked before submission. Existing small validation envelope
 unchanged. Notifier registered outside Git; no monitoring/results or other-job
 inspection. Wait for completion notice, then keep/revert using measured whole
 transform time and exact output/work invariants; full s16 integration follows.
+
+
+### Taylor batch gate verified; explicit full s16 comparison (STREAM-050)
+
+[94754 passed correctness](../experiments/streaming-taylor-batches/report.md#verified-result-94754):
+1235/1229 source seals, injected shared fixture and plugin,48 payloads/912 MiB,
+all24 CPU/GPU transforms, allocation/serialized/transfer/callback-word invariants.
+Window calls115→32 (72.2% fewer), file calls lower, bytes unchanged. Controller
+187.432 seconds; sampled baseline/candidate RSS527.797/500.664 MiB. No guard fired.
+
+| Case | CPU complete-transform mean | GPU-hybrid complete-transform mean |
+|---|---|---|
+| s16 native |3.013→4.497 seconds (49.3% slower) |0.972→0.897 seconds (7.7% faster) |
+| s17 native |3.568→3.598 seconds (0.8% slower) |1.373→2.137 seconds (55.6% slower) |
+| s17 packed |3.402→3.364 seconds (1.1% faster) |1.251→1.303 seconds (4.1% slower) |
+
+Retain all timings: largest regressions coincide with unchanged transpose spikes,
+not an isolated cause. Means pool one forward/inverse, fixed-order profiled warm
+HPC NFS; no reliable general speedup. Taylor improves about10% for s16 GPU, is flat
+for s17 native GPU and slower for s17 packed GPU. Do not select packed/large batches
+for all backends or extrapolate these percentages into full s18 runtime.
+
+Restore the validated min(tile,2^20) default. Public/API/CLI per-transform
+`TaylorWords` explicitly tunes larger snapshots up to the admitted tile/2^24/
+coalesced staging; zero omitted from JSON preserves existing recipes. Same shared
+CPU/GPU implementation, unchanged planned allocation/data format. Public plan/
+invalid-bound and ordinary CLI/shared scheduler tests passed.
+
+Next [full s16 integration pair](../experiments/streaming-s16-batches/report.md)
+compares explicit2^20 versus2^24 using the same current binary/plugin and sealed,
+independently verified94747 input/oracle/profile. Original code borrowed; no input,
+preprocessing or reference generation. Existing one-H200/four-core/16-GiB-host/
+12-GiB-RSS/512-MiB-device/48-GiB-cache/4-GiB-scratch/4-hour-CLI/5-hour-controller/
+6-hour-scheduler limits unchanged. Peak new payload37.711 GiB includes first8-GiB
+output during second20-GiB work, shared8-GiB oracle and1.711-GiB input; extra1 GiB
+allowance still fits48 GiB. Expect2.5–3.5 hours for the pair, not a bound. Save both
+arms/profile/commit/recovery evidence and all phase/IO/memory clocks. This completes
+the recorded integration gate; no new component sweep or full s17 admission.
+The verified primary s16 row remains94747 until new complete evidence is reconciled.

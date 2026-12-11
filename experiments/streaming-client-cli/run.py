@@ -66,6 +66,8 @@ def verify(fixture,cases):
         assert 0<a['BackendOwnedHostBytes']<=p['Options']['BackendHostReserve']
         assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=p['Options']['HostBufferLimit']
         assert p['Options']['Prefix']['FuseLevels']==schedule.get('prefix_fuse_levels',schedule['fuse_levels']) and p['Options']['Full']['FuseLevels']==schedule['fuse_levels']
+        assert p['Options']['Prefix'].get('TaylorWords',0)==schedule.get('prefix_taylor_words',schedule.get('taylor_words',0))
+        assert p['Options']['Full'].get('TaylorWords',0)==schedule.get('taylor_words',0)
         disk_mode=schedule.get('disk_mode','')
         assert p['Options'].get('DiskMode','')==disk_mode
         packing=schedule.get('record_packing','')
@@ -212,6 +214,10 @@ def workload(run,source,cache,out,record,env,go):
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
         options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        if schedule.get('prefix_taylor_words',schedule.get('taylor_words',0)):
+            options['Prefix']['TaylorWords']=schedule.get('prefix_taylor_words',schedule.get('taylor_words',0))
+        if schedule.get('taylor_words'):
+            options['Full']['TaylorWords']=schedule['taylor_words']
         if backend=='cuda':options['CUDAPath']=str(case_cuda_library(cache,schedule))
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
