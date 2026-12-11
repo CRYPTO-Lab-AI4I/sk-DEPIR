@@ -14,6 +14,8 @@ BASE['main'].__globals__['HERE'] = HERE
 BASELINE = 'a0c0e213fd3c43d21f02a1ceb37f5ff42100ca97'
 VERIFY = PREVIOUS['verify']
 PER_VERSION_LIBRARY = False
+PROFILE_TEST = "TestStreamingCoefficientProfile"
+SHARED_FIXTURE = None
 CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|CallbackProfile)$'
 ORDINARY_CHECKS = '^TestStreaming(FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity)$'
 SCOPE = 'Paired fixed-order profiled warm HPC NFS old/current field codec. Same CPU/hybrid 2^22-point subdomains, callbacks, serialized format, I/O and transfers. No full-size encoding, physical peak, statistical/unprofiled/SSD/laptop speedup. Production change only five-byte temporary-field encode/decode.'
@@ -42,8 +44,18 @@ def workload(run, source, cache, out, record, env, go):
     snapshot = runpy.run_path(str(ROOT / 'experiments/gpu-staged-transport/run.py'))['snapshot']
     record['baseline_revision'] = BASELINE
     record['baseline_source_sha256'] = snapshot(BASELINE, old_source)
+    if SHARED_FIXTURE:
+        # A new benchmark must be byte-identical in both numerical revisions.
+        fixture = source / SHARED_FIXTURE
+        assert not (old_source / SHARED_FIXTURE).exists()
+        shutil.copyfile(fixture, old_source / SHARED_FIXTURE)
+        record['baseline_fixture'] = dict(path=SHARED_FIXTURE,
+            sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(), source_revision=record['revision'])
+
     library = cache / 'libliftrs-cuda.so'
     if not PER_VERSION_LIBRARY:run('cuda-build', ['nvcc', '-std=c++17', '-O3', '-lineinfo', '-arch=sm_90', '-shared', '-Xcompiler=-fPIC,-pthread', 'encoding/liftrs-cuda/matrix.cu', 'encoding/liftrs-cuda/preparation.cu', '-o', library], source, 180)
+    if not PER_VERSION_LIBRARY:
+        record['shared_library']=dict(path=str(library),bytes=library.stat().st_size,sha256=hashlib.sha256(library.read_bytes()).hexdigest(),source_revision=record['revision'])
     run('filesystem', ['df', '-T', cache], source, 15)
     env.update(PIR_GPU_PREPARATION_LIBRARY=str(library), LIFTRS_CPU_PROGRESS='1', LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     versions = {}
@@ -61,7 +73,7 @@ def workload(run, source, cache, out, record, env, go):
         data, destination = cache / name, out / name
         data.mkdir(); destination.mkdir()
         env.update(PIR_STREAM_FFT_OUT=str(destination), PIR_STREAM_FFT_CACHE=str(data))
-        run(name, [binary, '-test.run=^TestStreamingCoefficientProfile$', '-test.v', '-test.timeout=600s', '-test.cpuprofile=' + str(destination / 'cpu.pprof')], tree, 615)
+        run(name, [binary, '-test.run=^'+PROFILE_TEST+'$', '-test.v', '-test.timeout=600s', '-test.cpuprofile=' + str(destination / 'cpu.pprof')], tree, 615)
         versions[name] = VERIFY(json.loads((destination / 'cases.json').read_text()))
         run(name + '-profile', [go, 'tool', 'pprof', '-top', '-nodecount=30', binary, destination / 'cpu.pprof'], tree, 60)
     record['cases'] = compare(versions)

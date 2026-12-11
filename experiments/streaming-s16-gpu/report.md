@@ -1,6 +1,6 @@
 # Complete s16 GPU streaming integration
 
-STREAM-046/047. **94747 completed; worker passed. Independent full-file audit94753 pending.**
+STREAM-046/047. **94747 passed; independent full-file audit94753 passed.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [capacity preflight](preflight.py), [saved plan](preflight.json),
 [controller/provenance regression](test_controller.py), [analyzer](analyze.py),
@@ -203,3 +203,35 @@ passed. The receipt pins five audit-source files. The numerical worker94747
 is not relaunched. The notifier is registered outside Git in the host environment;
 no audit scheduler/log/results or other-job inspection after submission. Wait for
 the audit completion notice before claiming full independent validation.
+
+
+## Verified result 94747; audit 94753
+
+[Independent analysis](runs/gpu-01/analysis.json), [audit result](verification/results.json),
+[audit receipt](verification-submission.json), [audit log](slurm-verification-94753.log).
+The earlier worker measurements are now independently verified:1226 producing
+source hashes, compiled plugin seal, retained preprocessing/oracle provenance,
+all11 saved payload/source file extents and full SHA256 digests, complete canonical
+output, source/commit binding and ordinary-build recovery passed. Readback covered
+48461713048 bytes (45.133 GiB). Audit wall time125.733 seconds, peak Python RSS
+44.660 MiB, zero GPUs. Handler verified the audit receipt/source/analysis and small
+saved-evidence seals without repeating the large reread.
+
+Encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**, owned GPU buffers
+**257.569 MiB**, work plus growing output **20 GiB**, tight encoded output **8 GiB**.
+Complete numerical controller wall **1 h 25 min 12 s**; separate post-run audit is
+not added to encoding latency. The primary table and README now show passed.
+One profiled warm HPC NFS run with shared native reference arithmetic; no laptop/
+SSD/consumer-GPU, statistical or physical-peak claim.
+
+Using the measured s16 time, a simple4x-domain/deeper-transform model with a rough
+2x allowance for wider slots at s17+ gives GPU reference values about11 hours for
+s17 and48 hours for s18. Coarse ranges remain9–26 hours and1.5–5 days; these are
+estimates, not bounds or new support. CPU projections remain based on s15; CPU s16
+streaming is unrun. Optional packed fields project80/384 GiB work rather than
+native128/512 GiB at s17/18, with complete runtime costs unmeasured.
+
+Next [larger bounded Taylor batches](../streaming-taylor-batches/report.md) target
+the measured53.7% Taylor share and compare s17 native/packed fields before a full
+s17 resource proposal. This does not claim that a component gain is a complete
+encoding gain, nor admit a larger full run.

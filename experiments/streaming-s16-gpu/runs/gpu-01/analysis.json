@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "job_id": "94747",
+  "revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+  "source_files_verified": 1226,
+  "retained_payload_bytes": 19017219551,
+  "controller_seconds": 5111.57540602982,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "disk-cuda",
+      "CLI_seconds": 4782.522980292,
+      "API_seconds": 4782.504553384,
+      "encoding_seconds": 4751.869256415,
+      "setup_seconds": 0.809024311,
+      "recovery_CLI_seconds": 60.94655449,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1446604800
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "8a127932e7ae58d8a541c9feb4c0bbec42a864bca46c642de9bb798a901c859d",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disk-cuda-dry.json": "8bea0e3a01e34075af44395f31c2e321eaf9f28dded3112847f1e088c66b43b3",
+    "disk-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "disk-cuda-fresh.json": "1cb790d849d550e7872b048cd2227ed57abb6eaf634fd923c327fb0fcf18ce2e",
+    "disk-cuda-fresh.log": "4eaa5f89fbce907d896e91ca458a58205d1b7e65a90b7ecf96e20cda4677c2a9",
+    "disk-cuda-fresh.pprof": "78a9236c273bd2b054b2fce6f12fa295fdce71434efb53817d9de3bd63548b7b",
+    "disk-cuda-recipe.json": "ae7dff2251e0b627cb6738f36cfebb899dbfb708ecf3c0f47f216965e0897a2c",
+    "disk-cuda-reuse.json": "ec1475dd0f3e32d691060f1c42664d9457d2fcb0dfc2072f49a11830ff123be0",
+    "disk-cuda-reuse.log": "58c383d671516522529bbf58bced810da996311a192e24d28afa33a114d3c883",
+    "disk-cuda-reuse.pprof": "a756372021d07eba5411657b29dbd23f187096d33484b266fa9d3f95c281584c",
+    "filesystem.log": "51dafaf14769ad67b39b9d3cb69521e4a1e14116026ee4bd2773bd7bf7ad6e1e",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-checks.log": "4459a7138a73fc5973aec15719b3c8ed71f35feb598ca2720f6c8bd7309eafc4",
+    "fixture-checks.pprof": "bb01ba73fe853469a0a4afd33f1760843a5e43c283f568db426788fa7893a80e",
+    "fixture-spec.json": "d4f771b53a3e13b27b61b7167ee87590eef76b9e115016c6d5c2f48c83511a54",
+    "fixture.json": "7e492142f7f016d7d1ff5150a2ef8e8ec66dfdafdaab96cf794013b6eae7d95d",
+    "fixture.log": "571c13266238979f7c03a5bfd678bbca1561b9cde79863c6eca052580f7a6569",
+    "fixture.pprof": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "afe31884509a23aca5ca709270181a8d9336ceb4d9fd1965275c90c6e7b928b0",
+    "progress.jsonl": "cac44efa3e7d006093ef4f3ee1cee58246dba167b0c3476bb167b7dd8595f570",
+    "results.json": "8ac88cc5a38b1c9234ef1235a4fe8e6dc9edd410b0f45c242116ca5130b05dee"
+  },
+  "scope": "Complete profiled s16 GPU streaming encoding and ordinary-build recovery, existing HPC code borrowed and separately sealed historical native output copied as benchmark oracle. Seed71 input generated in bounded buffers, no preprocessing/reference encoding. Warm HPC NFS, shared native arithmetic oracle; no CPU full s16 streaming/laptop/SSD/physical-peak result.",
+  "reference_source": null,
+  "oracle_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/cached-s16-encoding/runs/encoding-01/results.json",
+    "results_sha256": "5f7e0162b0e4dad82dbb3869b3fc3e1f58eb20bc36ef4fff2247deef70b4e9a7",
+    "revision": "ae27de56679ae031154cc3f290a04c753ecaed19",
+    "job_id": "73131",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/cached-s16-encoding/encoding-01/encoding/word-packed.bin": {
+        "bytes": 8589934592,
+        "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+      }
+    }
+  }
+}

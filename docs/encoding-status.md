@@ -52,7 +52,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Worker completed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 worker passed; independent audit94753 pending](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit) |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 passed full independent audit94753](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753) |
 |17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
@@ -87,10 +87,10 @@ laptop/SSD conclusion. The primary table above uses this verified result.
 53 min 58 s encoding, sampled host RSS 1480.527 MiB and 5 GiB work. The separate
 GPU run encoded in 15 min 34 s (observed 3.47-fold time ratio; single profiled HPC
 NFS jobs, not an isolated hardware speedup). Full s16 GPU
-run94747 has worker status passed, with independent file audit pending; full s18 remains unrun and its runtime
+run94747 passed independent audit94753; full s18 remains unrun and its runtime
 remains an estimate.
 
-**Independently verified local-file CPU and optional CUDA streaming passed through s15; s16 CUDA worker passed with its independent audit pending. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
+**Independently verified local-file CPU streaming passed through s15; optional CUDA streaming passed through s16. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -123,7 +123,11 @@ runtime range and an acceptable-latency decision, not just bounded RAM.
 [Optimization and scaling gate](encoding-scaling.md#optimization-decision-record-and-scaling-gate-scaling-207).
 
 
-| s | New streaming mode | Modeled local storage reserve | Cold download + packed upload | Runtime status |
+The following table preserves the **original unoptimized layout model**. It is
+not the current reuse/byte-record capacity or latency reference; use the current
+measurements above and [optimized disk models](#disk-reduction-without-recomputation).
+
+| s | Original streaming layout | Historical local storage reserve | Cold download + packed upload | Original-layout runtime status |
 |---|---|---|---|---|
 | 16 | Not run |112 GiB including20% margin;256 GB SSD class |27.42 GiB |Unknown; old16-worker disk encoding took10.2 h and retained full output in RAM |
 | 17 | Not run |528 GiB including20% margin;1 TB SSD class |176.44 GiB |Unknown; naive old-schedule reference scaling ~3.6 days, not a laptop ETA |
@@ -131,7 +135,7 @@ runtime range and an acceptable-latency decision, not just bounded RAM.
 | 19 | Exploratory, not run |Not modeled for this mode |Unknown |Unknown |
 | 20 | Exploratory, not run |Not modeled for this mode |Unknown |Unknown |
 
-Reserve includes two reused transform/ordering files, a full artifact cache,
+This historical reserve includes two reused transform/ordering files, a full artifact cache,
 packed output staging, packed input and20% spare space. Larger duplicate files
 or recovery generations are extra. At s18, work files are1024 GiB; encoding
 artifact572.723 GiB; packed output144 GiB. The old disk-mode rows below describe
@@ -141,18 +145,17 @@ bounded-memory client. All existing resident CPU/GPU defaults remain available.
 For s16–18 the16 GiB host /4–8 worker /up-to8 GiB process RSS profile is an
 engineering target, not a measured minimum or validated full-size bound. Optional
 CUDA-owned buffers target at most512 MiB; physical VRAM needs additional context/
-driver space, and consumer-GPU performance is not measured. Current storage
+driver space, and consumer-GPU performance is not measured. The historical storage
 projections above retain the entire public code cache and final packed output.
 
 A future verified remote-source/remote-sink path could omit that full cache and
-output staging. Keeping the same two local workfiles, packed input and20% margin
+output staging. In the original unoptimized model, keeping two local workfiles, packed input and20% margin
 would then require roughly79 GiB /316 GiB /1.24 TiB for s16/17/18. This is only
 storage arithmetic: remote adapters/chunk authentication/traffic/retry/runtime
-are unimplemented or unmeasured, not a selected cost-free trade-off. The current
-s18 design still needs1 TiB of local working files even in that scenario. A small
-SSD laptop cannot meet that disk requirement; sufficient local/external SSD space
-is required. A16–32 GiB small server is a plausible capacity target, not demonstrated
-end-to-end s18 feasibility. Optimized CPU/GPU s16–18 runtimes remain unknown.
+are unimplemented or unmeasured, not a selected cost-free trade-off. The original model needed1 TiB of s18 work files; the optimized optional
+byte-field/record layout now projects384 GiB instead. Both need substantial local/
+external storage and do not establish end-to-end remote-client feasibility. CPU
+s16 and both streaming backends at s17–18 remain unrun; GPU s16 is verified above.
 
 ### Disk reduction without recomputation
 
@@ -218,7 +221,7 @@ owned GPU memory 256.819 MiB. Its primary table row is updated above. Next measu
 [bounded coefficient callback/file costs](../experiments/streaming-coefficient-profile/report.md).
 Joint byte capacity
 20/80/384 GiB at s16/17/18 remains modeled; dense 18/78/336 GiB remains a design.
-Full s16–18 streaming remains unrun.
+GPU s16 streaming is now verified above; CPU s16 and full s17–18 streaming remain unrun.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine
@@ -2716,3 +2719,34 @@ reconciliation; no s17 allocation is admitted by this worker result.
 CPU-only saved-file audit **94753 submitted**; [receipt/resource details](../experiments/streaming-s16-gpu/report.md).
 No GPU allocation, numerical rerun or large new cache. Independent verification
 remains pending until its completion notice; no monitoring.
+
+
+### s16 independently verified; Taylor batch comparison next (STREAM-049)
+
+[Audit94753 passed](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753).
+All1226 numerical source hashes, plugin/source/payload checks, full tight output,
+source binding and ordinary recovery are verified. Audit reread45.133 GiB in
+125.733 seconds with zero GPUs; the handler checked receipt/source/analysis and
+small-evidence seals without repeating the large I/O. The main table and README
+now record the fully verified s16 result, not audit-pending status.
+
+| s | CPU streaming encoding | GPU-assisted streaming encoding | Working disk, native / optional packed fields | Tight output |
+|---|---|---|---|---|
+|16 |Not run; projected3–8 hours |Measured1 h 19 min 12 s |Measured20 GiB / modeled20 GiB |8 GiB |
+|17 |Not run; projected1–3 days |Not run; model reference~11 hours, coarse range9–26 hours |Projected128 /80 GiB |34 GiB |
+|18 |Not run; projected4–12 days |Not run; model reference~48 hours, coarse range1.5–5 days |Projected512 /384 GiB |144 GiB |
+
+HPC4 CPU workers/one H200 for GPU, profiled warm filesystem. Model reference uses
+measured s16 GPU time times4^(s−16), depth factor s/16 and an uncertain2x wider-slot
+allowance at s17+. CPU remains anchored to measured s15. Setup/network costs are
+additional; ranges are not bounds, full support, laptop/SSD or consumer-GPU ETAs.
+Work excludes retained preprocessing/input/benchmark oracle. Optional packed-field
+complete latency remains unknown. Host16-GiB/device512-MiB-cap profiles above are
+target budgets, not validated full-size memory minima through s18.
+
+Next [bounded Taylor batch comparison](../experiments/streaming-taylor-batches/report.md)
+uses more of the existing tile on the shared CPU/GPU path; multi-rank and
+coalesced-staging limits remain. Planned allocation/I/O/transfer work is unchanged,
+performance pending. Compare s16/s17 native/packed fields inside the existing
+small budget; no full s17 allocation admitted. Earlier pending audit/submission
+notes describe historical state and are superseded by this verified result.

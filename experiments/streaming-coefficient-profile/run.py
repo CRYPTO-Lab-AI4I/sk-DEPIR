@@ -13,14 +13,14 @@ BASE['main'].__globals__['HERE'] = HERE
 BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
 
 
-def verify(rows):
-    expected = [('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)]
+def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20):
+    expected = list(expected)
     assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
     for r in rows:
-        width = 4 if r['s'] == 15 else 8
-        assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, 1 << 20)
+        width = 4 if r['s'] <= 16 else 8
+        assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, tile_words)
         assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
-        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * (1 << 20) * width
+        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width
         samples = r['samples']
         assert len(samples) == 4 and {(a['backend'], a['inverse']) for a in samples} == {(b, i) for b in ('cpu', 'cuda-hybrid') for i in (False, True)}
         for a in samples:

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 13:01 | STREAM-049 | Started | [Verify s16 audit and compare larger bounded Taylor batches](2026-12-11-1301-codex-stream-049-started.md) |
 | 2026-12-11 12:59 | STREAM-048 | Handoff | [s16 worker passed; CPU-only checksum audit94753 submitted](2026-12-11-1259-codex-stream-048-handoff.md) |
 | 2026-12-11 12:51 | STREAM-048 | Started | [Verify terminal s16 run with a handed-off CPU checksum audit](2026-12-11-1251-codex-stream-048-started.md) |
 | 2026-12-11 11:27 | STREAM-047 | Handoff | [Approved full GPU s16 streaming job94747 submitted](2026-12-11-1127-codex-stream-047-handoff.md) |

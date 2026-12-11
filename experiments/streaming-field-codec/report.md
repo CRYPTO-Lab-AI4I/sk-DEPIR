@@ -134,3 +134,17 @@ bytes, then fileWordStore decodes those bytes again into integers. Next
 [direct field-word transfers](../streaming-field-words/report.md) reuse existing
 staging while preserving all error/offset/write/counter invariants, paired against
 this verified codec revision. CPU s15/full streaming s16–18 remain unrun.
+
+
+## Shared benchmark fixture for Taylor batches (STREAM-049)
+
+The [Taylor batch study](../streaming-taylor-batches/report.md) reuses the paired
+runner with an explicit benchmark-test name and one committed test fixture copied
+unchanged into the pristine baseline. Its SHA/source revision is recorded; no
+baseline numerical file is replaced. Defaults for older codec/word studies are
+unchanged. The numerical verifier accepts explicit case shapes/tile size while
+retaining its old defaults and all invariant checks. Shared-library mode now
+seals plugin path/size/hash/source revision. The analyzer verifies optional fixture
+and plugin provenance and accepts the expected focused-check name for the study.
+[Controller regression](../streaming-taylor-batches/test_controller.py) checks
+resource/fixture selection and rejects output/traffic/callback regressions.

@@ -5980,3 +5980,38 @@ Independent saved-evidence audit **94753 submitted**, pinned audit source
 The numerical94747 job is not rerun. Completion notifier registered outside Git;
 no post-submission audit state/log/result or other-job inspection. Wait for the
 completion notice before reconciling full validation and choosing the next run.
+
+
+### s16 independently verified; Taylor batch comparison next (STREAM-049)
+
+[Audit94753 passed](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753),
+including1226 producing source hashes, compiled plugin,11 payload/source file
+extents/full digests, canonical output/source binding/ordinary recovery. It reread
+45.133 GiB in125.733 seconds with zero GPUs. Handler verified audit source/receipt/
+analysis/small-evidence seals. Main table and README now record94747 as verified.
+GPU model references reanchored to measured s16: s17~11 hours, s18~48 hours,
+coarse ranges9–26 hours/1.5–5 days, not bounds. CPU projections remain based on s15.
+
+[Next bounded Taylor batch experiment](../experiments/streaming-taylor-batches/report.md)
+targets the measured53.7% phase share. File snapshots were capped at2^20 values
+even with larger admitted tiles. Candidate packed-read scheduling reuses up to
+2^24 already allocated values locally, limited to actual tile capacity. Coalesced
+reads remain capped by their existing staging; multi-rank admission remains2^20.
+No new buffers/format/arithmetic/backend split. Unknown whole-runtime/RSS behavior
+is measured, not declared cost-free. Existing validated source remains baseline.
+
+Compare baseline/candidate with a byte-identical injected benchmark-only fixture:
+s16/native, s17/native and s17/five-byte temporary fields,2^22-point subdomains,
+2^22-word tiles, eight fused levels, whole forward/inverse CPU/GPU transforms,
+oracles, exact bytes/callback totals/ownership and nonincreasing call counts.
+Shared CUDA plugin sealed; baseline pristine source and explicit injected fixture
+sealed independently. Pure-Go admission/large-window/dataflow/coalesced/distributed
+regressions passed, as did Python controller/resource/corruption checks.
+
+Use existing one-H200/four-core/16-GiB-host/12-GiB-RSS/512-MiB-owned-device/
+2-GiB-cache/4-GiB-scratch/20-minute-controller/30-minute-scheduler validation subset.
+Retain912 MiB numerical files plus binaries/profiles, no expensive preprocessing
+or complete database. After the measured gate keep/revert and move to complete
+s16 integration under its reviewed limits; do not extend a component-only chain.
+Full s17 admission still needs explicit native128 versus packed80 GiB storage/time
+trade-off and source/output provenance plan. Full s17–18 streaming unrun.

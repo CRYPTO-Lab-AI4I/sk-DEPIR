@@ -603,3 +603,17 @@ limits stay reviewed one H200/4cores/16GiB requested RAM/12GiB RSS/2GiB library/
 capacity-only older-header reference and offline routing/budget checks passed.
 Full integration performance/correctness pending. Update primary table after
 terminal evidence; no component-percentage multiplication or full s18 ETA yet.
+
+
+### Bounded Taylor batch candidate
+
+The file executor's packed Taylor path can reuse the tile already admitted by
+its host/device plan, up to2^24 words, rather than restricting every call to2^20.
+CPU and optional CUDA share this schedule. Coalesced reads remain limited by their
+existing staging buffer; multi-rank transfers retain their2^20-word cap. This
+adds no planned buffers, changes no representation and introduces no new CLI mode.
+[Larger-batch validation](../experiments/streaming-taylor-batches/report.md) is
+pending; full encoding timings remain tied to the measured source revisions.
+Do not infer a full encoding speedup until the candidate passes comparison and
+integration measurement. Existing resident paths and explicit disk-saving modes
+retain their role.

@@ -162,15 +162,18 @@ bounded RSS increase did not recur. [Complete CPU-only s15 measurement94713 pass
 encoding **53 min 58 s**, sampled host RSS **1480.527 MiB**, zero GPU memory and
 **5 GiB work**, with the same complete output and ordinary recovery. This is a
 profiled HPC four-core measurement, not a laptop/SSD estimate.
-[GPU s16 streaming94747 completed with worker status passed](experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit):
+[Complete GPU s16 streaming94747 passed independent audit94753](experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753):
 encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**, owned GPU memory
-**257.569 MiB**, working disk **20 GiB**, full tight output **8 GiB**. Independent
-full-file audit94753 is submitted as a CPU-only job; these are saved worker measurements. CPU s14/old standard resource requests
+**257.569 MiB**, working disk **20 GiB**, full tight output **8 GiB**. Full source/
+plugin/file/output/recovery checks passed. [Larger bounded Taylor batches](experiments/streaming-taylor-batches/report.md)
+are the next runtime candidate, reusing already allocated tiles on CPU and GPU;
+device/performance validation pending. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
-Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
-18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.
+Working storage is measured at 20 GiB for s16; optional combined byte layouts
+project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18
+streaming runtime and physical peak allocation remain unmeasured.
 The older standard-layout s14 resource request remains deferred.
-High-window call/transfer reduction remains required before full-size encoding. No complete
+Further Taylor call reduction is the runtime priority toward s17–18. No complete
 low-memory s18 encoder or updated full runtime estimate is established.
 
 ## Implementation and validation history

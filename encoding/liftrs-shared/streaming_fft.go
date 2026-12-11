@@ -316,7 +316,7 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 		if p.TaylorScratchBytes != 0 {
 			staging = make([]Word, p.TaylorScratchBytes/width)
 		}
-		base := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1}
+		base := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: p.taylorCapacity(), Rank: 0, Ranks: 1}
 		return rankTaylorConversion(base, inverse, func(level int) ([]uint64, error) { return degrees[level], nil }, func(pass rankTaylorPlan, progress func(string, uint64, uint64)) error {
 			fused := p.Options.FuseLevels
 			if pass.Level < fused {
@@ -412,6 +412,17 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	return stats, err
 }
 
+// Packed snapshots reuse the already admitted tile instead of imposing the
+// distributed one-million-word limit. Coalesced reads also need staging: keep
+// their capacity within the separately planned scratch, without adding buffers.
+func (p fileFFTPlan) taylorCapacity() uint64 {
+	capacity := min(p.TileWords, uint64(maxLocalTaylorWords))
+	if p.Options.TaylorReads == "coalesced" {
+		capacity = min(capacity, p.TaylorScratchBytes/p.Options.Width)
+	}
+	return capacity
+}
+
 // Metadata is small and rechecked for whole-file and region callers before
 // either can mutate private scratch. It never loads a domain payload.
 func fileFFTDegrees[Word transposeWord](p fileFFTPlan, backend fileFFTBackend[Word]) ([][]uint64, error) {
@@ -422,7 +433,7 @@ func fileFFTDegrees[Word transposeWord](p fileFFTPlan, backend fileFFTBackend[Wo
 		if e != nil {
 			return nil, e
 		}
-		probe := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: min(p.TileWords, 1<<20), Rank: 0, Ranks: 1, Level: level, Degrees: terms}
+		probe := rankTaylorPlan{Operation: 1, Domain: p.Options.Elements, Columns: p.Columns, Capacity: p.taylorCapacity(), Rank: 0, Ranks: 1, Level: level, Degrees: terms}
 		if _, _, _, _, e = probe.validate(); e != nil {
 			return nil, e
 		}

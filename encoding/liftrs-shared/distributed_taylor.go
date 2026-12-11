@@ -25,8 +25,17 @@ type taylorLink[Word transposeWord] interface {
 }
 type rankTaylorApply[Word transposeWord] func(snapshot []Word, level int, quotient bool, block, first, count uint64) error
 
+// Distributed transfers retain their existing one-million-word admission. A
+// single client may reuse a larger explicitly admitted file tile; this limit
+// permits at most 64/128 MiB of existing 32/64-bit workspace, never allocates it.
+const maxLocalTaylorWords = 1 << 24
+
 func (p rankTaylorPlan) validate() (half, minimum, maximum, span uint64, err error) {
-	if p.Operation == 0 || p.Domain < 4 || p.Domain&(p.Domain-1) != 0 || p.Columns < 2 || p.Columns&(p.Columns-1) != 0 || p.Columns >= p.Domain || p.Domain%p.Columns != 0 || p.Level < 0 || p.Level >= 63 || p.Ranks < 1 || p.Ranks > 64 || p.Rank < 0 || p.Rank >= p.Ranks || len(p.Degrees) > 21 || p.Capacity == 0 || p.Capacity > 1<<20 {
+	capacityLimit := uint64(1 << 20)
+	if p.Ranks == 1 {
+		capacityLimit = maxLocalTaylorWords
+	}
+	if p.Operation == 0 || p.Domain < 4 || p.Domain&(p.Domain-1) != 0 || p.Columns < 2 || p.Columns&(p.Columns-1) != 0 || p.Columns >= p.Domain || p.Domain%p.Columns != 0 || p.Level < 0 || p.Level >= 63 || p.Ranks < 1 || p.Ranks > 64 || p.Rank < 0 || p.Rank >= p.Ranks || len(p.Degrees) > 21 || p.Capacity == 0 || p.Capacity > capacityLimit {
 		err = fmt.Errorf("Taylor plan admission")
 		return
 	}
