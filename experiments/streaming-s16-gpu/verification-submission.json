@@ -1,0 +1,28 @@
+{
+  "job_id": "94753",
+  "benchmark_job_id": "94747",
+  "name": "verification",
+  "recorded_utc": "2026-12-11T12:58:51.512645+00:00",
+  "revision": "b6472ab3ca18f3aa99f0727b45d63c26ecf95cab",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s16-gpu/slurm-verification-%j.log",
+    "experiments/streaming-s16-gpu/verify.sbatch",
+    "--revision",
+    "b6472ab3ca18f3aa99f0727b45d63c26ecf95cab"
+  ],
+  "results": "experiments/streaming-s16-gpu/verification",
+  "log": "experiments/streaming-s16-gpu/slurm-verification-94753.log",
+  "audit_source_sha256": {
+    "experiments/streaming-s16-gpu/verify.py": "cf97860adc540eb43c2005e6eaab5e0be0eff94f77e3e33196250ce5c5b15cf9",
+    "experiments/streaming-s16-gpu/verify.sbatch": "cf790b1ba6872a4770cc44b5a96863b902a1aa72783ad6236795da7daa9a8d50",
+    "experiments/streaming-s16-gpu/analyze.py": "1630bb1c0fa322c18872eaf7297b4d3e71fe10c8e032b9b49b56d6a8e02ac8f4",
+    "experiments/streaming-client-cli/analyze.py": "181d2156ea3172224c228c9dd0e389b3513bf46f166c2150f513175fbbdd8292",
+    "experiments/streaming-s16-gpu/run.py": "c22e45b9dcad3763352e53bab5bd86d665ed9f4afbb344a5af8dba8384b3747d"
+  },
+  "resources": "HPC one node / 4 CPU cores / 16 GiB requested RAM / zero GPUs / 4 GiB address-space guard / 480-second worker timeout plus 15-second kill grace / 600-second scheduler cutoff; only small audit metadata/logs and temporary producing-source snapshot, no numerical data copy",
+  "admission": "Necessary saved-evidence verification requested by terminal notice; within existing approved CPU resource/deadline limits. Submitted instead of an expected >30-second interactive full-file audit per AGENTS rule8. No additional GPU or large cache budget.",
+  "scope": "Independent producing-source/plugin/retained source/payload/output/recovery checks for terminal encoding94747; over40GiB streaming checksum reread, no numerical or reference encoding rerun.",
+  "scheduler_stderr": ""
+}

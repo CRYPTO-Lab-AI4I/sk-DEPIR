@@ -1,6 +1,6 @@
 # Complete s16 GPU streaming integration
 
-STREAM-046/047. **94747 completed; worker passed. Independent full-file audit pending.**
+STREAM-046/047. **94747 completed; worker passed. Independent full-file audit94753 pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [capacity preflight](preflight.py), [saved plan](preflight.json),
 [controller/provenance regression](test_controller.py), [analyzer](analyze.py),
@@ -190,3 +190,16 @@ projections. Then decide the representative s17-width integration/optimization
 step before admitting full s17 storage (128 GiB native or80 GiB packed-field work).
 The dominant Taylor phase remains the first runtime optimization target; smaller
 field packing must keep its memory/time costs explicit. No s17 job admitted here.
+
+
+Independent checksum audit **94753 submitted**, pinned audit source
+`b6472ab3ca18f3aa99f0727b45d63c26ecf95cab`.
+[Audit receipt](verification-submission.json), results destination
+`verification/results.json`, log `slurm-verification-94753.log`.
+Zero GPUs/four cores/16 GiB requested RAM/4 GiB address-space cap,8-minute worker
+plus15-second termination grace/10-minute scheduler cutoff. Prepared source/
+wrapper/analyzer/config checks, small-file regression, budget/syntax/doc checks
+passed. The receipt pins five audit-source files. The numerical worker94747
+is not relaunched. The notifier is registered outside Git in the host environment;
+no audit scheduler/log/results or other-job inspection after submission. Wait for
+the audit completion notice before claiming full independent validation.

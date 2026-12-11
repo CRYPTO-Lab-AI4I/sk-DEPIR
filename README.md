@@ -165,7 +165,7 @@ profiled HPC four-core measurement, not a laptop/SSD estimate.
 [GPU s16 streaming94747 completed with worker status passed](experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit):
 encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**, owned GPU memory
 **257.569 MiB**, working disk **20 GiB**, full tight output **8 GiB**. Independent
-full-file audit is pending as a CPU-only job; these are saved worker measurements. CPU s14/old standard resource requests
+full-file audit94753 is submitted as a CPU-only job; these are saved worker measurements. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

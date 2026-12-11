@@ -5973,3 +5973,10 @@ Then reconcile larger projections and use the dominant Taylor phase (53.7% of
 encoding) to choose the next optimization/integration step. s17 widens field slots;
 keep native128-GiB versus packed80-GiB work and runtime trade-offs explicit before
 requesting a full s17 budget. No new s17 run admitted by these projections.
+
+
+Independent saved-evidence audit **94753 submitted**, pinned audit source
+`b6472ab3`, using [the reviewed zero-GPU audit runner/receipt](../experiments/streaming-s16-gpu/report.md).
+The numerical94747 job is not rerun. Completion notifier registered outside Git;
+no post-submission audit state/log/result or other-job inspection. Wait for the
+completion notice before reconciling full validation and choosing the next run.

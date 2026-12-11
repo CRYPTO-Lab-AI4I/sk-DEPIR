@@ -52,7 +52,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Worker completed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 worker passed; independent full-file audit pending](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit) |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Worker completed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 worker passed; independent audit94753 pending](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit) |
 |17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
@@ -2711,3 +2711,8 @@ The over40-GiB independent source/plugin/payload readback is a handed-off CPU-on
 audit, rather than a long interactive command. Its completion will establish the
 independently verified result. Larger time projections remain estimates pending
 reconciliation; no s17 allocation is admitted by this worker result.
+
+
+CPU-only saved-file audit **94753 submitted**; [receipt/resource details](../experiments/streaming-s16-gpu/report.md).
+No GPU allocation, numerical rerun or large new cache. Independent verification
+remains pending until its completion notice; no monitoring.
