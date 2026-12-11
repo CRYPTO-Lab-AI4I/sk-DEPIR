@@ -1,0 +1,50 @@
+{
+  "s": 16,
+  "t": 5,
+  "k": 918672421,
+  "n": 4294967296,
+  "support_width": 0,
+  "code_sha256": "f33dc66cb3b616697866a298ad04dd3d4853fb98bf840f3c81976955bc895874",
+  "support_sha256": "",
+  "origin": "gpu-preparation/s16-m2-t5",
+  "provenance": "gpu-preparation/runs/actual-01/results.json",
+  "tile_bytes": 67108864,
+  "transpose_edge": 4096,
+  "fuse_levels": 10,
+  "code_name": "online.bin",
+  "cache_prefix": "",
+  "reference": "historical-packed",
+  "backends": [
+    "cuda"
+  ],
+  "prefix_fuse_levels": 9,
+  "reference_seconds": 900,
+  "cli_seconds": 14400,
+  "oracle_name": null,
+  "oracle_sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9",
+  "message_seed": 71,
+  "fixture_test": "TestStreamingSeededInputFixture",
+  "host_limit": 2147483648,
+  "borrow_code": true,
+  "fixture_checks": "^TestStreaming(SeededPacking.*|HistoricalPackedFixture|BorrowedPackedFixture)$",
+  "schedules": [
+    {
+      "prefix": "disk-",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "native",
+      "bucket_bits": 12,
+      "bucket_bytes": 262144,
+      "tag_bytes": 4194304,
+      "fuse_levels": 8,
+      "cuda_library": "libliftrs-cuda.so"
+    }
+  ],
+  "oracle_source": {
+    "results": "cached-s16-encoding/runs/encoding-01/results.json",
+    "results_sha256": "5f7e0162b0e4dad82dbb3869b3fc3e1f58eb20bc36ef4fff2247deef70b4e9a7",
+    "path": "cached-s16-encoding/encoding-01/encoding/word-packed.bin",
+    "cache_key": "encoding/word-packed.bin"
+  },
+  "reference_environment": "HPC"
+}

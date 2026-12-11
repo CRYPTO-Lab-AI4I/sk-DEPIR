@@ -5953,3 +5953,23 @@ files/4 GiB scratch,4/5/6-hour CLI/controller/scheduler cutoffs. Rough encoding
 1226 pinned source inputs and exact launch/helper paths checked before submission.
 Host notifier registered outside Git; no monitoring/results or other-job inspection.
 Full numerical s16 encoding/recovery and streaming s17–18 remain unvalidated.
+
+
+### s16 worker completed; independent checksum audit pending (STREAM-048)
+
+[94747 worker passed](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit):
+encoding4751.869 seconds, coefficient3994.684 seconds, Taylor2552.831 seconds,
+output757.185 seconds. Sampled host RSS1379.590 MiB, owned GPU257.569 MiB,
+observed work plus growing output20 GiB, final tight output8 GiB. Receipt/revision,
+metadata/canonical hash/recovery consistency checks passed; no guard fired.
+Independent complete saved-file readback exceeds40 GiB and is expected to exceed
+30 seconds, so hand off a zero-GPU audit using the existing analyzer with actual
+hash-byte progress. Resource subset: four CPU cores/16 GiB requested RAM,
+4 GiB address-space cap,480-second worker plus15-second kill grace/600-second
+scheduler cutoff, no large new data. No additional encoding/reference work.
+Preserve raw results/profiles and avoid polling other jobs. Update primary table
+from worker-passed/audit-pending to independently verified only after the notice.
+Then reconcile larger projections and use the dominant Taylor phase (53.7% of
+encoding) to choose the next optimization/integration step. s17 widens field slots;
+keep native128-GiB versus packed80-GiB work and runtime trade-offs explicit before
+requesting a full s17 budget. No new s17 run admitted by these projections.

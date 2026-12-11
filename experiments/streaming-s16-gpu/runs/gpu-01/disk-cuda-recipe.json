@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "memory_mode": "disk-stream",
+  "files": {
+    "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-preparation/s16-m2-t5/online.bin",
+    "CodeSHA256": "f33dc66cb3b616697866a298ad04dd3d4853fb98bf840f3c81976955bc895874",
+    "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/message-packed.bin",
+    "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/disk-cuda-session",
+    "Revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+    "CodeLimits": {
+      "MaxElements": 4294967296,
+      "MaxPayloadBytes": 34359738368
+    }
+  },
+  "options": {
+    "Backend": "cuda",
+    "Workers": 4,
+    "Prefix": {
+      "TileBytes": 67108864,
+      "TransposeEdge": 4096,
+      "FuseLevels": 9,
+      "TaylorReads": "packed"
+    },
+    "Full": {
+      "TileBytes": 67108864,
+      "TransposeEdge": 4096,
+      "FuseLevels": 8,
+      "TaylorReads": "packed"
+    },
+    "Output": {
+      "Mode": "bucket",
+      "BucketBits": 12,
+      "TagBytes": 4194304,
+      "BucketBytes": 262144,
+      "ChunkBytes": 65536,
+      "RecordPacking": "byte"
+    },
+    "HostBufferLimit": 2147483648,
+    "BackendHostReserve": 8388608,
+    "DeviceMemoryLimit": 536870912,
+    "DeviceReserve": 67108864,
+    "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/libliftrs-cuda.so",
+    "CUDADevice": 0,
+    "DiskMode": "reuse",
+    "FieldPacking": "native"
+  }
+}

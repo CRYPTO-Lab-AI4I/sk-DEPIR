@@ -1,0 +1,23 @@
+=== RUN   TestStreamingSeededPacking
+--- PASS: TestStreamingSeededPacking (0.05s)
+=== RUN   TestStreamingSeededPackingBounds
+--- PASS: TestStreamingSeededPackingBounds (0.00s)
+=== RUN   TestStreamingHistoricalPackedFixture
+{"utc":"2026-12-11T11:28:59.294363556Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000002135}
+{"utc":"2026-12-11T11:28:59.297164852Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.002803439}
+{"completed":0,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.298725094Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.298771247Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.298835324Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-11T11:28:59.298970265Z"}
+{"completed":29,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-11T11:28:59.29899134Z"}
+--- PASS: TestStreamingHistoricalPackedFixture (0.01s)
+=== RUN   TestStreamingBorrowedPackedFixture
+{"utc":"2026-12-11T11:28:59.306276055Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":8.24e-7}
+{"utc":"2026-12-11T11:28:59.306287419Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012188}
+{"completed":0,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.306957195Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.307000004Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-11T11:28:59.307159922Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-11T11:28:59.307533328Z"}
+{"completed":29,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-11T11:28:59.307670927Z"}
+--- PASS: TestStreamingBorrowedPackedFixture (0.00s)
+PASS

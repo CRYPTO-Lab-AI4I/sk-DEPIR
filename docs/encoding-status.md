@@ -52,7 +52,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Not run; projected encoding 1–3 hours; header plan host buffers + managed reserve 1097.688 MiB, device payload + reserve 320 MiB, work 20 GiB; RSS/actual device usage unmeasured |[GPU run94747 submitted; results pending](../experiments/streaming-s16-gpu/report.md) |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Worker completed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 worker passed; independent full-file audit pending](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit) |
 |17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
@@ -87,10 +87,10 @@ laptop/SSD conclusion. The primary table above uses this verified result.
 53 min 58 s encoding, sampled host RSS 1480.527 MiB and 5 GiB work. The separate
 GPU run encoded in 15 min 34 s (observed 3.47-fold time ratio; single profiled HPC
 NFS jobs, not an isolated hardware speedup). Full s16 GPU
-run94747 is submitted with approved limits; full s18 remains unrun and its runtime
+run94747 has worker status passed, with independent file audit pending; full s18 remains unrun and its runtime
 remains an estimate.
 
-**Complete local-file CPU and optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
+**Independently verified local-file CPU and optional CUDA streaming passed through s15; s16 CUDA worker passed with its independent audit pending. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
 local SSD intermediates, streamed verified public preprocessing and packed output
 chunks. Metal remains a later backend. Secret permutation/masking are explicitly deferred.
@@ -2698,3 +2698,16 @@ device caps stay unchanged; the user approved the increased disk/deadlines.
 Header plan:1097.688 MiB host including managed reserve,320 MiB device including
 reserve,20 GiB work; total new payload peak projected29.711 GiB. CPU/GPU libraries
 and full s16 numerical work still require validation in the admitted allocation.
+
+
+### s16 worker completed; independent checksum audit pending (STREAM-048)
+
+[Saved94747 worker evidence](../experiments/streaming-s16-gpu/report.md#worker-result-94747-and-pending-independent-audit)
+reports complete encoding **1 h 19 min 12 s**, sampled host RSS **1379.590 MiB**,
+owned GPU **257.569 MiB**, work plus growing output **20 GiB**, tight output **8 GiB**.
+All commands exited zero without resource-guard failures; receipt/revision and
+saved output/recovery metadata agree. Main table updated with this precise status.
+The over40-GiB independent source/plugin/payload readback is a handed-off CPU-only
+audit, rather than a long interactive command. Its completion will establish the
+independently verified result. Larger time projections remain estimates pending
+reconciliation; no s17 allocation is admitted by this worker result.

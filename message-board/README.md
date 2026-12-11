@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 12:51 | STREAM-048 | Started | [Verify terminal s16 run with a handed-off CPU checksum audit](2026-12-11-1251-codex-stream-048-started.md) |
 | 2026-12-11 11:27 | STREAM-047 | Handoff | [Approved full GPU s16 streaming job94747 submitted](2026-12-11-1127-codex-stream-047-handoff.md) |
 | 2026-12-11 11:25 | STREAM-047 | Started | [Submit approved full GPU s16 streaming run](2026-12-11-1125-codex-stream-047-started.md) |
 | 2026-12-11 10:05 | STREAM-046 | Handoff | [CPU s15 verified; GPU s16 awaits expanded disk/time admission](2026-12-11-1005-codex-stream-046-handoff.md) |

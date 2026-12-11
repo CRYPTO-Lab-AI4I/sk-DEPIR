@@ -1,6 +1,6 @@
 # Complete s16 GPU streaming integration
 
-STREAM-046/047. **Approved and submitted as 94747; numerical results pending.**
+STREAM-046/047. **94747 completed; worker passed. Independent full-file audit pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [capacity preflight](preflight.py), [saved plan](preflight.json),
 [controller/provenance regression](test_controller.py), [analyzer](analyze.py),
@@ -120,6 +120,73 @@ Offline budget/provenance/no-overwrite/bad-manifest/bad-file checks and capacity
 preflight passed. Focused ordinary Go seed-packing/bounds/retained-fixture tests
 passed, including HPC and historical provenance. Current full GPU s16 builds,
 complete numerical encoding/recovery and physical peak memory remain unmeasured.
-User approved the reviewed resource expansion; job94747 is submitted. The
-capacity estimate itself was not admission. Full
+User approved the reviewed resource expansion; job94747 completed with worker
+status passed. The independent full-file audit below remains pending. Full
 streaming s17–18, laptop/SSD performance and remote adapters remain unvalidated.
+
+
+## Worker result 94747 and pending independent audit
+
+[Raw results](runs/gpu-01/results.json), [cases](runs/gpu-01/cases.json),
+[phase progress](runs/gpu-01/progress.jsonl), [profile summary](runs/gpu-01/profile.log),
+[Slurm log](slurm-94747.log). Worker status passed; all commands exited zero and
+no guard fired. Receipt/revision and saved metadata/output/recovery consistency
+checks passed after the completion notice. The worker checked the full output
+against the retained oracle. Independent producing-source/plugin/file readback
+remains pending; do not describe this as a completed independent audit yet.
+
+| Worker measurement | Result |
+|---|---|
+| Encoding |4751.869 seconds (1 h 19 min 12 s) |
+| Fresh CLI including setup/checks/profile flush |4782.523 seconds |
+| Coefficient phase / output phase |3994.684 /757.185 seconds |
+| Taylor work within coefficients |2552.831 seconds (53.7% of encoding) |
+| Sampled peak process-group RSS |1379.590 MiB |
+| Owned GPU buffers |257.569 MiB; context/driver extra |
+| Observed work plus growing output |20 GiB |
+| Final tight output |8 GiB;16 bits per element |
+| Ordinary-build recovery CLI |60.947 seconds |
+| Complete controller wall time |5111.575 seconds (1 h 25 min 12 s) |
+
+Worker-reported output SHA256 matches
+`1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9`.
+Encoding time is5.09 times the s15 GPU result, compared with4.27 in the simple
+N-log-N estimate; the fused schedule also changes. No isolated scaling law or
+statistical/consumer-GPU inference from single profiled warm HPC NFS jobs.
+Preprocessing/oracle/profile/input/output remain retained; original code borrowed.
+
+The complete saved-file audit must reread over40 GiB, so it is expected to exceed
+30 seconds. Per the handoff rule, use the [CPU-only verifier](verify.py) and
+[Slurm wrapper](verify.sbatch), invoking the [same independent analyzer](analyze.py).
+No reference encoding or numerical benchmark is repeated. Four CPU cores,
+16 GiB requested RAM, zero GPUs,4 GiB address-space cap,480-second worker cutoff
+plus15-second termination grace and600-second scheduler cutoff; within reviewed
+CPU resources. It creates only small logs/verification metadata, no data copy or
+new large cache. Temporary producing-source snapshot is small and removed by the
+existing analyzer. All expensive numerical profiles remain retained; no additional
+CPU profile is needed for this checksum-only audit.
+
+The shared analyzer retains every extent/SHA/source/output/recovery check and now
+reports checksum byte progress and sampled RSS at bounded30-second intervals.
+[Small-file regression](../streaming-client-cli/test_analyze.py) rejects wrong
+lengths and same-length corruption and checks empty-file/progress behavior. The
+audit runner pins its own source/wrapper/analyzer/config files, saves verification
+status separately from immutable benchmark evidence, and seals the resulting
+analysis. This avoids self-referential evidence hashes when verification status
+changes. Results will be `verification/results.json` and `runs/gpu-01/analysis.json`.
+No other jobs have been inspected.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-client-cli -p test_analyze.py
+python3 -B experiments/streaming-s16-gpu/verify.py --check
+bash -n experiments/streaming-s16-gpu/verify.sbatch
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-s16-gpu/slurm-verification-%j.log \
+ experiments/streaming-s16-gpu/verify.sbatch --revision <audit-commit>
+```
+
+After independent audit completion, reconcile the main table and larger runtime
+projections. Then decide the representative s17-width integration/optimization
+step before admitting full s17 storage (128 GiB native or80 GiB packed-field work).
+The dominant Taylor phase remains the first runtime optimization target; smaller
+field packing must keep its memory/time costs explicit. No s17 job admitted here.

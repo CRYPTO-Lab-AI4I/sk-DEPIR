@@ -5,8 +5,35 @@ import json
 from pathlib import Path
 import runpy
 import tempfile
+import datetime
+import time
+import resource
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+
+def verify_files(items):
+    """Keep exact extent/SHA checks observable during large streaming rereads."""
+    total=sum(item['bytes'] for item in items.values())
+    done=0;began=last=time.monotonic()
+    def event(kind,path=''):
+        print(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            phase='saved-payload-checksums',event=kind,path=str(path),completed_bytes=done,
+            total_bytes=total,elapsed_seconds=time.monotonic()-began,
+            peak_RSS_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)),flush=True)
+    event('started')
+    for name,item in items.items():
+        path=Path(name)
+        assert path.stat().st_size==item['bytes']
+        digest=hashlib.sha256();count=0
+        with path.open('rb') as stream:
+            while block:=stream.read(8<<20):
+                digest.update(block);count+=len(block);done+=len(block)
+                if time.monotonic()-last>=30:
+                    event('progress',path);last=time.monotonic()
+        assert count==item['bytes'] and digest.hexdigest()==item['sha256']
+    assert done==total
+    event('completed')
+
 
 def analyze(here=HERE,name='cli-01',job='91430',config=None):
     run=here/'runs'/name
@@ -22,10 +49,7 @@ def analyze(here=HERE,name='cli-01',job='91430',config=None):
     if 'source_preflight_inputs' in receipt:
         assert len(r['source_sha256'])==receipt['source_preflight_inputs']
     assert all(c['exit_code']==0 and c['guard']is None for c in r['commands'])
-    for name,item in {**r['payloads'],**r['preprocessing_source']['files'],**r.get('reference_source',{}).get('files',{}),**r.get('oracle_source',{}).get('files',{})}.items():
-        p=Path(name)
-        assert p.stat().st_size==item['bytes']
-        with p.open('rb')as f:assert hashlib.file_digest(f,'sha256').hexdigest()==item['sha256']
+    verify_files({**r['payloads'],**r['preprocessing_source']['files'],**r.get('reference_source',{}).get('files',{}),**r.get('oracle_source',{}).get('files',{})})
     # Use the producing verifier, rather than a subsequently changed workload.
     source=__import__('subprocess').check_output(['git','show',r['revision']+':experiments/streaming-client-cli/run.py'],cwd=ROOT,text=True)
     scope={'__file__':str(ROOT/'experiments/streaming-client-cli/run.py'),'__name__':'review'}

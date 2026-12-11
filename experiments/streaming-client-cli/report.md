@@ -152,3 +152,15 @@ the fixture now includes the existing standard layout's output settings and
 four-byte extension slot width. No verifier check was removed or relaxed. The
 controller/wrapper assertions pass again; this was stale test evidence, not a
 failure in the completed94713 encoding.
+
+
+## Long saved-file audits (STREAM-048)
+
+The analyzer still checks exact file extents and full SHA256 digests, including
+source and reference provenance. Its streaming reread now emits actual completed/
+total checksum bytes, path, elapsed time and peak process RSS every30 seconds,
+with start/completion events. No heartbeat is labelled progress. The
+[focused regression](test_analyze.py) covers corrupt/truncated/empty payloads and
+progress totals. Large audits run as CPU-only scheduler jobs under the same
+long-job handoff rule; see [s16 verification runner](../streaming-s16-gpu/verify.py).
+No encoding behavior or existing checks changed.
