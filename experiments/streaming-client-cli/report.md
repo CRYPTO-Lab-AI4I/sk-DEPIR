@@ -176,3 +176,21 @@ invariants. [Usage/default/admission](../../docs/streaming-client.md#explicit-ta
 [public API regression](../../encoding/liftrs-shared/streaming_api_test.go),
 [full s16 reuse/resource regression](../streaming-s16-batches/test_controller.py).
 This setting is backend independent; no alternate encoding algorithm is added.
+
+
+## Wide-code source admission (STREAM-052)
+
+The [s17 readiness preflight](../streaming-s17-gpu/report.md) found that the old
+experiment `8*N` payload cap omits the P section when the spectrum uses eight-byte
+slots. Recipe limits now account for the exact four-byte P coefficients plus
+width-dependent spectrum, without changing library admission checks. The seeded
+Go fixture uses the canonical header's payload extent too. Source SHA selection
+supports explicit pinned producer-manifest/phase paths alongside the existing
+flat cache inventory; no large-file seal is invented. New manifests are pinned
+before source reads, and preprocessing checks reuse bounded checksum progress
+rather than an unlogged multi-minute digest. Backend metadata reserve is an
+explicit experiment parameter, default8 MiB for prior configurations. Native/
+packed s17 presets use32 MiB within the existing2-GiB library host cap.
+[Regression](../streaming-s17-gpu/test_controller.py),
+[wide-fixture regression](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
+No public API, encoder arithmetic, representation or default field packing changed.

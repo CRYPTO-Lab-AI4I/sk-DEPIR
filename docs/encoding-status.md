@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-10; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-11; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -52,21 +52,21 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4782.523 seconds; encoding 4751.869 seconds (1 h 19 min 12 s); sampled host RSS 1379.590 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94747 passed full independent audit94753](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753) |
-|17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4733.352 seconds; encoding 4710.514 seconds (1 h 18 min 31 s); sampled host RSS 1377.012 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94755 small arm passed independent audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768) |
+|17 |Full streaming not run |Not run; projected9–26 hours. Header plan host buffers + reserve1146.688 MiB; device payload + reserve320 MiB; work128 GiB native /80 GiB optional packed. Actual memory/runtime unmeasured |[Both presets prepared; resource approval pending](../experiments/streaming-s17-gpu/report.md) |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
-Latest full s16 pair94755 has **worker status passed; independent file audit pending**:
+Latest full s16 pair94755 **passed independent audit94768**:
 
-| Batch setting | Worker encoding time | Sampled host RSS | Owned GPU | Work plus growing output |
+| Batch setting | Verified encoding time | Sampled host RSS | Owned GPU | Work plus growing output |
 |---|---|---|---|---|
 | Small2^20 |1 h 18 min 31 s |1377.012 MiB |257.569 MiB |20 GiB |
 | Large2^24 |1 h 30 min 32 s |1351.418 MiB |257.569 MiB |20 GiB |
 
-[Saved pair evidence](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending).
+[Verified pair evidence](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768).
 Large batches were15.3% slower in this fixed-order pair. Unchanged phases also
 slowed; no isolated cause or general speedup is claimed. Keep the small default.
-The primary verified row remains94747 until the new independent audit passes.
+The primary row now uses the verified small arm; [94747](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753) remains earlier provenance.
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
 fastest in these samples and remains explicit. H200 context/driver memory is extra.
@@ -2846,3 +2846,43 @@ CPU-only independent pair audit **94768 submitted**, pinned source `7d8e69bf`;
 Zero GPUs/four cores/16 GiB requested RAM/4 GiB address-space cap/8-minute-worker/
 10-minute-scheduler limits, unchanged CPU budget. No numerical rerun or large copy.
 Notifier registered outside Git; no monitoring/results or other-job inspection.
+
+
+### Full pair verified; concrete s17 readiness/admission (STREAM-052)
+
+[Audit94768 passed](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768):
+1239 producing source hashes, plugin/reference/payload/full-output/source-binding/
+ordinary-recovery checks for both cases verified. It reread54.845 GiB in111.156
+seconds, zero GPUs. Handler verified audit source/receipt/analysis/small-evidence
+seals without repeating large I/O. Primary s16 row now records verified small-arm
+encoding **1 h 18 min 31 s**, RSS **1377.012 MiB**, owned GPU **257.569 MiB**,
+work **20 GiB**. Large arm remains15.3% slower in this fixed-order pair. Keep the
+small default; no more batch-size-only experiments from these results.
+
+[Full s17 GPU streaming presets and resource report](../experiments/streaming-s17-gpu/report.md)
+are prepared, not submitted. Same shared CPU/GPU encoder; native baseline or
+explicit optional five-byte temporary fields. Both consume retained verified HPC
+code/oracle, generate only packed seed71 input in bounded buffers, and keep small
+Taylor batches. Native work128 GiB /new payload169.672 GiB /proposed cap256 GiB;
+packed work80 GiB /new payload121.672 GiB /proposed cap192 GiB. Packed complete
+runtime remains unknown, with smaller private-file traffic but CPU conversion;
+no automatic packing decision. Tight output34 GiB in both modes.
+
+Header-only readiness caught two launch issues without an allocation: the old
+8*N loader cap excluded P and was too small for142.441-GiB s17 code, and4096
+transpose edge exceeded the64-MiB wide-slot tile budget. Shared harness now uses
+exact P+spectrum payload, and the seed fixture derives canonical header payload;
+2048 edge/prefix-full fusion7/6 fit wide slots. Explicit source seals come from
+pinned stage/phase manifests rather than nonexistent flat cache entries. Source
+hashing emits bounded byte progress. Positive/negative header plans and focused
+ordinary Go/Python provenance/fixture/resource tests passed.
+
+Both plans:1146.688 MiB principal host plus managed reserve,320 MiB device plan
+including reserve, actual full memory unmeasured. Proposed one H200/four cores/
+16 GiB requested RAM/12 GiB RSS guard/8 GiB Go soft cap/2 GiB library buffers/
+32 MiB metadata reserve/512 MiB owned device cap with64 MiB reserve/4 GiB scratch,
+36-hour CLI/40-hour controller/48-hour scheduler. Native encoding model~11 hours,
+coarse9–26 hours, setup/recovery extra; no bound or laptop/consumer-GPU ETA.
+Slurm test-only accepted the48-hour shape; no job/reservation created. **Increased
+storage/deadlines require explicit admission before submission.** Current-source
+builds, full source SHA, metadata setup and numerical s17 validation remain pending.

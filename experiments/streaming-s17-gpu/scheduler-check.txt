@@ -1,0 +1,10 @@
+Read-only Slurm admission check, 2026-12-11 UTC; no job or allocation created.
+Command: module load slurm/slurm/25.05
+Command: sbatch --test-only experiments/streaming-s17-gpu/run.sbatch native-01 --revision HEAD
+Exit: 0
+Stdout: (empty)
+Stderr: sbatch: Job 94769 to start at 2026-12-11T20:00:36 a using 4 processors on nodes gnode04 in partition gpuq
+
+The displayed number/start estimate is test-only output, not a submission receipt,
+reservation, fixed-node requirement, guaranteed start or resource admission from
+the user. Full s17 allocation remains unsubmitted until explicit budget approval.

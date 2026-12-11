@@ -6101,3 +6101,43 @@ CPU-only independent pair audit **94768 submitted**, pinned source `7d8e69bf`;
 Zero GPUs/four cores/16 GiB requested RAM/4 GiB address-space cap/8-minute-worker/
 10-minute-scheduler limits, unchanged CPU budget. No numerical rerun or large copy.
 Notifier registered outside Git; no monitoring/results or other-job inspection.
+
+
+### Full pair verified; concrete s17 readiness/admission (STREAM-052)
+
+[Audit94768 passed](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768):
+1239 producing source hashes, plugin/reference/payload/full-output/source-binding/
+ordinary-recovery checks for both cases verified. It reread54.845 GiB in111.156
+seconds, zero GPUs. Handler verified audit source/receipt/analysis/small-evidence
+seals without repeating large I/O. Primary s16 row now records verified small-arm
+encoding **1 h 18 min 31 s**, RSS **1377.012 MiB**, owned GPU **257.569 MiB**,
+work **20 GiB**. Large arm remains15.3% slower in this fixed-order pair. Keep the
+small default; no more batch-size-only experiments from these results.
+
+[Full s17 GPU streaming presets and resource report](../experiments/streaming-s17-gpu/report.md)
+are prepared, not submitted. Same shared CPU/GPU encoder; native baseline or
+explicit optional five-byte temporary fields. Both consume retained verified HPC
+code/oracle, generate only packed seed71 input in bounded buffers, and keep small
+Taylor batches. Native work128 GiB /new payload169.672 GiB /proposed cap256 GiB;
+packed work80 GiB /new payload121.672 GiB /proposed cap192 GiB. Packed complete
+runtime remains unknown, with smaller private-file traffic but CPU conversion;
+no automatic packing decision. Tight output34 GiB in both modes.
+
+Header-only readiness caught two launch issues without an allocation: the old
+8*N loader cap excluded P and was too small for142.441-GiB s17 code, and4096
+transpose edge exceeded the64-MiB wide-slot tile budget. Shared harness now uses
+exact P+spectrum payload, and the seed fixture derives canonical header payload;
+2048 edge/prefix-full fusion7/6 fit wide slots. Explicit source seals come from
+pinned stage/phase manifests rather than nonexistent flat cache entries. Source
+hashing emits bounded byte progress. Positive/negative header plans and focused
+ordinary Go/Python provenance/fixture/resource tests passed.
+
+Both plans:1146.688 MiB principal host plus managed reserve,320 MiB device plan
+including reserve, actual full memory unmeasured. Proposed one H200/four cores/
+16 GiB requested RAM/12 GiB RSS guard/8 GiB Go soft cap/2 GiB library buffers/
+32 MiB metadata reserve/512 MiB owned device cap with64 MiB reserve/4 GiB scratch,
+36-hour CLI/40-hour controller/48-hour scheduler. Native encoding model~11 hours,
+coarse9–26 hours, setup/recovery extra; no bound or laptop/consumer-GPU ETA.
+Slurm test-only accepted the48-hour shape; no job/reservation created. **Increased
+storage/deadlines require explicit admission before submission.** Current-source
+builds, full source SHA, metadata setup and numerical s17 validation remain pending.

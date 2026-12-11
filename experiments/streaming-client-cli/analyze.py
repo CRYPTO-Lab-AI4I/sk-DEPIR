@@ -11,13 +11,13 @@ import resource
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 
-def verify_files(items):
+def verify_files(items,phase="saved-payload-checksums"):
     """Keep exact extent/SHA checks observable during large streaming rereads."""
     total=sum(item['bytes'] for item in items.values())
     done=0;began=last=time.monotonic()
     def event(kind,path=''):
         print(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            phase='saved-payload-checksums',event=kind,path=str(path),completed_bytes=done,
+            phase=phase,event=kind,path=str(path),completed_bytes=done,
             total_bytes=total,elapsed_seconds=time.monotonic()-began,
             peak_RSS_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)),flush=True)
     event('started')

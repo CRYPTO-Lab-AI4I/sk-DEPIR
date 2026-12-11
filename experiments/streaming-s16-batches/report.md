@@ -1,6 +1,6 @@
 # Full s16 encoding: explicit Taylor batch comparison
 
-STREAM-050. **94755 completed; both worker cases passed. Independent file audit94768 pending.**
+STREAM-050. **94755 passed; both cases independently verified by audit94768.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline checks](test_controller.py),
 [analyzer](analyze.py), [shared CLI controller](../streaming-client-cli/run.py).
 Pinned source `0546df60fc4bb7a729ccaec723a6cf26a372106f`; [receipt](submission.json).
@@ -172,3 +172,23 @@ other-job inspection. Full pair validation remains pending until this notice.
 The raw scope string's historical-comparison wording is superseded by the exact
 method above: this was a same-binary fixed-order small→large pair, with94747 data
 reused as the correctness reference. Raw provenance is preserved unchanged.
+
+
+## Verified result 94755; audit 94768
+
+[Independent analysis](runs/paired-01/analysis.json), [audit result](verification/results.json),
+[audit receipt](verification-submission.json), [audit log](slurm-verification-94768.log).
+The complete worker table above is now independently verified:1239 producing
+source hashes, plugin/source/payload/reference seals, both full canonical outputs,
+per-arm source/commit binding and ordinary recovery all passed. Readback covered
+58889008454 bytes (54.845 GiB). Audit111.156 seconds,44.914 MiB peak Python RSS,
+zero GPUs. Handler verified audit source/receipt/analysis and small-evidence seals
+without repeating the large reread.
+
+Keep the small default: **1 h 18 min 31 s** versus **1 h 30 min 32 s** for large
+batches,15.3% slower in this fixed-order pair. No general large-batch performance
+claim; several unchanged phases also slowed. Primary table now uses this verified
+small-arm result (source0546df60) and retains94747 as earlier provenance.
+Next [full s17 readiness and explicit resource choices](../streaming-s17-gpu/report.md)
+use the small default, reviewed source/oracle bounds and geometry; no further
+batch-size-only sweep or full s17 resource admission implied by this audit.

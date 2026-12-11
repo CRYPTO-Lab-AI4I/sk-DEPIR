@@ -1,0 +1,164 @@
+# Full s17 low-memory GPU streaming readiness
+
+STREAM-052. **Prepared; no job submitted. Expanded storage/deadline admission pending.**
+[Native runner](run.py), [explicit packed-field preset](run-byte.py),
+[Slurm wrapper](run.sbatch), [capacity preflight](preflight.py),
+[saved plans](preflight.json), [offline regressions](test_controller.py),
+[analyzer](analyze.py), [scheduler test-only check](scheduler-check.txt),
+[shared client harness](../streaming-client-cli/run.py),
+[bounded seed fixture](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
+Source will be pinned in the submission receipt after resource approval.
+Results will be `runs/native-01/` or `runs/byte-01/`; new data
+`.cache/liftrs/streaming-s17-gpu/<name>/`; no result is claimed at these future paths.
+This is the existing shared CPU/optional-CUDA file encoder, not a new s-specific algorithm.
+
+## Why this follows s16
+
+[Full s16 pair94755 passed independent audit94768](../streaming-s16-batches/report.md#verified-result-94755-audit-94768).
+Small batches encoded in78 min 31 s; larger batches in90 min 32 s. Retain the
+validated default min(tile,2^20) Taylor words. More calls alone were not the main
+latency solution. Advance the next complete field/domain boundary using that
+baseline, while keeping optional disk packing a deliberate choice. CPU streaming
+through s15 and GPU streaming through s16 remain the measured support boundary;
+resident s17 results are a different architecture.
+
+## Retained HPC sources and correctness reference
+
+| Source | Existing path / extent / provenance |
+|---|---|
+| Preprocessing, borrowed read-only |`.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin`,152945218341 bytes (142.441 GiB); [producer75832](../gpu-s17-full-preprocessing/runs/resume-02/results.json) |
+| Historical packed output, copied once as benchmark oracle |`.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin`,36507222016 bytes (34 GiB); [resident GPU producer76706](../s17-full-encoding/runs/gpu-retry-02/gpu/results.json) |
+
+Code SHA256 `bf61a05605bb446f633411151ef6da11a736b7d5065a777fde615aa9acc71076`;
+output SHA256 `90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1`.
+Configuration pins the complete producer-result hashes. The preprocessing seal
+is in `stage_manifests.code.files.online.bin.sha256`; the oracle seal is in
+`phases.phases.pack-output.sha256`, independently read back in that producer.
+These large files were intentionally excluded from older flat `cache_sha256`
+inventories. Use their actual explicit seals, not fabricated inventory entries.
+The shared selector preserves the old flat-cache path for historical experiments.
+
+Preflight checks source status/hash manifests, file sizes, code identity/counts,
+seed71 and matching original code identity for the oracle. The admitted worker
+must reread both full source hashes before encoding. Code hashing emits actual
+byte progress with bounded memory. Oracle copying also hashes/reports byte progress.
+The fixture rechecks code/oracle and generates only packed seed71 input in64-KiB
+buffers (8237703182 bytes,7.672 GiB); no expanded message, preprocessing or resident
+reference encoding. The resident reference shares arithmetic and provides narrower
+pipeline/layout evidence, alongside retained independent small correctness tests.
+
+## Readiness issues fixed before allocating resources
+
+The old experiment-only `8*N` code-payload proxy allowed128 GiB, smaller than the
+actual142.441-GiB payload. Both CLI recipe generation and the seed fixture used
+that assumption. The harness now admits exactly `4*(K+1) + extensionBytes*N`,
+including base-field P and the width-dependent spectrum; the Go fixture derives
+its limit from the canonical header layout. Library load checks were not relaxed.
+The exact s17 payload is152945218288 bytes, excluding its53-byte header. Focused
+Go/Python regressions cover this boundary and old s16 payloads.
+
+Wider eight-byte slots also require reducing transpose edge4096→2048 for64-MiB
+tiles. Prefix/full fused levels7/6 fit the actual native word capacity. The first
+header-only probe caught the oversized transpose; corrected presets pass. Saved
+negative probes prove both the legacy payload cap and oversized edge are rejected
+without GPU/context/work allocation. The initial negative-test assertion expected
+a lower-layer error message; it now checks the actual CLI header-limit error.
+These were preflight findings, not failed HPC allocations.
+
+## Explicit storage/time choice
+
+Same code parameters: s17, dimension2, curve degree5, K3876566203, N17179869184.
+Same input, canonical representation, small Taylor batches,64-MiB tiles,
+2048 transpose edge, b12/256-KiB bucket queues (1 GiB total),4-MiB tags, explicit
+reuse disk mode and byte-aligned output records. Native is the first-run baseline;
+optional five-byte fields change private storage only.
+
+| Cost | Native temporary fields (default) | Optional packed fields |
+|---|---|---|
+| Temporary extension slot |8 bytes |5 bytes for34-bit values |
+| Working files plus growing output |128 GiB |80 GiB |
+| Packed input / benchmark oracle |7.672 GiB /34 GiB |Same |
+| Projected new payload peak |169.672 GiB |121.672 GiB |
+| Proposed new retained-file cap |256 GiB |192 GiB |
+| Planned host buffers including managed reserve |1146.688 MiB |1146.688 MiB |
+| Planned device payload plus reserve |320 MiB |320 MiB |
+| Extra arithmetic / GPU transfer work |Reference schedule |Same transforms/transfers; CPU field encode/decode and smaller private-file bytes |
+| Complete encoding runtime |Model reference~11 hours; coarse9–26-hour range |Unmeasured; could improve or regress; no reliable full-size penalty estimate |
+
+Private extension-file traffic is37.5% smaller with five-byte packing; source
+code, input and tight output sizes do not shrink. Small s17 transform measurements
+suggested modest gains in some cases, but were noisy and do not establish a full
+runtime advantage. Output ordering dominates planned RAM, so this packing saves
+disk without reducing the principal host/device plan. Choose explicitly through
+`run-byte.py` or wrapper `--packed-fields`; never enable it automatically when
+memory/storage is available. The final output is tight **17 bits/value,34 GiB**
+for either preset, not the temporary slot width.
+
+The native preset isolates the first full wide-domain streaming run using the
+validated default layout. It is not claimed to be the fastest unmeasured s17 mode.
+No recomputation or extra FFT is introduced by either packing choice.
+
+## Proposed allocation and generous cutoffs
+
+| Resource | Both presets unless specified |
+|---|---|
+| HPC hardware |One H200,4 CPU cores, one node |
+| Requested host RAM / process RSS guard |16 GiB /12 GiB |
+| Go soft limit / library host-buffer cap |8 GiB /2 GiB |
+| Backend metadata reserve within library cap |32 MiB (extra headroom over the previous8-MiB reserve; actual setup unmeasured) |
+| Owned GPU cap / allocation reserve |512 MiB /64 MiB; CUDA context/driver extra |
+| New retained files |Native256 GiB; explicit packed192 GiB |
+| Node-local scratch |4 GiB |
+| Input-preparation timeout |30 minutes plus15-second profile flush grace |
+| Per-encoding CLI / complete controller / scheduler cutoff |36 /40 /48 hours |
+| Maximum allocation charge |48 GPU-hours, excluding queue wait |
+
+Native encoding9–26 hours is a projection from measured s16 with fourfold domain
+and wider/deeper arithmetic; not a bound. Source verification/setup/recovery and
+final checksums are extra, with many hours of controller/scheduler headroom.
+Packed full-size runtime remains unknown; these cutoffs are guards, not guarantees.
+Partial profiles, phase data, input/oracle and work files survive failures, but
+interrupted in-place arithmetic does not have a numerical restart guarantee.
+No capacity estimate authorizes these increased disk/time budgets.
+
+The new-file peaks include the duplicate benchmark oracle. A production client
+omits that34 GiB copy. Borrowed142.441-GiB preprocessing is real existing storage,
+not free space. With a full local code cache and packed input, current local-client
+payload storage is about278.113 GiB native or230.113 GiB packed before headroom;
+20% spare space makes about333.736/276.136 GiB. Final output overlaps consumed
+work and is not added twice. Remote-source/output adapters could reduce cache
+requirements later, but are not implemented/validated by this run.
+
+The header plans fit the proposed host/device limits with substantial headroom;
+actual s17 backend allocation, sampled RSS, cgroup/page-cache use and full runtime
+remain unmeasured. Requested RAM and principal buffers are not a validated physical
+memory minimum. No laptop/consumer-GPU timing or end-to-end remote-client claim.
+CPU encoding remains available without CUDA, but full CPU s17 streaming is unrun.
+
+## Commands and validation status
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-s17-gpu -p test_controller.py
+python3 -B experiments/streaming-s17-gpu/preflight.py
+python3 -B experiments/streaming-s17-gpu/run.py --check
+python3 -B experiments/streaming-s17-gpu/run-byte.py --check
+bash -n experiments/streaming-s17-gpu/run.sbatch
+# Only after resource admission and a pinned source commit; choose ONE:
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-s17-gpu/slurm-%j.log \
+ experiments/streaming-s17-gpu/run.sbatch native-01 --revision <commit>
+# Explicit alternative:
+sbatch --parsable --output=experiments/streaming-s17-gpu/slurm-%j.log \
+ experiments/streaming-s17-gpu/run.sbatch --packed-fields byte-01 --revision <commit>
+```
+
+Header-only native/packed capacity plans, exact/legacy-limit rejection, source
+manifest/extent/seed/code identity, both budget/preset selectors, syntax and focused
+ordinary Go/Python regressions passed. The old retained0546df60 ordinary CLI was
+used for header planning; current-source builds/full hashes/metadata setup and
+full numerical work remain for the admitted allocation. Use existing validated
+launch/kernel patterns; no redundant calibration/sanitizer allocation is needed.
+The shared runner keeps profiles/native timestamped progress/resource guards and
+saves completed phase evidence. The [Slurm test-only check](scheduler-check.txt)
+accepted the48-hour resource request without creating a job, reservation or user
+admission. **No full s17 job has been submitted.**

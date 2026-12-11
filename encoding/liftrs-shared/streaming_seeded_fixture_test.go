@@ -76,13 +76,19 @@ func TestStreamingSeededInputFixture(t *testing.T) {
 	if spec.Environment != "HPC" && spec.Environment != "laptop" {
 		t.Fatal("historical reference environment")
 	}
+	// Use the canonical artifact layout, including P as well as the spectrum.
+	// The older 8*N proxy is smaller than the complete s17 payload.
+	shape, _, err := canonicalScalingCodeHeader(spec.S, spec.T, spec.K, spec.N)
+	if err != nil {
+		t.Fatal(err)
+	}
 	start := time.Now()
 	// An admitted experiment may borrow retained code read-only instead of copying it.
 	codePath := os.Getenv("PIR_STREAM_CLI_CODE")
 	if codePath == "" {
 		codePath = filepath.Join(directory, "online.bin")
 	}
-	code, err := openStreamingCode(codePath, spec.CodeSHA, ScalingCodeLimits{spec.N, 8 * spec.N}, func(done, total uint64) { streamTileEvent("historical-code", "progress", done, total, "bytes", nil) })
+	code, err := openStreamingCode(codePath, spec.CodeSHA, ScalingCodeLimits{MaxElements: spec.N, MaxPayloadBytes: shape.Bytes - shape.POffset}, func(done, total uint64) { streamTileEvent("historical-code", "progress", done, total, "bytes", nil) })
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -251,3 +257,13 @@ func TestStreamingHistoricalPackedFixture(t *testing.T) {
 	checkStreamingHistoricalPackedFixture(t, false)
 }
 func TestStreamingBorrowedPackedFixture(t *testing.T) { checkStreamingHistoricalPackedFixture(t, true) }
+
+func TestStreamingSeededWideCodeLimit(t *testing.T) {
+	h, _, err := canonicalScalingCodeHeader(17, 5, 3876566203, 1<<34)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if h.Bytes-h.POffset != 152945218288 || h.Bytes-h.POffset <= 8*h.N {
+		t.Fatal("wide fixture must admit P plus the complete spectrum", h)
+	}
+}

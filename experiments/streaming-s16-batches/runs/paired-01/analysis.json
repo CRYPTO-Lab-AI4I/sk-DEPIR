@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "job_id": "94755",
+  "revision": "0546df60fc4bb7a729ccaec723a6cf26a372106f",
+  "source_files_verified": 1239,
+  "retained_payload_bytes": 27607159858,
+  "controller_seconds": 10471.587339673191,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "small-cuda",
+      "CLI_seconds": 4733.351690907,
+      "API_seconds": 4733.331074742,
+      "encoding_seconds": 4710.514475894,
+      "setup_seconds": 0.693996611,
+      "recovery_CLI_seconds": 60.993209014,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1443901440
+    },
+    {
+      "backend": "cuda",
+      "label": "large-cuda",
+      "CLI_seconds": 5454.781573899,
+      "API_seconds": 5454.764699471,
+      "encoding_seconds": 5431.751594478,
+      "setup_seconds": 0.679431775,
+      "recovery_CLI_seconds": 62.107702349,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1417064448
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "0e21f30710bb67ceab90d9365b6a2540c09200d447483afe81c2044927a0e7b4",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "7c051822bef98adbe5c0449a04fc0b66b260f8a97c7f420fd1565129072aa0f4",
+    "fixture-spec.json": "8434fe5bc5630f3f98d686b6ed18527cf9824ad844e0a6bbd00c02dc7e3da95d",
+    "fixture.json": "7e492142f7f016d7d1ff5150a2ef8e8ec66dfdafdaab96cf794013b6eae7d95d",
+    "fixture.pprof": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724",
+    "large-cuda-dry.json": "b9778a5629d54436b9b31c0a936662a31bd7bc9510b689d065f1697dc74b94ea",
+    "large-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "large-cuda-fresh.json": "127a02dcebfed3fcb8e3c1bd81599c3dffb3fb57280dcaf0b90405df469dc8d2",
+    "large-cuda-fresh.log": "adfae157ae9d9f42a0a90d4ec8de9819bb8ab6062e40cd7db9119ee4c6a26e85",
+    "large-cuda-fresh.pprof": "a1a67f08f442705a105804567a13027574075d1ffd297785cbabba4120711700",
+    "large-cuda-recipe.json": "8e927f15e47c9136bf7845fd7b5aef2d64c116265c27cf49a66810af3a6ecd15",
+    "large-cuda-reuse.json": "297a207e8e05d582ba09014a1ea13f6756e08d524d35b6853cc73a32557df8e1",
+    "large-cuda-reuse.log": "15798ba4d4d88e19e5db95ca0aff358c7f656a31417dbe0e29f8a28a09a659f8",
+    "large-cuda-reuse.pprof": "bdabef3c105b47be7982a714b7e0add201c0266bb023c7f521f4590934f7b876",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "4e0e3751c0b362c80a938552345a882b21ced23cf414b7aabbf2852cfa438dfa",
+    "progress.jsonl": "5de503b1c6d67afa36f8df2383d8cf321ced7e8797f124927141128dc1122785",
+    "results.json": "388e3919c369e5ad279656171642e4257cbd2dbb19003f9305298a4c8f4f322a",
+    "small-cuda-dry.json": "9225cbdaa09c8b50ce429df6319be9bfaf65fc4f68f7ad0b76440a4ad80354ce",
+    "small-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "small-cuda-fresh.json": "1a74302782977ea705afb257f2661417afb404b2fa33274a2c9590d70ecfb017",
+    "small-cuda-fresh.log": "58ff3c22a1028989ff25d6d44c7a97945dd4d0175b9565d032dea0a96a2591d1",
+    "small-cuda-fresh.pprof": "7b01bb91151d6fc2e9f268634c54d086490936894e51088d17252662eda36230",
+    "small-cuda-recipe.json": "14b8d3f263977128f36775f9095f0237487fd94fff84f6befb5ab96f1f3a5298",
+    "small-cuda-reuse.json": "219c58c4f9769d527dcfd0ed16940be833b7dee70f86706da7645a415e182ac2",
+    "small-cuda-reuse.log": "d8796b95d153148d24bbdd5738c9ff03e7944cd02ff2f15e750896f141bc39d0",
+    "small-cuda-reuse.pprof": "2b8f63f6a48d38f1159bf22ee862019c7fbaff473d21e446f0e217e85c935a00"
+  },
+  "scope": "Paired complete profiled s16 GPU streaming encodings with explicit TaylorWords=2^20 and2^24, legacy default retained. Sealed independently verified94747 input/oracle/profile reused, original code borrowed, full output and ordinary recovery checked. Same reviewed hardware/host/device/disk/time limits, single warm HPC NFS run versus historical baseline, no isolated/statistical/laptop/SSD/full s17-18 result.",
+  "reference_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/results.json",
+    "results_sha256": "8ac88cc5a38b1c9234ef1235a4fe8e6dc9edd410b0f45c242116ca5130b05dee",
+    "job_id": "94747",
+    "revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+    "profile_kind": "Historical seed71 input generation and code/oracle checks from94747; no current input/reference generation",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/message-packed.bin": {
+        "bytes": 1837344842,
+        "sha256": "22e988f80881428357579f5da591e85e4c8e47be314ee6e15517e71842099d9b"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/oracle-packed.bin": {
+        "bytes": 8589934592,
+        "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/fixture.pprof": {
+        "bytes": 10257,
+        "sha256": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724"
+      }
+    }
+  },
+  "oracle_source": null
+}

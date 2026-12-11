@@ -12,6 +12,7 @@ import datetime
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 BASE=runpy.run_path(str(ROOT/'experiments/streaming-batch-cpu/run.py'))
+VERIFY_FILES=runpy.run_path(str(Path(__file__).with_name('analyze.py')))['verify_files']
 GLOBALS=BASE['main'].__globals__
 GLOBALS['HERE']=HERE
 GLOBALS['BUDGET']=dict(BASE['BUDGET'],cpus=4,GPUs=1)
@@ -23,6 +24,20 @@ CONFIG=dict(s=8,t=5,k=7381,n=65536,support_width=4,code_sha256=CODE_SHA,
  support_sha256=SUPPORT_SHA,origin='distributed-command/command-01/cold',
  provenance='distributed-command/runs/command-01/results.json',
  tile_bytes=65536,transpose_edge=128,fuse_levels=6)
+
+
+def recorded_sha256(result,cache_key=None,sha_path=None):
+    """Select a pinned producer's explicit file/phase seal, never infer a digest."""
+    value=result
+    for key in (sha_path or ('cache_sha256',cache_key)):
+        value=value[key]
+    return value
+
+
+def code_limits():
+    """The artifact contains base-field P plus the width-dependent spectrum."""
+    width=4 if CONFIG['s']<=16 else 8
+    return dict(MaxElements=CONFIG['n'],MaxPayloadBytes=4*(CONFIG['k']+1)+width*CONFIG['n'])
 
 
 def case_schedule():
@@ -136,7 +151,7 @@ def copy_retained_oracle(data,record):
     assert hashlib.sha256(raw).hexdigest()==spec['results_sha256']
     previous=json.loads(raw)
     expected=CONFIG['oracle_sha256']
-    assert previous['status']=='passed' and previous['cache_sha256'][spec['cache_key']]==expected
+    assert previous['status']=='passed' and recorded_sha256(previous,spec.get('cache_key'),spec.get('sha_path'))==expected
     path=ROOT/'.cache/liftrs'/spec['path']
     size=path.stat().st_size
     assert size==CONFIG['n']*CONFIG['s']//8
@@ -163,7 +178,9 @@ def workload(run,source,cache,out,record,env,go):
     if use_cuda:assert shutil.which('nvcc')
     data=cache/'data';data.mkdir()
     provenance=ROOT/'experiments'/CONFIG['provenance']
-    previous=json.loads(provenance.read_text());assert previous['status']=='passed'
+    raw=provenance.read_bytes()
+    if CONFIG.get('provenance_sha256'):assert hashlib.sha256(raw).hexdigest()==CONFIG['provenance_sha256']
+    previous=json.loads(raw);assert previous['status']=='passed'
     origin=ROOT/'.cache/liftrs'/CONFIG['origin']
     record['preprocessing_source']=dict(report='experiments/'+CONFIG['provenance'].split('/')[0]+'/report.md',results=str(provenance),revision=previous['revision'],files={})
     code_path=data/'online.bin'
@@ -172,8 +189,10 @@ def workload(run,source,cache,out,record,env,go):
     if CONFIG['support_sha256']:originals.append((f"s{CONFIG['s']}-support.bin",'support.bin',CONFIG['support_sha256']))
     for original,target,expected in originals:
         path=origin/original
-        with path.open('rb')as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
-        assert digest==previous['cache_sha256'][CONFIG.get('cache_prefix',origin.name+'/')+original]==expected
+        key=CONFIG.get('cache_prefix',origin.name+'/')+original
+        assert recorded_sha256(previous,key,CONFIG.get('code_sha_path') if target=='online.bin' else None)==expected
+        VERIFY_FILES({str(path):dict(bytes=path.stat().st_size,sha256=expected)},phase='preprocessing-source-checksums')
+        digest=expected
         if target=='online.bin'and CONFIG.get('borrow_code'):
             code_path=path.resolve()
             record['borrowed_code']=dict(path=str(code_path),bytes=path.stat().st_size,sha256=digest,scope='Existing immutable preprocessing, read in place, no new copy or exemption for newly allocated data')
@@ -213,7 +232,7 @@ def workload(run,source,cache,out,record,env,go):
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=8<<20,DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
+        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads='packed'),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads='packed'),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=CONFIG.get('backend_host_reserve',8<<20),DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
         if schedule.get('prefix_taylor_words',schedule.get('taylor_words',0)):
             options['Prefix']['TaylorWords']=schedule.get('prefix_taylor_words',schedule.get('taylor_words',0))
         if schedule.get('taylor_words'):
@@ -222,7 +241,7 @@ def workload(run,source,cache,out,record,env,go):
         if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
         if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
         if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']
-        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code_path),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=dict(MaxElements=CONFIG['n'],MaxPayloadBytes=8*CONFIG['n'])),options=options)
+        recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code_path),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=code_limits()),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}
         for mode,executable,args in (('dry',plain,['-dry-run']),('fresh',binary,[]),('reuse',plain,['-resume'])):
