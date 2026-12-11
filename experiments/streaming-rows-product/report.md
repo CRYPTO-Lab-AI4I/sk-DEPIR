@@ -1,6 +1,6 @@
 # Fuse transform boundary rows with spectrum multiplication
 
-STREAM-056. Internal prototype implemented; no client/API/default change and no
+STREAM-056. Internal prototype implemented; validation job94777 submitted. No client/API/default change and no
 measured speedup yet. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regressions](test_controller.py), [analyzer](analyze.py),
 [composed helper](../../encoding/liftrs-shared/streaming_spectrum_product.go),
@@ -140,3 +140,15 @@ Slurm log`slurm-<job>.log`; these destinations are not passed results. Payloads
 `.cache/liftrs/streaming-rows-product/rows-01/data/` outside Git; regenerate through
 the pinned command. Preserve old caches/profiles; notifier remains ignored.
 Do not inspect submitted job state/logs until its completion notice.
+
+
+## Submission94777
+
+[Receipt](submission.json), [results destination](runs/rows-01/),
+[Slurm log destination](slurm-94777.log). Source
+`657e61760c2f7584be847725d2168cd03ca484d6`;1267 build inputs checked.
+Exact quick/numerical selection,fresh paths,tools and storage headroom passed.
+Existing one-H200/four-core/16-GiB-host/512-MiB-device/2-GiB-retained/
+4-GiB-scratch/30-minute envelope unchanged. Host notifier registered outside Git;
+no job state/logs/results inspected. Tagged/native small regressions precede
+composed CPU/CUDA samples in the allocation.

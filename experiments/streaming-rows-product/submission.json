@@ -1,0 +1,23 @@
+{
+  "job_id": "94777",
+  "name": "rows-01",
+  "recorded_utc": "2026-12-11T19:24:25.292316+00:00",
+  "revision": "657e61760c2f7584be847725d2168cd03ca484d6",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-rows-product/slurm-%j.log",
+    "experiments/streaming-rows-product/run.sbatch",
+    "rows-01",
+    "--revision",
+    "657e61760c2f7584be847725d2168cd03ca484d6"
+  ],
+  "results": "experiments/streaming-rows-product/runs/rows-01",
+  "log": "experiments/streaming-rows-product/slurm-94777.log",
+  "cache": ".cache/liftrs/streaming-rows-product/rows-01",
+  "source_preflight_inputs": 1267,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker plus15-second profile flush /1200-second controller /1800-second scheduler",
+  "admission": "Existing admitted bounded validation envelope unchanged. Recorded optimization step3 validates internal forward-row/product/inverse-row fusion. Product principal payload+one existing row tile,overall FFT peak unchanged; no client/default/full s17/s18 integration or larger budget.",
+  "scope": "One current binary and sealed plugin, separate/fused complete dimension20 CPU/hybrid spectrum products at s16/native and s18/native-or-five-byte. Independent scalar convolution, exact source/hash/file/callback/transfer/phase-payload checks, existing FFT/coefficient regressions. No full-size/statistical/SSD/consumer-GPU ETA claim.",
+  "scheduler_stderr": ""
+}

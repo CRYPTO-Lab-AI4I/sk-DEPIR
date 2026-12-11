@@ -75,7 +75,7 @@ read bytes41–55% lower with4/8 MiB extra host staging, but mixed complete late
 
 These are2^22-point, fixed-order profiled HPC diagnostics; packed stays default,
 coalesced explicit/optional. GPU transfers,writes and disk footprint were unchanged.
-Next [internal row/product pass fusion](../experiments/streaming-rows-product/report.md)
+Next [internal row/product pass fusion94777, submitted](../experiments/streaming-rows-product/report.md#submission94777)
 removes two reads/writes of the working array; product peak grows one row tile
 within the existing FFT peak. No client integration or measured gain yet.
 No full measured encoding time,disk requirement,default Taylor batch or s18 ETA changed.

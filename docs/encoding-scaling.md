@@ -6227,3 +6227,9 @@ always execute their full schedule; only private composed validation skips the
 two row file passes. Ordinary order/origin/error/native/compact/rectangular tests
 passed. Native scalar and CPU/CUDA composed-product checks are next inside the
 existing bounded validation envelope. Client/prefix integration remains deferred.
+
+
+Composed row/product comparison **94777 submitted**, source`657e6176`,
+[receipt/results](../experiments/streaming-rows-product/report.md#submission94777).
+1267 build inputs/selection preflight checked; existing bounded resources unchanged.
+Host notifier registered outside Git,no monitoring or result claim.
