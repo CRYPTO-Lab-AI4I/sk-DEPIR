@@ -217,6 +217,13 @@ func (fileTaylorLink[Word]) ReceiveWindow(int, taylorPacket, []Word) error {
 // This shares Taylor/pass and separable stage order with resident/distributed
 // paths. Arithmetic selection is explicit in the callbacks; no fallback occurs.
 func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64)) (fileFFTStats, error) {
+	return applyFileFFTWithRows(p, first, second, inverse, backend, notice, true)
+}
+
+// Omitting the canonical row pass is internal to a composed spectrum product:
+// its tile operator must supply the forward/inverse rows at that same boundary.
+// Such intermediate files are not completed FFT outputs or reusable artifacts.
+func applyFileFFTWithRows[Word transposeWord](p fileFFTPlan, first, second *os.File, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64), rows bool) (fileFFTStats, error) {
 	var stats fileFFTStats
 	checked, err := newFileFFTPlan(p.Options)
 	var zero Word
@@ -259,7 +266,7 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 	if e != nil {
 		return stats, e
 	}
-	return applyFileFFTRegions(p, input, scratch, inverse, backend, notice)
+	return applyFileFFTRegionsWithRows(p, input, scratch, inverse, backend, notice, rows)
 }
 
 // applyFileFFTRegions shares the same transform body with whole-file execution.
@@ -267,6 +274,10 @@ func applyFileFFT[Word transposeWord](p fileFFTPlan, first, second *os.File, inv
 // never truncates an owning file, and preserves bytes
 // outside both admitted regions. Prefix siblings therefore survive scratch use.
 func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64)) (fileFFTStats, error) {
+	return applyFileFFTRegionsWithRows(p, first, second, inverse, backend, notice, true)
+}
+
+func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64), rows bool) (fileFFTStats, error) {
 	var stats fileFFTStats
 	checked, err := newFileFFTPlan(p.Options)
 	width := uint64(8)
@@ -394,7 +405,12 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 		return e
 	}
 	err = rankAdditiveSchedule(inverse, taylor, func() error {
-		return rankSeparableSchedule(inverse, func() error { return vectors(first, false) },
+		return rankSeparableSchedule(inverse, func() error {
+			if !rows {
+				return nil
+			}
+			return vectors(first, false)
+		},
 			func() error { return transpose(p.Forward, first, second, "file-transpose-columns") },
 			func() error { return vectors(second, true) },
 			func() error { return transpose(p.Backward, second, first, "file-transpose-rows") })

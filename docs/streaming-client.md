@@ -664,5 +664,8 @@ preserves short/error-read destinations, file/region bounds and counters.
 Big-endian hosts use explicit little-endian scalar conversion. Five-byte compact
 fields keep their separate validated codec, including padding checks. No new
 public option, buffer, artifact/output format, arithmetic or GPU requirement.
-[Candidate validation/status](../experiments/streaming-native-io/report.md); no
-complete-runtime benefit or s18 support is claimed before measured evidence.
+[Bounded native-I/O comparison94775 passed](../experiments/streaming-native-io/report.md#verified-result94775);
+full-size benefit and s18 support remain unmeasured. [Source-read comparison94776](../experiments/streaming-taylor-sources/report.md#verified-result94776)
+saved bytes with mixed complete times; coalescing stays explicit/optional.
+The [row/product fusion prototype](../experiments/streaming-rows-product/report.md)
+is private validation code and does not change this client or its options.

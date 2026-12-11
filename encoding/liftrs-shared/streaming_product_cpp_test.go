@@ -62,7 +62,7 @@ func streamingProductFixture[Word transposeWord](t *testing.T, s, dim int) ([]Wo
 
 // Cheap no-device end-to-end file product preflight for the same scalar fixture,
 // FFT schedule and unaligned read-only section; no full resident FFT oracle.
-func checkStreamingFileProductCPU[Word transposeWord](t *testing.T, s int, packing bool) {
+func checkStreamingFileProductCPU[Word transposeWord](t *testing.T, s int, packing, fused bool) {
 	left, spectrum, want := streamingProductFixture[Word](t, s, 8)
 	width, n := uint64(4), uint64(len(left))
 	if s > 16 {
@@ -107,27 +107,27 @@ func checkStreamingFileProductCPU[Word transposeWord](t *testing.T, s int, packi
 	}
 	defer source.Close()
 	backend := cpuFileFFTBackend[Word](m, p, 4)
-	if _, err = applyFileFFT(p, work, scratch, false, backend, nil); err != nil {
-		t.Fatal(err)
-	}
-	cap := 3 * p.TileWords * width
-	if packing {
-		cap = 4 * p.TileWords * width
-	}
-	stats, e := filePointwise(work, source, 53, n, p.TileWords, cap, cppFileProduct[Word](m, 4), nil, fieldBits)
+	combined, e := fileSpectrumProduct(p, work, scratch, source, 53, backend, cppFileProduct[Word](m, 4), nil, fused)
+	stats := combined.Product
 	if e != nil || stats.ReadBytes != n*(width+p.Options.storedWidth()) || stats.WriteBytes != n*p.Options.storedWidth() {
 		t.Fatal("product physical payload", stats, e)
-	}
-	if _, err = applyFileFFT(p, work, scratch, true, backend, nil); err != nil {
-		t.Fatal(err)
 	}
 	if raw, e := readFieldFFTFixture(path, n*width, fieldBits); e != nil || !bytes.Equal(raw, fileFFTWordBytes(want, width)) {
 		t.Fatal("product scalar oracle", e)
 	}
 }
 
-func TestStreamingFileProductCPU(t *testing.T) { checkStreamingFileProductCPU[uint32](t, 4, false) }
+func TestStreamingFileProductCPU(t *testing.T) {
+	checkStreamingFileProductCPU[uint32](t, 4, false, false)
+}
 func TestStreamingByteFieldsProductCPU(t *testing.T) {
-	checkStreamingFileProductCPU[uint32](t, 16, true)
-	checkStreamingFileProductCPU[uint64](t, 18, true)
+	checkStreamingFileProductCPU[uint32](t, 16, true, false)
+	checkStreamingFileProductCPU[uint64](t, 18, true, false)
+}
+
+func TestStreamingSpectrumRowsCPU(t *testing.T) {
+	checkStreamingFileProductCPU[uint32](t, 4, false, true)
+	checkStreamingFileProductCPU[uint32](t, 16, false, true)
+	checkStreamingFileProductCPU[uint64](t, 18, false, true)
+	checkStreamingFileProductCPU[uint64](t, 18, true, true)
 }

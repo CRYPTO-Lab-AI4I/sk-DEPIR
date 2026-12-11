@@ -6207,3 +6207,23 @@ Current-batch source comparison **94776 submitted**, source`ee2df156`,
 [receipt/results](../experiments/streaming-taylor-sources/report.md#submission94776).
 1260 build inputs/selection preflight checked; existing bounded resources unchanged.
 Host notifier registered outside Git, no monitoring or results.
+
+
+### Source reads verified; compose boundary rows/product (STREAM-056)
+
+[94776 verified](../experiments/streaming-taylor-sources/report.md#verified-result94776):
+1260 source inputs,48 payloads912 MiB,all24 direction/backend/oracle/inverse,
+GPU/file/callback/staging/guard checks and profiles passed. CPU s16/native0.8%
+slower,s18/native1.8% faster,s18/byte3.9% faster; hybrid0.5% faster,2.0% slower,
+9.9% faster,respectively. Read bytes41–55% lower do not establish a general
+complete win. Keep coalescing optional,packed default and s18 ETA unchanged.
+
+[Next internal prototype](../experiments/streaming-rows-product/report.md) composes
+forward-final rows/product/inverse-first rows in one visit. Exact saving2*N*stored
+bytes read and written,no arithmetic/GPU/storage/recomputation change. Product
+uses one existing row tile,raising phase payload3→4 tiles native or4→5 compact,
+matching current FFT peak; physical/full-size heap unmeasured. Existing FFT APIs
+always execute their full schedule; only private composed validation skips the
+two row file passes. Ordinary order/origin/error/native/compact/rectangular tests
+passed. Native scalar and CPU/CUDA composed-product checks are next inside the
+existing bounded validation envelope. Client/prefix integration remains deferred.

@@ -1,0 +1,6 @@
+HPC2026-12-11, pre-submission, no new GPU work.
+PASS: CGO_ENABLED=0 Go1.27.3/GOMAXPROCS2,selected SpectrumRows/FIlePointwise/NativeIO/Coalesced/FileFFTPlan tests,0.022s. Outer25s/test15s,retained Go cache.
+Initial fake-row callback used row-major instead of interleaved layout; corrected fixture then all ordinary checks pass.
+PASS: rows-product controller2/source-read controller2 regressions. Exact read/write and GPU/callback/staging identities; no speedup required.
+PASS: --check unchanged1H200/4cores/16GiB-host/12GiB-RSS/512MiB-device/2GiB-cache/4GiB-scratch/600s-worker/1200s-controller/1800s-scheduler.
+PASS: shell syntax; Go fixture/core formatting. Tagged compilation and scalar/CPU/GPU numerical samples occur inside admitted allocation.

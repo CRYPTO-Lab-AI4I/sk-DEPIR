@@ -49,8 +49,8 @@ full s17/native-versus-packed admission remains pending independently.
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
 | 1 — bounded pass94775; full integration pending | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
-| 2 — existing-option comparison94776 pending | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
-| 3 | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
+| 2 —94776 verified; mixed,packed default | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
+| 3 — private composed prototype, validation pending | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
 | 6 | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
@@ -117,3 +117,22 @@ extra4/8 MiB staging at s16/s18, with lower redundant read bytes but scatter-cop
 cost. No new ABI/kernel/default or recomputation; same GPU transfers and disk.
 Measure exact source traffic and complete CPU/hybrid native/compact transforms
 before developing a new source layout. Mixed results keep this setting optional.
+
+
+## Source-read decision and compatible-pass implementation
+
+[94776 passed](../experiments/streaming-taylor-sources/report.md#verified-result94776):
+source coalescing saved41–55% read bytes, but native hybrid s18 was2% slower;
+compact hybrid improved9.9%. Keep the option explicit and stop another source
+layout sweep for now. No full-size or statistically established gain.
+
+Step3 identifies a safe boundary: forward-final rows → spectrum multiplication
+→ inverse-first rows. The [internal composed prototype](../experiments/streaming-rows-product/report.md)
+uses one row-aligned tile visit, saving2*N*stored bytes each of reads and writes.
+At s18 this projects2 TiB native or1.25 TiB compact traffic removed per product;
+not a runtime prediction or a disk-capacity saving. The product phase adds the
+existing row-packing tile,matching the overall admitted FFT peak rather than
+raising it. Heap retention,RSS and complete performance still need measurement.
+No new transforms/transfer/representation/default. Ordinary32/64-bit,wide values,
+rectangular/in-place/compact/order/error checks passed. Validate complete scalar
+convolution and exact arithmetic/GPU/I/O work before any client integration.

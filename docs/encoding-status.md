@@ -64,9 +64,21 @@ Native bulk file I/O **passed bounded comparison94775**: CPU native transforms
 CPU0.9% slower/hybrid0.4% faster. [Exact timings, unchanged buffers/I/O and limits](../experiments/streaming-native-io/report.md#verified-result94775).
 These are fixed-order2^22-point component results, not full s18 encoding or a
 new ETA. Earlier94774 selector failure and its partial evidence remain preserved.
-Next [current-batch coalesced Taylor reads94776, submitted](../experiments/streaming-taylor-sources/report.md#submission94776)
-add4/8 MiB optional host staging, with the same arithmetic/GPU traffic/disk.
-No full measured encoding time, disk requirement or default Taylor batch changed.
+[Current-batch source comparison94776 passed](../experiments/streaming-taylor-sources/report.md#verified-result94776):
+read bytes41–55% lower with4/8 MiB extra host staging, but mixed complete latency.
+
+| Bounded field/storage | CPU complete-time change | Hybrid complete-time change | Extra staging |
+|---|---|---|---|
+|s16 native |0.8% slower |0.5% faster |4 MiB |
+|s18 native |1.8% faster |2.0% slower |8 MiB |
+|s18 five-byte |3.9% faster |9.9% faster |8 MiB |
+
+These are2^22-point, fixed-order profiled HPC diagnostics; packed stays default,
+coalesced explicit/optional. GPU transfers,writes and disk footprint were unchanged.
+Next [internal row/product pass fusion](../experiments/streaming-rows-product/report.md)
+removes two reads/writes of the working array; product peak grows one row tile
+within the existing FFT peak. No client integration or measured gain yet.
+No full measured encoding time,disk requirement,default Taylor batch or s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 

@@ -15,6 +15,7 @@ EXPECTED = (('s16-native',16,8,0), ('s18-native',18,5,0), ('s18-byte',18,5,36))
 QUICK = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?|CallbackProfile)$'
 ORDINARY = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?)$'
 NUMERICAL = 'TestStreamingTaylorSourceProfile'
+LABEL = 'sources'
 
 
 def verify(rows):
@@ -39,7 +40,7 @@ def workload(run, source, cache, out, record, env, go):
     CHECK(QUICK, ORDINARY, NUMERICAL)
     assert shutil.which('nvcc')
     env['GOMAXPROCS'] = '4'
-    library, binary = cache/'libliftrs-cuda.so', cache/'sources.test'
+    library, binary = cache/'libliftrs-cuda.so', cache/(LABEL+'.test')
     run('cuda-build', ['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library], source, 180)
     run('build', [go,'test','-tags','liftrs_cpp,liftrs_cuda','-c','-o',binary,'./encoding/liftrs-shared'], source, 420)
     record['library'] = dict(path=str(library), bytes=library.stat().st_size, sha256=hashlib.sha256(library.read_bytes()).hexdigest())
@@ -47,7 +48,7 @@ def workload(run, source, cache, out, record, env, go):
     run('filesystem', ['df','-T',cache], source, 15)
     data = cache/'data'; data.mkdir()
     env.update(PIR_STREAM_FFT_OUT=str(out),PIR_STREAM_FFT_CACHE=str(data),PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
-    run('sources', [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')], source, 615)
+    run(LABEL, [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')], source, 615)
     record['cases'] = verify(json.loads((out/'cases.json').read_text()))
     run('profile', [go,'tool','pprof','-top','-nodecount=30',binary,out/'cpu.pprof'], source, 60)
     env['CGO_ENABLED'] = '0'

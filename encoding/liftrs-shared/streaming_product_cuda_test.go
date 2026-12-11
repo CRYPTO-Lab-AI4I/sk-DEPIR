@@ -3,6 +3,8 @@
 package liftrs
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
@@ -13,7 +15,13 @@ import (
 	"time"
 )
 
-func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, cache string) map[string]any {
+type fileProductIntegrationOptions struct {
+	FuseRows, InPlace, FieldPacking, ProfileCallbacks bool
+	TileWords, Edge                                   uint64
+	Fused                                             int
+}
+
+func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, cache string, options ...fileProductIntegrationOptions) map[string]any {
 	t.Helper()
 	startFixture := time.Now()
 	left, spectrum, want := streamingProductFixture[Word](t, s, dim)
@@ -24,7 +32,18 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 	}
 	width := uint64(h.ExtensionBytes)
 	n := uint64(len(left))
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: 8192 * width, TransposeEdge: 64, HostLimit: 4 << 20, FuseLevels: 3})
+	cfg := fileProductIntegrationOptions{TileWords: 8192, Edge: 64, Fused: 3}
+	if len(options) > 1 {
+		t.Fatal("product fixture options")
+	}
+	if len(options) == 1 {
+		cfg = options[0]
+	}
+	fieldBits := 0
+	if cfg.FieldPacking {
+		fieldBits = 2 * s
+	}
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, TileBytes: cfg.TileWords * width, TransposeEdge: cfg.Edge, HostLimit: 4 << 20, FuseLevels: cfg.Fused, InPlace: cfg.InPlace, FieldBits: fieldBits})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,7 +59,8 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 	inputBytes, spectrumBytes, wantBytes := fileFFTWordBytes(left, width), fileFFTWordBytes(spectrum, width), fileFFTWordBytes(want, width)
 	sectionOffset := uint64(53) // Real canonical headers can leave unaligned sections.
 	sourcePath := filepath.Join(directory, "spectrum-section.bin")
-	if err = os.WriteFile(sourcePath, append(make([]byte, sectionOffset), spectrumBytes...), 0600); err != nil {
+	sourceBytes := append(make([]byte, sectionOffset), spectrumBytes...)
+	if err = os.WriteFile(sourcePath, sourceBytes, 0600); err != nil {
 		t.Fatal(err)
 	}
 	source, err := os.Open(sourcePath)
@@ -62,6 +82,13 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 		}
 	}()
 	var samples []map[string]any
+	phaseTiles := uint64(3)
+	if cfg.FieldPacking {
+		phaseTiles++
+	}
+	if cfg.FuseRows {
+		phaseTiles++
+	}
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		backend := cpu
 		var h2d, d2h, calls, fftPayload, fftDownload, fftCalls uint64
@@ -102,8 +129,19 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 				return fmt.Errorf("product width")
 			}
 		}
+		var callbackProfile *fileCallbackProfile
+		if cfg.ProfileCallbacks {
+			backend, callbackProfile = profileFileCallbacks(backend)
+		}
+		arithmetic := product
+		var productCalls, productWords uint64
+		product = func(left, right []Word) error {
+			productCalls++
+			productWords += uint64(len(left))
+			return arithmetic(left, right)
+		}
 		path := filepath.Join(directory, name+"-work.bin")
-		if err = os.WriteFile(path, inputBytes, 0600); err != nil {
+		if err = writeFieldFFTFixture(path, inputBytes, fieldBits); err != nil {
 			t.Fatal(err)
 		}
 		work, e := os.OpenFile(path, os.O_RDWR, 0600)
@@ -125,31 +163,24 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 			}
 		}
 		streamTileEvent(label, "started", 0, n, "values", nil)
-		forward, e := applyFileFFT(p, work, scratch, false, backend, notice)
+		composition, e := fileSpectrumProduct(p, work, scratch, source, sectionOffset, backend, product, notice, cfg.FuseRows)
 		if e != nil {
 			work.Close()
 			scratch.Close()
 			t.Fatal(e)
 		}
-		point, e := filePointwise(work, source, sectionOffset, n, p.TileWords, 3*p.TileWords*width, product, func(done, total uint64) { notice("pointwise", done, total) })
-		if e != nil {
-			work.Close()
-			scratch.Close()
-			t.Fatal(e)
-		}
-		inverse, e := applyFileFFT(p, work, scratch, true, backend, notice)
-		if e != nil {
-			work.Close()
-			scratch.Close()
-			t.Fatal(e)
-		}
+		forward, point, inverse := composition.Forward, composition.Product, composition.Inverse
 		if e = work.Sync(); e != nil {
 			work.Close()
 			scratch.Close()
 			t.Fatal(e)
 		}
 		seconds := time.Since(start).Seconds()
-		hash, e := checkFileFFTSaved(path, wantBytes)
+		decoded, e := readFieldFFTFixture(path, n*width, fieldBits)
+		if e == nil && !bytes.Equal(decoded, wantBytes) {
+			e = fmt.Errorf("product scalar oracle")
+		}
+		hash := fmt.Sprintf("%x", sha256.Sum256(decoded))
 		if e != nil {
 			work.Close()
 			scratch.Close()
@@ -162,12 +193,38 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 				t.Fatal("owned device cap")
 			}
 		}
-		samples = append(samples, map[string]any{"backend": name, "total_seconds": seconds, "pointwise_seconds": point.Pointwise.Seconds(), "pointwise_read_calls": point.ReadCalls, "pointwise_write_calls": point.WriteCalls, "pointwise_read_bytes": point.ReadBytes, "pointwise_write_bytes": point.WriteBytes, "fft_read_bytes": forward.ReadBytes + inverse.ReadBytes, "fft_write_bytes": forward.WriteBytes + inverse.WriteBytes, "output_sha256": hash, "oracle_matches": true, "owned_device_bytes": owned, "gpu_H2D_payload_bytes": h2d + fftPayload, "gpu_D2H_payload_bytes": d2h + fftDownload, "gpu_taylor_source_return_bytes_saved": fftPayload - fftDownload, "gpu_tile_calls": calls + fftCalls})
+		sample := map[string]any{
+			"backend": name, "total_seconds": seconds, "output_sha256": hash, "oracle_matches": true,
+			"pointwise_seconds":    point.Pointwise.Seconds(),
+			"pointwise_read_calls": point.ReadCalls, "pointwise_write_calls": point.WriteCalls,
+			"pointwise_read_bytes": point.ReadBytes, "pointwise_write_bytes": point.WriteBytes,
+			"fft_read_calls": forward.ReadCalls + inverse.ReadCalls, "fft_write_calls": forward.WriteCalls + inverse.WriteCalls,
+			"fft_read_bytes": forward.ReadBytes + inverse.ReadBytes, "fft_write_bytes": forward.WriteBytes + inverse.WriteBytes,
+			"owned_device_bytes": owned, "gpu_H2D_payload_bytes": h2d + fftPayload, "gpu_D2H_payload_bytes": d2h + fftDownload,
+			"gpu_taylor_source_return_bytes_saved": fftPayload - fftDownload, "gpu_tile_calls": calls + fftCalls,
+			"product_calls": productCalls, "product_words": productWords,
+		}
+		if callbackProfile != nil {
+			sample["callbacks"] = callbackProfile.values()
+		}
+		if cfg.FuseRows {
+			sample["fused_rows_product_seconds"] = point.Pointwise.Seconds()
+			sample["pointwise_seconds"] = float64(0)
+		}
+		samples = append(samples, sample)
 		streamTileEvent(label, "verified", n, n, "values", map[string]any{"total_seconds": seconds})
 		work.Close()
 		scratch.Close()
 	}
-	return map[string]any{"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": p.TileWords, "section_offset": sectionOffset, "storage_host_payload_bytes": p.HostPayloadBytes, "pointwise_host_payload_bytes": 3 * p.TileWords * width, "fixture_seconds": fixtureSeconds, "samples": samples}
+	return map[string]any{
+		"s": s, "dimension": dim, "elements": n, "width": width, "tile_words": p.TileWords, "section_offset": sectionOffset,
+		"storage_host_payload_bytes": p.HostPayloadBytes, "pointwise_host_payload_bytes": phaseTiles * p.TileWords * width,
+		"row_fusion": cfg.FuseRows, "in_place": cfg.InPlace, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(),
+		"input_sha256":            fmt.Sprintf("%x", sha256.Sum256(inputBytes)),
+		"oracle_sha256":           fmt.Sprintf("%x", sha256.Sum256(wantBytes)),
+		"spectrum_section_sha256": fmt.Sprintf("%x", sha256.Sum256(sourceBytes)),
+		"fixture_seconds":         fixtureSeconds, "samples": samples,
+	}
 }
 
 func TestStreamingFileProductIntegration(t *testing.T) {

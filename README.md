@@ -195,8 +195,11 @@ after its baseline passed. [Correction and preserved partial evidence](experimen
 [Retry94775 passed](experiments/streaming-native-io/report.md#verified-result94775):
 native bounded complete CPU transforms were5–11% faster, hybrid12–24%; compact
 controls were essentially unchanged. These fixed-order subdomain results do not
-establish full s18 speedup. Next is the [current-batch Taylor source-read comparison](experiments/streaming-taylor-sources/report.md),
-using an extra4/8 MiB optional host staging, identical arithmetic/GPU traffic/disk.
+establish full s18 speedup. [Taylor source comparison94776 passed](experiments/streaming-taylor-sources/report.md#verified-result94776):
+41–55% fewer read bytes with4/8 MiB extra staging, but mixed complete timings;
+packed remains default. Next is the [internal row/product pass-fusion prototype](experiments/streaming-rows-product/report.md),
+which removes two working-array reads and writes per product. Its product phase
+uses one row tile within the existing FFT peak; client integration/timing pending.
 
 ## Implementation and validation history
 

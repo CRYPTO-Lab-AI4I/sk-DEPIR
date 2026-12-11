@@ -1,6 +1,6 @@
 # Current-batch Taylor source reads
 
-STREAM-055. Job94776 submitted after verified94775 native I/O improvement; no new numerical
+STREAM-055/056. Job94776 passed and verified. No new numerical
 algorithm, public option, file representation or default. [Runner](run.py),
 [Slurm wrapper](run.sbatch), [regressions](test_controller.py), [analyzer](analyze.py),
 [shared fixture](../../encoding/liftrs-shared/streaming_taylor_source_profile_test.go),
@@ -118,3 +118,50 @@ The existing one-H200/four-core/16-GiB-host/512-MiB-device/2-GiB-retained/
 registered outside Git. No scheduler state/log/results inspection or result claim.
 After completion, use analyze.py and update the main scaling reference; optional
 coalesced reads are not promoted merely because reads fall.
+
+
+## Verified result94776
+
+[Receipt](submission.json), [results](runs/sources-01/results.json),
+[analysis](runs/sources-01/analysis.json), [samples](runs/sources-01/cases.json),
+[profile](runs/sources-01/cpu.pprof), [profile summary](runs/sources-01/profile.log),
+[Slurm log](slurm-94776.log). Sourceee2df156,1260 source hashes,library seal,
+48 payload hashes912 MiB,all24 directional CPU/hybrid scalar-oracle/inverse,
+file/callback/transfer/staging checks,ordinary tests and guards passed.
+Controller154.066 seconds,sampled numerical group RSS380.691 MiB.
+
+Means of one forward plus one inverse transform,4 CPU workers/one H200,
+2^22 points, packed→coalesced fixed order on profiled warm HPC NFS:
+
+| Field /storage | CPU complete time | Hybrid complete time | Extra host staging |
+|---|---|---|---|
+| s16 native |2.795 →2.817 seconds (0.8% slower) |0.789 →0.785 seconds (0.5% faster) |4 MiB |
+| s18 native |3.617 →3.550 seconds (1.8% faster) |1.245 →1.270 seconds (2.0% slower) |8 MiB |
+| s18 five-byte |3.819 →3.672 seconds (3.9% faster) |1.494 →1.345 seconds (9.9% faster) |8 MiB |
+
+Per transform, read volume379.988→223.836 MiB at s16 (41.1% lower); s18 native
+1359.953→615.609 MiB and five-byte849.971→384.756 MiB (54.7% lower). Read calls
+17391→16763 at s16,19127→17067 at s18. Writes,callback work/GPU traffic/owned
+allocation and disk payload match exactly. Executor principal buffers grow
+16→20 MiB,32→40 MiB,40→48 MiB for the three cases; process RSS is a suite-wide
+peak, not an isolated staging measurement or physical-memory minimum.
+
+**Decision:** leave coalescing optional, packed remains default. Native hybrid
+forward at s16 and both s18 directions slowed; this is not a generally faster
+mode. Compact hybrid improved in both directions but this fixed-order pair does
+not establish a full-size speedup or justify a global default. Preserve all
+regressions and unchanged-phase variation. No new s18 ETA.
+
+Read-volume reduction without consistent complete gain does not justify another
+source-layout sweep now. Continue the recorded compatible-pass audit: final
+forward rows → spectrum multiplication → first inverse rows can share one tile
+visit. [Composed product prototype and exact resource/validation plan](../streaming-rows-product/report.md).
+This leaves arithmetic/source representation/GPU payloads intact, while avoiding
+two reads and two writes of each work array. It is not yet a client integration.
+
+
+The guarded workload now takes an internal`LABEL` (default`sources`) so the
+[row/product experiment](../streaming-rows-product/report.md) can reuse the same
+build/profile/resource/environment/retention machinery with truthful phase names.
+This leaves94776 workload and measured methodology unchanged. Selection/budget
+regressions for both callers pass.

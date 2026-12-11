@@ -1,0 +1,59 @@
+{
+  "status": "verified",
+  "job_id": "94776",
+  "revision": "ee2df15632bce3fe445d878d264f23e1fa1f062a",
+  "source_files": 1260,
+  "payloads": 48,
+  "controller_seconds": 154.06568474322557,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "packed_seconds": 2.7948071284999996,
+      "coalesced_seconds": 2.8168936105,
+      "reduction_percent": -0.7902685582405367,
+      "extra_host_staging_MiB": 4.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "packed_seconds": 0.7888599485,
+      "coalesced_seconds": 0.7847879965,
+      "reduction_percent": 0.5161818657092088,
+      "extra_host_staging_MiB": 4.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "packed_seconds": 3.6169097944999997,
+      "coalesced_seconds": 3.5502700144999997,
+      "reduction_percent": 1.8424507047793859,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "packed_seconds": 1.245041659,
+      "coalesced_seconds": 1.2703591565,
+      "reduction_percent": -2.033465893850872,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "packed_seconds": 3.8190465455,
+      "coalesced_seconds": 3.6718275235,
+      "reduction_percent": 3.854863255685337,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "packed_seconds": 1.4938246215,
+      "coalesced_seconds": 1.3454612945,
+      "reduction_percent": 9.931776787225754,
+      "extra_host_staging_MiB": 8.0
+    }
+  ],
+  "limitations": "Fixed-order packed then coalesced, one forward/inverse per case/backend, profiled warm HPC NFS dimension22; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum."
+}
