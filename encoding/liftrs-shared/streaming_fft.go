@@ -1,7 +1,6 @@
 package liftrs
 
 import (
-	"encoding/binary"
 	"fmt"
 	"io"
 	"math"
@@ -152,13 +151,7 @@ func (s *fileWordStore[Word]) readAt(source io.ReaderAt, byteOffset uint64, targ
 		}
 		return err
 	}
-	for j := range target {
-		if s.width == 4 {
-			target[j] = Word(binary.LittleEndian.Uint32(raw[uint64(j)*s.width:]))
-		} else {
-			target[j] = Word(binary.LittleEndian.Uint64(raw[uint64(j)*s.width:]))
-		}
-	}
+	decodeFileWords(target, raw, streamingLittleEndian)
 	return nil
 }
 func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
@@ -174,14 +167,7 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 			return err
 		}
 	}
-	raw := s.raw[:size]
-	for j, v := range source {
-		if s.width == 4 {
-			binary.LittleEndian.PutUint32(raw[uint64(j)*s.width:], uint32(v))
-		} else {
-			binary.LittleEndian.PutUint64(raw[uint64(j)*s.width:], uint64(v))
-		}
-	}
+	raw := encodeFileWords(source, s.raw[:size], streamingLittleEndian)
 	n, err := s.file.WriteAt(raw, int64(offset*s.width))
 	s.stats.WriteCalls++
 	s.stats.WriteBytes += storedTransferBytes(s.file, n)

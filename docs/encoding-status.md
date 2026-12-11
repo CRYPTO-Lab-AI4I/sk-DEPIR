@@ -54,7 +54,14 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
 |16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4733.352 seconds; encoding 4710.514 seconds (1 h 18 min 31 s); sampled host RSS 1377.012 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94755 small arm passed independent audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768) |
 |17 |Full streaming not run |Not run; projected9–26 hours. Header plan host buffers + reserve1146.688 MiB; device payload + reserve320 MiB; work128 GiB native /80 GiB optional packed. Actual memory/runtime unmeasured |[Both presets prepared; resource approval pending](../experiments/streaming-s17-gpu/report.md) |
-|18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
+|18 |Not run; projected encoding 4–12 days |Not run; model encoding ~47 hours, coarse 36–120 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
+
+**Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
+Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
+at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
+Native file-I/O candidate implemented for shared CPU/GPU execution; performance
+pending [bounded paired validation](../experiments/streaming-native-io/report.md).
+No measured time, memory, disk requirement or default Taylor batch changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 
@@ -150,7 +157,7 @@ measurements above and [optimized disk models](#disk-reduction-without-recomputa
 This historical reserve includes two reused transform/ordering files, a full artifact cache,
 packed output staging, packed input and20% spare space. Larger duplicate files
 or recovery generations are extra. At s18, work files are1024 GiB; encoding
-artifact572.723 GiB; packed output144 GiB. The old disk-mode rows below describe
+artifact572.723 GiB; packed output 144 GiB. The old disk-mode rows below describe
 its owning input/output implementation and must not be interpreted as this new
 bounded-memory client. All existing resident CPU/GPU defaults remain available.
 

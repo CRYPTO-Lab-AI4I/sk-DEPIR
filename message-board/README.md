@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 18:34 | STREAM-053 | Started | [Plan measured streaming optimizations and remove native I/O conversion](2026-12-11-1834-codex-stream-053-started.md) |
 | 2026-12-11 17:08 | STREAM-052 | Handoff | [Full pair audit verified; concrete s17 native/packed budgets await approval](2026-12-11-1708-codex-stream-052-handoff.md) |
 | 2026-12-11 16:39 | STREAM-052 | Started | [Verify full-pair audit and prepare concrete s17 streaming admission](2026-12-11-1639-codex-stream-052-started.md) |
 | 2026-12-11 16:38 | STREAM-051 | Handoff | [Full pair slower with large batches; CPU audit94768 submitted](2026-12-11-1638-codex-stream-051-handoff.md) |

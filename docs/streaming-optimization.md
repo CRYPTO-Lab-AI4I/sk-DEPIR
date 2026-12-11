@@ -1,0 +1,104 @@
+# Streaming encoding optimization plan
+
+Current plan: STREAM-053, December 11, 2026. Scope: fast mathematical encoding
+on a modest client, retaining CPU and optional GPU execution. Permutation/masking
+remain deferred. [Primary results and capacity reference](encoding-status.md),
+[client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
+This plan supersedes batch-size-only tuning as the immediate runtime priority.
+
+## Baseline and measurable goals
+
+Use the verified [s16 small-batch result94755/audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768)
+as the GPU baseline: **4710.514 seconds (1 h 18 min 31 s)**, four CPU workers,
+one H200, 1377.012 MiB sampled process RSS, 257.569 MiB owned GPU allocation,
+20 GiB work and an 8 GiB tightly packed output. The larger batch took5431.752
+seconds; keep the small default and stop batch-size-only sweeps. CPU streaming
+is fully measured through [s15:3238.081 seconds (53 min 58 s)](../experiments/streaming-s15-cpu/report.md#verified-result-94713).
+Resident s17 results are separate architectures, not streaming measurements.
+
+The s16 coefficient profile attributes54.6% of encoding wall time to Taylor,
+16.6% to output,9.5% to coefficient transposes,8.5% to columns,8.0% to rows and
+1.5% to pointwise work. Remaining time is outside those named coefficient phases.
+Coefficient I/O alone is **1.981 TiB read +0.623 TiB written**. These are serialized
+logical file counters, not physical storage-device traffic or hardware bandwidth.
+Do not sum nested callback/CPU profile times into these wall-time shares.
+
+| Engineering objective | First goal | Stretch goal | Evidence required |
+|---|---|---|---|
+| s18 GPU-assisted encoding, four CPU workers +one commodity GPU | At most24 hours | At most12 hours | Complete verified run; H200 is the available HPC reference, consumer speed unknown |
+| s18 CPU-only encoding, four workers | At most4 days | At most48 hours | Complete verified run, no CUDA dependency |
+| Client RAM | Fit16 GiB total client RAM | Reduce measured minimum after runtime work | Measure process/cgroup memory and file cache; a16-GiB job request alone is insufficient |
+| GPU memory | Stay within512 MiB owned allocations plus separately reported driver/context | Preserve a practical small-VRAM backend | Measure allocations, context and transfer staging, not just kernel arrays |
+| Working disk | Do not exceed native512 GiB or explicit packed384 GiB at s18 | Remove a material file/pass without recomputation | Complete lifetime inventory; do not count final144-GiB output twice |
+
+These are provisional engineering targets set for this plan, **not achieved
+results, runtime bounds or authorization for larger experiments**. Current s18
+GPU model is about 47 hours (coarse 36–120 hours); CPU estimate is4–12 days. Even
+halving Taylor alone gives only about 1.38x overall speedup under the s16 profile
+shares. Removing all Taylor work would still leave about 21.4 hours in the47-hour
+model. The12-hour goal therefore needs improvements outside Taylor as well.
+No optimization factors may be multiplied without an integrated measurement.
+
+## Concrete work packages and decision gates
+
+Implement one change at a time in shared scheduling/storage or the appropriate
+backend, keeping independent references. Reuse existing profiles before adding
+new measurements. Bounded experiments use the already admitted small envelope;
+full s17/native-versus-packed admission remains pending independently.
+
+| Order | Concrete implementation / investigation | Measurable gate and next decision |
+|---|---|---|
+| 1 — started | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
+| 2 | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
+| 3 | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
+| 4 | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
+| 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
+| 6 | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
+
+Orders2–5 are conditional: reprioritize from measured complete costs, rather than
+finishing every speculative branch. A useful component goal is at least 10% lower
+complete representative-transform latency or a substantial exact byte reduction;
+that is a triage target, not a significance test. One fixed-order pair is only a
+screen. If noisy/mixed or unchanged phases move, do not claim a general gain or
+promote a tuning default; repeat only the affected matched case when necessary.
+Before a full-size promotion seek an end-to-end gain, retaining all regressions.
+
+## Resource and trade-off ledger
+
+| Change | RAM / GPU memory | Computation / transfers / disk | Runtime decision |
+|---|---|---|---|
+| Native I/O candidate | No additional planned buffers; read staging retained | Removes per-element native serialization and a write-side staging copy on little-endian hosts; identical file/GPU traffic and storage | Unknown complete benefit; first bounded comparison prepared |
+| Source-window reuse/coalescing | Prefer existing tile; any extra staging must be planned | Fewer redundant reads, possible host gathering/copy work; kernel layout may need a separate design | Existing coalesced option had mixed complete times; never assume byte savings imply speed |
+| Joining compatible passes | Aim for existing tile and fewer live files | Removes an intermediate write/read only where dependencies permit; no recomputation | Benefit unknown; prove saved passes and measure composed execution |
+| Public fixed-code transformed data | Additional downloaded or retained public data unless it replaces another section | Less repeated client setup/transformation, extra server preparation/transfer/checksum work | Compare first use and repeated use; no new artifact is implemented by this plan |
+| Native/GPU fused CPU-heavy work | Metadata/device scratch may grow; quantify per backend | May reduce CPU work but add GPU transfers/launches | Use complete hybrid latency, including setup; no assumed GPU win |
+| Two-way overlap | Example: one extra 64-MiB host tile and one 64-MiB device tile, plus pinned/driver overhead; exact design unimplemented | Same useful bytes, possible queue/copy overhead; no larger work files intended | Only if measured overlap pays for extra buffers; explicit selection when budgets differ |
+| Optional five-byte fields | Same native arithmetic plus conversion workspace | s18 work512→384 GiB; lower serialized bytes, extra codec work | Full-size cost unknown; keep explicit and never silently choose a slower mode when the faster path fits |
+
+The host library cap is2 GiB and process guard12 GiB inside a16-GiB request for
+current small runs. Neither is a validated s18 physical-memory minimum. Metadata,
+CUDA context, allocator retention and page cache need separate reporting. Do not
+reduce safety headroom to fit a candidate. The native I/O change has no new
+allocation or arithmetic/storage trade-off, so it requires no new tuning option.
+
+## Storage, estimates and validation boundaries
+
+At s18 the packed plaintext is34.157 GiB, required public encoding artifact572.723
+GiB and tight output 144 GiB. Work including output is512 GiB native or384 GiB
+explicit packed. A client retaining the whole artifact/input needs about 1.31 TiB
+native or 1.16 TiB packed with 20% headroom; a duplicate benchmark oracle is extra.
+Remote download/upload adapters can avoid a full artifact/output cache but do not
+remove intermediate transform work. They remain unimplemented; evaluate network
+latency and transfer volume separately before claiming remote-client feasibility.
+
+Update the runtime model using full measurements at each width boundary, not
+bounded kernel throughput alone. Include setup/loading/checksum/recovery and
+publication separately from numerical encoding. Current projections exclude
+network transfer. Keep all caches and profiles; preserve strict output digests,
+ordinary-build recovery and field padding checks. Full s18 streaming runtime,
+physical memory, commodity SSD and laptop/consumer-GPU timings remain unmeasured.
+
+First candidate and exact bounded validation/resource plan:
+[streaming-native-io](../experiments/streaming-native-io/report.md). No full s17
+or s18 allocation is authorized by this document. Jobs over30 seconds are handed
+off with progress logs/results and completion notification, without agent polling.

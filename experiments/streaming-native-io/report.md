@@ -1,0 +1,125 @@
+# Bulk native streaming file I/O
+
+STREAM-053. Candidate implemented; **ordinary-build correctness checks passed,
+CPU/GPU timing pending**. No full-size result or speedup is claimed.
+
+[Runner](run.py), [Slurm wrapper](run.sbatch), [offline controller tests](test_controller.py),
+[post-run analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
+[native adapter](../../encoding/liftrs-shared/streaming_native_io.go),
+[file-store callers](../../encoding/liftrs-shared/streaming_fft.go),
+[focused tests](../../encoding/liftrs-shared/streaming_native_io_test.go),
+[identical baseline/candidate fixture](../../encoding/liftrs-shared/streaming_native_io_profile_test.go),
+[optimization plan](../../docs/streaming-optimization.md).
+Baseline revision: `d09f3734fb2998d1a4c45de8551587b6238cb5a2`. The candidate
+revision is pinned by the submission receipt when submitted. No preprocessing,
+full database, full s17 admission or new storage layout is part of this test.
+
+## Motivation and first implementation
+
+The verified [full s16 baseline94755/audit94768](../streaming-s16-batches/report.md#verified-result-94755-audit-94768)
+encoded in 4710.514 seconds. Coefficient Taylor took 2572.308 seconds, output
+782.967 seconds; coefficient serialized file traffic was 2177832317372 bytes read
+and 685044531200 bytes written (1.981 and 0.623 TiB). These are logical counters,
+not physical disk traffic. Large Taylor batches reduced calls without reducing
+bytes and were 15.3% slower in the full pair. The first new change removes work
+inside existing native transfers, without another batch-size sweep.
+
+`fileWordStore` previously decoded/encoded native words individually through
+little-endian integer operations. On little-endian hosts, decode now bulk-copies
+from successful read staging into words, and encode borrows the pointer-free
+word slice as bytes for the synchronous WriterAt call. The unsafe byte view is
+isolated and bounded to the live word slice; it may not be retained or used for
+asynchronous work. Empty slices are handled without taking element zero.
+No pointer-bearing value is reinterpreted. Tests force the scalar portable
+fallback and compare against independent encoding/binary bytes.
+
+Reads deliberately **retain byte staging**: direct reads into words would alter
+the destination on a partial/error read. All previous file extent, staging-cap,
+short-I/O and counter behavior is retained. The generic type is only uint32 or
+uint64; private callers derive the matching width from validated plans. Native
+code-file sections can start at unaligned byte offsets; no aligned mmap or file
+reinterpretation is introduced. Five-byte packed fields retain their validated
+direct codec and padding rejection. The compact case is a control for this
+native optimization, though remaining native artifact reads may also benefit.
+
+Memory/time/storage trade-off: no new planned buffers, arithmetic, file calls,
+file/GPU bytes, storage or GPU setup. One write-side memory copy and per-word
+conversion are removed on little-endian hosts. Read staging is not reclaimed.
+Complete speedup remains unknown. Ordinary CPU builds remain CUDA-independent;
+public options, immutable representation, recipe/recovery binding and canonical
+output do not change. Historical validated source remains the baseline.
+
+## Exact bounded comparison and resources
+
+Reuse the admitted small-validation budget: HPC one H200, four CPU cores,
+16 GiB requested RAM, 12 GiB process RSS guard, 8 GiB Go soft cap, 512 MiB owned
+GPU cap (driver/context extra), 2 GiB new retained cache, 4 GiB scratch,
+600-second numerical test per version with 15-second profile flush grace,
+1200-second controller and 1800-second scheduler. No resource increase requested.
+Go1.27.3/GCC14.2/CUDA12.9.1, sm90, shared HPC NFS. Allocation guards and bounded
+native/Go progress logs are inherited from validated runners. Initial environment,
+filesystem, sources and executable paths are checked in the allocation.
+
+For each source revision, measure complete forward and inverse transforms on
+CPU and the explicit CPU-fused/CUDA-window-vector hybrid, dimension22 (2^22
+values). Both use the byte-identical injected fixture, shared sealed unchanged
+CUDA plugin and deterministic retained oracle. Cases:
+
+| Field / storage | Tile / transpose edge / fusion | File executor buffers |
+|---|---|---|
+| s16 native, 4 bytes/value | 1M words /512 /8 levels | 16 MiB |
+| s18 native, 8 bytes/value | 1M words /512 /5 levels | 32 MiB |
+| s18 compact, 5 bytes/value in native8-byte arithmetic | 1M words /512 /5 levels | 40 MiB |
+
+Widths/fusion reflect their different schedules, not an isolated s16/s18
+comparison. Same native/compact s18 input and forward hashes are required.
+Each case saves all four completed samples, output files, clocks/callback counters
+and hashes immediately before the next case. Preserve profiles for both versions.
+Worst-case retention using eight native-width files/case/version is 1280 MiB;
+with 256 MiB binary/metadata allowance it is 1536 MiB, below the 2-GiB cap. This
+reuses the previous diagnostic shape (~125–190 seconds for earlier paired suites)
+with ample setup/build/controller headroom, not a new calibration allocation.
+
+Require byte-identical complete forward outputs and inverse recovery, equal
+oracle/input identities, callback work/counts, file calls/bytes, upload/download
+bytes, owned GPU allocation and planned host buffers. Reject missing controls,
+wrong transfer accounting or changed work. Focused native I/O tests run before
+candidate transforms, including failing reads without target mutation, short
+writes, offsets/sibling regions, empty slices and portable fallback. Existing
+compact-field validation repeats as a control; no new arithmetic/GPU kernel or
+broad sanitizer suite is warranted. The ordinary CGO-disabled checks repeat.
+
+Fixed-order baseline then candidate, one forward/inverse per backend/case,
+profiled warm HPC NFS: this screens an optimization. It is not a statistical
+latency study, full global36 FFT/encoding, laptop/SSD/consumer-GPU measurement,
+physical peak or a new s18 ETA. Include complete transform and phase times;
+callback clocks are nested, not additive. Preserve regressions and investigate
+changed unaffected phases rather than dropping them. A mixed result cannot
+justify a general speedup or a better s18 projection. A full integration follow-up
+is considered only after this comparison, within separately admitted limits.
+
+## Commands, local checks and evidence locations
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-native-io -p test_controller.py
+python3 -B experiments/streaming-native-io/run.py --check
+bash -n experiments/streaming-native-io/run.sbatch
+# Submit only a pinned committed candidate, within the existing small admission.
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-native-io/slurm-%j.log \
+ experiments/streaming-native-io/run.sbatch io-01 --revision <candidate-commit>
+# After completion notification, verify and reconcile saved evidence.
+python3 -B experiments/streaming-native-io/analyze.py
+```
+
+[Local check record](checks.txt). Ordinary Go native/compact-field/capacity/Taylor
+checks passed; focused unsafe-pointer checking also passed. Python controller,
+resource and malformed-evidence checks passed, as did shell syntax. No local
+GPU/numerical benchmark has been run. Documentation links and whitespace are
+checked before submission. Producing revision/command/resources are saved in
+`submission.json`; future results are `runs/io-01/results.json`, samples and
+profiles under `runs/io-01/{baseline,candidate}/`, and Slurm log `slurm-<job>.log`.
+These paths are planned destinations until submission/worker completion, not
+claims of successful results. Large payloads are retained outside Git at
+`.cache/liftrs/streaming-native-io/io-01/`; regenerate through the pinned command.
+No original caches/profiles are deleted. Host notifier remains ignored outside Git.

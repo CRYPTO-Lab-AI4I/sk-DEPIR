@@ -36,8 +36,10 @@ and [retained artifact locations](experiments/distributed-s18-full-preprocessing
 Next is the **[low-memory CPU/CUDA streaming client](docs/encoding-scaling.md#low-memory-streaming-client-plan-scaling-205)**:
 bounded RAM, SSD-backed transforms, verified preprocessing downloads and tightly
 packed output chunks. The initial target is16 GiB client RAM with4–8 CPU workers;
-modeled s18 local storage reserve is2.08 TiB (4 TB SSD capacity class). This is a
-plan, not validated client support. **Fast complete encoding within that memory
+current modeled s18 local storage reserve is about 1.31 TiB native or 1.16 TiB
+with optional packed fields, including the public code/input cache and 20% headroom.
+[Current storage assumptions and runtime goals](docs/streaming-optimization.md).
+Full s18 streaming remains unvalidated. **Fast complete encoding within that memory
 budget is the objective:** optimize I/O, CPU/GPU transfers and output ordering
 throughout development. The naive days-to-weeks estimate is a warning baseline,
 not an accepted runtime target. [Resource estimates and assumptions](experiments/streaming-client-plan/report.md).
@@ -46,7 +48,8 @@ the initial work; Metal is a later backend. [Immediate implementation tasks](doc
 start with a bottleneck/pass-cost audit, then resource planning and measured
 bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
 projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
-Complete-client GPU speedup and transfer costs remain unmeasured. Secret permutation/masking remain
+Complete-client streaming CPU/GPU results are available through s15; GPU streaming
+is verified through s16. Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
@@ -118,7 +121,10 @@ Retained-data budgets mean **disk space**, separate from RAM; see the
 [RAM/disk sizing clarification](experiments/streaming-client-plan/report.md#ram-versus-disk-clarification-2026-12-08). Unfinished
 numerical restart and remote adapters remain unfinished. The code reader uses bounded checksum/range scans,
 retaining no P/spectrum payload arrays.
-**Current priority: reduce working disk without repeating arithmetic.** The
+**Current priority: reduce complete streaming runtime within bounded RAM/storage.**
+The [concrete optimization plan](docs/streaming-optimization.md) sets provisional
+s18 GPU-assisted 24-hour and CPU-only 4-day goals, with stretch 12-hour/48-hour goals.
+These are engineering objectives, not measured feasibility or job admission. The
 [storage study](experiments/streaming-workspace-study/report.md) projects working
 payload of 32/128/512 GiB at s16/17/18 by combining in-place transforms with
 consuming bucket output. The [optional reuse prototype and validation results](
@@ -180,8 +186,10 @@ Working storage is measured at 20 GiB for s16; optional combined byte layouts
 project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18
 streaming runtime and physical peak allocation remain unmeasured.
 The older standard-layout s14 resource request remains deferred.
-Further Taylor call reduction is the runtime priority toward s17–18. No complete
-low-memory s18 encoder or updated full runtime estimate is established.
+The [optimization plan and first native I/O candidate](docs/streaming-optimization.md)
+prioritize serialization, Taylor traffic, file passes and remaining CPU work.
+No further batch-only sweep is planned. Current s18 GPU model is about 47 hours
+(coarse 36–120 hours), CPU 4–12 days; full s18 streaming remains unrun.
 
 ## Implementation and validation history
 

@@ -1,0 +1,13 @@
+2026-12-11, HPC, pre-submission checks; no timing benchmark.
+Go1.27.3, CGO_ENABLED=0, GOMAXPROCS=2, GOTOOLCHAIN=local, GOPROXY=off,
+GOSUMDB=off, GOPATH=.cache/liftrs/toolchains/gopath,
+GOCACHE=/tmp/sk-depir-stream-046-go-cache; each outer timeout25s /Go test timeout15s.
+PASS: go test ./encoding/liftrs-shared -run '^TestStreaming(NativeIO.*|FieldWordsIO|FieldCodecFiveBytes|ByteFieldsView|ByteFieldsCapacity|FileFFTPlan|Coalesced.*|TaylorBatchAdmission)$' -count=1 -timeout=15s (0.013s tests).
+PASS: go test ./encoding/liftrs-shared -gcflags=github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared=-d=checkptr=2 -run '^TestStreaming(NativeIO.*|FieldWordsIO)$' -count=1 -timeout=15s (0.003s tests).
+PASS: python3 -B -m unittest discover -s experiments/streaming-native-io -p test_controller.py (2 tests).
+PASS: python3 -B experiments/streaming-native-io/run.py --check.
+PASS: bash -n experiments/streaming-native-io/run.sbatch.
+Budget:1 H200,4 cores,16GiB requested RAM/12GiB RSS,2GiB retained/4GiB scratch,
+512MiB owned device cap,600s worker/1200s controller/1800s scheduler; unchanged.
+GPU/tagged builds and complete bounded numerical validation run inside allocation.
+Big-endian scalar codec exercised on the HPC little-endian host; no big-endian hardware run.

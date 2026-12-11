@@ -16,9 +16,14 @@ latency targets and larger experiment budgets still require agreement.
 All s18 database encoding modes remain unrun. **Current next step:** the
 [low-memory streaming client](#low-memory-streaming-client-plan-scaling-205),
 prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
-**Current focus (2026-12-08):** reduce local working disk without repeating
-arithmetic, before larger s14 jobs. [Storage audit/proofs](../experiments/streaming-workspace-study/report.md);
-the pending s14 budget request remains unapproved and deferred.
+**Current focus (2026-12-11):** optimize complete streaming runtime after verified
+s16 batch comparison94755/audit94768. The [concrete optimization plan and goals](streaming-optimization.md)
+prioritize native file conversion, Taylor traffic, compatible pass fusion, remaining
+CPU work and measured overlap. Provisional s18 goals: GPU-assisted at most 24 hours
+(stretch12), CPU-only at most 4 days (stretch 48 hours),16 GiB client RAM and bounded
+optional GPU memory. These are targets, not measurements/admission. First shared
+native I/O candidate is implemented; bounded timing remains pending. Larger
+Taylor batches remain experimental; full s17 resource admission remains pending.
 
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
@@ -6141,3 +6146,16 @@ coarse9–26 hours, setup/recovery extra; no bound or laptop/consumer-GPU ETA.
 Slurm test-only accepted the48-hour shape; no job/reservation created. **Increased
 storage/deadlines require explicit admission before submission.** Current-source
 builds, full source SHA, metadata setup and numerical s17 validation remain pending.
+
+
+### Concrete streaming runtime goals and first implementation (STREAM-053)
+
+The [current optimization plan](streaming-optimization.md) records baseline phase
+shares, ordered work packages, correctness/performance gates, memory/time/storage
+trade-offs and resource/deployment boundaries. Shared native file I/O now uses
+bulk native-byte operations on little-endian hosts, retaining staging on reads
+for error semantics, scalar big-endian fallback and unchanged five-byte validation.
+No file pass, buffer, transfer, arithmetic or representation change.
+[Bounded paired validation](../experiments/streaming-native-io/report.md) must measure
+complete CPU/GPU transforms before claiming any gain or changing projections.
+Full s17 resource choice remains pending; no full s18 encoding has run.

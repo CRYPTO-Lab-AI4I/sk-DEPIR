@@ -651,3 +651,18 @@ with identical planned/device allocations and data bytes; independent audit is
 pending. Unchanged phases also slowed, so causality is not isolated. Keep zero/
 default small batches; larger TaylorWords is experimental, not a recommended
 speedup. [Complete worker measurements](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending).
+
+
+## Runtime optimization and native file I/O
+
+The [optimization plan](streaming-optimization.md) defines current goals, resource
+trade-offs and acceptance gates. The shared file executor uses bulk native-byte
+operations on little-endian hosts for native-width temporary fields and code-file
+reads. Writes synchronously borrow pointer-free word storage; reads retain the
+admitted byte staging and only copy after a complete successful read. This
+preserves short/error-read destinations, file/region bounds and counters.
+Big-endian hosts use explicit little-endian scalar conversion. Five-byte compact
+fields keep their separate validated codec, including padding checks. No new
+public option, buffer, artifact/output format, arithmetic or GPU requirement.
+[Candidate validation/status](../experiments/streaming-native-io/report.md); no
+complete-runtime benefit or s18 support is claimed before measured evidence.
