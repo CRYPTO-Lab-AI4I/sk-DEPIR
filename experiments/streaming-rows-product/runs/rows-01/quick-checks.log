@@ -1,0 +1,45 @@
+=== RUN   TestStreamingFileCoefficientsCPU
+--- PASS: TestStreamingFileCoefficientsCPU (0.05s)
+=== RUN   TestStreamingFileFFTCPU
+=== RUN   TestStreamingFileFFTCPU/[4_8]
+=== RUN   TestStreamingFileFFTCPU/[6_7]
+=== RUN   TestStreamingFileFFTCPU/[16_8]
+--- PASS: TestStreamingFileFFTCPU (0.08s)
+    --- PASS: TestStreamingFileFFTCPU/[4_8] (0.02s)
+    --- PASS: TestStreamingFileFFTCPU/[6_7] (0.01s)
+    --- PASS: TestStreamingFileFFTCPU/[16_8] (0.02s)
+=== RUN   TestStreamingDiskReuseFFTCPU
+--- PASS: TestStreamingDiskReuseFFTCPU (0.04s)
+=== RUN   TestStreamingByteFieldsFFTCPU
+--- PASS: TestStreamingByteFieldsFFTCPU (0.04s)
+=== RUN   TestStreamingFileProductCPU
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s4-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.396668745Z"}
+{"completed":256,"elapsed_seconds":0.000202046,"event":"progress","phase":"s4-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.396868676Z"}
+--- PASS: TestStreamingFileProductCPU (0.00s)
+=== RUN   TestStreamingByteFieldsProductCPU
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s16-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.39942595Z"}
+{"completed":256,"elapsed_seconds":0.000115163,"event":"progress","phase":"s16-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.399540612Z"}
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.402430049Z"}
+{"completed":256,"elapsed_seconds":0.00013114,"event":"progress","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.402559996Z"}
+--- PASS: TestStreamingByteFieldsProductCPU (0.01s)
+=== RUN   TestStreamingSpectrumRowsCPU
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s4-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.406433837Z"}
+{"completed":256,"elapsed_seconds":0.000090673,"event":"progress","phase":"s4-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.406523679Z"}
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s16-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.408928753Z"}
+{"completed":256,"elapsed_seconds":0.000115117,"event":"progress","phase":"s16-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.409043091Z"}
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.411936882Z"}
+{"completed":256,"elapsed_seconds":0.000126693,"event":"progress","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.412062376Z"}
+{"completed":0,"elapsed_seconds":0,"event":"started","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.415103172Z"}
+{"completed":256,"elapsed_seconds":0.00012632,"event":"progress","phase":"s18-dim8-fixture","total":256,"unit":"spectrum-points","utc":"2026-12-11T19:25:18.415228527Z"}
+--- PASS: TestStreamingSpectrumRowsCPU (0.01s)
+=== RUN   TestStreamingFilePointwise
+--- PASS: TestStreamingFilePointwise (0.00s)
+=== RUN   TestStreamingFilePointwiseAdmission
+--- PASS: TestStreamingFilePointwiseAdmission (0.00s)
+=== RUN   TestStreamingSpectrumRowsFusion
+--- PASS: TestStreamingSpectrumRowsFusion (0.01s)
+=== RUN   TestStreamingSpectrumRowsErrors
+--- PASS: TestStreamingSpectrumRowsErrors (0.00s)
+=== RUN   TestStreamingSpectrumRowsPlan
+--- PASS: TestStreamingSpectrumRowsPlan (0.00s)
+PASS

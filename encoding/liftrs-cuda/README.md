@@ -594,3 +594,29 @@ GPU owners share an admitted aggregate cap, with sparse metadata checked against
 CPU and all setup/transfers accounted for. Completed-output recovery initializes
 neither backend and is available in ordinary builds. The [public API integration91327](../../experiments/streaming-client-api/report.md#verified-result91327)
 passed genuine CPU/CUDA and separately built ordinary recovery; full-size s16–18 streaming client encoding remains unrun.
+
+
+## Complete bounded Taylor blocks
+
+`VectorPreparation.TaylorBlocks32/64(data,first,end,inverse)` explicitly converts
+complete row-major blocks at levels[first,end),using the existing resident Taylor
+kernel. Nonempty length must be a multiple of2^(split+end),within the owner's
+capacity; first<end≤dimension−split. Block coefficients are origin independent.
+Calls upload/download the full buffer,serialize,validate before host mutation and
+retain no Go pointer. Runtime errors can leave private state partial; this is not
+a complete FFT or encoding. No additional device tile is allocated.
+
+The optional`pg_taylor_blocks` symbol preserves older plugin support for other
+operations; missing support returns an error rather than falling back. CPU blocks
+remain the client default. [Prototype resource,transfer and validation plan](../../experiments/streaming-gpu-blocks/report.md),
+[CPU oracle/global-metadata/memcheck tests](../liftrs-shared/streaming_gpu_blocks_test.go).
+Example after deriving trusted options and admitting both host/device buffers:
+
+```go
+// stage is an admitted *VectorPreparation; tile holds complete aligned blocks.
+err := stage.TaylorBlocks64(tile, 0, 3, false)
+```
+
+The candidate adds a full upload/download compared with CPU blocks. Complete
+latency/GPU correctness remain unmeasured until that bounded experiment passes;
+ordinary Go builds retain no CUDA requirement.

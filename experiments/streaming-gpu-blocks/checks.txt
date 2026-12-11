@@ -1,0 +1,9 @@
+HPC2026-12-11, pre-submission, no new device execution.
+PASS: GPU-blocks controller2 tests; exact balanced added transfers/API calls,unchanged output/file/callback/buffers,malformed evidence. Initial legacy mock lacked source-return-savings key; added explicitzero then tests passed.
+PASS: diagnostic1/source-read2/rows-product2/native-I/O3 controller regressions.
+PASS: --check unchanged1H200/4cores/16GiB-host/12GiB-RSS/512MiB-device/2GiB-cache/4GiB-scratch/600s-worker/1200s-controller/1800s-scheduler.
+PASS: Slurm shell syntax,Go formatting.
+New optional CUDA ABI,focused CPU/GPU block parity,global36 metadata and small memcheck run inside allocation; no GPU pass claimed before completion.
+PASS: CGO_ENABLED=0 ordinary SpectrumRows/FilePointwise/NativeIO/Coalesced/FileFFTPlan tests,Go1.27.3/GOMAXPROCS2,0.021s (outer25s/test15s,retained cache).
+PASS: CGO_ENABLED=1 GCC14.2 host build of optional CUDA Go/C shim,go test -tags liftrs_cuda ./encoding/liftrs-cuda -run '^TestTaylorBlocksNilOwner$',0.002s. No GPU/library loaded; device compilation/execution remains pending.
+PASS: Python syntax,report links and git diff whitespace.

@@ -1,6 +1,6 @@
 # Fuse transform boundary rows with spectrum multiplication
 
-STREAM-056. Internal prototype implemented; validation job94777 submitted. No client/API/default change and no
+STREAM-056. Internal prototype implemented; validation job94777 passed and verified. No client/API/default change and no
 measured speedup yet. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regressions](test_controller.py), [analyzer](analyze.py),
 [composed helper](../../encoding/liftrs-shared/streaming_spectrum_product.go),
@@ -152,3 +152,39 @@ Existing one-H200/four-core/16-GiB-host/512-MiB-device/2-GiB-retained/
 4-GiB-scratch/30-minute envelope unchanged. Host notifier registered outside Git;
 no job state/logs/results inspected. Tagged/native small regressions precede
 composed CPU/CUDA samples in the allocation.
+
+
+## Verified result94777
+
+[Receipt](submission.json), [results](runs/rows-01/results.json),
+[analysis](runs/rows-01/analysis.json), [samples](runs/rows-01/cases.json),
+[profile](runs/rows-01/cpu.pprof), [profile summary](runs/rows-01/profile.log),
+[Slurm log](slurm-94777.log). Source657e6176,1267 source hashes,library seal,
+42 payload hashes188.000 MiB,all12 complete CPU/hybrid scalar-convolution
+checks,exact source/oracle/callback/GPU/I/O/phase-payload checks,small native
+FFT/coefficient regressions,ordinary checks and guards passed. Controller112.517
+seconds,sampled numerical group RSS208.629 MiB. No guard tripped.
+
+One profiled warm-HPC-NFS product per schedule/backend,4 CPU workers/one H200:
+
+| Field /storage | CPU separate → fused | Hybrid separate → fused | Removed read /write bytes per product |
+|---|---|---|---|
+| s16 native |1.577 →1.651 seconds (4.7% slower) |0.477 →0.467 seconds (2.1% faster) |8 MiB /8 MiB |
+| s18 native |1.886 →1.757 seconds (6.8% faster) |0.551 →0.523 seconds (5.1% faster) |16 MiB /16 MiB |
+| s18 five-byte |4.801 →5.143 seconds (7.1% slower) |3.576 →3.610 seconds (1.0% slower) |10 MiB /10 MiB |
+
+Exactly32 file reads and32 writes disappeared in each sample. GPU calls,upload/
+download,owned bytes,arithmetic and output hashes match. Product tile peak3→4
+native/4→5 compact fits prior FFT peak; process RSS is a suite-wide peak,not an
+isolated per-mode physical-memory measurement. Store/callback timing shifts and
+fixed order prevent attributing every difference to fusion or claiming a general
+win. Compact regressions remain results,not excluded outliers.
+
+**Decision:** retain the internal prototype,do not integrate/promote it into the
+client yet. Native gains are modest and other modes regress; no better s18 ETA.
+Measured CPU fused Taylor callbacks still take about0.11–0.13 seconds of the
+0.48–0.55-second native hybrid products (roughly23–24%). Next assess moving those
+complete local blocks to GPU using the existing resident Taylor kernel. This
+adds a balanced block upload/download,not free acceleration. [Prototype and exact
+validation/resource plan](../streaming-gpu-blocks/report.md). Existing CPU blocks
+and public client selection remain the reference/default.

@@ -31,6 +31,7 @@ typedef struct pg_bridge {
                                 size_t, size_t, char *, size_t);
   int (*taylor_degrees)(void *, unsigned, size_t, size_t, unsigned, uint64_t *, size_t, size_t *, char *, size_t);
   int (*taylor_stage)(void *, void *, size_t, unsigned, size_t, size_t, unsigned, int, size_t, size_t, size_t, char *, size_t);
+  int (*taylor_blocks)(void *, void *, size_t, unsigned, size_t, size_t, unsigned, unsigned, int, char *, size_t);
   int (*stage_pointwise)(void *, void *, const void *, size_t, unsigned, size_t, size_t, char *, size_t);
   int (*rank_create)(void *, size_t, size_t, unsigned, unsigned, size_t, void **, char *, size_t);
   int (*rank_view)(void *, unsigned, size_t, size_t, int, char *, size_t);
@@ -86,6 +87,7 @@ static pg_bridge *pg_bridge_open(const char *path, unsigned s, uint32_t poly,
   b->vector_stage_parallel = dlsym(b->library, "pg_vector_stage_parallel");
   b->taylor_degrees = dlsym(b->library, "pg_taylor_degrees");
   b->taylor_stage = dlsym(b->library, "pg_taylor_stage");
+  b->taylor_blocks = dlsym(b->library, "pg_taylor_blocks");
   b->stage_pointwise = dlsym(b->library, "pg_stage_pointwise");
   b->rank_create=dlsym(b->library,"pg_rank_create");
   b->rank_view=dlsym(b->library,"pg_rank_view");
@@ -197,6 +199,11 @@ static int pg_bridge_stage_pointwise(pg_bridge *b, void *left, const void *right
     char *error, size_t cap) {
   if (!b || !b->stage_pointwise) {snprintf(error,cap,"GPU stage product ABI unavailable");return 1;}
   return b->stage_pointwise(b->engine,left,right,words,width,domain,local_capacity,error,cap);
+}
+static int pg_bridge_taylor_blocks(pg_bridge *b,void *data,size_t words,unsigned width,
+    size_t domain,size_t local_capacity,unsigned first,unsigned end,int inverse,char *error,size_t cap) {
+  if (!b || !b->taylor_blocks) {snprintf(error,cap,"GPU Taylor blocks ABI unavailable");return 1;}
+  return b->taylor_blocks(b->engine,data,words,width,domain,local_capacity,first,end,inverse,error,cap);
 }
 static int pg_bridge_apply(pg_bridge *b, void *values, size_t n, unsigned width,
                            int inverse, char *error, size_t cap) {

@@ -1201,6 +1201,17 @@ extern "C" int pg_stage_pointwise(void *handle, void *left, const void *right,
   });
 }
 
+extern "C" int pg_taylor_blocks(void *handle,void *values,size_t words,unsigned width,
+    size_t domain,size_t local_capacity,unsigned first,unsigned end,int inverse,char *error,size_t capacity) {
+  return api(error,capacity,[&]{
+    if (inverse!=0 && inverse!=1) throw std::runtime_error("Taylor blocks direction");
+    visit_stage(handle,width,domain,local_capacity,[&](auto &stage){
+      using Word=typename std::decay_t<decltype(stage)>::word_type;
+      stage.taylor_blocks(static_cast<Word *>(values),words,first,end,inverse!=0);
+    });
+  });
+}
+
 // Optional dedicated rank-storage owner. Destroy before its borrowed engine.
 extern "C" int pg_rank_create(void *engine, size_t rows, size_t columns,
     unsigned rank, unsigned ranks, size_t tile, void **out, char *error, size_t cap) {

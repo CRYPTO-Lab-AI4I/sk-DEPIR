@@ -1,0 +1,77 @@
+{
+  "status": "verified",
+  "job_id": "94777",
+  "revision": "657e61760c2f7584be847725d2168cd03ca484d6",
+  "source_files": 1267,
+  "payloads": 42,
+  "controller_seconds": 112.51706403121352,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "separate_seconds": 1.576913039,
+      "fused_seconds": 1.651492363,
+      "reduction_percent": -4.72945065171726,
+      "saved_read_MiB": 8.0,
+      "saved_write_MiB": 8.0,
+      "product_phase_tiles_before": 3.0,
+      "product_phase_tiles_after": 4.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "separate_seconds": 0.477384316,
+      "fused_seconds": 0.467258575,
+      "reduction_percent": 2.1210879077141587,
+      "saved_read_MiB": 8.0,
+      "saved_write_MiB": 8.0,
+      "product_phase_tiles_before": 3.0,
+      "product_phase_tiles_after": 4.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "separate_seconds": 1.886287257,
+      "fused_seconds": 1.757118809,
+      "reduction_percent": 6.84776125802985,
+      "saved_read_MiB": 16.0,
+      "saved_write_MiB": 16.0,
+      "product_phase_tiles_before": 3.0,
+      "product_phase_tiles_after": 4.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "separate_seconds": 0.551232899,
+      "fused_seconds": 0.522964697,
+      "reduction_percent": 5.128177590866178,
+      "saved_read_MiB": 16.0,
+      "saved_write_MiB": 16.0,
+      "product_phase_tiles_before": 3.0,
+      "product_phase_tiles_after": 4.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "separate_seconds": 4.801422448,
+      "fused_seconds": 5.143342575,
+      "reduction_percent": -7.121225651419705,
+      "saved_read_MiB": 10.0,
+      "saved_write_MiB": 10.0,
+      "product_phase_tiles_before": 4.0,
+      "product_phase_tiles_after": 5.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "separate_seconds": 3.575679672,
+      "fused_seconds": 3.610424474,
+      "reduction_percent": -0.971697836136598,
+      "saved_read_MiB": 10.0,
+      "saved_write_MiB": 10.0,
+      "product_phase_tiles_before": 4.0,
+      "product_phase_tiles_after": 5.0
+    }
+  ],
+  "limitations": "Fixed-order separate then fused, one complete product per case/backend, profiled warm HPC NFS dimension20; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum."
+}

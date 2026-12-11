@@ -6233,3 +6233,20 @@ Composed row/product comparison **94777 submitted**, source`657e6176`,
 [receipt/results](../experiments/streaming-rows-product/report.md#submission94777).
 1267 build inputs/selection preflight checked; existing bounded resources unchanged.
 Host notifier registered outside Git,no monitoring or result claim.
+
+
+### Composed product verified; target CPU fused blocks (STREAM-057)
+
+[94777 verified](../experiments/streaming-rows-product/report.md#verified-result94777):
+1267 sources,42 payloads188 MiB,12 CPU/hybrid scalar-convolution cases,exact
+I/O/GPU/callback/oracle/guard/native-regression checks passed. Native s18 CPU6.8%/
+hybrid5.1% faster,but s16 CPU4.7% and compact CPU7.1%/hybrid1.0% slower. Keep
+row fusion private; no full integration or s18 projection improvement.
+
+Measured CPU fused blocks still occupy roughly23–24% of native hybrid bounded
+products. [Next prototype](../experiments/streaming-gpu-blocks/report.md) reuses the
+existing GPU resident Taylor kernel through an optional bounded complete-block
+API. No extra device tile/host buffer/file work; each callback adds one full
+upload/download. CPU reference/default stays; global36 metadata parity and
+small exact-allocation memcheck precede complete CPU/hybrid transform timing.
+Existing bounded resource envelope unchanged; no full s17/s18 admission.

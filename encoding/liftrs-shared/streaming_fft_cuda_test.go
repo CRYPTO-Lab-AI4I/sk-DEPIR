@@ -19,6 +19,7 @@ import (
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
 	FieldPacking     bool
+	GPUBlocks        bool
 	ProfileCallbacks bool
 	HostLimit        uint64
 	InPlace          bool
@@ -98,6 +99,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	for _, name := range []string{"cpu", "cuda-hybrid"} {
 		backend := cpu
 		var transferBytes, downloadBytes, tileCalls uint64
+		useGPUBlocks := name == "cuda-hybrid" && len(tuning) > 0 && tuning[0].GPUBlocks
 		if name == "cuda-hybrid" {
 			base, e := NewBinaryField(s, h.Polynomial)
 			if e != nil {
@@ -125,10 +127,24 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			// CUDA handles high source windows and parallel vector transforms.
 			// This is a declared composition, not an unavailable-backend fallback.
 			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &downloadBytes, &tileCalls)
+			if useGPUBlocks {
+				backend.Blocks = func(data []Word, first, end int, inverse bool) error {
+					transferBytes += uint64(len(data)) * width
+					downloadBytes += uint64(len(data)) * width
+					tileCalls++
+					switch words := any(data).(type) {
+					case []uint32:
+						return gpu.TaylorBlocks32(words, first, end, inverse)
+					case []uint64:
+						return gpu.TaylorBlocks64(words, first, end, inverse)
+					}
+					return fmt.Errorf("GPU blocks width")
+				}
+			}
 		}
 		var callbackProfile *fileCallbackProfile
 		if len(tuning) > 0 && tuning[0].ProfileCallbacks {
-			backend, callbackProfile = profileFileCallbacks(backend)
+			backend, callbackProfile = profileFileCallbacks(backend, useGPUBlocks)
 		}
 		firstPath, secondPath := filepath.Join(directory, name+"-work.bin"), filepath.Join(directory, name+"-scratch.bin")
 		if err = writeFieldFFTFixture(firstPath, inputBytes, fieldBits); err != nil {
@@ -205,7 +221,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {

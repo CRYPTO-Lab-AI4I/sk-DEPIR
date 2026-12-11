@@ -159,3 +159,11 @@ the [current-batch source comparison](../streaming-taylor-sources/report.md). It
 checks exact extra staging and read-mode metadata; default packed/missing-zero
 legacy metadata remain compatible. This changes validation coverage, not saved
 measurements or arithmetic. Current/legacy and malformed-extra-buffer tests pass.
+
+
+For the [GPU fused-block comparison](../streaming-gpu-blocks/report.md),the shared
+verifier accepts explicit`gpu_blocks=True`. Only hybrid samples then use the
+`GPU_fused_blocks` callback label and include its complete upload/download words
+and API calls. CPU controls retain their original label/work. Historical default
+CPU profiling/counters remain compatible; saved data are unchanged. Extra-transfer
+and wrong-label/malformed-evidence regressions pass.

@@ -131,7 +131,7 @@ func measureStreamingFileProduct[Word transposeWord](t *testing.T, s, dim int, c
 		}
 		var callbackProfile *fileCallbackProfile
 		if cfg.ProfileCallbacks {
-			backend, callbackProfile = profileFileCallbacks(backend)
+			backend, callbackProfile = profileFileCallbacks(backend, false)
 		}
 		arithmetic := product
 		var productCalls, productWords uint64

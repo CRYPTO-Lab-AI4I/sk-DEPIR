@@ -13,11 +13,12 @@ BASE['main'].__globals__['HERE'] = HERE
 BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
 
 
-def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed'):
+def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed', gpu_blocks=False):
     assert read_mode in ('packed', 'coalesced')
     expected = list(expected)
     assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
     for r in rows:
+        assert r.get('gpu_blocks',False)==gpu_blocks
         width = 4 if r['s'] <= 16 else 8
         assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, tile_words)
         assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
@@ -30,7 +31,8 @@ def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), (
         for a in samples:
             assert a['oracle_matches'] and a['output_sha256'] == (r['input_sha256'] if a['inverse'] else r['forward_sha256'])
             c = a['callbacks']
-            assert set(c) == {'vectors', 'windows', 'CPU_fused_blocks'}
+            block_name='GPU_fused_blocks' if gpu_blocks and a['backend']=='cuda-hybrid' else 'CPU_fused_blocks'
+            assert set(c) == {'vectors', 'windows', block_name}
             assert all(v['calls'] > 0 and v['words'] > 0 and v['seconds'] >= 0 for v in c.values())
             assert sum(v['seconds'] for v in c.values()) <= a['total_seconds']
             assert a['total_seconds'] >= sum(a[k] for k in ('taylor_seconds', 'rows_seconds', 'columns_seconds', 'transpose_seconds'))
@@ -41,10 +43,11 @@ def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), (
                 assert a['owned_device_bytes'] == a['gpu_tile_calls'] == a['gpu_H2D_payload_bytes'] == 0
             else:
                 assert 0 < a['owned_device_bytes'] <= 512 << 20
-                assert a['gpu_tile_calls'] == c['vectors']['calls'] + c['windows']['calls']
-                assert a['gpu_H2D_payload_bytes'] == width * (c['vectors']['words'] + c['windows']['words'])
+                blocks=c[block_name] if block_name=='GPU_fused_blocks' else dict(calls=0,words=0)
+                assert a['gpu_tile_calls'] == c['vectors']['calls'] + c['windows']['calls'] + blocks['calls']
+                assert a['gpu_H2D_payload_bytes'] == width * (c['vectors']['words'] + c['windows']['words'] + blocks['words'])
                 targets = c['windows'].get('target_words', c['windows']['words'])
-                assert a['gpu_D2H_payload_bytes'] == width * (c['vectors']['words'] + targets)
+                assert a['gpu_D2H_payload_bytes'] == width * (c['vectors']['words'] + targets + blocks['words'])
         for inverse in (False, True):
             pair = [a for a in samples if a['inverse'] == inverse]
             for k in ('read_calls', 'write_calls', 'read_bytes', 'write_bytes'):

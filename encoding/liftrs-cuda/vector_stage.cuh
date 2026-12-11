@@ -182,6 +182,40 @@ public:
     for (unsigned t = 0; t < terms.count; t++) out.push_back(terms.degree[t]);
     return out;
   }
+  // Complete aligned blocks have identical Taylor coefficients regardless of
+  // global origin. Reuse the resident kernel and one local shard, not a second
+  // recurrence or a full-domain allocation. The virtual power-of-two shard can
+  // exceed loaded words; the checked complete blocks never address that tail.
+  void taylor_blocks(Word *host,size_t words,unsigned first,unsigned end,bool inverse) {
+    if (!host || !words || words>capacity_ || first>=end ||
+        end>metadata_.dimension-metadata_.split ||
+        words%(size_t(1)<<(metadata_.split+end)))
+      throw std::runtime_error("Taylor complete-block extent/levels");
+    upload(host,words);
+    Shards<Word> local;
+    local.data[0]=static_cast<Word *>(card().x.data);
+    local.chunk=1;
+    while(local.chunk<words) {local.chunk<<=1;++local.shift;}
+    CurrentDevice restore;select();
+    const auto began=std::chrono::steady_clock::now();
+    const char *phase="stage-block-levels";
+    engine_.active_domain_=domain_;
+    engine_.event(phase,"started",0,end-first,began);
+    try {
+      for(unsigned step=0;step<end-first;step++) {
+        const unsigned level=inverse?first+step:end-1-step;
+        for(unsigned pass=0;pass<2;pass++) {
+          const bool quotient=inverse?(pass==1):(pass==0);
+          liftrs_cuda::preparation::taylor<Word><<<(words/2+255)/256,256>>>(
+              local,plan_,level,quotient,0,words/2,
+              static_cast<uint32_t *>(card().logs.data),static_cast<uint32_t *>(card().powers.data));
+          check(cudaGetLastError());check(cudaDeviceSynchronize());
+        }
+        engine_.event(phase,step+1==end-first?"completed":"progress",step+1,end-first,began);
+      }
+      download(host,words);
+    } catch(...) {loaded_=0;engine_.event(phase,"failed",0,end-first,began);throw;}
+  }
   // Snapshot layout: target first, then one equally sized source window per
   // sparse term. Reuses exactly the same source accessor/update as HostTiled.
   void taylor(unsigned level, bool quotient, size_t block, size_t first, size_t count) {

@@ -16,6 +16,7 @@ QUICK = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?|Cal
 ORDINARY = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?)$'
 NUMERICAL = 'TestStreamingTaylorSourceProfile'
 LABEL = 'sources'
+BEFORE_NUMERICAL = None
 
 
 def verify(rows):
@@ -44,8 +45,11 @@ def workload(run, source, cache, out, record, env, go):
     run('cuda-build', ['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library], source, 180)
     run('build', [go,'test','-tags','liftrs_cpp,liftrs_cuda','-c','-o',binary,'./encoding/liftrs-shared'], source, 420)
     record['library'] = dict(path=str(library), bytes=library.stat().st_size, sha256=hashlib.sha256(library.read_bytes()).hexdigest())
+    env.update(PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     run('quick-checks', [binary,'-test.run='+QUICK,'-test.v','-test.timeout=30s'], source, 45)
     run('filesystem', ['df','-T',cache], source, 15)
+    if BEFORE_NUMERICAL is not None:
+        BEFORE_NUMERICAL(run,source,cache,out,record,env,go,binary)
     data = cache/'data'; data.mkdir()
     env.update(PIR_STREAM_FFT_OUT=str(out),PIR_STREAM_FFT_CACHE=str(data),PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     run(LABEL, [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')], source, 615)

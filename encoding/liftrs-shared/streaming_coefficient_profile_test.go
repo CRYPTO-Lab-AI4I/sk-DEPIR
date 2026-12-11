@@ -40,10 +40,14 @@ func (p *fileCallbackProfile) values() map[string]fileCallbackMeasurement {
 	}
 	return result
 }
-func profileFileCallbacks[Word transposeWord](backend fileFFTBackend[Word]) (fileFFTBackend[Word], *fileCallbackProfile) {
+func profileFileCallbacks[Word transposeWord](backend fileFFTBackend[Word], gpuBlocks bool) (fileFFTBackend[Word], *fileCallbackProfile) {
 	p := &fileCallbackProfile{}
 	p.reset()
 	vectors, window, blocks := backend.Vectors, backend.Window, backend.Blocks
+	blockName := "CPU_fused_blocks"
+	if gpuBlocks {
+		blockName = "GPU_fused_blocks"
+	}
 	backend.Vectors = func(data []Word, columns, inverse bool, first, count uint64) error {
 		began := time.Now()
 		defer p.record("vectors", len(data), uint64(len(data)), began)
@@ -56,7 +60,7 @@ func profileFileCallbacks[Word transposeWord](backend fileFFTBackend[Word]) (fil
 	}
 	backend.Blocks = func(data []Word, first, end int, inverse bool) error {
 		began := time.Now()
-		defer p.record("CPU_fused_blocks", len(data), 0, began)
+		defer p.record(blockName, len(data), 0, began)
 		return blocks(data, first, end, inverse)
 	}
 	return backend, p
@@ -75,7 +79,8 @@ func TestStreamingCallbackProfile(t *testing.T) {
 		Window: func([]uint64, int, bool, uint64, uint64, uint64) error { return nil },
 		Blocks: func([]uint64, int, int, bool) error { return nil },
 	}
-	b, p := profileFileCallbacks(b)
+	original := b
+	b, p := profileFileCallbacks(b, false)
 	data := []uint64{3, 4}
 	if b.Vectors(data, true, false, 7, 1) != sentinel || data[0] != 4 {
 		t.Fatal("callback behavior changed")
@@ -94,6 +99,14 @@ func TestStreamingCallbackProfile(t *testing.T) {
 	p.reset()
 	if len(p.values()) != 0 || len(saved) != 3 {
 		t.Fatal("profile snapshot/reset")
+	}
+	gpu, profile := profileFileCallbacks(original, true)
+	if err := gpu.Blocks(data, 0, 1, false); err != nil {
+		t.Fatal(err)
+	}
+	v := profile.values()
+	if len(v) != 1 || v["GPU_fused_blocks"].Calls != 1 || v["GPU_fused_blocks"].Words != 2 {
+		t.Fatal("GPU block label", v)
 	}
 }
 

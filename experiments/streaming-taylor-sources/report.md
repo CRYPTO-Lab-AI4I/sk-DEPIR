@@ -165,3 +165,10 @@ The guarded workload now takes an internal`LABEL` (default`sources`) so the
 build/profile/resource/environment/retention machinery with truthful phase names.
 This leaves94776 workload and measured methodology unchanged. Selection/budget
 regressions for both callers pass.
+
+
+The same guarded workload now sets the CUDA library/progress environment before
+quick checks and accepts an optional bounded pre-numerical validation hook for
+[GPU block parity/memcheck](../streaming-gpu-blocks/report.md). Default hook is
+None; original source-read timing/workload is unchanged. State/selection/resource
+checks still apply,with outputs only enabled for the numerical benchmark.

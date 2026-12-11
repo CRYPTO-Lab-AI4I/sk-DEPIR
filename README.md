@@ -197,9 +197,12 @@ native bounded complete CPU transforms were5–11% faster, hybrid12–24%; compa
 controls were essentially unchanged. These fixed-order subdomain results do not
 establish full s18 speedup. [Taylor source comparison94776 passed](experiments/streaming-taylor-sources/report.md#verified-result94776):
 41–55% fewer read bytes with4/8 MiB extra staging, but mixed complete timings;
-packed remains default. Next is the [internal row/product pass-fusion prototype](experiments/streaming-rows-product/report.md),
-which removes two working-array reads and writes per product. Its product phase
-uses one row tile within the existing FFT peak; client integration/timing pending.
+packed remains default. [Row/product fusion94777 passed](experiments/streaming-rows-product/report.md#verified-result94777)
+correctness and exact I/O checks,with mixed timings (native s18 CPU6.8%/hybrid5.1%
+faster; s16 CPU/compact regressions); it remains an internal prototype.
+Next is the [explicit GPU fused-block candidate](experiments/streaming-gpu-blocks/report.md),
+reusing the existing Taylor kernel but adding one block upload/download.
+CPU blocks remain default; full-size benefit and client integration are pending.
 
 ## Implementation and validation history
 

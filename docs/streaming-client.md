@@ -667,5 +667,7 @@ public option, buffer, artifact/output format, arithmetic or GPU requirement.
 [Bounded native-I/O comparison94775 passed](../experiments/streaming-native-io/report.md#verified-result94775);
 full-size benefit and s18 support remain unmeasured. [Source-read comparison94776](../experiments/streaming-taylor-sources/report.md#verified-result94776)
 saved bytes with mixed complete times; coalescing stays explicit/optional.
-The [row/product fusion prototype](../experiments/streaming-rows-product/report.md)
-is private validation code and does not change this client or its options.
+The [row/product fusion prototype94777](../experiments/streaming-rows-product/report.md#verified-result94777)
+passed with mixed timing and remains private. The [GPU complete-block candidate](../experiments/streaming-gpu-blocks/report.md)
+adds an explicit optional CUDA API and transfers,but current client adapters keep
+CPU fused blocks. Neither prototype changes this client or its options.

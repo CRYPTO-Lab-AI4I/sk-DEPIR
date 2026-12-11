@@ -75,10 +75,21 @@ read bytes41–55% lower with4/8 MiB extra host staging, but mixed complete late
 
 These are2^22-point, fixed-order profiled HPC diagnostics; packed stays default,
 coalesced explicit/optional. GPU transfers,writes and disk footprint were unchanged.
-Next [internal row/product pass fusion94777, submitted](../experiments/streaming-rows-product/report.md#submission94777)
-removes two reads/writes of the working array; product peak grows one row tile
-within the existing FFT peak. No client integration or measured gain yet.
-No full measured encoding time,disk requirement,default Taylor batch or s18 ETA changed.
+[Row/product fusion94777 passed](../experiments/streaming-rows-product/report.md#verified-result94777):
+exact two working-array reads/writes removed; product grows one row tile within
+prior FFT peak. Complete times were mixed:
+
+| Bounded field/storage | CPU separate → fused | Hybrid separate → fused |
+|---|---|---|
+|s16 native |1.577 →1.651 seconds (4.7% slower) |0.477 →0.467 seconds (2.1% faster) |
+|s18 native |1.886 →1.757 seconds (6.8% faster) |0.551 →0.523 seconds (5.1% faster) |
+|s18 five-byte |4.801 →5.143 seconds (7.1% slower) |3.576 →3.610 seconds (1.0% slower) |
+
+HPC4 workers/one H200,2^20-point composed products,independent scalar oracle,
+fixed order/profiled warm NFS. Retain the prototype privately,no client default.
+Next [GPU fused blocks](../experiments/streaming-gpu-blocks/report.md) reuse the
+existing kernel/owned tile,with one added block upload/download per callback.
+CPU blocks stay default. No full encoding time,disk requirement or s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 
