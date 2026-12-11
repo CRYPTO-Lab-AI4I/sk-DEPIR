@@ -1,9 +1,10 @@
 # Full s16 encoding: explicit Taylor batch comparison
 
-STREAM-050. **Prepared; full integration performance pending.**
+STREAM-050. **Submitted as 94755; full integration performance pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline checks](test_controller.py),
 [analyzer](analyze.py), [shared CLI controller](../streaming-client-cli/run.py).
-Source will be pinned in the receipt. Result destination `runs/paired-01/`, new
+Pinned source `0546df60fc4bb7a729ccaec723a6cf26a372106f`; [receipt](submission.json).
+Result destination `runs/paired-01/`, new
 files `.cache/liftrs/streaming-s16-batches/paired-01/`, log `slurm-<job>.log`.
 
 ## Why this follows the bounded gate
@@ -91,3 +92,11 @@ full CPU/GPU integration builds/encodings/recovery remain pending allocation.
 Full s17–18 streaming and revised runtime projections remain unvalidated. Keep
 or reject large batches for s16 using the complete measured result; keep default
 and backend choices explicit rather than selecting s-dependent implementations.
+
+
+Submitted94755 after1239 source inputs, exact reviewed runner/wrapper/shared
+controller/API/executor paths and sealed94747 result/profile hashes passed preflight.
+Existing approved full-s16 limits unchanged; two cases fit the reviewed48-GiB cap
+and5/6-hour controller/scheduler headroom. Host completion notifier registered
+outside Git; no monitoring/results or other-job inspection after submission.
+The current verified primary s16 result remains94747 until this pair is reconciled.

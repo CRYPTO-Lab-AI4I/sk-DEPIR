@@ -1,0 +1,23 @@
+{
+  "job_id": "94755",
+  "name": "paired-01",
+  "recorded_utc": "2026-12-11T13:33:28.212282+00:00",
+  "revision": "0546df60fc4bb7a729ccaec723a6cf26a372106f",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s16-batches/slurm-%j.log",
+    "experiments/streaming-s16-batches/run.sbatch",
+    "paired-01",
+    "--revision",
+    "0546df60fc4bb7a729ccaec723a6cf26a372106f"
+  ],
+  "results": "experiments/streaming-s16-batches/runs/paired-01",
+  "log": "experiments/streaming-s16-batches/slurm-94755.log",
+  "cache": ".cache/liftrs/streaming-s16-batches/paired-01",
+  "source_preflight_inputs": 1239,
+  "resources": "HPC one H200 / 4 CPU cores / 16 GiB requested RAM / 12 GiB process RSS guard / 8 GiB Go soft cap; 2 GiB library host buffers / 8 MiB backend reserve; 512 MiB owned device cap including 64 MiB reserve, context extra; 48 GiB new retained cache / 4 GiB scratch; 4-hour CLI per encoding / 5-hour total controller / 6-hour scheduler cutoff",
+  "admission": "Recorded full-s16 integration follow-up after bounded94754, within the explicitly approved s16 hardware/memory/storage/time envelope. Two encodings project37.711GiB peak new payload plus binaries, expected2.5-3.5hours total within5/6-hour controller/scheduler; no budget increase or full s17 run.",
+  "scope": "Paired complete s16 GPU encodings with same current CLI/plugin/sealed94747 input/oracle/profile, original preprocessing borrowed. Explicit TaylorWords2^20 versus2^24, validated default retained. Full output/commit/recovery/resource/phase checks per arm; no preprocessing/reference/input generation.",
+  "scheduler_stderr": ""
+}

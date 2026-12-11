@@ -6063,3 +6063,12 @@ allowance still fits48 GiB. Expect2.5–3.5 hours for the pair, not a bound. Sav
 arms/profile/commit/recovery evidence and all phase/IO/memory clocks. This completes
 the recorded integration gate; no new component sweep or full s17 admission.
 The verified primary s16 row remains94747 until new complete evidence is reconciled.
+
+
+Full s16 batch comparison **94755 submitted**, pinned source `0546df60`;
+[receipt and exact resource/data-reuse plan](../experiments/streaming-s16-batches/report.md).
+Both complete encodings explicitly select2^20/2^24 TaylorWords; validated default
+retained. Existing one-H200/four-core/16-GiB-host/48-GiB-cache/6-hour-scheduler
+envelope unchanged; expected pair2.5–3.5 hours, projected37.711 GiB new payload.
+1239 source inputs and sealed reference/profile checked before submission. Host
+notifier registered outside Git; no monitoring/results/other-job inspection.
