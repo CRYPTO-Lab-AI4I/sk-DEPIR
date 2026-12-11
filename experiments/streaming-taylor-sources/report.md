@@ -1,6 +1,6 @@
 # Current-batch Taylor source reads
 
-STREAM-055. Prepared after verified94775 native I/O improvement; no new numerical
+STREAM-055. Job94776 submitted after verified94775 native I/O improvement; no new numerical
 algorithm, public option, file representation or default. [Runner](run.py),
 [Slurm wrapper](run.sbatch), [regressions](test_controller.py), [analyzer](analyze.py),
 [shared fixture](../../encoding/liftrs-shared/streaming_taylor_source_profile_test.go),
@@ -105,3 +105,16 @@ Slurm log`slurm-<job>.log`; these destinations are not results before completion
 Large payloads `.cache/liftrs/streaming-taylor-sources/sources-01/data/` outside
 Git; regenerate through the pinned command. Preserve old caches/profiles. Notifier
 stays ignored outside Git; hand off without job polling.
+
+
+## Submission94776
+
+[Receipt](submission.json), [results destination](runs/sources-01/),
+[Slurm log destination](slurm-94776.log). Source
+`ee2df15632bce3fe445d878d264f23e1fa1f062a`;1260 build inputs checked.
+Fixture selection, fresh paths, tools and storage headroom passed preflight.
+The existing one-H200/four-core/16-GiB-host/512-MiB-device/2-GiB-retained/
+4-GiB-scratch/30-minute envelope remains unchanged. Host completion notifier
+registered outside Git. No scheduler state/log/results inspection or result claim.
+After completion, use analyze.py and update the main scaling reference; optional
+coalesced reads are not promoted merely because reads fall.

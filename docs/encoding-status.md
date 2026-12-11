@@ -64,7 +64,7 @@ Native bulk file I/O **passed bounded comparison94775**: CPU native transforms
 CPU0.9% slower/hybrid0.4% faster. [Exact timings, unchanged buffers/I/O and limits](../experiments/streaming-native-io/report.md#verified-result94775).
 These are fixed-order2^22-point component results, not full s18 encoding or a
 new ETA. Earlier94774 selector failure and its partial evidence remain preserved.
-Next [current-batch coalesced Taylor reads](../experiments/streaming-taylor-sources/report.md)
+Next [current-batch coalesced Taylor reads94776, submitted](../experiments/streaming-taylor-sources/report.md#submission94776)
 add4/8 MiB optional host staging, with the same arithmetic/GPU traffic/disk.
 No full measured encoding time, disk requirement or default Taylor batch changed.
 

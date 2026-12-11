@@ -1,0 +1,23 @@
+{
+  "job_id": "94776",
+  "name": "sources-01",
+  "recorded_utc": "2026-12-11T19:03:39.773322+00:00",
+  "revision": "ee2df15632bce3fe445d878d264f23e1fa1f062a",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-taylor-sources/slurm-%j.log",
+    "experiments/streaming-taylor-sources/run.sbatch",
+    "sources-01",
+    "--revision",
+    "ee2df15632bce3fe445d878d264f23e1fa1f062a"
+  ],
+  "results": "experiments/streaming-taylor-sources/runs/sources-01",
+  "log": "experiments/streaming-taylor-sources/slurm-94776.log",
+  "cache": ".cache/liftrs/streaming-taylor-sources/sources-01",
+  "source_preflight_inputs": 1260,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker plus15-second profile flush /1200-second controller /1800-second scheduler",
+  "admission": "Existing admitted bounded validation envelope unchanged. Recorded optimization step2 assesses existing optional coalesced Taylor reads at current1M-word batches. Extra4/8MiB host staging within64MiB fixture cap, same arithmetic/GPU transfers/storage. No full s17/s18 admission.",
+  "scope": "One current binary and sealed plugin, packed/coalesced complete dimension22 CPU/hybrid forward/inverse transforms at s16/native and s18/native-or-five-byte. Exact source/hash/read/write/callback/transfer/staging checks. No full-size/statistical/SSD/consumer-GPU ETA claim.",
+  "scheduler_stderr": ""
+}

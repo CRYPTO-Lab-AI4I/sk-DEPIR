@@ -6201,3 +6201,9 @@ at current1M-word batches, s16/s18 widths and native/compact controls. Extra4/8 
 host staging explicitly admitted in the64-MiB fixture cap, same arithmetic/GPU
 traffic/disk, optional setting only. One current binary, no old-source build or
 new kernel. Existing small experiment envelope unchanged.
+
+
+Current-batch source comparison **94776 submitted**, source`ee2df156`,
+[receipt/results](../experiments/streaming-taylor-sources/report.md#submission94776).
+1260 build inputs/selection preflight checked; existing bounded resources unchanged.
+Host notifier registered outside Git, no monitoring or results.
