@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 11:27 | STREAM-047 | Handoff | [Approved full GPU s16 streaming job94747 submitted](2026-12-11-1127-codex-stream-047-handoff.md) |
+| 2026-12-11 11:25 | STREAM-047 | Started | [Submit approved full GPU s16 streaming run](2026-12-11-1125-codex-stream-047-started.md) |
 | 2026-12-11 10:05 | STREAM-046 | Handoff | [CPU s15 verified; GPU s16 awaits expanded disk/time admission](2026-12-11-1005-codex-stream-046-handoff.md) |
 | 2026-12-11 09:57 | STREAM-046 | Started | [Verify CPU s15 and prepare GPU s16 streaming](2026-12-11-0957-codex-stream-046-started.md) |
 | 2026-12-11 09:02 | STREAM-045 | Handoff | [Approved CPU-only s15 streaming job94713 submitted](2026-12-11-0902-codex-stream-045-handoff.md) |

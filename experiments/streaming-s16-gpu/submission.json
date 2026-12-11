@@ -1,0 +1,23 @@
+{
+  "job_id": "94747",
+  "name": "gpu-01",
+  "recorded_utc": "2026-12-11T11:26:25.425907+00:00",
+  "revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s16-gpu/slurm-%j.log",
+    "experiments/streaming-s16-gpu/run.sbatch",
+    "gpu-01",
+    "--revision",
+    "ab3968b5638feef7efd121de271a8ba92edf6f05"
+  ],
+  "results": "experiments/streaming-s16-gpu/runs/gpu-01",
+  "log": "experiments/streaming-s16-gpu/slurm-94747.log",
+  "cache": ".cache/liftrs/streaming-s16-gpu/gpu-01",
+  "source_preflight_inputs": 1226,
+  "resources": "HPC one H200 / one node / 4 CPU cores / 16 GiB requested RAM / 12 GiB RSS guard / 8 GiB Go soft cap; 2 GiB library host-buffer limit / 8 MiB backend reserve; 512 MiB owned device cap including 64 MiB reserve, context/driver extra; 48 GiB new retained files / 4 GiB scratch; 4-hour CLI / 5-hour controller / 6-hour scheduler cutoffs",
+  "admission": "User explicitly approved proceeding with the prepared s16 run after reviewing resource/runtime projections on 2026-12-11. Exact recorded 48-GiB disk and 4/5/6-hour limits; no additional resource expansion.",
+  "scope": "Complete profiled s16 GPU streaming encoding and ordinary-build recovery, existing HPC preprocessing borrowed from72875 and separately sealed historical oracle copied from73131. Bounded seed71 packed input generation, no preprocessing or reference encoding rerun. Full output equality/source binding/plugin seals/profiles/guarded native progress.",
+  "scheduler_stderr": ""
+}

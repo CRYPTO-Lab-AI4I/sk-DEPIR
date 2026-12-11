@@ -52,7 +52,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Not run; projected encoding 1–3 hours; header plan host buffers + managed reserve 1097.688 MiB, device payload + reserve 320 MiB, work 20 GiB; RSS/actual device usage unmeasured |[GPU run prepared; expanded storage/time admission pending](../experiments/streaming-s16-gpu/report.md) |
+|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Not run; projected encoding 1–3 hours; header plan host buffers + managed reserve 1097.688 MiB, device payload + reserve 320 MiB, work 20 GiB; RSS/actual device usage unmeasured |[GPU run94747 submitted; results pending](../experiments/streaming-s16-gpu/report.md) |
 |17 |Full streaming not run |Full streaming not run |Resident results above are different modes; streaming capacity/runtime remain projected |
 |18 |Full streaming not run |Full streaming not run |Preprocessing passed; streaming capacity/runtime remain projected |
 
@@ -86,8 +86,9 @@ laptop/SSD conclusion. The primary table above uses this verified result.
 [CPU s15 passed94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713):
 53 min 58 s encoding, sampled host RSS 1480.527 MiB and 5 GiB work. The separate
 GPU run encoded in 15 min 34 s (observed 3.47-fold time ratio; single profiled HPC
-NFS jobs, not an isolated hardware speedup). Next admit the prepared full s16 GPU
-run; full s18 remains unrun and its runtime remains an estimate.
+NFS jobs, not an isolated hardware speedup). Full s16 GPU
+run94747 is submitted with approved limits; full s18 remains unrun and its runtime
+remains an estimate.
 
 **Complete local-file CPU and optional CUDA streaming passed through s15. Full-size encoding and remote adapters remain unvalidated.** Shared bounded-memory client encoding
 with **CPU and optional local CUDA tile execution in the initial implementation**,
@@ -2687,12 +2688,13 @@ observed work plus growing output **5 GiB**. Primary table and README updated.
 Profiles/caches retained. HPC four cores/16 GiB requested RAM, single profiled warm
 NFS measurement; no laptop/SSD or physical-memory peak claim.
 
-[GPU s16 run prepared](../experiments/streaming-s16-gpu/report.md), not submitted.
+[GPU s16 run94747 submitted](../experiments/streaming-s16-gpu/report.md) after
+explicit approval on December 11, 2026; numerical results pending.
 It reuses the shared implementation and existing HPC preprocessing/reference,
 adds generic bounded seed-input generation and independently sealed oracle
 provenance. Proposed one H200/four cores/16 GiB RAM/12 GiB RSS guard,48 GiB new
 retained files/4 GiB scratch,4/5/6-hour CLI/controller/scheduler cutoffs. The host/
-device caps stay unchanged; increased disk/deadlines need resource admission.
+device caps stay unchanged; the user approved the increased disk/deadlines.
 Header plan:1097.688 MiB host including managed reserve,320 MiB device including
 reserve,20 GiB work; total new payload peak projected29.711 GiB. CPU/GPU libraries
 and full s16 numerical work still require validation in the admitted allocation.

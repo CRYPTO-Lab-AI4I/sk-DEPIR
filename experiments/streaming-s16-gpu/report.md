@@ -1,14 +1,18 @@
 # Complete s16 GPU streaming integration
 
-STREAM-046. **Prepared; not submitted. Expanded storage/deadline admission pending.**
+STREAM-046/047. **Approved and submitted as 94747; numerical results pending.**
 [Configuration](run.py), [Slurm wrapper](run.sbatch),
 [capacity preflight](preflight.py), [saved plan](preflight.json),
 [controller/provenance regression](test_controller.py), [analyzer](analyze.py),
 [shared client runner](../streaming-client-cli/run.py),
 [seeded fixture and tests](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
-The source revision will be pinned in the receipt after approval; result destination
-`runs/gpu-01/`, new data `.cache/liftrs/streaming-s16-gpu/gpu-01`, log `slurm-<job>.log`.
-No result is claimed at these future destinations.
+Pinned source `ab3968b5638feef7efd121de271a8ba92edf6f05`; [receipt](submission.json).
+Results destination `runs/gpu-01/`, new data `.cache/liftrs/streaming-s16-gpu/gpu-01`,
+log `slurm-94747.log`. User approved the exact prepared limits on December 11, 2026.
+Source snapshot preflight checked1226 inputs and exact runner/wrapper/shared-helper
+match. Offline capacity/budget/provenance checks and shell syntax passed again.
+Notifier registered outside Git in the host environment; no scheduler/job-log
+monitoring or numerical result claim. Destinations may not exist before worker startup.
 
 ## Purpose and retained sources
 
@@ -47,7 +51,7 @@ check degree16/20 bit packing against the independent bit oracle, invalid bounds
 before writes and historical/default versus explicit HPC provenance. Retained
 native reference shares arithmetic; full agreement is a pipeline/layout check.
 
-## Exact workload and resource proposal
+## Exact workload and approved resources
 
 s16, dimension2, curve degree5, K918672421, N4294967296. Existing API/CLI with
 64 MiB GPU tiles, transpose edge4096, prefix/full fused levels9/8 (one lower than
@@ -116,5 +120,6 @@ Offline budget/provenance/no-overwrite/bad-manifest/bad-file checks and capacity
 preflight passed. Focused ordinary Go seed-packing/bounds/retained-fixture tests
 passed, including HPC and historical provenance. Current full GPU s16 builds,
 complete numerical encoding/recovery and physical peak memory remain unmeasured.
-No job submitted; no larger budget admitted by this capacity estimate. Full
+User approved the reviewed resource expansion; job94747 is submitted. The
+capacity estimate itself was not admission. Full
 streaming s17–18, laptop/SSD performance and remote adapters remain unvalidated.

@@ -162,8 +162,8 @@ bounded RSS increase did not recur. [Complete CPU-only s15 measurement94713 pass
 encoding **53 min 58 s**, sampled host RSS **1480.527 MiB**, zero GPU memory and
 **5 GiB work**, with the same complete output and ordinary recovery. This is a
 profiled HPC four-core measurement, not a laptop/SSD estimate.
-[GPU s16 streaming run prepared](experiments/streaming-s16-gpu/report.md), pending
-expanded storage/deadline approval. CPU s14/old standard resource requests
+[GPU s16 streaming run94747 submitted](experiments/streaming-s16-gpu/report.md)
+with approved storage/deadline limits; numerical results pending. CPU s14/old standard resource requests
 remain unapproved; defaults stay.
 Combined byte capacity 20/80/384 GiB at s16/17/18 remains projected; dense
 18/78/336 GiB remains a design. Full-size runtime/physical allocation are unmeasured.

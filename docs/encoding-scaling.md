@@ -5941,3 +5941,15 @@ fixture checks, then full output identity/recovery; save profiles/progress/parti
 results. No separate calibration job needed. Keep disk-heavy jobs sequential.
 Full streaming s16–18 and laptop/SSD/physical-memory behavior remain unvalidated;
 current larger runtime ranges remain projections, not revised full s18 ETA.
+
+
+GPU s16 streaming job **94747 submitted** (STREAM-047), pinned source `ab3968b5`,
+after explicit user approval of the reviewed storage/time limits on December 11,
+2026. [Receipt, runner, resource plan and reproduction](../experiments/streaming-s16-gpu/report.md).
+HPC one H200/four CPU cores/16 GiB requested RAM/12 GiB RSS guard,2 GiB library
+host buffers,512 MiB owned device cap including64 MiB reserve,48 GiB new retained
+files/4 GiB scratch,4/5/6-hour CLI/controller/scheduler cutoffs. Rough encoding
+1–3 hours, not a bound. Repeated header capacity/budget/provenance checks passed;
+1226 pinned source inputs and exact launch/helper paths checked before submission.
+Host notifier registered outside Git; no monitoring/results or other-job inspection.
+Full numerical s16 encoding/recovery and streaming s17–18 remain unvalidated.
