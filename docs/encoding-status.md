@@ -59,11 +59,14 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
-Native file-I/O candidate implemented for shared CPU/GPU execution; performance
-pending [corrected bounded comparison](../experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction).
-94774 failed in quick-test selection after all baseline cases; no candidate timing
-or speedup comparison. Exact selection/preflight isolation corrected; [same-budget retry94775 submitted](../experiments/streaming-native-io/report.md#retry94775-submitted).
-No measured time, memory, disk requirement or default Taylor batch changed.
+Native bulk file I/O **passed bounded comparison94775**: CPU native transforms
+5.1%/10.7% faster at s16/s18 widths; hybrid11.5%/23.5% faster. Compact control
+CPU0.9% slower/hybrid0.4% faster. [Exact timings, unchanged buffers/I/O and limits](../experiments/streaming-native-io/report.md#verified-result94775).
+These are fixed-order2^22-point component results, not full s18 encoding or a
+new ETA. Earlier94774 selector failure and its partial evidence remain preserved.
+Next [current-batch coalesced Taylor reads](../experiments/streaming-taylor-sources/report.md)
+add4/8 MiB optional host staging, with the same arithmetic/GPU traffic/disk.
+No full measured encoding time, disk requirement or default Taylor batch changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 

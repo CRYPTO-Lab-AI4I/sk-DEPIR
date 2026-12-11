@@ -1,7 +1,8 @@
 # Bulk native streaming file I/O
 
-STREAM-053. Candidate implemented; **ordinary-build correctness checks passed,
-CPU/GPU timing pending;94774 failed before candidate measurements, corrected retry94775 submitted**. No full-size result or speedup is claimed.
+STREAM-053. **Bounded comparison94775 passed and verified.** Earlier94774 failed at test
+selection; its partial evidence is preserved below. Full database integration and
+s18 runtime remain unmeasured.
 
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline controller tests](test_controller.py),
 [post-run analyzer](analyze.py), [shared paired controller](../streaming-field-codec/run.py),
@@ -189,3 +190,42 @@ outside Git. No job monitoring or numerical result claim.
 After completion: `python3 -B experiments/streaming-native-io/analyze.py --receipt submission-io-02.json`.
 Verify both source maps, fixture/plugin/payload/source-bound output, command/resource
 checks and complete timings before deciding any speedup or integration follow-up.
+
+
+## Verified result94775
+
+[Retry receipt](submission-io-02.json), [results](runs/io-02/results.json),
+[verified analysis](runs/io-02/analysis.json), [baseline samples](runs/io-02/baseline/cases.json),
+[candidate samples](runs/io-02/candidate/cases.json),
+[baseline profile](runs/io-02/baseline/cpu.pprof),
+[candidate profile](runs/io-02/candidate/cpu.pprof), [Slurm log](slurm-94775.log).
+Source5066b015, original numerical baseline d09f3734. Full1255/1248 source maps,
+shared fixture/plugin seals,48 payload hashes (912 MiB), all24 directional
+CPU/hybrid samples, full-byte oracles/inverse checks, exact file/callback/transfer/
+allocation identities and ordinary checks passed. All commands zero/no guards.
+Controller188.606 seconds; sampled group RSS377.359→380.355 MiB, unchanged
+planned host/device buffers and disk payload. Context/driver memory is extra.
+
+Means of one forward plus one inverse transform, fixed baseline→candidate order,
+profiled warm HPC NFS,4 CPU workers/one H200; each transform has2^22 values:
+
+| Field / storage | CPU baseline → candidate | Hybrid baseline → candidate | Sample time reduction CPU / hybrid |
+|---|---|---|---|
+| s16 native |2.978 →2.826 seconds |0.929 →0.822 seconds |5.1% /11.5% |
+| s18 native |4.211 →3.759 seconds |1.691 →1.293 seconds |10.7% /23.5% |
+| s18 five-byte control |3.956 →3.992 seconds |1.517 →1.511 seconds |−0.9% /0.4% |
+
+Native Taylor phase means also fall, while GPU-window callback and unchanged
+transpose times vary. Candidate profile no longer lists scalar native read/write
+loops among leading flat samples; unresolved native/cgocall CPU samples include
+work and cannot be called wrapper overhead. Do not assign every observed timing
+change to serialization or claim statistical/general speedup. Compact control
+remains effectively unchanged, including its recorded0.9% CPU regression.
+
+Retain bulk native I/O: correctness and bounded native timings support it without
+extra buffers/I/O or a new trade-off. Do not rescale the full s18 model from these
+subdomains. Full integration gate follows successful related coefficient changes.
+Next assess the existing optional source-read coalescing at the current1M-word
+Taylor batch rather than add a new kernel or repeat batch-size tuning. It adds
+4/8 MiB host staging at s16/s18, same arithmetic/GPU transfers/storage, complete
+latency unknown under this newer schedule. [Next exact comparison](../streaming-taylor-sources/report.md).

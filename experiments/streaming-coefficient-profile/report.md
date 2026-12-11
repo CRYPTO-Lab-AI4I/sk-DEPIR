@@ -152,3 +152,10 @@ The profile directly identifies fieldByteLayout encode/decode CPU work. Choose
 first: preserve format, allocations, validations and kernels; compare old/current
 complete CPU/hybrid transforms in one allocation. No promise of a full-size
 speedup or narrowed s18 ETA. Full database encodings s16–18 remain unrun.
+
+
+The shared diagnostic verifier now accepts explicit`read_mode='coalesced'` for
+the [current-batch source comparison](../streaming-taylor-sources/report.md). It
+checks exact extra staging and read-mode metadata; default packed/missing-zero
+legacy metadata remain compatible. This changes validation coverage, not saved
+measurements or arithmetic. Current/legacy and malformed-extra-buffer tests pass.

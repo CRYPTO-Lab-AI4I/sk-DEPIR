@@ -1,0 +1,59 @@
+{
+  "status": "verified",
+  "job_id": "94775",
+  "revision": "5066b01543f20c9253ce212cef5f579f5efb645b",
+  "baseline_revision": "d09f3734fb2998d1a4c45de8551587b6238cb5a2",
+  "source_files": 1255,
+  "baseline_source_files": 1248,
+  "payloads": 48,
+  "controller_seconds": 188.60605462640524,
+  "sampled_group_RSS_MiB": {
+    "baseline": 377.359375,
+    "candidate": 380.35546875
+  },
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "baseline_seconds": 2.9776977660000004,
+      "candidate_seconds": 2.82556114,
+      "reduction_percent": 5.109203080887836
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 0.9293008599999999,
+      "candidate_seconds": 0.8223532115,
+      "reduction_percent": 11.508398743976189
+    },
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "baseline_seconds": 4.211152831,
+      "candidate_seconds": 3.759088576,
+      "reduction_percent": 10.734928727168768
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 1.6909329695,
+      "candidate_seconds": 1.293420386,
+      "reduction_percent": 23.50847672084496
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "baseline_seconds": 3.955819036,
+      "candidate_seconds": 3.9919149029999996,
+      "reduction_percent": -0.9124751833061273
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 1.516940278,
+      "candidate_seconds": 1.5110880265,
+      "reduction_percent": 0.38579313799459447
+    }
+  ],
+  "limitations": "One forward+inverse per backend/version in fixed order; profiled warm HPC NFS subdomains, native shared oracle. Not statistical/full-size/laptop/SSD/physical peak evidence."
+}

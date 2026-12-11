@@ -48,7 +48,7 @@ full s17/native-versus-packed admission remains pending independently.
 
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
-| 1 — started | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
+| 1 — bounded pass94775; full integration pending | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
 | 2 | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
@@ -67,7 +67,7 @@ Before a full-size promotion seek an end-to-end gain, retaining all regressions.
 
 | Change | RAM / GPU memory | Computation / transfers / disk | Runtime decision |
 |---|---|---|---|
-| Native I/O candidate | No additional planned buffers; read staging retained | Removes per-element native serialization and a write-side staging copy on little-endian hosts; identical file/GPU traffic and storage | Unknown complete benefit; first bounded comparison prepared |
+| Native I/O candidate | No additional planned buffers; read staging retained | Removes per-element native serialization and a write-side staging copy on little-endian hosts; identical file/GPU traffic and storage | Native bounded CPU/hybrid improved; compact control mixed near-flat. Full encoding benefit unmeasured |
 | Source-window reuse/coalescing | Prefer existing tile; any extra staging must be planned | Fewer redundant reads, possible host gathering/copy work; kernel layout may need a separate design | Existing coalesced option had mixed complete times; never assume byte savings imply speed |
 | Joining compatible passes | Aim for existing tile and fewer live files | Removes an intermediate write/read only where dependencies permit; no recomputation | Benefit unknown; prove saved passes and measure composed execution |
 | Public fixed-code transformed data | Additional downloaded or retained public data unless it replaces another section | Less repeated client setup/transformation, extra server preparation/transfer/checksum work | Compare first use and repeated use; no new artifact is implemented by this plan |
@@ -102,3 +102,18 @@ First candidate and exact bounded validation/resource plan:
 [streaming-native-io](../experiments/streaming-native-io/report.md). No full s17
 or s18 allocation is authorized by this document. Jobs over30 seconds are handed
 off with progress logs/results and completion notification, without agent polling.
+
+
+## Progress: verified native I/O and next source-read gate
+
+[94775 verified](../experiments/streaming-native-io/report.md#verified-result94775):
+native complete CPU transforms improved5.1% at s16 and10.7% at s18; hybrid11.5%
+and23.5%. Compact control CPU0.9% slower/hybrid0.4% faster; retain these figures,
+not an assumed universal win. Same file/callback/GPU work and planned buffers.
+Full s18 model remains unchanged; do not multiply bounded gains into it.
+
+Step2 starts with [existing coalesced reads at current1M-word batches](../experiments/streaming-taylor-sources/report.md):
+extra4/8 MiB staging at s16/s18, with lower redundant read bytes but scatter-copy
+cost. No new ABI/kernel/default or recomputation; same GPU transfers and disk.
+Measure exact source traffic and complete CPU/hybrid native/compact transforms
+before developing a new source layout. Mixed results keep this setting optional.

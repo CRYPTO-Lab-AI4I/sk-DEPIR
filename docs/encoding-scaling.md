@@ -6185,3 +6185,19 @@ namespace and [separate retry receipt](../experiments/streaming-native-io/submis
 1255 build inputs/selection guard checked. Same one-H200/four-core/16-GiB-host/
 512-MiB-device/2-GiB-cache/30-minute-scheduler limits. Original94774 evidence
 preserved; completion notifier registered outside Git, no monitoring or results.
+
+
+### Native I/O verified; assess current-batch source reads (STREAM-055)
+
+[94775 passed](../experiments/streaming-native-io/report.md#verified-result94775),
+1255/1248 source maps,48 payloads912 MiB,24 directional samples, exact output/
+inverse/callback/file/GPU/allocation checks, ordinary build and profiles verified.
+Native bounded CPU mean improves5.1%/10.7% at s16/s18, hybrid11.5%/23.5%;
+compact control CPU0.9% slower/hybrid0.4% faster. Retain native bulk I/O, no
+full-size ETA/default mode change. Original94774 overall failure remains recorded.
+
+Step2 compares [existing coalesced Taylor reads](../experiments/streaming-taylor-sources/report.md)
+at current1M-word batches, s16/s18 widths and native/compact controls. Extra4/8 MiB
+host staging explicitly admitted in the64-MiB fixture cap, same arithmetic/GPU
+traffic/disk, optional setting only. One current binary, no old-source build or
+new kernel. Existing small experiment envelope unchanged.

@@ -13,14 +13,18 @@ BASE['main'].__globals__['HERE'] = HERE
 BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
 
 
-def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20):
+def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed'):
+    assert read_mode in ('packed', 'coalesced')
     expected = list(expected)
     assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
     for r in rows:
         width = 4 if r['s'] <= 16 else 8
         assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, tile_words)
         assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
-        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width
+        scratch = min(tile_words, 1<<20)*width if read_mode == 'coalesced' else 0
+        assert r.get('taylor_read_mode', 'packed') == read_mode
+        assert r.get('taylor_scratch_bytes', 0) == scratch
+        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width + scratch
         samples = r['samples']
         assert len(samples) == 4 and {(a['backend'], a['inverse']) for a in samples} == {(b, i) for b in ('cpu', 'cuda-hybrid') for i in (False, True)}
         for a in samples:

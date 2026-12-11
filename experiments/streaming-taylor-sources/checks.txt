@@ -1,0 +1,6 @@
+HPC,2026-12-11, pre-submission checks; no new numerical run.
+PASS: source-read controller2 tests; exact staging/read/write/callback/GPU identities and malformed-evidence rejection.
+PASS: coefficient-profile verifier1 regression; native-I/O controller3 regressions.
+PASS: run.py --check:1H200/4cores/16GiB-host/12GiB-RSS/512MiB-owned-GPU/2GiB-cache/4GiB-scratch/600s-worker/1200s-controller/1800s-scheduler.
+PASS: Slurm shell syntax; Go fixture gofmt.
+Tagged and ordinary numerical correctness runs are part of the allocation; none claimed before completion.

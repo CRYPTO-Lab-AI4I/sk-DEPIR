@@ -192,7 +192,11 @@ No further batch-only sweep is planned. Current s18 GPU model is about 47 hours
 (coarse 36–120 hours), CPU 4–12 days; full s18 streaming remains unrun.
 The first native-I/O comparison94774 stopped at a quick-test selection error
 after its baseline passed. [Correction and preserved partial evidence](experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
-same-budget retry94775 submitted; no candidate timing or additional speedup is claimed.
+[Retry94775 passed](experiments/streaming-native-io/report.md#verified-result94775):
+native bounded complete CPU transforms were5–11% faster, hybrid12–24%; compact
+controls were essentially unchanged. These fixed-order subdomain results do not
+establish full s18 speedup. Next is the [current-batch Taylor source-read comparison](experiments/streaming-taylor-sources/report.md),
+using an extra4/8 MiB optional host staging, identical arithmetic/GPU traffic/disk.
 
 ## Implementation and validation history
 
