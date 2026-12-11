@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-11 16:38 | STREAM-051 | Handoff | [Full pair slower with large batches; CPU audit94768 submitted](2026-12-11-1638-codex-stream-051-handoff.md) |
 | 2026-12-11 16:29 | STREAM-051 | Started | [Assess full s16 batch regression and hand off independent audit](2026-12-11-1629-codex-stream-051-started.md) |
 | 2026-12-11 13:34 | STREAM-050 | Handoff | [Mixed batch gate verified; explicit full s16 comparison94755 submitted](2026-12-11-1334-codex-stream-050-handoff.md) |
 | 2026-12-11 13:22 | STREAM-050 | Started | [Verify mixed Taylor batch timings before retaining the candidate](2026-12-11-1322-codex-stream-050-started.md) |

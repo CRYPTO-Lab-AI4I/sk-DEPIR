@@ -1,6 +1,6 @@
 # Full s16 encoding: explicit Taylor batch comparison
 
-STREAM-050. **94755 completed; both worker cases passed. Independent file audit pending.**
+STREAM-050. **94755 completed; both worker cases passed. Independent file audit94768 pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [offline checks](test_controller.py),
 [analyzer](analyze.py), [shared CLI controller](../streaming-client-cli/run.py).
 Pinned source `0546df60fc4bb7a729ccaec723a6cf26a372106f`; [receipt](submission.json).
@@ -158,3 +158,17 @@ storage/deadline headroom before submission. Present native128 versus optional
 packed80 GiB work and unknown full runtime trade-off for a user decision. Further
 runtime work should target measured data movement/fused arithmetic, not assume
 that fewer calls alone improve latency. No full s17 budget is admitted here.
+
+
+Independent audit **94768 submitted**, pinned audit source
+`7d8e69bf7443182710f1f2c135c09c7baa59cfab`.
+[Receipt](verification-submission.json), results destination `verification/results.json`
+and `runs/paired-01/analysis.json`, log `slurm-verification-94768.log`.
+Zero GPUs/four cores/16 GiB requested RAM/4 GiB address-space cap,480-second worker
+plus15-second kill grace/600-second scheduler cutoff; existing CPU budget unchanged.
+Six audit source/wrapper/analyzer/controller files sealed before submission.
+Host notifier registered outside Git; no post-submission state/log/result or
+other-job inspection. Full pair validation remains pending until this notice.
+The raw scope string's historical-comparison wording is superseded by the exact
+method above: this was a same-binary fixed-order small→large pair, with94747 data
+reused as the correctness reference. Raw provenance is preserved unchanged.

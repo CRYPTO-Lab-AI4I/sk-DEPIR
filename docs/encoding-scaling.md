@@ -6094,3 +6094,10 @@ After audit, advance full s17 readiness using small batches: code/oracle provena
 loader payload bounds, backend metadata reserve, tile/fusion geometry and concrete
 native128/packed80-GiB storage/time/deadline admission. Full s17 budget remains
 unapproved, packed full runtime unknown. No further batch-size-only sweep.
+
+
+CPU-only independent pair audit **94768 submitted**, pinned source `7d8e69bf`;
+[receipt and results destinations](../experiments/streaming-s16-batches/report.md).
+Zero GPUs/four cores/16 GiB requested RAM/4 GiB address-space cap/8-minute-worker/
+10-minute-scheduler limits, unchanged CPU budget. No numerical rerun or large copy.
+Notifier registered outside Git; no monitoring/results or other-job inspection.
