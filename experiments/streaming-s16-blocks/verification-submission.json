@@ -1,0 +1,28 @@
+{
+  "job_id": "94855",
+  "benchmark_job_id": "94839",
+  "recorded_utc": "2026-12-12T10:19:41.513776+00:00",
+  "revision": "a7d52c3da18887c49597e330a6d6f1ec6a9eeee0",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s16-blocks/slurm-verification-%j.log",
+    "experiments/streaming-s16-blocks/verify.sbatch",
+    "--revision",
+    "a7d52c3da18887c49597e330a6d6f1ec6a9eeee0"
+  ],
+  "results": "experiments/streaming-s16-blocks/verification",
+  "log": "experiments/streaming-s16-blocks/slurm-verification-94855.log",
+  "resources": "HPC zero GPUs /4 CPU cores /16 GiB requested RAM /4 GiB process address-space cap /480-second worker plus15-second kill grace /600-second scheduler;no large new cache or numerical encoding",
+  "admission": "Existing CPU-only full-s16 saved-evidence audit envelope unchanged;54.845GiB readback versus prior111-second matched inventory,expected2-4minutes. Explicitly handed off after94839 completion.",
+  "readback_bytes": 58889008465,
+  "audit_source_files": [
+    "experiments/streaming-s16-gpu/verify.py",
+    "experiments/streaming-s16-blocks/verify.py",
+    "experiments/streaming-s16-blocks/verify.sbatch",
+    "experiments/streaming-s16-blocks/analyze.py",
+    "experiments/streaming-client-cli/analyze.py",
+    "experiments/streaming-s16-blocks/run.py"
+  ],
+  "scheduler_stderr": ""
+}

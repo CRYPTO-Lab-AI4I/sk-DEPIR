@@ -182,3 +182,15 @@ Actual unique audit inventory **58889008465 bytes (54.845 GiB)**,within prior
 Expected readback2–4minutes,not a bound;job guard/deadline/headroom retained.
 Until it passes,primary independently verified s16 row remains94755,and no s18
 forecast/default decision is promoted from these worker results.
+
+
+## Independent audit94855 submitted
+
+[Audit receipt](verification-submission.json), [results destination](verification/),
+[Slurm log destination](slurm-verification-94855.log). Audit source
+`a7d52c3da18887c49597e330a6d6f1ec6a9eeee0`. Zero GPUs,4 cores,16 GiB requested
+RAM,4 GiB address-space cap,480-second worker/15-second grace/600-second scheduler,
+unchanged. Exact audit source files pinned before submission;54.845-GiB readback
+fits prior matched inventory. Expected2–4minutes,not a bound. Notifier registered
+outside Git;no scheduler/log/results inspection. Full s16 independent verification
+remains pending until its completion evidence is reviewed.

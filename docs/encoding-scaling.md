@@ -6328,3 +6328,9 @@ Actual inventory54.845 GiB matches prior111-second audit;submit zero-GPU4-core/
 Metadata-only review is explicit and full audit remains default;regression
 checks inherited --revision arguments. No numerical rerun,new large cache,
 full s17/s18 admission,new default or s18 forecast before audit evidence.
+
+
+CPU-only independent full-pair audit **94855 submitted**,source`a7d52c3d`,
+[receipt/results](../experiments/streaming-s16-blocks/report.md#independent-audit94855-submitted).
+Zero GPUs/4cores/16GiB-host/4GiB-AS/8min-worker/10min-scheduler unchanged.
+No new numerical run/large cache. Host notifier registered outside Git,no monitoring.

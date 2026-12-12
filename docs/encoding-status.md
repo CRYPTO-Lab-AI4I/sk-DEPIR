@@ -109,7 +109,7 @@ Next [full s16 paired integration94839, submitted](../experiments/streaming-s16-
 worker passed both explicit CPU/GPU blocks in one current CLI/plugin with small
 batches and reused verified input/oracle. Encoding3990.755→3117.731 seconds
 (21.9% lower);sampled RSS1446.766→1433.102 MiB,owned GPU257.569 MiB/work20 GiB
-both. **Independent54.845-GiB source/file audit pending.** Current primary
+both. **Independent54.845-GiB source/file audit94855 submitted.** Current primary
 independently verified full s16 remains94755 until audit passes. No s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
