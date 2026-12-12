@@ -53,7 +53,8 @@ component gains without complete integration evidence.
 Implement one change at a time in shared scheduling/storage or the appropriate
 backend, keeping independent references. Reuse existing profiles before adding
 new measurements. Bounded experiments use the already admitted small envelope;
-full s17/native-versus-packed admission remains pending independently.
+native s17 GPU-block job94900 is now approved/submitted;extra full-mode comparisons
+and full s18 budgets require separate admission.
 
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
@@ -62,7 +63,7 @@ full s17/native-versus-packed admission remains pending independently.
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
-| 6 —94839/audit94855 verified; s17 admission pending | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
+| 6 —94839/audit94855 verified; approved native s17 job94900 submitted | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
 Orders2–5 are conditional: reprioritize from measured complete costs, rather than
 finishing every speculative branch. A useful component goal is at least 10% lower
@@ -226,3 +227,15 @@ remain pending. Optional compact80-GiB work costs extra conversion/full runtime
 unknown;do not choose automatically. Shared explicit GPUBlocks adds448 GiB each
 way over five wide transforms,without extra file/storage/buffer work. No new
 s17-specific algorithm. No job submitted;await resource decision.
+
+
+## Native s17 approved and submitted94900
+
+[Exact admission/receipt](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900)
+records the user's approval and actual launch. GPU blocks,reuse and byte records
+are enabled;coalesced reads,large snapshots,five-byte fields and private row fusion
+are not. Optional means explicitly selectable/tested to the evidence level shown,
+not enabled in every experiment or an invitation to benchmark all combinations.
+[Mode index](streaming-client.md#optional-modes-and-experiment-selection) links
+actual invocations,validation scope and measured/unknown trade-offs. Preserve
+fast fitting defaults;no budget increase/full s18 admission inferred.

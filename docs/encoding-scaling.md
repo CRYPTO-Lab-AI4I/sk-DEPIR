@@ -6359,3 +6359,16 @@ Recommend native GPU blocks under proposed1H200/4core/16GiB-host/12GiB-RSS/
 512MiB-device/256GiB-retained/4GiB-scratch/36h-CLI/40h-controller/48h-scheduler.
 Extra448GiB upload+448GiB download across wide transforms included in design,
 actual cost unmeasured. Expanded storage/deadlines still need admission.
+
+
+### Approved native s17 run94900 submitted (STREAM-062)
+
+User explicitly approved the proposed native GPU-block budget. Submitted94900,
+source387812a4,[receipt/resource/selection details](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900).
+1 H200/4cores/16GiB requested RAM/12GiB RSS/2GiB library buffers/32MiB metadata
+reserve/512MiB owned device incl64MiB reserve(context extra)/256GiB new retained/
+4GiB scratch/36h CLI/40h controller/48h scheduler.1287 build inputs,preset/source/
+paths/tools/fresh namespaces/free storage preflighted. Host notifier registered
+outside Git;no monitoring or result claim. Explicit GPU blocks/reuse/byte records
+enabled;five-byte fields/coalescing/large snapshots/private row fusion excluded.
+This is the approved first native wide-field run,not all optional combinations.

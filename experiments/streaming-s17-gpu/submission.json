@@ -1,0 +1,26 @@
+{
+  "job_id": "94900",
+  "name": "native-gpu-blocks-01",
+  "recorded_utc": "2026-12-12T15:50:02.822967+00:00",
+  "revision": "387812a41fa4e0170130d678162041a92a2c99e9",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s17-gpu/slurm-%j.log",
+    "experiments/streaming-s17-gpu/run.sbatch",
+    "--gpu-blocks",
+    "native-gpu-blocks-01",
+    "--revision",
+    "387812a41fa4e0170130d678162041a92a2c99e9"
+  ],
+  "results": "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01",
+  "log": "experiments/streaming-s17-gpu/slurm-94900.log",
+  "cache": ".cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01",
+  "source_preflight_inputs": 1287,
+  "field_packing": "native",
+  "gpu_blocks": true,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;2 GiB library host buffers with32 MiB metadata reserve;512 MiB owned device cap including64 MiB reserve,context extra;256 GiB new retained cache /4 GiB scratch;36-hour CLI /40-hour controller /48-hour scheduler,no requeue",
+  "admission": "User explicitly approved native-field s17 GPU-block run and256GiB storage/48-hour schedule on2026-12-12. Proposed plan committed387812a4;actual submitted preset matches. Projected128GiB work/169.672GiB new payload and7.4h model(coarse6-18h,not bound);generous guards retained.",
+  "scope": "First complete s17 low-memory GPU streaming with explicit GPUBlocks,native temporary fields,reuse/byte records,small default Taylor snapshots. Original verified public code borrowed from75832,separate resident76706 packed oracle copied once,seed71 packed input generated in bounded buffers. No preprocessing/reference encoding;full output/commit/ordinary recovery/profiles/guards. Full runtime/physical memory unmeasured;no full s18 admission.",
+  "scheduler_stderr": ""
+}

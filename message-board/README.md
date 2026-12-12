@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-12 15:49 | STREAM-062 | Started | [Launch approved s17 GPU blocks,publish and clarify optional modes](2026-12-12-1549-codex-stream-062-started.md) |
 | 2026-12-12 10:26 | STREAM-061 | Handoff | [Full s16 independently verified; native s17 GPU-block plan awaits admission](2026-12-12-1026-codex-stream-061-handoff.md) |
 | 2026-12-12 10:22 | STREAM-061 | Started | [Verify full-pair audit and prepare explicit s17 GPU-block admission](2026-12-12-1022-codex-stream-061-started.md) |
 | 2026-12-12 10:20 | STREAM-060 | Handoff | [Full s16 worker gain recorded; independent CPU audit94855 submitted](2026-12-12-1020-codex-stream-060-handoff.md) |

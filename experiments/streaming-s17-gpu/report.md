@@ -1,6 +1,6 @@
 # Full s17 low-memory GPU streaming readiness
 
-STREAM-052/061. **GPU-block native preset prepared; no job submitted. Expanded storage/deadline admission pending.**
+STREAM-052/061. **Native GPU-block run94900 submitted after explicit resource approval. Results pending.**
 [Native runner](run.py), [explicit packed-field preset](run-byte.py),
 [Slurm wrapper](run.sbatch), [capacity preflight](preflight.py),
 [saved plans](preflight.json), [offline regressions](test_controller.py),
@@ -210,3 +210,40 @@ The broader same-model s18 reference becomes31.18 hours (coarse24–80 hours),no
 yet the24-hour optimization goal. Wide arithmetic and larger-domain behavior
 still require this s17 measurement before another full-size claim/admission.
 No job,reservation or notifier has been started for s17.
+
+
+## Approved native GPU-block run94900
+
+User approved the exact resource proposal on December12,2026.
+[Immutable receipt](submission.json), [results destination](runs/native-gpu-blocks-01/),
+[Slurm log destination](slurm-94900.log). Numerical source
+`387812a41fa4e0170130d678162041a92a2c99e9`;1287 build inputs checked.
+Submission command:
+
+```sh
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-s17-gpu/slurm-%j.log \
+ experiments/streaming-s17-gpu/run.sbatch --gpu-blocks native-gpu-blocks-01 \
+ --revision 387812a41fa4e0170130d678162041a92a2c99e9
+```
+
+Selected:explicit GPUBlocks,native temporary fields,reuse disk mode,byte output
+records,small default Taylor snapshots and packed(per-term) source reads.
+Not selected:five-byte fields,coalesced reads,larger snapshots,private row/product
+fusion. This tests the current fastest validated full-s16 composition at the
+wide-field boundary,without mixing previously regressed experimental choices.
+See [mode selection and measured costs](../../docs/streaming-client.md#optional-modes-and-experiment-selection).
+
+Actual resources match approval:1 H200,4 cores,16 GiB requested RAM/12 GiB RSS
+guard/8 GiB Go soft cap;2 GiB library host buffers with32-MiB metadata reserve;
+512 MiB owned device cap including64-MiB reserve(context extra),256 GiB new
+retained-data cap,4 GiB scratch,36-hour CLI/40-hour controller/48-hour scheduler.
+128-GiB work,169.672-GiB projected new payload;model7.4h(coarse6–18h,not bound).
+No deadline tightened. Source/preset identity,tools,fresh namespaces,actual source/
+oracle paths,capacity and256-GiB free storage passed preflight;worker performs
+full hashes/current builds/metadata checks before encoding.
+
+Host completion notifier registered outside Git. No scheduler state,live logs
+or results inspected. The running job's files are retained in the paths above;
+commit completed evidence after its completion notice,not while it is written.
+This approval covers this native s17 run,not full s18 or optional extra full modes.
