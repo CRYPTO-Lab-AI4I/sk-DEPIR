@@ -200,9 +200,12 @@ establish full s18 speedup. [Taylor source comparison94776 passed](experiments/s
 packed remains default. [Row/product fusion94777 passed](experiments/streaming-rows-product/report.md#verified-result94777)
 correctness and exact I/O checks,with mixed timings (native s18 CPU6.8%/hybrid5.1%
 faster; s16 CPU/compact regressions); it remains an internal prototype.
-Next is the [explicit GPU fused-block candidate](experiments/streaming-gpu-blocks/report.md),
-reusing the existing Taylor kernel but adding one block upload/download.
-CPU blocks remain default; full-size benefit and client integration are pending.
+[GPU fused blocks94797 passed](experiments/streaming-gpu-blocks/report.md#verified-result94797):
+complete bounded hybrid transforms improved43.4% at s16,15.8% at s18/native,
+13.1% at s18/five-byte,including extra transfers;native parity/global36 metadata
+and memcheck passed. [Explicit client option GPUBlocks](docs/streaming-client.md#explicit-gpu-fused-taylor-blocks)
+is implemented;[complete CLI/recovery validation](experiments/streaming-client-blocks/report.md)
+is next. CPU blocks remain default;full-size benefit remains unmeasured.
 
 ## Implementation and validation history
 

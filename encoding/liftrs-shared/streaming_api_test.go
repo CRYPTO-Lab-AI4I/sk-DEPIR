@@ -3,6 +3,7 @@ package liftrs
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -152,5 +153,43 @@ func TestStreamingPublicTaylorWords(t *testing.T) {
 		if _, err = PlanStreamingClient(h, o); err == nil {
 			t.Fatal("invalid public batch admitted")
 		}
+	}
+}
+
+func TestStreamingPublicGPUBlocks(t *testing.T) {
+	h := streamingFixture(16)
+	h.Version = 2
+	scalingCodeLayout(&h)
+	o := smallPublicClientOptions("cuda", "/trusted/plugin.so")
+	o.Prefix.TileBytes, o.Full.TileBytes = 64<<20, 64<<20
+	o.HostBufferLimit = 4 << 30
+	before, err := PlanStreamingClient(h, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := json.Marshal(o)
+	if err != nil || bytes.Contains(raw, []byte("GPUBlocks")) {
+		t.Fatal("default recipe compatibility", err)
+	}
+	o.GPUBlocks = true
+	after, err := PlanStreamingClient(h, o)
+	if err != nil || !after.Options.GPUBlocks || !after.internal.Options.GPUBlocks {
+		t.Fatal("explicit blocks lost", after, err)
+	}
+	if after.EncodingHostBytes != before.EncodingHostBytes || after.DeviceBytes != before.DeviceBytes || after.WorkspaceBytes != before.WorkspaceBytes {
+		t.Fatal("block execution changed buffers/storage")
+	}
+	raw, err = json.Marshal(o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var decoded StreamingClientOptions
+	if err = json.Unmarshal(raw, &decoded); err != nil || !decoded.GPUBlocks {
+		t.Fatal("GPU block recipe", err)
+	}
+	cpu := smallPublicClientOptions("cpu", "")
+	cpu.GPUBlocks = true
+	if _, err = PlanStreamingClient(h, cpu); err == nil {
+		t.Fatal("GPU blocks accepted by CPU backend")
 	}
 }

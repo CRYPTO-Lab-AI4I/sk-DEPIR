@@ -1,6 +1,6 @@
 # GPU execution of complete fused Taylor blocks
 
-STREAM-057. Prototype implemented; job94797 submitted, not validated on GPU yet. CPU blocks and
+STREAM-057. Prototype implemented; job94797 passed and verified. CPU blocks and
 current client defaults stay unchanged. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regressions](test_controller.py), [analyzer](analyze.py),
 [bounded API](../../encoding/liftrs-cuda/vector_taylor.go),
@@ -159,3 +159,44 @@ and storage headroom passed preflight. Existing one-H200/four-core/16-GiB-host/
 Normal global36 parity,small exact-allocation memcheck and API checks precede
 complete profiled transforms. Host notifier registered outside Git;no job state/
 logs/results inspected. Current client defaults remain CPU fused blocks.
+
+
+## Verified result94797
+
+[Receipt](submission.json), [results](runs/blocks-01/results.json),
+[analysis](runs/blocks-01/analysis.json), [samples](runs/blocks-01/cases.json),
+[native CPU parity/global36 metadata](runs/blocks-01/gpu-block-checks.log),
+[memcheck](runs/blocks-01/gpu-block-memcheck.log),
+[profile](runs/blocks-01/cpu.pprof), [Slurm log](slurm-94797.log).
+Source5c15db7a,1275 source hashes,library seal,48 payload hashes912 MiB,all24
+directional CPU/hybrid oracle/inverse/file/callback/GPU/allocation checks,ordinary
+checks and guards passed. Focused partial-level/irregular-block/validation/native
+comparisons passed,including actual s18/dim36 metadata;small memcheck zero errors.
+Controller166.858 seconds,numerical sampled group RSS398.559 MiB. No guard tripped.
+
+Mean of one forward plus inverse transform,4 CPU workers/one H200,2^22 points,
+profiled warm HPC NFS,CPU-block then GPU-block fixed order:
+
+| Field /storage | Hybrid CPU blocks → GPU blocks | Sample time reduction | Extra upload /download per transform |
+|---|---|---|---|
+| s16 native |0.793 →0.449 seconds |43.4% |16 MiB /16 MiB |
+| s18 native |1.262 →1.063 seconds |15.8% |32 MiB /32 MiB |
+| s18 five-byte |1.468 →1.276 seconds |13.1% |32 MiB /32 MiB |
+
+Both forward/inverse hybrid totals improved in all cases. GPU-block callbacks
+include transfer/validation/kernel/sync/download:about0.010–0.013 seconds per
+transform versus CPU block callbacks0.21–0.39 seconds. Other phases/control CPU
+times varied:CPU controls s16 1.2% slower,s18 native3.8% faster,compact3.5% slower.
+Do not treat all complete differences as isolated kernel gain or a statistical
+claim. Planned host/device buffers and actual owned GPU allocations matched:8.785
+MiB at s16/19.069 MiB at s18,context extra. No extra work-file bytes or traffic.
+Extra API calls and full-buffer upload/download matched exact accounting.
+
+**Decision:** proceed to explicit client integration,retain CPU blocks as default
+and do not change full s18 projection. Share the same CUDA block adapter with the
+measured fixture. `StreamingClientOptions.GPUBlocks` is omitted when false to
+preserve existing recipe/source identities;true requires explicit CUDA backend.
+This selection alters execution/transfer costs,not parameters/representation or
+allocation plan. [Complete CLI and ordinary recovery gate](../streaming-client-blocks/report.md).
+Full s16 timing is next only after that integration passes,inside its separately
+admitted envelope. No new full s17/s18 admission follows from component gains.

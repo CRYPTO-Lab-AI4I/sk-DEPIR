@@ -6257,3 +6257,22 @@ GPU complete-block comparison **94797 submitted**,source`5c15db7a`,
 1275 build inputs/selection/tools including compute-sanitizer checked. Existing
 bounded resource envelope unchanged;normal parity/global36 metadata and small
 memcheck precede timing. Host notifier registered outside Git,no monitoring.
+
+
+### GPU blocks verified; explicit client integration (STREAM-058)
+
+[94797 verified](../experiments/streaming-gpu-blocks/report.md#verified-result94797):
+1275 sources,48 payloads912 MiB,all24 transform samples,CPU parity/global36
+metadata/irregular partial blocks,zero-error small memcheck,allocation/transfer/
+I/O/ordinary checks passed. Complete bounded hybrid improves43.4% at s16,15.8%
+at s18/native,13.1% at s18/five-byte,with16/32MiB extra upload and download per
+transform. CPU controls vary;no full-size ETA change.
+
+`StreamingClientOptions.GPUBlocks` now explicitly selects the same shared CUDA
+callback for prefix/full owners. False omitted in JSON preserves historical
+recipe identities;CPU backend rejects true. No allocation/storage/representation
+change,CPU default retained. [Complete s10 CLI/recovery gate](../experiments/streaming-client-blocks/report.md)
+compares both block selections,full independent10-bit output oracle and ordinary
+completed recovery using retained preprocessing. Existing small resources;no
+new GPU shape/sanitizer rerun. After passing,proceed to the full s16 integration
+measurement inside its existing admitted envelope. Full s17 resources pending.

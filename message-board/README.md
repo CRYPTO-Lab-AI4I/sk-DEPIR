@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-12 07:59 | STREAM-058 | Started | [Resume GPU-block verification and next optimization gate](2026-12-12-0759-codex-stream-058-started.md) |
 | 2026-12-11 19:47 | STREAM-057 | Handoff | [Composed product verified; bounded GPU Taylor blocks94797 submitted](2026-12-11-1947-codex-stream-057-handoff.md) |
 | 2026-12-11 19:26 | STREAM-057 | Started | [Verify composed product and choose the next measured optimization](2026-12-11-1926-codex-stream-057-started.md) |
 | 2026-12-11 19:25 | STREAM-056 | Handoff | [Mixed source-read result verified; composed rows/product94777 submitted](2026-12-11-1925-codex-stream-056-handoff.md) |

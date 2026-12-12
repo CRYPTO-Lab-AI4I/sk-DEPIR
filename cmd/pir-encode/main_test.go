@@ -134,3 +134,26 @@ func TestByteFieldsDryRun(t *testing.T) {
 		t.Fatal("field width ledger", r.Plan)
 	}
 }
+
+func TestGPUBlocksDryRun(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.GPUBlocks = true
+	writeRecipe(t, path, r)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var got report
+	if e := json.Unmarshal(out.Bytes(), &got); e != nil || !got.Plan.Options.GPUBlocks {
+		t.Fatal("explicit GPU block recipe lost", got, e)
+	}
+	r.Options.Backend = "cpu"
+	r.Options.CUDAPath = ""
+	r.Options.CUDADevice = 0
+	r.Options.DeviceMemoryLimit, r.Options.DeviceReserve = 0, 0
+	writeRecipe(t, path, r)
+	out.Reset()
+	if e := run([]string{"-config", path, "-dry-run"}, &out, &logs); e == nil {
+		t.Fatal("CPU recipe accepted GPU blocks")
+	}
+}

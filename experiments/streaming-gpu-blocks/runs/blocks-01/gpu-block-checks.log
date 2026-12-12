@@ -1,0 +1,10 @@
+=== RUN   TestStreamingGPUBlocks
+=== RUN   TestStreamingGPUBlocks/s4-dim8-three-blocks
+=== RUN   TestStreamingGPUBlocks/s18-dim12-partial-three-blocks
+=== RUN   TestStreamingGPUBlocks/s18-dim36
+{"utc":"2026-12-11T19:47:32Z","phase":"stage-block-levels","work":"gpu-preparation","event":"started","completed":0,"total":1,"elapsed_ms":0,"unit":"levels"}
+--- PASS: TestStreamingGPUBlocks (1.40s)
+    --- PASS: TestStreamingGPUBlocks/s4-dim8-three-blocks (1.36s)
+    --- PASS: TestStreamingGPUBlocks/s18-dim12-partial-three-blocks (0.01s)
+    --- PASS: TestStreamingGPUBlocks/s18-dim36 (0.03s)
+PASS

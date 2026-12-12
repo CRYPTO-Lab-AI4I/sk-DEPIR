@@ -36,6 +36,20 @@ func cudaFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu *c
 	}
 	return backend
 }
+
+// cudaFileBlocks is shared by explicit client selection and diagnostic adapters.
+// Complete blocks use the same recurrence; transfers are an explicit extra cost.
+func cudaFileBlocks[Word transposeWord](gpu *cuda.VectorPreparation) func([]Word, int, int, bool) error {
+	return func(data []Word, first, end int, inverse bool) error {
+		switch data := any(data).(type) {
+		case []uint32:
+			return gpu.TaylorBlocks32(data, first, end, inverse)
+		case []uint64:
+			return gpu.TaylorBlocks64(data, first, end, inverse)
+		}
+		return fmt.Errorf("CUDA block slot width")
+	}
+}
 func cudaFileProduct[Word transposeWord](gpu *cuda.VectorPreparation) func([]Word, []Word) error {
 	return func(a, b []Word) error {
 		switch values := any(a).(type) {
@@ -103,6 +117,10 @@ func newCUDAStreamingBackend[Word transposeWord](p fileClientPlan, cpu streaming
 	cpu.backend.Name = "cuda"
 	cpu.backend.Prefix = cudaFileFFTBackend(cpu.backend.Prefix, pre)
 	cpu.backend.Full = cudaFileFFTBackend(cpu.backend.Full, full)
+	if p.Options.GPUBlocks {
+		cpu.backend.Prefix.Blocks = cudaFileBlocks[Word](pre)
+		cpu.backend.Full.Blocks = cudaFileBlocks[Word](full)
+	}
 	cpu.backend.PrefixProduct = cudaFileProduct[Word](pre)
 	cpu.backend.FullProduct = cudaFileProduct[Word](full)
 	cpu.backend.OwnedDeviceBytes = func() uint64 { return pre.OwnedBytes() + full.OwnedBytes() }

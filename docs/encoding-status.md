@@ -87,9 +87,21 @@ prior FFT peak. Complete times were mixed:
 
 HPC4 workers/one H200,2^20-point composed products,independent scalar oracle,
 fixed order/profiled warm NFS. Retain the prototype privately,no client default.
-Next [GPU fused blocks94797, submitted](../experiments/streaming-gpu-blocks/report.md#submission94797) reuse the
-existing kernel/owned tile,with one added block upload/download per callback.
-CPU blocks stay default. No full encoding time,disk requirement or s18 ETA changed.
+[GPU fused blocks94797 passed](../experiments/streaming-gpu-blocks/report.md#verified-result94797),
+including native parity/global36 metadata and zero-error small memcheck:
+
+| Bounded field/storage | Hybrid CPU blocks → GPU blocks | Extra upload /download per transform |
+|---|---|---|
+|s16 native |0.793 →0.449 seconds (43.4% faster) |16 MiB /16 MiB |
+|s18 native |1.262 →1.063 seconds (15.8% faster) |32 MiB /32 MiB |
+|s18 five-byte |1.468 →1.276 seconds (13.1% faster) |32 MiB /32 MiB |
+
+HPC4 workers/one H200,2^22 points,one forward/inverse mean,profiled warm NFS.
+File traffic,planned host buffers and owned GPU allocations unchanged. CPU
+controls varied−3.8% to+3.5%;do not claim a statistical/full-size factor.
+Explicit `StreamingClientOptions.GPUBlocks` is implemented with CPU default;
+[complete CLI/recovery gate](../experiments/streaming-client-blocks/report.md)
+is pending. No full encoding time,disk requirement or s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 

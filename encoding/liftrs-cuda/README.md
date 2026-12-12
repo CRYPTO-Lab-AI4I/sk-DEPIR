@@ -617,6 +617,9 @@ Example after deriving trusted options and admitting both host/device buffers:
 err := stage.TaylorBlocks64(tile, 0, 3, false)
 ```
 
-The candidate adds a full upload/download compared with CPU blocks. Complete
-latency/GPU correctness remain unmeasured until that bounded experiment passes;
-ordinary Go builds retain no CUDA requirement.
+The candidate adds a full upload/download compared with CPU blocks.
+[94797 passed](../../experiments/streaming-gpu-blocks/report.md#verified-result94797)
+CPU parity,global36 metadata,memcheck and complete bounded transform comparisons.
+[Explicit client GPUBlocks integration](../../experiments/streaming-client-blocks/report.md)
+retains CPU blocks by default;full-size benefit remains unmeasured.
+Ordinary Go builds retain no CUDA requirement.

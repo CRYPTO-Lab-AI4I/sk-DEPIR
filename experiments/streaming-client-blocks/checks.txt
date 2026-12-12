@@ -1,0 +1,6 @@
+HPC2026-12-12,pre-submission,no GPU execution.
+PASS: CGO_ENABLED=0 Go1.27.3/GOMAXPROCS2 public GPUBlocks/Plan/Recovery/BackendAdmission/TaylorWords tests0.006s (outer25s/test15s,retained cache). cmd/pir-encode built in that command but regex selected no tests there.
+PASS: client-block controller1,GPU-block controller2,full-s16-pair controller1 Python tests.
+PASS: --check unchanged1H200/4cores/16GiB-host/12GiB-RSS/512MiB-device/2GiB-cache/4GiB-scratch/600s-worker/1200s-controller/1800s-scheduler.
+PASS: shell syntax,Go formatting. No fresh native/CUDA client output or consumer GPU benchmark before allocation.
+PASS: ordinary full cmd/pir-encode test suite0.005s,including GPUBlocks dry-run/CPU rejection plus existing recipe/disk/output tests. No GPU/library loaded.

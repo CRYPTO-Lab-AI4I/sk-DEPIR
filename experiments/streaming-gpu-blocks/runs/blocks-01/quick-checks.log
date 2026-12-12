@@ -1,0 +1,9 @@
+=== RUN   TestStreamingCallbackProfile
+--- PASS: TestStreamingCallbackProfile (0.01s)
+=== RUN   TestStreamingNativeIO
+--- PASS: TestStreamingNativeIO (0.01s)
+=== RUN   TestStreamingNativeIOErrors
+--- PASS: TestStreamingNativeIOErrors (0.00s)
+=== RUN   TestStreamingSpectrumRowsPlan
+--- PASS: TestStreamingSpectrumRowsPlan (0.00s)
+PASS

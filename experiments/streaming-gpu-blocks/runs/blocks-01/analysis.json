@@ -1,0 +1,65 @@
+{
+  "status": "verified",
+  "job_id": "94797",
+  "revision": "5c15db7a8e58c47c0fb15fb352fcf4c7e2bd043a",
+  "source_files": 1275,
+  "payloads": 48,
+  "controller_seconds": 166.85834869369864,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "cpu_blocks_seconds": 2.921002829,
+      "gpu_blocks_seconds": 2.9561185415,
+      "reduction_percent": -1.2021800236332592,
+      "extra_H2D_MiB_per_transform": 0.0,
+      "extra_D2H_MiB_per_transform": 0.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "cpu_blocks_seconds": 0.792638669,
+      "gpu_blocks_seconds": 0.44877073900000003,
+      "reduction_percent": 43.382684121861836,
+      "extra_H2D_MiB_per_transform": 16.0,
+      "extra_D2H_MiB_per_transform": 16.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "cpu_blocks_seconds": 3.852902196,
+      "gpu_blocks_seconds": 3.708023585,
+      "reduction_percent": 3.7602462670973114,
+      "extra_H2D_MiB_per_transform": 0.0,
+      "extra_D2H_MiB_per_transform": 0.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "cpu_blocks_seconds": 1.2619820645000002,
+      "gpu_blocks_seconds": 1.0626126315,
+      "reduction_percent": 15.79811937176705,
+      "extra_H2D_MiB_per_transform": 32.0,
+      "extra_D2H_MiB_per_transform": 32.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "cpu_blocks_seconds": 3.88800978,
+      "gpu_blocks_seconds": 4.0244895315,
+      "reduction_percent": -3.510272844529738,
+      "extra_H2D_MiB_per_transform": 0.0,
+      "extra_D2H_MiB_per_transform": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "cpu_blocks_seconds": 1.468224582,
+      "gpu_blocks_seconds": 1.2760338915,
+      "reduction_percent": 13.090006314851355,
+      "extra_H2D_MiB_per_transform": 32.0,
+      "extra_D2H_MiB_per_transform": 32.0
+    }
+  ],
+  "limitations": "Fixed-order CPU-blocks then GPU-blocks, one forward/inverse per case/backend, profiled warm HPC NFS dimension22; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum."
+}

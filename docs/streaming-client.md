@@ -671,3 +671,27 @@ The [row/product fusion prototype94777](../experiments/streaming-rows-product/re
 passed with mixed timing and remains private. The [GPU complete-block candidate](../experiments/streaming-gpu-blocks/report.md)
 adds an explicit optional CUDA API and transfers,but current client adapters keep
 CPU fused blocks. Neither prototype changes this client or its options.
+
+
+## Explicit GPU fused Taylor blocks
+
+With `Backend: "cuda"`,set `GPUBlocks: true` in `StreamingClientOptions` or the
+CLI recipe `options` to execute both prefix/full fused Taylor blocks on GPU:
+
+```json
+{"Backend":"cuda","GPUBlocks":true}
+```
+
+These two fields are an excerpt;keep the explicit plugin/device,memory and
+scheduling options from a complete recipe. False/omitted keeps CPU fused blocks
+and is omitted from saved JSON to preserve older recipe identities. CPU backend
+rejects true. No code parameters,arithmetic,storage format,principal buffer plan
+or tight-output layout change. Selection is included in managed source/options
+binding;recovery verifies the same choice without loading CUDA. An older plugin
+missing the optional block API errors when selected;there is no silent fallback.
+
+[Bounded94797 validation](../experiments/streaming-gpu-blocks/report.md#verified-result94797)
+passed CPU parity/global36 metadata/memcheck and improved complete hybrid
+transforms,but adds one complete block upload and download per callback. Default
+promotion and full-size benefit await [complete client integration](../experiments/streaming-client-blocks/report.md).
+CPU remains fully supported without CUDA.

@@ -194,3 +194,13 @@ packed s17 presets use32 MiB within the existing2-GiB library host cap.
 [Regression](../streaming-s17-gpu/test_controller.py),
 [wide-fixture regression](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
 No public API, encoder arithmetic, representation or default field packing changed.
+
+
+## Explicit GPU-block recipe selection (STREAM-058)
+
+The shared runner now emits optional `GPUBlocks: true` only for an explicitly
+selected schedule and checks its value in resulting plans. Default schedules
+expect false/omitted,retaining previous JSON/source-binding identity. This supports
+the [complete client-block comparison](../streaming-client-blocks/report.md) with
+one shared source/plugin and separate recipe namespaces. Prior result verifiers
+still use their pinned producing source;no historical measurements changed.

@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+=== RUN   TestStreamingGPUBlocks
+=== RUN   TestStreamingGPUBlocks/s4-dim8-three-blocks
+=== RUN   TestStreamingGPUBlocks/s18-dim12-partial-three-blocks
+--- PASS: TestStreamingGPUBlocks (1.69s)
+    --- PASS: TestStreamingGPUBlocks/s4-dim8-three-blocks (1.66s)
+    --- PASS: TestStreamingGPUBlocks/s18-dim12-partial-three-blocks (0.02s)
+PASS
+========= ERROR SUMMARY: 0 errors

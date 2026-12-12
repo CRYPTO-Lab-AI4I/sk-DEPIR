@@ -128,17 +128,12 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			// This is a declared composition, not an unavailable-backend fallback.
 			backend = hybridFileFFTBackend(cpu, gpu, width, &transferBytes, &downloadBytes, &tileCalls)
 			if useGPUBlocks {
+				blocks := cudaFileBlocks[Word](gpu)
 				backend.Blocks = func(data []Word, first, end int, inverse bool) error {
 					transferBytes += uint64(len(data)) * width
 					downloadBytes += uint64(len(data)) * width
 					tileCalls++
-					switch words := any(data).(type) {
-					case []uint32:
-						return gpu.TaylorBlocks32(words, first, end, inverse)
-					case []uint64:
-						return gpu.TaylorBlocks64(words, first, end, inverse)
-					}
-					return fmt.Errorf("GPU blocks width")
+					return blocks(data, first, end, inverse)
 				}
 			}
 		}
