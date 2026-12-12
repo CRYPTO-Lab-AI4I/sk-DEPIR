@@ -3,3 +3,9 @@ PASS: controller1 resource/input/oracle/small-batch/block-selection regression.
 PASS: current retained94838 ordinary CLI header preflight both CPU/GPUBlocks modes;1097.688MiB host+managed/320MiB device/20GiB work,37.711GiB projected new payload.
 PASS: --check unchanged1H200/4cores/16GiB-host/12GiB-RSS/512MiB-device/48GiB-cache/4GiB-scratch/4h-CLI/5h-controller/6h-scheduler.
 PASS: Slurm shell syntax. Source checksums/current pinned build/GPU metadata and full numerical outputs execute inside admitted allocation.
+
+STREAM-060,HPC2026-12-12 after94839 completion:
+PASS: analyze.py --metadata-only;1286 producing source hashes,plugin/producing case verifier/options/commit/profile metadata and exact file-I/O identities. Status explicitly audit pending.
+Inventory58889008465bytes(54.845GiB),prior same-shape audit111seconds;4core/16GiB-host/4GiB-AS/480s-worker/600s-scheduler unchanged.
+PASS: full-pair controller2 tests including inherited runpy --revision compatibility;shared audit receipt/path-context1 test;verify.py --check.
+No large payloads reread locally;complete numerical encoding not repeated.

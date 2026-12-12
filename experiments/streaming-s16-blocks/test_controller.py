@@ -2,11 +2,27 @@
 from pathlib import Path
 import runpy
 import unittest
+import json
+import tempfile
+from unittest.mock import Mock,patch
 
 HERE=Path(__file__).resolve().parent
 STUDY=runpy.run_path(str(HERE/'run.py'))
 
 class ControllerTests(unittest.TestCase):
+ def test_full_analyzer_keeps_audit_arguments(self):
+  # The CPU audit uses runpy and leaves --revision in argv. No local parser
+  # may consume/reject that audit argument before the full checker runs.
+  source=(HERE/'analyze.py').read_text()
+  with tempfile.TemporaryDirectory() as temporary:
+   here=Path(temporary)/'experiments'/'study';out=here/'runs'/'pair';out.mkdir(parents=True)
+   (here/'submission.json').write_text(json.dumps(dict(name='pair',job_id='123')))
+   (out/'results.json').write_text(json.dumps(dict(libraries={})))
+   full=Mock()
+   with patch('sys.argv',['verify.py','--revision','a'*40]),patch('runpy.run_path',return_value=dict(analyze=full,CONFIG={})):
+    exec(compile(source,'analyzer','exec'),dict(__file__=str(here/'analyze.py'),__name__='__main__'))
+   full.assert_called_once_with(here,'pair','123',{})
+
  def test_parameters_and_budget(self):
   c,cli=STUDY['CONFIG'],STUDY['CLI']
   b=cli['BASE']['main'].__globals__['BUDGET']

@@ -53,7 +53,7 @@ full s17/native-versus-packed admission remains pending independently.
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797 and client gate94838 verified; full s16 next | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
-| 6 — full s16 GPU-block pair94839 pending | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
+| 6 —94839 worker passed; independent audit pending | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
 Orders2–5 are conditional: reprioritize from measured complete costs, rather than
 finishing every speculative branch. A useful component goal is at least 10% lower
@@ -191,3 +191,13 @@ Extra56GiB upload/download each over five transforms;no file/storage increase.
 Do not incorporate mixed coalescing/row fusion. Await complete output/profiles/
 resource evidence and independent handed-off CPU audit before new s18 forecasts
 or default decisions. Full s17 resources remain pending separately.
+
+
+## Full s16 worker result; await independent evidence
+
+[94839 worker passed](../experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending):
+CPU-block3990.755 seconds versus GPU-block3117.731 seconds,21.9% lower encoding
+time;file traffic/work/owned GPU match. Source/plugin/options/commit/recovery
+metadata consistent. Full54.845-GiB payload audit is handed off with existing
+zero-GPU budgets;primary verified94755/default/forecasts remain until it passes.
+No statistically isolated kernel claim or full s18 projection update yet.

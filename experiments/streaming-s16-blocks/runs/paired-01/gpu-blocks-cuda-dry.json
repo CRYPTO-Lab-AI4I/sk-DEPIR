@@ -1,0 +1,74 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "version": 1,
+  "mode": "dry-run",
+  "header_only_unverified": true,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 16,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 2,
+      "CountBytes": 8,
+      "ExtensionBytes": 4,
+      "K": 918672421,
+      "N": 4294967296,
+      "Polynomial": 65581,
+      "Delta": 2048,
+      "Omega": 65536,
+      "POffset": 33,
+      "SpectrumOffset": 3674689721,
+      "Bytes": 20854558905
+    },
+    "Options": {
+      "GPUBlocks": true,
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 9,
+        "TaylorReads": "packed",
+        "TaylorWords": 1048576
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 4096,
+        "FuseLevels": 8,
+        "TaylorReads": "packed",
+        "TaylorWords": 1048576
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-blocks/paired-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1149960193,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 4194304,
+    "InputStagingBytes": 33554433,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 21474836480,
+    "ArtifactBytes": 20854558905,
+    "PackedInputBytes": 1837344842,
+    "PackedOutputBytes": 8589934592,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 52757068035
+  },
+  "wall_seconds": 0.001849181
+}

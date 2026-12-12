@@ -1,6 +1,6 @@
 # Full s16 streaming GPU fused-block comparison
 
-STREAM-059. Submitted as94839 after complete94838 client/recovery gate passed. No new
+STREAM-059. Worker94839 passed; independent CPU evidence audit pending. No new
 arithmetic/public option/storage scheme. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regression](test_controller.py), [header preflight](preflight.py),
 [preflight result](preflight.json), [analyzer](analyze.py),
@@ -132,3 +132,53 @@ unchanged. Host notifier registered outside Git;no job state/logs/results inspec
 Expected pair2–3hours,not a bound;5/6hour controller/scheduler preserved.
 After completion,verify worker evidence then submit CPU-only full-file audit
 within its existing reviewed limits.
+
+
+## Worker result94839; independent audit pending
+
+[Receipt](submission.json), [worker results](runs/paired-01/results.json),
+[metadata/source/plugin review](runs/paired-01/worker-review.json),
+[CPU-block encoding](runs/paired-01/cpu-blocks-cuda-fresh.json),
+[GPU-block encoding](runs/paired-01/gpu-blocks-cuda-fresh.json),
+[GPU-block profile](runs/paired-01/gpu-blocks-cuda-fresh.pprof),
+[Slurm log](slurm-94839.log). Source2c515fc5,1286 producing source hashes,
+plugin seals,precise options/commit/profile/output/recovery metadata checked.
+All worker commands zero,no guards. Both output hashes match the verified8-GiB
+oracle. **Large payload readback is still pending;this is not independently
+verified full-file evidence yet.**
+
+| Full s16 CUDA client | CPU blocks | Explicit GPU blocks |
+|---|---|---|
+| Encoding |3990.755 seconds (1 h6 min31 s) |3117.731 seconds (51 min58 s) |
+| Coefficients |3203.087 seconds |2370.469 seconds |
+| Canonical output |787.667 seconds |747.262 seconds |
+| CLI wall time |4013.472 seconds |3139.662 seconds |
+| Sampled process RSS |1446.766 MiB |1433.102 MiB |
+| Owned GPU allocation |257.569 MiB |257.569 MiB |
+| Working disk /tight output |20 GiB /8 GiB |20 GiB /8 GiB |
+
+Worker-reported encoding reduction21.876% (1.280x speedup). Coefficient Taylor
+phase2003.015→1150.044 seconds. File calls/bytes match exactly:2177832317372
+bytes read,685044531200 bytes written in coefficients. Actual GPU bus transfer
+bytes are not instrumented by this client;the extra112-GiB API payload derives
+from the validated schedule,not hardware counters. Fixed-order profiled warm
+HPC NFS,one sample each;unchanged output/row/column/transpose timing also varies.
+Do not isolate all wall-time change to GPU kernels or claim statistical speedup.
+Historical94755 small arm4710.514 seconds uses an older native-I/O implementation;
+current pair both include that improvement and must remain the controlled comparison.
+
+Controller7441.788 seconds (2 h4 min2 s),within existing5/6hour limits.
+[Metadata-only review](analyze.py) command:
+`python3 -B experiments/streaming-s16-blocks/analyze.py --metadata-only`.
+Its status explicitly says audit pending. It checks producing source/plugin/
+options/commits/profile metadata and inventory without rereading large payloads.
+A focused regression preserves inherited audit --revision arguments when this
+analyzer executes through runpy;full checker remains the default.
+
+Actual unique audit inventory **58889008465 bytes (54.845 GiB)**,within prior
+54.845-GiB audit shape measured111 seconds. Submit inherited zero-GPU audit at
+4 CPU cores/16 GiB requested RAM/4 GiB address-space cap/480-second worker/
+15-second kill grace/600-second scheduler. No new cache or numerical encoding.
+Expected readback2–4minutes,not a bound;job guard/deadline/headroom retained.
+Until it passes,primary independently verified s16 row remains94755,and no s18
+forecast/default decision is promoted from these worker results.

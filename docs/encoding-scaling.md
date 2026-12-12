@@ -6311,3 +6311,20 @@ Full s16 block comparison **94839 submitted**,source`2c515fc5`,
 1286 build inputs/header plans/recipes/retained paths/tools/free storage checked.
 Existing1H200/4core/16GiB-host/512MiB-device/48GiB-cache/6-hour resources unchanged.
 Host notifier registered outside Git;no monitoring or result claim.
+
+
+### Full s16 worker passed; independent audit next (STREAM-060)
+
+[94839 worker evidence consistent](../experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending):
+1286 producing-source hashes,plugin/recipe/options/output/commit/recovery/profile
+metadata verified;all commands zero/no guards. CPU-block encoding3990.755 seconds
+(1 h6 min31 s),GPU-block3117.731 seconds (51 min58 s),21.9% lower. Same
+257.569 MiB owned GPU/20 GiB work/8 GiB tight output/file traffic. Sampled process
+RSS1446.766→1433.102 MiB. Controller2 h4 min2 s. Worker output hash agrees with
+verified oracle;large source/file readback awaits independent audit.
+
+Actual inventory54.845 GiB matches prior111-second audit;submit zero-GPU4-core/
+16-GiB-host/4-GiB-AS/8-minute-worker/10-minute-scheduler inherited checker.
+Metadata-only review is explicit and full audit remains default;regression
+checks inherited --revision arguments. No numerical rerun,new large cache,
+full s17/s18 admission,new default or s18 forecast before audit evidence.

@@ -206,9 +206,11 @@ complete bounded hybrid transforms improved43.4% at s16,15.8% at s18/native,
 and memcheck passed. [Explicit client option GPUBlocks](docs/streaming-client.md#explicit-gpu-fused-taylor-blocks)
 is implemented;[complete s10 CLI/recovery94838 passed](experiments/streaming-client-blocks/report.md#verified-result94838)
 against independent output and non-CUDA recovery (encoding0.778→0.710 seconds).
-Next is the [full s16 matched pair](experiments/streaming-s16-blocks/report.md),
-using reused verified input/oracle,small batches and the existing full-run budget.
-CPU blocks remain default;full-size benefit remains unmeasured.
+[Full s16 pair94839 worker passed](experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending):
+CPU-block encoding1 h6 min31 s versus GPU-block51 min58 s (21.9% lower time),
+with equal257.569 MiB owned GPU/20 GiB work and matching output hashes.
+Independent full-file CPU audit is pending. CPU blocks remain default until
+that gate;full s17–18 streaming benefit remains unmeasured.
 
 ## Implementation and validation history
 

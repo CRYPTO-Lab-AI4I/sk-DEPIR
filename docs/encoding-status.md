@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-11; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-12; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -53,6 +53,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
 |16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4733.352 seconds; encoding 4710.514 seconds (1 h 18 min 31 s); sampled host RSS 1377.012 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94755 small arm passed independent audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768) |
+|16 GPU blocks |CPU-only full s16 streaming not run |Worker passed94839; encoding3117.731 seconds (51 min58 s),CLI3139.662 seconds,sampled host RSS1433.102 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Full-file independent audit pending](../experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending);matched CPU-block arm3990.755 seconds (1 h6 min31 s),21.9% time reduction |
 |17 |Full streaming not run |Not run; projected9–26 hours. Header plan host buffers + reserve1146.688 MiB; device payload + reserve320 MiB; work128 GiB native /80 GiB optional packed. Actual memory/runtime unmeasured |[Both presets prepared; resource approval pending](../experiments/streaming-s17-gpu/report.md) |
 |18 |Not run; projected encoding 4–12 days |Not run; model encoding ~47 hours, coarse 36–120 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
 
@@ -105,9 +106,11 @@ s10 encoding0.777937→0.709588 seconds,CLI2.116710→2.035813 seconds,owned GPU
 both,full independent10-bit output/ordinary recovery verified. Sampled host RSS
 109.613→158.352 MiB is retained as measured variation,not a full-size memory claim.
 Next [full s16 paired integration94839, submitted](../experiments/streaming-s16-blocks/report.md#submission94839)
-compares explicit CPU/GPU blocks in one current CLI/plugin with small batches and
-reused verified input/oracle. Current primary full s16 remains94755 until new
-worker and independent evidence audit pass. No s18 ETA changed.
+worker passed both explicit CPU/GPU blocks in one current CLI/plugin with small
+batches and reused verified input/oracle. Encoding3990.755→3117.731 seconds
+(21.9% lower);sampled RSS1446.766→1433.102 MiB,owned GPU257.569 MiB/work20 GiB
+both. **Independent54.845-GiB source/file audit pending.** Current primary
+independently verified full s16 remains94755 until audit passes. No s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 

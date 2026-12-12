@@ -1,0 +1,39 @@
+{
+  "status": "worker_metadata_passed_audit_pending",
+  "job_id": "94839",
+  "revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "source_files": 1286,
+  "results_sha256": "044742a8b82fb06674d923697169de31ca7c66877fcf0ab63e2bdc0c9358f0aa",
+  "readback_bytes": 58889008465,
+  "controller_seconds": 7441.788289185613,
+  "rows": [
+    {
+      "label": "cpu-blocks-cuda",
+      "GPUBlocks": false,
+      "encoding_seconds": 3990.75480071,
+      "coefficient_seconds": 3203.08735722,
+      "output_seconds": 787.667407523,
+      "CLI_seconds": 4013.471599503,
+      "recovery_CLI_seconds": 61.131022738,
+      "owned_GPU_MiB": 257.5694351196289,
+      "sampled_RSS_MiB": 1446.765625,
+      "work_GiB": 20.0,
+      "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+    },
+    {
+      "label": "gpu-blocks-cuda",
+      "GPUBlocks": true,
+      "encoding_seconds": 3117.730606597,
+      "coefficient_seconds": 2370.468954177,
+      "output_seconds": 747.261618165,
+      "CLI_seconds": 3139.661821411,
+      "recovery_CLI_seconds": 58.141778972,
+      "owned_GPU_MiB": 257.5694351196289,
+      "sampled_RSS_MiB": 1433.1015625,
+      "work_GiB": 20.0,
+      "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+    }
+  ],
+  "encoding_reduction_percent": 21.87616723427055,
+  "limitations": "Source snapshots/plugin and worker/options/commit/profile metadata checked; large payload hashes and completed-output source binding await independent CPU audit. No full-size s17/s18 forecast or statistical claim."
+}
