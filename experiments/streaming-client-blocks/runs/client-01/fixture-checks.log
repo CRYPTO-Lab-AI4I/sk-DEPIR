@@ -1,0 +1,9 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-12T08:07:07.32763953Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.68e-7}
+{"utc":"2026-12-12T08:07:07.327738608Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000099749}
+--- PASS: TestStreamingPublicRecovery (0.01s)
+=== RUN   TestStreamingPublicBackendAdmission
+--- PASS: TestStreamingPublicBackendAdmission (0.00s)
+=== RUN   TestStreamingPublicGPUBlocks
+--- PASS: TestStreamingPublicGPUBlocks (0.00s)
+PASS

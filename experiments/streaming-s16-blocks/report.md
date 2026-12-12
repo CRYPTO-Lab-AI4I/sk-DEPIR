@@ -1,0 +1,121 @@
+# Full s16 streaming GPU fused-block comparison
+
+STREAM-059. Prepared after complete94838 client/recovery gate passed. No new
+arithmetic/public option/storage scheme. [Runner](run.py), [Slurm wrapper](run.sbatch),
+[offline regression](test_controller.py), [header preflight](preflight.py),
+[preflight result](preflight.json), [analyzer](analyze.py),
+[handed-off CPU evidence audit](verify.py), [audit wrapper](verify.sbatch),
+[shared CLI controller](../streaming-client-cli/run.py),
+[public option](../../docs/streaming-client.md#explicit-gpu-fused-taylor-blocks),
+[client validation94838](../streaming-client-blocks/report.md#verified-result94838).
+Producing source is pinned by submission receipt when submitted. No job result
+or improved s18 forecast is claimed before full evidence.
+
+## Decision and exact comparison
+
+GPU blocks passed independent native parity/global36 metadata and zero-error
+small memcheck in94797,then complete codeword/ordinary recovery in94838. Bounded
+hybrid improvements do not establish end-to-end scaling. Compare the full s16
+encoding with CPU versus GPU fused blocks in the **same current CLI/plugin**.
+Both arms include native bulk I/O;this isolates block-backend selection within
+this pair and does not isolate native-I/O gain versus historical94755.
+
+Use N4294967296,K918672421,s16/m2/t5. Retain all current64-MiB tiles,small2^20
+Taylor snapshots,prefix/full fusion9/8,edge4096,packed reads,native temporary
+fields,reuse disk mode,byte output records,bucket12 bits with256-KiB queues
+(1 GiB),4-MiB tag buffer,tight16-bit8-GiB output. One case`cpu-blocks-cuda`
+keeps default CPU blocks;`gpu-blocks-cuda` explicitly enables GPUBlocks. No
+coalescing or row/product fusion,so mixed earlier options do not confound results.
+
+Both use the exact retained seed71 input,independently verified94747 oracle
+and preparation profile;no input/reference/preprocessing regenerated. Source
+`.cache/liftrs/gpu-preparation/s16-m2-t5/online.bin` is borrowed read-only,
+SHA`f33dc66cb3b616697866a298ad04dd3d4853fb98bf840f3c81976955bc895874`.
+[94747 producer](../streaming-s16-gpu/runs/gpu-01/results.json) SHA
+`8ac88cc5a38b1c9234ef1235a4fe8e6dc9edd410b0f45c242116ca5130b05dee`
+pins exact input/oracle/profile checksums. Oracle
+`1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9`
+was independently verified by94753;94755 small arm also agrees after94768 audit.
+Worker rechecks large source SHA,input/oracle hashes and source manifest before
+encoding. Copy only shared benchmark input/oracle,borrow original public code.
+
+## Resources,memory/time/transfer trade-off and deadline
+
+**Existing admitted full-s16 envelope unchanged:**HPC1 H200,4 cores,16 GiB
+requested host RAM/12 GiB process RSS guard/8 GiB Go soft cap;2 GiB library
+host cap including8-MiB backend metadata reserve;512 MiB owned device cap with
+64-MiB reserve,context/driver extra;48 GiB new retained payload cap,4 GiB scratch;
+4-hour CLI per encoding,5-hour total controller,6-hour scheduler,no requeue.
+Go1.27.3/GCC14.2/CUDA12.9.1,sm90,shared HPC NFS. CPU/GPU paths remain available;
+this is optional GPU client validation,not delegated preprocessing.
+
+Each arm needs20 GiB work and leaves8 GiB tight output,consuming/reusing work
+files as already validated. During the second arm the first output remains,
+plus one8-GiB oracle and1.711-GiB packed input:projected peak **37.711 GiB**.
+Binaries/profiles/metadata allowance1 GiB still leaves9+ GiB below48-GiB cap.
+Preexisting borrowed public code and old retained datasets are not newly
+allocated data;their capacity/cost remains in client deployment tables.
+
+Header-only retained current94838 ordinary CLI plans both modes at1097.688 MiB
+principal host+managed reserve and320 MiB reserve-inclusive device budget. These
+are plans,not physical/RSS peaks. Owned buffers should match;actual RSS can differ
+through allocator/runtime/copy behavior (small94838 had higher sampled RSS in
+GPU-block mode). Keep12-GiB guard and job headroom,report measured peaks.
+
+GPU blocks reuse the same device tile but add full-buffer upload/download for
+each fused-block callback instead of CPU arithmetic. At s16 each full transform
+adds16 GiB each way,each prefix transform8 GiB each way (prefix2^31);the three
+prefix and two full transforms therefore add **56 GiB each direction,112 GiB
+combined**,plus unchanged existing window/vector/product traffic. These exact
+API payload projections are not measured PCIe bus traffic/time. No extra file
+passes or storage/recomputation;complete CPU/GPU execution cost is measured.
+
+Historical full small-batch encoding4710.514 seconds (78 min31 s) and the paired
+full-run controller10471.587 seconds support an estimated **2–3 hours for this
+pair**,including baseline,setup/source reads/hash/profile/ordinary recovery.
+GPU-block arm latency remains unknown;do not multiply43% component gain into
+this ETA. Two baseline-like78-minute encodings plus overhead fit5-hour controller
+and6-hour scheduler with substantial headroom. No tighter cutoffs introduced.
+
+## Validation and timing boundaries
+
+Header preflight uses current retained94838 ordinary CLI,actual source/header/
+producer manifests,input/oracle/profile extents and checksums from saved evidence.
+It does not scan large payloads,load CUDA,allocate work or encode. It checks
+GPUBlocks propagation,both transform shapes,shared allocation plans,20-GiB work
+and37.711-GiB new-payload bound. Builds/hashes/metadata repeat in allocation.
+
+The shared runner pins source/plugin,checks paths/tools/preprocessing provenance,
+records separate source verification/setup/encoding/output/CLI/recovery clocks,
+and saves each completed arm before later phases. Complete output must match
+full verified8-GiB oracle;ordinary non-CUDA recovery checks source/options/commit
+and full file hashes. Profiles retained for both encodings and historical input
+reference. Exact public selection and all plans/guards are checked by shared
+evidence verifier. No speedup threshold required to preserve a valid negative
+result. Fixed-order CPU-block then GPU-block,one profiled warm-HPC-NFS sample
+each;not statistical/unprofiled/laptop/SSD/consumer-GPU timing or full s18 result.
+
+After worker completion use the inherited zero-GPU CPU-only saved-evidence
+audit;full readback exceeds30 seconds,so submit and hand off rather than run
+interactively. Existing audit budget4 cores/16 GiB host/4 GiB address-space cap/
+8-minute worker/10-minute scheduler has measured54.845-GiB readbacks in111 seconds.
+The analogous pair inventory fits that scope;confirm actual bytes before launch.
+Do not mark independently verified until its receipt/source/file evidence passes.
+No repeated numerical encoding/sanitizer is needed for evidence-only audit.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-s16-blocks -p test_controller.py
+python3 -B experiments/streaming-s16-blocks/preflight.py
+python3 -B experiments/streaming-s16-blocks/run.py --check
+bash -n experiments/streaming-s16-blocks/run.sbatch
+module load slurm/slurm/25.05
+sbatch --parsable --output=experiments/streaming-s16-blocks/slurm-%j.log \
+ experiments/streaming-s16-blocks/run.sbatch paired-01 --revision <commit>
+```
+
+[Local checks](checks.txt). Future receipt`submission.json`,results
+`runs/paired-01/results.json`,per-arm output/profile/recipe under`runs/paired-01/`,
+Slurm log`slurm-<job>.log`;not success claims before execution. Retained payloads
+outside Git`.cache/liftrs/streaming-s16-blocks/paired-01/data/`;regenerate with
+pinned command and retained preprocessing. Preserve old caches/profiles;notifier
+remains outside Git. Submission is not authorization for full s17/s18.

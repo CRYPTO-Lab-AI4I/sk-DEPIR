@@ -1,0 +1,5 @@
+HPC2026-12-12,pre-submission,no GPU work or large source readback.
+PASS: controller1 resource/input/oracle/small-batch/block-selection regression.
+PASS: current retained94838 ordinary CLI header preflight both CPU/GPUBlocks modes;1097.688MiB host+managed/320MiB device/20GiB work,37.711GiB projected new payload.
+PASS: --check unchanged1H200/4cores/16GiB-host/12GiB-RSS/512MiB-device/48GiB-cache/4GiB-scratch/4h-CLI/5h-controller/6h-scheduler.
+PASS: Slurm shell syntax. Source checksums/current pinned build/GPU metadata and full numerical outputs execute inside admitted allocation.

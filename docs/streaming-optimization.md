@@ -51,7 +51,7 @@ full s17/native-versus-packed admission remains pending independently.
 | 1 — bounded pass94775; full integration pending | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
 | 2 —94776 verified; mixed,packed default | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
-| 4 —94797 verified; explicit client gate94838 pending | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
+| 4 —94797 and client gate94838 verified; full s16 next | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
 | 6 | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
@@ -174,3 +174,20 @@ CLI/recovery gate](../experiments/streaming-client-blocks/report.md) precedes
 full s16 performance integration. Keep CPU default during validation;no broad
 new kernel sweep or repeated sanitizer for unchanged arithmetic. Full s17/s18
 admission remains separate. Update full forecasts only from integration results.
+
+
+## Complete client passed; measure full s16
+
+[94838 passed](../experiments/streaming-client-blocks/report.md#verified-result94838)
+full independent s10 output and ordinary recovery with explicit mode preserved.
+Encoding0.778→0.710seconds,not a large ETA. Sampled RSS109.6→158.4MiB while
+planned/owned device buffers match;preserve this and measure full memory.
+
+[Full s16 integration pair](../experiments/streaming-s16-blocks/report.md) uses
+CPU/GPU blocks in one current binary/plugin,small batches/native fields/packed
+reads,reuse/byte records,verified reused seed71 input/oracle. Existing admitted
+resources unchanged;2–3hour pair estimate,5/6hour controller/scheduler headroom.
+Extra56GiB upload/download each over five transforms;no file/storage increase.
+Do not incorporate mixed coalescing/row fusion. Await complete output/profiles/
+resource evidence and independent handed-off CPU audit before new s18 forecasts
+or default decisions. Full s17 resources remain pending separately.

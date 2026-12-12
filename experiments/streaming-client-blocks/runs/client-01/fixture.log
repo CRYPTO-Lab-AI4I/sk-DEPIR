@@ -1,0 +1,9 @@
+=== RUN   TestStreamingCLIReferenceFixture
+{"completed":0,"event":"started","phase":"cli-reference","total":1,"unit":"references","utc":"2026-12-12T08:07:08.565838181Z"}
+{"utc":"2026-12-12T08:07:08.759762914Z","phase":"support-order-validation","event":"progress","completed":65536,"total":146641,"unit":"exponents","elapsed_seconds":0.000173977}
+{"utc":"2026-12-12T08:07:08.76004497Z","phase":"support-order-validation","event":"progress","completed":146641,"total":146641,"unit":"exponents","elapsed_seconds":0.000456033}
+{"utc":"2026-12-12T08:07:08.760334849Z","phase":"support-Frobenius-validation","event":"progress","completed":65536,"total":146641,"unit":"exponents","elapsed_seconds":0.000745913}
+{"utc":"2026-12-12T08:07:08.760668821Z","phase":"support-Frobenius-validation","event":"progress","completed":146641,"total":146641,"unit":"exponents","elapsed_seconds":0.001079885}
+{"code_sha256":"3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e","completed":1,"event":"verified","input_bytes":183302,"k":146641,"n":1048576,"output_sha256":"0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2","packed_output_bytes":1310720,"phase":"cli-reference","reference":"independent-go","reference_seconds":4.231651391,"reference_workspace_bytes":0,"s":10,"scope":"Reference uses the explicitly named backend plus independent bit-address packing; resident CPP shares native arithmetic and is not an independent Go oracle. Arrays outside streaming-client timing.","support_sha256":"21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693","t":5,"total":1,"unit":"references","utc":"2026-12-12T08:07:12.800442452Z"}
+--- PASS: TestStreamingCLIReferenceFixture (4.24s)
+PASS

@@ -100,8 +100,14 @@ HPC4 workers/one H200,2^22 points,one forward/inverse mean,profiled warm NFS.
 File traffic,planned host buffers and owned GPU allocations unchanged. CPU
 controls varied−3.8% to+3.5%;do not claim a statistical/full-size factor.
 Explicit `StreamingClientOptions.GPUBlocks` is implemented with CPU default;
-[complete CLI/recovery gate94838](../experiments/streaming-client-blocks/report.md#submission94838)
-is submitted. No full encoding time,disk requirement or s18 ETA changed.
+[Complete CLI/recovery gate94838 passed](../experiments/streaming-client-blocks/report.md#verified-result94838):
+s10 encoding0.777937→0.709588 seconds,CLI2.116710→2.035813 seconds,owned GPU4.093 MiB
+both,full independent10-bit output/ordinary recovery verified. Sampled host RSS
+109.613→158.352 MiB is retained as measured variation,not a full-size memory claim.
+Next [full s16 paired integration](../experiments/streaming-s16-blocks/report.md)
+compares explicit CPU/GPU blocks in one current CLI/plugin with small batches and
+reused verified input/oracle. Current primary full s16 remains94755 until new
+worker and independent evidence audit pass. No s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 

@@ -204,8 +204,11 @@ faster; s16 CPU/compact regressions); it remains an internal prototype.
 complete bounded hybrid transforms improved43.4% at s16,15.8% at s18/native,
 13.1% at s18/five-byte,including extra transfers;native parity/global36 metadata
 and memcheck passed. [Explicit client option GPUBlocks](docs/streaming-client.md#explicit-gpu-fused-taylor-blocks)
-is implemented;[complete CLI/recovery validation](experiments/streaming-client-blocks/report.md)
-is next. CPU blocks remain default;full-size benefit remains unmeasured.
+is implemented;[complete s10 CLI/recovery94838 passed](experiments/streaming-client-blocks/report.md#verified-result94838)
+against independent output and non-CUDA recovery (encoding0.778→0.710 seconds).
+Next is the [full s16 matched pair](experiments/streaming-s16-blocks/report.md),
+using reused verified input/oracle,small batches and the existing full-run budget.
+CPU blocks remain default;full-size benefit remains unmeasured.
 
 ## Implementation and validation history
 

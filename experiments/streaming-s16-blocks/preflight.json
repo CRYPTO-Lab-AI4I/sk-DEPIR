@@ -1,0 +1,146 @@
+{
+  "status": "header_plans_passed",
+  "binary_source_revision": "f56b69a83e80e054c1d99356eea6b1ffcadf4b4b",
+  "binary_sha256": "bc2eb6b6b7a0552bd1984a5c08cf7203474cf8c51ac040431995ced294754415",
+  "projected_peak_new_payload_bytes": 40492050506,
+  "plans": [
+    {
+      "label": "cpu-blocks-cuda",
+      "plan": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "FieldPacking": "native",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 4096,
+            "FuseLevels": 9,
+            "TaylorReads": "packed",
+            "TaylorWords": 1048576
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 4096,
+            "FuseLevels": 8,
+            "TaylorReads": "packed",
+            "TaylorWords": 1048576
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 2147483648,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-blocks/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "EncodingHostBytes": 1149960193,
+        "ManagedHostReserveBytes": 1048576,
+        "CPUVectorScratchBytes": 4194304,
+        "InputStagingBytes": 33554433,
+        "DeviceBytes": 335544320,
+        "WorkspaceBytes": 21474836480,
+        "ArtifactBytes": 20854558905,
+        "PackedInputBytes": 1837344842,
+        "PackedOutputBytes": 8589934592,
+        "MetadataDiskBytes": 393216,
+        "LocalFileBytes": 52757068035
+      }
+    },
+    {
+      "label": "gpu-blocks-cuda",
+      "plan": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "native",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 4096,
+            "FuseLevels": 9,
+            "TaylorReads": "packed",
+            "TaylorWords": 1048576
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 4096,
+            "FuseLevels": 8,
+            "TaylorReads": "packed",
+            "TaylorWords": 1048576
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 2147483648,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-client-blocks/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "EncodingHostBytes": 1149960193,
+        "ManagedHostReserveBytes": 1048576,
+        "CPUVectorScratchBytes": 4194304,
+        "InputStagingBytes": 33554433,
+        "DeviceBytes": 335544320,
+        "WorkspaceBytes": 21474836480,
+        "ArtifactBytes": 20854558905,
+        "PackedInputBytes": 1837344842,
+        "PackedOutputBytes": 8589934592,
+        "MetadataDiskBytes": 393216,
+        "LocalFileBytes": 52757068035
+      }
+    }
+  ],
+  "limitations": "Header-only retained current94838 CLI and producer manifests; no large source SHA reread,current future-revision build,GPU context/numerical/full-size peak validation. Worker repeats source hashes/planning before encoding."
+}

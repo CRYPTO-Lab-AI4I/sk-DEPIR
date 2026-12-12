@@ -1,6 +1,6 @@
 # Explicit GPU fused blocks in the streaming client
 
-STREAM-058. Integration implemented; complete client validation job94838 submitted. CPU blocks
+STREAM-058. Integration implemented; complete client validation94838 passed and verified. CPU blocks
 remain default. [Runner](run.py), [Slurm wrapper](run.sbatch), [regression](test_controller.py),
 [analyzer](analyze.py), [public options/admission](../../encoding/liftrs-shared/streaming_api.go),
 [shared CUDA adapter](../../encoding/liftrs-shared/streaming_backend_cuda.go),
@@ -114,3 +114,31 @@ the wrong online.bin name and stopped before submission;using the shared runner'
 actual s10-code.bin naming corrected it without changing the workload. No failed
 allocation resulted. Existing bounded resources unchanged. Host notifier
 registered outside Git;no scheduler/log/results inspection.
+
+
+## Verified result94838
+
+[Receipt](submission.json), [results](runs/client-01/results.json),
+[analysis](runs/client-01/analysis.json), [default recipe](runs/client-01/cpu-blocks-cuda-recipe.json),
+[GPU-block recipe](runs/client-01/gpu-blocks-cuda-recipe.json),
+[Slurm log](slurm-94838.log). Sourcef56b69a8,1279 source inputs,47.291 MiB
+combined retained/source files,complete independent Go10-bit codeword oracle,
+selected options,dry/fresh/recovery/output/commit/profile/source checks passed.
+All commands zero,no resource guards. Controller88.073 seconds.
+
+| s10 complete CLI case | Encoding | CLI wall time | Ordinary recovery CLI | Sampled process RSS | Owned GPU |
+|---|---|---|---|---|---|
+| CPU fused blocks (default CUDA hybrid) |0.777937 seconds |2.116710 seconds |0.070799 seconds |109.613 MiB |4.093 MiB |
+| Explicit GPU fused blocks |0.709588 seconds |2.035813 seconds |0.056726 seconds |158.352 MiB |4.093 MiB |
+
+HPC4 cores/one H200,profiled warm NFS,one fixed-order sample each. Setup1.291/
+1.284 seconds is outside encoding and inside CLI/API clocks;owned host metadata
+0.250 MiB each,principal allocations equal. Higher sampled RSS in GPU-block case
+is retained as an observation,not explained away or a full-size memory estimate.
+Full output hashes agree with independent oracle;completed recovery loads no CUDA
+or encoding backend. No performance guarantee/statistical/full-size extrapolation.
+
+**Decision:** integration gate passed. Keep selection explicit and CPU blocks
+default;next [full s16 matched pair](../streaming-s16-blocks/report.md) measures
+complete effect with verified reused input/oracle/current plugin. No new s17/s18
+admission or narrowed ETA.

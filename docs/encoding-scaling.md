@@ -6283,3 +6283,24 @@ Explicit GPU-block client validation **94838 submitted**,source`f56b69a8`,
 1279 source inputs/recipes/actual retained paths/tools/free storage checked.
 Existing1H200/4core/16GiB-host/512MiB-device/2GiB-cache/30-minute limits unchanged.
 Host notifier registered outside Git;no monitoring or result claim.
+
+
+### Client gate verified; full s16 block integration (STREAM-059)
+
+[94838 passed](../experiments/streaming-client-blocks/report.md#verified-result94838):
+1279 source inputs,47.291MiB combined saved files,independent s10 output,explicit
+options/source binding/commit/non-CUDA dry/recovery/profile/guard checks verified.
+Encoding0.777937→0.709588 seconds,CLI2.116710→2.035813 seconds;owned GPU4.093MiB
+both,sampled process RSS109.613→158.352MiB. Preserve RSS observation;no full-size
+speedup or memory claim. CPU blocks default remains.
+
+[Full s16 matched pair](../experiments/streaming-s16-blocks/report.md) prepared
+within existing1H200/4core/16GiB-host/12GiB-RSS/512MiB-device/48GiB-cache/
+4GiB-scratch/4h-CLI/5h-controller/6h-scheduler admission. Two explicit CPU/GPU
+block cases,small2^20 Taylor snapshots,current shared CLI/plugin,borrowed original
+code and verified94747 input/oracle/profile,no reference/preprocessing generation.
+Peak new payload37.711GiB plus1GiB allowance,work20GiB/output8GiB per arm;current
+header-only plans1097.688MiB host+managed/320MiB device. GPU blocks add56GiB
+each-direction payload over three prefix/two full transforms;file traffic
+unchanged. Expected pair2–3hours,not a bound. Full readback handed to CPU audit
+after completion;primary94755 result retained until independent verification.
