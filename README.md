@@ -209,10 +209,14 @@ against independent output and non-CUDA recovery (encoding0.778→0.710 seconds)
 [Full s16 pair94839 passed independent audit94855](experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
 CPU-block encoding1 h6 min31 s versus GPU-block51 min58 s (21.9% lower time),
 with equal257.569 MiB owned GPU/20 GiB work and verified full output/recovery.
-The [prepared s17 native GPU-block preset](experiments/streaming-s17-gpu/report.md#gpu-block-readiness-after-verified94839)
-awaits expanded storage/deadline approval. Same-model references are~7.4 hours
+The [approved s17 native GPU-block run94900 is submitted](experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900),
+using1 H200/4 cores/16 GiB requested RAM and a256-GiB retained-data cap;results pending. Same-model references are~7.4 hours
 at s17 and~31 hours at s18 (coarse6–18 /24–80 hours,not bounds). CPU blocks remain
 available/default;actual s17–18 streaming runtime remains unmeasured.
+The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
+shows exact invocation,which experiments exercised each setting,measured/unknown
+RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not
+all turned on together;private prototypes and unimplemented designs are labeled.
 
 ## Implementation and validation history
 

@@ -14,16 +14,62 @@ capacity](encoding-status.md#public-local-streaming-client-api).
 Fresh CPU encoding requires cgo, a C++17 compiler and `-tags liftrs_cpp`.
 Fresh CUDA encoding requires `-tags liftrs_cpp,liftrs_cuda` and a trusted plugin
 built as described in [the CUDA guide](../encoding/liftrs-cuda/README.md).
-The explicit hybrid uses CPU fused Taylor stages/tags and CUDA windows/vectors/
-products; no unavailable-backend fallback. Ordinary builds require neither native
+The default hybrid uses CPU fused Taylor blocks/tags and CUDA windows/vectors/
+products. Explicit `GPUBlocks: true` moves complete Taylor blocks to CUDA too;
+canonical tags remain CPU. There is no unavailable-backend fallback. Ordinary builds require neither native
 nor CUDA libraries for planning or completed-output recovery. Linux is tested;
 macOS CPU/locking code is present but not executed by the HPC tests.
 
 CPU arithmetic admits s2–20 and the CUDA tile constructor through s18; full-size
-low-memory s16–18 encoding remains **unrun**. Small complete cases and larger
-individual kernels do not establish full-size performance. Backend selection
+low-memory CPU encoding is measured through s15 and GPU-assisted encoding through
+s16,including [independently verified GPU blocks94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
+[Approved native s17 run94900](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900)
+is submitted;full s18 remains unrun. Bounded wider-field kernels are separate evidence. Backend selection
 does not change code parameters, representation or functionality. Existing
 resident APIs/defaults remain unchanged. The public command is described [below](#command-line-wrapper).
+
+## Optional modes and experiment selection
+
+“Optional” means explicitly selected by the caller or experiment recipe; it does
+**not** mean untested or enabled in every experiment. Validation may cover a
+bounded component,a small complete codeword,or a full database;the links below
+state which. Keep those evidence levels separate. Private prototypes and designs
+are not advertised as public modes. Parameter choices do not depend on backend.
+
+Current approved **s17 job94900** enables GPU blocks,disk reuse and byte output
+records,with native temporary fields and small default Taylor batches. It does
+not enable source coalescing,large batches,compact fields or private row fusion.
+[Exact submitted recipe/preset and resource plan](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900).
+No live job logs/results need inspection to establish these submitted settings.
+
+| Setting / availability | How to select and where exercised | Measured or projected trade-off | Selected in94900? |
+|---|---|---|---|
+| Optional CUDA backend;CPU remains supported | `Backend: "cuda"` with explicit plugin/device/budgets;CPU is `Backend: "cpu"`. [Build guide](#build-and-backend-choice),[full s16 evidence](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855). | Needs CUDA-compatible GPU/toolchain and separate device capacity. Ordinary CPU builds need no CUDA. Both execute the same verified code/representation;GPU and CPU-only timing must not be conflated. | Yes,one H200 |
+| GPU fused Taylor blocks,public | Recipe `GPUBlocks: true`;false/omitted keeps CPU blocks within CUDA backend. [Selection/API](#explicit-gpu-fused-taylor-blocks),[bounded94797](../experiments/streaming-gpu-blocks/report.md#verified-result94797),[complete s10 gate94838](../experiments/streaming-client-blocks/report.md#verified-result94838),[full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855). | Full s16 encoding3990.755→3117.731 seconds,21.9% lower time;owned GPU257.569 MiB/work20 GiB unchanged. Adds a block upload/download:56 GiB each way per full s16 encoding,448 GiB each way projected at s17. Complete s17 benefit unknown. | Yes |
+| Disk reuse,public | CLI `-disk-mode reuse` or `DiskMode: "reuse"`;requires bucket output. [Usage](#optional-disk-reuse-prototype),[paired s10 measurements94476](../experiments/streaming-disk-scale/report.md#verified-result-94476);used in full s16 and94900. | Reuses/transforms/consumes private files to lower peak disk;can add row/chunk moves,truncation/index work. At s10,work16→8 MiB but encoding1.437→5.301 seconds CPU/0.500→4.708 seconds GPU. Tiny warm-NFS penalty is not a full-size forecast. Consumed intermediates cannot be reused after failure;completed recovery remains supported. | Yes |
+| Byte temporary output records,public | `-record-packing byte` with reuse,or `Output.RecordPacking: "byte"`. [Usage](#optional-temporary-record-packing),[94477](../experiments/streaming-byte-records/report.md#verified-result-94477);used in full s16 and94900. | Drops redundant record bits/common bucket prefixes;adds pack/unpack checks. s10 work8→4 MiB,roughly unchanged complete latency in two trials. With s16/b12,capacity model32→20 GiB;20 GiB measured in the full selected route. At s17 native8-byte field files still set128-GiB peak. Final codeword remains tight either way. | Yes |
+| Byte temporary fields,public | `-field-packing byte` with reuse;combine byte records,or `FieldPacking: "byte"`. [Usage](#optional-temporary-field-packing),[small/full-field validation94478](../experiments/streaming-byte-fields/report.md#verified-result-94478),[current wide kernel comparisons](../experiments/streaming-gpu-blocks/report.md#verified-result94797). | Eight-byte temporary field slots become5 bytes at s17/18. Joint field/record work projects128→80 GiB at s17,512→384 GiB at s18. Adds one bounded conversion tile and CPU conversion;GPU transfers and public artifact size stay native. Historical s10 CPU/GPU costs were~16%/~22% higher;later codec work changed that path. Current full s17/18 trade-off unknown. | No,native fields |
+| Coalesced Taylor source reads,public | `Prefix.TaylorReads`/`Full.TaylorReads: "coalesced"`;default experiments use `"packed"` per-term source reads. [94776 comparison and exact shapes](../experiments/streaming-taylor-sources/report.md#verified-result94776). | Current bounded case read volume41–55% lower with4/8 MiB extra host staging,extra scatter copies,unchanged GPU traffic/writes/disk. Native s18 hybrid2.0% slower,compact hybrid9.9% faster;mixed total timings prevent a general faster default. | No |
+| Larger Taylor snapshots,public tuning | Recipe `Prefix.TaylorWords`/`Full.TaylorWords`;zero/omitted keeps min(tile,2^20). [Usage](#explicit-taylor-batch-tuning),[full s16 pair94755/audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768). | Fewer calls but identical bytes/arithmetic/planned buffers;large2^24 snapshots took90 min32 s vs78 min31 s (15.3% slower) in the full pair. Not selected as a speed optimization. | No,small default |
+| Row/product pass fusion,private prototype | Only internal composed-product helper/test selects fuseRows. [94777 script/result](../experiments/streaming-rows-product/report.md#verified-result94777);no public API/CLI switch. | Removes two working-array reads and writes per product. Product phase adds one row tile but fits prior FFT peak. Native s18 bounded CPU6.8%/hybrid5.1% faster;compact/s16 CPU regressions. No automatic client integration. | No |
+
+Byte-field/record storage,coalesced reads and GPU blocks are independent settings,
+not separate implementations of the mathematical encoder. Tested combinations
+are not proof that every combination is faster or validated at every s. Full
+s17 compact mode is header-planned but not numerically run. Dense bit-packed
+workfiles and asynchronous overlap remain designs,not invokable public routes.
+
+Earlier resident reuse/compact/file-streamed/disk-backed CPU/GPU architectures
+have their own evidence/status/capacity rows in the [scaling reference](encoding-status.md#preprocessing).
+Those are distinct implementations and should not be confused with settings of
+this low-memory client. Capacity projections there are not full-run validation.
+
+Bulk native file I/O is an automatic shared implementation improvement on
+little-endian hosts,not an optional mode. It preserves formats/buffers/failure
+semantics and has a portable scalar fallback;[evidence](../experiments/streaming-native-io/report.md#verified-result94775).
+No slower memory/storage-saving option is silently selected when the faster
+validated route fits. An experiment records its explicit choice and exact resource
+constraint;benchmarks compare relevant choices rather than every cross-product.
 
 ## Plan before execution
 
@@ -218,6 +264,13 @@ passed for CPU/CUDA and ordinary-build recovery. The [s10 complete validation](.
 passed CPU/CUDA10-bit packing and ordinary-build recovery. It is not full-size client
 validation. See the [scaling reference](encoding-status.md#command-line-client-and-retained-s8-validation)
 for timings, memory measures and hardware. Resident encoding defaults are unchanged.
+
+## Earlier measurements and implementation history
+
+The following chronology retains measurements and decisions at each checkpoint.
+Statements about work remaining apply to that historical checkpoint. Use the
+[mode index](#optional-modes-and-experiment-selection) and [maintained tables](encoding-status.md)
+for current support and whether a mode is selected in the active experiment.
 
 The shared transpose now combines contiguous complete row bands without additional
 buffers or byte traffic for a fixed schedule. Larger tile choices remain explicit;
@@ -646,11 +699,10 @@ can hold at most2^23 words. [Full s16 comparison](../experiments/streaming-s16-b
 measures complete encoding with2^20 and2^24 explicitly; no general speedup is claimed.
 
 
-The complete s16 pair94755 subsequently reported larger batches15.3% slower,
-with identical planned/device allocations and data bytes; independent audit is
-pending. Unchanged phases also slowed, so causality is not isolated. Keep zero/
+The complete s16 pair94755 passed independent audit94768 and reported larger
+batches15.3% slower,with identical planned/device allocations and data bytes. Unchanged phases also slowed, so causality is not isolated. Keep zero/
 default small batches; larger TaylorWords is experimental, not a recommended
-speedup. [Complete worker measurements](../experiments/streaming-s16-batches/report.md#worker-result-94755-independent-audit-pending).
+speedup. [Independently verified measurements](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768).
 
 
 ## Runtime optimization and native file I/O
@@ -668,9 +720,9 @@ public option, buffer, artifact/output format, arithmetic or GPU requirement.
 full-size benefit and s18 support remain unmeasured. [Source-read comparison94776](../experiments/streaming-taylor-sources/report.md#verified-result94776)
 saved bytes with mixed complete times; coalescing stays explicit/optional.
 The [row/product fusion prototype94777](../experiments/streaming-rows-product/report.md#verified-result94777)
-passed with mixed timing and remains private. The [GPU complete-block candidate](../experiments/streaming-gpu-blocks/report.md)
-adds an explicit optional CUDA API and transfers,but current client adapters keep
-CPU fused blocks. Neither prototype changes this client or its options.
+passed with mixed timing and remains private. [GPU complete blocks](../experiments/streaming-gpu-blocks/report.md#verified-result94797)
+are integrated as explicit `GPUBlocks`;the default still keeps CPU fused blocks.
+Row/product fusion remains private. [Current selections and evidence](#optional-modes-and-experiment-selection).
 
 
 ## Explicit GPU fused Taylor blocks
@@ -692,6 +744,9 @@ missing the optional block API errors when selected;there is no silent fallback.
 
 [Bounded94797 validation](../experiments/streaming-gpu-blocks/report.md#verified-result94797)
 passed CPU parity/global36 metadata/memcheck and improved complete hybrid
-transforms,but adds one complete block upload and download per callback. Default
-promotion and full-size benefit await [complete client integration](../experiments/streaming-client-blocks/report.md).
-CPU remains fully supported without CUDA.
+transforms,but adds one complete block upload and download per callback.
+[Complete client94838](../experiments/streaming-client-blocks/report.md#verified-result94838)
+and [full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855)
+passed. Full s16 time fell21.9% in its matched pair without extra owned buffers;
+actual s17 result is pending approved job94900. CPU remains fully supported
+without CUDA and GPUBlocks remains explicitly selected.
