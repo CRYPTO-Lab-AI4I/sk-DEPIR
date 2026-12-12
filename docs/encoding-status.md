@@ -104,7 +104,7 @@ Explicit `StreamingClientOptions.GPUBlocks` is implemented with CPU default;
 s10 encoding0.777937→0.709588 seconds,CLI2.116710→2.035813 seconds,owned GPU4.093 MiB
 both,full independent10-bit output/ordinary recovery verified. Sampled host RSS
 109.613→158.352 MiB is retained as measured variation,not a full-size memory claim.
-Next [full s16 paired integration](../experiments/streaming-s16-blocks/report.md)
+Next [full s16 paired integration94839, submitted](../experiments/streaming-s16-blocks/report.md#submission94839)
 compares explicit CPU/GPU blocks in one current CLI/plugin with small batches and
 reused verified input/oracle. Current primary full s16 remains94755 until new
 worker and independent evidence audit pass. No s18 ETA changed.

@@ -1,0 +1,23 @@
+{
+  "job_id": "94839",
+  "name": "paired-01",
+  "recorded_utc": "2026-12-12T08:12:17.417796+00:00",
+  "revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s16-blocks/slurm-%j.log",
+    "experiments/streaming-s16-blocks/run.sbatch",
+    "paired-01",
+    "--revision",
+    "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c"
+  ],
+  "results": "experiments/streaming-s16-blocks/runs/paired-01",
+  "log": "experiments/streaming-s16-blocks/slurm-94839.log",
+  "cache": ".cache/liftrs/streaming-s16-blocks/paired-01",
+  "source_preflight_inputs": 1286,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;2 GiB library host buffers /8 MiB metadata reserve;512 MiB owned device cap including64 MiB reserve,context extra;48 GiB new retained cache /4 GiB scratch;4-hour CLI per encoding /5-hour controller /6-hour scheduler,no requeue",
+  "admission": "Existing explicitly approved full-s16 integration envelope unchanged after bounded94797 and complete94838 gates. Two encodings project37.711GiB peak new payload plus1GiB allowance,expected2-3hours within5/6-hour limits;no new node/budget or full s17/s18 admission.",
+  "scope": "Paired complete s16 GPU streaming,default CPU-blocks versus explicit GPUBlocks:true,current CLI/plugin/native bulk I/O,small2^20 Taylor snapshots,native fields/reuse/byte records. Verified94747 packed input/oracle/profile reused,original public code borrowed;full output/commit/ordinary recovery/profiles/guards. Fixed-order warm HPC NFS,no statistical/laptop/SSD/full s17-18 result.",
+  "scheduler_stderr": ""
+}

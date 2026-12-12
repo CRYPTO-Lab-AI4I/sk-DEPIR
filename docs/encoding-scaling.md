@@ -6304,3 +6304,10 @@ header-only plans1097.688MiB host+managed/320MiB device. GPU blocks add56GiB
 each-direction payload over three prefix/two full transforms;file traffic
 unchanged. Expected pair2–3hours,not a bound. Full readback handed to CPU audit
 after completion;primary94755 result retained until independent verification.
+
+
+Full s16 block comparison **94839 submitted**,source`2c515fc5`,
+[receipt/results](../experiments/streaming-s16-blocks/report.md#submission94839).
+1286 build inputs/header plans/recipes/retained paths/tools/free storage checked.
+Existing1H200/4core/16GiB-host/512MiB-device/48GiB-cache/6-hour resources unchanged.
+Host notifier registered outside Git;no monitoring or result claim.

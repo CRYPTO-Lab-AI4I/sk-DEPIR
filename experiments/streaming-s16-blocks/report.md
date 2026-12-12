@@ -1,6 +1,6 @@
 # Full s16 streaming GPU fused-block comparison
 
-STREAM-059. Prepared after complete94838 client/recovery gate passed. No new
+STREAM-059. Submitted as94839 after complete94838 client/recovery gate passed. No new
 arithmetic/public option/storage scheme. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regression](test_controller.py), [header preflight](preflight.py),
 [preflight result](preflight.json), [analyzer](analyze.py),
@@ -119,3 +119,16 @@ Slurm log`slurm-<job>.log`;not success claims before execution. Retained payload
 outside Git`.cache/liftrs/streaming-s16-blocks/paired-01/data/`;regenerate with
 pinned command and retained preprocessing. Preserve old caches/profiles;notifier
 remains outside Git. Submission is not authorization for full s17/s18.
+
+
+## Submission94839
+
+[Receipt](submission.json), [results destination](runs/paired-01/),
+[Slurm log destination](slurm-94839.log). Source
+`2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c`;1286 build inputs checked.
+Both header plans,exact recipes,retained code/reference paths,fresh namespaces,
+tools and48-GiB storage headroom passed preflight. Existing full-s16 envelope
+unchanged. Host notifier registered outside Git;no job state/logs/results inspected.
+Expected pair2–3hours,not a bound;5/6hour controller/scheduler preserved.
+After completion,verify worker evidence then submit CPU-only full-file audit
+within its existing reviewed limits.
