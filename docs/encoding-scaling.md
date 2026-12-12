@@ -6276,3 +6276,10 @@ compares both block selections,full independent10-bit output oracle and ordinary
 completed recovery using retained preprocessing. Existing small resources;no
 new GPU shape/sanitizer rerun. After passing,proceed to the full s16 integration
 measurement inside its existing admitted envelope. Full s17 resources pending.
+
+
+Explicit GPU-block client validation **94838 submitted**,source`f56b69a8`,
+[receipt/results](../experiments/streaming-client-blocks/report.md#submission94838).
+1279 source inputs/recipes/actual retained paths/tools/free storage checked.
+Existing1H200/4core/16GiB-host/512MiB-device/2GiB-cache/30-minute limits unchanged.
+Host notifier registered outside Git;no monitoring or result claim.

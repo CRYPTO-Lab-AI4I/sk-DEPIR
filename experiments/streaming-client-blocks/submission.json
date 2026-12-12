@@ -1,0 +1,23 @@
+{
+  "job_id": "94838",
+  "name": "client-01",
+  "recorded_utc": "2026-12-12T08:06:05.648117+00:00",
+  "revision": "f56b69a83e80e054c1d99356eea6b1ffcadf4b4b",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-client-blocks/slurm-%j.log",
+    "experiments/streaming-client-blocks/run.sbatch",
+    "client-01",
+    "--revision",
+    "f56b69a83e80e054c1d99356eea6b1ffcadf4b4b"
+  ],
+  "results": "experiments/streaming-client-blocks/runs/client-01",
+  "log": "experiments/streaming-client-blocks/slurm-94838.log",
+  "cache": ".cache/liftrs/streaming-client-blocks/client-01",
+  "source_preflight_inputs": 1279,
+  "resources": "HPC one H200 /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap;512 MiB owned GPU cap, context/driver extra;2 GiB new retained cache /4 GiB scratch;600-second worker /1200-second controller /1800-second scheduler,standard CLI step limits",
+  "admission": "Existing admitted bounded validation envelope unchanged. Complete s10 CLI/recovery integration of explicit GPUBlocks,retained preprocessing and independent Go codeword oracle. Default CPU blocks and CPU builds retained;no new kernel shape/memcheck or full s17/s18 admission.",
+  "scope": "One current CLI/plugin,CUDA CPU-block/GPU-block recipes,full independent10-bit codeword output and non-CUDA header-only planning/completed recovery. Public option and exact resource/source/recipe/commit/hash checks. No full-size/statistical/SSD/consumer-GPU ETA claim.",
+  "scheduler_stderr": ""
+}

@@ -1,6 +1,6 @@
 # Explicit GPU fused blocks in the streaming client
 
-STREAM-058. Integration implemented; complete client validation pending. CPU blocks
+STREAM-058. Integration implemented; complete client validation job94838 submitted. CPU blocks
 remain default. [Runner](run.py), [Slurm wrapper](run.sbatch), [regression](test_controller.py),
 [analyzer](analyze.py), [public options/admission](../../encoding/liftrs-shared/streaming_api.go),
 [shared CUDA adapter](../../encoding/liftrs-shared/streaming_backend_cuda.go),
@@ -101,3 +101,16 @@ Git`.cache/liftrs/streaming-client-blocks/client-01/data/`;regenerate with pinne
 command. No existing caches/profiles deleted;notifier remains ignored outside Git.
 After completion,verify then consider full s16 integration inside its existing
 admission;full s17 choice remains pending separately.
+
+
+## Submission94838
+
+[Receipt](submission.json), [results destination](runs/client-01/),
+[Slurm log destination](slurm-94838.log). Source
+`f56b69a83e80e054c1d99356eea6b1ffcadf4b4b`;1279 build inputs checked.
+Both explicit recipes,fresh paths,tools,actual retained s10-code.bin/support
+paths and free storage passed preflight. An initial submit-side preflight checked
+the wrong online.bin name and stopped before submission;using the shared runner's
+actual s10-code.bin naming corrected it without changing the workload. No failed
+allocation resulted. Existing bounded resources unchanged. Host notifier
+registered outside Git;no scheduler/log/results inspection.

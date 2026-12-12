@@ -100,8 +100,8 @@ HPC4 workers/one H200,2^22 points,one forward/inverse mean,profiled warm NFS.
 File traffic,planned host buffers and owned GPU allocations unchanged. CPU
 controls varied−3.8% to+3.5%;do not claim a statistical/full-size factor.
 Explicit `StreamingClientOptions.GPUBlocks` is implemented with CPU default;
-[complete CLI/recovery gate](../experiments/streaming-client-blocks/report.md)
-is pending. No full encoding time,disk requirement or s18 ETA changed.
+[complete CLI/recovery gate94838](../experiments/streaming-client-blocks/report.md#submission94838)
+is submitted. No full encoding time,disk requirement or s18 ETA changed.
 
 Latest full s16 pair94755 **passed independent audit94768**:
 
