@@ -29,6 +29,20 @@ class ControllerTests(unittest.TestCase):
         cli['code_limits'].__globals__['CONFIG']=dict(s=16,k=918672421,n=1<<32)
         self.assertEqual(cli['code_limits']()['MaxPayloadBytes'],20854558872)
 
+    def test_gpu_blocks_are_explicit_and_do_not_change_budget(self):
+        study=runpy.run_path(str(HERE/'run.py'))
+        for packed,cap in [(False,256),(True,192)]:
+            study['configure'](packed,gpu_blocks=True)
+            c,cli=study['CONFIG'],study['CLI']
+            schedule,backend,label=cli['case_schedule']()[0]
+            self.assertTrue(schedule['gpu_blocks'])
+            self.assertEqual(label,('byte' if packed else 'native')+'-gpu-blocks-cuda')
+            b=cli['BASE']['main'].__globals__['BUDGET']
+            self.assertEqual((b['cache_GiB'],b['controller_seconds'],b['scheduler_seconds']),(cap,144000,172800))
+            self.assertEqual((schedule['prefix_fuse_levels'],schedule['fuse_levels'],schedule['tile_bytes']),(7,6,64<<20))
+        study['configure']()
+        self.assertNotIn('gpu_blocks',study['CONFIG']['schedules'][0])
+
     def test_explicit_source_digest_paths(self):
         study=runpy.run_path(str(HERE/'run.py'));select=study['CLI']['recorded_sha256']
         expected='a'*64

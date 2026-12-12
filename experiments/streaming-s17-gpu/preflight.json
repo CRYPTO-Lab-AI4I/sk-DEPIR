@@ -1,7 +1,7 @@
 {
   "status": "passed_capacity_only",
-  "binary_source_revision": "0546df60fc4bb7a729ccaec723a6cf26a372106f",
-  "binary_sha256": "942e8012bd6e993e71327fd2d451e3bacb942e0d7e34b702d5657778f9fb311e",
+  "binary_source_revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "binary_sha256": "ee2a44a0b77c4d0a201eed06bf169e4d89ef9d2850842406be613253fef25ba1",
   "plans": [
     {
       "mode": "native",
@@ -74,8 +74,8 @@
       },
       "projected_peak_new_payload_bytes": 182183878670,
       "retained_cap_bytes": 274877906944,
-      "legacy_payload_rejection": "2026-12-11T17:01:53.89062484Z pir-encode: code extent/limits differ from header",
-      "legacy_transpose_rejection": "2026-12-11T17:01:53.89353647Z pir-encode: file transpose buffer cap/platform width"
+      "legacy_payload_rejection": "2026-12-12T10:23:53.371263567Z pir-encode: code extent/limits differ from header",
+      "legacy_transpose_rejection": "2026-12-12T10:23:53.374483686Z pir-encode: file transpose buffer cap/platform width"
     },
     {
       "mode": "byte",
@@ -148,9 +148,159 @@
       },
       "projected_peak_new_payload_bytes": 130644271118,
       "retained_cap_bytes": 206158430208,
-      "legacy_payload_rejection": "2026-12-11T17:01:53.900710545Z pir-encode: code extent/limits differ from header",
-      "legacy_transpose_rejection": "2026-12-11T17:01:53.903609429Z pir-encode: file transpose buffer cap/platform width"
+      "legacy_payload_rejection": "2026-12-12T10:23:53.382362737Z pir-encode: code extent/limits differ from header",
+      "legacy_transpose_rejection": "2026-12-12T10:23:53.385296324Z pir-encode: file transpose buffer cap/platform width"
+    },
+    {
+      "mode": "native-gpu-blocks",
+      "plan": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "native",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "packed"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "packed"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 2147483648,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "EncodingHostBytes": 1201340417,
+        "ManagedHostReserveBytes": 1048576,
+        "CPUVectorScratchBytes": 8388608,
+        "InputStagingBytes": 17825793,
+        "DeviceBytes": 335544320,
+        "WorkspaceBytes": 137438953472,
+        "ArtifactBytes": 152945218341,
+        "PackedInputBytes": 8237703182,
+        "PackedOutputBytes": 36507222016,
+        "MetadataDiskBytes": 393216,
+        "LocalFileBytes": 335129490227
+      },
+      "code_limits": {
+        "MaxElements": 17179869184,
+        "MaxPayloadBytes": 152945218288
+      },
+      "projected_peak_new_payload_bytes": 182183878670,
+      "retained_cap_bytes": 274877906944,
+      "legacy_payload_rejection": "2026-12-12T10:23:53.392512226Z pir-encode: code extent/limits differ from header",
+      "legacy_transpose_rejection": "2026-12-12T10:23:53.395625603Z pir-encode: file transpose buffer cap/platform width"
+    },
+    {
+      "mode": "byte-gpu-blocks",
+      "plan": {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "packed"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "packed"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 2147483648,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/byte-gpu-blocks-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "EncodingHostBytes": 1201340417,
+        "ManagedHostReserveBytes": 1048576,
+        "CPUVectorScratchBytes": 8388608,
+        "InputStagingBytes": 17825793,
+        "DeviceBytes": 335544320,
+        "WorkspaceBytes": 85899345920,
+        "ArtifactBytes": 152945218341,
+        "PackedInputBytes": 8237703182,
+        "PackedOutputBytes": 36507222016,
+        "MetadataDiskBytes": 393216,
+        "LocalFileBytes": 283589882675
+      },
+      "code_limits": {
+        "MaxElements": 17179869184,
+        "MaxPayloadBytes": 152945218288
+      },
+      "projected_peak_new_payload_bytes": 130644271118,
+      "retained_cap_bytes": 206158430208,
+      "legacy_payload_rejection": "2026-12-12T10:23:53.403457852Z pir-encode: code extent/limits differ from header",
+      "legacy_transpose_rejection": "2026-12-12T10:23:53.40626886Z pir-encode: file transpose buffer cap/platform width"
     }
   ],
-  "limitations": "Retained 94755 ordinary planner, exact source manifests/header/file sizes; no large payload SHA reread, GPU context, numerical allocation or current-source build. Worker repeats full source/oracle checks and current planning. Planning is not full-size runtime/memory support or resource admission."
+  "limitations": "Retained independently audited94839 ordinary planner, exact source manifests/header/file sizes; no large payload SHA reread, GPU context, numerical allocation or current-source build. Worker repeats full source/oracle checks and current planning. Planning is not full-size runtime/memory support or resource admission."
 }

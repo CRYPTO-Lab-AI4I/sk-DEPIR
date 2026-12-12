@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "job_id": "94839",
+  "revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "source_files_verified": 1286,
+  "retained_payload_bytes": 27607159869,
+  "controller_seconds": 7441.788289185613,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "cpu-blocks-cuda",
+      "CLI_seconds": 4013.471599503,
+      "API_seconds": 4013.450888077,
+      "encoding_seconds": 3990.75480071,
+      "setup_seconds": 1.082811157,
+      "recovery_CLI_seconds": 61.131022738,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1517043712
+    },
+    {
+      "backend": "cuda",
+      "label": "gpu-blocks-cuda",
+      "CLI_seconds": 3139.661821411,
+      "API_seconds": 3139.647827449,
+      "encoding_seconds": 3117.730606597,
+      "setup_seconds": 0.684698942,
+      "recovery_CLI_seconds": 58.141778972,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1502715904
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "c7eb88bf150acc1752596c54ddabb8e175985b959345552550b33c0c6de71a1a",
+    "cpu-blocks-cuda-dry.json": "d7f9175990035ef8839dc787db2e5a94ad139f33b1109b9d7ab934ccb4f042bc",
+    "cpu-blocks-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cpu-blocks-cuda-fresh.json": "4ad745d1032467e71dbf43f86a65cf2449770585cbea37f5da338d95a49e7a7d",
+    "cpu-blocks-cuda-fresh.log": "f7161270236d54ca3c1d75e9857623a18ac33adbc2cc5d9fcc4a3efc465d4512",
+    "cpu-blocks-cuda-fresh.pprof": "6706c338a91b1cb792be8d103cad5766aaf5047dfd9fe0123717a43391e9117f",
+    "cpu-blocks-cuda-recipe.json": "c98d0e1ab56d622a3d63ba915dcea92b954446f24f6a97f69ec9285e4badca3a",
+    "cpu-blocks-cuda-reuse.json": "b7fb72576637a030e2e3b5c58d91448537f186e5df0e05b60c233b84bb758b5b",
+    "cpu-blocks-cuda-reuse.log": "7ed0ae603e8b904f74473b9adb067e7458a470e1448ee74257c0120e13c66f2f",
+    "cpu-blocks-cuda-reuse.pprof": "093f7d70ac7ed187bbdcd0b94e9ed6798ed30f540e2b0f4522416c5a7d0be77c",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "ca27d67bf6963de7bb00a87c94e2fe506de9c11ef82848bc73cc513d2be57c69",
+    "fixture-spec.json": "08d1d116288d68d8b33af57f8d72af1fedac2edd048873874760ec12dcb02fac",
+    "fixture.json": "7e492142f7f016d7d1ff5150a2ef8e8ec66dfdafdaab96cf794013b6eae7d95d",
+    "fixture.pprof": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724",
+    "gpu-blocks-cuda-dry.json": "2ab67c4316bcdd9b2683dc28a33140b20de30eadd19fe423a68515375cb60f9e",
+    "gpu-blocks-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpu-blocks-cuda-fresh.json": "c29944545df7a511a1b2673abd9ae0928e0bb1559e1f42d9220c6ded6d850ab9",
+    "gpu-blocks-cuda-fresh.log": "1335d79421fa475526668a09409af2307b3100da2d08904c306d69e870422faa",
+    "gpu-blocks-cuda-fresh.pprof": "bacf58c5edf59629de3959c533492b1d8a107beb23a835a0b2621c34a4851c5e",
+    "gpu-blocks-cuda-recipe.json": "dde0780a1ac99e54a3591571c002ac5b41f0dcffc180782b7ee2f29e5264afe8",
+    "gpu-blocks-cuda-reuse.json": "ef477f9b2828513d48f3aca81ccb1a998e6a527d4cdf25d4099820c375427f0a",
+    "gpu-blocks-cuda-reuse.log": "dcc59bd6237b8b3cc1fd365fc8f535c40b89fff3b9f50cd352312b11701e6cfd",
+    "gpu-blocks-cuda-reuse.pprof": "5a2fdada2ad151edbe38309e06ab7c6060f51a5e3c16289ffeb1e7e1f8f8a22b",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "f2b905e350230631d6747653a17249961fde19d500a8ac913ebfb0bd20a96afd",
+    "progress.jsonl": "980981b29a06c60820c917d01f36abd4612650e51962712f1d075368c6dfe4a9",
+    "results.json": "044742a8b82fb06674d923697169de31ca7c66877fcf0ab63e2bdc0c9358f0aa",
+    "worker-review.json": "395ee778794d3f345df17073c817e22198fcee91384209b69ec1e6f816f72bec"
+  },
+  "scope": "Paired complete profiled s16 GPU streaming,CPU-fused versus explicitly GPU-fused Taylor blocks,current shared CLI/plugin,small2^20 snapshots/native fields/reuse/byte records. Sealed independently verified94747 input/oracle/profile reused,original public code borrowed;full output/commit/ordinary recovery and admitted memory/I/O/timings checked. Fixed-order warm HPC NFS,not statistical/laptop/SSD/consumer-GPU/full s17-18 result.",
+  "reference_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/results.json",
+    "results_sha256": "8ac88cc5a38b1c9234ef1235a4fe8e6dc9edd410b0f45c242116ca5130b05dee",
+    "job_id": "94747",
+    "revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+    "profile_kind": "Historical seed71 input generation and code/oracle checks from94747; no current input/reference generation",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/message-packed.bin": {
+        "bytes": 1837344842,
+        "sha256": "22e988f80881428357579f5da591e85e4c8e47be314ee6e15517e71842099d9b"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/oracle-packed.bin": {
+        "bytes": 8589934592,
+        "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/fixture.pprof": {
+        "bytes": 10257,
+        "sha256": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724"
+      }
+    }
+  },
+  "oracle_source": null
+}

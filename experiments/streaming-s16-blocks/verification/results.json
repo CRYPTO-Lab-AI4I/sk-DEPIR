@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "job_id": "94855",
+  "benchmark_job_id": "94839",
+  "revision": "a7d52c3da18887c49597e330a6d6f1ec6a9eeee0",
+  "limits": {
+    "CPU_cores": 4,
+    "requested_host_GiB": 16,
+    "address_space_GiB": 4,
+    "GPUs": 0,
+    "worker_seconds": 480,
+    "kill_grace_seconds": 15,
+    "scheduler_seconds": 600
+  },
+  "started_utc": "2026-12-12T10:19:42.268975+00:00",
+  "elapsed_seconds": 122.75405277102254,
+  "audit_source_sha256": {
+    "experiments/streaming-s16-gpu/verify.py": "03fe5444068c696abe537482a98803e0619ae6f019517066a620fdd49ac2c72d",
+    "experiments/streaming-s16-blocks/verify.py": "63797de658874b02da30bf39d51349603c98eb68cd20be22edb4a3abd8c4f05a",
+    "experiments/streaming-s16-blocks/verify.sbatch": "26e074fceb6df943804d152dfcfa04d441bfe7028d5e298a808683a75f2eb6d7",
+    "experiments/streaming-s16-blocks/analyze.py": "dda3e2cec1aa47533bb8cd0b33e52c1f38481864e4de93bbfdb5a35311ddf4c4",
+    "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d",
+    "experiments/streaming-s16-blocks/run.py": "8f0213ae61857a8cb7aeb5378172a2eb566197a9b9aebc9aa9a6331baa86866a"
+  },
+  "analysis_sha256": "417c59368f957553a77f189d02329dcbf8c2fa2221d65041137bc4a4656b0cd3",
+  "peak_RSS_bytes": 49606656
+}

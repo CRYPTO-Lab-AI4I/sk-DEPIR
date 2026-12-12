@@ -11,7 +11,7 @@ ROOT=HERE.parents[1]
 if __name__=='__main__':
     receipt=json.loads((HERE/'submission.json').read_text())
     study=runpy.run_path(str(HERE/'run.py'))
-    study['configure'](packed=receipt['field_packing']=='byte')
+    study['configure'](packed=receipt['field_packing']=='byte',gpu_blocks=receipt.get('gpu_blocks',False))
     r=json.loads((HERE/'runs'/receipt['name']/'results.json').read_text())
     for item in r['libraries'].values():
         path=Path(item['path'])

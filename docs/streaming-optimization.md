@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-053, December 11, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-061, December 12, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -8,20 +8,23 @@ This plan supersedes batch-size-only tuning as the immediate runtime priority.
 
 ## Baseline and measurable goals
 
-Use the verified [s16 small-batch result94755/audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768)
-as the GPU baseline: **4710.514 seconds (1 h 18 min 31 s)**, four CPU workers,
-one H200, 1377.012 MiB sampled process RSS, 257.569 MiB owned GPU allocation,
-20 GiB work and an 8 GiB tightly packed output. The larger batch took5431.752
-seconds; keep the small default and stop batch-size-only sweeps. CPU streaming
-is fully measured through [s15:3238.081 seconds (53 min 58 s)](../experiments/streaming-s15-cpu/report.md#verified-result-94713).
-Resident s17 results are separate architectures, not streaming measurements.
+Use the latest independently verified [full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
+explicit GPU blocks encoded in **3117.731 seconds (51 min58 s)**, four CPU workers,
+one H200,1433.102 MiB sampled process RSS,257.569 MiB owned GPU allocation,
+20 GiB work and8 GiB tightly packed output. Same-source CPU blocks took3990.755
+seconds (1 h6 min31 s),**21.9% lower encoding time** when selecting GPU blocks in that pair.
+Historical94755 small batches took4710.514 seconds before bulk native I/O;
+retain that provenance but do not attribute every cross-run change to one factor.
+Keep small batches and explicit mode selection. CPU streaming is fully measured
+through [s15:3238.081 seconds (53 min58 s)](../experiments/streaming-s15-cpu/report.md#verified-result-94713).
+Resident s17 is a different architecture,not streaming validation.
 
-The s16 coefficient profile attributes54.6% of encoding wall time to Taylor,
-16.6% to output,9.5% to coefficient transposes,8.5% to columns,8.0% to rows and
-1.5% to pointwise work. Remaining time is outside those named coefficient phases.
-Coefficient I/O alone is **1.981 TiB read +0.623 TiB written**. These are serialized
-logical file counters, not physical storage-device traffic or hardware bandwidth.
-Do not sum nested callback/CPU profile times into these wall-time shares.
+The current GPU-block s16 profile attributes36.9% of encoding wall time to Taylor,
+24.0% to canonical output,13.2% to coefficient transposes,11.7% to columns,11.1%
+to rows and1.6% to pointwise work. Remaining time is outside those named phases.
+Coefficient I/O remains **1.981 TiB read +0.623 TiB written**. These are serialized
+logical counters,not physical disk traffic/hardware bandwidth. Never sum nested
+callback/CPU profile times into wall-time shares.
 
 | Engineering objective | First goal | Stretch goal | Evidence required |
 |---|---|---|---|
@@ -31,13 +34,19 @@ Do not sum nested callback/CPU profile times into these wall-time shares.
 | GPU memory | Stay within512 MiB owned allocations plus separately reported driver/context | Preserve a practical small-VRAM backend | Measure allocations, context and transfer staging, not just kernel arrays |
 | Working disk | Do not exceed native512 GiB or explicit packed384 GiB at s18 | Remove a material file/pass without recomputation | Complete lifetime inventory; do not count final144-GiB output twice |
 
-These are provisional engineering targets set for this plan, **not achieved
-results, runtime bounds or authorization for larger experiments**. Current s18
-GPU model is about 47 hours (coarse 36–120 hours); CPU estimate is4–12 days. Even
-halving Taylor alone gives only about 1.38x overall speedup under the s16 profile
-shares. Removing all Taylor work would still leave about 21.4 hours in the47-hour
-model. The12-hour goal therefore needs improvements outside Taylor as well.
-No optimization factors may be multiplied without an integrated measurement.
+These are provisional engineering targets,**not achieved full-s18 results,runtime
+bounds or larger-run authorization**. Same-model s18 GPU reference is now about
+**31 hours (coarse24–80 hours)**;CPU estimate remains4–12 days. The model uses
+measured s16 time times4^(s−16),depth factor s/16 and an uncertain2x wide-slot
+allowance. This is not a consumer-GPU/SSD/network ETA or a measured wide-size
+throughput. s17 model is7.36 hours (coarse6–18);its full measurement is next after
+expanded storage/deadline admission.
+
+Halving remaining Taylor alone would improve the current s16 schedule about1.23x;
+removing it entirely leaves about19.7 hours in the31-hour s18 model. Reaching
+12 hours therefore also requires improvements outside Taylor. These are Amdahl
+calculations under fixed phase shares,not predictions. Do not multiply isolated
+component gains without complete integration evidence.
 
 ## Concrete work packages and decision gates
 
@@ -48,12 +57,12 @@ full s17/native-versus-packed admission remains pending independently.
 
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
-| 1 — bounded pass94775; full integration pending | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
+| 1 — bounded pass94775; integrated in verified94839 | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
 | 2 —94776 verified; mixed,packed default | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
-| 4 —94797 and client gate94838 verified; full s16 next | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
+| 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
-| 6 —94839 worker passed; independent audit pending | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
+| 6 —94839/audit94855 verified; s17 admission pending | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
 Orders2–5 are conditional: reprioritize from measured complete costs, rather than
 finishing every speculative branch. A useful component goal is at least 10% lower
@@ -201,3 +210,19 @@ time;file traffic/work/owned GPU match. Source/plugin/options/commit/recovery
 metadata consistent. Full54.845-GiB payload audit is handed off with existing
 zero-GPU budgets;primary verified94755/default/forecasts remain until it passes.
 No statistically isolated kernel claim or full s18 projection update yet.
+
+
+## Independent audit complete; s17 ready for resource decision
+
+Audit94855 passed full94839 source/output/ordinary recovery evidence in122.754
+seconds,54.845 GiB,47.309 MiB process RSS,zero GPUs. Current primary s16 result
+is the explicit GPU-block arm51 min58 s. Main tables/README/projections updated.
+
+[Native s17 GPU-block preset](../experiments/streaming-s17-gpu/report.md#gpu-block-readiness-after-verified94839)
+passes retained current header plans:1146.688 MiB principal host with reserve,
+320 MiB device with reserve,128 GiB work,169.672 GiB new payload. Proposed
+256-GiB storage cap and36/40/48-hour deadlines exceed current admission and
+remain pending. Optional compact80-GiB work costs extra conversion/full runtime
+unknown;do not choose automatically. Shared explicit GPUBlocks adds448 GiB each
+way over five wide transforms,without extra file/storage/buffer work. No new
+s17-specific algorithm. No job submitted;await resource decision.

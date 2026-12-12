@@ -52,10 +52,10 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
 |14 reuse/byte records |Not run; longer CPU deadline remains unapproved |CLI 227.633 seconds; encoding 224.483 seconds; sampled host RSS 781.785 MiB; owned GPU memory 256.444 MiB; measured work plus growing output 1 GiB |[Passed 94484; b10 batching, canonical hash and ordinary recovery](../experiments/streaming-s14-buckets/report.md#verified-result-94484) |
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
-|16 |Not run; projected encoding 3–8 hours; RSS unmeasured |Passed: CLI 4733.352 seconds; encoding 4710.514 seconds (1 h 18 min 31 s); sampled host RSS 1377.012 MiB; owned GPU memory 257.569 MiB; work plus growing output 20 GiB; final tight output 8 GiB |[94755 small arm passed independent audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768) |
-|16 GPU blocks |CPU-only full s16 streaming not run |Worker passed94839; encoding3117.731 seconds (51 min58 s),CLI3139.662 seconds,sampled host RSS1433.102 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Full-file independent audit pending](../experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending);matched CPU-block arm3990.755 seconds (1 h6 min31 s),21.9% time reduction |
-|17 |Full streaming not run |Not run; projected9–26 hours. Header plan host buffers + reserve1146.688 MiB; device payload + reserve320 MiB; work128 GiB native /80 GiB optional packed. Actual memory/runtime unmeasured |[Both presets prepared; resource approval pending](../experiments/streaming-s17-gpu/report.md) |
-|18 |Not run; projected encoding 4–12 days |Not run; model encoding ~47 hours, coarse 36–120 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
+|16 |Not run; projected encoding3–8 hours;RSS unmeasured |Passed94839/audit94855:GPU blocks encoding3117.731 seconds (51 min58 s),CLI3139.662 seconds,sampled host RSS1433.102 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Latest independently verified pair](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);same-source CPU-block arm3990.755 seconds (1 h6 min31 s),21.9% lower time for GPU blocks |
+|16 CPU blocks,CUDA backend |CPU-only full s16 streaming not run |Passed94839/audit94855:encoding3990.755 seconds (1 h6 min31 s),CLI4013.472 seconds,sampled host RSS1446.766 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Same-source reference arm](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);historical94755 old native I/O encoded4710.514 seconds,retained below |
+|17 |Full streaming not run |Not run;GPU-block model~7.4 hours,coarse6–18 hours. Header plan host buffers + reserve1146.688 MiB; device payload + reserve320 MiB; work128 GiB native /80 GiB optional packed. Actual memory/runtime unmeasured |[Both presets prepared; resource approval pending](../experiments/streaming-s17-gpu/report.md) |
+|18 |Not run; projected encoding 4–12 days |Not run;GPU-block model encoding~31 hours,coarse24–80 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
@@ -105,14 +105,14 @@ Explicit `StreamingClientOptions.GPUBlocks` is implemented with CPU default;
 s10 encoding0.777937→0.709588 seconds,CLI2.116710→2.035813 seconds,owned GPU4.093 MiB
 both,full independent10-bit output/ordinary recovery verified. Sampled host RSS
 109.613→158.352 MiB is retained as measured variation,not a full-size memory claim.
-Next [full s16 paired integration94839, submitted](../experiments/streaming-s16-blocks/report.md#submission94839)
-worker passed both explicit CPU/GPU blocks in one current CLI/plugin with small
+Latest [full s16 paired integration94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855)
+passed both explicit CPU/GPU blocks in one current CLI/plugin with small
 batches and reused verified input/oracle. Encoding3990.755→3117.731 seconds
 (21.9% lower);sampled RSS1446.766→1433.102 MiB,owned GPU257.569 MiB/work20 GiB
-both. **Independent54.845-GiB source/file audit94855 submitted.** Current primary
-independently verified full s16 remains94755 until audit passes. No s18 ETA changed.
+both. **Independent audit94855 passed** (54.845 GiB,122.754 seconds,47.309 MiB RSS,zero GPUs).
+The main s16 row now records94839 GPU blocks;94755 remains historical provenance. Updated reference model~31 hours,coarse24–80 hours;not bounds.
 
-Latest full s16 pair94755 **passed independent audit94768**:
+Earlier full s16 batch pair94755 **passed independent audit94768** (historical native I/O):
 
 | Batch setting | Verified encoding time | Sampled host RSS | Owned GPU | Work plus growing output |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ Latest full s16 pair94755 **passed independent audit94768**:
 [Verified pair evidence](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768).
 Large batches were15.3% slower in this fixed-order pair. Unchanged phases also
 slowed; no isolated cause or general speedup is claimed. Keep the small default.
-The primary row now uses the verified small arm; [94747](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753) remains earlier provenance.
+The primary row now uses newer94839 GPU blocks;the earlier small arm and [94747](../experiments/streaming-s16-gpu/report.md#verified-result-94747-audit-94753) remain historical provenance.
 
 s13 GPU settings trade memory for runtime; both passed. The larger setting was
 fastest in these samples and remains explicit. H200 context/driver memory is extra.

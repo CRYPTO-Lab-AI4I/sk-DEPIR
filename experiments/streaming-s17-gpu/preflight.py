@@ -13,14 +13,14 @@ ROOT=HERE.parents[1]
 
 def check():
     study=runpy.run_path(str(HERE/'run.py'))
-    old=json.loads((ROOT/'experiments/streaming-s16-batches/submission.json').read_text())
+    old=json.loads((ROOT/'experiments/streaming-s16-blocks/submission.json').read_text())
     binary=ROOT/old['cache']/'pir-encode-ordinary'
     with binary.open('rb') as stream: binary_sha=hashlib.file_digest(stream,'sha256').hexdigest()
-    template=json.loads((ROOT/old['results']/'small-cuda-recipe.json').read_text())
+    template=json.loads((ROOT/old['results']/'gpu-blocks-cuda-recipe.json').read_text())
     plans=[]
-    for packed in (False,True):
-        study['configure'](packed)
-        c=study['CONFIG'];cli=study['CLI'];mode='byte' if packed else 'native'
+    for packed,gpu_blocks in ((False,False),(True,False),(False,True),(True,True)):
+        study['configure'](packed,gpu_blocks=gpu_blocks)
+        c=study['CONFIG'];cli=study['CLI'];mode=('byte' if packed else 'native')+('-gpu-blocks' if gpu_blocks else '')
         manifest=ROOT/'experiments'/c['provenance'];raw=manifest.read_bytes()
         assert hashlib.sha256(raw).hexdigest()==c['provenance_sha256']
         producer=json.loads(raw);assert producer['status']=='passed'
@@ -40,7 +40,7 @@ def check():
         recipe['files'].update(CodePath=str(code),CodeSHA256=c['code_sha256'],CodeLimits=cli['code_limits']())
         future=ROOT/'.cache/liftrs/streaming-s17-gpu'/(mode+'-01')
         recipe['files']['MessagePath']=str(future/'data/message-packed.bin')
-        options=recipe['options'];options.update(BackendHostReserve=c['backend_host_reserve'],FieldPacking=schedule['field_packing'],CUDAPath=str(future/'libliftrs-cuda.so'))
+        options=recipe['options'];options.update(GPUBlocks=gpu_blocks,BackendHostReserve=c['backend_host_reserve'],FieldPacking=schedule['field_packing'],CUDAPath=str(future/'libliftrs-cuda.so'))
         for phase,fused in [('Prefix',7),('Full',6)]:
             options[phase].update(FuseLevels=fused,TransposeEdge=c['transpose_edge']);options[phase].pop('TaylorWords',None)
         with tempfile.TemporaryDirectory() as temporary:
@@ -51,6 +51,7 @@ def check():
             assert report['header_only_unverified'] and 'result' not in report
             assert report['implementation_revision']==old['revision']
             assert (p['Header']['K'],p['Header']['N'])==(c['k'],c['n'])
+            assert p['Options'].get('GPUBlocks',False)==gpu_blocks
             assert p['WorkspaceBytes']==(80 if packed else 128)<<30
             assert p['EncodingHostBytes']+p['ManagedHostReserveBytes']<=2<<30 and p['DeviceBytes']<=512<<20
             assert not Path(recipe['files']['Directory']).exists()
@@ -70,7 +71,7 @@ def check():
         assert peak+(1<<30)<cap
         plans.append(dict(mode=mode,plan=p,code_limits=cli['code_limits'](),projected_peak_new_payload_bytes=peak,retained_cap_bytes=cap,legacy_payload_rejection=legacy_rejection,legacy_transpose_rejection=transpose_rejection))
     return dict(status='passed_capacity_only',binary_source_revision=old['revision'],binary_sha256=binary_sha,plans=plans,
-        limitations='Retained 94755 ordinary planner, exact source manifests/header/file sizes; no large payload SHA reread, GPU context, numerical allocation or current-source build. Worker repeats full source/oracle checks and current planning. Planning is not full-size runtime/memory support or resource admission.')
+        limitations='Retained independently audited94839 ordinary planner, exact source manifests/header/file sizes; no large payload SHA reread, GPU context, numerical allocation or current-source build. Worker repeats full source/oracle checks and current planning. Planning is not full-size runtime/memory support or resource admission.')
 
 if __name__=='__main__':
     result=check();(HERE/'preflight.json').write_text(json.dumps(result,indent=2)+'\n')

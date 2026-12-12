@@ -1,6 +1,6 @@
 # Full s16 streaming GPU fused-block comparison
 
-STREAM-059. Worker94839 passed; independent CPU evidence audit pending. No new
+STREAM-059. Full pair94839 passed independent CPU audit94855. No new
 arithmetic/public option/storage scheme. [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regression](test_controller.py), [header preflight](preflight.py),
 [preflight result](preflight.json), [analyzer](analyze.py),
@@ -194,3 +194,32 @@ unchanged. Exact audit source files pinned before submission;54.845-GiB readback
 fits prior matched inventory. Expected2–4minutes,not a bound. Notifier registered
 outside Git;no scheduler/log/results inspection. Full s16 independent verification
 remains pending until its completion evidence is reviewed.
+
+
+## Verified result94839 after audit94855
+
+[Audit receipt](verification-submission.json), [audit results](verification/results.json),
+[verified full analysis](runs/paired-01/analysis.json),
+[verification log](slurm-verification-94855.log). Audit sourcea7d52c3d,
+benchmark source2c515fc5. Full1286 producing source hashes,plugin/source/input/
+oracle/payload/output/commit/recovery checks passed. Audit reread54.845 GiB in
+122.754 seconds with47.309 MiB peak process RSS,zero GPUs. Handler verified audit
+receipt,all audit-source digests against pinned Git,analysis SHA and every saved
+small-evidence digest without repeating large I/O.
+
+The table in the prior worker section is now independently verified:GPU blocks
+encoded in **3117.731 seconds (51 min58 s)** versus same-source CPU blocks
+**3990.755 seconds (1 h6 min31 s)**,21.876% lower time;work20 GiB,tight output
+8 GiB,owned GPU257.569 MiB,process RSS1433.102/1446.766 MiB respectively.
+One fixed-order profiled warm-HPC-NFS pair does not establish a statistical
+performance factor. Current pair includes bulk native I/O in both arms.
+Keep historical94755 as provenance,not the primary latest implementation result.
+
+**Next:**recommend explicit GPUBlocks for the first native-field full s17
+streaming run,while preserving CPU blocks and optional compact fields. The
+[prepared s17 plan](../streaming-s17-gpu/report.md#gpu-block-readiness-after-verified94839)
+still needs expanded storage/deadline admission. Reusing the existing model
+T(s)=3117.731*4^(s−16)*(s/16)*2 for wide slots gives s17 **7.36 hours**,s18
+**31.18 hours**. Coarse planning ranges6–18 hours and24–80 hours are not bounds;
+actual wide arithmetic/setup/cache behavior remain unmeasured. CPU-only forecast
+remains4–12 days at s18. No consumer-GPU/SSD/network ETA implied.

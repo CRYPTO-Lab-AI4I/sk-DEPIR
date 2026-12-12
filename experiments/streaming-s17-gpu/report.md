@@ -1,6 +1,6 @@
 # Full s17 low-memory GPU streaming readiness
 
-STREAM-052. **Prepared; no job submitted. Expanded storage/deadline admission pending.**
+STREAM-052/061. **GPU-block native preset prepared; no job submitted. Expanded storage/deadline admission pending.**
 [Native runner](run.py), [explicit packed-field preset](run-byte.py),
 [Slurm wrapper](run.sbatch), [capacity preflight](preflight.py),
 [saved plans](preflight.json), [offline regressions](test_controller.py),
@@ -14,13 +14,16 @@ This is the existing shared CPU/optional-CUDA file encoder, not a new s-specific
 
 ## Why this follows s16
 
-[Full s16 pair94755 passed independent audit94768](../streaming-s16-batches/report.md#verified-result-94755-audit-94768).
-Small batches encoded in78 min 31 s; larger batches in90 min 32 s. Retain the
-validated default min(tile,2^20) Taylor words. More calls alone were not the main
-latency solution. Advance the next complete field/domain boundary using that
-baseline, while keeping optional disk packing a deliberate choice. CPU streaming
-through s15 and GPU streaming through s16 remain the measured support boundary;
-resident s17 results are a different architecture.
+[Latest full s16 pair94839 passed independent audit94855](../streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
+GPU blocks encoded in51 min58 s versus same-source CPU blocks1 h6 min31 s,
+21.9% lower time,with equal buffers/work/file traffic. Recommend the explicit
+native GPU-block preset for the first full wide-domain run. Keep CPU block
+fallback and optional compact fields;GPU transfer cost is part of complete time.
+
+Historical94755 small batches took78 min31 s and larger batches90 min32 s;
+retain validated default min(tile,2^20),do not repeat batch-only tuning. Latest
+pair also includes bulk native I/O in both arms. CPU streaming through s15 and
+GPU streaming through s16 remain measured;resident s17 is a different architecture.
 
 ## Retained HPC sources and correctness reference
 
@@ -83,7 +86,7 @@ optional five-byte fields change private storage only.
 | Planned host buffers including managed reserve |1146.688 MiB |1146.688 MiB |
 | Planned device payload plus reserve |320 MiB |320 MiB |
 | Extra arithmetic / GPU transfer work |Reference schedule |Same transforms/transfers; CPU field encode/decode and smaller private-file bytes |
-| Complete encoding runtime |Model reference~11 hours; coarse9–26-hour range |Unmeasured; could improve or regress; no reliable full-size penalty estimate |
+| Complete encoding runtime |Explicit GPU-block model~7.4 hours,coarse6–18 hours;CPU-block model~9.4 hours |Unmeasured;could improve or regress;no reliable full-size penalty estimate |
 
 Private extension-file traffic is37.5% smaller with five-byte packing; source
 code, input and tight output sizes do not shrink. Small s17 transform measurements
@@ -162,3 +165,48 @@ The shared runner keeps profiles/native timestamped progress/resource guards and
 saves completed phase evidence. The [Slurm test-only check](scheduler-check.txt)
 accepted the48-hour resource request without creating a job, reservation or user
 admission. **No full s17 job has been submitted.**
+
+
+## GPU-block readiness after verified94839
+
+[Full s16 pair94839/audit94855 passed](../streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
+Use the new explicit [native GPU-block runner](run-gpu-blocks.py),invoked through
+`run.sbatch --gpu-blocks native-gpu-blocks-01 --revision <approved-commit>`.
+Default run.py/run-byte.py preserve CPU-block native/compact references;no
+ordinary client/backend default is changed. Shared configure(packed,gpu_blocks)
+only adds explicit schedule selection;no s-specific arithmetic implementation.
+Analyzer reads receipt`gpu_blocks` (missing meansfalse for compatibility) and
+field_packing to bind the actual recipe. Any real submission must include both
+fields. Packed GPU-block configuration is header-checked but not the recommended
+first run;full compact runtime remains unknown.
+
+Current retained independently audited94839 ordinary CLI plans all four storage/
+block presets. [Regenerated preflight](preflight.json):host1146.688 MiB including
+managed reserve,device320 MiB including reserve for all. Native128 GiB work and
+169.672 GiB new payload vs optional compact80/121.672 GiB. Producer/source/oracle/
+seed71/code identities and legacy cap/oversized-transpose rejections still pass.
+No large payload hash rerun,GPU context or future-revision build by preflight.
+
+For the **recommended native GPU-block** preset,keep proposed resources above:
+1H200,4 cores,16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap,
+2 GiB library host buffers with32-MiB metadata reserve,512 MiB owned device cap
+with64-MiB reserve(context extra),**256 GiB new retained cap**,4 GiB scratch,
+36-hour CLI/40-hour controller/48-hour scheduler. No tighter cutoffs follow from
+a better estimate. CPU-block native/compact alternatives retain proposed256/
+192-GiB caps. These exceed the approved full-s16 storage/deadline envelope,so
+**explicit resource admission is still required before submission** under AGENTS.
+
+GPU blocks add exactly one upload/download per fused-block call. Prefix2^33 and
+full2^34 domains use8-byte words;three prefixes and two full transforms add
+**448 GiB each direction,896 GiB total** compared with CPU blocks. File bytes,
+transforms,host/device principal buffers and workspace stay the same. Transfer
+latency already included in s16 measurement,but wide full-size throughput is
+unknown. Native reference model7.36 hours (coarse6–18 hours);CPU-block same-source
+model9.42 hours,packed full runtime unknown. These are models,not runtime bounds
+or consumer-GPU predictions. Source verification/input preparation/output/recovery
+and resource overhead are additional;retain generous scheduler limits.
+
+The broader same-model s18 reference becomes31.18 hours (coarse24–80 hours),not
+yet the24-hour optimization goal. Wide arithmetic and larger-domain behavior
+still require this s17 measurement before another full-size claim/admission.
+No job,reservation or notifier has been started for s17.

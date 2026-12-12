@@ -23,12 +23,14 @@ TEMPLATE=dict(PREVIOUS['CONFIG'],s=17,k=3876566203,n=17179869184,
     prefix_fuse_levels=7,transpose_edge=2048)
 CONFIG={}
 
-def configure(packed=False):
+def configure(packed=False,gpu_blocks=False):
     """Only explicit packed preset changes temporary storage; native is default."""
     CONFIG.clear();CONFIG.update(copy.deepcopy(TEMPLATE))
     CONFIG['schedules']=[dict(prefix='byte-' if packed else 'native-',disk_mode='reuse',
         record_packing='byte',field_packing='byte' if packed else 'native',bucket_bits=12,
         bucket_bytes=256<<10,tag_bytes=4<<20,fuse_levels=6,cuda_library='libliftrs-cuda.so')]
+    if gpu_blocks:
+        CONFIG['schedules'][0].update(prefix=('byte' if packed else 'native')+'-gpu-blocks-',gpu_blocks=True)
     CLI['workload'].__globals__['CONFIG']=CONFIG
     CLI['BASE']['main'].__globals__['HERE']=HERE
     CLI['BASE']['main'].__globals__['BUDGET']=dict(

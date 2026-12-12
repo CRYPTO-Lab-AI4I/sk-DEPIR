@@ -1,0 +1,64 @@
+{"phase": "audit", "event": "started", "utc": "2026-12-12T10:19:42.268975+00:00", "benchmark_job_id": "94839"}
+{"utc": "2026-12-12T10:19:47.669592+00:00", "phase": "saved-payload-checksums", "event": "started", "path": "", "completed_bytes": 0, "total_bytes": 58889008465, "elapsed_seconds": 2.9133050702512264e-05, "peak_RSS_bytes": 35811328}
+{"utc": "2026-12-12T10:20:17.677349+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-blocks/paired-01/data/cpu-blocks-cuda-session/encoded.bin", "completed_bytes": 16257363034, "total_bytes": 58889008465, "elapsed_seconds": 30.007832820061594, "peak_RSS_bytes": 47030272}
+{"utc": "2026-12-12T10:20:47.688746+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-preparation/s16-m2-t5/online.bin", "completed_bytes": 31348479037, "total_bytes": 58889008465, "elapsed_seconds": 60.019196995999664, "peak_RSS_bytes": 49491968}
+{"utc": "2026-12-12T10:21:17.705550+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-preparation/s16-m2-t5/online.bin", "completed_bytes": 44745086013, "total_bytes": 58889008465, "elapsed_seconds": 90.03600005700719, "peak_RSS_bytes": 49491968}
+{"utc": "2026-12-12T10:21:44.914271+00:00", "phase": "saved-payload-checksums", "event": "completed", "path": "", "completed_bytes": 58889008465, "total_bytes": 58889008465, "elapsed_seconds": 117.24471016798634, "peak_RSS_bytes": 49606656}
+{
+  "status": "passed",
+  "job_id": "94839",
+  "revision": "2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+  "source_files_verified": 1286,
+  "retained_payload_bytes": 27607159869,
+  "controller_seconds": 7441.788289185613,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "cpu-blocks-cuda",
+      "CLI_seconds": 4013.471599503,
+      "API_seconds": 4013.450888077,
+      "encoding_seconds": 3990.75480071,
+      "setup_seconds": 1.082811157,
+      "recovery_CLI_seconds": 61.131022738,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1517043712
+    },
+    {
+      "backend": "cuda",
+      "label": "gpu-blocks-cuda",
+      "CLI_seconds": 3139.661821411,
+      "API_seconds": 3139.647827449,
+      "encoding_seconds": 3117.730606597,
+      "setup_seconds": 0.684698942,
+      "recovery_CLI_seconds": 58.141778972,
+      "owned_host_bytes": 1710112,
+      "owned_device_bytes": 270081128,
+      "peak_RSS_bytes": 1502715904
+    }
+  ],
+  "scope": "Paired complete profiled s16 GPU streaming,CPU-fused versus explicitly GPU-fused Taylor blocks,current shared CLI/plugin,small2^20 snapshots/native fields/reuse/byte records. Sealed independently verified94747 input/oracle/profile reused,original public code borrowed;full output/commit/ordinary recovery and admitted memory/I/O/timings checked. Fixed-order warm HPC NFS,not statistical/laptop/SSD/consumer-GPU/full s17-18 result.",
+  "reference_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/results.json",
+    "results_sha256": "8ac88cc5a38b1c9234ef1235a4fe8e6dc9edd410b0f45c242116ca5130b05dee",
+    "job_id": "94747",
+    "revision": "ab3968b5638feef7efd121de271a8ba92edf6f05",
+    "profile_kind": "Historical seed71 input generation and code/oracle checks from94747; no current input/reference generation",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/message-packed.bin": {
+        "bytes": 1837344842,
+        "sha256": "22e988f80881428357579f5da591e85e4c8e47be314ee6e15517e71842099d9b"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-gpu/gpu-01/data/oracle-packed.bin": {
+        "bytes": 8589934592,
+        "sha256": "1c68bfe60f3914b06e31995afc67d5bb3d0a6776c4750af836f8c9794ee18bb9"
+      },
+      "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s16-gpu/runs/gpu-01/fixture.pprof": {
+        "bytes": 10257,
+        "sha256": "1c929e67358bd18c93820c1369a98eff78ec3e1ae46c4036e457c32f19e70724"
+      }
+    }
+  },
+  "oracle_source": null
+}
+{"status": "passed", "job_id": "94855", "benchmark_job_id": "94839", "revision": "a7d52c3da18887c49597e330a6d6f1ec6a9eeee0", "limits": {"CPU_cores": 4, "requested_host_GiB": 16, "address_space_GiB": 4, "GPUs": 0, "worker_seconds": 480, "kill_grace_seconds": 15, "scheduler_seconds": 600}, "started_utc": "2026-12-12T10:19:42.268975+00:00", "elapsed_seconds": 122.75405277102254, "audit_source_sha256": {"experiments/streaming-s16-gpu/verify.py": "03fe5444068c696abe537482a98803e0619ae6f019517066a620fdd49ac2c72d", "experiments/streaming-s16-blocks/verify.py": "63797de658874b02da30bf39d51349603c98eb68cd20be22edb4a3abd8c4f05a", "experiments/streaming-s16-blocks/verify.sbatch": "26e074fceb6df943804d152dfcfa04d441bfe7028d5e298a808683a75f2eb6d7", "experiments/streaming-s16-blocks/analyze.py": "dda3e2cec1aa47533bb8cd0b33e52c1f38481864e4de93bbfdb5a35311ddf4c4", "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d", "experiments/streaming-s16-blocks/run.py": "8f0213ae61857a8cb7aeb5378172a2eb566197a9b9aebc9aa9a6331baa86866a"}, "analysis_sha256": "417c59368f957553a77f189d02329dcbf8c2fa2221d65041137bc4a4656b0cd3", "peak_RSS_bytes": 49606656}

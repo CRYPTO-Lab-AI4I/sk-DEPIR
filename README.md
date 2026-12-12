@@ -188,8 +188,8 @@ streaming runtime and physical peak allocation remain unmeasured.
 The older standard-layout s14 resource request remains deferred.
 The [optimization plan and first native I/O candidate](docs/streaming-optimization.md)
 prioritize serialization, Taylor traffic, file passes and remaining CPU work.
-No further batch-only sweep is planned. Current s18 GPU model is about 47 hours
-(coarse 36–120 hours), CPU 4–12 days; full s18 streaming remains unrun.
+No further batch-only sweep is planned. Current s18 GPU-block model is about31 hours
+(coarse24–80 hours), CPU 4–12 days; full s18 streaming remains unrun.
 The first native-I/O comparison94774 stopped at a quick-test selection error
 after its baseline passed. [Correction and preserved partial evidence](experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
 [Retry94775 passed](experiments/streaming-native-io/report.md#verified-result94775):
@@ -206,11 +206,13 @@ complete bounded hybrid transforms improved43.4% at s16,15.8% at s18/native,
 and memcheck passed. [Explicit client option GPUBlocks](docs/streaming-client.md#explicit-gpu-fused-taylor-blocks)
 is implemented;[complete s10 CLI/recovery94838 passed](experiments/streaming-client-blocks/report.md#verified-result94838)
 against independent output and non-CUDA recovery (encoding0.778→0.710 seconds).
-[Full s16 pair94839 worker passed](experiments/streaming-s16-blocks/report.md#worker-result94839-independent-audit-pending):
+[Full s16 pair94839 passed independent audit94855](experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
 CPU-block encoding1 h6 min31 s versus GPU-block51 min58 s (21.9% lower time),
-with equal257.569 MiB owned GPU/20 GiB work and matching output hashes.
-Independent full-file CPU audit is pending. CPU blocks remain default until
-that gate;full s17–18 streaming benefit remains unmeasured.
+with equal257.569 MiB owned GPU/20 GiB work and verified full output/recovery.
+The [prepared s17 native GPU-block preset](experiments/streaming-s17-gpu/report.md#gpu-block-readiness-after-verified94839)
+awaits expanded storage/deadline approval. Same-model references are~7.4 hours
+at s17 and~31 hours at s18 (coarse6–18 /24–80 hours,not bounds). CPU blocks remain
+available/default;actual s17–18 streaming runtime remains unmeasured.
 
 ## Implementation and validation history
 

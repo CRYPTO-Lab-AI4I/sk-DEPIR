@@ -6334,3 +6334,28 @@ CPU-only independent full-pair audit **94855 submitted**,source`a7d52c3d`,
 [receipt/results](../experiments/streaming-s16-blocks/report.md#independent-audit94855-submitted).
 Zero GPUs/4cores/16GiB-host/4GiB-AS/8min-worker/10min-scheduler unchanged.
 No new numerical run/large cache. Host notifier registered outside Git,no monitoring.
+
+
+### Full s16 independently verified;s17 GPU-block admission ready (STREAM-061)
+
+[Audit94855 passed](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
+54.845GiB readback122.754s/47.309MiB RSS/zeroGPU,1286 producing sources and full
+input/oracle/output/commit/recovery verified. Handler checked audit source hashes,
+analysis SHA and small evidence seals. Main s16 table now latest3117.731s
+GPU-block encoding (51m58s),21.9% lower versus same-source CPU blocks3990.755s.
+Historical94755 retained explicitly,not latest performance.
+
+Same-model reference T=3117.731*4^(s−16)*(s/16)*2 for wide slots gives s17~7.36h
+(coarse6–18),s18~31.18h(coarse24–80);not bounds/statistical/consumer-GPU/SSD ETA.
+CPU forecast unchanged. [Current optimization plan](streaming-optimization.md)
+uses current phase shares and still targets24h/stretch12h for s18.
+
+[Explicit native s17 GPU-block preset](../experiments/streaming-s17-gpu/report.md#gpu-block-readiness-after-verified94839)
+prepared,not submitted. Shared configure only selects existing backend callback;
+CPU-block/native/compact choices preserved. Current audited ordinary CLI plans
+all four variants,1146.688MiB host+managed/320MiB device,native128GiB work and
+169.672GiB new payload,compact80/121.672GiB with unknown runtime trade-off.
+Recommend native GPU blocks under proposed1H200/4core/16GiB-host/12GiB-RSS/
+512MiB-device/256GiB-retained/4GiB-scratch/36h-CLI/40h-controller/48h-scheduler.
+Extra448GiB upload+448GiB download across wide transforms included in design,
+actual cost unmeasured. Expanded storage/deadlines still need admission.
