@@ -12,6 +12,15 @@ import (
 // Compare existing read modes in one current binary; storage staging is the only
 // extra buffer. Snapshot arithmetic, batching and GPU transfers stay identical.
 func TestStreamingTaylorSourceProfile(t *testing.T) {
+	measureTaylorSourceProfile(t, false)
+}
+
+// The wide four-way comparison uses the GPU-block path selected by full s17.
+func TestStreamingCompactReadProfile(t *testing.T) {
+	measureTaylorSourceProfile(t, true)
+}
+
+func measureTaylorSourceProfile(t *testing.T, gpuBlocks bool) {
 	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
 	if out == "" || cache == "" {
 		t.Skip("explicit bounded Taylor source-read comparison")
@@ -29,12 +38,15 @@ func TestStreamingTaylorSourceProfile(t *testing.T) {
 		}{
 			{16, 8, false, "s16-native"}, {18, 5, false, "s18-native"}, {18, 5, true, "s18-byte"},
 		} {
+			if gpuBlocks && c.s == 16 {
+				continue
+			}
 			directory := filepath.Join(modeCache, c.label)
 			if err := os.Mkdir(directory, 0700); err != nil {
 				t.Fatal(err)
 			}
 			cfg := fileFFTIntegrationConfig{InPlace: true, FieldPacking: c.packed, ProfileCallbacks: true,
-				HostLimit: 64 << 20, ReadMode: mode, TileWords: 1 << 20, Edge: 512, Fused: c.fused}
+				GPUBlocks: gpuBlocks, HostLimit: 64 << 20, ReadMode: mode, TileWords: 1 << 20, Edge: 512, Fused: c.fused}
 			var row map[string]any
 			if c.s == 16 {
 				row = measureFileFFTIntegration[uint32](t, c.s, 22, directory, cfg)

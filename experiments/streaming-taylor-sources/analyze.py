@@ -30,7 +30,8 @@ def analyze():
         path=Path(name);assert path.stat().st_size==item['bytes']
         assert digest(path)==item['sha256']
     summaries=[]
-    for a,b in zip(rows[:3],rows[3:]):
+    half=len(rows)//2
+    for a,b in zip(rows[:half],rows[half:]):
         for backend in ('cpu','cuda-hybrid'):
             old=sum(x['total_seconds'] for x in a['samples'] if x['backend']==backend)/2
             new=sum(x['total_seconds'] for x in b['samples'] if x['backend']==backend)/2

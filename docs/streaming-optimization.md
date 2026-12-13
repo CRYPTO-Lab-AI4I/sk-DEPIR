@@ -253,3 +253,18 @@ s17 admission ceilings cover this smaller follow-up. Preserve profiles and artif
 After that gate, prioritize Taylor source reads/vector preparation; do not repeat
 full encoding merely to validate unchanged arithmetic. Any new overlap design
 must state buffer lifetime, RAM/VRAM, file traffic and complete latency costs.
+
+
+## Four-way compact/read comparison (STREAM-064)
+
+User approved [the concrete bounded comparison](../experiments/streaming-compact-reads/report.md).
+Measure native/five-byte private fields × packed/coalesced reads with explicit
+GPU blocks matching94900, plus CPU controls: s18 arithmetic,dimension22,1M-word
+tiles/batches,fused5. Complete forward/inverse timing, hashes, phase profiles,
+I/O, transfers and buffers are gates. Existing one-H200/4core/16GiB-host/
+512MiB-owned-GPU/2GiB-retained/4GiB-scratch/20min-controller/30min-scheduler
+admission unchanged. Host principal buffers32/40/40/48MiB across the four modes;
+no additional GPU payload,compact conversion/coalesced scatter overhead measured.
+Do not conflate projected disk savings with RAM savings or promote defaults
+from fewer bytes alone. Full compact s17 timing remains a later gate;no full
+s18 launch or source-recomputation trade-off is authorized here.

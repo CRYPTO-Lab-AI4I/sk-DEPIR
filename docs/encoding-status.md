@@ -57,6 +57,10 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |17 |Full CPU-only streaming not run |Worker passed94900: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Worker evidence and audit status](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit);reference SHA and ordinary recovery passed;independent post-run audit94938 submitted. Native fields;compact full run remains unrun. |
 |18 |Not run; projected encoding 4–12 days |Not run;GPU-block model encoding~26 hours from measured s17,coarse24–80 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
 
+[Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)
+is prepared under the existing bounded budget: s18 arithmetic on2^22 values,
+GPU blocks plus CPU controls; no new full encoding result or capacity change.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
