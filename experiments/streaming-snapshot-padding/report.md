@@ -1,6 +1,6 @@
 # Taylor snapshot padding initialization
 
-STREAM-069, December13,2026. **Experimental,not promoted.**
+STREAM-069/070, December13,2026. **94950 passed and verified;experimental,not promoted.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [regressions](test_controller.py),
 [analyzer](analyze.py), [shared fixture](../../encoding/liftrs-shared/streaming_native_layout_profile_test.go),
 [padding helper](../../encoding/liftrs-shared/streaming_taylor.go),
@@ -106,3 +106,41 @@ Results `runs/padding-01/`,log `slurm-94950.log`,retained cache as above.
 Focused ordinary Go tests,offline regressions,budget/syntax/source/path/fresh
 namespace/free-space and exact scheduler test-only passed. Numerical/native
 checks delegated to admitted allocation;no monitoring or result claim.
+
+
+## Verified result94950
+
+[Receipt](submission.json), [results](runs/padding-01/results.json),
+[analysis](runs/padding-01/analysis.json), [samples](runs/padding-01/cases.json),
+[profile](runs/padding-01/cpu.pprof), [profile summary](runs/padding-01/profile.log),
+[quick checks](runs/padding-01/quick-checks.log), [Slurm log](slurm-94950.log).
+Sourcefec9f5c8,1310 source hashes,plugin seal,32 payload hashes528 MiB,16 directional
+scalar-oracle/inverse checks,poisoned32/64-bit padding/boundaries and distributed
+fallback,exact unchanged host/file/GPU/callback accounting passed. Seven commands
+exited zero,no guards. Independent payload/source analysis under3 seconds.
+Controller127.393 seconds,numerical sampled process RSS527.730 MiB;not a per-mode
+physical-memory comparison. Principal buffers20/48 MiB and GPU allocations remain
+unchanged;different suite RSS versus94948 is not a padding allocation claim.
+
+Complete-transform means of one forward plus one inverse,profiled warm HPC NFS,
+4 CPU workers/one H200,dimension22,coalesced reads,GPU blocks,scalar vector layout:
+
+| Field/workfiles | Backend | Full clear | Padding only | Change |
+|---|---|---:|---:|---:|
+| s16/native |CPU-only |2.858829 seconds |2.941593 seconds |2.90% higher |
+| s16/native |GPU-assisted |0.524736 seconds |0.451235 seconds |14.01% lower |
+| s18/five-byte |CPU-only |3.823514 seconds |3.759914 seconds |1.66% lower |
+| s18/five-byte |GPU-assisted |1.163816 seconds |1.145119 seconds |1.61% lower |
+
+Wide Taylor phase mean CPU1.356063→1.261611 seconds,hybrid0.778023→0.716070.
+The smaller complete gains and variation in unchanged phases prohibit combining
+this factor with native layout or forecasting full-size benefit. s16 hybrid
+forward0.6605→0.5155,inverse0.3889→0.3870;CPU both directions slower. Read/write
+calls/bytes,GPU traffic and callback work identical. Fixed-order samples do not
+establish statistical significance or a uniform backend gain.
+
+**Decision:** retain private/default-false. Wide complete gain is modest and s16
+CPU regresses;do not spend another full encoding allocation or change defaults.
+Continue bounded vector read-ahead with the explicit two-buffer/separate-staging
+ledger above,CPU/GPU complete tests and focused concurrency/error checks. No full
+s18 ETA change,no other jobs inspected,full94945/94946 sources remain pinned.

@@ -233,8 +233,8 @@ passed94948: compact wide-GPU bounded transforms8.8% faster,CPU0.6% faster
 selection stays unchanged pending stronger evidence.
 
 [Selective snapshot padding prototype](experiments/streaming-snapshot-padding/report.md)
-preserves inactive zeros and distributed full clearing while comparing reduced
-host-memory writes on both CPU-only and GPU-assisted transforms;not enabled by default.
+passed94950: compact wide bounded transforms1.7% faster on CPU/1.6% on GPU,
+with mixed s16 results and unchanged buffers/I/O;it remains private/default-false.
 
 ## Implementation and validation history
 

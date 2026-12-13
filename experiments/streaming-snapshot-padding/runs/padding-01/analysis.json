@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "job_id": "94950",
+  "revision": "fec9f5c8cb654a213fdf411adfbbc20606cb4500",
+  "source_files": 1310,
+  "payloads": 32,
+  "controller_seconds": 127.3934642819222,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "full_clear_seconds": 2.858829346,
+      "padding_only_seconds": 2.941593201,
+      "reduction_percent": -2.8950260747743206,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "full_clear_seconds": 0.5247355625,
+      "padding_only_seconds": 0.4512347905,
+      "reduction_percent": 14.007202342036805,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "full_clear_seconds": 3.823513776,
+      "padding_only_seconds": 3.759913874,
+      "reduction_percent": 1.6633888544932973,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "full_clear_seconds": 1.1638159695,
+      "padding_only_seconds": 1.145118622,
+      "reduction_percent": 1.6065553309113634,
+      "extra_host_staging_MiB": 0.0
+    }
+  ],
+  "limitations": "Fixed-order full versus padding-only initialization,profiled warm HPC NFS,one forward/inverse per CPU/hybrid shape. No full-size/statistical/consumer-hardware speedup or default promotion."
+}

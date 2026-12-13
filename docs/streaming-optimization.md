@@ -348,3 +348,16 @@ vector layout fixed. Candidate is private and not enabled in full94945/94946.
 Following overlap design requires two host word tiles plus separate reader staging,
 projected+128MiB host for64MiB tiles,zero new GPU bytes;actual budget/RSS and error/
 phase ownership must be validated before implementation. Preserve synchronous path.
+
+
+### Padding94950 verified (STREAM-070)
+
+[Exact matrix and evidence](../experiments/streaming-snapshot-padding/report.md#verified-result94950).
+Wide compact complete means CPU3.823514→3.759914 seconds (1.66% lower),GPU1.163816→
+1.145119 (1.61% lower);s16 CPU2.90% slower/GPU14.01% faster. All source/payload/
+oracle/padding/host/file/GPU checks passed;1310 build inputs,32 payloads528 MiB,
+controller127.393 seconds,numerical RSS527.730 MiB. Keep private/default-false:
+modest wide gain/mixed CPU results do not justify promotion or a full run. Next
+bounded vector read-ahead uses the previously documented explicit extra host
+buffers,joined ownership and focused race/error tests,with both CPU/GPU timings.
+No multiplying independent gains or updating full-s18 model from these samples.

@@ -78,8 +78,11 @@ passed94948: compact s18-width hybrid complete mean1.062902→0.969461 seconds
 ETA/capacity change;[exact results and limits](../experiments/streaming-native-layout/report.md#verified-result94948).
 
 [Selective snapshot padding](../experiments/streaming-snapshot-padding/report.md)
-is submitted as94950,the next bounded CPU/GPU comparison;no resource,default or full-size estimate
-change is claimed. Native layout remains experimental.
+passed94950: compact wide complete meanCPU3.823514→3.759914 seconds (1.66% lower),
+GPU1.163816→1.145119 seconds (1.61% lower);s16 CPU2.90% slower/GPU14.01% faster.
+Same buffers/I/O/GPU traffic;private/default-false,mixed screening results.
+[Evidence and limits](../experiments/streaming-snapshot-padding/report.md#verified-result94950).
+No resource,default or full-size estimate change. Native layout remains experimental.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
