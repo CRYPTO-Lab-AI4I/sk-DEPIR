@@ -9,9 +9,18 @@ import (
 	"testing"
 )
 
-// Only row-layout conversion changes; complete transforms retain the candidate
-// read strategy and GPU-block schedule, with independent CPU-only controls.
+// Private preparation experiments retain one shared transform fixture and
+// candidate read/GPU-block schedule, with independent CPU-only controls.
 func TestStreamingNativeLayoutProfile(t *testing.T) {
+	measureFilePreparationProfile(t, "native_layout")
+}
+
+func TestStreamingSnapshotClearProfile(t *testing.T) {
+	measureFilePreparationProfile(t, "selective_clear")
+}
+
+// Both experiments share exact shapes/oracles; only one private switch varies.
+func measureFilePreparationProfile(t *testing.T, option string) {
 	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
 	if out == "" || cache == "" {
 		t.Skip("explicit bounded native layout comparison")
@@ -33,7 +42,7 @@ func TestStreamingNativeLayoutProfile(t *testing.T) {
 			if err := os.Mkdir(dir, 0700); err != nil {
 				t.Fatal(err)
 			}
-			cfg := fileFFTIntegrationConfig{NativeLayout: native, GPUBlocks: true, ProfileCallbacks: true,
+			cfg := fileFFTIntegrationConfig{NativeLayout: native && option == "native_layout", SelectiveClear: native && option == "selective_clear", GPUBlocks: true, ProfileCallbacks: true,
 				FieldPacking: c.compact, InPlace: true, ReadMode: "coalesced", HostLimit: 64 << 20,
 				TileWords: 1 << 20, Edge: 512, Fused: c.fused}
 			var row map[string]any
@@ -42,7 +51,7 @@ func TestStreamingNativeLayoutProfile(t *testing.T) {
 			} else {
 				row = measureFileFFTIntegration[uint64](t, c.s, 22, dir, cfg)
 			}
-			row["label"], row["native_layout"] = c.label, native
+			row["label"], row[option] = c.label, native
 			rows = append(rows, row)
 			raw, err := json.MarshalIndent(rows, "", "  ")
 			if err != nil {

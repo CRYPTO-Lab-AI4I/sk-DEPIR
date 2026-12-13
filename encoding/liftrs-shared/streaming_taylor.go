@@ -8,7 +8,7 @@ import (
 // readCoalescedTaylorSnapshot is a single-client storage optimization. It reads
 // only the union of active source intervals, then copies those words into the
 // original packed slots. Arithmetic, padded zeros and GPU transfers are unchanged.
-// As with readTaylorSnapshot, the scheduler clears snapshot before calling us.
+// As with readTaylorSnapshot, the caller initializes inactive padding first.
 func readCoalescedTaylorSnapshot[Word transposeWord](p rankTaylorPlan, t taylorTicket, ownFirst, half uint64, snapshot, staging []Word, read func(uint64, []Word) error) error {
 	checkedHalf, _, _, _, err := p.validate()
 	if err != nil {
@@ -77,4 +77,26 @@ func readCoalescedTaylorSnapshot[Word transposeWord](p rankTaylorPlan, t taylorT
 		}
 	}
 	return nil
+}
+
+// clearTaylorFilePadding operates only on scheduler-validated single-client
+// tickets. Target and active source intervals are overwritten by Snapshot; their
+// previous contents are irrelevant after a successful read. Distributed owners
+// retain full clearing so remote windows/ownership gaps are never assumed local.
+func clearTaylorFilePadding[Word transposeWord](p rankTaylorPlan, t taylorTicket, half uint64, snapshot []Word) {
+	if p.Ranks != 1 || p.Rank != 0 {
+		clear(snapshot)
+		return
+	}
+	for slot := range p.Degrees {
+		begin := uint64(slot+1) * t.Count
+		end := begin + t.Count
+		_, count, offset := taylorSource(p, t, slot, 0, half)
+		if count == 0 {
+			clear(snapshot[begin:end])
+		} else {
+			clear(snapshot[begin:offset])
+			clear(snapshot[offset+count : end])
+		}
+	}
 }

@@ -187,6 +187,13 @@ func rankTaylorPass[Word transposeWord](p rankTaylorPlan, data, workspace []Word
 	return rankTaylorStoredPass(p, workspace, hostTaylorStorage[Word]{data, apply}, link, notice)
 }
 
+// A storage adapter may initialize padding selectively only when its Snapshot
+// method guarantees every live target/source word is overwritten before Apply.
+// Adapters without this capability retain full clearing, including MPI/resident.
+type taylorSnapshotPreparer[Word transposeWord] interface {
+	PrepareSnapshot(rankTaylorPlan, taylorTicket, uint64, []Word)
+}
+
 // rankTaylorStoredPass gathers bounded snapshots and updates owned targets in
 // parallel waves. All ranks derive the same ticket/round order, including empty
 // owners. Sources never overlap a target in the pass; barriers prevent unfinished
@@ -248,7 +255,11 @@ func rankTaylorStoredPass[Word transposeWord](p rankTaylorPlan, workspace []Word
 		snapshot := packed[:0]
 		if active[p.Rank] {
 			snapshot = packed[:uint64(len(p.Degrees)+1)*own.Count]
-			clear(snapshot)
+			if prepare, ok := storage.(taylorSnapshotPreparer[Word]); ok {
+				prepare.PrepareSnapshot(p, own, half, snapshot)
+			} else {
+				clear(snapshot)
+			}
 			if err := storage.Snapshot(p, own, ownFirst, half, snapshot); err != nil {
 				return err
 			}

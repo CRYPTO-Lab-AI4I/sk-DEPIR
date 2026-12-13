@@ -89,11 +89,12 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 }
 
 type fileFFTBackend[Word transposeWord] struct {
-	Layout  func([]Word, []Word, uint64, uint64) error // Nil keeps scalar vector packing; no extra buffer.
-	Degrees func(int) ([]uint64, error)
-	Vectors rankVectorApply[Word]
-	Window  rankTaylorApply[Word]
-	Blocks  func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
+	SelectiveClear bool                                       // Experimental file-only padding initialization; false keeps full clear.
+	Layout         func([]Word, []Word, uint64, uint64) error // Nil keeps scalar vector packing; no extra buffer.
+	Degrees        func(int) ([]uint64, error)
+	Vectors        rankVectorApply[Word]
+	Window         rankTaylorApply[Word]
+	Blocks         func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
 }
 
 // StreamingIOStats counts logical file calls/bytes and phase durations. Packed
@@ -179,9 +180,20 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 }
 
 type fileTaylorStorage[Word transposeWord] struct {
-	store   *fileWordStore[Word]
-	apply   rankTaylorApply[Word]
-	staging []Word
+	selectiveClear bool
+	store          *fileWordStore[Word]
+	apply          rankTaylorApply[Word]
+	staging        []Word
+}
+
+// File Snapshot overwrites every active input after preparation; errors abort
+// before Apply. Only inactive source padding needs zeroing in the candidate.
+func (s fileTaylorStorage[Word]) PrepareSnapshot(p rankTaylorPlan, t taylorTicket, half uint64, snapshot []Word) {
+	if s.selectiveClear {
+		clearTaylorFilePadding(p, t, half, snapshot)
+	} else {
+		clear(snapshot)
+	}
 }
 
 func (s fileTaylorStorage[Word]) Snapshot(p rankTaylorPlan, t taylorTicket, first, half uint64, snapshot []Word) error {
@@ -349,7 +361,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 				}
 				return nil
 			}
-			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{store: &store, apply: backend.Window, staging: staging}, fileTaylorLink[Word]{}, progress)
+			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{store: &store, apply: backend.Window, staging: staging, selectiveClear: backend.SelectiveClear}, fileTaylorLink[Word]{}, progress)
 		}, notice)
 	}
 	vectors := func(file fileRegion, columns bool) error {

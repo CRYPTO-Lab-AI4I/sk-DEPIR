@@ -333,3 +333,18 @@ source/payload/host/file/GPU checks passed. No promotion/full-size ETA change.
 Keep native layout as an explicit experimental route and move to snapshot-clearing
 audit with poisoned padding and both CPU/GPU complete tests. Full94945/94946 remain
 untouched. No inferred CPU speedup or global-layout switch.
+
+
+## Snapshot padding prototype and overlap ledger (STREAM-069)
+
+[Concrete selective-padding invariant/tests/resources](../experiments/streaming-snapshot-padding/report.md).
+File-only candidate initializes inactive padding,then overwrites all active words
+before arithmetic. Distributed/resident/reference adapters retain full clearing;
+false/default retains full clear. Poisoned32/64-bit boundary/tail/quotient/remainder
+snapshots match reference under packed/coalesced reads. No extra memory,file/GPU
+traffic or recomputation;per-slot range work may offset saved clear writes.
+Compare complete CPU-only/GPU-block hybrid times before promotion,holding scalar
+vector layout fixed. Candidate is private and not enabled in full94945/94946.
+Following overlap design requires two host word tiles plus separate reader staging,
+projected+128MiB host for64MiB tiles,zero new GPU bytes;actual budget/RSS and error/
+phase ownership must be validated before implementation. Preserve synchronous path.

@@ -18,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	SelectiveClear   bool
 	NativeLayout     bool
 	FieldPacking     bool
 	GPUBlocks        bool
@@ -148,6 +149,9 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 				}
 				return fmt.Errorf("unsupported native layout word")
 			}
+		}
+		if len(tuning) > 0 {
+			backend.SelectiveClear = tuning[0].SelectiveClear
 		}
 		var callbackProfile *fileCallbackProfile
 		if len(tuning) > 0 && tuning[0].ProfileCallbacks {

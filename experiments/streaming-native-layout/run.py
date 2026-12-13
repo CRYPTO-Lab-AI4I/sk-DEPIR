@@ -14,11 +14,11 @@ ORDINARY='^Test(Streaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?)|
 NUMERICAL='TestStreamingNativeLayoutProfile'
 
 
-def verify(rows):
+def verify(rows, flag="native_layout"):
     assert len(rows)==4
     for native,group in [(False,rows[:2]),(True,rows[2:])]:
         PROFILE['verify'](group,expected=EXPECTED,read_mode='coalesced',gpu_blocks=True)
-        assert all(r['native_layout']==native for r in group)
+        assert all(r[flag]==native for r in group)
     for a,b in zip(rows[:2],rows[2:]):
         for k in ('label','s','dimension','elements','width','stored_width','field_storage_bits','tile_words','fused_levels','transpose_edge','input_sha256','forward_sha256','storage_host_payload_bytes','taylor_scratch_bytes'):
             assert a[k]==b[k],k

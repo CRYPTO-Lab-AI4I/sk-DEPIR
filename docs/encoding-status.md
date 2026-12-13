@@ -77,6 +77,10 @@ passed94948: compact s18-width hybrid complete mean1.062902→0.969461 seconds
 0.47% higher. Same buffers/file/GPU work;experimental,not promoted. No full-size
 ETA/capacity change;[exact results and limits](../experiments/streaming-native-layout/report.md#verified-result94948).
 
+[Selective snapshot padding](../experiments/streaming-snapshot-padding/report.md)
+is the next bounded CPU/GPU comparison;no resource,default or full-size estimate
+change is claimed. Native layout remains experimental.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

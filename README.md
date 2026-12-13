@@ -232,6 +232,10 @@ passed94948: compact wide-GPU bounded transforms8.8% faster,CPU0.6% faster
 (inconclusive),s16 GPU essentially unchanged. It reuses existing tiles;production
 selection stays unchanged pending stronger evidence.
 
+[Selective snapshot padding prototype](experiments/streaming-snapshot-padding/report.md)
+preserves inactive zeros and distributed full clearing while comparing reduced
+host-memory writes on both CPU-only and GPU-assisted transforms;not enabled by default.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)
