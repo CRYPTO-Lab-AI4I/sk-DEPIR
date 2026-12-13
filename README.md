@@ -49,7 +49,7 @@ start with a bottleneck/pass-cost audit, then resource planning and measured
 bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
 projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
 Complete-client streaming CPU/GPU results are available through s15; GPU streaming
-is verified through s16. Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
+is independently verified through s16; full s17 passed worker checks94900, with independent readback pending. Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
@@ -178,17 +178,17 @@ validated smaller batch remains default; [`TaylorWords` tuning](docs/streaming-c
 is explicit and backend independent. [Full s16 pair94755 passed independent audit94768](experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768):
 78 min 31 s for small batches versus90 min 32 s for large (15.3% slower), with
 matching output and equal planned allocations/data bytes. Small batches stay default.
-[Full s17 GPU streaming readiness](experiments/streaming-s17-gpu/report.md) now passes
-header/source/capacity checks for native and optional packed fields; expanded
-storage/deadline approval is pending. No s17 streaming run has been submitted. CPU s14/old standard resource requests
-remain unapproved; defaults stay.
-Working storage is measured at 20 GiB for s16; optional combined byte layouts
-project 80/384 GiB for s17/18. Dense 18/78/336 GiB remains a design. Full s17–18
-streaming runtime and physical peak allocation remain unmeasured.
+[Full s17 GPU streaming94900 passed worker checks](experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit):
+encoding6 h3 min35 s, CLI6 h7 min18 s, sampled process RSS1.352 GiB,
+owned GPU259.138 MiB,128 GiB peak work including growing output,34 GiB tight output.
+Reference checksum and ordinary recovery passed; independent post-run audit pending.
+HPC one H200/four CPU cores/16 GiB requested RAM. Full CPU-only s17 and s18 streaming
+remain unrun; consumer-GPU performance is unmeasured. Optional combined byte layouts
+project80/384 GiB work for s17/18. Dense18/78/336 GiB remains a design.
 The older standard-layout s14 resource request remains deferred.
 The [optimization plan and first native I/O candidate](docs/streaming-optimization.md)
 prioritize serialization, Taylor traffic, file passes and remaining CPU work.
-No further batch-only sweep is planned. Current s18 GPU-block model is about31 hours
+No further batch-only sweep is planned. Current s18 GPU-block model is about26 hours from measured wide-field s17
 (coarse24–80 hours), CPU 4–12 days; full s18 streaming remains unrun.
 The first native-I/O comparison94774 stopped at a quick-test selection error
 after its baseline passed. [Correction and preserved partial evidence](experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
@@ -209,10 +209,10 @@ against independent output and non-CUDA recovery (encoding0.778→0.710 seconds)
 [Full s16 pair94839 passed independent audit94855](experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
 CPU-block encoding1 h6 min31 s versus GPU-block51 min58 s (21.9% lower time),
 with equal257.569 MiB owned GPU/20 GiB work and verified full output/recovery.
-The [approved s17 native GPU-block run94900 is submitted](experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900),
-using1 H200/4 cores/16 GiB requested RAM and a256-GiB retained-data cap;results pending. Same-model references are~7.4 hours
-at s17 and~31 hours at s18 (coarse6–18 /24–80 hours,not bounds). CPU blocks remain
-available/default;actual s17–18 streaming runtime remains unmeasured.
+The [full s17 native GPU-block result94900](experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit)
+uses native temporary fields, explicit GPU blocks, reuse and byte records.
+The updated s18 model is~26 hours (coarse24–80 hours,not bounds),without a second
+wide-slot penalty. CPU blocks remain available/default;full s18 is unrun.
 The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
 shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not

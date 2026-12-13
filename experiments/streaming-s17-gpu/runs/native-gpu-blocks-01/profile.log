@@ -1,0 +1,34 @@
+File: pir-encode
+Build ID: 51b41227754b4f930fa9f555581b7c781ad9806b
+Type: cpu
+Time: 2026-12-12 17:04:46 CET
+Duration: 6.12hrs, Total samples = 19507.51s (88.52%)
+Showing nodes accounting for 19395.32s, 99.42% of 19507.51s total
+Dropped 357 nodes (cum <= 97.54s)
+Showing top 25 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+  5590.95s 28.66% 28.66%   5590.95s 28.66%  internal/runtime/syscall/linux.Syscall6
+  5309.12s 27.22% 55.88%   5310.09s 27.22%  runtime.cgocall
+  2352.35s 12.06% 67.93%   3032.49s 15.55%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRows[go.shape.uint64]
+  1541.83s  7.90% 75.84%   1541.83s  7.90%  runtime.memmove
+  1396.01s  7.16% 83.00%   2115.40s 10.84%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5
+  1332.70s  6.83% 89.83%   1332.70s  6.83%  runtime.memclrNoHeapPointers
+   316.08s  1.62% 91.45%   1621.42s  8.31%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint64]
+   310.50s  1.59% 93.04%    539.99s  2.77%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint64].func4
+   279.25s  1.43% 94.47%    279.25s  1.43%  crypto/internal/fips140/sha256.blockSHANI
+   258.64s  1.33% 95.80%    258.64s  1.33%  [libc.so.6]
+   252.28s  1.29% 97.09%    253.52s  1.30%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.decode
+   115.91s  0.59% 97.68%    115.94s  0.59%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.encode
+   109.34s  0.56% 98.24%    109.34s  0.56%  [pir-encode]
+    98.86s  0.51% 98.75%    133.71s  0.69%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*packedFileSink).value
+    63.14s  0.32% 99.07%    691.33s  3.54%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint64].func5
+    53.24s  0.27% 99.35%    188.62s  0.97%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.readScalingCodeValues
+     4.24s 0.022% 99.37%  11633.42s 59.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.filePrefixProduct[go.shape.uint64]
+     1.94s 0.0099% 99.38%   5592.85s 28.67%  syscall.RawSyscall6
+     1.73s 0.0089% 99.39%   4310.85s 22.10%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*fileWordStore[go.shape.uint64]).readAt
+     1.70s 0.0087% 99.40%  10674.43s 54.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankTaylorStoredPass[go.shape.uint64]
+     1.49s 0.0076% 99.40%   3246.69s 16.64%  internal/poll.(*FD).Pread
+     1.47s 0.0075% 99.41%   2298.03s 11.78%  internal/poll.(*FD).Pwrite
+     1.04s 0.0053% 99.42%   3247.74s 16.65%  os.(*File).ReadAt
+     0.82s 0.0042% 99.42%   2298.87s 11.78%  os.(*File).WriteAt
+     0.69s 0.0035% 99.42%    123.22s  0.63%  runtime.mallocgc

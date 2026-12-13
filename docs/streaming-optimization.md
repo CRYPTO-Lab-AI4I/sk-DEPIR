@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-061, December 12, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-063, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -35,25 +35,28 @@ callback/CPU profile times into wall-time shares.
 | Working disk | Do not exceed native512 GiB or explicit packed384 GiB at s18 | Remove a material file/pass without recomputation | Complete lifetime inventory; do not count final144-GiB output twice |
 
 These are provisional engineering targets,**not achieved full-s18 results,runtime
-bounds or larger-run authorization**. Same-model s18 GPU reference is now about
-**31 hours (coarse24–80 hours)**;CPU estimate remains4–12 days. The model uses
-measured s16 time times4^(s−16),depth factor s/16 and an uncertain2x wide-slot
-allowance. This is not a consumer-GPU/SSD/network ETA or a measured wide-size
-throughput. s17 model is7.36 hours (coarse6–18);its full measurement is next after
-expanded storage/deadline admission.
+bounds or larger-run authorization**. The updated s18 GPU reference is **~26 hours (coarse24–80 hours)** from measured
+wide-field s17 job94900: `21814.999 * 4 * (18/17) / 3600 = 25.665 hours`.
+No second wide-slot factor is applied. CPU estimate remains4–12 days. These are
+profiled warm HPC-storage projections, not consumer-GPU/SSD/network forecasts.
+[Worker evidence and independent audit status](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit).
 
-Halving remaining Taylor alone would improve the current s16 schedule about1.23x;
-removing it entirely leaves about19.7 hours in the31-hour s18 model. Reaching
-12 hours therefore also requires improvements outside Taylor. These are Amdahl
-calculations under fixed phase shares,not predictions. Do not multiply isolated
-component gains without complete integration evidence.
+Full s17 encoding measured6 h3 min35 s,1.352 GiB sampled RSS,259.138 MiB owned GPU,
+128 GiB peak work/output. Independent readback is next. Taylor accounts53.2%,
+output13.5% and transpose12.7% of encoding. Halving Taylor alone would reduce
+complete time by26.6% (~1.36x); under fixed shares the26-hour model becomes~19 hours.
+The12-hour stretch goal also needs improvements outside Taylor. CPU flat samples
+show syscalls28.7%,cgo27.2%,rankVectorRows12.1%,copies7.9%,clears6.8%; cgo includes
+native/GPU waits. Next after audit: inspect redundant wide Taylor source reads and
+vector preparation using this profile before choosing bounded overlap work.
+No extra full s17 comparison or full s18 launch is admitted by this result.
 
 ## Concrete work packages and decision gates
 
 Implement one change at a time in shared scheduling/storage or the appropriate
 backend, keeping independent references. Reuse existing profiles before adding
 new measurements. Bounded experiments use the already admitted small envelope;
-native s17 GPU-block job94900 is now approved/submitted;extra full-mode comparisons
+native s17 GPU-block job94900 passed worker checks;independent audit is next;extra full-mode comparisons
 and full s18 budgets require separate admission.
 
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
@@ -63,7 +66,7 @@ and full s18 budgets require separate admission.
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
-| 6 —94839/audit94855 verified; approved native s17 job94900 submitted | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
+| 6 —94839/audit94855 verified; native s17 worker94900 passed;independent audit next | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
 Orders2–5 are conditional: reprioritize from measured complete costs, rather than
 finishing every speculative branch. A useful component goal is at least 10% lower
@@ -239,3 +242,14 @@ not enabled in every experiment or an invitation to benchmark all combinations.
 [Mode index](streaming-client.md#optional-modes-and-experiment-selection) links
 actual invocations,validation scope and measured/unknown trade-offs. Preserve
 fast fitting defaults;no budget increase/full s18 admission inferred.
+
+
+## STREAM-063 full wide-field result and next gate
+
+Job94900 passed worker output/reference/recovery checks; see the linked result above.
+Independent CPU-only audit rereads252.113 GiB with4 cores/16 GiB RAM requested,
+4 GiB address-space cap,30-minute worker/40-minute scheduler,zero GPUs. Existing
+s17 admission ceilings cover this smaller follow-up. Preserve profiles and artifacts.
+After that gate, prioritize Taylor source reads/vector preparation; do not repeat
+full encoding merely to validate unchanged arithmetic. Any new overlap design
+must state buffer lifetime, RAM/VRAM, file traffic and complete latency costs.

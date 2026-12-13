@@ -1,0 +1,15 @@
+=== RUN   TestStreamingSeededInputFixture
+{"completed":0,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T15:58:12.707983344Z"}
+{"completed":20276903936,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T15:58:42.708044111Z"}
+{"completed":45214334976,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T15:59:12.708205079Z"}
+{"completed":70195347456,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T15:59:42.70834706Z"}
+{"completed":95198511104,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T16:00:12.70851337Z"}
+{"completed":120186404864,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T16:00:42.708666656Z"}
+{"completed":145211654144,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T16:01:12.708798562Z"}
+{"completed":152945218341,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T16:01:21.984985084Z"}
+{"completed":152945218341,"event":"progress","phase":"historical-code","total":152945218341,"unit":"bytes","utc":"2026-12-12T16:01:21.985089556Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":3876566203,"unit":"values","utc":"2026-12-12T16:03:49.784301898Z"}
+{"completed":2100297728,"event":"progress","phase":"seeded-input","total":3876566203,"unit":"values","utc":"2026-12-12T16:04:19.790057191Z"}
+{"completed":3876566203,"event":"progress","phase":"seeded-input","total":3876566203,"unit":"values","utc":"2026-12-12T16:04:45.220021554Z"}
+--- PASS: TestStreamingSeededInputFixture (392.57s)
+PASS

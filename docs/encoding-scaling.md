@@ -6372,3 +6372,16 @@ paths/tools/fresh namespaces/free storage preflighted. Host notifier registered
 outside Git;no monitoring or result claim. Explicit GPU blocks/reuse/byte records
 enabled;five-byte fields/coalescing/large snapshots/private row fusion excluded.
 This is the approved first native wide-field run,not all optional combinations.
+
+
+### Full native s17 worker result94900 (STREAM-063)
+
+[Saved evidence and audit plan](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit).
+Encoding6 h3 min35 s, CLI6 h7 min18 s; HPC one H200/four cores/16 GiB requested,
+1.352 GiB sampled process RSS,259.138 MiB owned GPU,128 GiB peak work/growing output,
+34 GiB tight final output. Worker reference SHA and ordinary recovery passed.
+Independent CPU-only full-file audit is next within approved s17 resource ceilings.
+Updated s18 GPU model~26 hours (coarse24–80 hours,not bounds),CPU unchanged4–12 days.
+After audit, target Taylor reads/vector preparation (53.2% measured phase share),
+then bounded overlap if supported by a concrete buffer/I/O/runtime ledger.
+No full s18 resource admission or consumer-hardware feasibility is implied.

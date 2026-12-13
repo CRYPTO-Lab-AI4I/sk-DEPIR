@@ -1,15 +1,16 @@
 # Full s17 low-memory GPU streaming readiness
 
-STREAM-052/061. **Native GPU-block run94900 submitted after explicit resource approval. Results pending.**
+STREAM-052/061. **Full native GPU-block run94900 passed worker checks; independent checksum audit is next.**
 [Native runner](run.py), [explicit packed-field preset](run-byte.py),
 [Slurm wrapper](run.sbatch), [capacity preflight](preflight.py),
 [saved plans](preflight.json), [offline regressions](test_controller.py),
 [analyzer](analyze.py), [scheduler test-only check](scheduler-check.txt),
 [shared client harness](../streaming-client-cli/run.py),
 [bounded seed fixture](../../encoding/liftrs-shared/streaming_seeded_fixture_test.go).
-Source will be pinned in the submission receipt after resource approval.
-Results will be `runs/native-01/` or `runs/byte-01/`; new data
-`.cache/liftrs/streaming-s17-gpu/<name>/`; no result is claimed at these future paths.
+Source is pinned in [the receipt](submission.json). Measured results are in
+[runs/native-gpu-blocks-01/results.json](runs/native-gpu-blocks-01/results.json);
+retained data are `.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/`.
+The optional packed-field full run remains unrun.
 This is the existing shared CPU/optional-CUDA file encoder, not a new s-specific algorithm.
 
 ## Why this follows s16
@@ -247,3 +248,72 @@ Host completion notifier registered outside Git. No scheduler state,live logs
 or results inspected. The running job's files are retained in the paths above;
 commit completed evidence after its completion notice,not while it is written.
 This approval covers this native s17 run,not full s18 or optional extra full modes.
+
+
+## Worker result94900 and independent audit
+
+STREAM-063, December13,2026. [Receipt](submission.json),
+[raw results](runs/native-gpu-blocks-01/results.json),
+[phase/profile summary](runs/native-gpu-blocks-01/profile.log),
+[progress log](runs/native-gpu-blocks-01/progress.jsonl), [Slurm log](slurm-94900.log).
+Source `387812a41fa4e0170130d678162041a92a2c99e9`; HPC one H200/four CPU cores,
+16 GiB requested RAM. Exact admission/guards and invocation are above.
+Go1.27.3/GCC14.2/CUDA12.9.1; profiled warm shared HPC storage, seed71.
+GPU blocks, native fields, reuse, byte records, small Taylor windows were explicit.
+No database recomputation, preprocessing or resident reference encoding was run.
+
+| Measurement | Worker result |
+|---|---|
+| Encoding | **21814.999 seconds (6 h3 min35 s)** |
+| Coefficient computation | 18859.874 seconds (5 h14 min20 s) |
+| Output ordering and packing | 2955.125 seconds (49 min15 s) |
+| Fresh CLI including verification/setup/profile flush | 22037.676 seconds (6 h7 min18 s) |
+| Entire controller including builds, fixture, recovery and profiling | 23384.726 seconds (6 h29 min45 s) |
+| Sampled peak process-group RSS | **1384.109 MiB (1.352 GiB)**; not whole-node/page-cache memory |
+| Owned GPU allocations | **259.138 MiB**; context/driver extra |
+| Peak work plus growing output | **128 GiB**; final34 GiB output included, not additional at peak |
+| Ordinary-build completed-output recovery | 383.973 seconds (6 min24 s), no CUDA allocations |
+| Canonical output | **36507222016 bytes (34 GiB)**,17 bits/value; SHA256 matches retained76706 oracle |
+
+All11 commands exited zero; no resource guard fired. Worker verified full code
+and oracle SHA256, canonical output, commit/binding and ordinary recovery. Offline
+review verified receipt/revision, all1287 build-input hashes, exact fixture/config,
+command guards, file extents, small payload hashes and fresh/recovery agreement.
+**Independent post-run reread is pending**; scheduler completion alone is not validation.
+The oracle shares arithmetic with this implementation; independent small-case
+references remain the separate correctness evidence. No full CPU-only s17
+streaming, five-byte-field s17 or full s18 encoding result is implied.
+
+Coefficient file reads were24354344356784 bytes (22.15 TiB), writes6356535869440
+bytes (5.78 TiB). These are cumulative API bytes, not retained disk or physical
+storage/network traffic. Phase seconds: Taylor11608.204, rows1915.894,
+columns1877.231, transpose2764.629, pointwise381.340. Taylor is53.2% of encoding;
+output13.5%, transpose12.7%. CPU profile flat samples include syscall28.7%,
+cgo27.2%, rankVectorRows12.1%, memory copy7.9% and clear6.8%; cgo time includes
+native/GPU waits, not just useful GPU arithmetic. These results prioritize
+Taylor source traffic/vector preparation and file-pass overlap investigations.
+
+The s18 reference now uses the measured wide-field s17 baseline:
+`21814.999 * 4 * (18/17) / 3600 = 25.665 hours`, approximately26 hours.
+There is no second wide-slot penalty. Keep the prior coarse24–80-hour uncertainty
+band (not bounds); full-size I/O/cache behavior and consumer hardware remain
+unknown. CPU-only4–12-day estimate is unchanged. No full s18 job is authorized.
+
+### Independent audit resources and reproduction
+
+[CPU-only adapter](verify.py), [Slurm wrapper](verify.sbatch),
+[shared verifier](../streaming-s16-gpu/verify.py),
+[shared payload/source checker](../streaming-client-cli/analyze.py).
+Run `sbatch --output=experiments/streaming-s17-gpu/slurm-verification-%j.log
+experiments/streaming-s17-gpu/verify.sbatch --revision <audit-commit>`.
+The receipt records the exact submitted command and revision.
+Readback inventory is270704593197 bytes (252.113 GiB), including borrowed code,
+original and copied oracle, output, input and small metadata; no new large cache.
+Earlier54.845-GiB audit took122.754 seconds; proportional estimate is564 seconds
+(about9.4 minutes), with storage variability. Allow1800 seconds worker plus15-second
+kill grace/2400-second scheduler,4 CPU cores/16 GiB requested RAM/4 GiB address-space
+cap,zero GPUs,one node. These are below the approved s17 ceilings, replacing the
+smaller audit's inadequate480-second cutoff. Shared progress emits actual completed
+bytes every30 seconds, retains partial failure evidence and checks pinned sources.
+No numerical encoding is repeated. `verify.py --check`, shell syntax and all three
+existing controller regressions passed before submission.

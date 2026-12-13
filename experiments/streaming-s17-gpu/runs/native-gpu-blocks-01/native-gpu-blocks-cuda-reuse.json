@@ -1,0 +1,189 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "387812a41fa4e0170130d678162041a92a2c99e9",
+  "version": 1,
+  "mode": "recovered",
+  "header_only_unverified": false,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 17,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 3,
+      "CountBytes": 8,
+      "ExtensionBytes": 8,
+      "K": 3876566203,
+      "N": 17179869184,
+      "Polynomial": 131081,
+      "Delta": 1,
+      "Omega": 131074,
+      "POffset": 53,
+      "SpectrumOffset": 15506264869,
+      "Bytes": 152945218341
+    },
+    "Options": {
+      "GPUBlocks": true,
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1201340417,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 8388608,
+    "InputStagingBytes": 17825793,
+    "DeviceBytes": 335544320,
+    "WorkspaceBytes": 137438953472,
+    "ArtifactBytes": 152945218341,
+    "PackedInputBytes": 8237703182,
+    "PackedOutputBytes": 36507222016,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 335129490227
+  },
+  "result": {
+    "Plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 1201340417,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 8388608,
+      "InputStagingBytes": 17825793,
+      "DeviceBytes": 335544320,
+      "WorkspaceBytes": 137438953472,
+      "ArtifactBytes": 152945218341,
+      "PackedInputBytes": 8237703182,
+      "PackedOutputBytes": 36507222016,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 335129490227
+    },
+    "OutputPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/native-gpu-blocks-cuda-session/encoded.bin",
+    "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1",
+    "WorkspacePaths": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/native-gpu-blocks-cuda-session/work-first.bin",
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/native-gpu-blocks-cuda-session/work-second.bin"
+    ],
+    "Recovered": true,
+    "Encoding": {
+      "Coefficients": {
+        "ReadCalls": 96886220,
+        "WriteCalls": 63036411,
+        "ReadBytes": 24354344356784,
+        "WriteBytes": 6356535869440,
+        "Taylor": 11608204214619,
+        "Rows": 1915893975685,
+        "Columns": 1877230798716,
+        "Transpose": 2764629062301,
+        "Pointwise": 381340253303
+      },
+      "Output": {
+        "ReadBytes": 309235187704,
+        "WriteBytes": 208303456256,
+        "ReadCalls": 1081329,
+        "WriteCalls": 1605617,
+        "PackedBytes": 36507222016,
+        "Tag": 741332298488,
+        "NativeTags": 58814357229,
+        "Partition": 0,
+        "Pack": 2213639956041,
+        "PeakWorkBytes": 137438953472,
+        "PeakWorkAndOutputBytes": 137438953472,
+        "ChunkRelocationBytes": 171793776640,
+        "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      },
+      "PackedInputReadCalls": 463,
+      "PackedInputReadBytes": 8237703182,
+      "CoefficientSeconds": 18859.874433518,
+      "OutputSeconds": 2955.124768957,
+      "TotalSeconds": 21814.999243825,
+      "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+    },
+    "BackendOwnedHostBytes": 0,
+    "BackendOwnedDeviceBytes": 0,
+    "CodeVerificationSeconds": 183.205958012,
+    "InputAdmissionSeconds": 0.002901097,
+    "BackendSetupSeconds": 0,
+    "BindingSeconds": 7.020151256,
+    "RecoverySeconds": 193.729659295,
+    "PublicationSeconds": 0.000034068,
+    "TotalSeconds": 383.964217822
+  },
+  "cpu_profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-reuse.pprof",
+  "wall_seconds": 383.972771628
+}
