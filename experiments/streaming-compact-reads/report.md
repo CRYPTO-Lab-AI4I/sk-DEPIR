@@ -1,7 +1,6 @@
 # Compact fields and coalesced Taylor reads
 
-STREAM-064, December13,2026. Prepared for the user-approved four-way comparison;
-no measurement claimed before completion. [Runner](run.py), [Slurm wrapper](run.sbatch),
+STREAM-064/065, December13,2026. **Job94940 passed and independently verified.** [Runner](run.py), [Slurm wrapper](run.sbatch),
 [offline regressions](test_controller.py), [analyzer](analyze.py),
 [shared fixture](../../encoding/liftrs-shared/streaming_taylor_source_profile_test.go),
 [shared transform measurement](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
@@ -111,3 +110,60 @@ Results `runs/four-way-01/`, log `slurm-94940.log`, retained cache as above.
 Offline regressions,budget check,shell syntax,source/path/fixture/fresh namespace/
 free-space checks and scheduler test-only passed. Numerical compilation and
 correctness run inside the admitted allocation. No result or monitoring.
+
+
+## Verified result94940
+
+[Receipt](submission.json), [raw results](runs/four-way-01/results.json),
+[verified analysis](runs/four-way-01/analysis.json), [samples](runs/four-way-01/cases.json),
+[profile](runs/four-way-01/cpu.pprof), [profile summary](runs/four-way-01/profile.log),
+[progress](runs/four-way-01/progress.jsonl), [Slurm log](slurm-94940.log).
+Source926c2f723245ba132df52073ff188c290841c50a,1293 source hashes,plugin seal,
+32 payload hashes (720 MiB), all16 scalar-oracle/inverse checks, exact buffers,
+GPU-block callbacks/transfers, stored-byte reductions and ordinary tests passed.
+All seven commands exited zero;no resource guard fired. Analyzer independently
+reread source/plugin/payload evidence in less than3 seconds;no extra audit job.
+Controller138.170 seconds;sampled numerical process-group RSS407.758 MiB.
+Owned GPU allocations19.069 MiB in all four hybrid configurations,context extra.
+
+Each time is the mean of one complete forward and one complete inverse transform,
+profiled warm HPC NFS,4 CPU workers/one H200,dimension22/s18 arithmetic:
+
+| Private fields / Taylor reads | CPU transform time | GPU-assisted transform time | Principal host buffers | Read per transform | Write per transform |
+|---|---:|---:|---:|---:|---:|
+| Native / packed |3.668646 seconds |1.241642 seconds |32 MiB |1359.953 MiB |303.953 MiB |
+| Five-byte / packed |4.080205 seconds |1.348135 seconds |40 MiB |849.971 MiB |189.971 MiB |
+| Native / coalesced |3.560431 seconds |1.059212 seconds |40 MiB |615.609 MiB |303.953 MiB |
+| Five-byte / coalesced |3.559894 seconds |1.102778 seconds |48 MiB |384.756 MiB |189.971 MiB |
+
+Coalescing reduces mean complete time2.95% CPU/14.69% hybrid with native fields,
+and12.75% CPU/18.20% hybrid with five-byte fields. Both hybrid directions improve
+when coalescing is selected at either width. Reads fall54.73%;writes/transfers/
+GPU allocations stay equal. Additional coalescing staging8 MiB;CPU scatter/copies
+included in latency. These apply to the current GPU-block hybrid,unlike earlier94776.
+
+Compact fields with packed reads take11.22% more CPU time and8.58% more hybrid time.
+With coalesced reads,compact CPU is effectively equal (0.015% lower),hybrid4.11%
+slower on the directional mean. That hybrid mean combines a slower compact
+forward1.1951 versus1.0694 seconds and a faster inverse1.0104 versus1.0490;
+there is no uniform per-direction penalty. Native code/transfers remain unchanged.
+Field-file traffic/payload shrinks37.5%;joint full work/output peak still only
+projects128→80 GiB at s17 and512→384 GiB at s18,not measured here. Compact adds8 MiB
+conversion buffer. Do not equate private field reduction to full-cache/RAM saving.
+
+### Decision and next gate
+
+Native+coalesced is the fastest hybrid screening candidate;compact+coalesced is
+the disk-saving candidate with a modest measured mean penalty relative to it.
+Retain both as explicit options and preserve native/packed baseline;do not promote
+a default or lower full-s18 ETA based on this fixed-order single pair. Full-size
+phase weights/cache/storage geometry differ;the current~26-hour native GPU model
+and CPU4–12-day estimate remain unchanged.
+
+Next useful end-to-end gate is a full s17 compact+coalesced GPU-block run against
+the retained seed71 reference,projected80 GiB work rather than128 GiB. Its complete
+runtime remains unknown;do not apply4.11% or the bounded speedup to full encoding.
+It requires separate explicit full-mode resource admission before submission.
+No full encoding launched here. Independent audit94938 is a separate job and was
+not inspected under this notice. No repeated broad tests or speculative tuning
+suite is justified solely by these results.

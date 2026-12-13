@@ -214,8 +214,10 @@ uses native temporary fields, explicit GPU blocks, reuse and byte records.
 The updated s18 model is~26 hours (coarse24–80 hours,not bounds),without a second
 wide-slot penalty. CPU blocks remain available/default;full s18 is unrun.
 The [four-way compact-field/read comparison](experiments/streaming-compact-reads/report.md)
-measures existing options together on bounded wide-field transforms with GPU blocks
-and CPU controls,including conversion/copy overhead;full compact s17 remains unrun.
+passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
+compact+coalesced was4.1% slower than native+coalesced while reducing private field
+bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
+add8/16 MiB principal host buffers over native/packed. Full compact s17 remains unrun.
 The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
 shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not

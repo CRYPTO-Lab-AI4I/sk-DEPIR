@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "job_id": "94940",
+  "revision": "926c2f723245ba132df52073ff188c290841c50a",
+  "source_files": 1293,
+  "payloads": 32,
+  "controller_seconds": 138.17012093798257,
+  "rows": [
+    {
+      "label": "s18-native",
+      "backend": "cpu",
+      "packed_seconds": 3.668646335,
+      "coalesced_seconds": 3.5604310239999997,
+      "reduction_percent": 2.949734074053245,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-native",
+      "backend": "cuda-hybrid",
+      "packed_seconds": 1.2416420915000002,
+      "coalesced_seconds": 1.0592122695,
+      "reduction_percent": 14.692625455344455,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "packed_seconds": 4.080205072,
+      "coalesced_seconds": 3.559894082,
+      "reduction_percent": 12.752079388621473,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "packed_seconds": 1.3481346805,
+      "coalesced_seconds": 1.1027780885,
+      "reduction_percent": 18.199709238916807,
+      "extra_host_staging_MiB": 8.0
+    }
+  ],
+  "limitations": "Fixed-order packed then coalesced, one forward/inverse per case/backend, profiled warm HPC NFS dimension22; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum."
+}

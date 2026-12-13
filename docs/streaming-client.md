@@ -53,6 +53,13 @@ No live job logs/results need inspection to establish these submitted settings.
 | Larger Taylor snapshots,public tuning | Recipe `Prefix.TaylorWords`/`Full.TaylorWords`;zero/omitted keeps min(tile,2^20). [Usage](#explicit-taylor-batch-tuning),[full s16 pair94755/audit94768](../experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768). | Fewer calls but identical bytes/arithmetic/planned buffers;large2^24 snapshots took90 min32 s vs78 min31 s (15.3% slower) in the full pair. Not selected as a speed optimization. | No,small default |
 | Row/product pass fusion,private prototype | Only internal composed-product helper/test selects fuseRows. [94777 script/result](../experiments/streaming-rows-product/report.md#verified-result94777);no public API/CLI switch. | Removes two working-array reads and writes per product. Product phase adds one row tile but fits prior FFT peak. Native s18 bounded CPU6.8%/hybrid5.1% faster;compact/s16 CPU regressions. No automatic client integration. | No |
 
+[Four-way GPU-block comparison94940 passed](../experiments/streaming-compact-reads/report.md#verified-result94940):
+native+coalesced mean1.059212 seconds versus native+packed1.241642 (14.7% lower);
+compact+coalesced1.102778 (4.1% slower than native+coalesced),37.5% fewer field-file
+bytes. Host buffers32/40/40/48 MiB,owned GPU19.069 MiB unchanged. These bounded
+CPU/hybrid forward/inverse cases do not establish full-size speedups or change
+defaults. Earlier94776 used CPU blocks;its mixed results retain that provenance.
+
 Byte-field/record storage,coalesced reads and GPU blocks are independent settings,
 not separate implementations of the mathematical encoder. Tested combinations
 are not proof that every combination is faster or validated at every s. Full

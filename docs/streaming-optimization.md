@@ -268,3 +268,19 @@ no additional GPU payload,compact conversion/coalesced scatter overhead measured
 Do not conflate projected disk savings with RAM savings or promote defaults
 from fewer bytes alone. Full compact s17 timing remains a later gate;no full
 s18 launch or source-recomputation trade-off is authorized here.
+
+
+### Four-way result94940 verified (STREAM-065)
+
+[Exact measured matrix and saved evidence](../experiments/streaming-compact-reads/report.md#verified-result94940).
+Native/packed → native/coalesced hybrid mean1.241642→1.059212 seconds (14.69% lower),
+compact/packed → compact/coalesced1.348135→1.102778 (18.20% lower). Compact/coalesced
+is4.11% slower than native/coalesced on the mean,with37.5% less field-file payload/
+traffic and8 MiB more conversion buffer. Host plans32/40/40/48 MiB;owned GPU19.069
+MiB unchanged;CPU coalesced native/compact essentially equal. All1293 source hashes,32 payloads720 MiB,16 directional oracle/inverse checks passed;controller
+138.170 seconds,sampled numerical group RSS407.758 MiB. No default/model change:
+fixed-order directional screening is not full encoding or statistical evidence.
+The next end-to-end candidate is explicit compact+coalesced s17 with GPU blocks,
+retained seed71 oracle and generous runtime guards,subject to separate full-mode
+admission. Native baseline remains available. Do not infer free RAM savings or a
+full-size4.1% penalty from these tile timings;no full job submitted.
