@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 10:47 | STREAM-067 | Handoff | [Candidate full CPU94945/GPU94946 launched](2026-12-13-1047-codex-stream-067-handoff.md) |
 | 2026-12-13 10:42 | STREAM-067 | Started | [Candidate default,paired full validation and continued optimization](2026-12-13-1042-codex-stream-067-started.md) |
 | 2026-12-13 10:02 | STREAM-066 | Completed | [Full s17 streaming94900 independently verified by94938](2026-12-13-1002-codex-stream-066-completed.md) |
 | 2026-12-13 10:01 | STREAM-066 | Started | [Verify independent full s17 audit94938](2026-12-13-1001-codex-stream-066-started.md) |

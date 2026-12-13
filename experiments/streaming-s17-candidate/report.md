@@ -100,3 +100,13 @@ No code change may alter running jobs' pinned snapshots. Keep independent CPU/GP
 correctness and matched complete-runtime/resource measurements for every candidate;
 backend-specific benefits cannot be extrapolated to CPU-only. No speedup claimed
 before measurement,no asynchronous queues or enlarged memory silently introduced.
+
+
+## Submitted paired jobs94945 and94946
+
+CPU-only **94945**, [receipt](submission-cpu-01.json), results `runs/cpu-01/`,
+log `slurm-cpu-94945.log`;GPU-assisted **94946**, [receipt](submission-cuda-01.json),
+results `runs/cuda-01/`,log `slurm-gpu-94946.log`. Source589bfa19,1299 build inputs.
+Both exact scheduler test-only checks passed,header plans and free384-GiB storage
+headroom verified. Candidate presets/configuration tests passed. No monitoring.
+Subsequent optimization commits cannot change the pinned allocation source.

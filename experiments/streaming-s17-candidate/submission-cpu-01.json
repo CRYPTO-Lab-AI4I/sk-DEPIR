@@ -1,0 +1,24 @@
+{
+  "job_id": "94945",
+  "name": "cpu-01",
+  "backend": "cpu",
+  "recorded_utc": "2026-12-13T10:45:50.699227+00:00",
+  "revision": "589bfa195d82112011516f118911dc530ff3fd23",
+  "source_preflight_inputs": 1299,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s17-candidate/slurm-cpu-%j.log",
+    "experiments/streaming-s17-candidate/cpu.sbatch",
+    "cpu-01",
+    "--revision",
+    "589bfa19"
+  ],
+  "results": "experiments/streaming-s17-candidate/runs/cpu-01",
+  "log": "experiments/streaming-s17-candidate/slurm-cpu-94945.log",
+  "cache": ".cache/liftrs/streaming-s17-candidate/cpu-01",
+  "resources": "HPC 1 node/4 CPU cores/16 GiB requested RAM/12 GiB RSS guard/8 GiB Go soft cap/2 GiB library host cap/192 GiB retained/4 GiB scratch;zero GPUs,84h CLI/88h controller/96h scheduler",
+  "admission": "User explicitly requested full candidate validation on CPU-only and GPU-assisted,launched together with reviewed generous deadlines. CPU has no GPU allocation or CUDA build. No full s18 admission.",
+  "candidate": "reuse/byte fields/byte records/coalesced reads/small Taylor batches; GPU blocks only for CUDA",
+  "scheduler_stderr": ""
+}

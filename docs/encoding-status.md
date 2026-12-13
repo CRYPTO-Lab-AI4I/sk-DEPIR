@@ -68,7 +68,7 @@ and s18 remain unrun. [Exact I/O,CPU timings and limits](../experiments/streamin
 
 **Candidate default:** compact temporary fields/records,reuse,coalesced reads,
 small Taylor batches;GPU blocks for CUDA,CPU-only retained. [Full paired s17 validation](../experiments/streaming-s17-candidate/report.md)
-is prepared with separate measured/unknown backend evidence. Alternative layouts
+is submitted as CPU94945 and GPU94946,with separate measured/unknown backend evidence. Alternative layouts
 remain configurable;candidate status is not a measured full result or API default.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
