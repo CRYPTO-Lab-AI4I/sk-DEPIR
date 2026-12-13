@@ -309,3 +309,16 @@ complete-time and resource evidence;label backend-specific applicability/skips.
 While these jobs run,continue vector rearrangement/cache locality,unnecessary
 clearing/copy audit,and then bounded overlap with explicit buffer/error lifetimes.
 No new full s18 run or unmeasured optimization default is inferred.
+
+
+## Native vector-layout prototype (STREAM-068)
+
+[Concrete code,resource ledger and paired CPU/GPU experiment](../experiments/streaming-native-layout/report.md).
+Existing Go blocked copying90702 was inconclusive;reuse C++64x64 transpose through
+checked32/64-bit synchronous bindings. Internal callback defaults nil/scalar;only
+the test fixture selects native layout. Same host tiles/file traffic/GPU work,
+4 native workers;thread overhead is measured,not assumed free. Complete forward/
+inverse tests cover CPU-only and GPU-block hybrid at32/64-bit storage widths,
+including compact/coalesced candidate controls. Keep asynchronous overlap and
+selective clearing deferred until their padding/dependency/buffer ledgers are
+specified. Full94945/94946 snapshots remain pinned and are not monitored.

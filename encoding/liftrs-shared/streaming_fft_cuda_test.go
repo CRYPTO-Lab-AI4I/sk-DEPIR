@@ -18,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	NativeLayout     bool
 	FieldPacking     bool
 	GPUBlocks        bool
 	ProfileCallbacks bool
@@ -135,6 +136,17 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 					tileCalls++
 					return blocks(data, first, end, inverse)
 				}
+			}
+		}
+		if len(tuning) > 0 && tuning[0].NativeLayout {
+			backend.Layout = func(source, destination []Word, rows, columns uint64) error {
+				switch src := any(source).(type) {
+				case []uint32:
+					return cpp.Transpose32(src, any(destination).([]uint32), rows, columns, 4)
+				case []uint64:
+					return cpp.Transpose64(src, any(destination).([]uint64), rows, columns, 4)
+				}
+				return fmt.Errorf("unsupported native layout word")
 			}
 		}
 		var callbackProfile *fileCallbackProfile

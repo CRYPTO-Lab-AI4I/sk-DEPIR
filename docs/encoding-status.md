@@ -71,6 +71,10 @@ small Taylor batches;GPU blocks for CUDA,CPU-only retained. [Full paired s17 val
 is submitted as CPU94945 and GPU94946,with separate measured/unknown backend evidence. Alternative layouts
 remain configurable;candidate status is not a measured full result or API default.
 
+[Native vector-layout comparison](../experiments/streaming-native-layout/report.md)
+is prepared as a separate bounded CPU/GPU experiment;no default,capacity or full-size
+ETA change is claimed before measured evidence.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

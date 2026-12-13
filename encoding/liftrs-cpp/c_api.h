@@ -70,6 +70,9 @@ int liftrs_online_encode_file_packed(int,uint64_t,uint64_t,size_t,const liftrs_p
 /* Diagnostic nanoseconds: stage steady_clock, system wall, POSIX monotonic,
  * process CPU (all threads). No encoding state or buffers are changed. */
 int liftrs_read_clocks(uint64_t* values, char* error, size_t capacity);
+/* Checked disjoint row-major transpose; word_bytes is 4 or 8. Caller buffers
+ * are borrowed until return. No principal array allocation or pointer retained. */
+int liftrs_transpose_words(const void*,void*,size_t,size_t,size_t,unsigned,unsigned,char*,size_t);
 size_t liftrs_plan_owned_bytes(const liftrs_plan* plan);
 void liftrs_plan_destroy(liftrs_plan* plan);
 #ifdef __cplusplus

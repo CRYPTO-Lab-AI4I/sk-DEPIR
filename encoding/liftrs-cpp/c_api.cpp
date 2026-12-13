@@ -260,3 +260,26 @@ extern "C" int liftrs_plan_prepare_taylor(liftrs_plan *plan, unsigned high_level
 #include "clocks.hpp"
 #include "disk.hpp"
 #include "online32.hpp"
+
+extern "C" int liftrs_transpose_words(const void *src, void *dst, size_t count,
+    size_t rows, size_t cols, unsigned width, unsigned workers, char *error, size_t capacity) {
+  try {
+    if (!src || !dst || !rows || !cols || rows > SIZE_MAX / cols || rows * cols != count ||
+        (width != 4 && width != 8) || count > SIZE_MAX / width || !workers || workers > 64)
+      throw std::runtime_error("invalid transpose extent/width/workers");
+    const auto a = reinterpret_cast<uintptr_t>(src), b = reinterpret_cast<uintptr_t>(dst);
+    const auto bytes = count * width;
+    if (a % width || b % width)
+      throw std::runtime_error("unaligned transpose buffers");
+    if ((a <= b && b - a < bytes) || (b < a && a - b < bytes))
+      throw std::runtime_error("overlapping transpose buffers");
+    if (width == 4)
+      liftrs::execution::transpose(static_cast<const uint32_t*>(src),static_cast<uint32_t*>(dst),rows,cols,workers);
+    else
+      liftrs::execution::transpose(static_cast<const uint64_t*>(src),static_cast<uint64_t*>(dst),rows,cols,workers);
+    return 0;
+  } catch (const std::exception &e) {
+    fail(error,capacity,e.what());
+    return 1;
+  }
+}

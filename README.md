@@ -227,6 +227,10 @@ shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not
 all turned on together;private prototypes and unimplemented designs are labeled.
 
+[Native vector rearrangement prototype](experiments/streaming-native-layout/report.md)
+reuses existing C++ transpose in the same tiles,with paired CPU/GPU complete-transform
+validation;production layout selection remains unchanged pending measurements.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

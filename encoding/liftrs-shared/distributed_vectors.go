@@ -9,6 +9,12 @@ type rankVectorApply[Word transposeWord] func(tile []Word, columns, inverse bool
 // rankVectorRows packs bounded batches of owned row-major complete vectors into
 // the GPU's interleaved tile. It mutates only data, never builds a global grid.
 func rankVectorRows[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], notice func(string, uint64, uint64)) error {
+	return rankVectorRowsLayout(data, first, vectors, length, capacity, columns, inverse, apply, nil, notice)
+}
+
+// A layout callback borrows the same disjoint row-major buffers. Nil retains the
+// original traversal; experimental native layout changes neither ownership nor math.
+func rankVectorRowsLayout[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], layout func([]Word, []Word, uint64, uint64) error, notice func(string, uint64, uint64)) error {
 	if length == 0 || capacity < length || vectors > ^uint64(0)/length || uint64(len(data)) != vectors*length || apply == nil {
 		return fmt.Errorf("rank vector extent/callback/capacity")
 	}
@@ -28,17 +34,29 @@ func rankVectorRows[Word transposeWord](data []Word, first, vectors, length, cap
 	for offset := uint64(0); offset < vectors; {
 		count := min(batch, vectors-offset)
 		work := tile[:int(count*length)]
-		for coefficient := uint64(0); coefficient < length; coefficient++ {
-			for j := uint64(0); j < count; j++ {
-				work[coefficient*count+j] = data[(offset+j)*length+coefficient]
+		if layout != nil {
+			if err := layout(data[offset*length:(offset+count)*length], work, count, length); err != nil {
+				return err
+			}
+		} else {
+			for coefficient := uint64(0); coefficient < length; coefficient++ {
+				for j := uint64(0); j < count; j++ {
+					work[coefficient*count+j] = data[(offset+j)*length+coefficient]
+				}
 			}
 		}
 		if err := apply(work, columns, inverse, first+offset, count); err != nil {
 			return err
 		}
-		for coefficient := uint64(0); coefficient < length; coefficient++ {
-			for j := uint64(0); j < count; j++ {
-				data[(offset+j)*length+coefficient] = work[coefficient*count+j]
+		if layout != nil {
+			if err := layout(work, data[offset*length:(offset+count)*length], length, count); err != nil {
+				return err
+			}
+		} else {
+			for coefficient := uint64(0); coefficient < length; coefficient++ {
+				for j := uint64(0); j < count; j++ {
+					data[(offset+j)*length+coefficient] = work[coefficient*count+j]
+				}
 			}
 		}
 		offset += count

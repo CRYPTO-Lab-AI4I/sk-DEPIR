@@ -186,3 +186,37 @@ func transposeVectorTile[Word transposeWord](source, destination []Word, rows, c
 		}
 	}
 }
+
+func TestRankVectorLayoutCallback(t *testing.T) {
+	input := make([]uint64, 33*65)
+	for j := range input {
+		input[j] = uint64(j + 1)
+	}
+	layout := func(src, dst []uint64, rows, cols uint64) error {
+		for r := uint64(0); r < rows; r++ {
+			for c := uint64(0); c < cols; c++ {
+				dst[c*rows+r] = src[r*cols+c]
+			}
+		}
+		return nil
+	}
+	apply := func(tile []uint64, columns, inverse bool, first, count uint64) error {
+		for j := range tile {
+			tile[j] ^= first + uint64(j)
+		}
+		return nil
+	}
+	old, candidate := append([]uint64(nil), input...), append([]uint64(nil), input...)
+	if err := rankVectorRows(old, 7, 33, 65, 7*65, false, false, apply, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := rankVectorRowsLayout(candidate, 7, 33, 65, 7*65, false, false, apply, layout, nil); err != nil || !reflect.DeepEqual(old, candidate) {
+		t.Fatal("layout callback tail/parity", err)
+	}
+	sentinel := errors.New("layout failure")
+	candidate = append([]uint64(nil), input...)
+	fail := func([]uint64, []uint64, uint64, uint64) error { return sentinel }
+	if err := rankVectorRowsLayout(candidate, 7, 33, 65, 7*65, false, false, apply, fail, nil); err != sentinel || !reflect.DeepEqual(input, candidate) {
+		t.Fatal("packing failure must precede callback/writes", err)
+	}
+}

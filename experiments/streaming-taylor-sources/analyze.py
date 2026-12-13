@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 
 
-def analyze():
+def analyze(*, labels=('packed','coalesced'), limitations=None):
     receipt=json.loads((HERE/'submission.json').read_text())
     out=HERE/'runs'/receipt['name']
     r=json.loads((out/'results.json').read_text())
@@ -35,11 +35,11 @@ def analyze():
         for backend in ('cpu','cuda-hybrid'):
             old=sum(x['total_seconds'] for x in a['samples'] if x['backend']==backend)/2
             new=sum(x['total_seconds'] for x in b['samples'] if x['backend']==backend)/2
-            summaries.append(dict(label=a['label'],backend=backend,packed_seconds=old,coalesced_seconds=new,
-                reduction_percent=100*(1-new/old),extra_host_staging_MiB=b['taylor_scratch_bytes']/2**20))
+            summaries.append(dict(label=a['label'],backend=backend,**{labels[0]+'_seconds':old,labels[1]+'_seconds':new},
+                reduction_percent=100*(1-new/old),extra_host_staging_MiB=(b['storage_host_payload_bytes']-a['storage_host_payload_bytes'])/2**20))
     result=dict(status='verified',job_id=r['job_id'],revision=r['revision'],source_files=len(r['source_sha256']),
         payloads=len(r['payloads']),controller_seconds=r['elapsed_seconds'],rows=summaries,
-        limitations='Fixed-order packed then coalesced, one forward/inverse per case/backend, profiled warm HPC NFS dimension22; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum.')
+        limitations=limitations or 'Fixed-order packed then coalesced, one forward/inverse per case/backend, profiled warm HPC NFS dimension22; no full-size/statistical/SSD/consumer-GPU ETA or physical-memory minimum.')
     (out/'analysis.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
     return result

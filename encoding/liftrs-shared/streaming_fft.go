@@ -89,6 +89,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 }
 
 type fileFFTBackend[Word transposeWord] struct {
+	Layout  func([]Word, []Word, uint64, uint64) error // Nil keeps scalar vector packing; no extra buffer.
 	Degrees func(int) ([]uint64, error)
 	Vectors rankVectorApply[Word]
 	Window  rankTaylorApply[Word]
@@ -376,7 +377,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 			if e := store.Read(first*length, data); e != nil {
 				return e
 			}
-			if e := rankVectorRows(data, first, take, length, p.TileWords, columns, inverse, backend.Vectors, nil); e != nil {
+			if e := rankVectorRowsLayout(data, first, take, length, p.TileWords, columns, inverse, backend.Vectors, backend.Layout, nil); e != nil {
 				return e
 			}
 			if e := store.Write(first*length, data); e != nil {

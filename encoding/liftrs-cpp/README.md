@@ -475,3 +475,16 @@ wide matrix/vector/Taylor/product and canonical tag adapters. `CanonicalTagger.O
 reports metadata capacities (zero after close), alongside existing matrix ownership
 queries; it excludes allocator/runtime/RSS and payload scratch. Client factories
 check those reports against explicit metadata reserves before workspace creation.
+
+
+### Bounded transpose binding
+
+`Transpose32(source,destination,rows,columns,workers)` and `Transpose64` expose the
+existing64x64 blocked transpose for disjoint,equally sized row-major slices.
+Dimensions may be non-powers of two;positive exact extents,worker range1..64,
+overflow and overlap are checked. Calls borrow pointer-free slices synchronously;
+no Go pointer or additional principal array is retained. Worker thread stacks and
+creation overhead remain runtime costs;native failures can partially write the
+destination. Example: `Transpose64(input, output, 33, 65, 4)` with two2145-word
+slices. [Focused tests](transpose_test.go),[streaming layout experiment](../../experiments/streaming-native-layout/report.md).
+The streaming comparison is experimental;normal client selection remains unchanged.
