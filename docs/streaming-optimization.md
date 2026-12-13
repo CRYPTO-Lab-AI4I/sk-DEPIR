@@ -295,3 +295,17 @@ runtime/memory and~26-hour unmeasured s18 projection remain unchanged. The bound
 four-way result94940 is also verified;next full compact+coalesced s17 gate still
 needs separate explicit full-mode admission. No new job submitted or other jobs
 polled. Source/profile evidence is retained for further Taylor/vector work.
+
+
+## Candidate default and paired validation (STREAM-067)
+
+User selected compact/reuse/byte records/coalesced/small batches as the current
+low-memory candidate default,with GPU blocks for CUDA. Keep all alternatives
+configurable through explicit flags and do not silently change existing API
+options. [Paired full s17 scripts/resources](../experiments/streaming-s17-candidate/report.md)
+implement CPU-only and GPU-assisted end-to-end gates with the same seed/code/oracle.
+Future client optimizations consistently need CPU-only and GPU-assisted correctness,
+complete-time and resource evidence;label backend-specific applicability/skips.
+While these jobs run,continue vector rearrangement/cache locality,unnecessary
+clearing/copy audit,and then bounded overlap with explicit buffer/error lifetimes.
+No new full s18 run or unmeasured optimization default is inferred.

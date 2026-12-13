@@ -218,6 +218,10 @@ passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
 add8/16 MiB principal host buffers over native/packed. Full compact s17 remains unrun.
+**Current low-memory candidate default:** compact temporary fields/records,
+disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using
+CUDA. [Paired full CPU-only/GPU-assisted s17 validation](experiments/streaming-s17-candidate/report.md)
+is the next gate;existing API defaults are unchanged. [CLI overrides and paired-validation rule](docs/streaming-client.md#current-candidate-default-and-alternatives).
 The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
 shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not

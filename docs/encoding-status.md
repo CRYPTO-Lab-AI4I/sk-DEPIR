@@ -66,6 +66,11 @@ the four combinations;owned GPU19.069 MiB unchanged,context extra. Fixed-order
 forward/inverse screening,not full encoding or a revised ETA;full s17 compact
 and s18 remain unrun. [Exact I/O,CPU timings and limits](../experiments/streaming-compact-reads/report.md#verified-result94940).
 
+**Candidate default:** compact temporary fields/records,reuse,coalesced reads,
+small Taylor batches;GPU blocks for CUDA,CPU-only retained. [Full paired s17 validation](../experiments/streaming-s17-candidate/report.md)
+is prepared with separate measured/unknown backend evidence. Alternative layouts
+remain configurable;candidate status is not a measured full result or API default.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

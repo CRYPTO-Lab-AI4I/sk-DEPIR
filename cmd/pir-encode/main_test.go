@@ -157,3 +157,32 @@ func TestGPUBlocksDryRun(t *testing.T) {
 		t.Fatal("CPU recipe accepted GPU blocks")
 	}
 }
+
+// Overrides must reach both transforms; omitted booleans preserve recipe identity.
+func TestCommandBackendReadOverrides(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.GPUBlocks = true
+	writeRecipe(t, path, r)
+	for _, enabled := range []bool{false, true} {
+		var out, logs bytes.Buffer
+		args := []string{"-config", path, "-dry-run", "-backend", "cuda", "-taylor-reads", "coalesced"}
+		if !enabled {
+			args = append(args, "-gpu-blocks=false")
+		}
+		if err := run(args, &out, &logs); err != nil {
+			t.Fatal(err)
+		}
+		var got report
+		if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+			t.Fatal(err)
+		}
+		o := got.Plan.Options
+		if o.GPUBlocks != enabled || o.Backend != "cuda" || o.Prefix.TaylorReads != "coalesced" || o.Full.TaylorReads != "coalesced" {
+			t.Fatalf("override lost: %+v", o)
+		}
+	}
+	var out, logs bytes.Buffer
+	if err := run([]string{"-config", path, "-dry-run", "-taylor-reads", "invalid"}, &out, &logs); err == nil {
+		t.Fatal("accepted invalid read mode")
+	}
+}

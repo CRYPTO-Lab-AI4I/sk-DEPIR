@@ -9,6 +9,31 @@ or unfinished-transform restart is included. This is not the application PIR API
 or production-security/constant-time validation. See [current measured scope and
 capacity](encoding-status.md#public-local-streaming-client-api).
 
+## Current candidate default and alternatives
+
+The low-memory candidate default is **disk reuse + byte temporary fields and
+output records + coalesced Taylor reads + small Taylor batches**,for both CPU-only
+and GPU-assisted execution. GPU-assisted candidate explicitly enables GPU blocks.
+[Paired full s17 validation](../experiments/streaming-s17-candidate/report.md).
+Candidate status is provisional;existing API defaults and historical recipes stay
+explicit. Future optimization validation covers both backends,with separate
+correctness,complete-runtime and resource evidence;backend-specific limits/skips
+must be recorded. CPU-only never requires CUDA.
+
+CLI overrides are `-field-packing native|byte`, `-record-packing native|byte`,
+`-disk-mode standard|reuse`, `-taylor-reads packed|coalesced`, `-backend cpu|cuda`,
+and `-gpu-blocks=true|false`. Keep compatible plugin/device budgets in the recipe;
+GPU blocks require CUDA. Read override sets both prefix/full;omission preserves
+recipe options,including GPUBlocks. Explicit false disables recipe GPU blocks.
+The candidate can be selected on a suitable CPU recipe with:
+
+```sh
+pir-encode -config recipe.json -backend cpu -gpu-blocks=false -disk-mode reuse -field-packing byte -record-packing byte -taylor-reads coalesced
+```
+
+Use a CUDA-configured recipe with `-backend cuda -gpu-blocks=true` for the GPU
+candidate. Native fields and packed reads remain available with their own flags.
+
 ## Build and backend choice
 
 Fresh CPU encoding requires cgo, a C++17 compiler and `-tags liftrs_cpp`.

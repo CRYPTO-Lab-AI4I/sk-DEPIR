@@ -122,6 +122,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
+	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
+	taylorReads := f.String("taylor-reads", "", "packed/coalesced reads for both prefix and full transforms")
+	gpuBlocks := f.Bool("gpu-blocks", false, "explicit CUDA Taylor blocks; use =false to override a recipe")
 	resume := f.Bool("resume", false, "verify/reuse completed output; no unfinished numerical restart")
 	profilePath := f.String("profile", "", "fresh CPU profile; default unique file beside destination")
 	if err = f.Parse(args); err != nil {
@@ -143,6 +146,19 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	if *diskMode != "" {
 		r.Options.DiskMode = *diskMode
 	}
+	if *backend != "" {
+		r.Options.Backend = *backend
+	}
+	if *taylorReads != "" {
+		r.Options.Prefix.TaylorReads = *taylorReads
+		r.Options.Full.TaylorReads = *taylorReads
+	}
+	// An omitted bool preserves the recipe; explicit false must override true.
+	f.Visit(func(v *flag.Flag) {
+		if v.Name == "gpu-blocks" {
+			r.Options.GPUBlocks = *gpuBlocks
+		}
+	})
 	if *resume {
 		r.Files.Resume = true
 	}

@@ -58,6 +58,19 @@ may have no GPU even when code preprocessing is delegated elsewhere. Both
 backends consume the same verified code data and canonical representation; keep
 backend selection explicit and code parameters independent of backend choice.
 
+**Validate client optimizations on both backends.** The current candidate default
+for the low-memory streaming client is disk reuse, byte temporary fields and
+output records, coalesced Taylor reads, and small default Taylor batches. GPU
+blocks are selected for the GPU-assisted candidate; CPU-only needs no CUDA.
+Candidate status is not completed full-size validation or an automatic change to
+existing API defaults. Keep native fields, packed reads and CPU/GPU block choices
+explicitly configurable. Future client optimization validation must include both
+CPU-only and GPU-assisted correctness and complete-runtime/resource measurements
+when applicable. Label backend-specific changes and verify the other backend's
+correctness/behavior; do not imply its benefit from the other backend's timing.
+Record unavailable hardware or skipped validation explicitly. Respect job budgets
+and retain independent references, profiles and the faster fitting alternatives.
+
 **Optimize delegated preprocessing for speed on servers.** Prioritize the GPU
 server implementation; preprocessing need not support local/client hardware or
 a CPU-only fallback. There is no fixed two-GPU ceiling: choose GPU/node count
