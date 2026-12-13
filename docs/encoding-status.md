@@ -72,7 +72,7 @@ is submitted as CPU94945 and GPU94946,with separate measured/unknown backend evi
 remain configurable;candidate status is not a measured full result or API default.
 
 [Native vector-layout comparison](../experiments/streaming-native-layout/report.md)
-is prepared as a separate bounded CPU/GPU experiment;no default,capacity or full-size
+is submitted as94948,a separate bounded CPU/GPU experiment;no default,capacity or full-size
 ETA change is claimed before measured evidence.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

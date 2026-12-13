@@ -94,3 +94,12 @@ source immutability and distributed ownership;do not remove blanket clears by
 assuming all readers fill every slot. Then consider I/O/transfer overlap with a
 bounded two-buffer lifetime/error ledger. Both require CPU/GPU complete checks;
 none is enabled or claimed faster by this native-layout prototype.
+
+
+## Submitted94948
+
+[Receipt](submission.json),sourcececbfb96,1306 build inputs verified.
+Results `runs/layout-01/`,log `slurm-94948.log`,cache as above.
+Selectors,source/tool/path/fresh namespaces/free-space and exact scheduler test-only
+passed. Native binding tests/complete paired backend oracles run inside allocation.
+No agent polling or result claim;full94945/94946 remain independently pinned.

@@ -1,0 +1,11 @@
+# STREAM-068 — handoff
+
+UTC: 2026-12-13T10:53:19.958614+00:00
+
+Implemented checked native32/64-bit transpose binding reusing existing64x64 C++ matrix transpose,not duplicate arithmetic. Go/C ABI extent/overflow/overlap/worker/alignment checks,synchronous pointer lifetime and partial-write limitations documented. Shared vector traversal accepts an internal optional layout callback;nil/scalar remains production. Test fixture alone selects native layout. Existing Go blocked90702 was inconclusive;not repeated as a new candidate.
+
+[Report/script/units/resources](../experiments/streaming-native-layout/report.md),[receipt](../experiments/streaming-native-layout/submission.json). CPU/GPU complete forward/inverse comparison includes s16/native and s18/five-byte,coalesced reads/GPU blocks,16 transforms,exact unchanged hashes,buffer/file/GPU/callback accounting. No additional principal array;native4-worker thread overhead measured rather than assumed free. Future default promotion requires complete evidence on both backends. Shared analyzer supports truthful comparison labels with old defaults preserved.
+
+Ordinary rank vector/layout/admission/matrix tests passed0.010s,C++syntax passed,two new controller and two existing four-way controller regressions passed,selectors/budget/shell/source/path/fresh namespaces/free space/scheduler test-only passed. Native binding unit tests are allocation-side before numerical work. README checked/updated,CPP API guide,optimization plan and primary reference updated. Diff whitespace passed. Full94945/94946 pinned source589bfa19 not inspected;later source changes cannot affect their builds.
+
+Submitted bounded optimization **94948**,sourcececbfb96/1306 inputs,results `experiments/streaming-native-layout/runs/layout-01/`,log `experiments/streaming-native-layout/slurm-94948.log`. Unchanged bounded1H200/4cores/16GiB requested/12GiB RSS/512MiB ownedGPU/2GiB retained/4GiB scratch/20min controller/30min scheduler. Notifier outside Git PID2178147. No monitoring,live outputs excluded. Next on completion:verify source/plugin/payload/oracle checks and paired complete timing,then decide whether to promote or retain private. Snapshot clearing/overlap remain documented next routes with invariants/lifetime ledger required. All caches/profiles retained.

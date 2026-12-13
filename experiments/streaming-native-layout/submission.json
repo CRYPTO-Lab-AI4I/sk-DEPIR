@@ -1,0 +1,23 @@
+{
+  "job_id": "94948",
+  "name": "layout-01",
+  "recorded_utc": "2026-12-13T10:52:57.419948+00:00",
+  "revision": "cecbfb96242bd039e43e3da52ae4e1453a2bf94d",
+  "source_preflight_inputs": 1306,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-layout/slurm-%j.log",
+    "experiments/streaming-native-layout/run.sbatch",
+    "layout-01",
+    "--revision",
+    "cecbfb96242bd039e43e3da52ae4e1453a2bf94d"
+  ],
+  "results": "experiments/streaming-native-layout/runs/layout-01",
+  "log": "experiments/streaming-native-layout/slurm-94948.log",
+  "cache": ".cache/liftrs/streaming-native-layout/layout-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User explicitly requested parallel optimization after launching full paired validation;existing bounded per-job resource envelope unchanged. No full-size layout promotion or full s18 admission.",
+  "scope": "Scalar/native vector rearrangement in16 complete dimension22 transforms,CPU-only and GPU-block hybrid,coalesced s16-native/s18-five-byte. New principal allocations,stored bytes,GPU traffic and callback work must remain equal;profiled warm HPC NFS screening only.",
+  "scheduler_stderr": ""
+}
