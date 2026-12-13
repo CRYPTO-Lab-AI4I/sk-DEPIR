@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 18:38 | STREAM-074 | Completed | [GPU compact candidate94946 independently verified by94972](2026-12-13-1838-codex-stream-074-completed.md) |
+| 2026-12-13 18:36 | STREAM-074 | Started | [Verify GPU candidate audit94972 and refresh references](2026-12-13-1836-codex-stream-074-started.md) |
 | 2026-12-13 18:34 | STREAM-073 | Handoff | [Full GPU candidate worker passed;audit94972 and profile-guided codec94975 submitted](2026-12-13-1834-codex-stream-073-handoff.md) |
 | 2026-12-13 18:10 | STREAM-073 | Started | [Assess full GPU candidate94946,audit and codec bottleneck](2026-12-13-1810-codex-stream-073-started.md) |
 | 2026-12-13 11:34 | STREAM-072 | Completed | [Complete native-layout CPU/GPU client94954 verified;scalar default retained](2026-12-13-1134-codex-stream-072-completed.md) |

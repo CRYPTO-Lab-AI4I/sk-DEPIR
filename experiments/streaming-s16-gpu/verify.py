@@ -38,6 +38,14 @@ def run_analyzer(here,args):
         sys.argv=saved
 
 
+def resolve_revision(value):
+    """Resolve once before checking files; later HEAD changes cannot alter identity."""
+    revision=subprocess.check_output(['git','rev-parse','--verify',value+'^{commit}'],cwd=ROOT,text=True).strip()
+    if len(revision) not in (40,64) or any(c not in '0123456789abcdef' for c in revision):
+        raise ValueError('invalid resolved audit revision')
+    return revision
+
+
 def main(here=HERE,files=FILES,*,receipt_name="submission.json",output_name="verification",analyzer_args=()):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--revision');parser.add_argument('--check',action='store_true')
@@ -45,13 +53,15 @@ def main(here=HERE,files=FILES,*,receipt_name="submission.json",output_name="ver
     if args.check:
         print(json.dumps(LIMITS));return
     if not args.revision:parser.error('pinned audit revision required')
+    requested_revision=args.revision
+    args.revision=resolve_revision(requested_revision)
     resource.setrlimit(resource.RLIMIT_AS,(4<<30,4<<30))
     receipt,analysis=audit_target(here,receipt_name)
     assert Path(output_name).name==output_name and output_name not in ('','.','..')
     out=here/output_name;out.mkdir(exist_ok=False)
     began=time.monotonic()
     record=dict(status='running',job_id=os.environ['SLURM_JOB_ID'],benchmark_job_id=receipt['job_id'],
-        revision=args.revision,limits=LIMITS,started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+        revision=args.revision,requested_revision=requested_revision,limits=LIMITS,started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
     def save():
         record['elapsed_seconds']=time.monotonic()-began
         (out/'results.json').write_text(json.dumps(record,indent=2)+'\n')

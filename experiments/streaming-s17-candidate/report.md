@@ -1,6 +1,6 @@
 # Full s17 candidate validation on CPU and GPU
 
-STREAM-067/073, December13,2026. **GPU94946 passed worker checks;independent audit pending. CPU94945 not inspected under this notice.**
+STREAM-067/073, December13,2026. **GPU94946 independently verified by audit94972. CPU94945 remains uninspected under this notice.**
 
 **Current candidate default:** disk reuse,byte temporary
 fields and output records,coalesced Taylor reads,small default Taylor batches.
@@ -193,3 +193,39 @@ command and seals all seven audit files against immutable reviewed commitc33bb4f
 verify those exact hashes on completion instead of resolving a later HEAD. Those
 files stay unchanged during independent kernel work. This provenance limitation
 does not change worker source589bfa19 or its full output checks. No monitoring.
+
+
+## Independently verified GPU94946 after audit94972
+
+STREAM-074, December13,2026. [Audit receipt](verification-submission-cuda.json),
+[audit result](verification-cuda/results.json), [sealed analysis](runs/cuda-01/analysis.json),
+[audit log](slurm-audit-cuda-94972.log), [audit adapter](verify.py),
+[shared verifier](../streaming-s16-gpu/verify.py). Earlier pending-audit statements
+above describe the earlier handoff;this is the current verified GPU status.
+
+Audit passed in**499.936 seconds (8 min20 s)**,peak Python RSS**44.863 MiB**,
+zero GPUs. It reread**270704593297 bytes (252.113 GiB)** including public code,
+original/copied oracle,input,canonical output and metadata. All1299 producing
+source hashes,plugin/payload seals,code/input identity,complete output SHA,
+source/options/commit binding,profiles,ordinary recovery and guard evidence passed.
+Handler independently checked all seven audit-source seals against the receipt's
+immutable reviewed commitc33bb4fd498819bc460d1a25e7ea92e29d7b26fb,then analysis SHA
+and all24 small evidence hashes. No second large reread. Analysis SHA256:
+`e0f68021ffb553a64903037260319c8851b47462dbab42266cf2c83b1c80b3df`.
+
+The original symbolicHEAD command is preserved;every resulting source hash exactly
+matches the immutable reviewed source. Do not reinterpret it using current HEAD.
+Future shared audits now resolve the requested revision once before source checks,
+record both requested token and full immutable ID,and use that ID throughout.
+Four focused target/argv/resolution regressions passed;resource --check unchanged.
+Future submission commands should still use literal full commit IDs. No rerun or
+loss of this audit's source identity is needed because all exact seals matched.
+
+Verified GPU candidate remains7 h0 min7 s encoding,7 h3 min46 s fresh CLI,2.320 GiB
+sampled process RSS,259.138 MiB owned GPU,80 GiB peak work including final34 GiB
+output. Correctness is now independently verified;this does not promote a universal
+default or remove the observed15.55% time versus37.5% disk trade-off. Native/packed
+baseline and compact/coalesced flags remain available. No new timing/model change
+from checksum verification;CPU candidate94945 needs its own completion evidence.
+The profile-guided native codec94975 is already submitted;do not poll it or launch
+duplicate work. Neither other job was inspected under this notice.

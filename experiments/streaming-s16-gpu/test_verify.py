@@ -40,4 +40,12 @@ class TargetTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):MODULE['run_analyzer'](Path('/tmp/audit'),('cuda',))
         self.assertIs(sys.argv,saved)
 
+    def test_revision_resolved_once_to_immutable_object(self):
+        with patch.object(MODULE['subprocess'],'check_output',return_value='a'*40+'\n') as command:
+            self.assertEqual(MODULE['resolve_revision']('HEAD'),'a'*40)
+            self.assertEqual(command.call_count,1)
+            self.assertEqual(command.call_args.args[0],['git','rev-parse','--verify','HEAD^{commit}'])
+        with patch.object(MODULE['subprocess'],'check_output',return_value='HEAD'):
+            with self.assertRaises(ValueError):MODULE['resolve_revision']('HEAD')
+
 if __name__=='__main__':unittest.main()

@@ -6396,3 +6396,14 @@ passed. Encoding6 h3 min35 s,1.352 GiB sampled RSS,259.138 MiB owned GPU,128 GiB
 peak work/output;no timing change from audit. Full compact s17/CPU-only streaming
 s17 and full s18 remain unrun. Separate admission is needed for the planned full
 compact+coalesced GPU-block comparison;no new job submitted at this gate.
+
+
+### Compact/coalesced GPU audit passed (STREAM-074)
+
+[Full94946/audit94972 evidence](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972).
+GPU candidate independently verified after252.113 GiB reread in8 min20 s. Encoding
+7 h0 min7 s,80 GiB peak work/output,2.320 GiB sampled process RSS,259.138 MiB owned
+GPU,34 GiB tight final output. Relative native-field/packed-read baseline:37.5%
+less disk/15.55% longer observed encoding;not isolated conversion timing. CPU94945
+needs separate review;codec94975 already submitted. No default/model/large-job
+change follows checksum audit alone;keep both configurations explicit.

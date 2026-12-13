@@ -218,10 +218,10 @@ passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
 add8/16 MiB principal host buffers over native/packed. Full compact/coalesced s17 validation94945/94946 is submitted;results pending.
-[Full GPU compact/coalesced94946 passed worker checks](experiments/streaming-s17-candidate/report.md#gpu-worker-result94946-and-independent-audit-plan):
+[Full GPU compact/coalesced94946 passed independent audit94972](experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972):
 encoding7 h0 min7 s,80 GiB peak work,2.320 GiB sampled RSS,259.138 MiB owned GPU.
 Versus native/packed baseline:37.5% less working disk,15.55% longer observed encoding;
-independent audit pending,CPU94945 not inspected. Both configurations remain explicit.
+independent252.113-GiB readback passed,CPU94945 not inspected. Both configurations remain explicit.
 
 **Current low-memory candidate default:** compact temporary fields/records,
 disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "job_id": "94972",
+  "benchmark_job_id": "94946",
+  "revision": "HEAD",
+  "limits": {
+    "CPU_cores": 4,
+    "requested_host_GiB": 16,
+    "address_space_GiB": 4,
+    "GPUs": 0,
+    "worker_seconds": 1800,
+    "kill_grace_seconds": 15,
+    "scheduler_seconds": 2400
+  },
+  "started_utc": "2026-12-13T18:16:00.240302+00:00",
+  "elapsed_seconds": 499.93565205903724,
+  "audit_source_sha256": {
+    "experiments/streaming-s16-gpu/verify.py": "6398849c4d50bb6bfc021cdccd26dace39f97efff944e5e4a28d6a5db5b6c85f",
+    "experiments/streaming-s17-candidate/verify.py": "f6266ca79a4998528e87acf519c1466ffd50dc385d357bdcb19914d81a8bbd2c",
+    "experiments/streaming-s17-candidate/verify.sbatch": "3bb015557a5b8b9e4790a6784235f1b85b9ca7724de7d23436023e1e9cef5dc5",
+    "experiments/streaming-s17-candidate/analyze.py": "b1c9d1b0697e6713190837e76353c4de4c2d95267d11bcae0065c814dd65fdae",
+    "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d",
+    "experiments/streaming-s17-candidate/run.py": "d91de938791351c1baf747e246d61eda0ac6768be0e65b22619529702c5943db",
+    "experiments/streaming-s17-gpu/run.py": "fbb0e5ab6401348e5b0a9f7dd60f71eb536b431d293d88bc824a3ee7a83eaa95"
+  },
+  "analysis_sha256": "e0f68021ffb553a64903037260319c8851b47462dbab42266cf2c83b1c80b3df",
+  "peak_RSS_bytes": 47042560
+}

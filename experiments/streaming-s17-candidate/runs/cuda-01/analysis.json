@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "job_id": "94946",
+  "revision": "589bfa195d82112011516f118911dc530ff3fd23",
+  "source_files_verified": 1299,
+  "retained_payload_bytes": 81252152940,
+  "controller_seconds": 26515.972923073918,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "candidate-cuda",
+      "CLI_seconds": 25426.272111528,
+      "API_seconds": 25426.224542824,
+      "encoding_seconds": 25207.178594134,
+      "setup_seconds": 0.716672037,
+      "recovery_CLI_seconds": 335.943593003,
+      "owned_host_bytes": 2732136,
+      "owned_device_bytes": 271726104,
+      "peak_RSS_bytes": 2491445248
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-cuda-dry.json": "62bd7aaf05edc7faeecad6ab70db4ee0a711a03c65ea3e1bac3d0314e1b9fb73",
+    "candidate-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-cuda-fresh.json": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de",
+    "candidate-cuda-fresh.log": "c4664f47d927a59b3362bb005b596dea6b5370a07de5a83da71575f30d196350",
+    "candidate-cuda-fresh.pprof": "32195c70a1f8c9238bf106105be47e43b336eafc0802802d9ae56942847bfbee",
+    "candidate-cuda-recipe.json": "598eba0a70f98f6de7fd2810bd6de7db3b05988fa736de64edf6c2a9fd9ec95d",
+    "candidate-cuda-reuse.json": "ece7a8d8aa23710fc1f38b9b2d8c21cc26137212e4ecdd67cf46ddc8b3046433",
+    "candidate-cuda-reuse.log": "48c937d029a9e39d9d6beb7894f2e65679bf466e9d2189b523e7f7d54c3e2cf3",
+    "candidate-cuda-reuse.pprof": "1da7f2e08f18af7f14f8b1998409bd054518d2d5f619f3c03601d9678e5dc197",
+    "cases.json": "cceb171c1ce4adfbda677fd17b2974ad8c5e94daa9bb45c686bebcc20b12c104",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "4799264e8025134586e31ddb362717a248c90752e1deebd4a0f9202ae0039210",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-checks.log": "e28c76ecf4c71da88921fec621a9afd1fcb4df2c9138e66ae189a096c7d161c0",
+    "fixture-checks.pprof": "1fe3e6bc6d8d72c5f15d8b195eb239f75041b369ba4d1b0b3d0b542e2f82b480",
+    "fixture-spec.json": "3ae5c9df8aff562053353bf6432e98686819d12c5fbf7d4b092d7b0733c5f3d9",
+    "fixture.json": "227af84f650fc3ed776319ff46a5c1f62a2a7e77169bfae7d0db073590c6e59b",
+    "fixture.log": "0397207fbc3a42d2c41c0c50791db45d68220fc8827fec11ea0ab7f61c31e85b",
+    "fixture.pprof": "460a9561a1f58dfc0d1847cb143d422ef2c61d7b9e647aa00acb29d5550cd831",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "536aea2660f4e504a03a4599e6ad5fc8a1af0da89aff5ba542bde60e6d93f7a4",
+    "progress.jsonl": "ebe204a26ed10c890577bd8e53b47278696ae37a63bc44bc1f6340fe5bafea50",
+    "results.json": "726d333816ab17e0a899ef31b34894982766ccd209d8d96f22a3d67f489add3f"
+  },
+  "scope": "Full s17 candidate: shared compact/reuse/byte-record/coalesced/small-batch schedule, explicit CPU-only or GPU-block CUDA backend. Sealed75832 code/76706 seed71 oracle; no preprocessing or reference encoding. Complete output/commit/ordinary recovery,profiles and guards; warm HPC NFS,not consumer-hardware or full s18 validation.",
+  "reference_source": null,
+  "oracle_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/s17-full-encoding/runs/gpu-retry-02/gpu/results.json",
+    "results_sha256": "aeeebaddcb9b2afed6dc94c49a11c5a32d18954950d59c13cd441552a35948d7",
+    "revision": "ed0c0260c2eeea183658a788561517c96cd4a2de",
+    "job_id": "76706",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin": {
+        "bytes": 36507222016,
+        "sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      }
+    }
+  }
+}

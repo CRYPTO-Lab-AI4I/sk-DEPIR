@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-073, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-074, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -452,3 +452,16 @@ prefix/output paths or a public default. Complete s17/s18-width CPU/GPU forward/
 inverse transforms and real64-MiB codec tiles are measured separately. No SIMD/
 parallel/compiler speedup assumed. Await full GPU audit94972 and CPU completion
 notice without monitoring;no default or full-size runtime change from kernels.
+
+
+## GPU audit gate passed (STREAM-074)
+
+[GPU94946 independently verified by94972](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972):
+252.113 GiB readback499.936 seconds,44.863 MiB Python RSS,zero GPUs. Seven source
+seals match immutable reviewedc33bb4fd despite the recorded symbolicHEAD command;
+analysis/24 small evidence seals verified. Future audits resolve once/record full
+immutable IDs;four focused source/argv/resolution regressions passed. No runtime/
+capacity/model/default change from audit. CPU94945 and native-codec94975 remain
+separate pending completion notices,not polled or duplicated. Candidate still
+requires its own CPU evidence and explicit assessment of15.55% GPU time cost for
+37.5% less working disk. Next optimization measurement is already submitted codec.
