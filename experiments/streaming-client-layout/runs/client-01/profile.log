@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: 05c7f93c9ba8e667a074a7e64a33ddb5bfd102b9
+Type: cpu
+Time: 2026-12-13 12:30:23 CET
+Duration: 9.39s, Total samples = 1.46s (15.56%)
+Showing nodes accounting for 1.46s, 100% of 1.46s total
+Showing top 25 nodes out of 165
+      flat  flat%   sum%        cum   cum%
+     0.40s 27.40% 27.40%      0.40s 27.40%  runtime.cgocall
+     0.35s 23.97% 51.37%      0.35s 23.97%  internal/runtime/syscall/linux.Syscall6
+     0.19s 13.01% 64.38%      0.19s 13.01%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.16s 10.96% 75.34%      0.16s 10.96%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.10s  6.85% 82.19%      0.10s  6.85%  [pir-encode]
+     0.06s  4.11% 86.30%      0.06s  4.11%  runtime.memclrNoHeapPointers
+     0.04s  2.74% 89.04%      0.04s  2.74%  crypto/internal/fips140/sha256.blockSHANI
+     0.03s  2.05% 91.10%      0.03s  2.05%  [libc.so.6]
+     0.02s  1.37% 92.47%      0.02s  1.37%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.decode
+     0.02s  1.37% 93.84%      0.02s  1.37%  runtime.memmove
+     0.02s  1.37% 95.21%      0.02s  1.37%  runtime.unlock2
+     0.01s  0.68% 95.89%      0.01s  0.68%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*packedFileSink).value
+     0.01s  0.68% 96.58%      0.05s  3.42%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func5
+     0.01s  0.68% 97.26%      0.23s 15.75%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5
+     0.01s  0.68% 97.95%      0.01s  0.68%  internal/poll.(*FD).decref
+     0.01s  0.68% 98.63%      0.01s  0.68%  runtime.(*mspan).init
+     0.01s  0.68% 99.32%      0.01s  0.68%  runtime.(*spanSet).push
+     0.01s  0.68%   100%      0.01s  0.68%  runtime.madvise
+         0     0%   100%      0.01s  0.68%  bufio.(*Reader).Read
+         0     0%   100%      0.04s  2.74%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%      0.04s  2.74%  crypto/internal/fips140/sha256.block
+         0     0%   100%      0.03s  2.05%  crypto/sha256.Sum256
+         0     0%   100%      0.01s  0.68%  encoding/json/v2.Marshal
+         0     0%   100%      0.01s  0.68%  encoding/json/v2.makeStructArshaler.func1
+         0     0%   100%      0.01s  0.68%  encoding/json/v2.makeStructArshaler.func2

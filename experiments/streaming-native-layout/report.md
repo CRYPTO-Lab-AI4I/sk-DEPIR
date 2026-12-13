@@ -153,3 +153,9 @@ remains default. The shared production adapter replaces duplicated fixture dispa
 and is used by prefix/full vector paths (including row/product shortcut if selected).
 No new principal tile or arithmetic;complete small-client output/recovery is pending.
 This adds an explicit experimental route,not a measured full-size/default promotion.
+
+
+Complete client gate94954 now [passed independent CPU/GPU output and ordinary recovery](../streaming-client-layout/report.md#verified-result94954).
+Small complete encoding showed no gain (CPU9.343→10.239 seconds,GPU8.067→8.088);
+scalar remains default. Native layout stays explicit experimental;wide screen94948
+is not superseded by different small geometry and is not full-size evidence.

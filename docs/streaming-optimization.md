@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-063, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-072, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -62,10 +62,10 @@ and full s18 budgets require separate admission.
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
 | 1 — bounded pass94775; integrated in verified94839 | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
-| 2 —94776 verified; mixed,packed default | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
+| 2 —coalesced candidate94940 verified;full94945/94946 pending | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
-| 5 | Once synchronous costs are known, prototype bounded overlap of file I/O, host/device transfers and computation; preserve the synchronous CPU/GPU path. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
+| 5 —read-ahead94952 verified,no wide complete benefit | One-future-batch vector read-ahead passed race/error/correctness checks but wide CPU was flat/GPU4.83% slower with16 MiB extra principal buffers. Preserve synchronous default;revisit only if full-size profiles justify more work. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
 | 6 —94839/audit94855 verified; native s17 run94900/audit94938 verified | Integrate the successful changes, verify full s16 output/recovery, then advance admitted s17 and s18. | Use the same immutable input/code/reference with source/plugin seals. Save every phase/profile before later phases. Update the primary scaling table and projections after each relevant result. Do not spend a multi-day allocation merely because capacity fits. |
 
 Orders2–5 are conditional: reprioritize from measured complete costs, rather than
@@ -400,3 +400,23 @@ principal buffers/file/GPU traffic,native worker costs measured. Four small genu
 s10 compact/coalesced cases verify independent output,commit/options binding and
 ordinary recovery on both backends. Do not rerun full encodings or claim s18 gains
 from screens;native full s17 remains a separate future admission/integration gate.
+
+
+## Current decision after complete client94954 (STREAM-072)
+
+[All-four-case independent output/commit/ordinary recovery evidence](../experiments/streaming-client-layout/report.md#verified-result94954)
+passed. Small encoding CPU scalar9.342770/native10.238653 seconds,GPU8.067416/
+8.088221 seconds;same principal buffers/disk/GPU bytes. GPU vector phase improves
+but output/other phases offset it;CPU unchanged-phase variation precludes an
+isolated slowdown factor. Integration correctness does not promote a default.
+
+Original routes are screened on both backends. Keep scalar layout/full snapshot
+clearing/synchronous execution. Native layout remains an experimental public
+flag;other prototypes private. Current candidate remains compact/coalesced/reuse/
+small batches,with GPU blocks for CUDA. Next gate is already submitted CPU94945/
+GPU94946 complete evidence and profiles. Await completion notices,no monitoring,
+no further small sweep or unadmitted full run merely because capacity fits.
+After each notice,verify/report the completed backend separately and update the
+primary reference before selecting another optimization from measured full costs.
+Full native-layout s17 and all s18 encoding remain unrun;~26h native-GPU model
+unchanged until relevant full evidence supports a revision.

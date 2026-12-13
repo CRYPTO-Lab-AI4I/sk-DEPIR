@@ -1,0 +1,9 @@
+# STREAM-072 — completed
+
+UTC: 2026-12-13T11:34:27.378531+00:00
+
+Verified94954 [complete-client report/evidence](../experiments/streaming-client-layout/report.md#verified-result94954):1320 producing source hashes,plugin seal,payload/source hashes,independent genuine s10 Go oracle,all four scalar/native CPU/GPU dry/fresh/ordinary-recovery cases,canonical output,source/options/commit binding and guards. All20 commands exited zero/no guards. Independent readback17.801MiB under2s;controller131.970s. Output hash0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2 (1.25MiB). Principal host+managed15.238MiB,work/output3MiB,CPUzeroGPU/GPU4.093MiB unchanged across layouts.
+
+Small complete encoding CPU scalar9.342770/native10.238653s (9.59% higher),GPU8.067416/8.088221s (0.26% higher). GPU rows/columns0.271877→0.200103s but output/other phase variation offsets gain. CPU row phase tiny change vs larger unaffected coefficient shift means no isolated slowdown factor. No small-to-wide/default/ETA promotion. Scalar remains default,native explicit experimental option;prior wide94948 evidence retained separately. Padding/read-ahead remain private,full clear/synchronous defaults.
+
+README checked/updated,main scaling reference includes explicit candidate/layout s10 row,client guide/CPP API guide/report/current optimization plan updated. No source changes/repeat numerical tests needed;diff whitespace passed. All caches/profiles retained. No new job submitted or other jobs polled. Original optimization routes screened on both backends;next useful dependency is already-submitted full compact/coalesced CPU94945/GPU94946 evidence/profile on completion notice. No additional small sweep/full native-layout allocation justified now. Full native-layout s17 and all s18 encoding unrun;candidate/scalar full jobs remain independently pinned and uninspected.

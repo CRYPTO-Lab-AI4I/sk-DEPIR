@@ -1,0 +1,11 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-13T11:29:37.25089761Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001365}
+{"utc":"2026-12-13T11:29:37.253715779Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.002819536}
+--- PASS: TestStreamingPublicRecovery (0.03s)
+=== RUN   TestStreamingPublicBackendAdmission
+--- PASS: TestStreamingPublicBackendAdmission (0.00s)
+=== RUN   TestStreamingPublicVectorLayout
+{"utc":"2026-12-13T11:29:37.270024069Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":7.34e-7}
+{"utc":"2026-12-13T11:29:37.270035943Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012608}
+--- PASS: TestStreamingPublicVectorLayout (0.00s)
+PASS

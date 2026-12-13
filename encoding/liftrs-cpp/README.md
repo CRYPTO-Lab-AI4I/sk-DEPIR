@@ -494,4 +494,5 @@ The client may explicitly select the same binding with
 `StreamingClientOptions.VectorLayout = "native"` or `pir-encode -vector-layout native`.
 Both CPU/GPU client backends share the adapter;empty/scalar preserves the default.
 [Complete small-client integration gate](../../experiments/streaming-client-layout/report.md)
-checks output/source binding and ordinary recovery;full-size benefit remains unmeasured.
+passed94954 output/source binding and ordinary recovery on both backends;small complete
+encoding showed no speedup. Scalar remains default;full-size benefit remains unmeasured.

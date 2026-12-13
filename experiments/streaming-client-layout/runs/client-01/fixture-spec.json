@@ -1,0 +1,77 @@
+{
+  "s": 10,
+  "t": 5,
+  "k": 146641,
+  "n": 1048576,
+  "support_width": 8,
+  "code_sha256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+  "support_sha256": "21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693",
+  "origin": "distributed-discovery-restart/recovery-01/cold",
+  "provenance": "distributed-discovery-restart/runs/recovery-01/results.json",
+  "tile_bytes": 1048576,
+  "transpose_edge": 512,
+  "fuse_levels": 8,
+  "backends": [
+    "cpu",
+    "cuda"
+  ],
+  "fixture_checks": "^TestStreaming(PublicVectorLayout|PublicRecovery|PublicBackendAdmission)$",
+  "schedules": [
+    {
+      "prefix": "scalar-",
+      "backends": [
+        "cpu"
+      ],
+      "vector_layout": "scalar",
+      "gpu_blocks": false,
+      "cuda_library": "libliftrs-cuda.so",
+      "fuse_levels": 8,
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced"
+    },
+    {
+      "prefix": "scalar-",
+      "backends": [
+        "cuda"
+      ],
+      "vector_layout": "scalar",
+      "gpu_blocks": true,
+      "cuda_library": "libliftrs-cuda.so",
+      "fuse_levels": 8,
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced"
+    },
+    {
+      "prefix": "native-",
+      "backends": [
+        "cpu"
+      ],
+      "vector_layout": "native",
+      "gpu_blocks": false,
+      "cuda_library": "libliftrs-cuda.so",
+      "fuse_levels": 8,
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced"
+    },
+    {
+      "prefix": "native-",
+      "backends": [
+        "cuda"
+      ],
+      "vector_layout": "native",
+      "gpu_blocks": true,
+      "cuda_library": "libliftrs-cuda.so",
+      "fuse_levels": 8,
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced"
+    }
+  ]
+}

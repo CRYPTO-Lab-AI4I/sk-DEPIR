@@ -1,6 +1,6 @@
 # Complete client validation of optional native vector layout
 
-STREAM-071, December13,2026. **Experimental explicit option;not a default promotion.**
+STREAM-071/072, December13,2026. **94954 passed and verified;experimental explicit option,not a default promotion.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [controller regression](test_controller.py),
 [analyzer](analyze.py), [shared client harness](../streaming-client-cli/run.py),
 [public option](../../encoding/liftrs-shared/streaming_api.go),
@@ -8,7 +8,7 @@ STREAM-071, December13,2026. **Experimental explicit option;not a default promot
 [CLI flags](../../cmd/pir-encode/main.go),
 [public planner regression](../../encoding/liftrs-shared/streaming_api_test.go),
 [CLI regression](../../cmd/pir-encode/main_test.go).
-Source/commands/results pinned in receipt on submission. Complete-client result pending.
+Source/commands/results pinned in receipt on submission. Complete small-client result is verified below.
 
 ## Why this gate
 
@@ -106,3 +106,59 @@ Public option/CLI/controller/budget/shell/source/path/fresh namespace/free-space
 retained small source and exact scheduler test-only passed. Native/CUDA complete
 client/oracle/recovery checks run inside allocation. No monitoring or result claim;
 full94945/94946 were not inspected and keep their pinned scalar layout.
+
+
+## Verified result94954
+
+[Receipt](submission.json), [results](runs/client-01/results.json),
+[analysis](runs/client-01/analysis.json), [cases](runs/client-01/cases.json),
+[profile summary](runs/client-01/profile.log), [Slurm log](slurm-94954.log).
+Source6dba735f,1320 producing source hashes,plugin seal,all payload/source hashes,
+independent Go reference,all four dry/fresh/recovery cases,canonical output,
+commit/source/options binding,public option/backend checks and resource guards
+passed. All20 commands exited zero,no guards. Source/plugin/payload independent
+analysis completed under2 seconds,including18665972 bytes (17.801 MiB) readback.
+Controller131.970 seconds;profiles and reusable code/input/work/output retained.
+
+HPC4 CPU workers/one H200,16 GiB requested RAM,profiled warm shared NFS:
+
+| Layout/backend | Encoding | Fresh CLI incl setup/flush | Recovery CLI | Sampled peak process RSS | Owned GPU |
+|---|---:|---:|---:|---:|---:|
+| Scalar / CPU-only |9.342770 seconds |9.401164 seconds |0.063174 seconds |37.371 MiB |0 |
+| Native / CPU-only |10.238653 seconds |10.284025 seconds |0.058347 seconds |37.125 MiB |0 |
+| Scalar / GPU-assisted |8.067416 seconds |9.353247 seconds |0.052160 seconds |160.781 MiB |4.093 MiB |
+| Native / GPU-assisted |8.088221 seconds |9.391504 seconds |0.051582 seconds |159.734 MiB |4.093 MiB |
+
+All principal host+managed plans15.238 MiB,work plus growing output3 MiB,tight final
+output1310720 bytes (1.25 MiB). CPU owned metadata250104 bytes,GPU host metadata
+262384 bytes unchanged across layouts;CUDA context/driver extra. No inferred
+memory saving from small RSS variation. Ordinary recovery uses no native/CUDA
+backend. All output hashes:
+`0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2`.
+
+Observed complete native encoding CPU9.59% higher time,GPU0.26% higher. GPU
+row/column phase0.271877→0.200103 seconds (26.4% lower),but
+coefficient time3.836838→3.771787 and output4.230538→4.316195 seconds offset that
+component benefit. CPU rows/columns1.073824→1.085419 while coefficient5.025490→
+5.792684/output4.316737→4.445946;unchanged-phase variation means the complete
+CPU difference is not an isolated layout penalty. This one fixed-order small
+run establishes integration/recovery correctness,not statistical speedup or a
+universal regression factor. Do not compare9-second compact/reuse NFS cases with
+older1-second standard-layout s10 cases as though only vector layout changed.
+
+### Decision and next gate
+
+All three original routes have now been screened on both backends: native layout
+94948 plus complete client94954,padding94950,read-ahead94952. Scalar layout/full
+clearing/synchronous execution remain defaults. Native is an explicit experimental
+public option;padding/read-ahead remain private. Current low-memory candidate
+remains compact fields/records,reuse,coalesced reads,small batches,GPU blocks only
+for CUDA,with scalar layout. No default,full-size forecast or larger allocation
+is justified by these small screens.
+
+Next useful gate is the already submitted full compact/coalesced CPU94945 and
+GPU94946 result/profile/evidence. Do not poll them or submit another small sweep
+while awaiting their completion notices. On each notice,verify that backend's
+output/provenance/resources,update the primary table,and use measured full-size
+phase costs to choose further native/layout/source-I/O work. No full-size native
+layout or s18 encoding has been run or admitted by this integration test.

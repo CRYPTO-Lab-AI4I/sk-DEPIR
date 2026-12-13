@@ -242,8 +242,10 @@ GPU4.8% slower with16 MiB extra buffers). Synchronous remains default.
 
 [Explicit native vector layout](docs/streaming-client.md#explicit-experimental-vector-layout)
 is available with `-vector-layout native` on either backend;scalar stays default.
-[Complete paired CPU/GPU client validation](experiments/streaming-client-layout/report.md)
-is the next integration gate;no new full-size speedup is claimed.
+[Complete paired CPU/GPU client validation94954 passed](experiments/streaming-client-layout/report.md#verified-result94954),
+including independent output and ordinary recovery. Small encoding times were
+CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no end-to-end speedup or default
+promotion. Next useful evidence is the submitted full compact/coalesced pair.
 
 ## Implementation and validation history
 
