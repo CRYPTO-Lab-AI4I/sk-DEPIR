@@ -64,7 +64,7 @@ func fileSpectrumProduct[Word transposeWord](p fileFFTPlan, work, scratch *os.Fi
 		apply = func(left, right []Word) error {
 			count := uint64(len(left))
 			rows := func(inverse bool) error {
-				return rankVectorRows(left, offset/p.Columns, count/p.Columns, p.Columns, p.TileWords, false, inverse, backend.Vectors, nil)
+				return rankVectorRowsLayout(left, offset/p.Columns, count/p.Columns, p.Columns, p.TileWords, false, inverse, backend.Vectors, backend.Layout, nil)
 			}
 			if e := rows(false); e != nil {
 				return e

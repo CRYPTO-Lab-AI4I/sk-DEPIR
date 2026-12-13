@@ -186,3 +186,19 @@ func TestCommandBackendReadOverrides(t *testing.T) {
 		t.Fatal("accepted invalid read mode")
 	}
 }
+
+func TestCommandVectorLayoutOverride(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if err := run([]string{"-config", path, "-dry-run", "-vector-layout", "native"}, &out, &logs); err != nil {
+		t.Fatal(err)
+	}
+	var got report
+	if err := json.Unmarshal(out.Bytes(), &got); err != nil || got.Plan.Options.VectorLayout != "native" {
+		t.Fatal("layout flag lost", err)
+	}
+	out.Reset()
+	if err := run([]string{"-config", path, "-dry-run", "-vector-layout", "invalid"}, &out, &logs); err == nil {
+		t.Fatal("invalid layout accepted")
+	}
+}

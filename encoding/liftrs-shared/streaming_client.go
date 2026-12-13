@@ -11,6 +11,7 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	VectorLayout                                              string `json:",omitempty"`
 	GPUBlocks                                                 bool   `json:",omitempty"`
 	FieldPacking                                              string `json:",omitempty"` // Native default or explicit byte field storage, requiring reuse.
 	DiskMode                                                  string `json:",omitempty"` // Empty/standard or explicit reuse; never auto-selected.
@@ -59,6 +60,9 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	if o.Backend != "cpu" && o.Backend != "cuda" {
 		return p, fmt.Errorf("explicit client cpu/cuda backend required")
+	}
+	if o.VectorLayout != "" && o.VectorLayout != "scalar" && o.VectorLayout != "native" {
+		return p, fmt.Errorf("client vector layout must be scalar or native")
 	}
 	if o.GPUBlocks && o.Backend != "cuda" {
 		return p, fmt.Errorf("GPU blocks require explicit CUDA backend")

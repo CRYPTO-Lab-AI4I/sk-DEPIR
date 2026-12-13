@@ -193,3 +193,37 @@ func TestStreamingPublicGPUBlocks(t *testing.T) {
 		t.Fatal("GPU blocks accepted by CPU backend")
 	}
 }
+
+func TestStreamingPublicVectorLayout(t *testing.T) {
+	_, rawCode, _, _ := coefficientFileFixture(t, 4)
+	h, err := ReadScalingCodeHeader(bytes.NewReader(rawCode))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "")
+		if backend == "cuda" {
+			o.CUDAPath = "/trusted/plugin.so"
+		}
+		before, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := json.Marshal(o)
+		if err != nil || bytes.Contains(raw, []byte("VectorLayout")) {
+			t.Fatal("default layout recipe changed", err)
+		}
+		o.VectorLayout = "native"
+		after, err := PlanStreamingClient(h, o)
+		if err != nil || after.Options.VectorLayout != "native" || after.internal.Options.VectorLayout != "native" {
+			t.Fatal("explicit layout lost", err)
+		}
+		if before.EncodingHostBytes != after.EncodingHostBytes || before.DeviceBytes != after.DeviceBytes || before.WorkspaceBytes != after.WorkspaceBytes {
+			t.Fatal("layout changed principal buffers")
+		}
+		o.VectorLayout = "invalid"
+		if _, err = PlanStreamingClient(h, o); err == nil {
+			t.Fatal("invalid layout accepted")
+		}
+	}
+}

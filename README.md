@@ -240,6 +240,11 @@ with mixed s16 results and unchanged buffers/I/O;it remains private/default-fals
 passed race/correctness94952 but showed no wide complete benefit (CPU flat,
 GPU4.8% slower with16 MiB extra buffers). Synchronous remains default.
 
+[Explicit native vector layout](docs/streaming-client.md#explicit-experimental-vector-layout)
+is available with `-vector-layout native` on either backend;scalar stays default.
+[Complete paired CPU/GPU client validation](experiments/streaming-client-layout/report.md)
+is the next integration gate;no new full-size speedup is claimed.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

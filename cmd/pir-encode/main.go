@@ -122,6 +122,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
+	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
 	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
 	taylorReads := f.String("taylor-reads", "", "packed/coalesced reads for both prefix and full transforms")
 	gpuBlocks := f.Bool("gpu-blocks", false, "explicit CUDA Taylor blocks; use =false to override a recipe")
@@ -145,6 +146,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	if *diskMode != "" {
 		r.Options.DiskMode = *diskMode
+	}
+	if *vectorLayout != "" {
+		r.Options.VectorLayout = *vectorLayout
 	}
 	if *backend != "" {
 		r.Options.Backend = *backend

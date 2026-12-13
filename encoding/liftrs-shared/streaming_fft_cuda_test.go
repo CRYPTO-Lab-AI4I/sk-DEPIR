@@ -141,15 +141,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 			}
 		}
 		if len(tuning) > 0 && tuning[0].NativeLayout {
-			backend.Layout = func(source, destination []Word, rows, columns uint64) error {
-				switch src := any(source).(type) {
-				case []uint32:
-					return cpp.Transpose32(src, any(destination).([]uint32), rows, columns, 4)
-				case []uint64:
-					return cpp.Transpose64(src, any(destination).([]uint64), rows, columns, 4)
-				}
-				return fmt.Errorf("unsupported native layout word")
-			}
+			backend.Layout = cppVectorLayout[Word](4)
 		}
 		if len(tuning) > 0 {
 			backend.SelectiveClear = tuning[0].SelectiveClear

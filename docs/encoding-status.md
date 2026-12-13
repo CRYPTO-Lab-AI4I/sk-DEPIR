@@ -92,6 +92,10 @@ justifying extra16 MiB. Synchronous remains default;read-ahead private.
 [Exact matrix and limits](../experiments/streaming-vector-read-ahead/report.md#verified-result94952).
 No full-size capacity or ETA change.
 
+[Optional native-layout client integration](../experiments/streaming-client-layout/report.md)
+adds explicit `-vector-layout scalar|native` for both backends;complete small-client
+validation is pending. Scalar stays default;full94945/94946 remain separately pinned.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

@@ -388,3 +388,15 @@ private;no further full run or ETA change justified by this screen. Native layou
 is the strongest remaining wide hybrid screen (8.79% lower);next gate is explicit
 API/CLI integration plus complete CPU/GPU client/ordinary recovery validation.
 Full94945/94946 configurations remain pinned and uninspected.
+
+
+## Explicit native-layout client gate (STREAM-071)
+
+[Concrete paired CPU/GPU client/recovery validation](../experiments/streaming-client-layout/report.md).
+`VectorLayout` / `-vector-layout scalar|native` is shared across CPU/CUDA prefix/full
+paths;old empty JSON omitted,scalar default unchanged. Reuse production adapter
+in fixtures and row/product shortcut to avoid duplicated selection logic. Same
+principal buffers/file/GPU traffic,native worker costs measured. Four small genuine
+s10 compact/coalesced cases verify independent output,commit/options binding and
+ordinary recovery on both backends. Do not rerun full encodings or claim s18 gains
+from screens;native full s17 remains a separate future admission/integration gate.

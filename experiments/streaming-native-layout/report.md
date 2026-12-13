@@ -143,3 +143,13 @@ snapshot padding initialization,with poisoned-buffer/boundary tests and complete
 CPU/GPU parity/timing in the same bounded envelope;distributed ownership and
 inactive zeros must remain exact. I/O overlap still requires a separate explicit
 buffer/dependency ledger. No full-size native-layout run launched.
+
+
+## Optional client integration gate
+
+STREAM-071. [Complete client CPU/GPU validation](../streaming-client-layout/report.md)
+now exercises explicit `VectorLayout: "native"` / `-vector-layout native`;scalar
+remains default. The shared production adapter replaces duplicated fixture dispatch
+and is used by prefix/full vector paths (including row/product shortcut if selected).
+No new principal tile or arithmetic;complete small-client output/recovery is pending.
+This adds an explicit experimental route,not a measured full-size/default promotion.

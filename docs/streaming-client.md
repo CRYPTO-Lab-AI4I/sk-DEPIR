@@ -71,6 +71,7 @@ No live job logs/results need inspection to establish these submitted settings.
 |---|---|---|---|
 | Optional CUDA backend;CPU remains supported | `Backend: "cuda"` with explicit plugin/device/budgets;CPU is `Backend: "cpu"`. [Build guide](#build-and-backend-choice),[full s16 evidence](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855). | Needs CUDA-compatible GPU/toolchain and separate device capacity. Ordinary CPU builds need no CUDA. Both execute the same verified code/representation;GPU and CPU-only timing must not be conflated. | Yes,one H200 |
 | GPU fused Taylor blocks,public | Recipe `GPUBlocks: true`;false/omitted keeps CPU blocks within CUDA backend. [Selection/API](#explicit-gpu-fused-taylor-blocks),[bounded94797](../experiments/streaming-gpu-blocks/report.md#verified-result94797),[complete s10 gate94838](../experiments/streaming-client-blocks/report.md#verified-result94838),[full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855). | Full s16 encoding3990.755→3117.731 seconds,21.9% lower time;owned GPU257.569 MiB/work20 GiB unchanged. Adds a block upload/download:56 GiB each way per full s16 encoding,448 GiB each way projected at s17. Complete s17 benefit unknown. | Yes |
+| Experimental native vector layout,public explicit option | `VectorLayout: "native"` or `-vector-layout native`;empty/scalar keeps Go packing. [Bounded94948](../experiments/streaming-native-layout/report.md#verified-result94948),[complete paired client gate](../experiments/streaming-client-layout/report.md). | Same principal tiles,file/GPU traffic;C++ worker creation/stacks remain costs. Wide compact hybrid screen8.79% lower complete time,CPU0.64% lower(inconclusive),s16 hybrid0.47% higher. Complete small-client validation pending;no full-size/default promotion. | No,scalar retained |
 | Disk reuse,public | CLI `-disk-mode reuse` or `DiskMode: "reuse"`;requires bucket output. [Usage](#optional-disk-reuse-prototype),[paired s10 measurements94476](../experiments/streaming-disk-scale/report.md#verified-result-94476);used in full s16 and94900. | Reuses/transforms/consumes private files to lower peak disk;can add row/chunk moves,truncation/index work. At s10,work16→8 MiB but encoding1.437→5.301 seconds CPU/0.500→4.708 seconds GPU. Tiny warm-NFS penalty is not a full-size forecast. Consumed intermediates cannot be reused after failure;completed recovery remains supported. | Yes |
 | Byte temporary output records,public | `-record-packing byte` with reuse,or `Output.RecordPacking: "byte"`. [Usage](#optional-temporary-record-packing),[94477](../experiments/streaming-byte-records/report.md#verified-result-94477);used in full s16 and94900. | Drops redundant record bits/common bucket prefixes;adds pack/unpack checks. s10 work8→4 MiB,roughly unchanged complete latency in two trials. With s16/b12,capacity model32→20 GiB;20 GiB measured in the full selected route. At s17 native8-byte field files still set128-GiB peak. Final codeword remains tight either way. | Yes |
 | Byte temporary fields,public | `-field-packing byte` with reuse;combine byte records,or `FieldPacking: "byte"`. [Usage](#optional-temporary-field-packing),[small/full-field validation94478](../experiments/streaming-byte-fields/report.md#verified-result-94478),[current wide kernel comparisons](../experiments/streaming-gpu-blocks/report.md#verified-result94797). | Eight-byte temporary field slots become5 bytes at s17/18. Joint field/record work projects128→80 GiB at s17,512→384 GiB at s18. Adds one bounded conversion tile and CPU conversion;GPU transfers and public artifact size stay native. Historical s10 CPU/GPU costs were~16%/~22% higher;later codec work changed that path. Current full s17/18 trade-off unknown. | No,native fields |
@@ -89,7 +90,9 @@ Byte-field/record storage,coalesced reads and GPU blocks are independent setting
 not separate implementations of the mathematical encoder. Tested combinations
 are not proof that every combination is faster or validated at every s. Full
 s17 compact/coalesced validation is submitted as CPU94945/GPU94946;completed results pending. Dense bit-packed
-workfiles and asynchronous overlap remain designs,not invokable public routes.
+workfiles remain a design. Vector read-ahead and padding-only initialization are
+verified private prototypes with mixed/no wide complete benefit;neither is a
+public client switch or enabled by default.
 
 Earlier resident reuse/compact/file-streamed/disk-backed CPU/GPU architectures
 have their own evidence/status/capacity rows in the [scaling reference](encoding-status.md#preprocessing).
@@ -787,3 +790,18 @@ without CUDA and GPUBlocks remains explicitly selected.
 Latest full wide-field status: [s17 run94900 independently verified by94938](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938).
 Native GPU blocks/reuse/byte records were exercised;five-byte fields and other
 optional combinations remain at their separately linked evidence levels.
+
+
+## Explicit experimental vector layout
+
+`StreamingClientOptions.VectorLayout` accepts `"native"` or `"scalar"`;empty keeps
+scalar behavior and is omitted from JSON for old source-binding compatibility.
+CLI `-vector-layout native` overrides a recipe;`-vector-layout scalar` retains the
+original packing. Native layout uses the existing checked C++ transpose for both
+CPU and CUDA prefix/full vector tiles;it does not change arithmetic,representation,
+GPU transfers or principal buffers. It may add native thread overhead and is not
+a universal speedup. Ordinary builds can plan/recover an explicitly selected layout
+without loading native/CUDA libraries. The selection participates in managed
+source/options binding. [Complete CPU/GPU client validation](../experiments/streaming-client-layout/report.md)
+is pending;[wide bounded evidence94948](../experiments/streaming-native-layout/report.md#verified-result94948)
+is not full-size performance support. Scalar is still the default.

@@ -48,6 +48,20 @@ func cppFileFFTBackend[Word transposeWord](m *cpp.WideMatrix, p fileFFTPlan, wor
 	}
 }
 
+// Both client backends share this optional layout adapter; CUDA still owns its
+// arithmetic/transfer selection. No additional tile or Go pointer is retained.
+func cppVectorLayout[Word transposeWord](workers int) func([]Word, []Word, uint64, uint64) error {
+	return func(source, destination []Word, rows, columns uint64) error {
+		switch src := any(source).(type) {
+		case []uint32:
+			return cpp.Transpose32(src, any(destination).([]uint32), rows, columns, workers)
+		case []uint64:
+			return cpp.Transpose64(src, any(destination).([]uint64), rows, columns, workers)
+		}
+		return fmt.Errorf("unsupported native layout word")
+	}
+}
+
 func cppFileProduct[Word transposeWord](m *cpp.WideMatrix, workers int) func([]Word, []Word) error {
 	return func(a, b []Word) error {
 		var err error
@@ -99,5 +113,9 @@ func newCPUStreamingBackend[Word transposeWord](p fileClientPlan) (out streaming
 		return out, fmt.Errorf("native metadata exceeds host reserve")
 	}
 	out = streamingBackendOwner[Word]{backend: fileClientBackend[Word]{Name: "cpu", Prefix: cppFileFFTBackend[Word](pre, p.Prefix, p.Options.Workers), Full: cppFileFFTBackend[Word](full, p.Full, p.Options.Workers), PrefixProduct: cppFileProduct[Word](pre, p.Options.Workers), FullProduct: cppFileProduct[Word](full, p.Options.Workers), Tags: cppFileTags[Word](tags, p.Options.Workers), OwnedDeviceBytes: func() uint64 { return 0 }}, close: closeAll, hostBytes: owned}
+	if p.Options.VectorLayout == "native" {
+		out.backend.Prefix.Layout = cppVectorLayout[Word](p.Options.Workers)
+		out.backend.Full.Layout = cppVectorLayout[Word](p.Options.Workers)
+	}
 	return out, nil
 }

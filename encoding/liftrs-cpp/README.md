@@ -488,3 +488,10 @@ creation overhead remain runtime costs;native failures can partially write the
 destination. Example: `Transpose64(input, output, 33, 65, 4)` with two2145-word
 slices. [Focused tests](transpose_test.go),[streaming layout experiment](../../experiments/streaming-native-layout/report.md).
 The streaming comparison is experimental;normal client selection remains unchanged.
+
+
+The client may explicitly select the same binding with
+`StreamingClientOptions.VectorLayout = "native"` or `pir-encode -vector-layout native`.
+Both CPU/GPU client backends share the adapter;empty/scalar preserves the default.
+[Complete small-client integration gate](../../experiments/streaming-client-layout/report.md)
+checks output/source binding and ordinary recovery;full-size benefit remains unmeasured.
