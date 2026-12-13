@@ -58,7 +58,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |18 |Not run; projected encoding 4–12 days |Not run;GPU-block model encoding~26 hours from measured s17,coarse24–80 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
 
 [Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)
-is prepared under the existing bounded budget: s18 arithmetic on2^22 values,
+is submitted as94940 under the existing bounded budget: s18 arithmetic on2^22 values,
 GPU blocks plus CPU controls; no new full encoding result or capacity change.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

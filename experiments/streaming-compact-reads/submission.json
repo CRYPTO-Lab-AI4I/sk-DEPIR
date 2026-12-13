@@ -1,0 +1,23 @@
+{
+  "job_id": "94940",
+  "name": "four-way-01",
+  "recorded_utc": "2026-12-13T09:56:46.638215+00:00",
+  "revision": "926c2f723245ba132df52073ff188c290841c50a",
+  "source_preflight_inputs": 1293,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-compact-reads/slurm-%j.log",
+    "experiments/streaming-compact-reads/run.sbatch",
+    "four-way-01",
+    "--revision",
+    "926c2f723245ba132df52073ff188c290841c50a"
+  ],
+  "results": "experiments/streaming-compact-reads/runs/four-way-01",
+  "log": "experiments/streaming-compact-reads/slurm-94940.log",
+  "cache": ".cache/liftrs/streaming-compact-reads/four-way-01",
+  "resources": "HPC one H200 /one node /4 CPU cores /16 GiB requested RAM /12 GiB process RSS guard /8 GiB Go soft cap /512 MiB owned GPU cap,context extra /2 GiB new retained cache /4 GiB scratch /600s numerical plus15s flush /1200s controller /1800s scheduler,no requeue",
+  "admission": "User explicitly requested the four-way bounded comparison; existing admitted bounded resource envelope unchanged. No full s17 compact or full s18 encoding admission.",
+  "scope": "s18-width dimension22 native/five-byte x packed/coalesced, CPU controls and explicit GPU blocks, forward/inverse; four configurations/16 numerical samples, one binary/plugin, independent native oracle and exact buffer/I/O/transfer checks.",
+  "scheduler_stderr": ""
+}

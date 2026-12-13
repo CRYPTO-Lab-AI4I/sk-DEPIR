@@ -102,3 +102,12 @@ profiling are included. A reduction in file bytes alone does not establish a
 runtime improvement. Keep slow/mixed options explicit; a full compact s17
 end-to-end comparison remains a later separately reviewed step. This job does
 not authorize full s18 or additional full-size encoding modes.
+
+
+## Submitted94940
+
+[Receipt](submission.json), pinned926c2f72,1293 source inputs preflighted.
+Results `runs/four-way-01/`, log `slurm-94940.log`, retained cache as above.
+Offline regressions,budget check,shell syntax,source/path/fixture/fresh namespace/
+free-space checks and scheduler test-only passed. Numerical compilation and
+correctness run inside the admitted allocation. No result or monitoring.

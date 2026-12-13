@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 09:57 | STREAM-064 | Handoff | [Four-way bounded comparison94940 submitted](2026-12-13-0957-codex-stream-064-handoff.md) |
 | 2026-12-13 09:54 | STREAM-064 | Started | [Four-way compact-field and Taylor-read comparison](2026-12-13-0954-codex-stream-064-started.md) |
 | 2026-12-13 09:49 | STREAM-063 | Handoff | [Full s17 worker passed; independent CPU audit94938 submitted](2026-12-13-0949-codex-stream-063-handoff.md) |
 | 2026-12-13 09:46 | STREAM-063 | Started | [Assess full s17 streaming94900 and independent evidence audit](2026-12-13-0946-codex-stream-063-started.md) |
