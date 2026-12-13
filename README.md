@@ -189,7 +189,7 @@ The older standard-layout s14 resource request remains deferred.
 The [optimization plan and first native I/O candidate](docs/streaming-optimization.md)
 prioritize serialization, Taylor traffic, file passes and remaining CPU work.
 No further batch-only sweep is planned. Current s18 GPU-block model is about26 hours from measured wide-field s17
-(coarse24–80 hours), CPU 4–12 days; full s18 streaming remains unrun.
+(coarse24–80 hours), CPU 4–12 days;compact/coalesced GPU model~30h. Full s18 streaming remains unrun.
 The first native-I/O comparison94774 stopped at a quick-test selection error
 after its baseline passed. [Correction and preserved partial evidence](experiments/streaming-native-io/report.md#failed94774-preserved-partial-evidence-and-selector-correction);
 [Retry94775 passed](experiments/streaming-native-io/report.md#verified-result94775):
@@ -218,6 +218,11 @@ passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
 add8/16 MiB principal host buffers over native/packed. Full compact/coalesced s17 validation94945/94946 is submitted;results pending.
+[Full GPU compact/coalesced94946 passed worker checks](experiments/streaming-s17-candidate/report.md#gpu-worker-result94946-and-independent-audit-plan):
+encoding7 h0 min7 s,80 GiB peak work,2.320 GiB sampled RSS,259.138 MiB owned GPU.
+Versus native/packed baseline:37.5% less working disk,15.55% longer observed encoding;
+independent audit pending,CPU94945 not inspected. Both configurations remain explicit.
+
 **Current low-memory candidate default:** compact temporary fields/records,
 disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using
 CUDA. [Paired full CPU-only/GPU-assisted s17 validation](experiments/streaming-s17-candidate/report.md)

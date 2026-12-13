@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-072, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-073, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -420,3 +420,22 @@ After each notice,verify/report the completed backend separately and update the
 primary reference before selecting another optimization from measured full costs.
 Full native-layout s17 and all s18 encoding remain unrun;~26h native-GPU model
 unchanged until relevant full evidence supports a revision.
+
+
+## GPU candidate94946 worker result and codec priority (STREAM-073)
+
+[Exact result/trade-off/audit plan](../experiments/streaming-s17-candidate/report.md#gpu-worker-result94946-and-independent-audit-plan).
+GPU full candidate7 h0 min7 s,80 GiB work,2.320 GiB sampled RSS,259.138 MiB owned
+GPU. Worker reference/output/ordinary recovery passed;independent audit pending.
+CPU94945 uninspected. Native/packed baseline6 h3 min35 s/128 GiB:observed candidate
+15.55% longer encoding for37.5% less disk,not isolated conversion timing or default
+promotion. Keep both flags/routes,await separate CPU evidence. No tiny-screen
+penalty extrapolation;full candidate cost now measured on GPU.
+
+New flat CPU profile readFieldWords18.42%/writeFieldWords4.08%,vector rearrangement
+10.87%,cgo22.46%,syscalls13.36%. Inclusive reader24.95% includes I/O/callees. Next
+bounded target is checked native five-byte decode/encode in the same word/raw
+buffers,with exact padding/range/error semantics and both CPU/GPU complete tests.
+No extra principal memory/file/GPU traffic or automatic mode selection. Native s18
+model~26h retained;compact/coalesced model~30h from measured wide baseline,coarse
+24–80h not bounds. No full s18 or codec full-size admission.

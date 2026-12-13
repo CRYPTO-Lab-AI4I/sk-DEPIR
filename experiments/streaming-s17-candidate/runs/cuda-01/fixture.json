@@ -1,0 +1,18 @@
+{
+  "code_sha256": "bf61a05605bb446f633411151ef6da11a736b7d5065a777fde615aa9acc71076",
+  "input_bytes": 8237703182,
+  "input_preparation_seconds": 373.867381667,
+  "input_sha256": "77863dcc1970054681326bbe7609771d0c001ecf5373b1b08c432f337a6e9968",
+  "k": 3876566203,
+  "message_seed": 71,
+  "n": 17179869184,
+  "output_sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1",
+  "packed_output_bytes": 36507222016,
+  "reference": "historical-packed",
+  "reference_seconds": 0,
+  "reference_workspace_bytes": 0,
+  "s": 17,
+  "scope": "Retained verified HPC packed output; only deterministic seed-matched input generated with bounded buffers. No reference encoding or full arithmetic independence claim.",
+  "support_sha256": "",
+  "t": 5
+}

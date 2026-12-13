@@ -1,6 +1,8 @@
 # Full s17 candidate validation on CPU and GPU
 
-STREAM-067, December13,2026. **Current candidate default:** disk reuse,byte temporary
+STREAM-067/073, December13,2026. **GPU94946 passed worker checks;independent audit pending. CPU94945 not inspected under this notice.**
+
+**Current candidate default:** disk reuse,byte temporary
 fields and output records,coalesced Taylor reads,small default Taylor batches.
 GPU-assisted candidate selects GPU blocks;CPU-only uses the same representation
 and schedule without CUDA. Candidate status does not change library option defaults.
@@ -110,3 +112,75 @@ results `runs/cuda-01/`,log `slurm-gpu-94946.log`. Source589bfa19,1299 build inp
 Both exact scheduler test-only checks passed,header plans and free384-GiB storage
 headroom verified. Candidate presets/configuration tests passed. No monitoring.
 Subsequent optimization commits cannot change the pinned allocation source.
+
+
+## GPU worker result94946 and independent audit plan
+
+[GPU receipt](submission-cuda-01.json), [results](runs/cuda-01/results.json),
+[cases](runs/cuda-01/cases.json), [profile summary](runs/cuda-01/profile.log),
+[profile](runs/cuda-01/candidate-cuda-fresh.pprof), [Slurm log](slurm-gpu-94946.log).
+Source589bfa19;HPC one H200/four CPU workers/16 GiB requested RAM,profiled warm NFS.
+Explicit byte fields/records,reuse,coalesced reads,small batches,GPU blocks,scalar
+vector layout/full clearing/synchronous I/O. No later prototype changed this run.
+
+| Worker measurement | Result |
+|---|---|
+| Encoding |25207.179 seconds (**7 h0 min7 s**) |
+| Coefficients / output ordering+packing |22212.162 /2995.017 seconds (6 h10 min12 s /49 min55 s) |
+| Fresh CLI incl verification/setup/flush |25426.272 seconds (7 h3 min46 s) |
+| Entire controller incl builds,fixture,recovery,profile |26515.973 seconds (7 h21 min56 s) |
+| Sampled peak process-group RSS |2376.027 MiB (**2.320 GiB**),not whole-node/page-cache memory |
+| Owned GPU allocations |259.138 MiB,context/driver extra |
+| Peak work plus growing output |**80 GiB**,including final34-GiB tight output |
+| Ordinary-build completed recovery |335.944 seconds (5 min36 s),no backend allocation |
+| Canonical output SHA256 |90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1 |
+
+All11 commands exited zero,no guards. Full source/oracle/output checks and ordinary
+recovery passed in worker. Offline review checked receipt/revision,1299 build-input
+hashes,exact fixture/config,producing verifier cases,command guards and file extents.
+**Independent post-run checksum audit pending.** No result asserted for CPU94945.
+
+Compared with [native-field/packed-read94900](../streaming-s17-gpu/report.md#independently-verified94900-after-audit94938):
+work128→80 GiB (37.5% lower),encoding21814.999→25207.179 seconds (**15.55% higher**),
+sampled RSS1.352→2.320 GiB,owned GPU unchanged259.138 MiB. This compares two complete
+configurations at different times/source revisions,not an isolated conversion
+factor or statistical paired test. Both explicit paths remain available;candidate
+is provisional,no automatic API default or slower-mode promotion. CPU trade-off
+must use its own completed evidence. Narrow bounded4.1% penalty was not a full-size
+prediction and is superseded for this observed configuration comparison.
+
+Coefficient file reads24354344356784→12933280278431 bytes (46.90% lower),writes
+6356535869440→3972834918400 (37.5% lower). These are API totals,not retained disk or
+physical network traffic. Taylor13842.111 seconds (54.9% of encoding),transpose
+3809.503,rows1946.883,columns2004.333,pointwise369.468;output2995.017 (11.9%).
+
+CPU flat samples now include readFieldWords18.42% (inclusive24.95% includes callees/
+I/O),writeFieldWords4.08%,scalar vector packing10.87%,cgo22.46%,syscalls13.36%,
+clearing6.81%. Do not treat cgo as GPU arithmetic alone or inclusive read time as
+pure conversion. Next concrete optimization:measure checked native five-byte
+conversion using exactly the existing raw/word buffers,with CPU/GPU complete
+oracles and unchanged I/O. Prefer this profile-guided target to another generic
+layout/padding/overlap sweep;do not multiply prior component gains.
+
+A same-depth scaling model now distinguishes routes at s18:native baseline~26h,
+compact/coalesced candidate `25207.179*4*(18/17)/3600 = 29.656h` (~30h). Keep the
+prior coarse24–80h uncertainty band,not bounds. Full s18 remains unrun;CPU4–12d
+forecast unchanged pending its own full result. s18 work512 GiB native/384 GiB
+compact remains projection. No full-size codec/native-layout/s18 job authorized.
+
+### Independent GPU result audit
+
+[Shared CPU-only adapter](verify.py), [Slurm wrapper](verify.sbatch),
+[common verifier](../streaming-s16-gpu/verify.py), [analyzer](analyze.py).
+Run `sbatch --output=experiments/streaming-s17-candidate/slurm-audit-cuda-%j.log
+experiments/streaming-s17-candidate/verify.sbatch --backend cuda --revision <commit>`.
+Named receipt/output isolation allows later CPU audit without reading CPU evidence
+now. Analyzer argv is isolated from audit flags and restored after errors;three
+focused resolver/argv regressions passed. Existing callers retain old defaults.
+
+Reread270704593297 bytes (252.113 GiB),including code,original/copied oracle,input,
+output and metadata;no new large data/numerical encoding. Prior same-size audit94938
+took610.799s,so retain generous1800s worker+15s kill grace/2400s scheduler,4 cores,
+16 GiB requested RAM/4 GiB address-space cap,zero GPUs,one node. This is a smaller
+follow-up within the admitted full candidate envelope. Progress emits actual byte
+counts and resources;partial evidence retained. No agent monitoring after launch.
