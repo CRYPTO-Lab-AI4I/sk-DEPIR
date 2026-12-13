@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "job_id": "94948",
+  "revision": "cecbfb96242bd039e43e3da52ae4e1453a2bf94d",
+  "source_files": 1306,
+  "payloads": 32,
+  "controller_seconds": 135.93411399808247,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "scalar_layout_seconds": 2.7335853055,
+      "native_layout_seconds": 2.7052083415,
+      "reduction_percent": 1.0380859138694243,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "scalar_layout_seconds": 0.387193031,
+      "native_layout_seconds": 0.38899931200000004,
+      "reduction_percent": -0.4665065885444575,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "scalar_layout_seconds": 3.5316891554999996,
+      "native_layout_seconds": 3.509173831,
+      "reduction_percent": 0.6375228257259224,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "scalar_layout_seconds": 1.062902486,
+      "native_layout_seconds": 0.969461302,
+      "reduction_percent": 8.791134203820084,
+      "extra_host_staging_MiB": 0.0
+    }
+  ],
+  "limitations": "Fixed-order scalar then native rearrangement;profiled warm HPC NFS,one forward/inverse per CPU/hybrid shape. No full-size/statistical/consumer GPU/SSD/network ETA or production default promotion."
+}

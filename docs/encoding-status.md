@@ -72,8 +72,10 @@ is submitted as CPU94945 and GPU94946,with separate measured/unknown backend evi
 remain configurable;candidate status is not a measured full result or API default.
 
 [Native vector-layout comparison](../experiments/streaming-native-layout/report.md)
-is submitted as94948,a separate bounded CPU/GPU experiment;no default,capacity or full-size
-ETA change is claimed before measured evidence.
+passed94948: compact s18-width hybrid complete mean1.062902→0.969461 seconds
+(8.79% lower),CPU3.531689→3.509174 seconds (0.64% lower,inconclusive);s16 hybrid
+0.47% higher. Same buffers/file/GPU work;experimental,not promoted. No full-size
+ETA/capacity change;[exact results and limits](../experiments/streaming-native-layout/report.md#verified-result94948).
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

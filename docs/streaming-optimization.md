@@ -322,3 +322,14 @@ inverse tests cover CPU-only and GPU-block hybrid at32/64-bit storage widths,
 including compact/coalesced candidate controls. Keep asynchronous overlap and
 selective clearing deferred until their padding/dependency/buffer ledgers are
 specified. Full94945/94946 snapshots remain pinned and are not monitored.
+
+
+### Native layout94948 verified (STREAM-069)
+
+[Saved evidence and exact matrix](../experiments/streaming-native-layout/report.md#verified-result94948):
+wide compact hybrid mean1.062902→0.969461 seconds (8.79% lower),CPU3.531689→3.509174
+(0.64% lower,inconclusive);s16 hybrid0.47% slower,CPU1.04% lower. All oracle/inverse,
+source/payload/host/file/GPU checks passed. No promotion/full-size ETA change.
+Keep native layout as an explicit experimental route and move to snapshot-clearing
+audit with poisoned padding and both CPU/GPU complete tests. Full94945/94946 remain
+untouched. No inferred CPU speedup or global-layout switch.

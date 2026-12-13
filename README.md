@@ -228,8 +228,9 @@ RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not
 all turned on together;private prototypes and unimplemented designs are labeled.
 
 [Native vector rearrangement prototype](experiments/streaming-native-layout/report.md)
-reuses existing C++ transpose in the same tiles,with paired CPU/GPU complete-transform
-validation;production layout selection remains unchanged pending measurements.
+passed94948: compact wide-GPU bounded transforms8.8% faster,CPU0.6% faster
+(inconclusive),s16 GPU essentially unchanged. It reuses existing tiles;production
+selection stays unchanged pending stronger evidence.
 
 ## Implementation and validation history
 

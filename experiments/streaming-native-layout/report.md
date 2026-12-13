@@ -1,6 +1,6 @@
 # Native vector rearrangement in streaming transforms
 
-STREAM-068, December13,2026. **Experimental,not promoted.**
+STREAM-068/069, December13,2026. **Job94948 passed and verified;experimental,not promoted.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [regressions](test_controller.py),
 [analyzer](analyze.py), [fixture](../../encoding/liftrs-shared/streaming_native_layout_profile_test.go),
 [shared transform fixture](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
@@ -103,3 +103,43 @@ Results `runs/layout-01/`,log `slurm-94948.log`,cache as above.
 Selectors,source/tool/path/fresh namespaces/free-space and exact scheduler test-only
 passed. Native binding tests/complete paired backend oracles run inside allocation.
 No agent polling or result claim;full94945/94946 remain independently pinned.
+
+
+## Verified result94948
+
+[Receipt](submission.json), [results](runs/layout-01/results.json),
+[analysis](runs/layout-01/analysis.json), [samples](runs/layout-01/cases.json),
+[CPU profile](runs/layout-01/cpu.pprof), [profile summary](runs/layout-01/profile.log),
+[native binding checks](runs/layout-01/native-layout-checks.log), [Slurm log](slurm-94948.log).
+Sourcececbfb96,1306 source hashes,plugin seal,32 payload hashes528 MiB,
+all16 directional oracle/inverse checks,ordinary/rank-layout tests,native32/64-bit
+boundary/alias/error tests and exact host/file/GPU/callback equivalence passed.
+All eight commands exited zero,no guards. Independent source/plugin/payload
+analysis finished under3 seconds;controller135.934 seconds,numerical sampled
+process-group RSS378.230 MiB. No additional principal host buffers or GPU traffic.
+
+Complete-transform means of one forward plus one inverse,profiled warm HPC NFS,
+4 CPU workers/one H200,dimension22,coalesced reads,GPU blocks:
+
+| Field/workfiles | Backend | Scalar layout | Native layout | Change |
+|---|---|---:|---:|---:|
+| s16/native |CPU-only |2.733585 seconds |2.705208 seconds |1.04% lower |
+| s16/native |GPU-assisted |0.387193 seconds |0.388999 seconds |0.47% higher |
+| s18/five-byte |CPU-only |3.531689 seconds |3.509174 seconds |0.64% lower |
+| s18/five-byte |GPU-assisted |1.062902 seconds |0.969461 seconds |8.79% lower |
+
+Wide hybrid forward1.0962→0.9992 seconds,inverse1.0296→0.9397;combined row/column
+phase mean0.182727→0.116397 seconds. s16 row/column mean0.084745→0.086305,not a
+benefit. Field/file buffers20/48 MiB and GPU owned bytes unchanged;CPU tiny changes
+are inconclusive. Native worker creation/thread stacks remain inside observed
+RSS and complete timings. Fixed-order single pairs do not establish significance,
+full encoding speedup or a consumer-GPU/SSD ETA. No CPU benefit is inferred from
+the GPU result. Current~26-hour native s18 forecast unchanged.
+
+**Decision:** retain the checked native path as an experimental wide-GPU candidate;
+no automatic32-bit/CPU/global default promotion. Full94945/94946 candidate jobs
+remain pinned and were not inspected. Next authorized route: selective Taylor
+snapshot padding initialization,with poisoned-buffer/boundary tests and complete
+CPU/GPU parity/timing in the same bounded envelope;distributed ownership and
+inactive zeros must remain exact. I/O overlap still requires a separate explicit
+buffer/dependency ledger. No full-size native-layout run launched.
