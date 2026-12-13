@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "job_id": "94952",
+  "revision": "2e993f395c38b1ed8eb603ebf585beb0f4783805",
+  "source_files": 1316,
+  "payloads": 32,
+  "controller_seconds": 150.97435930999927,
+  "rows": [
+    {
+      "label": "s16-native",
+      "backend": "cpu",
+      "synchronous_seconds": 2.921448582,
+      "read_ahead_seconds": 2.8616776315,
+      "reduction_percent": 2.045935392060916,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s16-native",
+      "backend": "cuda-hybrid",
+      "synchronous_seconds": 0.5373217379999999,
+      "read_ahead_seconds": 0.51841719,
+      "reduction_percent": 3.5182920516794614,
+      "extra_host_staging_MiB": 8.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "synchronous_seconds": 3.794871879,
+      "read_ahead_seconds": 3.797679187,
+      "reduction_percent": -0.07397635781947187,
+      "extra_host_staging_MiB": 16.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "synchronous_seconds": 1.2574282315,
+      "read_ahead_seconds": 1.3181548269999999,
+      "reduction_percent": -4.829428350559484,
+      "extra_host_staging_MiB": 16.0
+    }
+  ],
+  "limitations": "Fixed-order synchronous versus read-ahead vector rows,profiled warm HPC NFS,one forward/inverse per CPU/hybrid shape. Extra host8/16MiB,unchanged GPU/file work;no full-size/statistical/consumer-hardware ETA or default promotion."
+}

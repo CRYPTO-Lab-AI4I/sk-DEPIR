@@ -374,3 +374,17 @@ Taylor/transpose dependencies are unchanged. Synchronous remains default,scalar
 layout/full snapshot clearing held fixed. Ordinary tail/parity/error/actual-overlap/
 join/host-cap tests passed;focused race and complete CPU/GPU timing delegated to
 bounded allocation. No free-memory/speedup claim or s18 ETA change before evidence.
+
+
+### Read-ahead94952 verified;do not promote (STREAM-071)
+
+[Exact matrix and evidence](../experiments/streaming-vector-read-ahead/report.md#verified-result94952).
+All race/ownership/oracle/source/payload/resource checks passed;1316 build inputs,
+32 payloads528 MiB,controller150.974 seconds,numerical RSS374.582 MiB. Wide compact
+complete CPU3.794872→3.797679 seconds (flat),GPU1.257428→1.318155 (4.83% slower),
+with16 MiB extra principal buffers. s16 CPU2.05%/GPU3.52% lower but unchanged-phase
+variation prevents causal/full-size claims. Keep synchronous default,read-ahead
+private;no further full run or ETA change justified by this screen. Native layout
+is the strongest remaining wide hybrid screen (8.79% lower);next gate is explicit
+API/CLI integration plus complete CPU/GPU client/ordinary recovery validation.
+Full94945/94946 configurations remain pinned and uninspected.

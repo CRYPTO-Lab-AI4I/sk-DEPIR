@@ -86,8 +86,11 @@ No resource,default or full-size estimate change. Native layout remains experime
 
 [Vector read-ahead prototype](../experiments/streaming-vector-read-ahead/report.md)
 adds an explicitly admitted8/16 MiB host buffer pair in bounded32/64-bit tests,
-with unchanged GPU/file traffic;paired CPU/GPU validation submitted as94952. No default,
-full-size capacity or ETA change.
+with unchanged GPU/file traffic;94952 passed race/oracle/evidence checks.
+Wide compact complete CPU0.07% slower/GPU4.83% slower;no demonstrated benefit
+justifying extra16 MiB. Synchronous remains default;read-ahead private.
+[Exact matrix and limits](../experiments/streaming-vector-read-ahead/report.md#verified-result94952).
+No full-size capacity or ETA change.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

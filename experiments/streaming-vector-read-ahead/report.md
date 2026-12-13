@@ -1,6 +1,6 @@
 # Bounded vector read-ahead
 
-STREAM-070, December13,2026. **Experimental,not promoted.**
+STREAM-070/071, December13,2026. **94952 passed and verified;experimental,not promoted.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [regressions](test_controller.py),
 [analyzer](analyze.py), [pipeline](../../encoding/liftrs-shared/streaming_vector_reads.go),
 [ownership/error/overlap tests](../../encoding/liftrs-shared/streaming_vector_reads_test.go),
@@ -112,3 +112,45 @@ Focused ordinary tests,offline regressions,budget/syntax/source/path/fresh
 namespace/free-space and exact scheduler test-only passed. Race/native/numerical
 checks delegated to allocation. No monitoring or result claim;full94945/94946
 were not inspected and remain pinned to their own source.
+
+
+## Verified result94952
+
+[Receipt](submission.json), [results](runs/ahead-01/results.json),
+[analysis](runs/ahead-01/analysis.json), [samples](runs/ahead-01/cases.json),
+[focused race result](runs/ahead-01/read-ahead-race.log),
+[profile](runs/ahead-01/cpu.pprof), [profile summary](runs/ahead-01/profile.log),
+[Slurm log](slurm-94952.log). Source2e993f39,1316 source hashes,plugin seal,
+32 payload hashes528 MiB,16 directional scalar-oracle/inverse checks,exact host/
+file/GPU/callback accounting and race/ownership/error checks passed. Eight commands
+exited zero,no guards. Focused race package tests passed (reported1.026 seconds).
+Independent source/plugin/payload analysis under3 seconds. Controller150.974
+seconds,numerical sampled RSS374.582 MiB;not a per-mode memory minimum.
+
+Complete-transform means of one forward plus one inverse,profiled warm HPC NFS,
+4 CPU workers/one H200,dimension22,coalesced reads,GPU blocks,scalar layout/full clear:
+
+| Field/workfiles | Backend | Synchronous | Read ahead | Change | Extra principal host buffers |
+|---|---|---:|---:|---:|---:|
+| s16/native |CPU-only |2.921449 seconds |2.861678 seconds |2.05% lower |8 MiB |
+| s16/native |GPU-assisted |0.537322 seconds |0.518417 seconds |3.52% lower |8 MiB |
+| s18/five-byte |CPU-only |3.794872 seconds |3.797679 seconds |0.07% higher |16 MiB |
+| s18/five-byte |GPU-assisted |1.257428 seconds |1.318155 seconds |4.83% higher |16 MiB |
+
+Wide hybrid forward1.3468→1.4842 seconds,inverse1.1680→1.1521;row/column phase
+mean0.209492→0.199961. CPU wide rows/columns2.227594→2.193717 while complete time
+was flat. s16 hybrid rows/columns0.093329→0.093295 (essentially unchanged).
+Variation in unrelated phases means the complete difference cannot be assigned
+solely to read-ahead. There is no demonstrated wide complete benefit justifying
+the extra memory. Actual overlap/race-free ownership is not evidence of speedup.
+Principal buffers20→28/48→64 MiB verified;file calls/bytes,GPU work/allocations/
+transfers unchanged. Cross-job RSS differences are not a host-memory saving claim.
+
+**Decision:** synchronous stays default;read-ahead remains private/default-false.
+Do not launch a full read-ahead encoding or revise the~26-hour native s18 model.
+Next strongest candidate is optional native vector layout (94948:8.79% lower
+wide hybrid mean,CPU tiny/inconclusive). Integrate it through an explicit API/CLI
+selection and validate complete CPU/GPU client/ordinary recovery without changing
+the running full compact/coalesced candidates94945/94946. Do not combine isolated
+native/padding/read-ahead factors or present this screen as statistical/full-size/
+consumer-hardware latency. Other-job state/results not inspected.
