@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-075, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-076, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -489,3 +489,27 @@ selection changes. Same48MiB principal buffers/file/GPU work,2GiB retained cap
 admits projected1008MiB6-case payload+256MiB allowance. Shared three-choice summary
 retains historical two-choice schema. No public/default/full-size promotion;select
 from complete direction/backend evidence before a shared client integration gate.
+
+
+## Codec direction gate closed (STREAM-076)
+
+[94979 verified result and decision](../experiments/streaming-field-codec-choice/report.md#verified-result94979):
+1334 source hashes,48 payloads1008 MiB,24 CPU/GPU directional transforms and
+unchanged resource/file/callback accounting passed. Native both lowers complete
+CPU means2.20%/1.48% and GPU3.16%/6.05% at s17/s18 widths. Mixed native-decode/Go-
+encode lowers CPU4.18%/2.53%,GPU0.26%/6.41%;s17 GPU forward is4.32% slower while
+inverse improves. Thus the faster decode kernel does not select a universally
+faster complete path. No new principal buffers,file/GPU traffic or format change.
+
+Retain Go conversion in the public client and all three private experiment choices.
+Do not add another tiny sweep or launch a full encoding from these fixed-order
+means. Conditional public integration is deferred:next assess CPU94945's own
+completion evidence/profile alongside independently verified GPU94946 before
+choosing a component with sufficient complete cost/benefit. No monitoring or other
+job inspection. If native conversion is selected later,keep an explicit shared
+option for both backends,include five-byte execution (small s10 alone cannot test
+it),source binding,error propagation,ordinary recovery and full output checks.
+Native both remains promising,not a measured full-client improvement;no default,
+full-size capacity or s18 ETA change. ~30h compact GPU and4–12-day CPU models stay
+projections. This closes the immediate three-direction screen without accumulating
+another public tuning option on bounded evidence alone.

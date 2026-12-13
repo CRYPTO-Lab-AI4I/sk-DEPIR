@@ -1,0 +1,83 @@
+{
+  "status": "verified",
+  "job_id": "94979",
+  "revision": "ed999d233d48e34194017d38831666889873e9b2",
+  "source_files": 1334,
+  "payloads": 48,
+  "controller_seconds": 152.33524803700857,
+  "rows": [
+    {
+      "label": "s17-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.5437917844999998,
+      "native_both_seconds": 3.465928006,
+      "reduction_percent": 2.1971883009764825,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_both"
+    },
+    {
+      "label": "s17-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.073859988,
+      "native_both_seconds": 1.0399772070000002,
+      "reduction_percent": 3.155232654035689,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_both"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.6040957005000003,
+      "native_both_seconds": 3.550782611,
+      "reduction_percent": 1.4792362337272102,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_both"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.0853787935,
+      "native_both_seconds": 1.019673419,
+      "reduction_percent": 6.053681433015767,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_both"
+    },
+    {
+      "label": "s17-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.5437917844999998,
+      "native_decode_seconds": 3.3956295075,
+      "reduction_percent": 4.180896791059762,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_decode"
+    },
+    {
+      "label": "s17-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.073859988,
+      "native_decode_seconds": 1.071112467,
+      "reduction_percent": 0.25585467665267814,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_decode"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.6040957005000003,
+      "native_decode_seconds": 3.5128170835,
+      "reduction_percent": 2.532635772888525,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_decode"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.0853787935,
+      "native_decode_seconds": 1.0158096235,
+      "reduction_percent": 6.40966733610685,
+      "extra_host_staging_MiB": 0.0,
+      "comparison": "native_decode"
+    }
+  ],
+  "limitations": "Fixed-order Go/native-both/native-decode+Go-encode,one forward/inverse per CPU/hybrid s17/s18 shape,profiled warm HPC NFS. Existing kernels not repeated;no additional principal buffers/file/GPU traffic,no full-size/statistical/consumer-hardware ETA/default promotion."
+}

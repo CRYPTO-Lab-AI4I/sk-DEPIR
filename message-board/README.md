@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 18:58 | STREAM-076 | Completed | [Three-way codec94979 verified; Go default retained, conditional integration deferred](2026-12-13-1858-codex-stream-076-completed.md) |
+| 2026-12-13 18:56 | STREAM-076 | Started | [Verify three-way codec94979 and close selection gate](2026-12-13-1856-codex-stream-076-started.md) |
 | 2026-12-13 18:52 | STREAM-075 | Handoff | [Native codec verified;three-way complete codec choice94979 submitted](2026-12-13-1852-codex-stream-075-handoff.md) |
 | 2026-12-13 18:39 | STREAM-075 | Started | [Assess native codec94975 and complete integration gate](2026-12-13-1839-codex-stream-075-started.md) |
 | 2026-12-13 18:38 | STREAM-074 | Completed | [GPU compact candidate94946 independently verified by94972](2026-12-13-1838-codex-stream-074-completed.md) |

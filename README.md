@@ -217,7 +217,7 @@ The [four-way compact-field/read comparison](experiments/streaming-compact-reads
 passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
-add8/16 MiB principal host buffers over native/packed. Full compact/coalesced s17 validation94945/94946 is submitted;results pending.
+add8/16 MiB principal host buffers over native/packed. Full compact/coalesced GPU validation94946 passed independent audit94972; CPU94945 awaits its own completion notice.
 [Full GPU compact/coalesced94946 passed independent audit94972](experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972):
 encoding7 h0 min7 s,80 GiB peak work,2.320 GiB sampled RSS,259.138 MiB owned GPU.
 Versus native/packed baseline:37.5% less working disk,15.55% longer observed encoding;
@@ -226,7 +226,7 @@ independent252.113-GiB readback passed,CPU94945 not inspected. Both configuratio
 **Current low-memory candidate default:** compact temporary fields/records,
 disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using
 CUDA. [Paired full CPU-only/GPU-assisted s17 validation](experiments/streaming-s17-candidate/report.md)
-is the next gate;existing API defaults are unchanged. [CLI overrides and paired-validation rule](docs/streaming-client.md#current-candidate-default-and-alternatives).
+requires the separate CPU94945 result; GPU94946 passed audit94972. Existing API defaults are unchanged. [CLI overrides and paired-validation rule](docs/streaming-client.md#current-candidate-default-and-alternatives).
 The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
 shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not
@@ -250,16 +250,18 @@ is available with `-vector-layout native` on either backend;scalar stays default
 [Complete paired CPU/GPU client validation94954 passed](experiments/streaming-client-layout/report.md#verified-result94954),
 including independent output and ordinary recovery. Small encoding times were
 CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no end-to-end speedup or default
-promotion. Next useful evidence is the submitted full compact/coalesced pair.
+promotion. Next useful evidence is the outstanding full compact/coalesced CPU94945 result.
 
 [Native five-byte codec prototype](experiments/streaming-native-field-codec/report.md)
 passed94975:bounded complete s17/s18-width GPU transforms9.6–10% faster,CPU1.5–3.3%
 faster,without extra principal buffers/I/O. Native decode is faster but encode
-slower in64MiB kernels;Go remains default while a mixed-codec comparison is prepared.
+slower in64MiB kernels;Go remains default.
 
 [Matched codec-direction choice](experiments/streaming-field-codec-choice/report.md)
-compares Go,C++ both directions,and C++ decode/Go encode using complete CPU/GPU
-transforms;existing kernel calibration is reused. No full-size/default promotion.
+passed94979: native both directions reduced bounded complete CPU time1.5–2.2%
+and GPU time3.2–6.1%;mixed conversion was not a consistent GPU winner.
+[Exact matrix and decision](experiments/streaming-field-codec-choice/report.md#verified-result94979).
+Private choices remain experimental;no public codec flag or full-size/default promotion.
 
 ## Implementation and validation history
 

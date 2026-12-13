@@ -65,8 +65,8 @@ Native/packed → native/coalesced complete hybrid mean1.241642→1.059212 secon
 (14.7% lower);compact/coalesced1.102778 seconds (4.1% slower than native/coalesced),
 with37.5% fewer private field bytes. Principal host buffers32/40/40/48 MiB across
 the four combinations;owned GPU19.069 MiB unchanged,context extra. Fixed-order
-forward/inverse screening,not full encoding or a revised ETA;full s17 compact
-and s18 remain unrun. [Exact I/O,CPU timings and limits](../experiments/streaming-compact-reads/report.md#verified-result94940).
+forward/inverse screening,not full encoding or a revised ETA;full s17 compact GPU
+94946 is now independently verified above,CPU94945 awaits review,and full s18 remains unrun. [Exact I/O,CPU timings and limits](../experiments/streaming-compact-reads/report.md#verified-result94940).
 
 **Candidate default:** compact temporary fields/records,reuse,coalesced reads,
 small Taylor batches;GPU blocks for CUDA,CPU-only retained. [Full paired s17 validation](../experiments/streaming-s17-candidate/report.md)
@@ -98,19 +98,35 @@ No full-size capacity or ETA change.
 adds explicit `-vector-layout scalar|native` for both backends;complete small-client
 validation94954 passed independent output/commit/recovery on CPU and GPU.
 Small complete encoding CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no measured
-end-to-end gain. Scalar stays default;next useful gate is full94945/94946,not
-another small screening allocation.
+end-to-end gain. Scalar stays default;next useful gate is the outstanding full
+CPU94945 result; GPU94946 passed independent audit94972.
 
 [Profile-guided native five-byte codec](../experiments/streaming-native-field-codec/report.md)
 passed94975:complete s17/s18 compact transforms CPU3.32%/1.53% lower time,
 GPU9.98%/9.57% lower time,with identical principal buffers/file/GPU traffic.
 64MiB kernels show native decode23–30% faster but encode17–18% slower.
 [Exact matrix and limits](../experiments/streaming-native-field-codec/report.md#verified-result94975);
-next compare native-decode/Go-encode,not an automatic default or full-size ETA change.
+the three-way result below closes the immediate direction-choice gate. No automatic
+default or full-size ETA change.
 
 [Three-way codec direction comparison](../experiments/streaming-field-codec-choice/report.md)
-is submitted as94979 to choose Go/native-both/native-decode+Go-encode on CPU and GPU.
-No new principal buffers,file/GPU traffic or automatic full-size/default change.
+passed94979,including24 complete CPU/GPU directional oracle checks and48 payload
+checksums (1008 MiB). Complete transform means in seconds:
+
+| Field width | Backend | Go | Native both | Native decode +Go encode |
+|---|---|---|---|---|
+| s17/five-byte | HPC CPU-only |3.543792 s|3.465928 s|3.395630 s|
+| s17/five-byte | HPC GPU-assisted |1.073860 s|1.039977 s|1.071112 s|
+| s18/five-byte | HPC CPU-only |3.604096 s|3.550783 s|3.512817 s|
+| s18/five-byte | HPC GPU-assisted |1.085379 s|1.019673 s|1.015810 s|
+
+[Exact resources,directional limits and decision](../experiments/streaming-field-codec-choice/report.md#verified-result94979).
+Dimension22,4 CPU cores/one H200,profiled warm HPC NFS,one forward/inverse per
+choice;48 MiB principal buffers unchanged,sampled numerical RSS442.340 MiB.
+Native both lowers mean CPU1.48–2.20%/GPU3.16–6.05%;mixed is not a consistent
+GPU winner. Keep Go conversion default/private alternatives;no new sweep or full
+allocation. CPU94945 awaits its own completion notice. These bounded s18-width
+transforms do not constitute full s18 encoding;full-size cells and ETA unchanged.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
