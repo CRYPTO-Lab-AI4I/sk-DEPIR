@@ -154,6 +154,17 @@ func TestStreamingFieldCodecCallbacks(t *testing.T) {
 	if err != nil || !bytes.Equal(before, after) {
 		t.Fatal("failed codec changed backing file", err)
 	}
+	// Each direction can independently retain the Go reference.
+	codec.Encode = nil
+	if err = store.Write(0, values); err != nil {
+		t.Fatal("nil encoder fallback", err)
+	}
+	codec.Decode = nil
+	if err = store.Read(0, got); err != nil || !slices.Equal(got, values) {
+		t.Fatal("nil decoder fallback", err)
+	}
+	copy(got, []uint64{9, 9, 9, 9})
+	codec.Decode = func([]uint64, []byte, int) error { calls++; return sentinel }
 	if err = file.Truncate(19); err != nil {
 		t.Fatal(err)
 	}

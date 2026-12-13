@@ -108,6 +108,10 @@ GPU9.98%/9.57% lower time,with identical principal buffers/file/GPU traffic.
 [Exact matrix and limits](../experiments/streaming-native-field-codec/report.md#verified-result94975);
 next compare native-decode/Go-encode,not an automatic default or full-size ETA change.
 
+[Three-way codec direction comparison](../experiments/streaming-field-codec-choice/report.md)
+is prepared to choose Go/native-both/native-decode+Go-encode on CPU and GPU.
+No new principal buffers,file/GPU traffic or automatic full-size/default change.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

@@ -257,6 +257,10 @@ passed94975:bounded complete s17/s18-width GPU transforms9.6–10% faster,CPU1.5
 faster,without extra principal buffers/I/O. Native decode is faster but encode
 slower in64MiB kernels;Go remains default while a mixed-codec comparison is prepared.
 
+[Matched codec-direction choice](experiments/streaming-field-codec-choice/report.md)
+compares Go,C++ both directions,and C++ decode/Go encode using complete CPU/GPU
+transforms;existing kernel calibration is reused. No full-size/default promotion.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

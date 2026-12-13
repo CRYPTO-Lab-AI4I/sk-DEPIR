@@ -80,17 +80,24 @@ func measureFieldCodecTiles(t *testing.T, out string) {
 }
 
 func TestStreamingNativeFieldCodecProfile(t *testing.T) {
+	measureFieldCodecProfiles(t, []string{"go", "native"}, true)
+}
+
+func TestStreamingFieldCodecChoiceProfile(t *testing.T) {
+	measureFieldCodecProfiles(t, []string{"go", "native", "native-decode"}, false)
+}
+
+// The choice experiment reuses both checked directions without retiming kernels.
+func measureFieldCodecProfiles(t *testing.T, modes []string, kernels bool) {
 	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
 	if out == "" || cache == "" {
 		t.Skip("explicit bounded field codec comparison")
 	}
-	measureFieldCodecTiles(t, out)
+	if kernels {
+		measureFieldCodecTiles(t, out)
+	}
 	var rows []map[string]any
-	for _, native := range []bool{false, true} {
-		mode := "go"
-		if native {
-			mode = "cpp"
-		}
+	for _, mode := range modes {
 		for _, s := range []int{17, 18} {
 			label := "s17-byte"
 			if s == 18 {
@@ -100,9 +107,9 @@ func TestStreamingNativeFieldCodecProfile(t *testing.T) {
 			if err := os.Mkdir(dir, 0700); err != nil {
 				t.Fatal(err)
 			}
-			cfg := fileFFTIntegrationConfig{NativeFieldCodec: native, FieldPacking: true, InPlace: true, GPUBlocks: true, ProfileCallbacks: true, ReadMode: "coalesced", HostLimit: 64 << 20, TileWords: 1 << 20, Edge: 512, Fused: 5}
+			cfg := fileFFTIntegrationConfig{FieldCodec: mode, FieldPacking: true, InPlace: true, GPUBlocks: true, ProfileCallbacks: true, ReadMode: "coalesced", HostLimit: 64 << 20, TileWords: 1 << 20, Edge: 512, Fused: 5}
 			row := measureFileFFTIntegration[uint64](t, s, 22, dir, cfg)
-			row["label"], row["native_field_codec"] = label, native
+			row["label"], row["native_field_codec"], row["codec_mode"] = label, mode != "go", mode
 			rows = append(rows, row)
 			data, err := json.MarshalIndent(rows, "", "  ")
 			if err != nil {

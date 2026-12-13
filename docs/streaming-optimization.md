@@ -478,3 +478,14 @@ validation pass). Next bounded three-way Go/native-both/native-decode+Go-encode
 comparison must measure complete CPU/GPU effects before choosing a codec. Reuse
 kernel evidence,no repeated calibration or unadmitted full run. Go default retained,
 full~30h compact model unchanged;CPU94945 not inspected.
+
+
+### Three-way codec direction gate (STREAM-075)
+
+[Concrete matched choice/resources](../experiments/streaming-field-codec-choice/report.md):
+Go/native-both/native-decode+Go-encode,s17/s18 compact/coalesced CPU/GPU forward/
+inverse,24 complete transforms. Existing kernel evidence reused;only nil encoder
+selection changes. Same48MiB principal buffers/file/GPU work,2GiB retained cap
+admits projected1008MiB6-case payload+256MiB allowance. Shared three-choice summary
+retains historical two-choice schema. No public/default/full-size promotion;select
+from complete direction/backend evidence before a shared client integration gate.

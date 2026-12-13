@@ -64,8 +64,12 @@ func cppVectorLayout[Word transposeWord](workers int) func([]Word, []Word, uint6
 
 // Private field storage conversion is independent of CPU/GPU arithmetic and
 // borrows the same raw/word tiles; no codec is selected by default.
-func cppFieldWordCodec() *fieldWordCodec {
-	return &fieldWordCodec{Decode: cpp.DecodeField40, Encode: cpp.EncodeField40}
+func cppFieldWordCodec(decodeOnly bool) *fieldWordCodec {
+	codec := &fieldWordCodec{Decode: cpp.DecodeField40, Encode: cpp.EncodeField40}
+	if decodeOnly {
+		codec.Encode = nil
+	} // Nil retains the shared Go writer.
+	return codec
 }
 
 func cppFileProduct[Word transposeWord](m *cpp.WideMatrix, workers int) func([]Word, []Word) error {
