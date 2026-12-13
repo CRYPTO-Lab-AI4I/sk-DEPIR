@@ -236,6 +236,10 @@ selection stays unchanged pending stronger evidence.
 passed94950: compact wide bounded transforms1.7% faster on CPU/1.6% on GPU,
 with mixed s16 results and unchanged buffers/I/O;it remains private/default-false.
 
+[Bounded vector read-ahead prototype](experiments/streaming-vector-read-ahead/report.md)
+compares both backends with explicit extra host buffers and focused race/error
+checks;the synchronous path remains default.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

@@ -15,6 +15,10 @@ func TestStreamingNativeLayoutProfile(t *testing.T) {
 	measureFilePreparationProfile(t, "native_layout")
 }
 
+func TestStreamingVectorReadAheadProfile(t *testing.T) {
+	measureFilePreparationProfile(t, "vector_read_ahead")
+}
+
 func TestStreamingSnapshotClearProfile(t *testing.T) {
 	measureFilePreparationProfile(t, "selective_clear")
 }
@@ -26,10 +30,10 @@ func measureFilePreparationProfile(t *testing.T, option string) {
 		t.Skip("explicit bounded native layout comparison")
 	}
 	var rows []map[string]any
-	for _, native := range []bool{false, true} {
-		mode := "scalar"
-		if native {
-			mode = "native"
+	for _, candidate := range []bool{false, true} {
+		mode := "baseline"
+		if candidate {
+			mode = option
 		}
 		for _, c := range []struct {
 			s, fused int
@@ -42,7 +46,7 @@ func measureFilePreparationProfile(t *testing.T, option string) {
 			if err := os.Mkdir(dir, 0700); err != nil {
 				t.Fatal(err)
 			}
-			cfg := fileFFTIntegrationConfig{NativeLayout: native && option == "native_layout", SelectiveClear: native && option == "selective_clear", GPUBlocks: true, ProfileCallbacks: true,
+			cfg := fileFFTIntegrationConfig{VectorReadAhead: candidate && option == "vector_read_ahead", NativeLayout: candidate && option == "native_layout", SelectiveClear: candidate && option == "selective_clear", GPUBlocks: true, ProfileCallbacks: true,
 				FieldPacking: c.compact, InPlace: true, ReadMode: "coalesced", HostLimit: 64 << 20,
 				TileWords: 1 << 20, Edge: 512, Fused: c.fused}
 			var row map[string]any
@@ -51,7 +55,7 @@ func measureFilePreparationProfile(t *testing.T, option string) {
 			} else {
 				row = measureFileFFTIntegration[uint64](t, c.s, 22, dir, cfg)
 			}
-			row["label"], row[option] = c.label, native
+			row["label"], row[option] = c.label, candidate
 			rows = append(rows, row)
 			raw, err := json.MarshalIndent(rows, "", "  ")
 			if err != nil {

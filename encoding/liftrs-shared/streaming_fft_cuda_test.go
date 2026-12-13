@@ -18,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	VectorReadAhead  bool
 	SelectiveClear   bool
 	NativeLayout     bool
 	FieldPacking     bool
@@ -55,7 +56,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	if len(tuning) > 0 && tuning[0].HostLimit != 0 {
 		hostLimit = tuning[0].HostLimit
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode})
+	p, err := newFileFFTPlan(fileFFTOptions{VectorReadAhead: len(tuning) > 0 && tuning[0].VectorReadAhead, FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode})
 	if err != nil {
 		t.Fatal(err)
 	}

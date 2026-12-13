@@ -14,7 +14,8 @@ import (
 // storage tiles plus transpose workspace; optional Taylor staging is admitted
 // separately. Byte fields reserve a fifth conversion tile. CPU/device scratch is extra.
 type fileFFTOptions struct {
-	FieldBits                                            int `json:",omitempty"` // Optional byte storage; width/tile capacity remains native.
+	VectorReadAhead                                      bool `json:",omitempty"` // Experimental two-buffer vector reads; reserves two additional native tiles.
+	FieldBits                                            int  `json:",omitempty"` // Optional byte storage; width/tile capacity remains native.
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
@@ -77,6 +78,13 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if conversion > o.HostLimit-4*tileBytes-scratch || flags > o.HostLimit-4*tileBytes-scratch-conversion {
 		return p, fmt.Errorf("file FFT conversion/row flags exceed host cap")
 	}
+	readAhead := uint64(0)
+	if o.VectorReadAhead {
+		readAhead = 2 * tileBytes // Second word tile plus private reader byte staging.
+	}
+	if readAhead > o.HostLimit-4*tileBytes-scratch-conversion-flags {
+		return p, fmt.Errorf("file FFT vector read-ahead exceeds host cap")
+	}
 	forward, err := newFileTransposePlan(rows, columns, o.Width, min(rows, edge), min(columns, edge), 2*tileBytes)
 	if err != nil {
 		return p, err
@@ -85,7 +93,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags + conversion, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags + conversion + readAhead, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -381,24 +389,9 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 			length, total = p.Rows, p.Columns
 			phase = "file-columns"
 		}
-		batch := p.TileWords / length
 		notify(phase, 0, total)
-		for first := uint64(0); first < total; {
-			take := min(batch, total-first)
-			data := values[:take*length]
-			if e := store.Read(first*length, data); e != nil {
-				return e
-			}
-			if e := rankVectorRowsLayout(data, first, take, length, p.TileWords, columns, inverse, backend.Vectors, backend.Layout, nil); e != nil {
-				return e
-			}
-			if e := store.Write(first*length, data); e != nil {
-				return e
-			}
-			first += take
-			notify(phase, first, total)
-		}
-		return nil
+		return fileVectorBatches(&store, values, length, total, columns, inverse, backend, p.Options.VectorReadAhead,
+			func(done uint64) { notify(phase, done, total) })
 	}
 	transpose := func(plan fileTransposePlan, source, destination fileRegion, phase string) error {
 		began := time.Now()

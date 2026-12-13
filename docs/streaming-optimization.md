@@ -361,3 +361,16 @@ modest wide gain/mixed CPU results do not justify promotion or a full run. Next
 bounded vector read-ahead uses the previously documented explicit extra host
 buffers,joined ownership and focused race/error tests,with both CPU/GPU timings.
 No multiplying independent gains or updating full-s18 model from these samples.
+
+
+## Bounded vector read-ahead prototype (STREAM-070)
+
+[Concrete ownership/memory/error ledger and paired tests](../experiments/streaming-vector-read-ahead/report.md).
+Internal option reserves two extra native tiles:8/16MiB in bounded32/64-bit cases,
+projected128MiB host for64MiB full tiles;zero new GPU/file traffic. One reader owns
+future word/raw tiles and private counters;main alone computes/writes,joining
+reader before errors,phase changes or reuse. Only independent vector rows overlap;
+Taylor/transpose dependencies are unchanged. Synchronous remains default,scalar
+layout/full snapshot clearing held fixed. Ordinary tail/parity/error/actual-overlap/
+join/host-cap tests passed;focused race and complete CPU/GPU timing delegated to
+bounded allocation. No free-memory/speedup claim or s18 ETA change before evidence.

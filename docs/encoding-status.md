@@ -84,6 +84,11 @@ Same buffers/I/O/GPU traffic;private/default-false,mixed screening results.
 [Evidence and limits](../experiments/streaming-snapshot-padding/report.md#verified-result94950).
 No resource,default or full-size estimate change. Native layout remains experimental.
 
+[Vector read-ahead prototype](../experiments/streaming-vector-read-ahead/report.md)
+adds an explicitly admitted8/16 MiB host buffer pair in bounded32/64-bit tests,
+with unchanged GPU/file traffic;paired CPU/GPU validation pending. No default,
+full-size capacity or ETA change.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
