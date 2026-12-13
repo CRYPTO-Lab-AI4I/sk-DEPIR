@@ -88,3 +88,13 @@ wide validation limits. Do not automatically promote or launch a full-size codec
 run. Negative/mixed results remain reproducible and Go fallback remains available.
 No extra full encoding,combined native-layout/padding/read-ahead factor,or revised
 s18 ETA is justified by this fixed-order screen alone.
+
+
+## Submitted94979
+
+[Receipt](submission.json),literal ed999d233d48e34194017d38831666889873e9b2,
+1334 source inputs preflighted. Results `runs/choice-01/`,log `slurm-94979.log`,
+cache as above. Ordinary independent fallback/error tests,offline regressions,
+budget/shell/source/path/fresh namespaces/free-space and exact scheduler test-only
+passed. Complete native/CPU/GPU oracles run in admitted allocation. No monitoring.
+CPU94945 was not inspected;candidate defaults unchanged.

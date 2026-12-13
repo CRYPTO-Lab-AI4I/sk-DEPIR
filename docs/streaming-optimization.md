@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-074, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-075, December 13, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).

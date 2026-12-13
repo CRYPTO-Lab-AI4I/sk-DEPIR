@@ -109,7 +109,7 @@ GPU9.98%/9.57% lower time,with identical principal buffers/file/GPU traffic.
 next compare native-decode/Go-encode,not an automatic default or full-size ETA change.
 
 [Three-way codec direction comparison](../experiments/streaming-field-codec-choice/report.md)
-is prepared to choose Go/native-both/native-decode+Go-encode on CPU and GPU.
+is submitted as94979 to choose Go/native-both/native-decode+Go-encode on CPU and GPU.
 No new principal buffers,file/GPU traffic or automatic full-size/default change.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

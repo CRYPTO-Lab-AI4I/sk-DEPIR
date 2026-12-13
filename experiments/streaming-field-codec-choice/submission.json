@@ -1,0 +1,23 @@
+{
+  "job_id": "94979",
+  "name": "choice-01",
+  "recorded_utc": "2026-12-13T18:51:55.174985+00:00",
+  "revision": "ed999d233d48e34194017d38831666889873e9b2",
+  "source_preflight_inputs": 1334,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-field-codec-choice/slurm-%j.log",
+    "experiments/streaming-field-codec-choice/run.sbatch",
+    "choice-01",
+    "--revision",
+    "ed999d233d48e34194017d38831666889873e9b2"
+  ],
+  "results": "experiments/streaming-field-codec-choice/runs/choice-01",
+  "log": "experiments/streaming-field-codec-choice/slurm-94979.log",
+  "cache": ".cache/liftrs/streaming-field-codec-choice/choice-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User requested continued profile-guided paired CPU/GPU optimization;existing bounded per-job limits unchanged.24 complete transforms and projected1008MiB payload+256MiB binary allowance fit2GiB cap. No extra principal buffers/GPU/file traffic or full-size admission.",
+  "scope": "Go/native-both/native-decode+Go-encode complete dimension22 s17/s18 compact/coalesced CPU/GPU forward/inverse comparison. Existing kernels reused without recalibration;scalar layout/full clearing/synchronous I/O,all output/resource/callback/I/O checks unchanged.",
+  "scheduler_stderr": ""
+}
