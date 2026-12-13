@@ -496,3 +496,16 @@ Both CPU/GPU client backends share the adapter;empty/scalar preserves the defaul
 [Complete small-client integration gate](../../experiments/streaming-client-layout/report.md)
 passed94954 output/source binding and ordinary recovery on both backends;small complete
 encoding showed no speedup. Scalar remains default;full-size benefit remains unmeasured.
+
+
+### Five-byte field conversion
+
+`DecodeField40(words, raw, bits)` / `EncodeField40(raw, words, bits)` synchronously
+convert disjoint exact-sized buffers (`len(raw)==5*len(words)`),for33..40 meaningful
+bits per uint64 slot. Little-endian bytes,padding/range/extent/alias checks precede
+destination changes;successful C++ loops allocate no data array or thread and
+retain no pointer. Example: `DecodeField40(values, packed, 34)` for s17 temporary
+extension-field slots. This does not change arithmetic or the final17-bit database
+layout. [Boundary/error/alias tests](field_codec_test.go),[profile-guided CPU/GPU
+benchmark](../../experiments/streaming-native-field-codec/report.md). Selection is
+currently private to the experiment;Go conversion remains the client default.

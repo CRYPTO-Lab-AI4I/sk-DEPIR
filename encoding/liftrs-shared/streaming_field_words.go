@@ -6,6 +6,14 @@ import (
 	"math"
 )
 
+// Optional per-executor codec. Nil callbacks keep the Go reference; errors must
+// precede destination mutation on decode and backing-file writes on encode.
+// Read-ahead adapters must support independent concurrent buffers.
+type fieldWordCodec struct {
+	Decode func([]uint64, []byte, int) error
+	Encode func([]byte, []uint64, int) error
+}
+
 // fieldWordBuffer maps a native-byte offset to five-byte private field slots.
 // Storage is borrowed from the word executor, not allocated per transfer. Region
 // bounds are checked by read/write separately to preserve their I/O error types.
@@ -31,6 +39,10 @@ func (r fileRegion) fieldWordBuffer(offset uint64, words int, staging []byte) (f
 // readFieldWords retains logical/native byte counts for the shared counter
 // adapter. Padding errors and short reads return zero, as the byte view does.
 func (r fileRegion) readFieldWords(words []uint64, staging []byte, offset uint64) (int, error) {
+	return r.readFieldWordsCodec(words, staging, offset, nil)
+}
+
+func (r fileRegion) readFieldWordsCodec(words []uint64, staging []byte, offset uint64, codec *fieldWordCodec) (int, error) {
 	size := uint64(len(words)) * 8
 	if offset > r.bytes || size > r.bytes-offset {
 		return 0, io.ErrUnexpectedEOF
@@ -46,19 +58,12 @@ func (r fileRegion) readFieldWords(words []uint64, staging []byte, offset uint64
 		}
 		return 0, err
 	}
-	// Validate all padding before changing the destination, as the original
-	// byte-view plus word-copy path did. Only the fifth byte can contain padding.
-	if p.bits < 40 {
-		limit := byte(1 << uint(p.bits-32))
-		for j := 4; j < len(raw); j += 5 {
-			if raw[j] >= limit {
-				return 0, fmt.Errorf("field nonzero padding bits")
-			}
-		}
+	decode := decodeField40Go
+	if codec != nil && codec.Decode != nil {
+		decode = codec.Decode
 	}
-	for j := range words {
-		words[j] = fieldUint40LE(raw)
-		raw = raw[5:]
+	if err = decode(words, raw, p.bits); err != nil {
+		return 0, err
 	}
 	return int(size), nil
 }
@@ -66,6 +71,10 @@ func (r fileRegion) readFieldWords(words []uint64, staging []byte, offset uint64
 // writeFieldWords encodes and validates the whole tile before touching backing
 // storage. This preserves rejection without disk mutation on invalid values.
 func (r fileRegion) writeFieldWords(words []uint64, staging []byte, offset uint64) (int, error) {
+	return r.writeFieldWordsCodec(words, staging, offset, nil)
+}
+
+func (r fileRegion) writeFieldWordsCodec(words []uint64, staging []byte, offset uint64, codec *fieldWordCodec) (int, error) {
 	size := uint64(len(words)) * 8
 	if offset > r.bytes || size > r.bytes-offset {
 		return 0, io.ErrShortWrite
@@ -74,15 +83,14 @@ func (r fileRegion) writeFieldWords(words []uint64, staging []byte, offset uint6
 	if err != nil {
 		return 0, err
 	}
-	limit := uint64(1) << uint(p.bits)
-	remaining := raw
-	for _, value := range words {
-		if value >= limit {
-			return 0, fmt.Errorf("field value exceeds storage bits")
-		}
-		putFieldUint40LE(remaining, value)
-		remaining = remaining[5:]
+	encode := encodeField40Go
+	if codec != nil && codec.Encode != nil {
+		encode = codec.Encode
 	}
+	if err = encode(raw, words, p.bits); err != nil {
+		return 0, err
+	}
+
 	n, err := r.file.WriteAt(raw, physical)
 	if n != len(raw) {
 		if err == nil {
@@ -94,4 +102,33 @@ func (r fileRegion) writeFieldWords(words []uint64, staging []byte, offset uint6
 		return 0, err
 	}
 	return int(size), nil
+}
+
+// These scalar kernels are the production Go reference and the matched benchmark
+// control. Region admission checks exact extents/bits before calling either.
+func decodeField40Go(words []uint64, raw []byte, bits int) error {
+	if bits < 40 {
+		limit := byte(1 << uint(bits-32))
+		for j := 4; j < len(raw); j += 5 {
+			if raw[j] >= limit {
+				return fmt.Errorf("field nonzero padding bits")
+			}
+		}
+	}
+	for j := range words {
+		words[j] = fieldUint40LE(raw)
+		raw = raw[5:]
+	}
+	return nil
+}
+func encodeField40Go(raw []byte, words []uint64, bits int) error {
+	limit := uint64(1) << uint(bits)
+	for _, value := range words {
+		if value >= limit {
+			return fmt.Errorf("field value exceeds storage bits")
+		}
+		putFieldUint40LE(raw, value)
+		raw = raw[5:]
+	}
+	return nil
 }

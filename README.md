@@ -252,6 +252,10 @@ including independent output and ordinary recovery. Small encoding times were
 CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no end-to-end speedup or default
 promotion. Next useful evidence is the submitted full compact/coalesced pair.
 
+[Native five-byte codec prototype](experiments/streaming-native-field-codec/report.md)
+targets the full GPU candidate profile,using the same buffers and strict validation
+on both backends;Go conversion remains default pending measured evidence.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

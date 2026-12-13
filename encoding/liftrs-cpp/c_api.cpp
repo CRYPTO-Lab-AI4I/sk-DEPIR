@@ -283,3 +283,5 @@ extern "C" int liftrs_transpose_words(const void *src, void *dst, size_t count,
     return 1;
   }
 }
+
+#include "field_codec.hpp"

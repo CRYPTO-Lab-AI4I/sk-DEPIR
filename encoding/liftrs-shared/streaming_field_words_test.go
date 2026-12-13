@@ -2,6 +2,7 @@ package liftrs
 
 import (
 	"bytes"
+	"fmt"
 	"io"
 	"math"
 	"os"
@@ -43,7 +44,7 @@ func TestStreamingFieldWordsIO(t *testing.T) {
 			t.Fatal(err)
 		}
 		stats := fileFFTStats{}
-		store := fileWordStore[uint64]{region, make([]byte, len(values)*8), 8, &stats}
+		store := fileWordStore[uint64]{file: region, raw: make([]byte, len(values)*8), width: 8, stats: &stats}
 		got := make([]uint64, 17)
 		if err = store.Read(3, got); err != nil || !slices.Equal(got, values[3:20]) {
 			t.Fatal("typed read", bits, err)
@@ -113,5 +114,50 @@ func TestStreamingFieldWordsIO(t *testing.T) {
 			t.Fatal("truncated slot", bits, err)
 		}
 		file.Close()
+	}
+}
+
+func TestStreamingFieldCodecCallbacks(t *testing.T) {
+	file, err := os.CreateTemp(t.TempDir(), "codec")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if err = file.Truncate(20); err != nil {
+		t.Fatal(err)
+	}
+	region, err := newFieldRegion(file, 0, 32, 34)
+	if err != nil {
+		t.Fatal(err)
+	}
+	values := []uint64{1, 2, 3, 4}
+	if _, err = region.writeFieldWords(values, make([]byte, 32), 0); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.ReadFile(file.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	sentinel := fmt.Errorf("codec callback sentinel")
+	calls := 0
+	codec := &fieldWordCodec{Decode: func([]uint64, []byte, int) error { calls++; return sentinel }, Encode: func([]byte, []uint64, int) error { return sentinel }}
+	var stats fileFFTStats
+	store := fileWordStore[uint64]{file: region, raw: make([]byte, 32), width: 8, stats: &stats, codec: codec}
+	got := []uint64{9, 9, 9, 9}
+	if err = store.Read(0, got); err != sentinel || !slices.Equal(got, []uint64{9, 9, 9, 9}) || calls != 1 {
+		t.Fatal("decode callback/error", err)
+	}
+	if err = store.Write(0, values); err != sentinel {
+		t.Fatal("encode callback/error", err)
+	}
+	after, err := os.ReadFile(file.Name())
+	if err != nil || !bytes.Equal(before, after) {
+		t.Fatal("failed codec changed backing file", err)
+	}
+	if err = file.Truncate(19); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.Read(0, got); err == nil || calls != 1 || !slices.Equal(got, []uint64{9, 9, 9, 9}) {
+		t.Fatal("short read reached codec or mutated destination", err)
 	}
 }

@@ -111,7 +111,7 @@ func pointwiseFileRegion[Word transposeWord](work fileRegion, source io.ReaderAt
 	began := time.Now()
 	defer func() { stats.Pointwise = time.Since(began) }()
 	left, right := make([]Word, tileWords), make([]Word, tileWords)
-	store := fileWordStore[Word]{work, make([]byte, tileWords*width), width, &stats}
+	store := fileWordStore[Word]{file: work, raw: make([]byte, tileWords*width), width: width, stats: &stats}
 	if notice != nil {
 		notice(0, elements)
 	}

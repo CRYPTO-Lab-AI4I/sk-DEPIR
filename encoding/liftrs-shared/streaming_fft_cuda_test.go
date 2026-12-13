@@ -18,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	NativeFieldCodec bool
 	VectorReadAhead  bool
 	SelectiveClear   bool
 	NativeLayout     bool
@@ -145,6 +146,9 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		}
 		if len(tuning) > 0 {
 			backend.SelectiveClear = tuning[0].SelectiveClear
+		}
+		if len(tuning) > 0 && tuning[0].NativeFieldCodec {
+			backend.FieldCodec = cppFieldWordCodec()
 		}
 		var callbackProfile *fileCallbackProfile
 		if len(tuning) > 0 && tuning[0].ProfileCallbacks {

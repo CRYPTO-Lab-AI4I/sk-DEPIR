@@ -103,7 +103,7 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 		return stats, err
 	}
 	values := make([]Word, prefix.TileWords)
-	store := fileWordStore[Word]{left, make([]byte, prefix.TileWords*width), width, &stats}
+	store := fileWordStore[Word]{file: left, raw: make([]byte, prefix.TileWords*width), width: width, stats: &stats}
 	input := make([]byte, prefix.TileWords*4) // At most a third tile, dead before FFTs.
 	notify := func(phase string, done, total uint64) {
 		if notice != nil {
@@ -191,7 +191,7 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 		return stats, err
 	}
 	values = make([]Word, prefix.TileWords)
-	store = fileWordStore[Word]{promoted, make([]byte, prefix.TileWords*width), width, &stats}
+	store = fileWordStore[Word]{file: promoted, raw: make([]byte, prefix.TileWords*width), width: width, stats: &stats}
 	notify("prefix-promote", 0, fullElements)
 	for offset := uint64(0); offset < fullElements; {
 		take := min(prefix.TileWords, fullElements-offset)

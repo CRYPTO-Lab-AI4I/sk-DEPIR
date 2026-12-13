@@ -62,7 +62,7 @@ func checkNativeWordsIO[Word transposeWord](t *testing.T, width uint64) {
 		t.Fatal(err)
 	}
 	stats := fileFFTStats{}
-	store := fileWordStore[Word]{region, make([]byte, expected.Len()), width, &stats}
+	store := fileWordStore[Word]{file: region, raw: make([]byte, expected.Len()), width: width, stats: &stats}
 	got := make([]Word, len(values))
 	if err = store.Read(0, got); err != nil || !slices.Equal(got, values) {
 		t.Fatal("unaligned file section", width, err)
@@ -126,7 +126,7 @@ func TestStreamingNativeIOErrors(t *testing.T) {
 	// ReaderAt may return a complete buffer with EOF; retain the old acceptance.
 	full := &nativeIOFault{n: 16, err: io.EOF}
 	fullStats := fileFFTStats{}
-	fullStore := fileWordStore[uint64]{full, make([]byte, 16), 8, &fullStats}
+	fullStore := fileWordStore[uint64]{file: full, raw: make([]byte, 16), width: 8, stats: &fullStats}
 	fullValues := make([]uint64, 2)
 	if err := fullStore.Read(0, fullValues); err != nil || fullValues[0] != math.MaxUint64 || fullValues[1] != math.MaxUint64 {
 		t.Fatal("complete read with EOF", err, fullValues)
@@ -138,7 +138,7 @@ func TestStreamingNativeIOErrors(t *testing.T) {
 	}{{7, nil, io.ErrUnexpectedEOF}, {7, io.EOF, io.EOF}, {16, sentinel, sentinel}} {
 		fault := &nativeIOFault{n: c.n, err: c.err}
 		stats := fileFFTStats{}
-		store := fileWordStore[uint64]{fault, make([]byte, 16), 8, &stats}
+		store := fileWordStore[uint64]{file: fault, raw: make([]byte, 16), width: 8, stats: &stats}
 		values := []uint64{1 << 35, 91}
 		if err := store.Read(0, values); !errors.Is(err, c.want) || !slices.Equal(values, []uint64{1 << 35, 91}) {
 			t.Fatal("failed read changed words", c, err, values)
@@ -154,7 +154,7 @@ func TestStreamingNativeIOErrors(t *testing.T) {
 	}{{7, nil, io.ErrShortWrite}, {7, sentinel, sentinel}, {16, sentinel, sentinel}} {
 		fault := &nativeIOFault{n: c.n, err: c.err}
 		stats := fileFFTStats{}
-		store := fileWordStore[uint64]{fault, make([]byte, 16), 8, &stats}
+		store := fileWordStore[uint64]{file: fault, raw: make([]byte, 16), width: 8, stats: &stats}
 		values := []uint64{1 << 35, 91}
 		if err := store.Write(0, values); !errors.Is(err, c.want) || !slices.Equal(values, []uint64{1 << 35, 91}) {
 			t.Fatal("write error/source changed", c, err)
@@ -164,7 +164,7 @@ func TestStreamingNativeIOErrors(t *testing.T) {
 		}
 	}
 	fault := &nativeIOFault{}
-	store := fileWordStore[uint64]{fault, make([]byte, 7), 8, &fileFFTStats{}}
+	store := fileWordStore[uint64]{file: fault, raw: make([]byte, 7), width: 8, stats: &fileFFTStats{}}
 	if store.Read(0, []uint64{1}) == nil || store.Write(0, []uint64{1}) == nil || fault.calls != 0 {
 		t.Fatal("staging limit bypassed")
 	}

@@ -45,7 +45,7 @@ func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []
 		return err
 	}
 	var reads fileFFTStats
-	reader := fileWordStore[Word]{file: store.file, raw: make([]byte, len(store.raw)), width: store.width, stats: &reads}
+	reader := fileWordStore[Word]{file: store.file, raw: make([]byte, len(store.raw)), width: store.width, stats: &reads, codec: store.codec}
 	type request struct {
 		offset uint64
 		words  []Word

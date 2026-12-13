@@ -73,6 +73,10 @@ int liftrs_read_clocks(uint64_t* values, char* error, size_t capacity);
 /* Checked disjoint row-major transpose; word_bytes is 4 or 8. Caller buffers
  * are borrowed until return. No principal array allocation or pointer retained. */
 int liftrs_transpose_words(const void*,void*,size_t,size_t,size_t,unsigned,unsigned,char*,size_t);
+/* Five-byte little-endian words,33..40 meaningful bits. Exact count slots,
+ * disjoint buffers,all padding/range validation before destination mutation. */
+int liftrs_field40_decode(const uint8_t*,uint64_t*,size_t,unsigned,char*,size_t);
+int liftrs_field40_encode(const uint64_t*,uint8_t*,size_t,unsigned,char*,size_t);
 size_t liftrs_plan_owned_bytes(const liftrs_plan* plan);
 void liftrs_plan_destroy(liftrs_plan* plan);
 #ifdef __cplusplus

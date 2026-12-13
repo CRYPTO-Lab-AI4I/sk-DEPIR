@@ -101,6 +101,10 @@ Small complete encoding CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no me
 end-to-end gain. Scalar stays default;next useful gate is full94945/94946,not
 another small screening allocation.
 
+[Profile-guided native five-byte codec](../experiments/streaming-native-field-codec/report.md)
+is prepared for bounded CPU/GPU testing after94946 exposed conversion cost.
+No new principal buffers,file/GPU traffic or default/full-size ETA change claimed.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

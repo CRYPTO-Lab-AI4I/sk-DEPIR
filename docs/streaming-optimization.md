@@ -439,3 +439,16 @@ buffers,with exact padding/range/error semantics and both CPU/GPU complete tests
 No extra principal memory/file/GPU traffic or automatic mode selection. Native s18
 model~26h retained;compact/coalesced model~30h from measured wide baseline,coarse
 24–80h not bounds. No full s18 or codec full-size admission.
+
+
+### Profile-guided native field codec prototype (STREAM-073)
+
+[Exact buffer/validation/time ledger and paired CPU/GPU experiment](../experiments/streaming-native-field-codec/report.md).
+Portable single-thread C++ five-byte conversion uses existing raw/word buffers,
+no added principal array/thread/GPU/file traffic. All padding/range validation
+precedes destination mutation;short reads abort before conversion. Go scalar
+control retained;prototype only direct fileWordStore FFT conversion,not all
+prefix/output paths or a public default. Complete s17/s18-width CPU/GPU forward/
+inverse transforms and real64-MiB codec tiles are measured separately. No SIMD/
+parallel/compiler speedup assumed. Await full GPU audit94972 and CPU completion
+notice without monitoring;no default or full-size runtime change from kernels.

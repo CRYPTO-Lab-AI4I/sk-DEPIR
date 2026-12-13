@@ -97,6 +97,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 }
 
 type fileFFTBackend[Word transposeWord] struct {
+	FieldCodec     *fieldWordCodec                            // Nil keeps scalar private five-byte conversion.
 	SelectiveClear bool                                       // Experimental file-only padding initialization; false keeps full clear.
 	Layout         func([]Word, []Word, uint64, uint64) error // Nil keeps scalar vector packing; no extra buffer.
 	Degrees        func(int) ([]uint64, error)
@@ -125,6 +126,7 @@ type fileWordStore[Word transposeWord] struct {
 	raw   []byte
 	width uint64
 	stats *fileFFTStats
+	codec *fieldWordCodec
 }
 
 func (s *fileWordStore[Word]) Read(offset uint64, target []Word) error {
@@ -145,7 +147,7 @@ func (s *fileWordStore[Word]) readAt(source io.ReaderAt, byteOffset uint64, targ
 	// staging buffer, avoiding an allocated packed buffer and a native-byte pass.
 	if region, ok := source.(fileRegion); ok && region.fieldBits > 32 && s.width == 8 {
 		if words, ok := any(target).([]uint64); ok {
-			n, err := region.readFieldWords(words, s.raw, byteOffset)
+			n, err := region.readFieldWordsCodec(words, s.raw, byteOffset, s.codec)
 			s.stats.ReadCalls++
 			s.stats.ReadBytes += storedTransferBytes(source, n)
 			return err
@@ -171,7 +173,7 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 	}
 	if region, ok := s.file.(fileRegion); ok && region.fieldBits > 32 && s.width == 8 {
 		if words, ok := any(source).([]uint64); ok {
-			n, err := region.writeFieldWords(words, s.raw, offset*s.width)
+			n, err := region.writeFieldWordsCodec(words, s.raw, offset*s.width, s.codec)
 			s.stats.WriteCalls++
 			s.stats.WriteBytes += storedTransferBytes(s.file, n)
 			return err
@@ -325,7 +327,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 		return stats, err
 	}
 	values := make([]Word, p.TileWords)
-	store := fileWordStore[Word]{first, make([]byte, p.TileWords*width), width, &stats}
+	store := fileWordStore[Word]{file: first, raw: make([]byte, p.TileWords*width), width: width, stats: &stats, codec: backend.FieldCodec}
 	notify := func(phase string, done, total uint64) {
 		if notice != nil {
 			notice(phase, done, total)
