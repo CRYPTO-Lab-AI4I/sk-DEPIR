@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "job_id": "94975",
+  "revision": "951bd0b754595227be60a9bf5700a7a7049b2466",
+  "source_files": 1330,
+  "payloads": 32,
+  "controller_seconds": 142.44884694600478,
+  "rows": [
+    {
+      "label": "s17-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.6355057779999997,
+      "cpp_codec_seconds": 3.5147251104999997,
+      "reduction_percent": 3.3222521122341586,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s17-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.1467278484999999,
+      "cpp_codec_seconds": 1.0323148364999999,
+      "reduction_percent": 9.977346599688863,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "go_codec_seconds": 3.576220902,
+      "cpp_codec_seconds": 3.521443703,
+      "reduction_percent": 1.531706248049891,
+      "extra_host_staging_MiB": 0.0
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "go_codec_seconds": 1.1046268535,
+      "cpp_codec_seconds": 0.9988602365,
+      "reduction_percent": 9.574872878101715,
+      "extra_host_staging_MiB": 0.0
+    }
+  ],
+  "limitations": "Fixed-order Go/C++ five-byte codecs in complete s17/s18-width CPU/hybrid forward/inverse transforms,profiled warm HPC NFS.64MiB kernels separately timed with3 alternating-order trials;no extra principal buffers/file/GPU traffic,no full-size/statistical/consumer-hardware ETA/default promotion."
+}

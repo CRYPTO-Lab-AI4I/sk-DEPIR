@@ -465,3 +465,16 @@ capacity/model/default change from audit. CPU94945 and native-codec94975 remain
 separate pending completion notices,not polled or duplicated. Candidate still
 requires its own CPU evidence and explicit assessment of15.55% GPU time cost for
 37.5% less working disk. Next optimization measurement is already submitted codec.
+
+
+## Native codec94975 verified;choose directions separately (STREAM-075)
+
+[Complete/kernel matrix and source evidence](../experiments/streaming-native-field-codec/report.md#verified-result94975):
+1330 source hashes,32 payloads672 MiB,16 complete CPU/GPU forward/inverse cases,
+24 kernel samples,boundary/padding/range/alias/error checks passed. Complete means
+CPU3.32%/1.53% lower,GPU9.98%/9.57% lower at s17/s18 widths,identical memory/I/O/GPU
+work.64MiB native decode23–30% lower time,encode17–18% higher (extra whole-input
+validation pass). Next bounded three-way Go/native-both/native-decode+Go-encode
+comparison must measure complete CPU/GPU effects before choosing a codec. Reuse
+kernel evidence,no repeated calibration or unadmitted full run. Go default retained,
+full~30h compact model unchanged;CPU94945 not inspected.

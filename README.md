@@ -253,8 +253,9 @@ CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no end-to-end speedup or defa
 promotion. Next useful evidence is the submitted full compact/coalesced pair.
 
 [Native five-byte codec prototype](experiments/streaming-native-field-codec/report.md)
-targets the full GPU candidate profile,using the same buffers and strict validation
-on both backends;Go conversion remains default pending measured evidence.
+passed94975:bounded complete s17/s18-width GPU transforms9.6–10% faster,CPU1.5–3.3%
+faster,without extra principal buffers/I/O. Native decode is faster but encode
+slower in64MiB kernels;Go remains default while a mixed-codec comparison is prepared.
 
 ## Implementation and validation history
 

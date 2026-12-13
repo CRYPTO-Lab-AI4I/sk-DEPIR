@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 18:39 | STREAM-075 | Started | [Assess native codec94975 and complete integration gate](2026-12-13-1839-codex-stream-075-started.md) |
 | 2026-12-13 18:38 | STREAM-074 | Completed | [GPU compact candidate94946 independently verified by94972](2026-12-13-1838-codex-stream-074-completed.md) |
 | 2026-12-13 18:36 | STREAM-074 | Started | [Verify GPU candidate audit94972 and refresh references](2026-12-13-1836-codex-stream-074-started.md) |
 | 2026-12-13 18:34 | STREAM-073 | Handoff | [Full GPU candidate worker passed;audit94972 and profile-guided codec94975 submitted](2026-12-13-1834-codex-stream-073-handoff.md) |

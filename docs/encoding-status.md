@@ -102,8 +102,11 @@ end-to-end gain. Scalar stays default;next useful gate is full94945/94946,not
 another small screening allocation.
 
 [Profile-guided native five-byte codec](../experiments/streaming-native-field-codec/report.md)
-is submitted as94975 for bounded CPU/GPU testing after94946 exposed conversion cost.
-No new principal buffers,file/GPU traffic or default/full-size ETA change claimed.
+passed94975:complete s17/s18 compact transforms CPU3.32%/1.53% lower time,
+GPU9.98%/9.57% lower time,with identical principal buffers/file/GPU traffic.
+64MiB kernels show native decode23–30% faster but encode17–18% slower.
+[Exact matrix and limits](../experiments/streaming-native-field-codec/report.md#verified-result94975);
+next compare native-decode/Go-encode,not an automatic default or full-size ETA change.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
