@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 10:02 | STREAM-066 | Completed | [Full s17 streaming94900 independently verified by94938](2026-12-13-1002-codex-stream-066-completed.md) |
+| 2026-12-13 10:01 | STREAM-066 | Started | [Verify independent full s17 audit94938](2026-12-13-1001-codex-stream-066-started.md) |
 | 2026-12-13 10:00 | STREAM-065 | Completed | [Four-way94940 verified; disk/runtime trade-offs recorded](2026-12-13-1000-codex-stream-065-completed.md) |
 | 2026-12-13 09:59 | STREAM-065 | Started | [Verify four-way benchmark94940](2026-12-13-0959-codex-stream-065-started.md) |
 | 2026-12-13 09:57 | STREAM-064 | Handoff | [Four-way bounded comparison94940 submitted](2026-12-13-0957-codex-stream-064-handoff.md) |

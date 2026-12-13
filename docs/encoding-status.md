@@ -10,8 +10,8 @@ Updated 2026-12-13; full s17 encoding source `ed0c026`; full s18 preprocessing s
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
-failed first GPU attempt76646. Other s17 modes and s≥18 full encoding remain
-unvalidated; projections are not support. “Reasonable” has no agreed numerical
+failed first GPU attempt76646. Low-memory native GPU streaming94900 also passed independent audit94938.
+Other unmeasured s17 modes and s≥18 full encoding remain unvalidated; projections are not support. “Reasonable” has no agreed numerical
 latency threshold yet; select it using measured setup, encoding, memory, I/O and
 deployment costs before accepting a scaling milestone.
 
@@ -54,7 +54,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |15 reuse/byte records |CLI 3246.569 seconds; encoding 3238.081 seconds (53 min 58 s); sampled host RSS 1480.527 MiB; zero GPU memory; measured work plus growing output 5 GiB; [passed 94713](../experiments/streaming-s15-cpu/report.md#verified-result-94713) |CLI 941.122 seconds; encoding 933.521 seconds (15 min 34 s); sampled host RSS 1599.695 MiB; owned GPU memory 256.819 MiB; measured work plus growing output 5 GiB |[Passed 94621; complete target-return encoding, canonical hash and ordinary recovery](../experiments/streaming-s15-integration/report.md#verified-result-94621) |
 |16 |Not run; projected encoding3–8 hours;RSS unmeasured |Passed94839/audit94855:GPU blocks encoding3117.731 seconds (51 min58 s),CLI3139.662 seconds,sampled host RSS1433.102 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Latest independently verified pair](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);same-source CPU-block arm3990.755 seconds (1 h6 min31 s),21.9% lower time for GPU blocks |
 |16 CPU blocks,CUDA backend |CPU-only full s16 streaming not run |Passed94839/audit94855:encoding3990.755 seconds (1 h6 min31 s),CLI4013.472 seconds,sampled host RSS1446.766 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Same-source reference arm](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);historical94755 old native I/O encoded4710.514 seconds,retained below |
-|17 |Full CPU-only streaming not run |Worker passed94900: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Worker evidence and audit status](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit);reference SHA and ordinary recovery passed;independent post-run audit94938 submitted. Native fields;compact full run remains unrun. |
+|17 |Full CPU-only streaming not run |Passed94900/audit94938: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Independently verified evidence](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938);reference SHA,ordinary recovery and252.113-GiB post-run readback passed. Native fields;compact full run remains unrun. |
 |18 |Not run; projected encoding 4–12 days |Not run;GPU-block model encoding~26 hours from measured s17,coarse24–80 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
 
 [Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)

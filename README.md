@@ -49,7 +49,7 @@ start with a bottleneck/pass-cost audit, then resource planning and measured
 bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
 projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
 Complete-client streaming CPU/GPU results are available through s15; GPU streaming
-is independently verified through s16; full s17 passed worker checks94900, with independent readback pending. Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
+is independently verified through s17 (94900/audit94938). Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
@@ -178,10 +178,10 @@ validated smaller batch remains default; [`TaylorWords` tuning](docs/streaming-c
 is explicit and backend independent. [Full s16 pair94755 passed independent audit94768](experiments/streaming-s16-batches/report.md#verified-result-94755-audit-94768):
 78 min 31 s for small batches versus90 min 32 s for large (15.3% slower), with
 matching output and equal planned allocations/data bytes. Small batches stay default.
-[Full s17 GPU streaming94900 passed worker checks](experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit):
+[Full s17 GPU streaming94900 passed independent audit94938](experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938):
 encoding6 h3 min35 s, CLI6 h7 min18 s, sampled process RSS1.352 GiB,
 owned GPU259.138 MiB,128 GiB peak work including growing output,34 GiB tight output.
-Reference checksum and ordinary recovery passed; independent post-run audit pending.
+Reference checksum,ordinary recovery and independent252.113-GiB readback passed.
 HPC one H200/four CPU cores/16 GiB requested RAM. Full CPU-only s17 and s18 streaming
 remain unrun; consumer-GPU performance is unmeasured. Optional combined byte layouts
 project80/384 GiB work for s17/18. Dense18/78/336 GiB remains a design.

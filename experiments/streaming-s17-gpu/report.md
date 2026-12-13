@@ -1,6 +1,6 @@
 # Full s17 low-memory GPU streaming readiness
 
-STREAM-052/061. **Full native GPU-block run94900 passed worker checks; independent checksum audit is next.**
+STREAM-052/061. **Full native GPU-block run94900 independently verified by audit94938.**
 [Native runner](run.py), [explicit packed-field preset](run-byte.py),
 [Slurm wrapper](run.sbatch), [capacity preflight](preflight.py),
 [saved plans](preflight.json), [offline regressions](test_controller.py),
@@ -321,3 +321,37 @@ existing controller regressions passed before submission.
 Audit **94938 submitted**, pinned source9d4a50d8; [receipt](verification-submission.json),
 future results `verification/results.json`, log `slurm-verification-94938.log`.
 Independent readback remains pending. No agent monitoring.
+
+
+## Independently verified94900 after audit94938
+
+STREAM-066, December13,2026. [Audit receipt](verification-submission.json),
+[audit result](verification/results.json), [sealed analysis](runs/native-gpu-blocks-01/analysis.json),
+[audit log](slurm-verification-94938.log), [audit script](verify.py),
+[Slurm wrapper](verify.sbatch). Audit source9d4a50d8; producing source387812a4.
+All prior pending-audit statements above describe the earlier handoff; this is
+the current verified status. No numerical encoding was repeated.
+
+The CPU-only audit passed in**610.799 seconds (10 min11 s)**,peak Python RSS
+**45.602 MiB**,zero GPUs. It reread**270704593197 bytes (252.113 GiB)** including
+borrowed preprocessing,original/copied oracle,input,canonical output and metadata.
+All1287 producing source hashes,plugin/payload seals,code/input identity,canonical
+output SHA256,commit/source binding,profiles,ordinary recovery and guard evidence
+passed. On receipt,the handler independently checked all six audit-source hashes
+against pinned Git objects,the sealed analysis hash and all24 small evidence hashes;
+it did not repeat the large audit readback. Analysis SHA256:
+`e738405dc936bf2e13a81e24bb51f15a62b836b489299b0e96ad45244f8a4a89`.
+
+Full s17 native GPU-block streaming is now verified:encoding6 h3 min35 s,
+CLI6 h7 min18 s,1384.109 MiB sampled process-group RSS,259.138 MiB owned GPU,
+128 GiB peak work including growing output,34 GiB tight final output. Hardware:
+HPC one H200/four CPU cores/16 GiB requested RAM. Context/driver and whole-node
+page-cache memory are not included in the owned-GPU/process-RSS figures.
+The canonical SHA remains90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1.
+
+No new runtime baseline or s18 projection follows from checksum verification.
+The~26-hour native GPU s18 model remains unmeasured;CPU-only full s17 streaming,
+full compact s17 and full s18 encoding remain unrun. The now-verified94940 bounded
+comparison makes compact+coalesced a useful full s17 disk-saving candidate,but
+that separate full-mode experiment still requires explicit admission. No new
+job submitted;no other scheduler/process state inspected.

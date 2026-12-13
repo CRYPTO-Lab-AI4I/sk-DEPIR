@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "job_id": "94900",
+  "revision": "387812a41fa4e0170130d678162041a92a2c99e9",
+  "source_files_verified": 1287,
+  "retained_payload_bytes": 81252152840,
+  "controller_seconds": 23384.725795608014,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "native-gpu-blocks-cuda",
+      "CLI_seconds": 22037.675944681,
+      "API_seconds": 22037.649303232,
+      "encoding_seconds": 21814.999243825,
+      "setup_seconds": 0.696644815,
+      "recovery_CLI_seconds": 383.972771628,
+      "owned_host_bytes": 2732136,
+      "owned_device_bytes": 271726104,
+      "peak_RSS_bytes": 1451343872
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.json": "c04c26551bbd2413f032047924a98a394569c5d68a077eb21245d2e2b4dc7b78",
+    "cuda-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "filesystem.log": "9c57cceb33caefd652589eb400ae5b8f480daf83053182431ed4e8329c88b578",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-checks.log": "d411de8ee01d24785e966192042a3e64ad23228e518d5bb4deb894487d8c93e0",
+    "fixture-checks.pprof": "c38cb25999f458d7cc53c1005d484299ab5d7f4d96372a87345647e9049fe4cd",
+    "fixture-spec.json": "703cb02c80edfcab4f0f801e170b81fc62818af97b58ca96a70a78a8060713f7",
+    "fixture.json": "24f06a9a7c8eb6a5b742c969d987b70355dcdebe18219078d73f32775115cf99",
+    "fixture.log": "abbc15972fa80d2113ba3fd67685da5986007bca9af8845fb5ece1fa54b7e386",
+    "fixture.pprof": "42d6c274f21bdb0aff7ca3b54cf12de3259a647738e1fc1e69d28a5f6e5688f4",
+    "native-gpu-blocks-cuda-dry.json": "e24798aff8f13de404bee5469c8f1c51aa8a99463a913776d3bc7d41f3718792",
+    "native-gpu-blocks-cuda-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-gpu-blocks-cuda-fresh.json": "3be229b6fd0772b034ca13aa4c2e21de2d97bca38abdaff3de885430c8d38697",
+    "native-gpu-blocks-cuda-fresh.log": "237f30af51f44fb9216a3053a8815a46383a96478d64303f891ade93029b5897",
+    "native-gpu-blocks-cuda-fresh.pprof": "4d745a431de00c2ce0f9732cfc581d91d493ab65b90da29896366344f68d988b",
+    "native-gpu-blocks-cuda-recipe.json": "3df823fe32aa413e4579e474b076bff44cb014bf3e46ff85a97fc38b4de7fbb2",
+    "native-gpu-blocks-cuda-reuse.json": "77eaee9e46def76fbe750d58e3b3953078c46f045aca7c5ea0fd6d0a2d89583a",
+    "native-gpu-blocks-cuda-reuse.log": "baf29af7b394f2524a6cff33a4fc2163a10efb8ae23597fcf80afda2607d2ebe",
+    "native-gpu-blocks-cuda-reuse.pprof": "dd10835f53efa348237847513ff3c9a92cad72957762c76296979f905445d617",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "6c9231967f4666aeb7ea154da0c0e624f975045cc915d0591af5f219ecae0b1f",
+    "progress.jsonl": "1ffc559b33cffe81e6af58fb9a612e5caefb06d4b206f13a5db373d530484bb0",
+    "results.json": "d9693bc68a93cebb642f386389555d14d5db60111673054023df39097efd46c7"
+  },
+  "scope": "Complete profiled s17 GPU streaming encoding and ordinary-build recovery, existing HPC code borrowed from75832 and separate sealed packed oracle from76706. Seed71 input generated in bounded buffers; no preprocessing or reference encoding. Small default Taylor windows, explicit native/optional byte temporary fields. Warm HPC NFS, native shared arithmetic oracle, no laptop/SSD/physical-memory minimum/full s18 result.",
+  "reference_source": null,
+  "oracle_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/s17-full-encoding/runs/gpu-retry-02/gpu/results.json",
+    "results_sha256": "aeeebaddcb9b2afed6dc94c49a11c5a32d18954950d59c13cd441552a35948d7",
+    "revision": "ed0c0260c2eeea183658a788561517c96cd4a2de",
+    "job_id": "76706",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin": {
+        "bytes": 36507222016,
+        "sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ CPU arithmetic admits s2–20 and the CUDA tile constructor through s18; full-si
 low-memory CPU encoding is measured through s15 and GPU-assisted encoding through
 s16,including [independently verified GPU blocks94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
 [Approved native s17 run94900](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900)
-passed worker checks (6 h3 min35 s);independent readback pending. Full s18 remains unrun. Bounded wider-field kernels are separate evidence. Backend selection
+passed independent audit94938 (encoding6 h3 min35 s). Full s18 remains unrun. Bounded wider-field kernels are separate evidence. Backend selection
 does not change code parameters, representation or functionality. Existing
 resident APIs/defaults remain unchanged. The public command is described [below](#command-line-wrapper).
 
@@ -755,10 +755,10 @@ transforms,but adds one complete block upload and download per callback.
 [Complete client94838](../experiments/streaming-client-blocks/report.md#verified-result94838)
 and [full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855)
 passed. Full s16 time fell21.9% in its matched pair without extra owned buffers;
-full s17 worker94900 passed (6 h3 min35 s,1.352 GiB sampled RSS,259.138 MiB owned GPU);independent readback pending. CPU remains fully supported
+full s17 run94900 passed independent audit94938 (6 h3 min35 s,1.352 GiB sampled RSS,259.138 MiB owned GPU). CPU remains fully supported
 without CUDA and GPUBlocks remains explicitly selected.
 
 
-Latest full wide-field status: [s17 worker94900 passed; independent readback pending](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit).
+Latest full wide-field status: [s17 run94900 independently verified by94938](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938).
 Native GPU blocks/reuse/byte records were exercised;five-byte fields and other
 optional combinations remain at their separately linked evidence levels.

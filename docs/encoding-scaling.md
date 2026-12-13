@@ -6385,3 +6385,14 @@ Updated s18 GPU model~26 hours (coarse24â€“80 hours,not bounds),CPU unchanged4â€
 After audit, target Taylor reads/vector preparation (53.2% measured phase share),
 then bounded overlap if supported by a concrete buffer/I/O/runtime ledger.
 No full s18 resource admission or consumer-hardware feasibility is implied.
+
+
+### Native s17 streaming audit gate passed (STREAM-066)
+
+[94900 independently verified by94938](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938):
+252.113 GiB reread in10 min11 s,45.602 MiB Python RSS,zero GPUs. Full mathematical
+native GPU streaming,reference output,commit/source binding and ordinary recovery
+passed. Encoding6 h3 min35 s,1.352 GiB sampled RSS,259.138 MiB owned GPU,128 GiB
+peak work/output;no timing change from audit. Full compact s17/CPU-only streaming
+s17 and full s18 remain unrun. Separate admission is needed for the planned full
+compact+coalesced GPU-block comparison;no new job submitted at this gate.

@@ -1,0 +1,60 @@
+{"phase": "audit", "event": "started", "utc": "2026-12-13T09:49:11.242156+00:00", "benchmark_job_id": "94900"}
+{"utc": "2026-12-13T09:49:14.058118+00:00", "phase": "saved-payload-checksums", "event": "started", "path": "", "completed_bytes": 0, "total_bytes": 270704593197, "elapsed_seconds": 4.539801739156246e-05, "peak_RSS_bytes": 34299904}
+{"utc": "2026-12-13T09:49:44.068888+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/oracle-packed.bin", "completed_bytes": 14629822478, "total_bytes": 270704593197, "elapsed_seconds": 30.010854891035706, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:50:14.069735+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/oracle-packed.bin", "completed_bytes": 29595099150, "total_bytes": 270704593197, "elapsed_seconds": 60.011714681982994, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:50:44.077258+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/oracle-packed.bin", "completed_bytes": 43713126414, "total_bytes": 270704593197, "elapsed_seconds": 90.01920608000364, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:51:14.080397+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/native-gpu-blocks-cuda-session/encoded.bin", "completed_bytes": 59953472566, "total_bytes": 270704593197, "elapsed_seconds": 120.02237513905857, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:51:44.093506+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/data/native-gpu-blocks-cuda-session/encoded.bin", "completed_bytes": 75807941686, "total_bytes": 270704593197, "elapsed_seconds": 150.03546432196163, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:52:14.103397+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 90504787464, "total_bytes": 270704593197, "elapsed_seconds": 180.04535448597744, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:52:44.122026+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 104002057736, "total_bytes": 270704593197, "elapsed_seconds": 210.0639839520445, "peak_RSS_bytes": 47550464}
+{"utc": "2026-12-13T09:53:14.135788+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 117289612808, "total_bytes": 270704593197, "elapsed_seconds": 240.07776813895907, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:53:44.138778+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 130417784328, "total_bytes": 270704593197, "elapsed_seconds": 270.08073842106387, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:54:14.149101+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 142673540616, "total_bytes": 270704593197, "elapsed_seconds": 300.09105290006846, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:54:44.164743+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 155029960200, "total_bytes": 270704593197, "elapsed_seconds": 330.10670810902957, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:55:14.182832+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 167159887368, "total_bytes": 270704593197, "elapsed_seconds": 360.1247734819772, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:55:44.194621+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 178937493000, "total_bytes": 270704593197, "elapsed_seconds": 390.136575788958, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:56:14.200828+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 190413108744, "total_bytes": 270704593197, "elapsed_seconds": 420.14278103003744, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:56:44.202453+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 201947444744, "total_bytes": 270704593197, "elapsed_seconds": 450.1444085469702, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:57:14.223277+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 213699884552, "total_bytes": 270704593197, "elapsed_seconds": 480.1652325090254, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:57:44.243414+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/gpu-s17-full-preprocessing/s17-m2-t5/code/online.bin", "completed_bytes": 226148578824, "total_bytes": 270704593197, "elapsed_seconds": 510.18535795400385, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:58:14.244463+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin", "completed_bytes": 239490582829, "total_bytes": 270704593197, "elapsed_seconds": 540.1864105140558, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:58:44.247157+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin", "completed_bytes": 253113682221, "total_bytes": 270704593197, "elapsed_seconds": 570.1891173879849, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:59:14.253112+00:00", "phase": "saved-payload-checksums", "event": "progress", "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin", "completed_bytes": 267315595565, "total_bytes": 270704593197, "elapsed_seconds": 600.1950692799874, "peak_RSS_bytes": 47816704}
+{"utc": "2026-12-13T09:59:21.887225+00:00", "phase": "saved-payload-checksums", "event": "completed", "path": "", "completed_bytes": 270704593197, "total_bytes": 270704593197, "elapsed_seconds": 607.8291682159761, "peak_RSS_bytes": 47816704}
+{
+  "status": "passed",
+  "job_id": "94900",
+  "revision": "387812a41fa4e0170130d678162041a92a2c99e9",
+  "source_files_verified": 1287,
+  "retained_payload_bytes": 81252152840,
+  "controller_seconds": 23384.725795608014,
+  "cases": [
+    {
+      "backend": "cuda",
+      "label": "native-gpu-blocks-cuda",
+      "CLI_seconds": 22037.675944681,
+      "API_seconds": 22037.649303232,
+      "encoding_seconds": 21814.999243825,
+      "setup_seconds": 0.696644815,
+      "recovery_CLI_seconds": 383.972771628,
+      "owned_host_bytes": 2732136,
+      "owned_device_bytes": 271726104,
+      "peak_RSS_bytes": 1451343872
+    }
+  ],
+  "scope": "Complete profiled s17 GPU streaming encoding and ordinary-build recovery, existing HPC code borrowed from75832 and separate sealed packed oracle from76706. Seed71 input generated in bounded buffers; no preprocessing or reference encoding. Small default Taylor windows, explicit native/optional byte temporary fields. Warm HPC NFS, native shared arithmetic oracle, no laptop/SSD/physical-memory minimum/full s18 result.",
+  "reference_source": null,
+  "oracle_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/s17-full-encoding/runs/gpu-retry-02/gpu/results.json",
+    "results_sha256": "aeeebaddcb9b2afed6dc94c49a11c5a32d18954950d59c13cd441552a35948d7",
+    "revision": "ed0c0260c2eeea183658a788561517c96cd4a2de",
+    "job_id": "76706",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin": {
+        "bytes": 36507222016,
+        "sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      }
+    }
+  }
+}
+{"status": "passed", "job_id": "94938", "benchmark_job_id": "94900", "revision": "9d4a50d8", "limits": {"CPU_cores": 4, "requested_host_GiB": 16, "address_space_GiB": 4, "GPUs": 0, "worker_seconds": 1800, "kill_grace_seconds": 15, "scheduler_seconds": 2400}, "started_utc": "2026-12-13T09:49:11.242156+00:00", "elapsed_seconds": 610.7991420780309, "audit_source_sha256": {"experiments/streaming-s16-gpu/verify.py": "03fe5444068c696abe537482a98803e0619ae6f019517066a620fdd49ac2c72d", "experiments/streaming-s17-gpu/verify.py": "33641c16790b6499ef56c1afd715a214eab57503005f92414b2994af3af93294", "experiments/streaming-s17-gpu/verify.sbatch": "ed3e660a57a3685a5f9cf97286ae1f4f9b58b906d85376d0bac4278ec8449e99", "experiments/streaming-s17-gpu/analyze.py": "b599faa418ebe3fe06b439cbc989bd694bd9ed109eb8e76b93d717e67c1e1bed", "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d", "experiments/streaming-s17-gpu/run.py": "fbb0e5ab6401348e5b0a9f7dd60f71eb536b431d293d88bc824a3ee7a83eaa95"}, "analysis_sha256": "e738405dc936bf2e13a81e24bb51f15a62b836b489299b0e96ad45244f8a4a89", "peak_RSS_bytes": 47816704}
