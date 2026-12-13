@@ -94,7 +94,7 @@ No full-size capacity or ETA change.
 
 [Optional native-layout client integration](../experiments/streaming-client-layout/report.md)
 adds explicit `-vector-layout scalar|native` for both backends;complete small-client
-validation is pending. Scalar stays default;full94945/94946 remain separately pinned.
+validation is submitted as94954. Scalar stays default;full94945/94946 remain separately pinned.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

@@ -96,3 +96,13 @@ about30–60s in long work;profiling included. No monitoring while allocations r
 Full code/input/output/commit/recovery and plugin/source/payload checks required.
 No speedup/default/full-size ETA claim before measured complete results. Even a
 small-client speedup cannot establish full s17/s18 speedup or consumer-GPU/SSD cost.
+
+
+## Submitted94954
+
+[Receipt](submission.json),source6dba735f,1320 source inputs preflighted.
+Results `runs/client-01/`,log `slurm-94954.log`,retained cache as above.
+Public option/CLI/controller/budget/shell/source/path/fresh namespace/free-space/
+retained small source and exact scheduler test-only passed. Native/CUDA complete
+client/oracle/recovery checks run inside allocation. No monitoring or result claim;
+full94945/94946 were not inspected and keep their pinned scalar layout.

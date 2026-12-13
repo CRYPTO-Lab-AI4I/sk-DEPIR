@@ -1,0 +1,23 @@
+{
+  "job_id": "94954",
+  "name": "client-01",
+  "recorded_utc": "2026-12-13T11:29:02.018262+00:00",
+  "revision": "6dba735f1b1a5d3166fdcc74b90a4a90cb55f58b",
+  "source_preflight_inputs": 1320,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-client-layout/slurm-%j.log",
+    "experiments/streaming-client-layout/run.sbatch",
+    "client-01",
+    "--revision",
+    "6dba735f1b1a5d3166fdcc74b90a4a90cb55f58b"
+  ],
+  "results": "experiments/streaming-client-layout/runs/client-01",
+  "log": "experiments/streaming-client-layout/slurm-94954.log",
+  "cache": ".cache/liftrs/streaming-client-layout/client-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s worker/1200s controller/1800s scheduler,no requeue",
+  "admission": "User requested continued parallel optimization with paired CPU/GPU validation;existing bounded per-job limits unchanged. No full-size native-layout or full s18 admission.",
+  "scope": "Complete genuine s10 compact/coalesced client in four scalar/native layout x CPU/CUDA cases. GPU blocks only on CUDA,independent output oracle,source/commit binding,ordinary CGO-disabled planning/recovery,profiles. Same principal buffers/file/GPU traffic;scalar default preserved.",
+  "scheduler_stderr": ""
+}

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 11:29 | STREAM-071 | Handoff | [Read-ahead verified; explicit native-layout client94954 submitted](2026-12-13-1129-codex-stream-071-handoff.md) |
 | 2026-12-13 11:18 | STREAM-071 | Started | [Assess read-ahead94952 and optimization gate](2026-12-13-1118-codex-stream-071-started.md) |
 | 2026-12-13 11:15 | STREAM-070 | Handoff | [Padding verified; paired read-ahead/race benchmark94952 submitted](2026-12-13-1115-codex-stream-070-handoff.md) |
 | 2026-12-13 11:04 | STREAM-070 | Started | [Assess padding94950 and next optimization gate](2026-12-13-1104-codex-stream-070-started.md) |
