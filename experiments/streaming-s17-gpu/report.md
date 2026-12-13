@@ -317,3 +317,7 @@ smaller audit's inadequate480-second cutoff. Shared progress emits actual comple
 bytes every30 seconds, retains partial failure evidence and checks pinned sources.
 No numerical encoding is repeated. `verify.py --check`, shell syntax and all three
 existing controller regressions passed before submission.
+
+Audit **94938 submitted**, pinned source9d4a50d8; [receipt](verification-submission.json),
+future results `verification/results.json`, log `slurm-verification-94938.log`.
+Independent readback remains pending. No agent monitoring.

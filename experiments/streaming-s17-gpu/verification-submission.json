@@ -1,0 +1,28 @@
+{
+  "job_id": "94938",
+  "benchmark_job_id": "94900",
+  "recorded_utc": "2026-12-13T09:49:34.399446+00:00",
+  "revision": "9d4a50d8",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s17-gpu/slurm-verification-%j.log",
+    "experiments/streaming-s17-gpu/verify.sbatch",
+    "--revision",
+    "9d4a50d8"
+  ],
+  "results": "experiments/streaming-s17-gpu/verification",
+  "log": "experiments/streaming-s17-gpu/slurm-verification-94938.log",
+  "resources": "HPC zero GPUs /one node /4 CPU cores /16 GiB requested RAM /4 GiB address-space cap /1800-second worker plus15-second kill grace /2400-second scheduler;no numerical encoding or large new cache",
+  "admission": "Subset of explicitly approved full-s17 resource ceilings: same node/CPU/RAM,zero GPUs,40min versus48h scheduler. Readback252.113GiB projects9.4min from prior measured audit;30min worker allows headroom. No admission of full s18 or extra encoding mode.",
+  "readback_bytes": 270704593197,
+  "audit_source_files": [
+    "experiments/streaming-s16-gpu/verify.py",
+    "experiments/streaming-s17-gpu/verify.py",
+    "experiments/streaming-s17-gpu/verify.sbatch",
+    "experiments/streaming-s17-gpu/analyze.py",
+    "experiments/streaming-client-cli/analyze.py",
+    "experiments/streaming-s17-gpu/run.py"
+  ],
+  "scheduler_stderr": ""
+}

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-13 09:49 | STREAM-063 | Handoff | [Full s17 worker passed; independent CPU audit94938 submitted](2026-12-13-0949-codex-stream-063-handoff.md) |
 | 2026-12-13 09:46 | STREAM-063 | Started | [Assess full s17 streaming94900 and independent evidence audit](2026-12-13-0946-codex-stream-063-started.md) |
 | 2026-12-12 15:53 | STREAM-062 | Completed | [Approved s17 job94900 launched; optional modes indexed and explained](2026-12-12-1553-codex-stream-062-completed.md) |
 | 2026-12-12 15:49 | STREAM-062 | Started | [Launch approved s17 GPU blocks,publish and clarify optional modes](2026-12-12-1549-codex-stream-062-started.md) |
