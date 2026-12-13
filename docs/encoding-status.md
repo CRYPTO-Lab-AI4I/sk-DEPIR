@@ -78,7 +78,7 @@ passed94948: compact s18-width hybrid complete mean1.062902→0.969461 seconds
 ETA/capacity change;[exact results and limits](../experiments/streaming-native-layout/report.md#verified-result94948).
 
 [Selective snapshot padding](../experiments/streaming-snapshot-padding/report.md)
-is the next bounded CPU/GPU comparison;no resource,default or full-size estimate
+is submitted as94950,the next bounded CPU/GPU comparison;no resource,default or full-size estimate
 change is claimed. Native layout remains experimental.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

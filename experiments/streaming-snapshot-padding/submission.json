@@ -1,0 +1,23 @@
+{
+  "job_id": "94950",
+  "name": "padding-01",
+  "recorded_utc": "2026-12-13T11:01:46.741184+00:00",
+  "revision": "fec9f5c8cb654a213fdf411adfbbc20606cb4500",
+  "source_preflight_inputs": 1310,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-snapshot-padding/slurm-%j.log",
+    "experiments/streaming-snapshot-padding/run.sbatch",
+    "padding-01",
+    "--revision",
+    "fec9f5c8cb654a213fdf411adfbbc20606cb4500"
+  ],
+  "results": "experiments/streaming-snapshot-padding/runs/padding-01",
+  "log": "experiments/streaming-snapshot-padding/slurm-94950.log",
+  "cache": ".cache/liftrs/streaming-snapshot-padding/padding-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User requested continued parallel optimization with paired CPU/GPU validation;existing bounded per-job limits unchanged. No full-size mode promotion or full s18 admission.",
+  "scope": "Full-clear versus padding-only file snapshot initialization,16 complete dimension22 CPU-only/GPU-block hybrid forward/inverse transforms,s16-native/s18-five-byte,coalesced reads,scalar vector layout. Same host arrays,file/GPU traffic and arithmetic;poisoned-buffer/boundary/distributed fallback tests.",
+  "scheduler_stderr": ""
+}

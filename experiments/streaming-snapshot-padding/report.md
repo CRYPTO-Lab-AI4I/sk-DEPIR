@@ -97,3 +97,12 @@ Taylor dependencies need a separate source-immutability proof,so do not apply
 vector read-ahead indiscriminately there. First measure synchronous bottlenecks
 and padding result;do not add asynchronous complexity or duplicate computations
 without measured benefit on both CPU/GPU. No overlap implementation/default here.
+
+
+## Submitted94950
+
+[Receipt](submission.json),sourcefec9f5c8,1310 build inputs preflighted.
+Results `runs/padding-01/`,log `slurm-94950.log`,retained cache as above.
+Focused ordinary Go tests,offline regressions,budget/syntax/source/path/fresh
+namespace/free-space and exact scheduler test-only passed. Numerical/native
+checks delegated to admitted allocation;no monitoring or result claim.
