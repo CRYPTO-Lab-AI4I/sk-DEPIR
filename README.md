@@ -217,7 +217,7 @@ The [four-way compact-field/read comparison](experiments/streaming-compact-reads
 passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
-add8/16 MiB principal host buffers over native/packed. Full compact s17 remains unrun.
+add8/16 MiB principal host buffers over native/packed. Full compact/coalesced s17 validation94945/94946 is submitted;results pending.
 **Current low-memory candidate default:** compact temporary fields/records,
 disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using
 CUDA. [Paired full CPU-only/GPU-assisted s17 validation](experiments/streaming-s17-candidate/report.md)

@@ -102,3 +102,13 @@ Fixed-order single forward/inverse per shape is screening,not statistical/full-s
 laptop/SSD/network/consumer-GPU timing. Do not silently exchange extra RAM or larger
 storage for latency. Full-size integration or any larger budget needs its own
 review;current full compact candidate measurements remain separate pending jobs.
+
+
+## Submitted94952
+
+[Receipt](submission.json),source2e993f39,1316 build inputs preflighted.
+Results `runs/ahead-01/`,log `slurm-94952.log`,retained cache as above.
+Focused ordinary tests,offline regressions,budget/syntax/source/path/fresh
+namespace/free-space and exact scheduler test-only passed. Race/native/numerical
+checks delegated to allocation. No monitoring or result claim;full94945/94946
+were not inspected and remain pinned to their own source.

@@ -1,0 +1,23 @@
+{
+  "job_id": "94952",
+  "name": "ahead-01",
+  "recorded_utc": "2026-12-13T11:15:01.508200+00:00",
+  "revision": "2e993f395c38b1ed8eb603ebf585beb0f4783805",
+  "source_preflight_inputs": 1316,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-vector-read-ahead/slurm-%j.log",
+    "experiments/streaming-vector-read-ahead/run.sbatch",
+    "ahead-01",
+    "--revision",
+    "2e993f395c38b1ed8eb603ebf585beb0f4783805"
+  ],
+  "results": "experiments/streaming-vector-read-ahead/runs/ahead-01",
+  "log": "experiments/streaming-vector-read-ahead/slurm-94952.log",
+  "cache": ".cache/liftrs/streaming-vector-read-ahead/ahead-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/240s focused race step/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User requested continued parallel optimization with paired CPU/GPU validation;existing bounded per-job limits unchanged. Extra8/16 MiB principal host buffers fit existing64 MiB fixture cap. No larger allocation,full-size promotion or full s18 admission.",
+  "scope": "Synchronous/read-ahead independent vector rows in16 complete dimension22 CPU-only/GPU-block hybrid forward/inverse transforms,s16-native/s18-five-byte,coalesced reads,scalar layout/full snapshot clearing. Separate word/raw reader tiles,joined errors,focused race tests;no added GPU bytes/file traffic.",
+  "scheduler_stderr": ""
+}

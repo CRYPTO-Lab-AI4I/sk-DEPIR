@@ -88,7 +88,7 @@ defaults. Earlier94776 used CPU blocks;its mixed results retain that provenance.
 Byte-field/record storage,coalesced reads and GPU blocks are independent settings,
 not separate implementations of the mathematical encoder. Tested combinations
 are not proof that every combination is faster or validated at every s. Full
-s17 compact mode is header-planned but not numerically run. Dense bit-packed
+s17 compact/coalesced validation is submitted as CPU94945/GPU94946;completed results pending. Dense bit-packed
 workfiles and asynchronous overlap remain designs,not invokable public routes.
 
 Earlier resident reuse/compact/file-streamed/disk-backed CPU/GPU architectures
