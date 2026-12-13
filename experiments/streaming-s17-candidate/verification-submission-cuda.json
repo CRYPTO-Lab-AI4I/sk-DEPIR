@@ -1,0 +1,43 @@
+{
+  "job_id": "94972",
+  "benchmark_job_id": "94946",
+  "backend": "cuda",
+  "recorded_utc": "2026-12-13T18:17:01.522505+00:00",
+  "revision": "HEAD",
+  "reviewed_revision": "c33bb4fd498819bc460d1a25e7ea92e29d7b26fb",
+  "reviewed_audit_source_sha256": {
+    "experiments/streaming-s16-gpu/verify.py": "6398849c4d50bb6bfc021cdccd26dace39f97efff944e5e4a28d6a5db5b6c85f",
+    "experiments/streaming-s17-candidate/verify.py": "f6266ca79a4998528e87acf519c1466ffd50dc385d357bdcb19914d81a8bbd2c",
+    "experiments/streaming-s17-candidate/verify.sbatch": "3bb015557a5b8b9e4790a6784235f1b85b9ca7724de7d23436023e1e9cef5dc5",
+    "experiments/streaming-s17-candidate/analyze.py": "b1c9d1b0697e6713190837e76353c4de4c2d95267d11bcae0065c814dd65fdae",
+    "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d",
+    "experiments/streaming-s17-candidate/run.py": "d91de938791351c1baf747e246d61eda0ac6768be0e65b22619529702c5943db",
+    "experiments/streaming-s17-gpu/run.py": "fbb0e5ab6401348e5b0a9f7dd60f71eb536b431d293d88bc824a3ee7a83eaa95"
+  },
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s17-candidate/slurm-audit-cuda-%j.log",
+    "experiments/streaming-s17-candidate/verify.sbatch",
+    "--backend",
+    "cuda",
+    "--revision",
+    "HEAD"
+  ],
+  "results": "experiments/streaming-s17-candidate/verification-cuda",
+  "log": "experiments/streaming-s17-candidate/slurm-audit-cuda-94972.log",
+  "resources": "HPC zero GPUs/one node/4 CPU cores/16 GiB requested RAM/4 GiB address-space cap/1800s worker+15s grace/2400s scheduler;no large new cache or numerical encoding",
+  "readback_bytes": 270704593297,
+  "audit_source_files": [
+    "experiments/streaming-s16-gpu/verify.py",
+    "experiments/streaming-s17-candidate/verify.py",
+    "experiments/streaming-s17-candidate/verify.sbatch",
+    "experiments/streaming-s17-candidate/analyze.py",
+    "experiments/streaming-client-cli/analyze.py",
+    "experiments/streaming-s17-candidate/run.py",
+    "experiments/streaming-s17-gpu/run.py"
+  ],
+  "admission": "Smaller follow-up inside explicitly admitted full GPU candidate limits;same readback as610.799s audit94938,30min worker/40min scheduler retain generous headroom.",
+  "provenance_note": "Submission used symbolic HEAD instead of literal reviewed SHA. Actual command is preserved. Verify every resulting audit-source seal against the immutable reviewed_revision and reviewed_audit_source_sha256,not a later HEAD. These audit files will remain unchanged during subsequent independent kernel work;no claim that command used a literal commit.",
+  "scheduler_stderr": ""
+}

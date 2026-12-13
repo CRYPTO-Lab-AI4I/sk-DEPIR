@@ -116,3 +116,13 @@ not just moving CPU samples into cgo. Fixed-order full-transform samples and war
 HPC I/O are not statistical/full-size/laptop/SSD/consumer-GPU runtime evidence.
 The current native~26h/compact~30h s18 projections remain unchanged until relevant
 full measurements;no full-size native-codec or s18 job is authorized here.
+
+
+## Submitted94975
+
+[Receipt](submission.json),literal source951bd0b754595227be60a9bf5700a7a7049b2466,
+1330 build inputs preflighted. Results `runs/codec-01/`,log `slurm-94975.log`,cache
+as above. Ordinary I/O/callback/error tests,offline regressions,budget/syntax/C++
+syntax/source/path/fresh namespaces/free-space and exact scheduler test-only passed.
+Native binding and numerical parity checks delegated to allocation. No monitoring.
+Independent GPU-result audit94972 is separate and was not inspected;CPU94945 untouched.

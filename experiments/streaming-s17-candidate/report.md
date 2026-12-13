@@ -184,3 +184,12 @@ took610.799s,so retain generous1800s worker+15s kill grace/2400s scheduler,4 cor
 16 GiB requested RAM/4 GiB address-space cap,zero GPUs,one node. This is a smaller
 follow-up within the admitted full candidate envelope. Progress emits actual byte
 counts and resources;partial evidence retained. No agent monitoring after launch.
+
+
+Independent GPU-result audit **94972 submitted**,[receipt](verification-submission-cuda.json),
+results `verification-cuda/results.json`,log `slurm-audit-cuda-94972.log`.
+The command used symbolic HEAD rather than a literal SHA. Receipt preserves that
+command and seals all seven audit files against immutable reviewed commitc33bb4fd;
+verify those exact hashes on completion instead of resolving a later HEAD. Those
+files stay unchanged during independent kernel work. This provenance limitation
+does not change worker source589bfa19 or its full output checks. No monitoring.

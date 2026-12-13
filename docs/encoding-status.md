@@ -102,7 +102,7 @@ end-to-end gain. Scalar stays default;next useful gate is full94945/94946,not
 another small screening allocation.
 
 [Profile-guided native five-byte codec](../experiments/streaming-native-field-codec/report.md)
-is prepared for bounded CPU/GPU testing after94946 exposed conversion cost.
+is submitted as94975 for bounded CPU/GPU testing after94946 exposed conversion cost.
 No new principal buffers,file/GPU traffic or default/full-size ETA change claimed.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

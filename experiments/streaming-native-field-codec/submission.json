@@ -1,0 +1,23 @@
+{
+  "job_id": "94975",
+  "name": "codec-01",
+  "recorded_utc": "2026-12-13T18:33:23.019047+00:00",
+  "revision": "951bd0b754595227be60a9bf5700a7a7049b2466",
+  "source_preflight_inputs": 1330,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-field-codec/slurm-%j.log",
+    "experiments/streaming-native-field-codec/run.sbatch",
+    "codec-01",
+    "--revision",
+    "951bd0b754595227be60a9bf5700a7a7049b2466"
+  ],
+  "results": "experiments/streaming-native-field-codec/runs/codec-01",
+  "log": "experiments/streaming-native-field-codec/slurm-94975.log",
+  "cache": ".cache/liftrs/streaming-native-field-codec/codec-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/180s native-unit step/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User requested continued profile-guided optimization with paired CPU/GPU validation;existing bounded per-job limits unchanged. Native codec uses existing buffers,single-thread/no new principal array/GPU/file traffic. No full-size codec or s18 admission.",
+  "scope": "Go/C++ checked five-byte decode/encode inside16 complete dimension22 s17/s18 compact/coalesced CPU-only/GPU-block hybrid forward/inverse transforms,plus24 separately timed64MiB word-tile samples. Scalar layout/full clearing/synchronous I/O held fixed;no end-to-end/default promotion from kernels.",
+  "scheduler_stderr": ""
+}
