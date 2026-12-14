@@ -1161,5 +1161,6 @@ It is preserved by `PlanStreamingClientMemory`;default JSON/source identity stay
 unchanged when omitted. [Units,CLI override and limits](../../docs/streaming-client.md#vector-batches-independent-of-storage-tiles),
 [ordinary correctness tests](streaming_vector_reads_test.go),
 [paired complete-transform validation](../../experiments/streaming-vector-limit/report.md).
-Performance is pending;smaller batches mean more calls,no automatic policy or
-reduced principal/device admission.
+Bounded95028 passed on both backends with2.18%/5.67% lower complete means than
+baseline;full encoding comparison is prepared,not validated. Smaller batches mean
+more calls,no automatic policy or reduced principal/device admission.

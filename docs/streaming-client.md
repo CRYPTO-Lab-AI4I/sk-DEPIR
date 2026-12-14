@@ -907,10 +907,17 @@ vector packing working set. `-memory-plans` can preview the resulting schedules.
 
 [Wide comparison95013](../experiments/streaming-memory-width/report.md#verified-result95013)
 found128-MiB tiles slower despite stable backend callback time;host vector-phase
-work increased. [Prepared bounded CPU/GPU limit comparison](../experiments/streaming-vector-limit/report.md)
-is not yet performance validation. Smaller batches add callback calls and can
+work increased. [Verified bounded CPU/GPU limit comparison95028](../experiments/streaming-vector-limit/report.md#verified-result95028)
+measured2.18%/5.67% lower means than baseline;this is not full encoding validation. Smaller batches add callback calls and can
 also hurt runtime;default remains zero. Conservative principal/device plans and
 file capacity do not shrink;no extra principal buffer or data pass is added.
 Do not infer RAM savings or a full-encoding speedup before measurement. Ordinary
 planning/recovery remains CUDA independent and includes the nonzero limit in source
 binding;changing it cannot reuse a differently configured completed session.
+
+
+[Full s16 memory comparison](../experiments/streaming-memory-s16/report.md) is prepared,
+not submitted:four CPU workers,baseline64/64-MiB prefix/full tiles versus64/128 MiB,
+full fusion8→9 and fixed64-MiB vector batches on both backends. Resource plans
+fit2 GiB library buffers and512 MiB owned device cap. Full benchmark retention/
+deadlines exceed the bounded tests and await admission;no automatic promotion.

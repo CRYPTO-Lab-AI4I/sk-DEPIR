@@ -151,8 +151,23 @@ file buffers328.008→648.008 MiB,owned GPU131.069→259.069 MiB. Larger tiles w
 slower;no higher-RAM default selected. Suite RSS2.552 GiB includes benchmark oracle
 and is not per-case client RAM. Keep the positive small95011 result separate.
 Next: [explicit vector batching](../experiments/streaming-vector-limit/report.md)
-with identical large storage/fusion and I/O;job95028 submitted,performance pending. Full measured
+with identical large storage/fusion and I/O;95028 verified:bounded CPU2.18%/GPU5.67% lower means than baseline. Full measured
 rows and s18 estimates stay unchanged.
+
+**Vector batching result95028:** [verified source/cache/control matrix](../experiments/streaming-vector-limit/report.md#verified-result95028).
+At s18 width/dimension25,baseline CPU35.741 seconds/GPU12.395 seconds versus
+larger storage/fusion with64-MiB vector cap CPU34.961 seconds/GPU11.692 seconds.
+Host file buffers328.008→648.008 MiB,owned GPU131.069→259.069 MiB. Relative to
+uncapped larger tiles,CPU3.86%/GPU9.65% lower with identical file I/O,arithmetic
+volume,transfers/device memory. Suite RSS2.094 GiB includes reference arrays,
+not per-case client RSS. No full-size speedup/default/capacity change.
+
+[Full s16 memory comparison](../experiments/streaming-memory-s16/report.md) is
+prepared,not run:two cases per backend at4 workers,64/64→64/128-MiB prefix/full
+tiles,full fusion8→9,64-MiB vector cap. Header-only host1121.688 MiB both settings;
+device320→448 MiB for CUDA,zeroCPU GPU memory;work20 GiB includes8-GiB output.
+New48-GiB retained/job and long deadlines await admission. Proposed sequential
+GPU then CPU,not another small sweep. Main full-result cells remain unchanged.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

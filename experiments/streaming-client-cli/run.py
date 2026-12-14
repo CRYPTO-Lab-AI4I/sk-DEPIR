@@ -56,6 +56,43 @@ def case_cuda_library(cache,schedule):
     return cache/name
 
 
+def client_options(schedule,backend,library):
+    """One recipe/resource mapping for execution and allocation-free preflight."""
+    options=dict(
+        Backend=backend, Workers=4,
+        Prefix=dict(
+            TileBytes=schedule.get('prefix_tile_bytes',schedule['tile_bytes']),
+            TransposeEdge=schedule['transpose_edge'],
+            FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),
+            TaylorReads=schedule.get('taylor_reads','packed')),
+        Full=dict(
+            TileBytes=schedule['tile_bytes'], TransposeEdge=schedule['transpose_edge'],
+            FuseLevels=schedule['fuse_levels'], TaylorReads=schedule.get('taylor_reads','packed')),
+        Output=dict(
+            Mode='bucket', BucketBits=schedule.get('bucket_bits',8),
+            TagBytes=schedule.get('tag_bytes',65536), BucketBytes=schedule.get('bucket_bytes',4096),
+            ChunkBytes=65536),
+        HostBufferLimit=CONFIG.get('host_limit',32<<20),
+        BackendHostReserve=CONFIG.get('backend_host_reserve',8<<20),
+        DeviceMemoryLimit=512<<20 if backend=='cuda' else 0,
+        DeviceReserve=64<<20 if backend=='cuda' else 0,
+        CUDAPath=str(library) if backend=='cuda' else '', CUDADevice=0)
+    if schedule.get('prefix_vector_words',schedule.get('vector_words',0)):
+        options['Prefix']['VectorWords']=schedule.get('prefix_vector_words',schedule.get('vector_words',0))
+    if schedule.get('vector_words'):
+        options['Full']['VectorWords']=schedule['vector_words']
+    if schedule.get('prefix_taylor_words',schedule.get('taylor_words',0)):
+        options['Prefix']['TaylorWords']=schedule.get('prefix_taylor_words',schedule.get('taylor_words',0))
+    if schedule.get('taylor_words'):
+        options['Full']['TaylorWords']=schedule['taylor_words']
+    if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
+    if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
+    if schedule.get('vector_layout'):options['VectorLayout']=schedule['vector_layout']
+    if schedule.get('gpu_blocks'):options['GPUBlocks']=True
+    if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']
+    return options
+
+
 def verify(fixture,cases):
     assert tuple(fixture[k]for k in ('s','t','k','n'))==tuple(CONFIG[k]for k in ('s','t','k','n'))
     packed_input=(CONFIG['k']*CONFIG['s']+7)//8;packed_output=CONFIG['n']*CONFIG['s']//8
@@ -99,7 +136,10 @@ def verify(fixture,cases):
         assert p['Options'].get('GPUBlocks',False)==schedule.get('gpu_blocks',False)
         field_width=(2*CONFIG['s']+7)//8 if field_packing=='byte'else p['Header']['ExtensionBytes']
         work=(max(field_width,record_width)if disk_mode=='reuse'else 16)*CONFIG['n']
+        assert p['Options']['Prefix']['TileBytes']==schedule.get('prefix_tile_bytes',schedule['tile_bytes'])
         assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==work
+        assert p['Options']['Prefix'].get('VectorWords',0)==schedule.get('prefix_vector_words',schedule.get('vector_words',0))
+        assert p['Options']['Full'].get('VectorWords',0)==schedule.get('vector_words',0)
         if disk_mode=='reuse':
             output=a['Encoding']['Output']
             assert 0<output['PeakWorkBytes']<=work and output['PeakWorkAndOutputBytes']<=work
@@ -234,17 +274,7 @@ def workload(run,source,cache,out,record,env,go):
     record['fixture']=json.loads((out/'fixture.json').read_text());record['cases']=[]
     invoke=source/'experiments/streaming-client-cli/invoke.py'
     for schedule,backend,label in case_schedule():
-        options=dict(Backend=backend,Workers=4,Prefix=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule.get('prefix_fuse_levels',schedule['fuse_levels']),TaylorReads=schedule.get('taylor_reads','packed')),Full=dict(TileBytes=schedule['tile_bytes'],TransposeEdge=schedule['transpose_edge'],FuseLevels=schedule['fuse_levels'],TaylorReads=schedule.get('taylor_reads','packed')),Output=dict(Mode='bucket',BucketBits=schedule.get('bucket_bits',8),TagBytes=schedule.get('tag_bytes',65536),BucketBytes=schedule.get('bucket_bytes',4096),ChunkBytes=65536),HostBufferLimit=CONFIG.get('host_limit',32<<20),BackendHostReserve=CONFIG.get('backend_host_reserve',8<<20),DeviceMemoryLimit=512<<20 if backend=='cuda'else 0,DeviceReserve=64<<20 if backend=='cuda'else 0,CUDAPath=str(library)if backend=='cuda'else '',CUDADevice=0)
-        if schedule.get('prefix_taylor_words',schedule.get('taylor_words',0)):
-            options['Prefix']['TaylorWords']=schedule.get('prefix_taylor_words',schedule.get('taylor_words',0))
-        if schedule.get('taylor_words'):
-            options['Full']['TaylorWords']=schedule['taylor_words']
-        if backend=='cuda':options['CUDAPath']=str(case_cuda_library(cache,schedule))
-        if schedule.get('disk_mode'):options['DiskMode']=schedule['disk_mode']
-        if schedule.get('field_packing'):options['FieldPacking']=schedule['field_packing']
-        if schedule.get('vector_layout'):options['VectorLayout']=schedule['vector_layout']
-        if schedule.get('gpu_blocks'):options['GPUBlocks']=True
-        if schedule.get('record_packing'):options['Output']['RecordPacking']=schedule['record_packing']
+        options=client_options(schedule,backend,case_cuda_library(cache,schedule) if backend=='cuda' else library)
         recipe=dict(version=1,memory_mode='disk-stream',files=dict(CodePath=str(code_path),CodeSHA256=CONFIG['code_sha256'],MessagePath=str(data/'message-packed.bin'),Directory=str(data/(label+'-session')),Revision=record['revision'],CodeLimits=code_limits()),options=options)
         config=out/(label+'-recipe.json');config.write_text(json.dumps(recipe,indent=2)+'\n')
         outputs={}

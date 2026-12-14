@@ -1,6 +1,6 @@
 # Independent vector batches inside larger file tiles
 
-STREAM-081, December14,2026. **Implemented; numerical performance pending.**
+STREAM-081, December14,2026. **95028 passed and independently verified on CPU and GPU.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [regressions](test_controller.py),
 [analyzer](analyze.py), [shared case fixture](../../encoding/liftrs-shared/streaming_memory_width_profile_test.go),
 [shared file/vector executor](../../encoding/liftrs-shared/streaming_vector_reads.go),
@@ -115,3 +115,44 @@ shell syntax and exact scheduler admission passed. Results `runs/limit-01/`,
 log `slurm-95028.log`,cache `.cache/liftrs/streaming-vector-limit/limit-01/`.
 Same resource envelope;no numerical result before completion. Completion notifier
 registered outside Git. No agent monitoring.
+
+
+## Verified result95028
+
+[Raw results](runs/limit-01/results.json), [independent analysis](runs/limit-01/analysis.json),
+[cases](runs/limit-01/cases.json), [profile](runs/limit-01/profile.log),
+[scheduler log](slurm-95028.log). Source1352 files match immutable
+`30fb20382ea1593bddd46b6b74d9bdeb9eb21615`;plugin and8 cache payload hashes
+(1344 MiB),all12 CPU/GPU forward/inverse oracles and exact final-pair controls
+passed. Seven commands zero/no guards. Controller448.842 seconds;sampled numerical
+process RSS2144.230 MiB (2.094 GiB) includes reference/verification arrays and is
+not a per-case client RSS. All profiles/caches retained;no duplicate readback.
+
+| Complete transform mean | CPU | GPU-assisted | Planned file buffers | Owned GPU |
+|---|---:|---:|---:|---:|
+|64-MiB tile/f5,default vector batch|35.740740 s|12.394959 s|328.008 MiB|131.069 MiB|
+|128-MiB tile/f6,default vector batch|36.364143 s|12.939854 s|648.008 MiB|259.069 MiB|
+|128-MiB tile/f6,64-MiB vector batch|34.961151 s|11.691732 s|648.008 MiB|259.069 MiB|
+
+Means pool one forward/inverse,profiled fixed-order warm HPC NFS. Limited versus
+original baseline is **2.18% lower CPU time /5.67% lower GPU-assisted time**,with
+320 MiB extra planned file buffers and128 MiB extra owned GPU. CPU owns zero GPU;
+context excluded. Limited versus the large-tile control is **3.86% /9.65% lower**
+with equal conservative buffers/device capacity. No per-case physical RAM saving
+or full-database speedup is established by these observations.
+
+Final-pair exact file calls/bytes,non-vector callback counts,arithmetic words,
+GPU transfers and owned device memory match. Vector callbacks4→8 per transform,
+returning to baseline count. Vector row+column means CPU20.886→19.451 seconds and
+GPU3.119→1.875 seconds;original baseline19.344/1.836 seconds. Decoupling restores
+most of the host vector-phase cost while keeping fusion's lower Taylor work.
+This supports a complete-client comparison,not a universal fastest policy.
+
+Keep64-MiB/default existing settings and explicit VectorWords option;do not multiply
+this component factor into the full s18 estimate. Next concrete gate is the
+[prepared full s16 CPU/GPU pair](../streaming-memory-s16/report.md):same four workers,
+full-transform tile64→128 MiB/fusion8→9,prefix fixed64 MiB,vector batches fixed64 MiB.
+GPU full-client320→448-MiB device plans fit the current cap. Header-only host plans
+are unchanged because output already dominates the complete-client peak. Full
+comparison needs48 GiB retained data/job and longer deadlines;admission pending,
+no full job submitted. Skip another small sweep;later full wide s17/18 remains unknown.

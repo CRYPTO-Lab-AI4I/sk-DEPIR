@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "job_id": "95028",
+  "revision": "30fb20382ea1593bddd46b6b74d9bdeb9eb21615",
+  "source_files": 1352,
+  "payloads": 8,
+  "controller_seconds": 448.8417144549312,
+  "rows": [
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "baseline_seconds": 35.740739854,
+      "large_seconds": 36.364142588,
+      "reduction_percent": -1.7442356720834162,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "large"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 12.394958678,
+      "large_seconds": 12.939853589,
+      "reduction_percent": -4.396101069438352,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "large"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "baseline_seconds": 35.740739854,
+      "limited_seconds": 34.961150793499996,
+      "reduction_percent": 2.181233694894402,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "limited"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 12.394958678,
+      "limited_seconds": 11.6917318765,
+      "reduction_percent": 5.673490487291155,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "limited"
+    }
+  ],
+  "limitations": "Fixed-order profiled warm HPC NFS dimension25/s18 CPU/GPU forward/inverse comparison. Final pair has same storage/fusion/I/O/words/transfers/owned device but separate vector compute batching. Not full database/global36/statistical/consumer performance or default promotion."
+}

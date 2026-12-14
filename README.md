@@ -280,10 +280,12 @@ extra planned host memory;GPU timing near-flat. These are integration/screening
 results,not full s17/18 speedups. Header-only s16–18 capacity stays separate.
 Wide-field comparison95013 passed but128-MiB tiles were1.4–4.4% slower on CPU
 and6.8–12.3% slower with GPU assistance;keep64-MiB defaults. [Exact wide matrix](experiments/streaming-memory-width/report.md#verified-result95013).
-Current next step separates vector batches from storage/fusion tiles using explicit
-`VectorWords` / `-vector-words`,then arithmetic optimization. [API/CLI usage and
-pending paired measurement](docs/streaming-client.md#vector-batches-independent-of-storage-tiles).
-No new default or full s18 runtime claim.
+Separating vector batches from storage/fusion tiles passed95028:bounded wide
+CPU/GPU transform means2.2%/5.7% lower than baseline,with explicit
+`VectorWords` / `-vector-words`. [Exact controlled result](experiments/streaming-vector-limit/report.md#verified-result95028).
+The [next full s16 CPU/GPU comparison](experiments/streaming-memory-s16/report.md)
+is prepared,awaiting48-GiB/job storage and long-job resource admission;no full jobs
+submitted. No new default or full s18 runtime claim.
 
 ## Implementation and validation history
 

@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-081, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-082, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -721,3 +721,41 @@ following independent priority;full s18 and4–16-GiB buffer latencies are unkno
 Independent vector-batch comparison **95028 submitted**;
 [receipt and results location](../experiments/streaming-vector-limit/report.md#submitted95028).
 No resource increase,full-database run or agent monitoring.
+
+
+## Vector limit verified;full encoding proposal ready (STREAM-082)
+
+[95028 verified](../experiments/streaming-vector-limit/report.md#verified-result95028):
+1352 source hashes,8 cache hashes1344 MiB,12 complete CPU/GPU oracles and final-pair
+controls passed. Baseline CPU35.741/GPU12.395 seconds;larger storage/fusion with
+64-MiB vector batches34.961/11.692 seconds (**2.18%/5.67% lower**). Against uncapped
+larger tiles3.86%/9.65% lower with exact same file I/O,arithmetic volume,transfers/
+owned device. Principal file buffers648.008 MiB unchanged for that controlled pair.
+Do not treat this as full encoding gain or multiply it into s18 estimates.
+
+Proceed to a complete pipeline comparison rather than another tiny sweep:
+[prepared full s16 proposal](../experiments/streaming-memory-s16/report.md),two
+encodings per backend with fixed4 workers. GPU first,then CPU to keep disk-heavy
+runs sequential. Baseline prefix/full64/64 MiB,fusion9/8 versus64/128 MiB,fusion9/9;
+vector batches fixed64 MiB,byte fields/records,reuse/coalesced,all other settings
+fixed. Same geometry on both backends respects the complete client'sGPU cap.
+This lower-cost s16 gate is not full wide s17/18 proof. Select any later full wide
+run from its actual complete evidence and separate resource admission.
+
+Actual retained-header dry plans:1121.688 MiB host both cases,device0CPU or320→
+448 MiB GPU,work20 GiB including8-GiB output. Output phase dominates whole-client
+principal peak,so larger full-transform tiles do not increase that current ledger.
+No RAM/VRAM cap increase. Benchmark new payload37.711 GiB plus1-GiB allowance
+requires proposed48-GiB retained cap/job. Two sequential jobs'caps total96 GiB;
+no more than one active node/4cores/16GiB requested RAM/one GPU. Propose GPU6h
+per-encoding/16h controller/20h scheduler,CPU12h/30h/36h. Expected pairs GPU2–4h,
+CPU6–12h are estimates,not bounds. Admission pending,no jobs submitted.
+
+Shared benchmark recipe construction now comes from one client_options mapper,
+used by execution and preflight;prefix/full tile and vector caps are explicit.
+Historical six recipes/verifier still pass;drift is rejected. Header-only preflight
+builds ordinary current CLI and checks4 actual plans without code payload scans,
+GPU loading or session creation. Two new controller regressions and existing
+memory/layout regressions passed. Next after approval:pin immutable sources,
+exact scheduler/path/storage preflight,submit GPU pair,hand off without polling;
+after completion evidence submit CPU pair within that same agreed proposal.
