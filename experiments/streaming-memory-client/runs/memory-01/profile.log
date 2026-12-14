@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: 54c15b88fa4eb9322dccf2588dc7516f7d3d3b55
+Type: cpu
+Time: 2026-12-14 11:06:32 CET
+Duration: 8.45s, Total samples = 960ms (11.36%)
+Showing nodes accounting for 960ms, 100% of 960ms total
+Showing top 25 nodes out of 186
+      flat  flat%   sum%        cum   cum%
+     260ms 27.08% 27.08%      260ms 27.08%  runtime.cgocall
+     140ms 14.58% 41.67%      140ms 14.58%  internal/runtime/syscall/linux.Syscall6
+     120ms 12.50% 54.17%      120ms 12.50%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     100ms 10.42% 64.58%      170ms 17.71%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+      70ms  7.29% 71.88%       70ms  7.29%  encoding/binary.littleEndian.PutUint32 (inline)
+      70ms  7.29% 79.17%       70ms  7.29%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5.3
+      40ms  4.17% 83.33%       40ms  4.17%  runtime.memclrNoHeapPointers
+      30ms  3.12% 86.46%       50ms  5.21%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRowsLayout[go.shape.uint32]
+      20ms  2.08% 88.54%       20ms  2.08%  crypto/internal/fips140/sha256.blockSHANI
+      10ms  1.04% 89.58%      130ms 13.54%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32]
+      10ms  1.04% 90.62%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.decode
+      10ms  1.04% 91.67%       30ms  3.12%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5.2
+      10ms  1.04% 92.71%       10ms  1.04%  runtime.cheaprand
+      10ms  1.04% 93.75%       10ms  1.04%  runtime.futex
+      10ms  1.04% 94.79%       10ms  1.04%  runtime.lock2
+      10ms  1.04% 95.83%       10ms  1.04%  runtime.madvise
+      10ms  1.04% 96.88%       10ms  1.04%  runtime.memmove
+      10ms  1.04% 97.92%       10ms  1.04%  runtime.newArenaMayUnlock
+      10ms  1.04% 98.96%       10ms  1.04%  runtime.pallocSum.unpack (inline)
+      10ms  1.04%   100%       10ms  1.04%  runtime.unlock2
+         0     0%   100%       10ms  1.04%  bufio.(*Reader).Read
+         0     0%   100%       20ms  2.08%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%   100%       20ms  2.08%  crypto/internal/fips140/sha256.block
+         0     0%   100%       20ms  2.08%  crypto/sha256.Sum256
+         0     0%   100%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).Tags32

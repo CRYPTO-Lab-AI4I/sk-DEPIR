@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-079, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-080, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -620,7 +620,7 @@ proceeds independently once the schedule comparison is established.
    Within each phase host/device geometry is coupled. Larger GPU
    caps or independent host/device batching are separate admitted implementation
    choices. [Exact catalogue](../experiments/streaming-memory-client/report.md#capacity-preflight).
-3. **First execution gate, submitted95011:** six complete genuine s10 encodings: baseline,
+3. **First execution gate, verified95011:** six complete genuine s10 encodings: baseline,
    larger tiles only, larger tiles+fusion, each CPU-only/GPU-assisted. Compare normal
    API/CLI execution against the actual returned plans and independent output,
    source binding and ordinary recovery. Existing small experiment resources; no
@@ -655,3 +655,30 @@ Paired complete small-client validation **95011 submitted**;
 [receipt/resources/results](../experiments/streaming-memory-client/report.md#submitted95011).
 No agent monitoring or larger allocation. Use saved results to choose the next
 representative wide-domain RAM point, not another speculative schedule sweep.
+
+
+## Small complete spectrum verified;wide-field comparison next (STREAM-080)
+
+[95011 verified](../experiments/streaming-memory-client/report.md#verified-result95011):
+all1343 sources,plugin/payload seals,six returned-plan/complete-output/source/ordinary
+recovery checks passed;26 commands zero/no guards. CPU1→2-MiB tile encoding
+9.815→9.273 seconds (5.52% lower),extra fusion9.161 seconds (6.67% lower).
+GPU7.812→7.768/7.777 seconds is near-flat. Principal host+managed15.238→21.238 MiB,
+owned GPU4.093→8.093 MiB;work/output3 MiB unchanged. Coefficient reads17.40% lower
+with fusion. Preserve all explicit settings;no default or full s18 ETA change.
+
+Continue step4 with [prepared wide comparison](../experiments/streaming-memory-width/report.md):
+s18 five-byte fields,dimension25,256-MiB native array,64/128-MiB tiles,one extra
+fusion stage,four CPU workers,both backends. Neither tile fits the domain. File
+buffers328.008→648.008 MiB including odd-domain row flags;reference/verification
+arrays are additional benchmark RAM. Same16-GiB request/12-GiB RSS guard/512-MiB
+owned GPU/2-GiB retention/20min controller/30min scheduler. Keep a single identical
+synthetic cache across settings (1344 MiB plus256-MiB binary allowance),all case
+checks/profiles retained;no new preprocessing or larger resource budget.
+
+Shared fixture defaults stay fresh/exclusive;explicit in-place synthetic directory
+reuse is tested before numerical work. Shared verifier's dimension22 default is
+preserved,with explicit odd-domain row flags checked. Do not infer a full large-RAM
+curve or consumer speed from this partial transform. After independent evidence,
+select the next representative/full comparison and seek admission only where
+resource limits actually increase. No new arithmetic changes in this gate.

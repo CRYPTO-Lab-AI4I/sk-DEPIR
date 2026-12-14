@@ -166,3 +166,32 @@ func TestStreamingByteFieldsCapacity(t *testing.T) {
 		}
 	}
 }
+
+// Only a fresh job-owned directory is eligible for explicit schedule reuse.
+// Each call rewrites the same deterministic input/oracle before measurement.
+func prepareFileFFTDirectory(directory string, reuse bool) error {
+	if reuse {
+		return os.MkdirAll(directory, 0700)
+	}
+	return os.Mkdir(directory, 0700)
+}
+
+func TestStreamingMemoryFixtureDirectory(t *testing.T) {
+	directory := filepath.Join(t.TempDir(), "owned")
+	if err := prepareFileFFTDirectory(directory, false); err != nil {
+		t.Fatal(err)
+	}
+	if err := prepareFileFFTDirectory(directory, false); err == nil {
+		t.Fatal("unexpected reuse")
+	}
+	if err := prepareFileFFTDirectory(directory, true); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(directory, "not-a-directory")
+	if err := os.WriteFile(file, []byte{1}, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := prepareFileFFTDirectory(file, true); err == nil {
+		t.Fatal("non-directory accepted")
+	}
+}

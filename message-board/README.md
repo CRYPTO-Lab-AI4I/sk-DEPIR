@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-14 10:10 | STREAM-080 | Started | [Verify memory client95011 and prepare wide fixed-core comparison](2026-12-14-1010-codex-stream-080-started.md) |
 | 2026-12-14 10:05 | STREAM-079 | Handoff | [Shared memory-spectrum planner implemented; paired complete validation95011 submitted](2026-12-14-1005-codex-stream-079-handoff.md) |
 | 2026-12-14 09:48 | STREAM-079 | Started | [Implement shared memory-spectrum planning and validation gate](2026-12-14-0948-codex-stream-079-started.md) |
 | 2026-12-14 09:14 | STREAM-078 | Completed | [CPU audit95009 verified; original native samples identify arithmetic targets](2026-12-14-0914-codex-stream-078-completed.md) |

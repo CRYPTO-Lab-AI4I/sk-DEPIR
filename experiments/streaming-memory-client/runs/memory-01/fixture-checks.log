@@ -1,0 +1,15 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-14T10:05:24.923007365Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.29e-7}
+{"utc":"2026-12-14T10:05:24.925584143Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00257742}
+--- PASS: TestStreamingPublicRecovery (0.04s)
+=== RUN   TestStreamingPublicBackendAdmission
+--- PASS: TestStreamingPublicBackendAdmission (0.00s)
+=== RUN   TestStreamingMemoryClientSchedules
+--- PASS: TestStreamingMemoryClientSchedules (0.01s)
+=== RUN   TestStreamingMemoryPlans
+--- PASS: TestStreamingMemoryPlans (0.00s)
+=== RUN   TestStreamingMemoryPlansSaturate
+{"utc":"2026-12-14T10:05:24.949827302Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.83e-7}
+{"utc":"2026-12-14T10:05:24.949838998Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012179}
+--- PASS: TestStreamingMemoryPlansSaturate (0.00s)
+PASS

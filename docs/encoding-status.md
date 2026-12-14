@@ -48,6 +48,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |8 |CLI1.431 seconds; encoding1.393 seconds; RSS28.805 MiB |CLI2.623 seconds; encoding1.426 seconds; RSS154.430 MiB |[Passed91430](../experiments/streaming-client-cli/report.md#verified-result91430) |
 |10 |CLI1.467 seconds; encoding1.425 seconds; RSS55.027 MiB |CLI1.506 seconds; encoding0.465 seconds; RSS168.402 MiB |[Passed94084,10 fused levels](../experiments/streaming-taylor-schedules/report.md#verified-result94084) |
 |10 candidate/layout pair |Passed94954:scalar encoding9.343 seconds/native10.239 seconds;CLI9.401/10.284 seconds;sampled RSS37.371/37.125 MiB;zero GPU |Passed94954:scalar encoding8.067 seconds/native8.088 seconds;CLI9.353/9.392 seconds;sampled RSS160.781/159.734 MiB;owned GPU4.093 MiB both |[Complete compact/coalesced independent output/commit/ordinary recovery](../experiments/streaming-client-layout/report.md#verified-result94954);work3 MiB/output1.25 MiB;different storage/schedule from older s10 rows,no full-size speedup/default promotion |
+|10 memory schedules |Passed95011: encoding baseline9.815 seconds;larger tile9.273 seconds;extra fusion9.161 seconds. Sampled RSS36.469/41.832/41.617 MiB,respectively |Passed95011: encoding baseline7.812 seconds;larger tile7.768 seconds;extra fusion7.777 seconds. Sampled RSS166.500/165.699/167.645 MiB;owned GPU4.093/8.093/8.093 MiB,respectively |[Verified complete planner/output/recovery](../experiments/streaming-memory-client/report.md#verified-result95011);settings1-MiB/f8→2-MiB/f8→2-MiB/f9,4 workers,work/output3 MiB including1.25-MiB tight output. Fixed-order small-domain signal,not full-size benefit |
 |13 |CLI143.550 seconds; encoding142.954 seconds; RSS66.688 MiB |64 MiB tiles: CLI42.382 seconds; encoding40.093 seconds; RSS743.926 MiB; owned GPU256.257 MiB |[CPU94092](../experiments/streaming-client-s13/report.md#verified-result94092)/[GPU94094](../experiments/streaming-s13-large-tiles/report.md#verified-result94094) passed |
 |13 reuse/byte records |Batched: CLI156.543 seconds; encoding156.073 seconds; sampled RSS85.609 MiB; work256 MiB |Batched: CLI57.061 seconds; encoding55.299 seconds; sampled RSS205.457 MiB; owned GPU16.257 MiB; work256 MiB |[Passed94480; all four presets/backends](../experiments/streaming-disk-s13/report.md#verified-result-94480) |
 |14 |Not run; projected encoding8–15 minutes, planned buffers294 MiB; RSS unknown |Not run; projected encoding2–8 minutes, device plan320 MiB reserve-inclusive |[Prepared; deferred for disk exploration](../experiments/streaming-client-s14/report.md) |
@@ -139,7 +140,9 @@ measured process RAM or runtime. Existing GPU512-MiB cap stops paired growth at6
 128/64-MiB or64/128-MiB phase combinations fit448 MiB,while128/128 needs576 MiB.
 No device cap enlarged.
 CPU/GPU defaults and full measured rows stay unchanged; six small complete cases
-are submitted as95011 within existing resources, not full s17/18 larger-memory validation.
+passed95011 within existing resources:CPU small complete encoding5.52–6.67% lower,
+GPU near-flat,extra6 MiB principal/managed host and4 MiB GPU;no full s17/18
+larger-memory validation. [Exact measured matrix](../experiments/streaming-memory-client/report.md#verified-result95011).
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
@@ -3047,3 +3050,20 @@ fixed-coefficient multiplication account for28.893%/19.710% of aggregate CPU-onl
 samples. This resolves the next arithmetic target without a new profiling job;
 it is not a measured optimization, wall-time share or new memory/runtime result.
 More-RAM tile/fusion settings remain explicit; larger allocations were not admitted.
+
+
+### Shared memory-spectrum small client verified (STREAM-080)
+
+[95011 exact CPU/GPU matrix](../experiments/streaming-memory-client/report.md#verified-result95011):
+genuine s10 baseline1-MiB tiles/f8,2-MiB tiles/f8,and2-MiB tiles/f9 all passed
+independent complete output,returned-plan equality and ordinary recovery. CPU
+encoding9.815/9.273/9.161 seconds,peak RSS36.469/41.832/41.617 MiB;GPU encoding
+7.812/7.768/7.777 seconds,peak RSS166.500/165.699/167.645 MiB,owned GPU4.093/8.093/
+8.093 MiB. Four workers,one H200 for GPU,warm HPC NFS. Planned host15.238→21.238 MiB,
+work/output3 MiB including tight output1.25 MiB. CPU gain is a small-case signal;
+GPU is near-flat. Larger tiles/fusion remain explicit,no universal default change.
+
+[Next wide-field comparison](../experiments/streaming-memory-width/report.md) keeps
+four workers,64/128-MiB tiles over a256-MiB native subdomain,s18 field arithmetic,
+CPU/GPU complete transforms. Existing bounded resources;one shared synthetic cache
+avoids storage growth. No new full-database result or changed s18 ETA/capacity.

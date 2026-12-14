@@ -275,7 +275,9 @@ is implemented: `PlanStreamingClientMemory` / CLI `-memory-plans` lists larger
 explicit tile/fusion settings under unchanged budgets, using the existing CPU/GPU
 encoder. It does not choose the fastest plan or change defaults. [Resource
 catalogue and first complete paired validation](experiments/streaming-memory-client/report.md)
-distinguish header-only s16–18 capacity from pending small-client execution.
+passed95011 on both backends:CPU small-case encoding5.5–6.7% lower with6 MiB
+extra planned host memory;GPU timing near-flat. These are integration/screening
+results,not full s17/18 speedups. Header-only s16–18 capacity stays separate.
 Current next step is this RAM/runtime spectrum, then arithmetic optimization.
 
 ## Implementation and validation history

@@ -1,6 +1,6 @@
 # Shared memory-budget planning and complete CPU/GPU client validation
 
-STREAM-079, December 14, 2026. **Planner implemented; numerical validation pending.**
+STREAM-079, December 14, 2026. **95011 passed and independently verified on CPU and GPU.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [controller regression](test_controller.py),
 [analyzer](analyze.py), [shared client harness](../streaming-client-cli/run.py),
 [public planner](../../encoding/liftrs-shared/streaming_memory.go),
@@ -135,3 +135,43 @@ Results `runs/memory-01/`, log `slurm-95011.log`, cache
 `.cache/liftrs/streaming-memory-client/memory-01/`. Existing bounded resources
 unchanged; no4–16-GiB actual buffers or full s17/18 comparison admitted. Completion
 notifier registered outside Git. No monitoring or result claim before completion.
+
+
+## Verified result95011
+
+[Raw results](runs/memory-01/results.json), [sealed analysis](runs/memory-01/analysis.json),
+[cases](runs/memory-01/cases.json), [returned plans](runs/memory-01/memory-plans.json),
+[capacity catalogue](runs/memory-01/memory-catalogue.json), [scheduler log](slurm-95011.log).
+Independent analyzer verified1343 immutable source hashes,plugin seals,all retained
+payload/code/support hashes,all six returned-plan/resource/Options equalities,
+independent canonical output and ordinary no-CUDA recovery. All26 commands exited
+zero with no guard. Controller144.010 seconds;checksum readback20.311 MiB,retained
+payload14.633 MiB. All per-case profiles and small/reference caches preserved.
+
+| Complete genuine s10 case | CPU encoding | CPU peak sampled RSS | GPU-assisted encoding | GPU peak sampled RSS | Owned GPU |
+|---|---:|---:|---:|---:|---:|
+|1 MiB tile/fusion8|9.815255 s|36.469 MiB|7.812227 s|166.500 MiB|4.093 MiB|
+|2 MiB tile/fusion8|9.273044 s|41.832 MiB|7.768329 s|165.699 MiB|8.093 MiB|
+|2 MiB tile/fusion9|9.160659 s|41.617 MiB|7.776573 s|167.645 MiB|8.093 MiB|
+
+Planned principal+managed host15.238→21.238 MiB (**6 MiB extra**);owned GPU4.093→
+8.093 MiB (**4 MiB extra**,context separate);no extra planned workfile capacity.
+Peak work/output3 MiB includes tight1.25-MiB output in every case. CPU owns zero GPU.
+Small differences in sampled GPU process RSS do not imply negative host-memory cost.
+Initial CLI times CPU9.872/9.316/9.201 seconds,GPU8.518/8.501/8.457 seconds;initial
+CUDA setup0.637–0.691 seconds and completed recovery0.070–0.126 seconds are separate
+from encoding. These are profiled fixed-order warm HPC NFS single runs,not
+statistical or consumer hardware results.
+
+Larger tiles lower CPU encoding5.52%;adding fusion lowers6.67% relative to baseline.
+GPU changes0.56%/0.46% are near-flat,inconclusive. Coefficient reads113872635→
+109653579→94061307 bytes (3.71%/17.40% lower);writes88857600→88857600→82177536 bytes.
+CPU/GPU logical I/O matches per setting. This demonstrates correct shared schedule
+selection and a useful CPU signal,not a full s17/18 proportional speedup or default
+promotion. Existing full baselines and resource projections remain unchanged.
+
+Next recorded gate: [wide s18-field comparison](../streaming-memory-width/report.md),
+dimension25 with64/128-MiB tiles so neither fits the whole domain. Same4 workers,
+separate tile-only/fusion cases,both backends,unchanged bounded budgets. Reuse one
+identical synthetic cache to stay under2 GiB retention;do not launch a full database
+or increase RAM/VRAM/storage merely from this small result.

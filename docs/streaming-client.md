@@ -873,3 +873,11 @@ The first execution gate is a small real CPU/GPU client; full s17/18 timings at
 larger RAM budgets remain unknown. This does not merge the resident and file-backed
 implementations or integrate remote output upload. Larger tiles retain the same
 large intermediate file capacity; final output streaming alone cannot remove it.
+
+
+[Complete memory-schedule validation95011 passed](../experiments/streaming-memory-client/report.md#verified-result95011)
+on CPU-only and GPU-assisted genuine s10. Larger tiles/fusion lowered CPU encoding
+5.5–6.7% with6 MiB more planned host buffers;GPU timing was near-flat with4 MiB
+more owned device memory. This verifies selecting returned plans,output/source
+binding and ordinary recovery,not a full s17/18 speedup or fastest-policy/default.
+The next comparison uses representative wide fields within existing job limits.

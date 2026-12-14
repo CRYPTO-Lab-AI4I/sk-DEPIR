@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded s15/s18 file-FFT coefficient diagnostics, CPU and explicit hybrid."""
+"""Bounded CPU/hybrid FFT diagnostics; dimension22 defaults and explicit odd-domain flags."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ BASE['main'].__globals__['HERE'] = HERE
 BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
 
 
-def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed', gpu_blocks=False, vector_read_ahead=False):
+def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed', gpu_blocks=False, vector_read_ahead=False, dimension=22):
     assert read_mode in ('packed', 'coalesced')
     expected = list(expected)
     assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
@@ -21,12 +21,14 @@ def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), (
         assert r.get('gpu_blocks',False)==gpu_blocks
         assert r.get('vector_read_ahead',False)==vector_read_ahead
         width = 4 if r['s'] <= 16 else 8
-        assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (22, 1 << 22, width, tile_words)
+        assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (dimension, 1 << dimension, width, tile_words)
         assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
         scratch = min(tile_words, 1<<20)*width if read_mode == 'coalesced' else 0
         assert r.get('taylor_read_mode', 'packed') == read_mode
         assert r.get('taylor_scratch_bytes', 0) == scratch
-        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width + scratch + (2*tile_words*width if vector_read_ahead else 0)
+        # Odd in-place domains retain the existing rectangular-transpose row flags.
+        flags = 2 * (1 << (dimension // 2)) if dimension % 2 and r.get('in_place',False) else 0
+        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width + scratch + flags + (2*tile_words*width if vector_read_ahead else 0)
         samples = r['samples']
         assert len(samples) == 4 and {(a['backend'], a['inverse']) for a in samples} == {(b, i) for b in ('cpu', 'cuda-hybrid') for i in (False, True)}
         for a in samples:

@@ -18,6 +18,7 @@ import (
 
 // Test-only settings expose existing storage knobs without duplicating a schedule.
 type fileFFTIntegrationConfig struct {
+	ReuseDirectory   bool // Test-only: overwrite identical synthetic fixtures across schedules; requires in-place work.
 	FieldCodec       string
 	VectorReadAhead  bool
 	SelectiveClear   bool
@@ -34,6 +35,9 @@ type fileFFTIntegrationConfig struct {
 
 func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cache string, tuning ...fileFFTIntegrationConfig) map[string]any {
 	t.Helper()
+	if len(tuning) > 0 && tuning[0].ReuseDirectory && !tuning[0].InPlace {
+		t.Fatal("reused synthetic directory requires in-place work")
+	}
 	h, _, err := canonicalScalingCodeHeader(s, 5, 1, 1<<uint(2*s))
 	if err != nil {
 		t.Fatal(err)
@@ -83,7 +87,8 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	}
 	inputBytes, wantBytes := fileFFTWordBytes(input, width), fileFFTWordBytes(want, width)
 	directory := filepath.Join(cache, fmt.Sprintf("s%d-dim%d", s, dim))
-	if err = os.Mkdir(directory, 0700); err != nil {
+	reuse := len(tuning) > 0 && tuning[0].ReuseDirectory
+	if err = prepareFileFFTDirectory(directory, reuse); err != nil {
 		t.Fatal(err)
 	}
 	if err = os.WriteFile(filepath.Join(directory, "input.bin"), inputBytes, 0600); err != nil {
@@ -166,7 +171,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		if e != nil {
 			t.Fatal(e)
 		}
-		second, e := os.OpenFile(secondPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0600)
+		scratchFlags := os.O_CREATE | os.O_EXCL | os.O_RDWR
+		if reuse {
+			scratchFlags = os.O_CREATE | os.O_TRUNC | os.O_RDWR
+		}
+		second, e := os.OpenFile(secondPath, scratchFlags, 0600)
 		if e != nil {
 			first.Close()
 			t.Fatal(e)
@@ -233,7 +242,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"in_place": p.Options.InPlace, "gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {
