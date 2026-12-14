@@ -104,3 +104,14 @@ resource observations and partial results/profile. No agent monitoring. On compl
 verify source/plugin/cache/oracle/case evidence and exact final-pair controls,update
 main reference,then choose representative/full validation from backend-specific
 complete costs. Full s18 and larger RAM budgets remain unmeasured/unsubmitted.
+
+
+## Submitted95028
+
+[Receipt](submission.json), literal source
+`30fb20382ea1593bddd46b6b74d9bdeb9eb21615`,1352 immutable build inputs checked.
+Selectors,source/tool/path/fresh namespaces/free space,ordinary unit/verifier tests,
+shell syntax and exact scheduler admission passed. Results `runs/limit-01/`,
+log `slurm-95028.log`,cache `.cache/liftrs/streaming-vector-limit/limit-01/`.
+Same resource envelope;no numerical result before completion. Completion notifier
+registered outside Git. No agent monitoring.

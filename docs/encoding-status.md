@@ -151,7 +151,7 @@ file buffers328.008→648.008 MiB,owned GPU131.069→259.069 MiB. Larger tiles w
 slower;no higher-RAM default selected. Suite RSS2.552 GiB includes benchmark oracle
 and is not per-case client RAM. Keep the positive small95011 result separate.
 Next: [explicit vector batching](../experiments/streaming-vector-limit/report.md)
-with identical large storage/fusion and I/O;performance pending. Full measured
+with identical large storage/fusion and I/O;job95028 submitted,performance pending. Full measured
 rows and s18 estimates stay unchanged.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

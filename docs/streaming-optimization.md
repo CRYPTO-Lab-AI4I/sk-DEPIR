@@ -717,3 +717,7 @@ controller/scheduler. Reuse identical synthetic cache;no new preprocessing or fu
 database. After independent evidence choose the next representative/full memory
 point;do not keep enlarging every batch together. Native arithmetic remains the
 following independent priority;full s18 and4–16-GiB buffer latencies are unknown.
+
+Independent vector-batch comparison **95028 submitted**;
+[receipt and results location](../experiments/streaming-vector-limit/report.md#submitted95028).
+No resource increase,full-database run or agent monitoring.

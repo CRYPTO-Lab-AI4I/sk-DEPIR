@@ -1,0 +1,23 @@
+{
+  "job_id": "95028",
+  "name": "limit-01",
+  "recorded_utc": "2026-12-14T11:34:56.285485+00:00",
+  "revision": "30fb20382ea1593bddd46b6b74d9bdeb9eb21615",
+  "source_preflight_inputs": 1352,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-vector-limit/slurm-%j.log",
+    "experiments/streaming-vector-limit/run.sbatch",
+    "limit-01",
+    "--revision",
+    "30fb20382ea1593bddd46b6b74d9bdeb9eb21615"
+  ],
+  "results": "experiments/streaming-vector-limit/runs/limit-01",
+  "log": "experiments/streaming-vector-limit/slurm-95028.log",
+  "cache": ".cache/liftrs/streaming-vector-limit/limit-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/2 GiB file-buffer limit/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "Continuation of the user-authorized shared RAM/runtime spectrum after verified95013. Same shape/data and unchanged bounded resources;no larger-RAM/full database job.",
+  "scope": "s18 five-byte dimension25 complete CPU/GPU forward/inverse cases:64MiB/f5,128MiB/f6,128MiB/f6 with64MiB vector batches. Final pair same storage/fusion/file I/O/arithmetic volume/transfers/device memory;vector call granularity differs. Shared synthetic cache1344 MiB plus256MiB binary allowance.",
+  "scheduler_stderr": ""
+}
