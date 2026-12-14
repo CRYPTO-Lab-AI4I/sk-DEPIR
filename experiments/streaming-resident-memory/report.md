@@ -1,6 +1,6 @@
 # RAM-retained intermediate FFT storage
 
-STREAM-083, December14,2026. **Prepared; CPU/GPU timings not yet measured.**
+STREAM-083, December14,2026. **Submitted95050; CPU/GPU timings not yet measured.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regressions](test_controller.py),
 [numerical fixture](../../encoding/liftrs-shared/streaming_resident_profile_test.go),
@@ -127,3 +127,17 @@ the runner. Large cache remains outside Git; regenerate with the pinned command.
 After a completion notice, independently inspect receipt/source/plugin/cache seals,
 all numerical/inverse checks, limits, I/O controls and saved command results before
 calling this a pass or fitting costs. No full-size extrapolation from capacity alone.
+
+
+## Submitted95050
+
+[Receipt](submission.json), literal source
+`bd16455686c1bad3d58ec400d21eb9d91c5d4c35`,1365 immutable build inputs checked.
+Ordinary tests,controller and historical verifier controls,selector separation,
+shell syntax,local documentation targets,source/tool/fresh-path/free-space checks
+and exact scheduler preflight passed. Job95050 results: `runs/resident-01/`;
+log: `slurm-95050.log`; cache: `.cache/liftrs/streaming-resident-memory/resident-01/`.
+Same bounded allocation; no larger/full job submitted. Numerical/race/complete
+CPU/GPU timing results are pending completion. Authorized notifier registered
+outside Git; no agent monitoring. The next dependent step is independent evidence
+review and cost-curve interpretation, then lifetime/pooling and selector work.

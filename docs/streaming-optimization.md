@@ -822,3 +822,9 @@ and one initial load/final flush; partial retention can be slower. Runtime savin
 and full-encoding effects are unknown until measured. Backing-file requests may
 hit the OS cache and are not physical disk traffic. No arithmetic, canonical
 packing, secret permutation/masking or preprocessing behavior changes.
+
+
+Bounded CPU/GPU RAM-retention comparison **95050 submitted**;
+[immutable source, receipt, resources and result locations](../experiments/streaming-resident-memory/report.md#submitted95050).
+No resource increase, full encoding or agent monitoring. Dependent calibration
+waits for the completion notice and independently verified saved evidence.

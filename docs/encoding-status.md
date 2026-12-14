@@ -174,7 +174,8 @@ are **unmeasured**; initial load/final flush and runtime/GC overhead are additio
 Prepared s18-field dimension22 component points use0/5/10/20 MiB retention,
 with48/53/58/68 MiB principal file buffers; this is not full s18 encoding or
 measured process RSS. CPU/GPU comparison remains within the existing HPC bounded
-allocation. Automatic fastest selection and total-RSS enforcement remain future work.
+allocation. **Job95050 submitted**, [receipt/results location](../experiments/streaming-resident-memory/report.md#submitted95050); no numerical result yet.
+Automatic fastest selection and total-RSS enforcement remain future work.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

@@ -1,0 +1,53 @@
+{
+  "job_id": "95050",
+  "name": "resident-01",
+  "recorded_utc": "2026-12-14T16:45:42.469721+00:00",
+  "revision": "bd16455686c1bad3d58ec400d21eb9d91c5d4c35",
+  "source_preflight_inputs": 1365,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-resident-memory/slurm-%j.log",
+    "experiments/streaming-resident-memory/run.sbatch",
+    "resident-01",
+    "--revision",
+    "bd16455686c1bad3d58ec400d21eb9d91c5d4c35"
+  ],
+  "results": "experiments/streaming-resident-memory/runs/resident-01",
+  "log": "experiments/streaming-resident-memory/slurm-95050.log",
+  "cache": ".cache/liftrs/streaming-resident-memory/resident-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized configurable RAM/runtime continuum and microbenchmark calibration. Existing bounded resources unchanged;full s16 proposal deferred.",
+  "scope": "s18-field dimension22 CPU/GPU forward/inverse with fixed arithmetic/tiles/four workers and0/5/10/20MiB serialized RAM retention across FFT stages. Complete time includes preload/final flush. No full-size encoding or automatic-fastest claim.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "bd16455686c1bad3d58ec400d21eb9d91c5d4c35",
+    "source_preflight_inputs": 1365,
+    "recorded_utc": "2026-12-14T16:45:05.662306+00:00",
+    "source_paths_checked": true,
+    "fresh_namespaces": true,
+    "free_bytes": 11706143080448,
+    "ordinary_tests": "passed",
+    "controller_tests": "passed",
+    "selection": "passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-resident-memory/slurm-%j.log",
+        "experiments/streaming-resident-memory/run.sbatch",
+        "resident-01",
+        "--revision",
+        "bd16455686c1bad3d58ec400d21eb9d91c5d4c35"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95049 to start at 2026-12-14T17:45:19 a using 4 processors on nodes gnode13 in partition gpuq\n"
+    }
+  }
+}
