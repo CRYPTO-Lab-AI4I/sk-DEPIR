@@ -283,10 +283,14 @@ and6.8–12.3% slower with GPU assistance;keep64-MiB defaults. [Exact wide matri
 Separating vector batches from storage/fusion tiles passed95028:bounded wide
 CPU/GPU transform means2.2%/5.7% lower than baseline,with explicit
 `VectorWords` / `-vector-words`. [Exact controlled result](experiments/streaming-vector-limit/report.md#verified-result95028).
-The full s16 schedule comparison is deferred. The next step is a
-[RAM-retention microbenchmark on both backends](experiments/streaming-resident-memory/report.md):
-`-resident-bytes` keeps a configurable part of private intermediate data in RAM
-across FFT stages, including its initial load/final flush in complete time.
+The full s16 schedule comparison is deferred.
+[RAM retention passed95050 on both backends](experiments/streaming-resident-memory/report.md#verified-result95050):
+20 MiB extra RAM reduced bounded mean transform time6.6% CPU/15.2% GPU-assisted,
+including load/flush; backing requests fell574.7→40 MiB. These are warm HPC NFS
+component results,not full encoding gains. `-memory-plans` now also enumerates
+feasible intermediate-retention sizes without changing tiles or GPU allocations.
+Next is [larger s16/s18-width calibration](experiments/streaming-resident-width/report.md),
+using microbenchmarks within unchanged resource limits.
 [The revised plan](docs/streaming-optimization.md#ram-budget-driven-execution-stream-083)
 targets selection of the fastest calibrated configuration under a user RAM limit,
 using component measurements and the existing full-run endpoints. Automatic runtime

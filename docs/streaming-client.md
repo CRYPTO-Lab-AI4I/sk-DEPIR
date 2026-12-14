@@ -962,3 +962,21 @@ raw JSON are nanoseconds. [Implementation and failure tests](../encoding/liftrs-
 The goal is selection by predicted runtime under a client RAM limit. Today explicit
 retention and feasible tile enumeration are implemented; the calibrated selector
 and whole-pipeline resident lifetime are subsequent work.
+
+
+### Retention candidates in memory planning
+
+With `DiskMode: "reuse"`, `PlanStreamingClientMemory` / CLI `-memory-plans`
+also offers retained intermediates for every tile/fusion schedule. Each phase's
+maximum additional capacity is found through `PlanStreamingClient`; quarter,
+half and all of that extra capacity are offered and revalidated together.
+Existing explicit retained bytes are a floor,duplicates are omitted and the
+original baseline stays first. No payloads/backend are allocated. This can spend
+additional RAM without enlarging vector batches or GPU buffers. Principal buffers
+still need runtime/GC/page-cache headroom; more memory is not a fastest-plan rule.
+
+[95050](../experiments/streaming-resident-memory/report.md#verified-result95050)
+verified the cache and measured6.6% CPU/15.2% GPU-assisted lower bounded transform
+means with20 MiB extra RAM. This does not rank full-client candidates. Calibration
+of larger working regions and both arithmetic widths precedes runtime selection.
+Explicit options/defaults remain available and no plan is selected automatically.

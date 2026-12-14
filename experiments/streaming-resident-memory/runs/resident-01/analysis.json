@@ -1,0 +1,65 @@
+{
+  "status": "verified",
+  "job_id": "95050",
+  "revision": "bd16455686c1bad3d58ec400d21eb9d91c5d4c35",
+  "source_files": 1365,
+  "payloads": 8,
+  "controller_seconds": 147.192153098993,
+  "rows": [
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 3.591976378,
+      "quarter_seconds": 3.4749669135000003,
+      "reduction_percent": 3.257523218043823,
+      "extra_host_staging_MiB": 5.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 1.0986443415,
+      "quarter_seconds": 1.0392868275,
+      "reduction_percent": 5.402796133183374,
+      "extra_host_staging_MiB": 5.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 3.591976378,
+      "half_seconds": 3.387354212,
+      "reduction_percent": 5.696645647595622,
+      "extra_host_staging_MiB": 10.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 1.0986443415,
+      "half_seconds": 0.994253574,
+      "reduction_percent": 9.501779926110876,
+      "extra_host_staging_MiB": 10.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 3.591976378,
+      "all_seconds": 3.3550230945,
+      "reduction_percent": 6.596738356946963,
+      "extra_host_staging_MiB": 20.0,
+      "comparison": "all"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 1.0986443415,
+      "all_seconds": 0.9321066095,
+      "reduction_percent": 15.158475378175872,
+      "extra_host_staging_MiB": 20.0,
+      "comparison": "all"
+    }
+  ],
+  "limitations": "Fixed-order profiled warm HPC NFS s18-field dimension22 CPU/GPU microbenchmarks,one forward/inverse per RAM point. Fixed geometry/arithmetic;extra5/10/20MiB retains serialized state across FFT stages with preload/final flush. Not full encoding/global36,consumer storage,RSS hard cap or automatic fastest selection."
+}

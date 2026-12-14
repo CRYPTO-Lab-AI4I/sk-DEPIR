@@ -814,7 +814,7 @@ schedule comparison is deferred, with no jobs submitted.
    changes that component checks cannot establish, with resource admission first.
    Preserve faster fitting alternatives and user-visible memory/time trade-offs.
 
-Current implementation is steps1 and the prepared step2 experiment, **not an
+Current implementation is step1, verified first step2 component curve, and retention candidate enumeration, **not an
 automatic fastest selector or a hard RSS guarantee**. The principal buffer planner
 charges effective retained bytes (clamped to the stored region); process/GC peaks
 and file cache remain additional. The first prototype adds a RAM copy, synchronization
@@ -828,3 +828,27 @@ Bounded CPU/GPU RAM-retention comparison **95050 submitted**;
 [immutable source, receipt, resources and result locations](../experiments/streaming-resident-memory/report.md#submitted95050).
 No resource increase, full encoding or agent monitoring. Dependent calibration
 waits for the completion notice and independently verified saved evidence.
+
+
+## First retention curve verified; extend calibration (STREAM-084)
+
+[95050 passed independent evidence review](../experiments/streaming-resident-memory/report.md#verified-result95050):
+16 CPU/GPU forward/inverse checks,1365 source and8 payload hashes,focused race
+checks and all I/O/callback/transfer controls passed.20-MiB extra RAM lowered
+complete component means6.6% CPU/15.2% GPU-assisted including preload/flush;
+backing requests574.7→40 MiB. Warm HPC NFS and fixed order limit inference.
+CPU vector phases remain near1 s each; serialized retention does not remove
+arithmetic,packing or conversion. Full-size estimates/defaults stay unchanged.
+
+Shared memory planning now enumerates quarter/half/all additional admitted
+retention for each tile schedule,searching complete resource validation separately
+per phase and checking combined options. Baseline/explicit floors remain intact;
+no automatic ranking. This supplies candidate configurations for the cost model.
+Next [bounded calibration](../experiments/streaming-resident-width/report.md):
+dimension24 at s16/s18 field widths,four workers,0/quarter/half/all retention,
+CPU-only/GPU-assisted with fixed geometry,unchanged one-H200/16-GiB request/12-GiB
+RSS/2-GiB retained envelope. Profiles,backing traffic,complete costs and independent
+oracles included;no full encoding at each point or unnecessary repeated race suite.
+After evidence,interpret width/size sensitivity before integrating calibrated
+ranking or extending cache/native-RAM lifetimes. Keep worker counts separate and
+do not assume the largest feasible candidate is fastest.

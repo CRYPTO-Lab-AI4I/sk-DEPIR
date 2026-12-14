@@ -9,6 +9,8 @@ import "math/bits"
 // feasible one-phase increases are offered at that boundary. This bounded family
 // is not an exhaustive search over every prefix/full combination. Workers, transpose edges,
 // TaylorWords/VectorWords, output settings, storage representation and backend remain fixed.
+// For reuse storage, each tile schedule also offers quarter/half/all of its
+// additional admitted resident capacity, with prefix/full phases checked separately.
 //
 // This is a payload-free resource comparison, not a latency optimizer or a
 // benchmark. It never executes or selects a candidate, enlarges a budget, or
@@ -87,5 +89,63 @@ func PlanStreamingClientMemory(h ScalingCodeHeader, options StreamingClientOptio
 		}
 		current = larger
 	}
+	if options.DiskMode == "reuse" {
+		plans = appendResidentMemoryPlans(h, plans)
+	}
 	return plans, nil
+}
+
+// Search the normal complete-client validator, rather than subtracting a local
+// FFT estimate: input staging, worker scratch and output peaks also need room.
+func appendResidentMemoryPlans(h ScalingCodeHeader, plans []StreamingClientPlan) []StreamingClientPlan {
+	seen := make(map[StreamingClientOptions]bool, len(plans))
+	for _, p := range plans {
+		seen[p.Options] = true
+	}
+	// Iterate only the original tile/fusion family, not the appended variants.
+	schedules := plans
+	for _, p := range schedules {
+		maximum := p.Options
+		for _, prefix := range []bool{true, false} {
+			phase, initial := p.internal.Full, p.Options.Full.ResidentBytes
+			if prefix {
+				phase, initial = p.internal.Prefix, p.Options.Prefix.ResidentBytes
+			}
+			lo, hi := initial, phase.Options.Elements*phase.Options.storedWidth()
+			for lo < hi {
+				mid := lo + (hi-lo+1)/2
+				trial := p.Options
+				if prefix {
+					trial.Prefix.ResidentBytes = mid
+				} else {
+					trial.Full.ResidentBytes = mid
+				}
+				if _, err := PlanStreamingClient(h, trial); err == nil {
+					lo = mid
+				} else {
+					hi = mid - 1
+				}
+			}
+			if prefix {
+				maximum.Prefix.ResidentBytes = lo
+			} else {
+				maximum.Full.ResidentBytes = lo
+			}
+		}
+		for _, divisor := range []uint64{4, 2, 1} {
+			candidate := p.Options
+			candidate.Prefix.ResidentBytes += (maximum.Prefix.ResidentBytes - p.Options.Prefix.ResidentBytes) / divisor
+			candidate.Full.ResidentBytes += (maximum.Full.ResidentBytes - p.Options.Full.ResidentBytes) / divisor
+			if seen[candidate] {
+				continue
+			}
+			// Validate the combined phases as well; future shared buffers must
+			// not make independent admission an implicit combined guarantee.
+			if checked, err := PlanStreamingClient(h, candidate); err == nil {
+				seen[candidate] = true
+				plans = append(plans, checked)
+			}
+		}
+	}
+	return plans
 }

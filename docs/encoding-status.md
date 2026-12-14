@@ -166,16 +166,32 @@ The [full s16 schedule comparison](../experiments/streaming-memory-s16/report.md
 is **deferred, not submitted**. Current work is the
 [RAM-retention microbenchmark](../experiments/streaming-resident-memory/report.md)
 and [RAM-budget-driven selection plan](streaming-optimization.md#ram-budget-driven-execution-stream-083).
-New explicit `ResidentBytes` retains a serialized prefix across stages of one
+Explicit `ResidentBytes` retains a serialized prefix across stages of one
 in-place transform. Effective extra principal RAM is `min(ResidentBytes, stored
-region bytes)`; GPU allocations, workfile capacity and full measured rows are
-unchanged. Zero/default is unchanged. Component timings and full-encoding benefit
-are **unmeasured**; initial load/final flush and runtime/GC overhead are additional.
-Prepared s18-field dimension22 component points use0/5/10/20 MiB retention,
-with48/53/58/68 MiB principal file buffers; this is not full s18 encoding or
-measured process RSS. CPU/GPU comparison remains within the existing HPC bounded
-allocation. **Job95050 submitted**, [receipt/results location](../experiments/streaming-resident-memory/report.md#submitted95050); no numerical result yet.
-Automatic fastest selection and total-RSS enforcement remain future work.
+region bytes)`; GPU allocations, workfile capacity and full measured rows stay
+unchanged. Zero/default unchanged. `-memory-plans` now enumerates quarter/half/all
+additional feasible retention for each tile schedule using the complete validator;
+this is capacity enumeration,not a runtime ranking or total-RSS promise.
+
+**RAM-retention95050 verified:** [exact source/cache/I/O/race evidence](../experiments/streaming-resident-memory/report.md#verified-result95050).
+HPC4 CPU workers/one H200/16 GiB requested RAM; s18-field dimension22 component,
+not full global36 encoding. Means include preload/final flush/fsync:
+
+| Extra resident RAM | Principal file buffers | CPU transform mean | GPU-assisted transform mean | Backing read+write requests |
+|---|---:|---:|---:|---:|
+|0 MiB|48 MiB|3.591976 s|1.098644 s|574.727 MiB|
+|5 MiB|53 MiB|3.474967 s|1.039287 s|461.013 MiB|
+|10 MiB|58 MiB|3.387354 s|0.994254 s|329.812 MiB|
+|20 MiB|68 MiB|3.355023 s|0.932107 s|40 MiB|
+
+CPU/GPU means6.60%/15.16% lower with full retention. GPU owned19.069 MiB unchanged,
+zeroCPU;context extra. Backing requests may hit OS cache,not measured physical disk
+traffic. Suite sampled numerical RSS404.914 MiB includes references/runtime,not
+per-case client RSS.16 numerical oracles/inverses and focused race checks passed.
+Full-size s16–20 results/projections remain unchanged. Next:
+[larger s16/s18-field retention calibration](../experiments/streaming-resident-width/report.md),
+with unchanged HPC allocation and separate measured widths. No automatic fastest
+selector,hard RSS enforcement,new default or inferred full-encoding speedup.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

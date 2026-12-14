@@ -22,7 +22,7 @@ def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), (
         assert r.get('vector_read_ahead',False)==vector_read_ahead
         width = 4 if r['s'] <= 16 else 8
         assert (r['dimension'], r['elements'], r['width'], r['tile_words']) == (dimension, 1 << dimension, width, tile_words)
-        assert r['stored_width'] == (5 if r['field_storage_bits'] else width)
+        assert r['stored_width'] == ((r['field_storage_bits']+7)//8 if r['field_storage_bits'] else width)
         scratch = min(tile_words, 1<<20)*width if read_mode == 'coalesced' else 0
         assert r.get('taylor_read_mode', 'packed') == read_mode
         assert r.get('taylor_scratch_bytes', 0) == scratch

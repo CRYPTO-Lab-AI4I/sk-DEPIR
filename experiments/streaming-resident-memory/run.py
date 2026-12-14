@@ -14,9 +14,16 @@ CAPACITIES=(0,5<<20,10<<20,20<<20)
 
 
 def verify(rows):
-    assert len(rows)==4
-    for row,capacity in zip(rows,CAPACITIES):
-        PROFILE['verify']([row],expected=(('s18-byte',18,5,36),),read_mode='coalesced',gpu_blocks=True,resident_bytes=capacity)
+    return verify_curve(rows, s=18, dimension=22)
+
+
+def verify_curve(rows, *, s, dimension):
+    """Use the same numerical/I/O controls for either native field width."""
+    extent = (1 << dimension) * ((2*s+7)//8)
+    capacities = (0, extent//4, extent//2, extent)
+    assert len(rows) == 4
+    for row, capacity in zip(rows, capacities):
+        PROFILE['verify']([row],expected=((f's{s}-byte',s,5,2*s),),read_mode='coalesced',gpu_blocks=True,dimension=dimension,resident_bytes=capacity)
         assert row['vector_words']==1<<20 and row['in_place']
         for sample in row['samples']:
             resident=sample.get('resident_io')
@@ -28,7 +35,7 @@ def verify(rows):
             assert resident['WriteBytes']==sample['write_bytes']-resident['CachedWriteBytes']+resident['FlushBytes']
             assert resident['CachedReadBytes']>0 and resident['CachedWriteBytes']>0
             assert resident['Load']>=0 and resident['Flush']>=0
-            if capacity==20<<20:
+            if capacity==extent:
                 assert resident['ReadBytes']==resident['WriteBytes']==capacity
     for row in rows[1:]:
         for key in ('s','dimension','elements','width','stored_width','field_storage_bits','tile_words','vector_words','fused_levels','transpose_edge','input_sha256','forward_sha256'):

@@ -1,6 +1,6 @@
 # RAM-retained intermediate FFT storage
 
-STREAM-083, December14,2026. **Submitted95050; CPU/GPU timings not yet measured.**
+STREAM-083, December14,2026. **95050 passed and independently verified on CPU and GPU.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regressions](test_controller.py),
 [numerical fixture](../../encoding/liftrs-shared/streaming_resident_profile_test.go),
@@ -141,3 +141,37 @@ Same bounded allocation; no larger/full job submitted. Numerical/race/complete
 CPU/GPU timing results are pending completion. Authorized notifier registered
 outside Git; no agent monitoring. The next dependent step is independent evidence
 review and cost-curve interpretation, then lifetime/pooling and selector work.
+
+
+## Verified result95050
+
+[Raw results](runs/resident-01/results.json), [independent analysis](runs/resident-01/analysis.json),
+[cases](runs/resident-01/cases.json), [profile](runs/resident-01/profile.log),
+[scheduler log](slurm-95050.log). All1365 source hashes match immutable
+`bd16455686c1bad3d58ec400d21eb9d91c5d4c35`;plugin and8 cache payload hashes
+(168 MiB),16 CPU/GPU forward/inverse checks,exact I/O/callback/transfer controls
+and focused ordinary cache/read-ahead race checks passed. Eight commands zero,
+no guard events. Controller147.192 s; numerical49.351 s, sampled numerical peak
+RSS404.914 MiB includes references/runtime and is not per-case client RSS. Race
+command17.757 s. Reusable cache and CPU profile retained. No repeated full readback.
+
+| Extra resident RAM | Principal file buffers | CPU mean complete transform | GPU-assisted mean complete transform | Backing read+write requests per transform |
+|---|---:|---:|---:|---:|
+|0 MiB|48 MiB|3.591976 s|1.098644 s|574.727 MiB|
+|5 MiB|53 MiB|3.474967 s (3.26% lower)|1.039287 s (5.40% lower)|461.013 MiB|
+|10 MiB|58 MiB|3.387354 s (5.70% lower)|0.994254 s (9.50% lower)|329.812 MiB|
+|20 MiB|68 MiB|3.355023 s (6.60% lower)|0.932107 s (15.16% lower)|40 MiB|
+
+Means pool one forward and one inverse,profiled fixed-order warm HPC NFS.
+Complete time includes load/dirty flush/fsync. Owned GPU is unchanged19.069 MiB,
+zero on CPU,context extra. Logical I/O/callback work/GPU traffic is identical.
+Full retention cuts backing requests93.04%,to one20-MiB read plus one20-MiB
+write;this is not93% faster encoding or measured physical disk traffic. CPU
+rows/columns remain near1 s each despite the saved requests: extra serialized
+RAM does not remove arithmetic,packing or field conversion. No universal monotonic
+speedup or full-database extrapolation follows from four screening points.
+
+Continue with [larger two-width component calibration](../streaming-resident-width/report.md)
+and feasible retention enumeration through the same complete-client planner.
+No automatic fastest selection or default promotion. Wider lifetime/native-RAM
+storage and CPU arithmetic remain routes to investigate after the cost breakdown.

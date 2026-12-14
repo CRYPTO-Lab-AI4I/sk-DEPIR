@@ -1180,3 +1180,12 @@ headroom and synchronization matter; no faster-runtime or hard-RSS promise.
 [paired CPU/GPU microbenchmark](../../experiments/streaming-resident-memory/report.md),
 [RAM-budget selection plan](../../docs/streaming-optimization.md#ram-budget-driven-execution-stream-083).
 Automatic fastest selection is not implemented yet.
+
+
+For reuse storage, `PlanStreamingClientMemory` also enumerates quarter/half/all of
+additional admitted retention at each tile schedule. It searches the normal
+complete-client validator per phase,then checks combined options and deduplicates;
+explicit retention is a floor and the original baseline stays first. This changes
+only inspectable candidate planning,not execution defaults or worker/GPU/file
+capacity at fixed tiles. [Admission tests](streaming_memory_test.go),
+[verified cache curve95050](../../experiments/streaming-resident-memory/report.md#verified-result95050).
