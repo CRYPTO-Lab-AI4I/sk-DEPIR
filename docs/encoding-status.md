@@ -190,7 +190,7 @@ traffic. Suite sampled numerical RSS404.914 MiB includes references/runtime,not
 per-case client RSS.16 numerical oracles/inverses and focused race checks passed.
 Full-size s16–20 results/projections remain unchanged. Next:
 [larger s16/s18-field retention calibration](../experiments/streaming-resident-width/report.md),
-with unchanged HPC allocation and separate measured widths. No automatic fastest
+**job95052 submitted**,with unchanged HPC allocation; width-specific timings pending. No automatic fastest
 selector,hard RSS enforcement,new default or inferred full-encoding speedup.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

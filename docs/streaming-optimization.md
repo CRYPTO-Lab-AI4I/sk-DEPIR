@@ -852,3 +852,9 @@ oracles included;no full encoding at each point or unnecessary repeated race sui
 After evidence,interpret width/size sensitivity before integrating calibrated
 ranking or extending cache/native-RAM lifetimes. Keep worker counts separate and
 do not assume the largest feasible candidate is fastest.
+
+
+Larger two-width comparison **95052 submitted**;
+[receipt/source/resources/results](../experiments/streaming-resident-width/report.md#submitted95052).
+No resource increase or agent monitoring. Complete cost curves/ranking remain
+pending saved-evidence review after its completion notice.

@@ -1,6 +1,6 @@
 # RAM-retention calibration across field widths
 
-STREAM-084, December14,2026. **Prepared; no measurements yet.**
+STREAM-084, December14,2026. **Submitted95052; numerical results pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared width-aware fixture](../../encoding/liftrs-shared/streaming_resident_profile_test.go),
@@ -97,3 +97,15 @@ Expected results `runs/width-01/`,log `slurm-<job>.log`,cache
 `.cache/liftrs/streaming-resident-width/width-01/`. Receipt/worker records revision,
 commands,source/plugin/payload hashes,limits and observations. Cache is outside Git;
 regenerate using the pinned command. Verify saved evidence after terminal notice.
+
+
+## Submitted95052
+
+[Receipt](submission.json), literal source
+`c2bf9a01f41cbf9e8b275f73698935cbadc3737d`,1369 immutable build inputs checked.
+Ordinary planner/public/CLI tests,controller/legacy curve controls,selector
+separation,shell syntax,gofmt,whitespace/local Markdown targets,tool/path/fresh
+namespace/free-space and exact Slurm preflight passed. Results: `runs/width-01/`;
+log: `slurm-95052.log`; cache: `.cache/liftrs/streaming-resident-width/width-01/`.
+Same resource envelope;no full database or larger request. Completion notifier
+registered outside Git. No agent monitoring;verify evidence after terminal notice.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-14 16:56 | STREAM-084 | Handoff | [95050 verified; retention plans implemented; wider CPU/GPU95052 submitted](2026-12-14-1656-codex-stream-084-handoff.md) |
 | 2026-12-14 16:49 | STREAM-084 | Started | [Verify95050 and continue RAM-budget calibration](2026-12-14-1649-codex-stream-084-started.md) |
 | 2026-12-14 16:46 | STREAM-083 | Handoff | [Resident RAM storage implemented; bounded CPU/GPU95050 submitted](2026-12-14-1646-codex-stream-083-handoff.md) |
 | 2026-12-14 16:26 | STREAM-083 | Started | [Implement resident intermediate storage and RAM-driven planning direction](2026-12-14-1626-codex-stream-083-started.md) |

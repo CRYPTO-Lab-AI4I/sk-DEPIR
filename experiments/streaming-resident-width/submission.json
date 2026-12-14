@@ -1,0 +1,53 @@
+{
+  "job_id": "95052",
+  "name": "width-01",
+  "recorded_utc": "2026-12-14T16:55:48.745776+00:00",
+  "revision": "c2bf9a01f41cbf9e8b275f73698935cbadc3737d",
+  "source_preflight_inputs": 1369,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-resident-width/slurm-%j.log",
+    "experiments/streaming-resident-width/run.sbatch",
+    "width-01",
+    "--revision",
+    "c2bf9a01f41cbf9e8b275f73698935cbadc3737d"
+  ],
+  "results": "experiments/streaming-resident-width/runs/width-01",
+  "log": "experiments/streaming-resident-width/slurm-95052.log",
+  "cache": ".cache/liftrs/streaming-resident-width/width-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User-authorized configurable RAM/runtime continuum with microbenchmark calibration. Continuation after verified95050 using unchanged bounded resources;no full encoding.",
+  "scope": "s16/s18-field dimension24 CPU/GPU curves:0/quarter/half/all64/80MiB stored extents,four workers,1M-value tiles/vectors,f5,edge512,coalesced,in-place,byte fields.32 complete forward/inverse transforms,independent oracle and exact logical-I/O/arithmetic/transfer controls;initial load/final flush included.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "c2bf9a01f41cbf9e8b275f73698935cbadc3737d",
+    "source_preflight_inputs": 1369,
+    "recorded_utc": "2026-12-14T16:55:25.232473+00:00",
+    "source_paths_checked": true,
+    "fresh_namespaces": true,
+    "free_bytes": 11705945948160,
+    "ordinary_tests": "passed",
+    "controller_tests": "passed",
+    "selection": "passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-resident-width/slurm-%j.log",
+        "experiments/streaming-resident-width/run.sbatch",
+        "width-01",
+        "--revision",
+        "c2bf9a01f41cbf9e8b275f73698935cbadc3737d"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95051 to start at 2026-12-14T17:55:28 a using 4 processors on nodes gnode13 in partition gpuq\n"
+    }
+  }
+}
