@@ -202,3 +202,41 @@ func TestCommandVectorLayoutOverride(t *testing.T) {
 		t.Fatal("invalid layout accepted")
 	}
 }
+
+func TestMemoryPlansNoBackendOrWrites(t *testing.T) {
+	for _, backend := range []string{"cpu", "cuda"} {
+		path, r := commandFixture(t)
+		r.Options.Backend = backend
+		if backend == "cpu" {
+			r.Options.CUDAPath = ""
+			r.Options.DeviceMemoryLimit, r.Options.DeviceReserve = 0, 0
+		}
+		r.Options.Prefix.TileBytes, r.Options.Full.TileBytes = 128, 128
+		r.Options.Prefix.TransposeEdge, r.Options.Full.TransposeEdge = 2, 2
+		writeRecipe(t, path, r)
+		before, err := os.ReadDir(filepath.Dir(path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var out, logs bytes.Buffer
+		if err := run([]string{"-config", path, "-memory-plans"}, &out, &logs); err != nil {
+			t.Fatal(err)
+		}
+		var result report
+		if err := json.Unmarshal(out.Bytes(), &result); err != nil {
+			t.Fatal(err)
+		}
+		if result.Mode != "memory-plans" || !result.HeaderOnlyUnverified || len(result.MemoryPlans) < 3 || result.Result != nil || result.Profile != "" || logs.Len() != 0 {
+			t.Fatal(result, logs.String())
+		}
+		for _, p := range result.MemoryPlans {
+			if p.Options.Workers != 4 || p.Options.Backend != backend || p.EncodingHostBytes+p.ManagedHostReserveBytes > r.Options.HostBufferLimit {
+				t.Fatal("budget/backend changed")
+			}
+		}
+		after, err := os.ReadDir(filepath.Dir(path))
+		if err != nil || len(before) != len(after) {
+			t.Fatal("memory plans created files", err)
+		}
+	}
+}

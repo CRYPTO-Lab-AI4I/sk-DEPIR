@@ -1,22 +1,32 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-078, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-079, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
 This plan supersedes batch-size-only tuning as the immediate runtime priority.
+**Current next step:** the shared RAM/runtime spectrum below, before arithmetic
+changes. [Implementation and exact first validation](../experiments/streaming-memory-client/report.md).
 
 ## Baseline and measurable goals
 
-Use the latest independently verified [full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
+Latest independently verified compact/coalesced s17 baseline: CPU94945/audit95009
+**20 h38 min1 s,2.205 GiB sampled RSS,zero GPUs**; GPU94946/audit94972
+**7 h0 min7 s,2.320 GiB RSS,259.138 MiB owned GPU**. Both used4 CPU workers and
+80 GiB work including34 GiB output. Resident CPU76645 used427.845 GiB RSS and
+32 cores for1 h45 min11 s; different cores/schedule prevent isolating a RAM factor.
+The following s16 results retain their historical component provenance.
+
+
+Historical comparison: [full s16 pair94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855):
 explicit GPU blocks encoded in **3117.731 seconds (51 min58 s)**, four CPU workers,
 one H200,1433.102 MiB sampled process RSS,257.569 MiB owned GPU allocation,
 20 GiB work and8 GiB tightly packed output. Same-source CPU blocks took3990.755
 seconds (1 h6 min31 s),**21.9% lower encoding time** when selecting GPU blocks in that pair.
 Historical94755 small batches took4710.514 seconds before bulk native I/O;
 retain that provenance but do not attribute every cross-run change to one factor.
-Keep small batches and explicit mode selection. CPU streaming is fully measured
-through [s15:3238.081 seconds (53 min58 s)](../experiments/streaming-s15-cpu/report.md#verified-result-94713).
+Keep small batches and explicit mode selection. Earlier CPU streaming measurement
+[s15:3238.081 seconds (53 min58 s)](../experiments/streaming-s15-cpu/report.md#verified-result-94713).
 Resident s17 is a different architecture,not streaming validation.
 
 The current GPU-block s16 profile attributes36.9% of encoding wall time to Taylor,
@@ -63,6 +73,7 @@ and full s18 budgets require separate admission.
 
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
+| 0 —current priority,STREAM-079 | Build on existing memory/schedule options: shared budget planner, resource catalogue, complete small CPU/GPU integration, then fixed-core representative RAM points. | Same encoder and canonical output; explicit options/headroom; distinguish planner capacity from measured time. See spectrum plan below. |
 | 1 — bounded pass94775; integrated in verified94839 | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
 | 2 —bounded94940 verified;full GPU94946/audit94972 and CPU94945/audit95009 verified | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
@@ -585,3 +596,57 @@ and worker count. Raising HostBufferLimit alone does not resize tiles; resource
 plans and complete cost measurements must precede larger allocations. The user's
 memory question was not resource admission. No new allocation, public codec mode,
 full s18 run or speedup estimate is introduced in this step.
+
+
+## RAM/runtime spectrum: immediate implementation plan (STREAM-079)
+
+Goal: recover useful performance between2-GiB-buffer streaming and large resident
+encoding without a new encoder for each RAM budget. Keep CPU arithmetic and GPU
+backend choices independent of public code parameters. This replaces arithmetic
+as the first implementation step; the identified multiplication work follows or
+proceeds independently once the schedule comparison is established.
+
+1. **Shared planning, implemented:** `PlanStreamingClientMemory` reuses the full
+   resource validator to enumerate baseline, larger tiles, and larger tiles with
+   more local Taylor fusion. Keep workers, transpose edge, output, TaylorWords and
+   storage fixed. No runtime ranking or automatic selection; offer feasible one-phase increases
+   when paired growth first fails. Expose CLI
+   `-memory-plans` and retain all explicit options/defaults. Small metadata only,
+   no payload/backend initialization. Check host and device constraints separately.
+2. **Resource ledger, implemented:** s16–18 at2/4/8/16 GiB principal-buffer caps,
+   four CPU workers. Report planned bytes plus unknown process/page-cache headroom;
+   a16-GiB buffer cap is not a16-GiB total-RAM promise. GPU512-MiB cap stops paired
+   growth at64-MiB tiles; single-phase128/64 or64/128 MiB alternatives fit448 MiB.
+   Within each phase host/device geometry is coupled. Larger GPU
+   caps or independent host/device batching are separate admitted implementation
+   choices. [Exact catalogue](../experiments/streaming-memory-client/report.md#capacity-preflight).
+3. **First execution gate, prepared:** six complete genuine s10 encodings: baseline,
+   larger tiles only, larger tiles+fusion, each CPU-only/GPU-assisted. Compare normal
+   API/CLI execution against the actual returned plans and independent output,
+   source binding and ordinary recovery. Existing small experiment resources; no
+   full-size or larger memory admission needed. This checks integration, not the
+   full wide-field performance curve. Keep original profiles/reference data.
+4. **Representative fixed-core comparison:** after that gate, choose a wide
+   workload large enough that64/128/256-MiB tiles do not all saturate its domain.
+   First exploit the existing2-GiB buffer allowance; then consider4/8/16-GiB
+   budgets with explicit RSS/runtime/cache/VRAM headroom and resource admission.
+   Keep four CPU workers fixed; separately compare tile growth and added fusion,
+   including setup, complete encoding/phase time, logical/physical I/O where
+   measurable, RAM/device peaks and work disk. Stop enlarging when gains vanish.
+5. **Choose and integrate measured schedules:** retain flags and the low-memory
+   route. Never assume largest feasible is fastest or select a slower memory-saving
+   route when the faster path fits. Any automatic policy must be justified by
+   measured complete cost, not fit alone. Broader RAM-backed intermediate storage
+   and convergence with the resident implementation are later work, justified by
+   these measurements; no full resident/streaming merger is part of step1.
+6. **Arithmetic then CPU scaling:** independently test the multiplication targets
+   already identified in94945, preserving this shared schedule and generic CPU
+   fallback. Vary worker count in a separate experiment so gains are not attributed
+   to RAM. Both backends need correctness/complete-cost validation where applicable.
+
+Bigger tiles may remove intermediate Taylor file passes and reduce call overhead,
+but increase principal buffers and can hurt cache/parallelism; runtime is unknown.
+Disk extents are unchanged in the first implementation. Final output can be sent
+to an internal writer, but remote upload is not integrated and cannot remove the
+large intermediate workspace peak. Preserve optionality and explicit trade-off
+ledgers. No new full-s18 feasibility/latency claim or expanded resource budget.

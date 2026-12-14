@@ -270,6 +270,14 @@ identifies general/fixed-coefficient multiplication as28.9%/19.7% of aggregate
 CPU samples in94945. Next target is native arithmetic, with explicit buffer/fusion
 tuning considered separately. No new profiling run or predicted speedup is implied.
 
+The [shared memory-budget planner](docs/streaming-client.md#memory-budget-schedules)
+is implemented: `PlanStreamingClientMemory` / CLI `-memory-plans` lists larger
+explicit tile/fusion settings under unchanged budgets, using the existing CPU/GPU
+encoder. It does not choose the fastest plan or change defaults. [Resource
+catalogue and first complete paired validation](experiments/streaming-memory-client/report.md)
+distinguish header-only s16–18 capacity from pending small-client execution.
+Current next step is this RAM/runtime spectrum, then arithmetic optimization.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

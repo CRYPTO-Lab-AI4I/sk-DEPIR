@@ -30,6 +30,7 @@ type report struct {
 	Version              int                        `json:"version"`
 	Mode                 string                     `json:"mode"`
 	HeaderOnlyUnverified bool                       `json:"header_only_unverified"`
+	MemoryPlans          []lrs.StreamingClientPlan  `json:"memory_plans,omitempty"`
 	Plan                 lrs.StreamingClientPlan    `json:"plan"`
 	Result               *lrs.StreamingClientResult `json:"result,omitempty"`
 	Profile              string                     `json:"cpu_profile,omitempty"`
@@ -119,6 +120,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	f.SetOutput(stderr)
 	config := f.String("config", "", "version1 JSON recipe; relative paths resolve beside it")
 	dry := f.Bool("dry-run", false, "print unverified header/capacity plan; no backend, profile or output writes")
+	memoryPlans := f.Bool("memory-plans", false, "list unverified larger tile/fusion plans within recipe budgets; no execution or runtime ranking")
 	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
@@ -172,6 +174,13 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	encoder := json.NewEncoder(stdout)
 	encoder.SetIndent("", "  ")
+	if *memoryPlans {
+		plans, e := lrs.PlanStreamingClientMemory(plan.Header, r.Options)
+		if e != nil {
+			return e
+		}
+		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "memory-plans", HeaderOnlyUnverified: true, Plan: plan, MemoryPlans: plans, WallSeconds: time.Since(began).Seconds()})
+	}
 	if *dry {
 		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "dry-run", HeaderOnlyUnverified: true, Plan: plan, WallSeconds: time.Since(began).Seconds()})
 	}

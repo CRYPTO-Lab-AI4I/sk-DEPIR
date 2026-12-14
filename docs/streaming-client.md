@@ -823,3 +823,53 @@ Latest full compact/coalesced GPU result is [independently verified94946/audit94
 took20 h38 min1 s,2.205 GiB sampled RSS,zero GPUs and80 GiB work;independent CPU
 audit95009 passed. Candidate remains provisional pending a configuration decision;
 checksum verification is not automatic default promotion.
+
+## Memory-budget schedules
+
+`HostBufferLimit` is a principal-buffer admission limit, not a total-RAM limit and
+not an automatic tile-size setting. `PlanStreamingClientMemory(h, options)` lists
+explicit schedules that fit the supplied host/device budgets. Entry0 preserves
+`PlanStreamingClient(h, options)`. Later entries grow tiles, with separate
+unchanged-fusion and additional-local-fusion variants. At the first joint-growth limit, feasible single-phase increases are also offered.
+This bounded family is not an exhaustive search. Workers, transpose edges,
+output queues, TaylorWords, storage packing and backend stay fixed; disabled
+fusion stays disabled. All schedules use the same encoder. The list is ordered
+by tile size, **not measured runtime**; larger is not necessarily faster.
+
+```go
+plans, err := liftrs.PlanStreamingClientMemory(h, options)
+if err != nil { /* invalid baseline or budget; report before allocating */ }
+// Inspect each plan's Options and resource ledger, then benchmark explicit choices.
+// Calling EncodeStreamingClient(files, plans[i].Options, notice) uses the normal executor.
+```
+
+The CLI can print this list in an ordinary Go build:
+
+```sh
+pir-encode -config recipe.json -memory-plans
+```
+
+It reads only the header, reports `mode: "memory-plans"` and
+`header_only_unverified: true`, and creates no session/profile or backend. The
+`memory_plans` array contains complete resource plans and Options. Explicitly copy
+one chosen Options object into the recipe's `options` for a fresh normal encoding;
+no candidate is executed automatically. Increasing the recipe's `HostBufferLimit`
+permits more choices, but does not itself enlarge execution buffers. Leave room
+for runtime, allocator retention, file cache and CUDA context beyond planned bytes.
+
+Current validated numerical baselines use64-MiB tiles. Planning at s17 under a
+2-GiB principal cap admits up to256-MiB tiles (~1.364 GiB planned host), and4/8/16
+GiB caps admit512/1024/2048-MiB tiles (~2.681/5.314/10.579 GiB planned host).
+Those are capacity estimates, not measured RSS, faster schedules or new experiment
+admission. The current512-MiB GPU cap stops joint growth at64-MiB tiles: both prefix/full
+owners coexist, and128-MiB tiles for both need576 MiB including reserve. The
+planner also offers128/64-MiB and64/128-MiB phase combinations (448 MiB each).
+Host/device geometry is coupled within each phase; RAM alone does not remove
+the device limit.
+
+[Current shared spectrum plan](streaming-optimization.md#ramruntime-spectrum-immediate-implementation-plan-stream-079)
+and [reproducible capacity/complete-client validation](../experiments/streaming-memory-client/report.md).
+The first execution gate is a small real CPU/GPU client; full s17/18 timings at
+larger RAM budgets remain unknown. This does not merge the resident and file-backed
+implementations or integrate remote output upload. Larger tiles retain the same
+large intermediate file capacity; final output streaming alone cannot remove it.

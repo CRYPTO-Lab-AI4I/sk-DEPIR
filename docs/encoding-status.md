@@ -130,6 +130,17 @@ GPU winner. Keep Go conversion default/private alternatives;no new sweep or full
 allocation. CPU94945 passed independent full-file audit95009. These bounded s18-width
 transforms do not constitute full s18 encoding;full-size cells and ETA unchanged.
 
+**RAM/runtime spectrum (STREAM-079):** shared `PlanStreamingClientMemory` and
+CLI `-memory-plans` are implemented, with payload-free resource planning on
+both backends. [Exact s16–18 capacity catalogue and validation gate](../experiments/streaming-memory-client/report.md).
+For s17 CPU, largest candidates under2/4/8/16-GiB principal caps have256/512/1024/
+2048-MiB tiles and1.364/2.681/5.314/10.579 GiB planned host use. These are not
+measured process RAM or runtime. Existing GPU512-MiB cap stops paired growth at64-MiB tiles;
+128/64-MiB or64/128-MiB phase combinations fit448 MiB,while128/128 needs576 MiB.
+No device cap enlarged.
+CPU/GPU defaults and full measured rows stay unchanged; six small complete cases
+are prepared within existing resources, not full s17/18 larger-memory validation.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

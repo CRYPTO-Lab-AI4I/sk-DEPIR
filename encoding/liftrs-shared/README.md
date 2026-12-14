@@ -1137,3 +1137,19 @@ will measure CPU/hybrid small output and synthetic ordering. At s18 the bucket
 projection uses about1.063 GiB stage payload versus256 MiB radix and4 TiB fewer
 logical ordering bytes; runtime remains unknown and requires explicit choice.
 This stage does not implement secret permutation, upload/recovery or full s18 support.
+
+### Complete-client memory schedules
+
+For the working local client, use `PlanStreamingClientMemory(h, options)` to compare
+explicit larger tiles and extra local Taylor fusion through `PlanStreamingClient`.
+The first entry preserves the baseline; later entries are feasible candidates,
+not a runtime ranking. It changes neither workers nor budgets/defaults and creates
+no database payload or backend. CUDA device limits can stop host tile growth.
+Pass a deliberately selected returned `Options` to `EncodeStreamingClient`;
+ordinary Go builds can inspect plans without C++/CUDA dependencies.
+
+[API/CLI usage and memory headroom](../../docs/streaming-client.md#memory-budget-schedules),
+[implementation/tests](streaming_memory.go),
+[resource catalogue and complete CPU/GPU validation](../../experiments/streaming-memory-client/report.md).
+The initial spectrum keeps the same file executor; convergence with the resident
+path and RAM-backed full intermediates remain later work.
