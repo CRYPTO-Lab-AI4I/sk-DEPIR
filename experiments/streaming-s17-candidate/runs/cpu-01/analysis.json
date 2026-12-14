@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "job_id": "94945",
+  "revision": "589bfa195d82112011516f118911dc530ff3fd23",
+  "source_files_verified": 1299,
+  "retained_payload_bytes": 81252152810,
+  "controller_seconds": 75657.47188198497,
+  "cases": [
+    {
+      "backend": "cpu",
+      "label": "candidate-cpu",
+      "CLI_seconds": 74505.791532397,
+      "API_seconds": 74505.752673517,
+      "encoding_seconds": 74281.285195673,
+      "setup_seconds": 0.010952122,
+      "recovery_CLI_seconds": 360.657483522,
+      "owned_host_bytes": 1159280,
+      "owned_device_bytes": 0,
+      "peak_RSS_bytes": 2367111168
+    }
+  ],
+  "evidence_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-cpu-dry.json": "902d23740ef484a23684980ef0befd7a6a73f9f5e9e4133cc07e93b887e955b2",
+    "candidate-cpu-dry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-cpu-fresh.json": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536",
+    "candidate-cpu-fresh.log": "9b3adade0a88608cdda0b1d5eea8b9757f01ea62f7870028ccc4d19c6c1cc54d",
+    "candidate-cpu-fresh.pprof": "e60157fc698519184a4fb37d272b42447710e14bb626d5124196fa597c787185",
+    "candidate-cpu-recipe.json": "bb54c2aad50e1b7c988bfd636872e12612b7cb1e0171aa8d874a43eda455386d",
+    "candidate-cpu-reuse.json": "0151593239e76343f65efad790b4ed58bd111f2135870ddf99a74b730af2ad85",
+    "candidate-cpu-reuse.log": "c3c97f86a20151ba98ffa5d4444c05d7b296540293bfb1d419901dbbb235c6b6",
+    "candidate-cpu-reuse.pprof": "914fdaadb9445a8a84cdf5c661b9b5f209032e4ef570c040783d2896b35cb0b7",
+    "cases.json": "49f52097e7231f0cb40971461e75553c27d8299d6fb14ae4e99f2880b8bf0ce0",
+    "filesystem.log": "56d2868bfb683b073c4bf5448f3472e1d7972b5a2aa94c2d480fb97a18322144",
+    "fixture-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-checks.log": "117731edc7d348b753d167109106a5ad2412eb281a9ea3885439fd4248ab4f43",
+    "fixture-checks.pprof": "848b37135ae765bc2de006c11f5cd86039fa74a2dffec7c37f0cadb81607bf62",
+    "fixture-spec.json": "bbc3a803b83c934ad275171463812e702ca1f9eea587277d24267c039d186d38",
+    "fixture.json": "ce1fdde26e7a47cf27aeac6e0287074745f9a91003d55cb0c4fe43f4df67b63d",
+    "fixture.log": "36d6f9eaa17d82988ee4561ac509675cc0550e2f04c8b7f26062a10ee5b5b92c",
+    "fixture.pprof": "0b31973615417a28fa87755ca38a1a5d3bd397b240e29f0098ab93274dd94bc3",
+    "ordinary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profile.log": "c42fe0bc5b2ded56e58c9e4810659de3e5671c10c59e6c42b93cd8eb0dcfb480",
+    "progress.jsonl": "940ef784dc48dcebdf399be7e8e23bd13bad3857a977c2ad41edf465d04b52b0",
+    "results.json": "734ad4f3c82c80b7e1ec5e065e43f9121c6ab2aff966b1e39f69da0277427a84"
+  },
+  "scope": "Full s17 candidate: shared compact/reuse/byte-record/coalesced/small-batch schedule, explicit CPU-only or GPU-block CUDA backend. Sealed75832 code/76706 seed71 oracle; no preprocessing or reference encoding. Complete output/commit/ordinary recovery,profiles and guards; warm HPC NFS,not consumer-hardware or full s18 validation.",
+  "reference_source": null,
+  "oracle_source": {
+    "results": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/s17-full-encoding/runs/gpu-retry-02/gpu/results.json",
+    "results_sha256": "aeeebaddcb9b2afed6dc94c49a11c5a32d18954950d59c13cd441552a35948d7",
+    "revision": "ed0c0260c2eeea183658a788561517c96cd4a2de",
+    "job_id": "76706",
+    "files": {
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/s17-full-encoding/gpu-retry-02/gpu/word-packed.bin": {
+        "bytes": 36507222016,
+        "sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      }
+    }
+  }
+}

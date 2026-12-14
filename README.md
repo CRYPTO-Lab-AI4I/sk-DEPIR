@@ -48,8 +48,8 @@ the initial work; Metal is a later backend. [Immediate implementation tasks](doc
 start with a bottleneck/pass-cost audit, then resource planning and measured
 bounded CPU/CUDA operations. Larger runs require a credible complete-runtime
 projection and an acceptable-latency decision; fitting in RAM alone is insufficient.
-Complete-client streaming CPU/GPU results are available through s15; GPU streaming
-is independently verified through s17 (94900/audit94938). Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
+Complete-client streaming CPU and GPU results are independently verified through
+s17 (CPU94945/audit95009, GPU94946/audit94972; native GPU94900/audit94938). Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
@@ -183,8 +183,7 @@ encoding6 h3 min35 s, CLI6 h7 min18 s, sampled process RSS1.352 GiB,
 owned GPU259.138 MiB,128 GiB peak work including growing output,34 GiB tight output.
 Reference checksum,ordinary recovery and independent252.113-GiB readback passed.
 HPC one H200/four CPU cores/16 GiB requested RAM. Full CPU-only s17 candidate94945
-worker checks passed (20 h38 min1 s,2.205 GiB sampled RSS,80 GiB work); independent
-readback is pending. Full s18 streaming and consumer-GPU performance remain unmeasured.
+passed independent audit95009 (20 h38 min1 s,2.205 GiB sampled RSS,80 GiB work). Full s18 streaming and consumer-GPU performance remain unmeasured.
 Combined byte layouts measured80 GiB work at s17 and project384 GiB at s18. Dense18/78/336 GiB remains a design.
 The older standard-layout s14 resource request remains deferred.
 The [optimization plan and first native I/O candidate](docs/streaming-optimization.md)
@@ -218,19 +217,18 @@ The [four-way compact-field/read comparison](experiments/streaming-compact-reads
 passed94940: native coalesced reads lowered complete hybrid transform time14.7%;
 compact+coalesced was4.1% slower than native+coalesced while reducing private field
 bytes37.5%. These are bounded profiled means,not a full-size speedup;the two choices
-add8/16 MiB principal host buffers over native/packed. Full compact/coalesced GPU validation94946 passed independent audit94972; CPU94945 worker checks passed,with independent readback pending.
+add8/16 MiB principal host buffers over native/packed. Full compact/coalesced GPU validation94946 passed independent audit94972; CPU94945 passed independent audit95009.
 [Full GPU compact/coalesced94946 passed independent audit94972](experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972):
 encoding7 h0 min7 s,80 GiB peak work,2.320 GiB sampled RSS,259.138 MiB owned GPU.
 Versus native/packed baseline:37.5% less working disk,15.55% longer observed encoding;
 independent252.113-GiB readback passed. CPU94945 worker output/recovery also passed:
-20 h38 min1 s encoding,2.205 GiB sampled RSS,zero GPUs,80 GiB work;independent audit pending.
-[CPU evidence and profile](experiments/streaming-s17-candidate/report.md#cpu-worker-result94945-and-independent-audit-plan). Both configurations remain explicit.
+20 h38 min1 s encoding,2.205 GiB sampled RSS,zero GPUs,80 GiB work;independent audit95009 passed.
+[Verified CPU evidence](experiments/streaming-s17-candidate/report.md#independently-verified-cpu94945-after-audit95009). Both configurations remain explicit.
 
 **Current low-memory candidate default:** compact temporary fields/records,
 disk reuse,coalesced reads and small Taylor batches,with GPU blocks when using
 CUDA. [Paired full CPU-only/GPU-assisted s17 validation](experiments/streaming-s17-candidate/report.md)
-has passed worker checks on both backends; CPU94945 independent readback is pending,
-while GPU94946 passed audit94972. Existing API defaults are unchanged. [CLI overrides and paired-validation rule](docs/streaming-client.md#current-candidate-default-and-alternatives).
+is independently verified on both backends: CPU94945/audit95009 and GPU94946/audit94972. Existing API defaults are unchanged. [CLI overrides and paired-validation rule](docs/streaming-client.md#current-candidate-default-and-alternatives).
 The [optional-mode index](docs/streaming-client.md#optional-modes-and-experiment-selection)
 shows exact invocation,which experiments exercised each setting,measured/unknown
 RAM/VRAM/disk/time costs,and whether94900 enables it. Optional settings are not
@@ -254,7 +252,7 @@ is available with `-vector-layout native` on either backend;scalar stays default
 [Complete paired CPU/GPU client validation94954 passed](experiments/streaming-client-layout/report.md#verified-result94954),
 including independent output and ordinary recovery. Small encoding times were
 CPU9.343→10.239 seconds/GPU8.067→8.088 seconds;no end-to-end speedup or default
-promotion. CPU94945 worker/profile is now available; independent readback is pending.
+promotion. CPU94945 is now independently verified by audit95009.
 
 [Native five-byte codec prototype](experiments/streaming-native-field-codec/report.md)
 passed94975:bounded complete s17/s18-width GPU transforms9.6–10% faster,CPU1.5–3.3%
@@ -266,6 +264,11 @@ passed94979: native both directions reduced bounded complete CPU time1.5–2.2%
 and GPU time3.2–6.1%;mixed conversion was not a consistent GPU winner.
 [Exact matrix and decision](experiments/streaming-field-codec-choice/report.md#verified-result94979).
 Private choices remain experimental;no public codec flag or full-size/default promotion.
+
+[Offline native CPU profile analysis](experiments/streaming-native-profile/report.md)
+identifies general/fixed-coefficient multiplication as28.9%/19.7% of aggregate
+CPU samples in94945. Next target is native arithmetic, with explicit buffer/fusion
+tuning considered separately. No new profiling run or predicted speedup is implied.
 
 ## Implementation and validation history
 

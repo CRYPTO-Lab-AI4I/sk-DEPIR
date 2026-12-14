@@ -1,8 +1,8 @@
 # Full s17 candidate validation on CPU and GPU
 
-STREAM-067/073/077, updated December 14, 2026. **GPU94946 independently verified by audit94972. CPU94945 worker checks passed; independent CPU readback is the next gate.**
+STREAM-067/073/077, updated December 14, 2026. **GPU94946 independently verified by audit94972. CPU94945 independently verified by audit95009.**
 
-[Current CPU result and audit status](#cpu-worker-result94945-and-independent-audit-plan).
+[Current verified CPU status](#independently-verified-cpu94945-after-audit95009).
 
 **Current candidate default:** disk reuse,byte temporary
 fields and output records,coalesced Taylor reads,small default Taylor batches.
@@ -340,3 +340,39 @@ Independent CPU readback **95009 submitted**, [audit receipt](verification-submi
 results `verification-cpu/results.json`, sealed analysis `runs/cpu-01/analysis.json`,
 log `slurm-audit-cpu-95009.log`. Literal audit source revision and seven source seals
 are recorded in the receipt. Completion notifier registered outside Git; no monitoring.
+
+
+## Independently verified CPU94945 after audit95009
+
+STREAM-078, December 14, 2026. [Audit receipt](verification-submission-cpu.json),
+[audit result](verification-cpu/results.json), [sealed analysis](runs/cpu-01/analysis.json),
+[audit log](slurm-audit-cpu-95009.log), [adapter](verify.py),
+[shared verifier](../streaming-s16-gpu/verify.py). Earlier pending statements above
+are historical; this is the current verified CPU status.
+
+Audit passed in **232.305 seconds (3 min 52 s)**, peak Python RSS **42.816 MiB**,
+zero GPUs. It reread **270704593167 bytes (252.113 GiB)** including public code,
+original/copied oracle, input, output and metadata. All1299 producing source hashes,
+full output/reference SHA, source/options/commit binding, profiles, ordinary recovery
+and guard evidence passed. Handler independently checked all seven audit-source
+seals against literal immutable `a51c17a91e7f66d57610c62632617c05367674bf`, the sealed
+analysis hash and all24 small evidence hashes. No second large reread. Analysis SHA:
+`7f72faf74b8260fa5703a62d2a9b1c51bc119ce543ee3f9e690a9c129f4ad5ee`.
+
+Both compact/coalesced backends are now independently verified at s17: CPU encoding
+20 h38 min1 s,2.205 GiB sampled RSS,zero GPU; GPU encoding7 h0 min7 s,2.320 GiB
+sampled RSS,259.138 MiB owned GPU. Both used80 GiB work including34 GiB final output.
+This verifies correctness, not a universal faster default or the unmeasured CPU
+native-field trade-off. Full s18 remains unrun;~3.6-day compact CPU/~30h compact GPU
+projections unchanged by audit.
+
+The [offline native-profile analysis](../streaming-native-profile/report.md) resolves
+28.893% of aggregate CPU samples to general multiplication and19.710% to fixed-
+coefficient multiplication. Native metadata/symbols are sufficient: no additional
+profiling job is needed to identify these targets. Same analysis was checked on
+GPU94946's retained profile, whose recovered executable samples are mostly tagging;
+do not infer the CPU arithmetic benefit on GPU. Next compare algebraically identical
+arithmetic shortcuts and fixed-product lookup choices before a new full encoding.
+Additional RAM/tile/fusion remains independently configurable, with no automatic
+budget increase or guaranteed speedup. See that report for the exact table-byte
+trade-off and test/resource gates. No new numerical job has been submitted.

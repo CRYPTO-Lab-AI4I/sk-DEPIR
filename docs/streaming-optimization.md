@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-077, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-078, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -39,7 +39,7 @@ bounds or larger-run authorization**. The updated s18 GPU reference is **~26 hou
 wide-field s17 job94900: `21814.999 * 4 * (18/17) / 3600 = 25.665 hours`.
 No second wide-slot factor is applied. CPU worker94945 now projects ~87.4 hours
 (3.6 days), replacing the earlier4–12-day s15-based forecast; independent CPU
-readback is pending. These are
+readback95009 passed. These are
 profiled warm HPC-storage projections, not consumer-GPU/SSD/network forecasts.
 [Worker evidence and independent audit status](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit).
 
@@ -64,7 +64,7 @@ and full s18 budgets require separate admission.
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
 | 1 — bounded pass94775; integrated in verified94839 | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
-| 2 —bounded94940 verified;full GPU94946 audited;CPU94945 worker passed,audit pending | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
+| 2 —bounded94940 verified;full GPU94946/audit94972 and CPU94945/audit95009 verified | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 —read-ahead94952 verified,no wide complete benefit | One-future-batch vector read-ahead passed race/error/correctness checks but wide CPU was flat/GPU4.83% slower with16 MiB extra principal buffers. Preserve synchronous default;revisit only if full-size profiles justify more work. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
@@ -554,3 +554,34 @@ existing full CPU resources. Older pending-job statements above are historical.
 Independent CPU readback **95009 submitted** under the existing audit limits;
 [receipt and results location](../experiments/streaming-s17-candidate/verification-submission-cpu.json).
 No agent monitoring or further numerical job submitted.
+
+
+## CPU audit passed; arithmetic target identified (STREAM-078)
+
+[95009 verified CPU status](../experiments/streaming-s17-candidate/report.md#independently-verified-cpu94945-after-audit95009):
+252.113 GiB independently reread in232.305 seconds,42.816 MiB Python RSS,zero GPUs.
+No numerical rerun. Both candidate backends now have independent full s17 readback;
+existing defaults, compact-versus-native GPU trade-off and s18 estimates unchanged.
+
+[Reproducible offline native-symbol analysis](../experiments/streaming-native-profile/report.md)
+resolved67.232% of aggregate CPU samples from the original profile/binary, leaving
+0.158% in symbol gaps unassigned. General multiplication28.893%, fixed-product
+multiplication19.710%; these are flat CPU samples, not wall-time shares. Same
+method on the GPU profile mostly resolves output tagging, not these CPU arithmetic
+kernels. No new native profiling job is needed to choose the next target.
+
+Next bounded work: compare algebraically identical zero/one/extension-constant
+shortcuts and alternative base multiplication/fixed-product tables with independent
+references, before selecting arithmetic changes. An eight-bit fixed table would
+increase per-coefficient storage1152→10240 bytes for s17/s18, reducing lookups9→5;
+setup/cache/aggregate metadata/runtime remain unmeasured, so no option is adopted.
+Retain portable CPU arithmetic, explicit acceleration selection and GPU behavior
+checks with complete transforms on both backends. Do not equate thread-wrapper
+samples with scheduling overhead or assume faster kernels produce that same full
+encoding gain. This is the next concrete arithmetic experiment, not a submitted job.
+
+Keep the potential 4–8 GiB-buffer tile/fusion comparison separate from arithmetic
+and worker count. Raising HostBufferLimit alone does not resize tiles; resource
+plans and complete cost measurements must precede larger allocations. The user's
+memory question was not resource admission. No new allocation, public codec mode,
+full s18 run or speedup estimate is introduced in this step.

@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "analysis_source_sha256": {
+    "run.py": "a04762af906719edfd33f721ee8ccd578aaf411fd9bc5ada9d168dfe1f9f59d7",
+    "test_profile.py": "3551698191a7833a71b23dff776d7dfad71fd83c1319e0644e3ab416aed24bf1"
+  },
+  "method": "Flat unnamed leaf PCs in matching non-PIE executable only; sized nm symbols, no caller unwinding or attribution to wall phases.",
+  "commands": [
+    "go tool pprof -symbolize=none -raw PROFILE",
+    "readelf -h/-n BINARY",
+    "nm -S -n -C --defined-only BINARY"
+  ],
+  "cases": [
+    {
+      "backend": "cpu",
+      "job_id": "94945",
+      "revision": "589bfa195d82112011516f118911dc530ff3fd23",
+      "binary": ".cache/liftrs/streaming-s17-candidate/cpu-01/pir-encode",
+      "binary_sha256": "14c63f4ac4db188dd30953b9ef2fa64888021e78a26dec035a21957b508c6cde",
+      "build_id": "0df63bdc32a5660386e0a1818d7aa4644f04b8e3",
+      "profile": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.pprof",
+      "profile_sha256": "e60157fc698519184a4fb37d272b42447710e14bb626d5124196fa597c787185",
+      "audit": "experiments/streaming-s17-candidate/verification-cpu/results.json",
+      "audit_sha256": "8d177f9c43097a5dcf6b3a80fa9f6ef46baf0dbf29c991e8db118a017706682e",
+      "total_CPU_seconds": 212577.38,
+      "resolved_native_leaf_CPU_seconds": 142920.81,
+      "unassigned_gap_CPU_seconds": 335.86,
+      "unmapped_leaf_CPU_seconds": 0.0,
+      "functions": [
+        {
+          "name": "liftrs::FieldT<unsigned long>::mul(unsigned long, unsigned long) const",
+          "CPU_seconds": 61419.95,
+          "percent_all_samples": 28.89298475689182
+        },
+        {
+          "name": "liftrs::ProductT<unsigned long>::mul(liftrs::FieldT<unsigned long> const&, unsigned long) const",
+          "CPU_seconds": 41898.36,
+          "percent_all_samples": 19.70969818143398
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<(anonymous namespace)::matrix_taylor_window<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned int, unsigned int, bool, unsigned long, unsigned long, unsigned long)::{lambda(unsigned long)#1}>(unsigned long, unsigned int, (anonymous namespace)::matrix_taylor_window<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned int, unsigned int, bool, unsigned long, unsigned long, unsigned long)::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 15230.4,
+          "percent_all_samples": 7.164638119069865
+        },
+        {
+          "name": "liftrs::TransformT<unsigned long>::recurse(unsigned long*, unsigned long, unsigned int, unsigned long, bool) const",
+          "CPU_seconds": 13338.8,
+          "percent_all_samples": 6.274797440818962
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<liftrs::execution::taylor<unsigned long, liftrs_wide_plan>(unsigned long*, unsigned long, liftrs_wide_plan const&, unsigned int, unsigned int, unsigned int, bool, unsigned int)::{lambda(unsigned long)#2}>(unsigned long, unsigned int, liftrs::execution::taylor<unsigned long, liftrs_wide_plan>(unsigned long*, unsigned long, liftrs_wide_plan const&, unsigned int, unsigned int, unsigned int, bool, unsigned int)::{lambda(unsigned long)#2})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 6017.01,
+          "percent_all_samples": 2.830503414803588
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<liftrs::execution::taylor<unsigned long, liftrs_wide_plan>(unsigned long*, unsigned long, liftrs_wide_plan const&, unsigned int, unsigned int, unsigned int, bool, unsigned int)::{lambda(bool)#1}::operator()(bool) const::{lambda(unsigned long)#1}>(unsigned long, unsigned int, liftrs::execution::taylor<unsigned long, liftrs_wide_plan>(unsigned long*, unsigned long, liftrs_wide_plan const&, unsigned int, unsigned int, unsigned int, bool, unsigned int)::{lambda(bool)#1}::operator()(bool) const::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 2873.03,
+          "percent_all_samples": 1.351521972845841
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<(anonymous namespace)::matrix_vectors<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned long*, unsigned long, unsigned int, bool, bool, unsigned long, unsigned long)::{lambda(unsigned long)#1}>(unsigned long, unsigned int, (anonymous namespace)::matrix_vectors<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned long*, unsigned long, unsigned int, bool, bool, unsigned long, unsigned long)::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 1923.98,
+          "percent_all_samples": 0.9050727786747583
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<liftrs::execution::scatter_coordinates<unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}>(liftrs::FieldT<unsigned long> const&, unsigned long, liftrs::ProductT<unsigned long> const&, unsigned long, unsigned long, unsigned int, unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}, std::atomic<bool>&)::{lambda(unsigned long)#1}>(unsigned long, unsigned int, liftrs::execution::scatter_coordinates<unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}>(liftrs::FieldT<unsigned long> const&, unsigned long, liftrs::ProductT<unsigned long> const&, unsigned long, unsigned long, unsigned int, unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}, std::atomic<bool>&)::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 112.03,
+          "percent_all_samples": 0.052700809465240375
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<liftrs::execution::pointwise<unsigned long, (anonymous namespace)::matrix_pointwise<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long const*, unsigned long, unsigned int)::{lambda(unsigned long)#1}, liftrs::FieldT<unsigned long> >(liftrs::FieldT<unsigned long> const&, unsigned long*, unsigned long, unsigned int, unsigned long, (anonymous namespace)::matrix_pointwise<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long const*, unsigned long, unsigned int)::{lambda(unsigned long)#1})::{lambda(unsigned long)#1}>(unsigned long, unsigned int, liftrs::execution::pointwise<unsigned long, (anonymous namespace)::matrix_pointwise<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long const*, unsigned long, unsigned int)::{lambda(unsigned long)#1}, liftrs::FieldT<unsigned long> >(liftrs::FieldT<unsigned long> const&, unsigned long*, unsigned long, unsigned int, unsigned long, (anonymous namespace)::matrix_pointwise<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long const*, unsigned long, unsigned int)::{lambda(unsigned long)#1})::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 104.86,
+          "percent_all_samples": 0.04932792002611002
+        },
+        {
+          "name": "liftrs::execution::WorkProgress::advance(unsigned long) [clone .part.0] [clone .constprop.0]",
+          "CPU_seconds": 2.34,
+          "percent_all_samples": 0.0011007756328542575
+        },
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<(anonymous namespace)::matrix_taylor_window<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned int, unsigned int, bool, unsigned long, unsigned long, unsigned long)::{lambda(unsigned long)#1}>(unsigned long, unsigned int, (anonymous namespace)::matrix_taylor_window<unsigned long>(liftrs_wide_matrix const*, unsigned long*, unsigned long, unsigned int, unsigned int, bool, unsigned long, unsigned long, unsigned long)::{lambda(unsigned long)#1})::{lambda()#1}> > >::~_State_impl()",
+          "CPU_seconds": 0.05,
+          "percent_all_samples": 2.3520846855860206e-05
+        }
+      ]
+    },
+    {
+      "backend": "cuda",
+      "job_id": "94946",
+      "revision": "589bfa195d82112011516f118911dc530ff3fd23",
+      "binary": ".cache/liftrs/streaming-s17-candidate/cuda-01/pir-encode",
+      "binary_sha256": "9b2acf6eb98fa48ce58f5b5ecc5d70f2170d50ffe53f005823bf6307bb781361",
+      "build_id": "7336805e27c950e9d4cd5ad5bd3542e331fe3619",
+      "profile": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.pprof",
+      "profile_sha256": "32195c70a1f8c9238bf106105be47e43b336eafc0802802d9ae56942847bfbee",
+      "audit": "experiments/streaming-s17-candidate/verification-cuda/results.json",
+      "audit_sha256": "01eb482c57a87f96dd1d4061396bec9498c5973cf5f69cfc505143e928cd33dc",
+      "total_CPU_seconds": 23391.24,
+      "resolved_native_leaf_CPU_seconds": 75.44,
+      "unassigned_gap_CPU_seconds": 0.01,
+      "unmapped_leaf_CPU_seconds": 1.2,
+      "functions": [
+        {
+          "name": "std::thread::_State_impl<std::thread::_Invoker<std::tuple<liftrs::execution::parallel_jobs<liftrs::execution::scatter_coordinates<unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}>(liftrs::FieldT<unsigned long> const&, unsigned long, liftrs::ProductT<unsigned long> const&, unsigned long, unsigned long, unsigned int, unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}, std::atomic<bool>&)::{lambda(unsigned long)#1}>(unsigned long, unsigned int, liftrs::execution::scatter_coordinates<unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}>(liftrs::FieldT<unsigned long> const&, unsigned long, liftrs::ProductT<unsigned long> const&, unsigned long, unsigned long, unsigned int, unsigned long, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned long, unsigned int)#1}, (anonymous namespace)::tags<unsigned long>(liftrs_canonical const*, unsigned long const*, unsigned long, unsigned long*, unsigned long, unsigned long, unsigned int, unsigned int*)::{lambda(unsigned long, unsigned int)#1}, std::atomic<bool>&)::{lambda(unsigned long)#1})::{lambda()#1}> > >::_M_run()",
+          "CPU_seconds": 75.44,
+          "percent_all_samples": 0.322513898365371
+        }
+      ]
+    }
+  ]
+}
