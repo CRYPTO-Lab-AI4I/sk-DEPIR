@@ -1,0 +1,23 @@
+{
+  "job_id": "95013",
+  "name": "width-01",
+  "recorded_utc": "2026-12-14T10:17:25.417918+00:00",
+  "revision": "d746405339a887d2fe4c68e0761fc102a0e50c20",
+  "source_preflight_inputs": 1348,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-memory-width/slurm-%j.log",
+    "experiments/streaming-memory-width/run.sbatch",
+    "width-01",
+    "--revision",
+    "d746405339a887d2fe4c68e0761fc102a0e50c20"
+  ],
+  "results": "experiments/streaming-memory-width/runs/width-01",
+  "log": "experiments/streaming-memory-width/slurm-95013.log",
+  "cache": ".cache/liftrs/streaming-memory-width/width-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/2 GiB file-buffer limit/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "Continuation of user-authorized shared RAM/runtime spectrum after verified small-client95011;unchanged bounded resource envelope. Identical synthetic cache reuse limits payload to1344 MiB plus256 MiB binary allowance;no larger-RAM/full database job.",
+  "scope": "s18 five-byte dimension25 complete CPU/GPU forward/inverse comparison at64MiB/f5,128MiB/f5,128MiB/f6;four workers,edge2048,coalesced,in-place. Same canonical input/oracle hashes and final synthetic cache reused,independent resident oracle and per-case profiles/checks. Not full encoding/global36/default promotion.",
+  "scheduler_stderr": ""
+}

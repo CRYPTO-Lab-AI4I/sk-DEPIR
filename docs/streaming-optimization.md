@@ -682,3 +682,7 @@ preserved,with explicit odd-domain row flags checked. Do not infer a full large-
 curve or consumer speed from this partial transform. After independent evidence,
 select the next representative/full comparison and seek admission only where
 resource limits actually increase. No new arithmetic changes in this gate.
+
+Wide-field comparison **95013 submitted**;
+[receipt and results location](../experiments/streaming-memory-width/report.md#submitted95013).
+No resource increase,full-database run or agent monitoring.

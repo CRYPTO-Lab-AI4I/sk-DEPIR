@@ -3063,7 +3063,7 @@ encoding9.815/9.273/9.161 seconds,peak RSS36.469/41.832/41.617 MiB;GPU encoding
 work/output3 MiB including tight output1.25 MiB. CPU gain is a small-case signal;
 GPU is near-flat. Larger tiles/fusion remain explicit,no universal default change.
 
-[Next wide-field comparison](../experiments/streaming-memory-width/report.md) keeps
+[Wide-field comparison95013 submitted](../experiments/streaming-memory-width/report.md#submitted95013) keeps
 four workers,64/128-MiB tiles over a256-MiB native subdomain,s18 field arithmetic,
 CPU/GPU complete transforms. Existing bounded resources;one shared synthetic cache
 avoids storage growth. No new full-database result or changed s18 ETA/capacity.

@@ -110,3 +110,14 @@ Expected results `runs/width-01/`;cache `.cache/liftrs/streaming-memory-width/wi
 No monitoring. On completion verify source/plugin/shared-cache/case evidence and
 update the main reference before choosing a larger-RAM point. No new default or
 s18 runtime projection follows from this component screen alone.
+
+
+## Submitted95013
+
+[Receipt](submission.json), literal source
+`d746405339a887d2fe4c68e0761fc102a0e50c20`,1348 immutable build inputs checked.
+Selectors,source/tool/path/fresh namespaces/free space,ordinary unit/verifier tests,
+wrapper syntax and exact scheduler admission passed. Results `runs/width-01/`,
+log `slurm-95013.log`,cache `.cache/liftrs/streaming-memory-width/width-01/`.
+Same resource envelope; no numerical result before completion. Completion notifier
+registered outside Git. No agent monitoring.
