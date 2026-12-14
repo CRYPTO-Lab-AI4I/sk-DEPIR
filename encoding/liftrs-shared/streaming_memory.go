@@ -8,7 +8,7 @@ import "math/bits"
 // by a plan that fuses more local stages into that tile. If joint growth fails,
 // feasible one-phase increases are offered at that boundary. This bounded family
 // is not an exhaustive search over every prefix/full combination. Workers, transpose edges,
-// TaylorWords, output settings, storage representation and backend remain fixed.
+// TaylorWords/VectorWords, output settings, storage representation and backend remain fixed.
 //
 // This is a payload-free resource comparison, not a latency optimizer or a
 // benchmark. It never executes or selects a candidate, enlarges a budget, or

@@ -30,6 +30,7 @@ type fileFFTIntegrationConfig struct {
 	InPlace          bool
 	ReadMode         string
 	TileWords, Edge  uint64
+	VectorWords      uint64
 	Fused            int
 }
 
@@ -49,8 +50,10 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		tileWords, edge, fused = 256, 8, 2
 	}
 	readMode := "packed"
+	vectorWords := uint64(0)
 	if len(tuning) > 0 {
 		readMode = tuning[0].ReadMode
+		vectorWords = tuning[0].VectorWords
 		tileWords, edge, fused = tuning[0].TileWords, tuning[0].Edge, tuning[0].Fused
 	}
 	fieldBits := 0
@@ -61,7 +64,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	if len(tuning) > 0 && tuning[0].HostLimit != 0 {
 		hostLimit = tuning[0].HostLimit
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{VectorReadAhead: len(tuning) > 0 && tuning[0].VectorReadAhead, FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode})
+	p, err := newFileFFTPlan(fileFFTOptions{VectorReadAhead: len(tuning) > 0 && tuning[0].VectorReadAhead, FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode, VectorWords: vectorWords})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -242,7 +245,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"in_place": p.Options.InPlace, "gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"vector_words": p.Options.VectorWords, "in_place": p.Options.InPlace, "gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {

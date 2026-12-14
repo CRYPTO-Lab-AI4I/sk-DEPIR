@@ -881,3 +881,36 @@ on CPU-only and GPU-assisted genuine s10. Larger tiles/fusion lowered CPU encodi
 more owned device memory. This verifies selecting returned plans,output/source
 binding and ordinary recovery,not a full s17/18 speedup or fastest-policy/default.
 The next comparison uses representative wide fields within existing job limits.
+
+## Vector batches independent of storage tiles
+
+`Prefix.VectorWords` and `Full.VectorWords` limit how many native field values are
+packed and sent to a vector callback at once. Zero/omitted keeps the full storage
+tile, preserving previous behavior and recipe identity. A positive limit must fit
+the tile and hold a complete row or column; planning rejects invalid bounds before
+execution. Workers, file I/O batches, fusion, source coordinates and output packing
+are unchanged. Both CPU/GPU executors and the spectrum-product shortcut share it.
+
+For s17/18,8388608 native eight-byte values correspond to64 MiB:
+
+```sh
+pir-encode -config recipe.json -dry-run -vector-words 8388608
+# After reviewing the normal resource plan, use a fresh destination for encoding:
+pir-encode -config recipe.json -vector-words 8388608
+```
+
+The flag overrides both phases;explicit `-vector-words 0` resets a recipe limit.
+The JSON/API fields permit different prefix/full limits. These are native values,
+not five-byte disk slots or bits. The shared memory planner preserves an explicit
+limit while growing storage tiles/fusion,so extra RAM does not have to enlarge the
+vector packing working set. `-memory-plans` can preview the resulting schedules.
+
+[Wide comparison95013](../experiments/streaming-memory-width/report.md#verified-result95013)
+found128-MiB tiles slower despite stable backend callback time;host vector-phase
+work increased. [Prepared bounded CPU/GPU limit comparison](../experiments/streaming-vector-limit/report.md)
+is not yet performance validation. Smaller batches add callback calls and can
+also hurt runtime;default remains zero. Conservative principal/device plans and
+file capacity do not shrink;no extra principal buffer or data pass is added.
+Do not infer RAM savings or a full-encoding speedup before measurement. Ordinary
+planning/recovery remains CUDA independent and includes the nonzero limit in source
+binding;changing it cannot reuse a differently configured completed session.

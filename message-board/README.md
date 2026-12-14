@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-14 10:27 | STREAM-081 | Started | [Assess wide memory95013 and separate vector batches from storage tiles](2026-12-14-1027-codex-stream-081-started.md) |
 | 2026-12-14 10:18 | STREAM-080 | Handoff | [Memory client95011 verified; wide CPU/GPU comparison95013 submitted](2026-12-14-1018-codex-stream-080-handoff.md) |
 | 2026-12-14 10:10 | STREAM-080 | Started | [Verify memory client95011 and prepare wide fixed-core comparison](2026-12-14-1010-codex-stream-080-started.md) |
 | 2026-12-14 10:05 | STREAM-079 | Handoff | [Shared memory-spectrum planner implemented; paired complete validation95011 submitted](2026-12-14-1005-codex-stream-079-handoff.md) |

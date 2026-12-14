@@ -1,6 +1,6 @@
 # Wide-field memory-schedule comparison
 
-STREAM-080, December14,2026. **Prepared; no numerical result yet.**
+STREAM-080, December14,2026. **95013 passed and independently verified;larger tiles did not improve runtime.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [regressions](test_controller.py),
 [analyzer](analyze.py), [shared transform fixture](../../encoding/liftrs-shared/streaming_fft_cuda_test.go),
 [case selection](../../encoding/liftrs-shared/streaming_memory_width_profile_test.go),
@@ -121,3 +121,59 @@ wrapper syntax and exact scheduler admission passed. Results `runs/width-01/`,
 log `slurm-95013.log`,cache `.cache/liftrs/streaming-memory-width/width-01/`.
 Same resource envelope; no numerical result before completion. Completion notifier
 registered outside Git. No agent monitoring.
+
+
+## Verified result95013
+
+[Raw results](runs/width-01/results.json), [independent analysis](runs/width-01/analysis.json),
+[cases](runs/width-01/cases.json), [profile](runs/width-01/profile.log),
+[scheduler log](slurm-95013.log). Analyzer verified1348 immutable source hashes,
+plugin checksum,all8 final shared-cache payload hashes totaling1344 MiB,and all12
+CPU/GPU forward/inverse oracle/counter/odd-domain flag checks. Seven commands
+exited zero,no guards. Controller465.505 seconds;sampled numerical process-group
+RSS2613.297 MiB (2.552 GiB),including resident reference/verification arrays,not a
+per-case client minimum. Shared-cache reuse succeeded;all per-case decoded hashes
+agree with the original input/oracle. Profiles/data retained;no duplicate readback.
+
+Complete means below average one forward and one inverse transform,including
+file I/O,conversion/layout,native arithmetic or GPU transfers and writeback/fsync.
+Oracle construction and decoded-output verification are outside those phase clocks.
+
+| Setting | CPU mean | GPU-assisted mean | Principal file buffers | Owned GPU |
+|---|---:|---:|---:|---:|
+|64 MiB/f5|35.844050 s|12.578601 s|328.008 MiB|131.069 MiB|
+|128 MiB/f5|37.408298 s (**4.36% longer**)|14.126559 s (**12.31% longer**)|648.008 MiB|259.069 MiB|
+|128 MiB/f6|36.349269 s (**1.41% longer**)|13.427936 s (**6.75% longer**)|648.008 MiB|259.069 MiB|
+
+CPU owns zero GPU memory;driver/context excluded. Larger tiles add320 MiB principal
+host buffers and128 MiB owned GPU,with unchanged retained file capacity. No
+per-case process RSS is available;the suite peak must not be assigned to each mode.
+Fixed-order profiled warm HPC NFS single forward/inverse means,not significance
+or full-database/laptop/SSD/consumer-GPU timings. Do not extrapolate the earlier
+small s10 gain:larger tiles are not a validated faster default on wide data.
+
+64→128-MiB tile-only preserves reads5662583360 bytes/writes2180874240 bytes and
+numerical work;vector callbacks halve8→4 per transform but total vector words
+stay67108864. Fusion6 lowers reads5369043520/writes2055065600 bytes and Taylor
+windows2703→2319. Extra fusion helps that phase but does not offset all vector
+phase overhead in this comparison. Transpose edges stay fixed;larger tiles did
+not automatically enlarge transpose blocks.
+
+| Vector row+column mean | CPU64 MiB | CPU128 MiB | GPU64 MiB | GPU128 MiB |
+|---|---:|---:|---:|---:|
+|Complete vector phases|19.925958 s|21.421678 s|1.960428 s|3.486153 s|
+|Backend callbacks within those phases|17.955969 s|18.085596 s|0.262619 s|0.260678 s|
+
+Callback times are nested,not extra wall time. Similar reference/transpose timings
+and callback arithmetic volume suggest the increase is host work outside vector
+callbacks (packing,I/O/conversion/allocation),not extra numerical operations. This
+does not isolate a specific cache mechanism. Keep64-MiB defaults;the evidence does
+not imply that all higher-RAM architectures are slower or that the resident path
+cannot benefit from memory.
+
+Next [independent vector-batch limit](../streaming-vector-limit/report.md):keep
+128-MiB storage/fusion tile but bound vector packing/kernel batches to64 MiB.
+One shared parameter/executor,not another encoder. Compare final-pair identical
+file I/O,arithmetic words/transfers/owned device with different vector call/packing
+granularity,CPU and GPU. Same bounded resources;no unadmitted4–16-GiB/full database
+run,automatic default or revised s18 projection.

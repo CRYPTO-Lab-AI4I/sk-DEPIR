@@ -144,6 +144,16 @@ passed95011 within existing resources:CPU small complete encoding5.52–6.67% lo
 GPU near-flat,extra6 MiB principal/managed host and4 MiB GPU;no full s17/18
 larger-memory validation. [Exact measured matrix](../experiments/streaming-memory-client/report.md#verified-result95011).
 
+**Wide spectrum result95013:** [verified source/cache/oracles and matrix](../experiments/streaming-memory-width/report.md#verified-result95013).
+At s18 width/dimension25,complete means CPU35.844→37.408/36.349 seconds and
+GPU12.579→14.127/13.428 seconds for64-MiB/f5→128-MiB/f5→128-MiB/f6. Principal
+file buffers328.008→648.008 MiB,owned GPU131.069→259.069 MiB. Larger tiles were
+slower;no higher-RAM default selected. Suite RSS2.552 GiB includes benchmark oracle
+and is not per-case client RAM. Keep the positive small95011 result separate.
+Next: [explicit vector batching](../experiments/streaming-vector-limit/report.md)
+with identical large storage/fusion and I/O;performance pending. Full measured
+rows and s18 estimates stay unchanged.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
@@ -3063,7 +3073,7 @@ encoding9.815/9.273/9.161 seconds,peak RSS36.469/41.832/41.617 MiB;GPU encoding
 work/output3 MiB including tight output1.25 MiB. CPU gain is a small-case signal;
 GPU is near-flat. Larger tiles/fusion remain explicit,no universal default change.
 
-[Wide-field comparison95013 submitted](../experiments/streaming-memory-width/report.md#submitted95013) keeps
+[Wide-field comparison95013 verified](../experiments/streaming-memory-width/report.md#verified-result95013) used
 four workers,64/128-MiB tiles over a256-MiB native subdomain,s18 field arithmetic,
 CPU/GPU complete transforms. Existing bounded resources;one shared synthetic cache
 avoids storage growth. No new full-database result or changed s18 ETA/capacity.

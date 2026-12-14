@@ -1153,3 +1153,13 @@ ordinary Go builds can inspect plans without C++/CUDA dependencies.
 [resource catalogue and complete CPU/GPU validation](../../experiments/streaming-memory-client/report.md).
 The initial spectrum keeps the same file executor; convergence with the resident
 path and RAM-backed full intermediates remain later work.
+
+`StreamingTileOptions.VectorWords` independently bounds vector packing/backend
+batches within each storage tile;zero keeps full-tile behavior. The same executor,
+file I/O,read-ahead lifetimes and spectrum-product shortcut use the explicit limit.
+It is preserved by `PlanStreamingClientMemory`;default JSON/source identity stays
+unchanged when omitted. [Units,CLI override and limits](../../docs/streaming-client.md#vector-batches-independent-of-storage-tiles),
+[ordinary correctness tests](streaming_vector_reads_test.go),
+[paired complete-transform validation](../../experiments/streaming-vector-limit/report.md).
+Performance is pending;smaller batches mean more calls,no automatic policy or
+reduced principal/device admission.

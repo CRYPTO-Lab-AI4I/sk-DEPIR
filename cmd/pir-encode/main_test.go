@@ -240,3 +240,32 @@ func TestMemoryPlansNoBackendOrWrites(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandVectorWordsOverride(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.Prefix.VectorWords, r.Options.Full.VectorWords = 32, 32
+	writeRecipe(t, path, r)
+	for _, text := range []string{"16", "0"} {
+		var out, logs bytes.Buffer
+		if err := run([]string{"-config", path, "-dry-run", "-vector-words", text}, &out, &logs); err != nil {
+			t.Fatal(err)
+		}
+		var got report
+		if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+			t.Fatal(err)
+		}
+		want := uint64(16)
+		if text == "0" {
+			want = 0
+		}
+		if got.Plan.Options.Prefix.VectorWords != want || got.Plan.Options.Full.VectorWords != want {
+			t.Fatal("vector override lost")
+		}
+	}
+	for _, bad := range []string{"1", "257"} {
+		var out, logs bytes.Buffer
+		if err := run([]string{"-config", path, "-dry-run", "-vector-words", bad}, &out, &logs); err == nil {
+			t.Fatal("invalid override")
+		}
+	}
+}

@@ -21,9 +21,9 @@ func spectrumRowsBytes[Word transposeWord](t *testing.T, values []Word) []byte {
 
 // A nontrivial row operator and an independent expected value expose row-origin,
 // ordering and stored-I/O errors without requiring CUDA or native arithmetic.
-func checkSpectrumRowsFusion[Word transposeWord](t *testing.T, width uint64, fieldBits int, inPlace bool, n uint64) {
+func checkSpectrumRowsFusion[Word transposeWord](t *testing.T, width uint64, fieldBits int, inPlace bool, n, vectorWords uint64) {
 	t.Helper()
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, FieldBits: fieldBits, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 8192, InPlace: inPlace})
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, FieldBits: fieldBits, TileBytes: 64 * width, TransposeEdge: 4, HostLimit: 8192, InPlace: inPlace, VectorWords: vectorWords})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,9 +108,11 @@ func checkSpectrumRowsFusion[Word transposeWord](t *testing.T, width uint64, fie
 func TestStreamingSpectrumRowsFusion(t *testing.T) {
 	for _, n := range []uint64{128, 256} {
 		for _, inPlace := range []bool{false, true} {
-			checkSpectrumRowsFusion[uint32](t, 4, 0, inPlace, n)
-			checkSpectrumRowsFusion[uint64](t, 8, 0, inPlace, n)
-			checkSpectrumRowsFusion[uint64](t, 8, 36, inPlace, n)
+			for _, limit := range []uint64{0, 16} {
+				checkSpectrumRowsFusion[uint32](t, 4, 0, inPlace, n, limit)
+				checkSpectrumRowsFusion[uint64](t, 8, 0, inPlace, n, limit)
+				checkSpectrumRowsFusion[uint64](t, 8, 36, inPlace, n, limit)
+			}
 		}
 	}
 }

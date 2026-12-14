@@ -124,6 +124,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
+	vectorWords := f.Uint64("vector-words", 0, "explicit maximum native values per vector compute batch; zero uses the file tile")
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
 	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
 	taylorReads := f.String("taylor-reads", "", "packed/coalesced reads for both prefix and full transforms")
@@ -159,10 +160,13 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 		r.Options.Prefix.TaylorReads = *taylorReads
 		r.Options.Full.TaylorReads = *taylorReads
 	}
-	// An omitted bool preserves the recipe; explicit false must override true.
+	// Omitted overrides preserve the recipe; explicit false/zero reset it.
 	f.Visit(func(v *flag.Flag) {
 		if v.Name == "gpu-blocks" {
 			r.Options.GPUBlocks = *gpuBlocks
+		}
+		if v.Name == "vector-words" {
+			r.Options.Prefix.VectorWords, r.Options.Full.VectorWords = *vectorWords, *vectorWords
 		}
 	})
 	if *resume {

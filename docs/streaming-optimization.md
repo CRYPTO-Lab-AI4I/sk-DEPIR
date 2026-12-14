@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-080, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-081, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -686,3 +686,34 @@ resource limits actually increase. No new arithmetic changes in this gate.
 Wide-field comparison **95013 submitted**;
 [receipt and results location](../experiments/streaming-memory-width/report.md#submitted95013).
 No resource increase,full-database run or agent monitoring.
+
+
+## Wide RAM point measured;separate batch roles next (STREAM-081)
+
+[95013 verified](../experiments/streaming-memory-width/report.md#verified-result95013):
+1348 source hashes,8 cache hashes1344 MiB,12 complete CPU/GPU transforms passed;
+seven commands zero/no guards. Mean CPU35.844→37.408/36.349 seconds,GPU12.579→
+14.127/13.428 seconds (baseline64-MiB/f5,128-MiB/f5,128-MiB/f6). Extra320 MiB
+principal file buffers and128 MiB owned GPU did not give a complete benefit.
+Do not promote larger tiles or extrapolate the earlier small-client gain.
+
+Vector arithmetic words/transfers and backend callback time stayed nearly fixed;
+host time around callbacks grew. The next modular step in the same spectrum is
+independent `VectorWords` for packing/kernel batches,not another encoder or larger
+RAM request. Keep128-MiB file/fusion tiles but cap vector batches at64 MiB;file
+I/O and phase ordering stay fixed. Public API/CLI/planner propagate it,including
+the spectrum-product shortcut. Zero/default unchanged,nonzero source-bound.
+Ordinary32/64-bit sync/read-ahead/output/I/O/progress/admission/error tests and
+public ordinary recovery/CLI reset tests passed. The conservative resource ledger
+is unchanged;smaller packing can use less scratch but adds calls and has unknown
+complete runtime. No automatic selection or claimed memory saving.
+
+[Concrete paired gate](../experiments/streaming-vector-limit/report.md):same s18
+width/dimension25,four workers,64-MiB/f5 baseline,128-MiB/f6 control,and same large
+setting with64-MiB vector cap. Final pair must have equal file I/O,arithmetic words,
+GPU transfers/owned memory and non-vector work;vector calls double. Same existing
+1H200/16-GiB request/12-GiB RSS/512-MiB owned GPU/2-GiB retained limits and20/30min
+controller/scheduler. Reuse identical synthetic cache;no new preprocessing or full
+database. After independent evidence choose the next representative/full memory
+point;do not keep enlarging every batch together. Native arithmetic remains the
+following independent priority;full s18 and4–16-GiB buffer latencies are unknown.

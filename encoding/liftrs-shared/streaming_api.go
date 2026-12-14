@@ -19,6 +19,7 @@ type StreamingTileOptions struct {
 	FuseLevels               int
 	TaylorReads              string
 	TaylorWords              uint64 `json:",omitempty"`
+	VectorWords              uint64 `json:",omitempty"` // Zero uses the storage tile; explicit smaller batches bound vector packing/kernel calls.
 }
 
 // StreamingOutputOptions explicitly chooses "radix" or "bucket" ordering.
@@ -94,7 +95,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 		fieldBits = 2 * h.Spec.FieldDegree
 	}
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
-		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, HostLimit: o.HostBufferLimit}
+		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, HostLimit: o.HostBufferLimit}
 	}
 	p, err := newFileClientPlan(h, fileClientOptions{VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {

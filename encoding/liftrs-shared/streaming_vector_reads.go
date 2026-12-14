@@ -5,15 +5,23 @@ import "fmt"
 // fileVectorBatches overlaps only disjoint vector rows, never Taylor sources or
 // phase boundaries. One background reader owns private byte staging and the next
 // word tile; the main goroutine alone invokes the backend and writes output.
+// vectorWords limits packing/backend batches within each file tile; reads/writes
+// and pending-buffer ownership keep the original file-tile granularity.
 // A pending ReadAt is joined before return, including errors (no forced I/O cancel).
-func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []Word, length, total uint64, columns, inverse bool, backend fileFFTBackend[Word], ahead bool, notice func(uint64)) error {
+func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []Word, length, total uint64, columns, inverse bool, backend fileFFTBackend[Word], ahead bool, vectorWords uint64, notice func(uint64)) error {
 	if store == nil || store.stats == nil || length == 0 || uint64(len(values)) < length || total > ^uint64(0)/length || backend.Vectors == nil {
 		return fmt.Errorf("file vector batch extent/callback")
 	}
 	capacity := uint64(len(values))
+	if vectorWords == 0 {
+		vectorWords = capacity
+	}
+	if vectorWords < length || vectorWords > capacity {
+		return fmt.Errorf("vector compute batch/tile capacity")
+	}
 	batch := capacity / length
 	apply := func(data []Word, first, count uint64) error {
-		if err := rankVectorRowsLayout(data, first, count, length, capacity, columns, inverse, backend.Vectors, backend.Layout, nil); err != nil {
+		if err := rankVectorRowsLayout(data, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, nil); err != nil {
 			return err
 		}
 		if err := store.Write(first*length, data); err != nil {

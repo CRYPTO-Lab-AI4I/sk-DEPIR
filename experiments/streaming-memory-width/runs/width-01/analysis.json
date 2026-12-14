@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "job_id": "95013",
+  "revision": "d746405339a887d2fe4c68e0761fc102a0e50c20",
+  "source_files": 1348,
+  "payloads": 8,
+  "controller_seconds": 465.5051033239579,
+  "rows": [
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "baseline_seconds": 35.844049607,
+      "tile_seconds": 37.408297756500005,
+      "reduction_percent": -4.3640385688856975,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "tile"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 12.5786009955,
+      "tile_seconds": 14.1265594375,
+      "reduction_percent": -12.306284638122955,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "tile"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "baseline_seconds": 35.844049607,
+      "fused_seconds": 36.349269174,
+      "reduction_percent": -1.4094935492482197,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "fused"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "baseline_seconds": 12.5786009955,
+      "fused_seconds": 13.4279364295,
+      "reduction_percent": -6.752224943806162,
+      "extra_host_staging_MiB": 320.0,
+      "comparison": "fused"
+    }
+  ],
+  "limitations": "Fixed-order64MiB/f5,128MiB/f5,128MiB/f6,one forward/inverse per CPU/GPU case,profiled warm HPC NFS dimension25/s18 fields. Same deterministic final cache reused;all per-case hashes/checks saved. Not full s18/global36/consumer timing or default promotion."
+}

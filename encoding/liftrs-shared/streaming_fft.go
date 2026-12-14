@@ -19,6 +19,7 @@ type fileFFTOptions struct {
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
+	VectorWords                                          uint64 `json:",omitempty"` // Vector compute/packing batch, independent of the file tile; zero uses full tile.
 	TaylorWords                                          uint64 `json:",omitempty"` // Zero preserves the validated one-million-word default.
 	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
 }
@@ -48,6 +49,9 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	levels := dim - dim/2
 	if tile < max(rows, columns) || tile > uint64(^uint(0)>>1)/o.Width || o.FuseLevels < 0 || o.FuseLevels > levels || (o.FuseLevels > 0 && columns<<uint(o.FuseLevels) > tile) {
 		return p, fmt.Errorf("file FFT vector/fused block capacity")
+	}
+	if o.VectorWords != 0 && (o.VectorWords < max(rows, columns) || o.VectorWords > tile) {
+		return p, fmt.Errorf("vector batch exceeds tile or cannot hold a complete vector")
 	}
 	if o.TaylorReads != "" && o.TaylorReads != "packed" && o.TaylorReads != "coalesced" {
 		return p, fmt.Errorf("file FFT Taylor read mode")
@@ -392,7 +396,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 			phase = "file-columns"
 		}
 		notify(phase, 0, total)
-		return fileVectorBatches(&store, values, length, total, columns, inverse, backend, p.Options.VectorReadAhead,
+		return fileVectorBatches(&store, values, length, total, columns, inverse, backend, p.Options.VectorReadAhead, p.vectorCapacity(),
 			func(done uint64) { notify(phase, done, total) })
 	}
 	transpose := func(plan fileTransposePlan, source, destination fileRegion, phase string) error {
@@ -458,4 +462,12 @@ func fileFFTDegrees[Word transposeWord](p fileFFTPlan, backend fileFFTBackend[Wo
 		degrees[level] = append([]uint64(nil), terms...)
 	}
 	return degrees, nil
+}
+
+// Storage/fusion tiles may grow without enlarging the vector packing working set.
+func (p fileFFTPlan) vectorCapacity() uint64 {
+	if p.Options.VectorWords != 0 {
+		return p.Options.VectorWords
+	}
+	return p.TileWords
 }

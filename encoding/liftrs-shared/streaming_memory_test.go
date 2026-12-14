@@ -18,6 +18,7 @@ func TestStreamingMemoryPlans(t *testing.T) {
 			o := smallPublicClientOptions(backend, "/trusted/plugin.so")
 			o.Prefix.TileBytes, o.Full.TileBytes = 64<<20, 64<<20
 			o.Prefix.FuseLevels, o.Full.FuseLevels = 2, 2
+			o.Prefix.VectorWords, o.Full.VectorWords = 1<<20, 1<<20
 			o.Prefix.TaylorReads, o.Full.TaylorReads = "coalesced", "coalesced"
 			o.DiskMode, o.FieldPacking, o.Output.RecordPacking = "reuse", "byte", "byte"
 			o.HostBufferLimit = 4 << 30

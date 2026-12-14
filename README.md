@@ -278,7 +278,12 @@ catalogue and first complete paired validation](experiments/streaming-memory-cli
 passed95011 on both backends:CPU small-case encoding5.5–6.7% lower with6 MiB
 extra planned host memory;GPU timing near-flat. These are integration/screening
 results,not full s17/18 speedups. Header-only s16–18 capacity stays separate.
-Current next step is this RAM/runtime spectrum, then arithmetic optimization.
+Wide-field comparison95013 passed but128-MiB tiles were1.4–4.4% slower on CPU
+and6.8–12.3% slower with GPU assistance;keep64-MiB defaults. [Exact wide matrix](experiments/streaming-memory-width/report.md#verified-result95013).
+Current next step separates vector batches from storage/fusion tiles using explicit
+`VectorWords` / `-vector-words`,then arithmetic optimization. [API/CLI usage and
+pending paired measurement](docs/streaming-client.md#vector-batches-independent-of-storage-tiles).
+No new default or full s18 runtime claim.
 
 ## Implementation and validation history
 

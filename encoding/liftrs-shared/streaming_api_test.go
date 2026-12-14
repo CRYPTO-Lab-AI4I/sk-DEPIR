@@ -53,7 +53,7 @@ func TestStreamingPublicPlan(t *testing.T) {
 
 // A pure-Go oracle creates committed fixture output; public recovery must not
 // need native/CUDA code even in CGO_ENABLED=0 builds. This is not a native timing.
-func TestStreamingPublicRecovery(t *testing.T) {
+func checkStreamingPublicRecovery(t *testing.T, vectorWords uint64) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("managed locking platforms")
 	}
@@ -69,6 +69,7 @@ func TestStreamingPublicRecovery(t *testing.T) {
 		t.Fatal(err)
 	}
 	options := smallPublicClientOptions("cpu", "")
+	options.Prefix.VectorWords, options.Full.VectorWords = vectorWords, vectorWords
 	plan, err := PlanStreamingClient(h, options)
 	if err != nil {
 		t.Fatal(err)
@@ -102,10 +103,23 @@ func TestStreamingPublicRecovery(t *testing.T) {
 	if err != nil || !result.Recovered || result.SHA256 != digest || result.BackendSetupSeconds != 0 || result.BackendOwnedDeviceBytes != 0 {
 		t.Fatal(result, err)
 	}
+	if vectorWords != 0 {
+		changed := options
+		changed.Full.VectorWords = 0
+		if _, err := EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, changed, nil); err == nil {
+			t.Fatal("changed vector option recovered incompatible source")
+		}
+	}
 	for _, path := range result.WorkspacePaths {
 		if _, e := os.Lstat(path); !os.IsNotExist(e) {
 			t.Fatal("recovery created workspace")
 		}
+	}
+}
+
+func TestStreamingPublicRecovery(t *testing.T) {
+	for _, limit := range []uint64{0, 32} {
+		checkStreamingPublicRecovery(t, limit)
 	}
 }
 
@@ -224,6 +238,39 @@ func TestStreamingPublicVectorLayout(t *testing.T) {
 		o.VectorLayout = "invalid"
 		if _, err = PlanStreamingClient(h, o); err == nil {
 			t.Fatal("invalid layout accepted")
+		}
+	}
+}
+
+func TestStreamingPublicVectorWords(t *testing.T) {
+	_, raw, _, _ := coefficientFileFixture(t, 4)
+	h, err := ReadScalingCodeHeader(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+		base, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		encoded, err := json.Marshal(o)
+		if err != nil || bytes.Contains(encoded, []byte("VectorWords")) {
+			t.Fatal("default recipe identity")
+		}
+		o.Prefix.VectorWords, o.Full.VectorWords = 32, 32
+		p, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.internal.Prefix.vectorCapacity() != 32 || p.internal.Full.vectorCapacity() != 32 || p.EncodingHostBytes != base.EncodingHostBytes || p.DeviceBytes != base.DeviceBytes || p.WorkspaceBytes != base.WorkspaceBytes {
+			t.Fatal("vector limit propagation/buffers")
+		}
+		for _, bad := range []uint64{1, 257} {
+			o.Full.VectorWords = bad
+			if _, err := PlanStreamingClient(h, o); err == nil {
+				t.Fatal("invalid vector cap")
+			}
 		}
 	}
 }
