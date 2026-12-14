@@ -89,7 +89,7 @@ defaults. Earlier94776 used CPU blocks;its mixed results retain that provenance.
 Byte-field/record storage,coalesced reads and GPU blocks are independent settings,
 not separate implementations of the mathematical encoder. Tested combinations
 are not proof that every combination is faster or validated at every s. Full
-s17 compact/coalesced GPU94946 passed independent audit94972;CPU94945 awaits its own completion review. Dense bit-packed
+s17 compact/coalesced GPU94946 passed independent audit94972;CPU94945 worker checks passed,with independent readback pending. Dense bit-packed
 workfiles remain a design. Vector read-ahead and padding-only initialization are
 verified private prototypes with mixed/no wide complete benefit;neither is a
 public client switch or enabled by default.
@@ -810,13 +810,16 @@ is not full-size performance support. Scalar is still the default.
 
 [Verified complete layout client94954](../experiments/streaming-client-layout/report.md#verified-result94954)
 is a correctness/integration checkpoint,not wide-size performance support. Keep
-scalar/full clearing/synchronous defaults;next measurements are already submitted
-full compact/coalesced CPU94945 and GPU94946. Do not multiply component gains or
-add another small sweep before using those full profiles.
+scalar/full clearing/synchronous defaults. Full compact/coalesced CPU94945 worker
+checks passed; GPU94946 is independently verified. Use their retained full profiles
+while the independent CPU readback gate is completed;do not multiply component gains
+or add another small sweep.
 
 
 Latest full compact/coalesced GPU result is [independently verified94946/audit94972](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972):
 7 h0 min7 s encoding,80 GiB work,2.320 GiB sampled RSS,259.138 MiB owned GPU,
 34 GiB tight output. Relative native/packed baseline:37.5% less working disk,
-15.55% longer observed encoding. Candidate remains provisional pending CPU evidence
-and a configuration decision;checksum verification is not automatic default promotion.
+15.55% longer observed encoding. [CPU94945 worker result](../experiments/streaming-s17-candidate/report.md#cpu-worker-result94945-and-independent-audit-plan)
+took20 h38 min1 s,2.205 GiB sampled RSS,zero GPUs and80 GiB work;independent CPU
+audit is pending. Candidate remains provisional pending audit/configuration decision;
+checksum verification is not automatic default promotion.

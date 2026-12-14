@@ -1,6 +1,6 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-076, December 13, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-077, December 14, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
@@ -37,7 +37,9 @@ callback/CPU profile times into wall-time shares.
 These are provisional engineering targets,**not achieved full-s18 results,runtime
 bounds or larger-run authorization**. The updated s18 GPU reference is **~26 hours (coarse24–80 hours)** from measured
 wide-field s17 job94900: `21814.999 * 4 * (18/17) / 3600 = 25.665 hours`.
-No second wide-slot factor is applied. CPU estimate remains4–12 days. These are
+No second wide-slot factor is applied. CPU worker94945 now projects ~87.4 hours
+(3.6 days), replacing the earlier4–12-day s15-based forecast; independent CPU
+readback is pending. These are
 profiled warm HPC-storage projections, not consumer-GPU/SSD/network forecasts.
 [Worker evidence and independent audit status](../experiments/streaming-s17-gpu/report.md#worker-result94900-and-independent-audit).
 
@@ -62,7 +64,7 @@ and full s18 budgets require separate admission.
 | Order | Concrete implementation / investigation | Measurable gate and next decision |
 |---|---|---|
 | 1 — bounded pass94775; integrated in verified94839 | Remove per-word native file serialization on little-endian hosts. Reads retain staging and use a bulk copy after success; writes borrow the source bytes synchronously. Keep big-endian scalar conversion and compact-field validation. | Ordinary32/64-bit and short/error-I/O tests; matched full bounded forward/inverse CPU/GPU transforms at s16/s18 widths, including five-byte control. Identical hashes, calls, bytes, transfers and allocations. Measure complete transform and profile changes; claim no speedup until results. |
-| 2 —coalesced candidate94940 verified;full94945/94946 pending | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
+| 2 —bounded94940 verified;full GPU94946 audited;CPU94945 worker passed,audit pending | From the retained profile and exact transform geometry, inventory each Taylor level: target/source words, overlapping reads, file calls/bytes, upload/return payload and CPU-fused/GPU-window time. First assess existing coalesced reads; do not rerun an indiscriminate sweep. Prototype a bounded source-window reuse/union strategy only if redundant traffic remains material. | Preserve quotient/remainder ordering, inactive prefixes/suffixes and all boundary checks. Require independently matching forward/inverse output, exact saved-byte accounting and lower complete time. Reuse the same tile when possible; separately admit additional cache/staging. Reject or keep optional if complete timing is mixed/slower. |
 | 3 —94777 verified,mixed; prototype private | Audit adjacent transform/product passes and file lifetimes. Identify boundaries where a tile can feed the next operation without a write/read pair; assess a public prepared transform of fixed code data only when its client saving exceeds added download/setup/storage. | Write the dependency and byte-saving calculation before changing the schedule. Preserve inverse order, canonical placement, sibling regions, checksums and failure handling. No repeated database computation or hidden cache growth. Validate a composed product, not just isolated kernels. |
 | 4 —94797,94838 and full s16/audit verified | Accelerate remaining CPU work, guided by the new profile: fixed-code Taylor arithmetic, vector layout and canonical output/tag/packing loops. Compare native CPU versus a GPU fused-block path only if that component remains material. | Keep one shared algorithm/representation and explicit backend selection. Include native setup, packing, transfers, output ordering and publication in complete timings. A new GPU kernel needs a bounded independent CPU comparison and focused sanitizer check; unchanged kernels do not need repeated broad sanitizer suites. |
 | 5 —read-ahead94952 verified,no wide complete benefit | One-future-batch vector read-ahead passed race/error/correctness checks but wide CPU was flat/GPU4.83% slower with16 MiB extra principal buffers. Preserve synchronous default;revisit only if full-size profiles justify more work. | Introduce asynchronous buffers only with an explicit RAM/VRAM inventory, measured overlap and safe lifetime/error propagation. No concurrent mutation of Taylor sources or unbounded queues. Require complete-time improvement after synchronization and final flush. |
@@ -513,3 +515,42 @@ Native both remains promising,not a measured full-client improvement;no default,
 full-size capacity or s18 ETA change. ~30h compact GPU and4–12-day CPU models stay
 projections. This closes the immediate three-direction screen without accumulating
 another public tuning option on bounded evidence alone.
+
+
+## Full CPU candidate result and optimization priority (STREAM-077)
+
+[94945 worker evidence, profile and audit plan](../experiments/streaming-s17-candidate/report.md#cpu-worker-result94945-and-independent-audit-plan):
+74281.285 seconds (20 h 38 min 1 s) encoding, 2.205 GiB sampled RSS, zero GPU,
+80 GiB work including 34 GiB output. Full output matches the historical oracle
+and GPU94946; ordinary recovery passed. Ten commands exited zero without guards;
+1299 producing source hashes/configuration/worker metadata checked. Independent
+252.113-GiB checksum audit is the immediate gate, not another numerical run.
+Four HPC CPU workers and 16 GiB requested RAM; physical/page-cache peak unknown.
+
+| Backend, same compact/coalesced source/input | Measured encoding | Next priority from its own profile |
+|---|---|---|
+| CPU-only94945 |20 h 38 min 1 s|Rows32.58% +columns26.01%; resolve native samples before choosing arithmetic/parallelism changes |
+| GPU-assisted94946/audit94972 |7 h 0 min 7 s|Taylor54.9%; preserve the independent bounded codec evidence without assuming full gains |
+
+CPU Taylor is28.79% and output4.14%. Read/write conversion has only2.11%/0.45%
+flat aggregate CPU samples; the GPU conversion bottleneck must not determine CPU
+priority. Go profile native samples remain unresolved (`[pir-encode]`67.39% and
+cgocall22.91%); these are not identified kernels or additive wall-time shares.
+After audit, inspect the retained binary/symbols/profile offline first. If that
+cannot identify the native row/column cost, prepare a focused native-aware profile
+rather than modifying arithmetic or adding speculative conversion settings.
+Retain shared implementations, explicit backend selection and paired validation.
+No public codec integration or further tiny sweep is selected by this result.
+
+Updated compact CPU s18 model: `74281.285195673 * 4 * (18/17) / 3600 = 87.390 hours`
+(about3.6 days), without another wide-slot factor. This is a projection, not a bound;
+full s18 memory/runtime and consumer SSD/GPU costs remain unmeasured. GPU models
+~26h native/~30h compact, work512/384 GiB including144 GiB output remain unchanged.
+CPU native-field compact-versus-native trade-off remains unmeasured. Existing API
+defaults and the provisional compact/coalesced candidate are unchanged. No full
+s18 encoding allocation is authorized; the audit is a smaller follow-up within
+existing full CPU resources. Older pending-job statements above are historical.
+
+Independent CPU readback **95009 submitted** under the existing audit limits;
+[receipt and results location](../experiments/streaming-s17-candidate/verification-submission-cpu.json).
+No agent monitoring or further numerical job submitted.

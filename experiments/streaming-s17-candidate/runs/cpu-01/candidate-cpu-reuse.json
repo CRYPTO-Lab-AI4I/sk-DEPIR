@@ -1,0 +1,187 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "589bfa195d82112011516f118911dc530ff3fd23",
+  "version": 1,
+  "mode": "recovered",
+  "header_only_unverified": false,
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 17,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 3,
+      "CountBytes": 8,
+      "ExtensionBytes": 8,
+      "K": 3876566203,
+      "N": 17179869184,
+      "Polynomial": 131081,
+      "Delta": 1,
+      "Omega": 131074,
+      "POffset": 53,
+      "SpectrumOffset": 15506264869,
+      "Bytes": 152945218341
+    },
+    "Options": {
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 2147483648,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 1201340417,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 8388608,
+    "InputStagingBytes": 17825793,
+    "DeviceBytes": 0,
+    "WorkspaceBytes": 85899345920,
+    "ArtifactBytes": 152945218341,
+    "PackedInputBytes": 8237703182,
+    "PackedOutputBytes": 36507222016,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 283589882675
+  },
+  "result": {
+    "Plan": {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 1201340417,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 8388608,
+      "InputStagingBytes": 17825793,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 85899345920,
+      "ArtifactBytes": 152945218341,
+      "PackedInputBytes": 8237703182,
+      "PackedOutputBytes": 36507222016,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 283589882675
+    },
+    "OutputPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cpu-01/data/candidate-cpu-session/encoded.bin",
+    "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1",
+    "WorkspacePaths": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cpu-01/data/candidate-cpu-session/work-first.bin",
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cpu-01/data/candidate-cpu-session/work-second.bin"
+    ],
+    "Recovered": true,
+    "Encoding": {
+      "Coefficients": {
+        "ReadCalls": 87464294,
+        "WriteCalls": 63036411,
+        "ReadBytes": 12933280278431,
+        "WriteBytes": 3972834918400,
+        "Taylor": 21388303230715,
+        "Rows": 24197990650546,
+        "Columns": 19319460789237,
+        "Transpose": 4803632240711,
+        "Pointwise": 1234860455081
+      },
+      "Output": {
+        "ReadBytes": 257695580155,
+        "WriteBytes": 208303456256,
+        "ReadCalls": 1081329,
+        "WriteCalls": 1605617,
+        "PackedBytes": 36507222016,
+        "Tag": 790144053381,
+        "NativeTags": 59741382647,
+        "Partition": 0,
+        "Pack": 2281931548283,
+        "PeakWorkBytes": 85899345920,
+        "PeakWorkAndOutputBytes": 85899345920,
+        "ChunkRelocationBytes": 171793776640,
+        "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+      },
+      "PackedInputReadCalls": 463,
+      "PackedInputReadBytes": 8237703182,
+      "CoefficientSeconds": 71209.083296446,
+      "OutputSeconds": 3072.201880133,
+      "TotalSeconds": 74281.285195673,
+      "SHA256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1"
+    },
+    "BackendOwnedHostBytes": 0,
+    "BackendOwnedDeviceBytes": 0,
+    "CodeVerificationSeconds": 182.57111653,
+    "InputAdmissionSeconds": 0.000628203,
+    "BackendSetupSeconds": 0,
+    "BindingSeconds": 6.904243344,
+    "RecoverySeconds": 171.15790461,
+    "PublicationSeconds": 0.000030365,
+    "TotalSeconds": 360.639688642
+  },
+  "cpu_profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-reuse.pprof",
+  "wall_seconds": 360.657483522
+}

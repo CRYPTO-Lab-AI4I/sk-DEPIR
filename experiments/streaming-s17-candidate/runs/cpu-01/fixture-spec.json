@@ -1,0 +1,65 @@
+{
+  "s": 17,
+  "t": 5,
+  "k": 3876566203,
+  "n": 17179869184,
+  "support_width": 0,
+  "code_sha256": "bf61a05605bb446f633411151ef6da11a736b7d5065a777fde615aa9acc71076",
+  "support_sha256": "",
+  "origin": "gpu-s17-full-preprocessing/s17-m2-t5/code",
+  "provenance": "gpu-s17-full-preprocessing/runs/resume-02/results.json",
+  "tile_bytes": 67108864,
+  "transpose_edge": 2048,
+  "fuse_levels": 10,
+  "code_name": "online.bin",
+  "cache_prefix": "",
+  "reference": "historical-packed",
+  "backends": [
+    "cpu"
+  ],
+  "prefix_fuse_levels": 7,
+  "reference_seconds": 1800,
+  "cli_seconds": 302400,
+  "oracle_name": null,
+  "oracle_sha256": "90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1",
+  "message_seed": 71,
+  "fixture_test": "TestStreamingSeededInputFixture",
+  "host_limit": 2147483648,
+  "borrow_code": true,
+  "fixture_checks": "^TestStreaming(SeededPacking.*|SeededWideCodeLimit|HistoricalPackedFixture|BorrowedPackedFixture)$",
+  "schedules": [
+    {
+      "prefix": "candidate-",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "bucket_bits": 12,
+      "bucket_bytes": 262144,
+      "tag_bytes": 4194304,
+      "fuse_levels": 6,
+      "cuda_library": "libliftrs-cuda.so",
+      "taylor_reads": "coalesced"
+    }
+  ],
+  "oracle_source": {
+    "results": "s17-full-encoding/runs/gpu-retry-02/gpu/results.json",
+    "results_sha256": "aeeebaddcb9b2afed6dc94c49a11c5a32d18954950d59c13cd441552a35948d7",
+    "path": "s17-full-encoding/gpu-retry-02/gpu/word-packed.bin",
+    "sha_path": [
+      "phases",
+      "phases",
+      "pack-output",
+      "sha256"
+    ]
+  },
+  "reference_environment": "HPC",
+  "provenance_sha256": "03b6f03df85a9c8d7ee3d5649de13e320d8ef22b08dd799cfb105020e1a0a9a0",
+  "code_sha_path": [
+    "stage_manifests",
+    "code",
+    "files",
+    "online.bin",
+    "sha256"
+  ],
+  "backend_host_reserve": 33554432
+}

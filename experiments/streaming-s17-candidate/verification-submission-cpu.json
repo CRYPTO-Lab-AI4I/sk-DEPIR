@@ -1,0 +1,32 @@
+{
+  "job_id": "95009",
+  "benchmark_job_id": "94945",
+  "backend": "cpu",
+  "recorded_utc": "2026-12-14T09:02:12.705809+00:00",
+  "revision": "a51c17a91e7f66d57610c62632617c05367674bf",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s17-candidate/slurm-audit-cpu-%j.log",
+    "experiments/streaming-s17-candidate/verify.sbatch",
+    "--backend",
+    "cpu",
+    "--revision",
+    "a51c17a91e7f66d57610c62632617c05367674bf"
+  ],
+  "results": "experiments/streaming-s17-candidate/verification-cpu/results.json",
+  "log": "experiments/streaming-s17-candidate/slurm-audit-cpu-95009.log",
+  "analysis": "experiments/streaming-s17-candidate/runs/cpu-01/analysis.json",
+  "resources": "HPC one node/4 CPU cores/16 GiB requested RAM/4 GiB address-space cap/zero GPUs/1800s worker+15s kill grace/2400s scheduler;252.113 GiB existing files reread,no numerical encoding or large new cache",
+  "admission": "Independent CPU readback is a smaller follow-up within user-admitted full CPU candidate resources;reuse existing validated audit wrapper and same-size GPU audit94972 evidence for deadline headroom.",
+  "audit_source_sha256": {
+    "experiments/streaming-s16-gpu/verify.py": "935d3d6264ada961b4152b683fb8cfa7a2dec4f8ea7dd0f8183dcbb7712eb6d2",
+    "experiments/streaming-s17-candidate/verify.py": "f6266ca79a4998528e87acf519c1466ffd50dc385d357bdcb19914d81a8bbd2c",
+    "experiments/streaming-s17-candidate/verify.sbatch": "3bb015557a5b8b9e4790a6784235f1b85b9ca7724de7d23436023e1e9cef5dc5",
+    "experiments/streaming-s17-candidate/analyze.py": "b1c9d1b0697e6713190837e76353c4de4c2d95267d11bcae0065c814dd65fdae",
+    "experiments/streaming-client-cli/analyze.py": "6f0ba717bc5156503ba33ae5d1fa84160f2ec63ce5286d6cb726f3016d2bf98d",
+    "experiments/streaming-s17-candidate/run.py": "d91de938791351c1baf747e246d61eda0ac6768be0e65b22619529702c5943db",
+    "experiments/streaming-s17-gpu/run.py": "fbb0e5ab6401348e5b0a9f7dd60f71eb536b431d293d88bc824a3ee7a83eaa95"
+  },
+  "scheduler_stderr": ""
+}

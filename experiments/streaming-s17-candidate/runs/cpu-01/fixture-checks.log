@@ -1,0 +1,25 @@
+=== RUN   TestStreamingSeededPacking
+--- PASS: TestStreamingSeededPacking (0.04s)
+=== RUN   TestStreamingSeededPackingBounds
+--- PASS: TestStreamingSeededPackingBounds (0.00s)
+=== RUN   TestStreamingHistoricalPackedFixture
+{"utc":"2026-12-13T10:50:12.287635722Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001862}
+{"utc":"2026-12-13T10:50:12.291815404Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.004181545}
+{"completed":0,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.296199926Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.296237832Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.296382712Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-13T10:50:12.296563999Z"}
+{"completed":29,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-13T10:50:12.29659537Z"}
+--- PASS: TestStreamingHistoricalPackedFixture (0.02s)
+=== RUN   TestStreamingBorrowedPackedFixture
+{"utc":"2026-12-13T10:50:12.306767998Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.23e-7}
+{"utc":"2026-12-13T10:50:12.30678056Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000013087}
+{"completed":0,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.307385981Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.307409518Z"}
+{"completed":1169,"event":"progress","phase":"historical-code","total":1169,"unit":"bytes","utc":"2026-12-13T10:50:12.307483374Z"}
+{"completed":0,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-13T10:50:12.307574747Z"}
+{"completed":29,"event":"progress","phase":"seeded-input","total":29,"unit":"values","utc":"2026-12-13T10:50:12.307587085Z"}
+--- PASS: TestStreamingBorrowedPackedFixture (0.00s)
+=== RUN   TestStreamingSeededWideCodeLimit
+--- PASS: TestStreamingSeededWideCodeLimit (0.00s)
+PASS

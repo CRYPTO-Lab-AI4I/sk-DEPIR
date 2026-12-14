@@ -1,6 +1,8 @@
 # Full s17 candidate validation on CPU and GPU
 
-STREAM-067/073, December13,2026. **GPU94946 independently verified by audit94972. CPU94945 remains uninspected under this notice.**
+STREAM-067/073/077, updated December 14, 2026. **GPU94946 independently verified by audit94972. CPU94945 worker checks passed; independent CPU readback is the next gate.**
+
+[Current CPU result and audit status](#cpu-worker-result94945-and-independent-audit-plan).
 
 **Current candidate default:** disk reuse,byte temporary
 fields and output records,coalesced Taylor reads,small default Taylor batches.
@@ -229,3 +231,112 @@ baseline and compact/coalesced flags remain available. No new timing/model chang
 from checksum verification;CPU candidate94945 needs its own completion evidence.
 The profile-guided native codec94975 is already submitted;do not poll it or launch
 duplicate work. Neither other job was inspected under this notice.
+
+
+## CPU worker result94945 and independent audit plan
+
+STREAM-077, December 14, 2026. [Submission receipt](submission-cpu-01.json),
+[raw results](runs/cpu-01/results.json), [saved cases](runs/cpu-01/cases.json),
+[CPU profile summary](runs/cpu-01/profile.log), [progress log](runs/cpu-01/progress.jsonl),
+[scheduler log](slurm-cpu-94945.log), [runner](run.py), [CPU wrapper](cpu.sbatch).
+Source `589bfa195d82112011516f118911dc530ff3fd23`; HPC four CPU cores, zero GPUs,
+16 GiB requested host RAM. Byte fields/records, disk reuse, coalesced reads,
+small Taylor batches, scalar layout, full clearing and synchronous I/O. CPU build
+uses C++ arithmetic but does not build/load CUDA. No later prototype changed it.
+
+| Worker measurement | Result |
+|---|---|
+| Encoding | **74281.285 seconds (20 h 38 min 1 s)** |
+| Coefficients / output ordering and packing | 71209.083 / 3072.202 seconds (19 h 46 min 49 s / 51 min 12 s) |
+| Fresh CLI including verification/setup/profile flush | **74505.792 seconds (20 h 41 min 46 s)** |
+| Entire controller including builds, fixture and recovery | 75657.472 seconds (21 h 0 min 57 s) |
+| Sampled peak process-group RSS | **2257.453 MiB (2.205 GiB)**; whole-node/page-cache peak unmeasured |
+| Owned GPU memory | **0 bytes** |
+| Peak work plus growing output | **80 GiB**, including final **34 GiB** tightly packed output |
+| Ordinary-build completed recovery | 360.657 seconds (6 min 1 s); zero backend host/device allocation |
+| Output SHA-256 | `90bbdca5a34ca09b13bf44d274e7a9ec93b859d94b6778061ce62c2ebadb42f1` |
+
+All ten commands exited zero without guards. Offline review checked receipt/job/
+revision, all 1299 source hashes, exact CPU-only fixture/configuration, the producing
+revision's case verifier, saved fresh/recovery reports, profile presence and retained
+file extents. Worker full output checks and ordinary recovery match the same oracle
+and independently verified GPU94946. **Independent post-run CPU checksum readback
+is still pending.** This is a successful worker result, not a completed independent
+audit or final default promotion. No native-field CPU s17 comparison was run, so a
+CPU compact-versus-native memory/time trade-off is still unknown.
+
+At the same source/input/layout, GPU94946 took 25207.179 seconds versus CPU
+74281.285 seconds: observed GPU time is 66.07% lower (2.95x ratio). This is a
+backend comparison on HPC at different times, not a statistical repeat or a
+consumer-GPU projection. GPU RSS was 2.320 GiB and owned GPU memory 259.138 MiB;
+work/output and logical coefficient I/O match. CPU coefficient reads were
+12933280278431 bytes and writes 3972834918400 bytes; these are logical API totals,
+not physical storage traffic or retained capacity.
+
+| CPU phase | Wall time | Share of encoding |
+|---|---:|---:|
+| Taylor | 21388.303 seconds (5 h 56 min 28 s) | 28.79% |
+| Rows | 24197.991 seconds (6 h 43 min 18 s) | 32.58% |
+| Columns | 19319.461 seconds (5 h 21 min 59 s) | 26.01% |
+| Transpose | 4803.632 seconds (1 h 20 min 4 s) | 6.47% |
+| Pointwise | 1234.860 seconds (20 min 35 s) | 1.66% |
+| Output | 3072.202 seconds (51 min 12 s) | 4.14% |
+
+The native portion is unresolved in the saved Go summary: 67.39% of aggregate CPU
+samples are labelled `[pir-encode]`, with another 22.91% in `runtime.cgocall`.
+Do not add those nested/profile sample percentages to wall-time phase shares or
+interpret them as identified arithmetic kernels. Flat read/write conversion samples
+are only 2.11%/0.45%, versus 18.42%/4.08% in the GPU run. A codec-only change is
+therefore not the main CPU optimization priority. Rows plus columns account for
+58.58% of CPU encoding time; GPU Taylor remains 54.9% of its encoding time.
+
+### Updated CPU projection and next optimization gate
+
+A same-depth size model gives `74281.285195673 * 4 * (18/17) / 3600 = 87.390 hours`
+(**about 3.6 days**) for compact/coalesced CPU s18 on four HPC workers. It replaces
+the older s15-based central forecast; it is not a bound or full s18 measurement.
+No extra wide-slot factor is applied because this is already a wide s17 run.
+Full s18 minimum RAM, physical cache usage and commodity SSD/laptop performance
+remain unmeasured. Planned s18 work/output is 384 GiB compact (including 144 GiB
+output), versus 512 GiB native. GPU models remain about 26 hours native/packed
+and 30 hours compact/coalesced; no bounded codec gain is multiplied into them.
+
+First complete the independent CPU audit using the existing adapter and source
+binding, without numerical reruns. Then use the retained binary/profile to resolve
+native CPU samples where possible before choosing a row/column arithmetic or
+parallelism change. Add native-aware profiling only if existing symbols cannot
+answer that question. Keep the GPU Taylor priority separate; retain the bounded
+codec results without automatically adding another public tuning option or full
+codec run. Future changes require correctness and complete cost measurements on
+both backends, explicit flags for material trade-offs, and unchanged independent
+references. No full s18 encoding allocation is authorized by this result.
+
+### CPU audit resources and reproduction
+
+[Existing shared audit adapter](verify.py), [wrapper](verify.sbatch),
+[shared verifier](../streaming-s16-gpu/verify.py). Reread 270704593167 bytes
+(252.113 GiB), including public code, original/copied oracle, packed input, output
+and metadata. No numerical encoding or new large cache. Same-size GPU-result audit
+94972 took 499.936 seconds; retain 1800-second worker plus 15-second kill grace,
+2400-second scheduler, four CPU cores, 16 GiB requested RAM, 4 GiB address-space
+cap, zero GPUs and one node. This smaller follow-up is within the admitted full
+candidate envelope. Progress logs report actual checksum bytes; no agent monitoring.
+
+Seven audit sources match literal immutable revision
+`a51c17a91e7f66d57610c62632617c05367674bf`; fresh CPU output namespace and exact
+scheduler test-only admission passed. The sandbox denied Slurm sockets during the
+first test-only attempt; retry with scheduler network access passed. No workload
+was submitted by either test-only command. No source or numerical code changed,
+so prior focused audit regressions are reused rather than rerun.
+
+```sh
+sbatch --parsable --output=experiments/streaming-s17-candidate/slurm-audit-cpu-%j.log experiments/streaming-s17-candidate/verify.sbatch --backend cpu --revision a51c17a91e7f66d57610c62632617c05367674bf
+```
+
+Expected results: `verification-cpu/results.json` and sealed `runs/cpu-01/analysis.json`.
+
+
+Independent CPU readback **95009 submitted**, [audit receipt](verification-submission-cpu.json),
+results `verification-cpu/results.json`, sealed analysis `runs/cpu-01/analysis.json`,
+log `slurm-audit-cpu-95009.log`. Literal audit source revision and seven source seals
+are recorded in the receipt. Completion notifier registered outside Git; no monitoring.
