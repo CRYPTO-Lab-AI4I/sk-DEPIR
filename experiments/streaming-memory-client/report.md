@@ -101,7 +101,7 @@ invalid baseline, domain saturation, preserving disabled fusion and unrelated op
 ordinary no-backend/no-write CLI behavior. A header-only fixture passed0.013 seconds
 and emitted the capacity/small-plan ledgers. Initial synthetic tests used output
 queues/transpose edges unsuitable for their dimensions; corrected before admission,
-not failed expensive runs. Controller pairing/resource regression and wrapper syntax
+not failed expensive runs. Two controller pairing/resource/plan-drift regressions and wrapper syntax
 passed. Reuse unchanged numerical kernels/oracles; no repeated broad sanitizers.
 
 ```sh
@@ -120,3 +120,18 @@ source/plugin/payload/output/recovery and exact returned-plan equality before
 choosing a representative wide-domain or larger-RAM comparison. Quantify any new
 principal RAM/VRAM, physical headroom, storage, setup and runtime; request admission
 where limits increase. Keep the low-memory alternative and faster fitting modes.
+
+
+## Submitted95011
+
+[Receipt](submission.json), literal source
+`17eb3a43c1058aed6d297774056bebe8b2f71a46`,1343 immutable build inputs checked in
+[preflight provenance](preflight/provenance.json). Original small code/support
+checksums, fresh paths/free space, ordinary Go/API/CLI/fixture tests, two controller
+regressions, shell syntax and exact scheduler test-only passed. Resource catalogue
+and plan binding checks remain distinct from numerical correctness/performance.
+
+Results `runs/memory-01/`, log `slurm-95011.log`, cache
+`.cache/liftrs/streaming-memory-client/memory-01/`. Existing bounded resources
+unchanged; no4–16-GiB actual buffers or full s17/18 comparison admitted. Completion
+notifier registered outside Git. No monitoring or result claim before completion.

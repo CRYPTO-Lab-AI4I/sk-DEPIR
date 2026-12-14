@@ -620,7 +620,7 @@ proceeds independently once the schedule comparison is established.
    Within each phase host/device geometry is coupled. Larger GPU
    caps or independent host/device batching are separate admitted implementation
    choices. [Exact catalogue](../experiments/streaming-memory-client/report.md#capacity-preflight).
-3. **First execution gate, prepared:** six complete genuine s10 encodings: baseline,
+3. **First execution gate, submitted95011:** six complete genuine s10 encodings: baseline,
    larger tiles only, larger tiles+fusion, each CPU-only/GPU-assisted. Compare normal
    API/CLI execution against the actual returned plans and independent output,
    source binding and ordinary recovery. Existing small experiment resources; no
@@ -650,3 +650,8 @@ Disk extents are unchanged in the first implementation. Final output can be sent
 to an internal writer, but remote upload is not integrated and cannot remove the
 large intermediate workspace peak. Preserve optionality and explicit trade-off
 ledgers. No new full-s18 feasibility/latency claim or expanded resource budget.
+
+Paired complete small-client validation **95011 submitted**;
+[receipt/resources/results](../experiments/streaming-memory-client/report.md#submitted95011).
+No agent monitoring or larger allocation. Use saved results to choose the next
+representative wide-domain RAM point, not another speculative schedule sweep.

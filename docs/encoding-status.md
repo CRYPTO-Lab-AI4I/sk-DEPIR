@@ -139,7 +139,7 @@ measured process RAM or runtime. Existing GPU512-MiB cap stops paired growth at6
 128/64-MiB or64/128-MiB phase combinations fit448 MiB,while128/128 needs576 MiB.
 No device cap enlarged.
 CPU/GPU defaults and full measured rows stay unchanged; six small complete cases
-are prepared within existing resources, not full s17/18 larger-memory validation.
+are submitted as95011 within existing resources, not full s17/18 larger-memory validation.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

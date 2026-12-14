@@ -1,0 +1,23 @@
+{
+  "job_id": "95011",
+  "name": "memory-01",
+  "recorded_utc": "2026-12-14T10:04:29.275594+00:00",
+  "revision": "17eb3a43c1058aed6d297774056bebe8b2f71a46",
+  "source_preflight_inputs": 1343,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-memory-client/slurm-%j.log",
+    "experiments/streaming-memory-client/run.sbatch",
+    "memory-01",
+    "--revision",
+    "17eb3a43c1058aed6d297774056bebe8b2f71a46"
+  ],
+  "results": "experiments/streaming-memory-client/runs/memory-01",
+  "log": "experiments/streaming-memory-client/slurm-95011.log",
+  "cache": ".cache/liftrs/streaming-memory-client/memory-01",
+  "resources": "HPC one H200/one node/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/32 MiB principal client cap for small cases/512 MiB owned GPU cap,context extra/2 GiB new retained/4 GiB scratch/600s per-case/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized shared memory-spectrum implementation and paired validation. First six complete small-client cases retain all existing bounded limits;no4-16GiB payload allocation or full-size admission.",
+  "scope": "Genuine s10 baseline1MiB/fusion8,2MiB/fusion8,2MiB/fusion9 CPU-only/GPU-assisted. Actual returned public-plan equality,complete canonical oracle/source binding/ordinary recovery/profiles;synthetic header-only s16-18 capacity catalogue.",
+  "scheduler_stderr": ""
+}
