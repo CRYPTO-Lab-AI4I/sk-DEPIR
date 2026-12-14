@@ -17,6 +17,7 @@ type fileRegion struct {
 	file          *os.File
 	offset, bytes uint64
 	fieldBits     int
+	resident      *residentExtent
 }
 
 func newFileRegion(file *os.File, offset, bytes uint64) (fileRegion, error) {
@@ -40,7 +41,7 @@ func (r fileRegion) ReadAt(p []byte, offset int64) (int, error) {
 	if r.fieldBits != 0 {
 		return r.readFields(p, offset)
 	}
-	return r.file.ReadAt(p, int64(r.offset)+offset)
+	return r.readPhysical(p, int64(r.offset)+offset)
 }
 func (r fileRegion) WriteAt(p []byte, offset int64) (int, error) {
 	if offset < 0 || uint64(offset) > r.bytes || uint64(len(p)) > r.bytes-uint64(offset) {
@@ -49,7 +50,7 @@ func (r fileRegion) WriteAt(p []byte, offset int64) (int, error) {
 	if r.fieldBits != 0 {
 		return r.writeFields(p, offset)
 	}
-	return r.file.WriteAt(p, int64(r.offset)+offset)
+	return r.writePhysical(p, int64(r.offset)+offset)
 }
 func checkFileRegions(a, b fileRegion) error {
 	for _, r := range []fileRegion{a, b} {

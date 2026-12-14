@@ -53,7 +53,7 @@ func TestStreamingPublicPlan(t *testing.T) {
 
 // A pure-Go oracle creates committed fixture output; public recovery must not
 // need native/CUDA code even in CGO_ENABLED=0 builds. This is not a native timing.
-func checkStreamingPublicRecovery(t *testing.T, vectorWords uint64) {
+func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint64) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("managed locking platforms")
 	}
@@ -70,6 +70,10 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords uint64) {
 	}
 	options := smallPublicClientOptions("cpu", "")
 	options.Prefix.VectorWords, options.Full.VectorWords = vectorWords, vectorWords
+	if residentBytes != 0 {
+		options.DiskMode = "reuse"
+		options.Prefix.ResidentBytes, options.Full.ResidentBytes = residentBytes, residentBytes
+	}
 	plan, err := PlanStreamingClient(h, options)
 	if err != nil {
 		t.Fatal(err)
@@ -110,6 +114,13 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords uint64) {
 			t.Fatal("changed vector option recovered incompatible source")
 		}
 	}
+	if residentBytes != 0 {
+		changed := options
+		changed.Full.ResidentBytes = 0
+		if _, err := EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, changed, nil); err == nil {
+			t.Fatal("changed resident option recovered incompatible source")
+		}
+	}
 	for _, path := range result.WorkspacePaths {
 		if _, e := os.Lstat(path); !os.IsNotExist(e) {
 			t.Fatal("recovery created workspace")
@@ -119,7 +130,9 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords uint64) {
 
 func TestStreamingPublicRecovery(t *testing.T) {
 	for _, limit := range []uint64{0, 32} {
-		checkStreamingPublicRecovery(t, limit)
+		for _, resident := range []uint64{0, 512} {
+			checkStreamingPublicRecovery(t, limit, resident)
+		}
 	}
 }
 
@@ -271,6 +284,34 @@ func TestStreamingPublicVectorWords(t *testing.T) {
 			if _, err := PlanStreamingClient(h, o); err == nil {
 				t.Fatal("invalid vector cap")
 			}
+		}
+	}
+}
+
+func TestStreamingPublicResident(t *testing.T) {
+	_, raw, _, _ := coefficientFileFixture(t, 4)
+	h, err := ReadScalingCodeHeader(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+		encoded, err := json.Marshal(o)
+		if err != nil || bytes.Contains(encoded, []byte("ResidentBytes")) {
+			t.Fatal("default source identity")
+		}
+		o.DiskMode = "reuse"
+		base, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		o.Prefix.ResidentBytes, o.Full.ResidentBytes = 512, 512
+		p, err := PlanStreamingClient(h, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.internal.Prefix.ResidentBytes != 256 || p.internal.Full.ResidentBytes != 512 || p.internal.Full.HostPayloadBytes != base.internal.Full.HostPayloadBytes+512 || p.DeviceBytes != base.DeviceBytes || p.WorkspaceBytes != base.WorkspaceBytes {
+			t.Fatal("resident plan propagation")
 		}
 	}
 }

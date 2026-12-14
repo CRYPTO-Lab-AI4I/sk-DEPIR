@@ -16,14 +16,18 @@ latency targets and larger experiment budgets still require agreement.
 All s18 database encoding modes remain unrun. **Current next step:** the
 [low-memory streaming client](#low-memory-streaming-client-plan-scaling-205),
 prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
-**Current focus (2026-12-11):** optimize complete streaming runtime after verified
-s16 batch comparison94755/audit94768. The [concrete optimization plan and goals](streaming-optimization.md)
-prioritize native file conversion, Taylor traffic, compatible pass fusion, remaining
-CPU work and measured overlap. Provisional s18 goals: GPU-assisted at most 24 hours
-(stretch12), CPU-only at most 4 days (stretch 48 hours),16 GiB client RAM and bounded
-optional GPU memory. These are targets, not measurements/admission. First shared
-native I/O candidate is implemented; bounded timing remains pending. Larger
-Taylor batches remain experimental; full s17 resource admission remains pending.
+**Current focus (2026-12-14):** implement the
+[RAM-budget-driven executor and calibration plan](streaming-optimization.md#ram-budget-driven-execution-stream-083).
+Complete low-memory s17 CPU94945/audit95009 and GPU94946/audit94972 are verified;
+full s18 encoding remains unrun. Explicit bounded intermediate RAM retention is
+implemented in the shared CPU/GPU executor; component timing is pending.
+Use microbenchmarks to choose across the memory/runtime spectrum rather than full
+encoding at every point. The proposed full s16 schedule comparison is deferred.
+Automatic fastest selection under a total client RAM limit remains future work.
+Provisional s18 goals remain GPU-assisted at most24 hours (stretch12),CPU-only at
+most4 days (stretch48 hours),with16 GiB client RAM and optional bounded GPU memory.
+These are goals,not measurements or resource admission. Preserve native arithmetic
+optimization and explicit tile/vector/fusion controls as independent cost choices.
 
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;

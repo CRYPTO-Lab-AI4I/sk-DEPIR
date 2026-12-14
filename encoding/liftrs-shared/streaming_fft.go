@@ -1,6 +1,7 @@
 package liftrs
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -19,6 +20,7 @@ type fileFFTOptions struct {
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
 	InPlace                                              bool `json:",omitempty"` // Explicit disk-saving storage; arithmetic callbacks stay shared.
 	FuseLevels                                           int
+	ResidentBytes                                        uint64 `json:",omitempty"` // Serialized private extent retained across FFT stages; zero keeps file I/O.
 	VectorWords                                          uint64 `json:",omitempty"` // Vector compute/packing batch, independent of the file tile; zero uses full tile.
 	TaylorWords                                          uint64 `json:",omitempty"` // Zero preserves the validated one-million-word default.
 	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
@@ -26,7 +28,7 @@ type fileFFTOptions struct {
 type fileFFTPlan struct {
 	Options                                    fileFFTOptions
 	Rows, Columns, TileWords, HostPayloadBytes uint64
-	TaylorScratchBytes                         uint64
+	TaylorScratchBytes, ResidentBytes          uint64
 	Forward, Backward                          fileTransposePlan
 }
 
@@ -89,6 +91,14 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if readAhead > o.HostLimit-4*tileBytes-scratch-conversion-flags {
 		return p, fmt.Errorf("file FFT vector read-ahead exceeds host cap")
 	}
+	resident := min(o.ResidentBytes, n*o.storedWidth())
+	if resident != 0 && !o.InPlace {
+		return p, fmt.Errorf("resident storage currently requires in-place FFT")
+	}
+	baseHost := 4*tileBytes + scratch + flags + conversion + readAhead
+	if resident > o.HostLimit-baseHost || resident > uint64(^uint(0)>>1) {
+		return p, fmt.Errorf("resident extent exceeds host cap")
+	}
 	forward, err := newFileTransposePlan(rows, columns, o.Width, min(rows, edge), min(columns, edge), 2*tileBytes)
 	if err != nil {
 		return p, err
@@ -97,7 +107,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: 4*tileBytes + scratch + flags + conversion + readAhead, TaylorScratchBytes: scratch, Forward: forward, Backward: back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: baseHost + resident, TaylorScratchBytes: scratch, ResidentBytes: resident, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -115,6 +125,7 @@ type fileFFTBackend[Word transposeWord] struct {
 // include serialized payload after optional field conversion, not filesystem metadata.
 type StreamingIOStats struct {
 	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
+	Resident                                     *ResidentIOStats `json:",omitempty"`
 	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
 }
 
@@ -304,8 +315,7 @@ func applyFileFFTRegions[Word transposeWord](p fileFFTPlan, first, second fileRe
 	return applyFileFFTRegionsWithRows(p, first, second, inverse, backend, notice, true)
 }
 
-func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64), rows bool) (fileFFTStats, error) {
-	var stats fileFFTStats
+func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, second fileRegion, inverse bool, backend fileFFTBackend[Word], notice func(string, uint64, uint64), rows bool) (stats fileFFTStats, err error) {
 	checked, err := newFileFFTPlan(p.Options)
 	width := uint64(8)
 	var zero Word
@@ -329,6 +339,27 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 	degrees, err := fileFFTDegrees(p, backend)
 	if err != nil {
 		return stats, err
+	}
+	if p.ResidentBytes != 0 {
+		if first.resident != nil || second.resident != nil {
+			return stats, fmt.Errorf("nested resident FFT scope")
+		}
+		resident, e := newResidentExtent(first.file, first.offset, first.storedBytes(first.bytes), p.ResidentBytes, notice)
+		if e != nil {
+			return stats, e
+		}
+		first.resident = resident
+		second = first
+		defer func() {
+			flushError := resident.flush(notice)
+			view := resident.snapshot()
+			stats.Resident = &view
+			if err == nil {
+				err = flushError
+			} else if flushError != nil {
+				err = errors.Join(err, flushError)
+			}
+		}()
 	}
 	values := make([]Word, p.TileWords)
 	store := fileWordStore[Word]{file: first, raw: make([]byte, p.TileWords*width), width: width, stats: &stats, codec: backend.FieldCodec}

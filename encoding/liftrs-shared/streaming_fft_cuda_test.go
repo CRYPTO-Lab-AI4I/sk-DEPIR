@@ -30,6 +30,7 @@ type fileFFTIntegrationConfig struct {
 	InPlace          bool
 	ReadMode         string
 	TileWords, Edge  uint64
+	ResidentBytes    uint64
 	VectorWords      uint64
 	Fused            int
 }
@@ -51,9 +52,11 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	}
 	readMode := "packed"
 	vectorWords := uint64(0)
+	residentBytes := uint64(0)
 	if len(tuning) > 0 {
 		readMode = tuning[0].ReadMode
 		vectorWords = tuning[0].VectorWords
+		residentBytes = tuning[0].ResidentBytes
 		tileWords, edge, fused = tuning[0].TileWords, tuning[0].Edge, tuning[0].Fused
 	}
 	fieldBits := 0
@@ -64,7 +67,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 	if len(tuning) > 0 && tuning[0].HostLimit != 0 {
 		hostLimit = tuning[0].HostLimit
 	}
-	p, err := newFileFFTPlan(fileFFTOptions{VectorReadAhead: len(tuning) > 0 && tuning[0].VectorReadAhead, FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode, VectorWords: vectorWords})
+	p, err := newFileFFTPlan(fileFFTOptions{VectorReadAhead: len(tuning) > 0 && tuning[0].VectorReadAhead, FieldBits: fieldBits, InPlace: len(tuning) > 0 && tuning[0].InPlace, Elements: n, Width: width, TileBytes: tileWords * width, TransposeEdge: edge, HostLimit: hostLimit, FuseLevels: fused, TaylorReads: readMode, VectorWords: vectorWords, ResidentBytes: residentBytes})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -236,6 +239,9 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 				}
 			}
 			sample := map[string]any{"backend": name, "inverse": inverse, "total_seconds": seconds, "taylor_seconds": stats.Taylor.Seconds(), "rows_seconds": stats.Rows.Seconds(), "columns_seconds": stats.Columns.Seconds(), "transpose_seconds": stats.Transpose.Seconds(), "read_calls": stats.ReadCalls, "write_calls": stats.WriteCalls, "read_bytes": stats.ReadBytes, "write_bytes": stats.WriteBytes, "output_sha256": hash, "owned_device_bytes": owned, "oracle_matches": true, "gpu_H2D_payload_bytes": transferBytes - startBytes, "gpu_D2H_payload_bytes": downloadBytes - startDownload, "gpu_taylor_source_return_bytes_saved": (transferBytes - startBytes) - (downloadBytes - startDownload), "gpu_tile_calls": tileCalls - startCalls}
+			if stats.Resident != nil {
+				sample["resident_io"] = stats.Resident
+			}
 			if callbackProfile != nil {
 				sample["callbacks"] = callbackProfile.values()
 			}
@@ -245,7 +251,7 @@ func measureFileFFTIntegration[Word transposeWord](t *testing.T, s, dim int, cac
 		first.Close()
 		second.Close()
 	}
-	return map[string]any{"vector_words": p.Options.VectorWords, "in_place": p.Options.InPlace, "gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
+	return map[string]any{"resident_bytes": p.ResidentBytes, "vector_words": p.Options.VectorWords, "in_place": p.Options.InPlace, "gpu_blocks": len(tuning) > 0 && tuning[0].GPUBlocks, "field_storage_bits": fieldBits, "stored_width": p.Options.storedWidth(), "s": s, "dimension": dim, "elements": n, "width": width, "tile_words": tileWords, "transpose_edge": edge, "fused_levels": fused, "taylor_read_mode": readMode, "taylor_scratch_bytes": p.TaylorScratchBytes, "storage_host_payload_bytes": p.HostPayloadBytes, "oracle_seconds": oracleSeconds, "input_sha256": fmt.Sprintf("%x", sha256.Sum256(inputBytes)), "forward_sha256": fmt.Sprintf("%x", sha256.Sum256(wantBytes)), "samples": samples}
 }
 
 func TestStreamingFileFFTIntegration(t *testing.T) {

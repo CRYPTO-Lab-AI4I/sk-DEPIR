@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-14 16:26 | STREAM-083 | Started | [Implement resident intermediate storage and RAM-driven planning direction](2026-12-14-1626-codex-stream-083-started.md) |
 | 2026-12-14 15:05 | STREAM-082 | Handoff | [Vector95028 verified; full paired s16 proposal ready for resource admission](2026-12-14-1505-codex-stream-082-handoff.md) |
 | 2026-12-14 14:59 | STREAM-082 | Started | [Verify vector-limit95028 and prepare full paired s16 memory comparison](2026-12-14-1459-codex-stream-082-started.md) |
 | 2026-12-14 11:35 | STREAM-081 | Handoff | [Wide95013 verified; shared vector limit implemented and paired95028 submitted](2026-12-14-1135-codex-stream-081-handoff.md) |

@@ -633,12 +633,11 @@ proceeds independently once the schedule comparison is established.
    Keep four CPU workers fixed; separately compare tile growth and added fusion,
    including setup, complete encoding/phase time, logical/physical I/O where
    measurable, RAM/device peaks and work disk. Stop enlarging when gains vanish.
-5. **Choose and integrate measured schedules:** retain flags and the low-memory
+5. **Choose and integrate measured schedules (extended by STREAM-083 below):** retain flags and the low-memory
    route. Never assume largest feasible is fastest or select a slower memory-saving
    route when the faster path fits. Any automatic policy must be justified by
-   measured complete cost, not fit alone. Broader RAM-backed intermediate storage
-   and convergence with the resident implementation are later work, justified by
-   these measurements; no full resident/streaming merger is part of step1.
+   measured complete cost, not fit alone. RAM-backed intermediate storage is now the next mechanism (STREAM-083 below);
+   no separate encoder is needed for each RAM point.
 6. **Arithmetic then CPU scaling:** independently test the multiplication targets
    already identified in94945, preserving this shared schedule and generic CPU
    fallback. Vary worker count in a separate experiment so gains are not attributed
@@ -733,7 +732,7 @@ larger tiles3.86%/9.65% lower with exact same file I/O,arithmetic volume,transfe
 owned device. Principal file buffers648.008 MiB unchanged for that controlled pair.
 Do not treat this as full encoding gain or multiply it into s18 estimates.
 
-Proceed to a complete pipeline comparison rather than another tiny sweep:
+**Historical proposal, now deferred by the user:**
 [prepared full s16 proposal](../experiments/streaming-memory-s16/report.md),two
 encodings per backend with fixed4 workers. GPU first,then CPU to keep disk-heavy
 runs sequential. Baseline prefix/full64/64 MiB,fusion9/8 versus64/128 MiB,fusion9/9;
@@ -756,6 +755,70 @@ used by execution and preflight;prefix/full tile and vector caps are explicit.
 Historical six recipes/verifier still pass;drift is rejected. Header-only preflight
 builds ordinary current CLI and checks4 actual plans without code payload scans,
 GPU loading or session creation. Two new controller regressions and existing
-memory/layout regressions passed. Next after approval:pin immutable sources,
+memory/layout regressions passed. This proposal is deferred; if revisited after admission:pin immutable sources,
 exact scheduler/path/storage preflight,submit GPU pair,hand off without polling;
 after completion evidence submit CPU pair within that same agreed proposal.
+
+
+## RAM-budget-driven execution (STREAM-083)
+
+**Goal:** take a client RAM limit and choose the lowest predicted complete encoding
+time among supported CPU-only or GPU-assisted configurations that fit, retaining
+explicit overrides. Larger allocations are a resource, not a scheduling objective.
+Use component cost curves and the measured low-memory/resident endpoints; full
+encoding at every RAM point is unnecessary at this stage. The prepared full s16
+schedule comparison is deferred, with no jobs submitted.
+
+1. **Retain intermediate state, implemented first mechanism:** a serialized prefix
+   of an in-place FFT's private working region stays in RAM across Taylor,
+   transpose and vector stages. Uncached bytes use the existing file executor.
+   `Prefix.ResidentBytes` / `Full.ResidentBytes` and CLI `-resident-bytes` select
+   extra retained bytes independently of file tiles, vector batches, fusion and
+   backend. Zero preserves old behavior. No duplicated arithmetic or schedule.
+   The current scope is one transform: load before it, flush before returning,
+   including errors. File extents and checkpoint capabilities do not change.
+2. **Measure the RAM/I/O curve, next bounded gate:** fixed four workers and fixed
+   arithmetic/tiles, zero/quarter/half/all of a representative working region in
+   RAM, on both backends. Record complete time including preload/flush, callback
+   and phase time, backing-file requests, cache-served bytes, host/device plans,
+   allocation and retained storage. [Exact runner and resource ledger](../experiments/streaming-resident-memory/report.md).
+   Compare identical decoded output against an independent resident oracle and
+   inverse; check boundary/short-I/O/flush failures and read-ahead ownership.
+3. **Fit a reproducible cost model:** calibrate file traffic and serialized
+   conversion, Taylor/vector work, transpose, loading/flushing, setup and output.
+   Key calibration by field/geometry, CPU workers, backend, hardware and storage;
+   include measured variance and unknown terms. HPC warm NFS is not laptop SSD.
+   Existing s17 resident CPU used32 cores versus4 for streaming; its speedup cannot
+   be attributed entirely to memory. Measure workers independently. Check widths
+   representative of s16–18 rather than rerunning each complete database.
+4. **Select by runtime under a RAM budget:** extend shared planning to compare
+   retention size, file/vector tiles, fusion and existing layout choices using
+   those costs, including a zero-retention candidate. Reserve runtime/allocator,
+   queues, GPU context and page-cache headroom; distinguish a total client budget
+   from principal library buffers and enforce both host/device admission. Return
+   the chosen configuration, predicted time, calibration provenance/uncertainty
+   and resource ledger; retain explicit flags and allow inspect-only planning.
+   Without suitable calibration, report that limitation and preserve a validated
+   explicit configuration. Never claim the largest fitting plan is fastest.
+5. **Extend lifetimes and storage ownership:** keep eligible intermediates across
+   forward/product/inverse boundaries and reuse a bounded pool, avoiding duplicate
+   live allocations and repeated flush/reload. Share access/scheduling interfaces
+   with file and full-resident storage; do not make a new encoder per memory tier.
+   Consider native RAM fields to avoid serialized conversion when memory permits.
+   Track eliminated backing-file extents separately: today's prefix cache does
+   not reclaim disk space. CPU arithmetic optimization remains an independent
+   route when computation dominates; GPU remains optional.
+6. **Validate selection, not every possible point:** component correctness/cost
+   curves on both backends plus existing complete endpoints guide development.
+   Complete runs are reserved for meaningful integration/selection milestones or
+   changes that component checks cannot establish, with resource admission first.
+   Preserve faster fitting alternatives and user-visible memory/time trade-offs.
+
+Current implementation is steps1 and the prepared step2 experiment, **not an
+automatic fastest selector or a hard RSS guarantee**. The principal buffer planner
+charges effective retained bytes (clamped to the stored region); process/GC peaks
+and file cache remain additional. The first prototype adds a RAM copy, synchronization
+and one initial load/final flush; partial retention can be slower. Runtime savings
+and full-encoding effects are unknown until measured. Backing-file requests may
+hit the OS cache and are not physical disk traffic. No arithmetic, canonical
+packing, secret permutation/masking or preprocessing behavior changes.

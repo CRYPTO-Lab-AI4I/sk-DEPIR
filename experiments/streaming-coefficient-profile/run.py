@@ -13,7 +13,7 @@ BASE['main'].__globals__['HERE'] = HERE
 BASE['main'].__globals__['BUDGET'] = dict(BASE['main'].__globals__['BUDGET'], cpus=4, GPUs=1)
 
 
-def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed', gpu_blocks=False, vector_read_ahead=False, dimension=22):
+def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), ('s18-byte', 18, 5, 36)), tile_words=1<<20, read_mode='packed', gpu_blocks=False, vector_read_ahead=False, dimension=22, resident_bytes=0):
     assert read_mode in ('packed', 'coalesced')
     expected = list(expected)
     assert [(r['label'], r['s'], r['fused_levels'], r['field_storage_bits']) for r in rows] == expected
@@ -28,7 +28,9 @@ def verify(rows, expected=(('s15-native', 15, 9, 0), ('s18-native', 18, 5, 0), (
         assert r.get('taylor_scratch_bytes', 0) == scratch
         # Odd in-place domains retain the existing rectangular-transpose row flags.
         flags = 2 * (1 << (dimension // 2)) if dimension % 2 and r.get('in_place',False) else 0
-        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width + scratch + flags + (2*tile_words*width if vector_read_ahead else 0)
+        resident=min(resident_bytes,(1<<dimension)*r['stored_width'])
+        assert r.get('resident_bytes',0)==resident
+        assert r['storage_host_payload_bytes'] == (4 + bool(r['field_storage_bits'])) * tile_words * width + scratch + flags + (2*tile_words*width if vector_read_ahead else 0) + resident
         samples = r['samples']
         assert len(samples) == 4 and {(a['backend'], a['inverse']) for a in samples} == {(b, i) for b in ('cpu', 'cuda-hybrid') for i in (False, True)}
         for a in samples:

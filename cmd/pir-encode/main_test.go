@@ -269,3 +269,27 @@ func TestCommandVectorWordsOverride(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandResidentOverride(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.DiskMode = "reuse"
+	r.Options.Prefix.ResidentBytes, r.Options.Full.ResidentBytes = 16, 16
+	writeRecipe(t, path, r)
+	for _, text := range []string{"64", "0"} {
+		var out, logs bytes.Buffer
+		if err := run([]string{"-config", path, "-dry-run", "-resident-bytes", text}, &out, &logs); err != nil {
+			t.Fatal(err)
+		}
+		var got report
+		if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+			t.Fatal(err)
+		}
+		want := uint64(64)
+		if text == "0" {
+			want = 0
+		}
+		if got.Plan.Options.Prefix.ResidentBytes != want || got.Plan.Options.Full.ResidentBytes != want || logs.Len() != 0 {
+			t.Fatal("resident override")
+		}
+	}
+}

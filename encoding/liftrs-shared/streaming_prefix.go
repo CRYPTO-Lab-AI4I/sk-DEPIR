@@ -221,6 +221,24 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 }
 
 func addFileFFTStats(total *fileFFTStats, current fileFFTStats) {
+	if current.Resident != nil {
+		if total.Resident == nil {
+			total.Resident = &ResidentIOStats{}
+		}
+		a, b := total.Resident, current.Resident
+		a.ResidentBytes = max(a.ResidentBytes, b.ResidentBytes)
+		a.ReadCalls += b.ReadCalls
+		a.ReadBytes += b.ReadBytes
+		a.WriteCalls += b.WriteCalls
+		a.WriteBytes += b.WriteBytes
+		a.CachedReadBytes += b.CachedReadBytes
+		a.CachedWriteBytes += b.CachedWriteBytes
+		a.LoadBytes += b.LoadBytes
+		a.FlushBytes += b.FlushBytes
+		a.Load += b.Load
+		a.Flush += b.Flush
+	}
+
 	total.ReadCalls += current.ReadCalls
 	total.WriteCalls += current.WriteCalls
 	total.ReadBytes += current.ReadBytes

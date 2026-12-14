@@ -283,9 +283,14 @@ and6.8–12.3% slower with GPU assistance;keep64-MiB defaults. [Exact wide matri
 Separating vector batches from storage/fusion tiles passed95028:bounded wide
 CPU/GPU transform means2.2%/5.7% lower than baseline,with explicit
 `VectorWords` / `-vector-words`. [Exact controlled result](experiments/streaming-vector-limit/report.md#verified-result95028).
-The [next full s16 CPU/GPU comparison](experiments/streaming-memory-s16/report.md)
-is prepared,awaiting48-GiB/job storage and long-job resource admission;no full jobs
-submitted. No new default or full s18 runtime claim.
+The full s16 schedule comparison is deferred. The next step is a
+[RAM-retention microbenchmark on both backends](experiments/streaming-resident-memory/report.md):
+`-resident-bytes` keeps a configurable part of private intermediate data in RAM
+across FFT stages, including its initial load/final flush in complete time.
+[The revised plan](docs/streaming-optimization.md#ram-budget-driven-execution-stream-083)
+targets selection of the fastest calibrated configuration under a user RAM limit,
+using component measurements and the existing full-run endpoints. Automatic runtime
+selection and a hard total-RSS limit are not implemented yet; defaults remain unchanged.
 
 ## Implementation and validation history
 

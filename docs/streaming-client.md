@@ -916,8 +916,49 @@ planning/recovery remains CUDA independent and includes the nonzero limit in sou
 binding;changing it cannot reuse a differently configured completed session.
 
 
-[Full s16 memory comparison](../experiments/streaming-memory-s16/report.md) is prepared,
-not submitted:four CPU workers,baseline64/64-MiB prefix/full tiles versus64/128 MiB,
-full fusion8→9 and fixed64-MiB vector batches on both backends. Resource plans
-fit2 GiB library buffers and512 MiB owned device cap. Full benchmark retention/
-deadlines exceed the bounded tests and await admission;no automatic promotion.
+The prepared [full s16 comparison](../experiments/streaming-memory-s16/report.md)
+is deferred in favor of the [RAM-retention/cost-model work](streaming-optimization.md#ram-budget-driven-execution-stream-083).
+
+## Retaining intermediate data in RAM
+
+`Prefix.ResidentBytes` and `Full.ResidentBytes` retain that many **serialized
+bytes** of a private in-place FFT working region across its stages. The effective
+capacity is clamped to the stored region size. CLI `-resident-bytes` overrides
+both; explicit zero resets a recipe. For example, with a recipe already selecting
+`DiskMode: "reuse"` and adequate host buffer headroom:
+
+```sh
+pir-encode -config recipe.json -dry-run -resident-bytes 268435456
+pir-encode -config recipe.json -resident-bytes 268435456
+```
+
+This selects up to256 MiB extra principal RAM for each transform, including packed
+five-byte storage when selected. The phases execute separately; this is not256 MiB
+per concurrent worker. Planning rejects nonzero retention without in-place/reuse
+storage or insufficient host buffer capacity. Tile/fusion/vector settings and
+CPU/GPU selection remain independent; GPU allocations do not increase. Nonzero
+options are included in source binding. Defaults/omitted JSON remain unchanged.
+
+The executor preloads the region prefix once, serves its reads/writes in RAM, and
+flushes dirty bytes before returning, including an error return. An unsuccessful
+flush is an error and cannot publish a valid result. It currently does not retain
+state between transforms, eliminate backing-file extents, add crash recovery or
+remove field conversion. Extra copies/synchronization and initial load/final flush
+may outweigh the saved I/O, so this is explicit and not automatically selected.
+The planner charges the effective capacity in addition to existing phase buffers;
+runtime/GC retention, queues and OS file cache require further headroom. It is not
+a hard total-RSS limit or a claim that more retained RAM always improves runtime.
+
+`StreamingIOStats.Resident` is present only when used. It records peak
+`ResidentBytes`, summed cache-served bytes, backing `Read/WriteCalls/Bytes`, preload
+`LoadBytes` and final `FlushBytes`, plus load/flush durations. Backing requests may
+hit the OS page cache; these counters are not physical disk measurements. Logical
+I/O counters keep their old meaning. Complete execution time includes preload/flush;
+FFT phase durations do not. In aggregate statistics the resident fields cover only
+cached FFT scopes, not unrelated source/pointwise/output I/O. Duration values in
+raw JSON are nanoseconds. [Implementation and failure tests](../encoding/liftrs-shared/streaming_resident.go),
+[CPU/GPU measurement plan](../experiments/streaming-resident-memory/report.md).
+
+The goal is selection by predicted runtime under a client RAM limit. Today explicit
+retention and feasible tile enumeration are implemented; the calibrated selector
+and whole-pipeline resident lifetime are subsequent work.

@@ -133,6 +133,12 @@ func newFieldRegion(file *os.File, offset, bytes uint64, bits int) (fileRegion, 
 }
 func validateFileRegion(r fileRegion) error {
 	checked, e := newFieldRegion(r.file, r.offset, r.bytes, r.fieldBits)
+	if r.resident != nil {
+		if r.resident.file != r.file || r.resident.offset != r.offset || r.resident.length != r.storedBytes(r.bytes) {
+			return fmt.Errorf("resident region ownership/extent")
+		}
+		checked.resident = r.resident
+	}
 	if e != nil || checked != r {
 		return fmt.Errorf("invalid file region")
 	}
@@ -157,7 +163,7 @@ func (r fileRegion) readFields(native []byte, offset int64) (int, error) {
 		return 0, fmt.Errorf("field read alignment")
 	}
 	raw := make([]byte, r.storedBytes(uint64(len(native))))
-	n, e := r.file.ReadAt(raw, int64(r.offset+r.storedBytes(uint64(offset))))
+	n, e := r.readPhysical(raw, int64(r.offset+r.storedBytes(uint64(offset))))
 	if n != len(raw) || (e != nil && e != io.EOF) {
 		if e == nil {
 			e = io.ErrUnexpectedEOF
@@ -181,7 +187,7 @@ func (r fileRegion) writeFields(native []byte, offset int64) (int, error) {
 	if e = p.encode(native, raw); e != nil {
 		return 0, e
 	} // Validate entire tile before mutating its private backing.
-	n, e := r.file.WriteAt(raw, int64(r.offset+r.storedBytes(uint64(offset))))
+	n, e := r.writePhysical(raw, int64(r.offset+r.storedBytes(uint64(offset))))
 	if n != len(raw) {
 		if e == nil {
 			e = io.ErrShortWrite

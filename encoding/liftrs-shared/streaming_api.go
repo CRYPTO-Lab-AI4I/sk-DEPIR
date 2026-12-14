@@ -14,11 +14,14 @@ import (
 // selects local Taylor stages. Larger tiles/fusion can trade memory for speed.
 // TaylorWords=0 retains the validated min(tile, 2^20) snapshot limit. An explicit
 // larger value is experimental tuning within the admitted tile/staging budget.
+// ResidentBytes retains serialized in-place intermediates across transform stages;
+// its RAM, preload and final flush are separately accounted, zero keeps disk I/O.
 type StreamingTileOptions struct {
 	TileBytes, TransposeEdge uint64
 	FuseLevels               int
 	TaylorReads              string
 	TaylorWords              uint64 `json:",omitempty"`
+	ResidentBytes            uint64 `json:",omitempty"` // Serialized in-place intermediate retained across FFT stages; setup/flush and extra RAM are explicit.
 	VectorWords              uint64 `json:",omitempty"` // Zero uses the storage tile; explicit smaller batches bound vector packing/kernel calls.
 }
 
@@ -95,7 +98,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 		fieldBits = 2 * h.Spec.FieldDegree
 	}
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
-		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, HostLimit: o.HostBufferLimit}
+		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, ResidentBytes: t.ResidentBytes, HostLimit: o.HostBufferLimit}
 	}
 	p, err := newFileClientPlan(h, fileClientOptions{VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {

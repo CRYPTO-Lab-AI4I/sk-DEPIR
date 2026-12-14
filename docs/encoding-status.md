@@ -162,12 +162,19 @@ uncapped larger tiles,CPU3.86%/GPU9.65% lower with identical file I/O,arithmetic
 volume,transfers/device memory. Suite RSS2.094 GiB includes reference arrays,
 not per-case client RSS. No full-size speedup/default/capacity change.
 
-[Full s16 memory comparison](../experiments/streaming-memory-s16/report.md) is
-prepared,not run:two cases per backend at4 workers,64/64→64/128-MiB prefix/full
-tiles,full fusion8→9,64-MiB vector cap. Header-only host1121.688 MiB both settings;
-device320→448 MiB for CUDA,zeroCPU GPU memory;work20 GiB includes8-GiB output.
-New48-GiB retained/job and long deadlines await admission. Proposed sequential
-GPU then CPU,not another small sweep. Main full-result cells remain unchanged.
+The [full s16 schedule comparison](../experiments/streaming-memory-s16/report.md)
+is **deferred, not submitted**. Current work is the
+[RAM-retention microbenchmark](../experiments/streaming-resident-memory/report.md)
+and [RAM-budget-driven selection plan](streaming-optimization.md#ram-budget-driven-execution-stream-083).
+New explicit `ResidentBytes` retains a serialized prefix across stages of one
+in-place transform. Effective extra principal RAM is `min(ResidentBytes, stored
+region bytes)`; GPU allocations, workfile capacity and full measured rows are
+unchanged. Zero/default is unchanged. Component timings and full-encoding benefit
+are **unmeasured**; initial load/final flush and runtime/GC overhead are additional.
+Prepared s18-field dimension22 component points use0/5/10/20 MiB retention,
+with48/53/58/68 MiB principal file buffers; this is not full s18 encoding or
+measured process RSS. CPU/GPU comparison remains within the existing HPC bounded
+allocation. Automatic fastest selection and total-RSS enforcement remain future work.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

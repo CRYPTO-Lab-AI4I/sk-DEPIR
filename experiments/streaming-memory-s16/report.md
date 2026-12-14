@@ -1,6 +1,9 @@
 # Full s16 CPU/GPU memory-schedule comparison
 
-STREAM-082, December14,2026. **Prepared, not admitted or submitted.**
+STREAM-082, December14,2026. **Deferred by the user; no jobs submitted.**
+The active work is the [RAM-retention/cost-model plan](../../docs/streaming-optimization.md#ram-budget-driven-execution-stream-083),
+using microbenchmarks instead of a full encoding at every memory point.
+The following proposal is retained for provenance, not current resource admission.
 [Shared preset/runner](run.py), [CPU wrapper](cpu.sbatch), [GPU wrapper](gpu.sbatch),
 [header-only preflight](preflight.py), [saved resource plans](preflight.json),
 [controller/compatibility tests](test_controller.py), [analyzer](analyze.py),
@@ -11,8 +14,8 @@ A future submission receipt must pin the final complete source revision.
 ## Decision and controlled settings
 
 95028 passed complete s18-field subdomain CPU/GPU checks with2.18%/5.67% lower
-transform time when larger storage/fusion kept64-MiB vector batches. This justifies
-a complete encoding check, not another small sweep or automatic default change.
+transform time when larger storage/fusion kept64-MiB vector batches. A full comparison was proposed; the user instead prioritized implementing RAM-backed
+intermediates and measuring their cost curve. No automatic default change follows.
 Use s16 first as the less costly complete-pipeline gate;32-bit arithmetic is not
 full wide s17/18 validation. Later full wide results still require their own work.
 

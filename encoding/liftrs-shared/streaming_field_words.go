@@ -51,7 +51,7 @@ func (r fileRegion) readFieldWordsCodec(words []uint64, staging []byte, offset u
 	if err != nil {
 		return 0, err
 	}
-	n, err := r.file.ReadAt(raw, physical)
+	n, err := r.readPhysical(raw, physical)
 	if n != len(raw) || (err != nil && err != io.EOF) {
 		if err == nil {
 			err = io.ErrUnexpectedEOF
@@ -91,7 +91,7 @@ func (r fileRegion) writeFieldWordsCodec(words []uint64, staging []byte, offset 
 		return 0, err
 	}
 
-	n, err := r.file.WriteAt(raw, physical)
+	n, err := r.writePhysical(raw, physical)
 	if n != len(raw) {
 		if err == nil {
 			err = io.ErrShortWrite

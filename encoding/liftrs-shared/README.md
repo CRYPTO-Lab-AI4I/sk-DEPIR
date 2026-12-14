@@ -1152,7 +1152,8 @@ ordinary Go builds can inspect plans without C++/CUDA dependencies.
 [implementation/tests](streaming_memory.go),
 [resource catalogue and complete CPU/GPU validation](../../experiments/streaming-memory-client/report.md).
 The initial spectrum keeps the same file executor; convergence with the resident
-path and RAM-backed full intermediates remain later work.
+path and RAM-backed full intermediates remain later work; a bounded serialized
+FFT-prefix cache is implemented below.
 
 `StreamingTileOptions.VectorWords` independently bounds vector packing/backend
 batches within each storage tile;zero keeps full-tile behavior. The same executor,
@@ -1162,5 +1163,20 @@ unchanged when omitted. [Units,CLI override and limits](../../docs/streaming-cli
 [ordinary correctness tests](streaming_vector_reads_test.go),
 [paired complete-transform validation](../../experiments/streaming-vector-limit/report.md).
 Bounded95028 passed on both backends with2.18%/5.67% lower complete means than
-baseline;full encoding comparison is prepared,not validated. Smaller batches mean
+baseline;full encoding comparison is deferred,not validated. Smaller batches mean
 more calls,no automatic policy or reduced principal/device admission.
+
+
+`StreamingTileOptions.ResidentBytes` / CLI `-resident-bytes` keeps a bounded
+serialized prefix of private in-place FFT storage in RAM across stages, sharing
+the existing file executor and CPU/CUDA arithmetic. Zero preserves behavior.
+Planning charges the effective capacity; initial load/final dirty flush and
+cache/backing traffic are reported in `StreamingIOStats.Resident`. Flush errors
+propagate before publication. This first scope ends at each FFT and does not
+reduce backing-file capacity or provide crash recovery. Extra copies, GC/runtime
+headroom and synchronization matter; no faster-runtime or hard-RSS promise.
+[API/CLI units and trade-offs](../../docs/streaming-client.md#retaining-intermediate-data-in-ram),
+[implementation](streaming_resident.go), [ordinary tests](streaming_resident_test.go),
+[paired CPU/GPU microbenchmark](../../experiments/streaming-resident-memory/report.md),
+[RAM-budget selection plan](../../docs/streaming-optimization.md#ram-budget-driven-execution-stream-083).
+Automatic fastest selection is not implemented yet.
