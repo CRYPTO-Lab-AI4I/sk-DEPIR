@@ -289,12 +289,16 @@ The full s16 schedule comparison is deferred.
 including load/flush; backing requests fell574.7→40 MiB. These are warm HPC NFS
 component results,not full encoding gains. `-memory-plans` now also enumerates
 feasible intermediate-retention sizes without changing tiles or GPU allocations.
-Next is [larger s16/s18-width calibration](experiments/streaming-resident-width/report.md),
-using microbenchmarks within unchanged resource limits.
+[Larger s16/s18-width calibration95052 passed](experiments/streaming-resident-width/report.md#verified-result95052):
+full retained regions lowered CPU transform means2.7%/4.2%,GPU8.2%/11.5%.
+These remain component costs,not full-size runtime estimates.
 [The revised plan](docs/streaming-optimization.md#ram-budget-driven-execution-stream-083)
 targets selection of the fastest calibrated configuration under a user RAM limit,
-using component measurements and the existing full-run endpoints. Automatic runtime
-selection and a hard total-RSS limit are not implemented yet; defaults remain unchanged.
+using component measurements and the existing full-run endpoints. `RankStreamingClientMemory` now ranks feasible plans under a RAM allowance with
+explicit headroom and a supplied complete-cost estimator. Unsupported calibration
+is counted,not guessed. [API and validation](docs/streaming-client.md#runtime-ranking-under-a-ram-allowance).
+A calibrated full-size model,automatic CLI selection and hard RSS enforcement
+remain future work;defaults unchanged.
 
 ## Implementation and validation history
 

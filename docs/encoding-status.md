@@ -190,8 +190,15 @@ traffic. Suite sampled numerical RSS404.914 MiB includes references/runtime,not
 per-case client RSS.16 numerical oracles/inverses and focused race checks passed.
 Full-size s16–20 results/projections remain unchanged. Next:
 [larger s16/s18-field retention calibration](../experiments/streaming-resident-width/report.md),
-**job95052 submitted**,with unchanged HPC allocation; width-specific timings pending. No automatic fastest
-selector,hard RSS enforcement,new default or inferred full-encoding speedup.
+**job95052 verified**. Larger dimension24 means CPU16.118→15.679 s at s16,
+15.845→15.185 s at s18;GPU6.280→5.767 s /5.015→4.439 s. Full retained RAM64/80 MiB,
+principal buffers88/128 MiB,ownedGPU8.785/19.069 MiB unchanged,context extra.
+Backing requests2365.674→128 MiB /2957.093→160 MiB. [Exact width-specific table](../experiments/streaming-resident-width/report.md#verified-result95052).
+Suite numerical RSS1446.367 MiB includes references/runtime;32 numerical checks
+passed. These are components,not full database encoding. Runtime-ranking API now
+compares feasible plans using supplied complete-cost estimates,explicit total RAM
+and headroom,with unsupported calibration left unranked. [Policy validation](../experiments/streaming-runtime-ranking/report.md).
+No shipped full-size model,automatic CLI selection,hard RSS limit or new default.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

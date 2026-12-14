@@ -21,8 +21,10 @@ prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
 Complete low-memory s17 CPU94945/audit95009 and GPU94946/audit94972 are verified;
 full s18 encoding remains unrun. Explicit bounded intermediate RAM retention is
 implemented in the shared CPU/GPU executor; first component curve95050 passed.
-Shared planning now offers feasible retention sizes;larger two-width calibration
-is next,with full-size results unchanged.
+Shared planning now offers feasible retention sizes;larger two-width95052 calibration
+passed,with full-size results unchanged. Runtime ranking under explicit RAM/headroom
+is implemented with a supplied complete-cost estimator;calibrated full-size
+models and automatic CLI selection remain future work.
 Use microbenchmarks to choose across the memory/runtime spectrum rather than full
 encoding at every point. The proposed full s16 schedule comparison is deferred.
 Automatic fastest selection under a total client RAM limit remains future work.

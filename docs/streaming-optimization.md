@@ -858,3 +858,33 @@ Larger two-width comparison **95052 submitted**;
 [receipt/source/resources/results](../experiments/streaming-resident-width/report.md#submitted95052).
 No resource increase or agent monitoring. Complete cost curves/ranking remain
 pending saved-evidence review after its completion notice.
+
+
+## Width curves verified; separate runtime policy from calibration (STREAM-085)
+
+[95052 independently verified](../experiments/streaming-resident-width/report.md#verified-result95052):
+1369 source/plugin/16 cache seals,32 CPU/GPU numerical/inverse and exact work/I/O
+controls passed. Full64/80-MiB retention at s16/s18 lowers component CPU2.72%/4.17%,
+GPU8.17%/11.50%,including load/flush. Backing requests94.59% lower;CPU vector
+phases remain dominant and unchanged near8.6–9 s. Do not treat serialized RAM
+retention as convergence with the much faster native resident endpoint. Native
+RAM layout/lifetimes and arithmetic remain candidates for larger CPU gains.
+
+`RankStreamingClientMemory` now implements the resource/ranking mechanism from
+step4:explicit total RAM minus explicit headroom,normal feasible family,complete
+runtime-estimator callback,provenance,unsupported-plan count,stable cost ordering.
+It allocates no payload and chooses no execution route automatically. Invalid
+costs/errors fail;unknown configurations do not get zero cost. Caller-supplied
+models can use component composition without a full run at each RAM point.
+No validated general full-size model or CLI auto selector is shipped yet.
+
+[Offline policy validation](../experiments/streaming-runtime-ranking/report.md)
+uses existing complete small95011 CPU/GPU costs for exact anchor selection under
+three budgets,plus quarter/half held-out interpolation in the95052 component
+curves. No new encoding/GPU allocation is needed for pure ranking. Full-size
+resource/timing rows unchanged. Next develop complete-cost composition and
+model applicability/uncertainty across geometry,workers and storage,using existing
+endpoints and focused missing component measurements;wire CLI selection only
+where calibration supports it. Keep native-RAM/lifetime/arithmetic improvements
+separate from the ranking mechanism and validate both execution backends when
+changing numerical/storage behavior.

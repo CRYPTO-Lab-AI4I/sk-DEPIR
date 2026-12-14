@@ -1,6 +1,6 @@
 # RAM-retention calibration across field widths
 
-STREAM-084, December14,2026. **Submitted95052; numerical results pending.**
+STREAM-084, December14,2026. **95052 passed and independently verified on CPU and GPU.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared width-aware fixture](../../encoding/liftrs-shared/streaming_resident_profile_test.go),
@@ -109,3 +109,43 @@ namespace/free-space and exact Slurm preflight passed. Results: `runs/width-01/`
 log: `slurm-95052.log`; cache: `.cache/liftrs/streaming-resident-width/width-01/`.
 Same resource envelope;no full database or larger request. Completion notifier
 registered outside Git. No agent monitoring;verify evidence after terminal notice.
+
+
+## Verified result95052
+
+[Raw results](runs/width-01/results.json), [independent analysis](runs/width-01/analysis.json),
+[cases](runs/width-01/cases.json), [profile](runs/width-01/profile.log),
+[scheduler log](slurm-95052.log). Source1369 files match immutable
+`c2bf9a01f41cbf9e8b275f73698935cbadc3737d`;plugin and16 retained payload hashes
+(1056 MiB),32 CPU/GPU forward/inverse checks and exact per-width logical-I/O,
+callback arithmetic/transfer/device controls passed. Seven commands zero,no guards.
+Controller515.558 s (8 min35.558 s);numerical435.726 s;sampled numerical peak
+RSS1446.367 MiB includes references/runtime,not per-case client RSS. Profiles and
+both reusable synthetic caches retained.95050 race remains valid;no concurrency
+implementation changed or repeated race allocation.
+
+| Field | Extra retained RAM | Principal file buffers | CPU mean complete transform | GPU-assisted mean complete transform | Backing read+write requests |
+|---|---:|---:|---:|---:|---:|
+|s16|0 MiB|24 MiB|16.118062 s|6.280268 s|2365.674 MiB|
+|s16|16 MiB|40 MiB|15.954757 s|6.046189 s|1903.971 MiB|
+|s16|32 MiB|56 MiB|15.792918 s|5.981385 s|1352.443 MiB|
+|s16|64 MiB|88 MiB|15.679089 s (2.72% lower)|5.767431 s (8.17% lower)|128 MiB|
+|s18|0 MiB|48 MiB|15.845000 s|5.015389 s|2957.093 MiB|
+|s18|20 MiB|68 MiB|15.587626 s|4.897174 s|2379.963 MiB|
+|s18|40 MiB|88 MiB|15.445267 s|4.715353 s|1690.553 MiB|
+|s18|80 MiB|128 MiB|15.184502 s (4.17% lower)|4.438720 s (11.50% lower)|160 MiB|
+
+Forward/inverse means,fixed order,profiled warm HPC NFS,all include preload,dirty
+flush and fsync. Owned GPU remains8.785 MiB at s16/19.069 MiB at s18,zeroCPU,
+context extra. Full retention reduces backing requests94.59%,but CPU rows+columns
+still take8.61 s at s16/8.99 s at s18. Retention does not remove arithmetic,
+packing/conversion or GPU transfers. This confirms width/size-specific costs and
+modest CPU benefits;do not multiply a small-curve reduction into full s18 runtime.
+Different logical/serialized tile sizes mean cross-field times do not isolate
+field multiplication cost. No global32/36 encoding was run.
+
+Continue with [runtime ranking policy and offline calibration checks](../streaming-runtime-ranking/report.md).
+Use full-client anchors for complete prediction and component curves only within
+their supported scope. No additional encoding run is needed to validate sorting,
+RAM admission and missing-calibration handling. Larger native-RAM/cache lifetimes
+and CPU arithmetic remain potential mechanisms;no default or full-size ETA change.

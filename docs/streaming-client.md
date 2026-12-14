@@ -980,3 +980,41 @@ verified the cache and measured6.6% CPU/15.2% GPU-assisted lower bounded transfo
 means with20 MiB extra RAM. This does not rank full-client candidates. Calibration
 of larger working regions and both arithmetic widths precedes runtime selection.
 Explicit options/defaults remain available and no plan is selected automatically.
+
+
+## Runtime ranking under a RAM allowance
+
+`RankStreamingClientMemory(header, options, budget, estimate)` combines resource
+admission and predicted runtime. `StreamingMemoryBudget.TotalBytes` is the user
+allowance; `HeadroomBytes` is an explicit reservation for runtime/GC,queues and
+file cache. The principal cap is their difference,also respecting a smaller
+nonzero `options.HostBufferLimit` (zero derives it). Device limits and explicit
+workers/backend/layout stay fixed. This is planning,not OS enforcement of RSS.
+
+The supplied `StreamingRuntimeEstimator` receives each normal complete plan and
+returns positive finite predicted seconds with calibration provenance. It must
+include source verification,setup/load,encoding,output and persistence within a
+documented boundary. For unsupported configurations return
+`ErrStreamingRuntimeUncalibrated`. Other errors or malformed estimates reject
+ranking. `Choices` are sorted by seconds,stable for ties; `Uncalibrated` counts
+feasible plans that could not be ranked. An empty calibrated set stays empty.
+The first choice is fastest only among calibrated members of the bounded family,
+not every possible implementation. No numerical execution or CUDA initialization
+occurs during ranking;default APIs/flags remain unchanged.
+
+For example,with a deployment-calibrated callback `estimate`:
+
+```go
+ranking, err := liftrs.RankStreamingClientMemory(header, options,
+    liftrs.StreamingMemoryBudget{TotalBytes: 16 << 30, HeadroomBytes: 4 << 30}, estimate)
+// Handle err and an empty Choices list. Review Uncalibrated and model provenance
+// before explicitly choosing ranking.Choices[0].Plan.Options for encoding.
+```
+
+The12-GiB difference in this example is a principal-buffer cap,not measured RSS
+headroom for every deployment. `estimate` is caller supplied;the library does not
+ship a validated full-size automatic cost model or CLI model loader yet. Component
+curves95050/95052 alone cannot predict complete encoding. Existing full CPU/GPU
+anchors validate admission/ranking without rerunning encoding at every point;
+[offline policy checks and limitations](../experiments/streaming-runtime-ranking/report.md),
+[implementation](../encoding/liftrs-shared/streaming_runtime.go).

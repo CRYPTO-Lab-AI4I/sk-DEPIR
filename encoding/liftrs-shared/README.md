@@ -1189,3 +1189,13 @@ explicit retention is a floor and the original baseline stays first. This change
 only inspectable candidate planning,not execution defaults or worker/GPU/file
 capacity at fixed tiles. [Admission tests](streaming_memory_test.go),
 [verified cache curve95050](../../experiments/streaming-resident-memory/report.md#verified-result95050).
+
+
+`RankStreamingClientMemory` adds explicit total RAM/headroom and complete-cost
+ranking over that same family using a supplied `StreamingRuntimeEstimator`.
+Uncalibrated configurations are counted/omitted,invalid estimates fail,and ties
+preserve baseline order;no automatic execution or CUDA initialization. This is
+not a shipped full-size calibrated selector or hard RSS limit.
+[Public API/usage](../../docs/streaming-client.md#runtime-ranking-under-a-ram-allowance),
+[implementation](streaming_runtime.go), [ordinary CPU/CUDA-plan/anchor tests](streaming_runtime_test.go),
+[reproducible offline validation](../../experiments/streaming-runtime-ranking/report.md).

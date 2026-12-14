@@ -1,0 +1,1786 @@
+[
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 32,
+    "forward_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+    "label": "s16-byte",
+    "oracle_seconds": 9.935447888,
+    "resident_bytes": 0,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.8472048340000001
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.054680678999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.0482005840000013
+          }
+        },
+        "columns_seconds": 4.193347943,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "rows_seconds": 4.486840888,
+        "taylor_seconds": 6.940321445,
+        "total_seconds": 16.41444982,
+        "transpose_seconds": 0.786211263,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.843885928
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 7.879748643999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.1020889169999983
+          }
+        },
+        "columns_seconds": 4.168821883,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "rows_seconds": 4.34251023,
+        "taylor_seconds": 6.532879126,
+        "total_seconds": 15.821673185,
+        "transpose_seconds": 0.76940003,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.034302123000000004
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.088620651
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.925057366
+          }
+        },
+        "columns_seconds": 0.356636221,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "rows_seconds": 0.398018933,
+        "taylor_seconds": 4.98428849,
+        "total_seconds": 6.505385836,
+        "transpose_seconds": 0.749591192,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.03411038699999999
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.08841113400000002
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.9798256790000011
+          }
+        },
+        "columns_seconds": 0.358639668,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "rows_seconds": 0.35467886,
+        "taylor_seconds": 4.646518969,
+        "total_seconds": 6.055150015,
+        "transpose_seconds": 0.676488722,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 25165824,
+    "stored_width": 4,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 4194304,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 4
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 32,
+    "forward_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+    "label": "s16-byte",
+    "oracle_seconds": 9.947912187,
+    "resident_bytes": 16777216,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.8583737160000001
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.031929822999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.0444282319999987
+          }
+        },
+        "columns_seconds": 4.22815918,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 16777216,
+          "ReadCalls": 52372,
+          "ReadBytes": 1472204768,
+          "WriteCalls": 50062,
+          "WriteBytes": 524253184,
+          "CachedReadBytes": 337353376,
+          "CachedWriteBytes": 180332544,
+          "LoadBytes": 16777216,
+          "FlushBytes": 16777216,
+          "Load": 68008488,
+          "Flush": 6745422
+        },
+        "rows_seconds": 4.423422366,
+        "taylor_seconds": 6.650997036,
+        "total_seconds": 16.06954323,
+        "transpose_seconds": 0.668727984,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.833799372
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.043046607
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.096107956000001
+          }
+        },
+        "columns_seconds": 4.176981644,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 16777216,
+          "ReadCalls": 52372,
+          "ReadBytes": 1472204768,
+          "WriteCalls": 50062,
+          "WriteBytes": 524253184,
+          "CachedReadBytes": 337353376,
+          "CachedWriteBytes": 180332544,
+          "LoadBytes": 16777216,
+          "FlushBytes": 16777216,
+          "Load": 2780782,
+          "Flush": 4448824
+        },
+        "rows_seconds": 4.488181518,
+        "taylor_seconds": 6.454296615,
+        "total_seconds": 15.839970774,
+        "transpose_seconds": 0.678957004,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.033931369999999995
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.087473832
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.907679850999999
+          }
+        },
+        "columns_seconds": 0.343382997,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 16777216,
+          "ReadCalls": 52372,
+          "ReadBytes": 1472204768,
+          "WriteCalls": 50062,
+          "WriteBytes": 524253184,
+          "CachedReadBytes": 337353376,
+          "CachedWriteBytes": 180332544,
+          "LoadBytes": 16777216,
+          "FlushBytes": 16777216,
+          "Load": 53926355,
+          "Flush": 6692189
+        },
+        "rows_seconds": 0.342568714,
+        "taylor_seconds": 4.68803157,
+        "total_seconds": 6.140891662,
+        "transpose_seconds": 0.665051215,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.033964669
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.08761234699999998
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.9429666349999997
+          }
+        },
+        "columns_seconds": 0.343536506,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 16777216,
+          "ReadCalls": 52372,
+          "ReadBytes": 1472204768,
+          "WriteCalls": 50062,
+          "WriteBytes": 524253184,
+          "CachedReadBytes": 337353376,
+          "CachedWriteBytes": 180332544,
+          "LoadBytes": 16777216,
+          "FlushBytes": 16777216,
+          "Load": 2793626,
+          "Flush": 6358478
+        },
+        "rows_seconds": 0.352395347,
+        "taylor_seconds": 4.528534456,
+        "total_seconds": 5.951485802,
+        "transpose_seconds": 0.665175263,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 41943040,
+    "stored_width": 4,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 4194304,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 4
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 32,
+    "forward_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+    "label": "s16-byte",
+    "oracle_seconds": 9.968083624,
+    "resident_bytes": 33554432,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.856913062
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.040055450999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.0773247439999976
+          }
+        },
+        "columns_seconds": 4.169554813,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 33554432,
+          "ReadCalls": 35030,
+          "ReadBytes": 1049064768,
+          "WriteCalls": 33368,
+          "WriteBytes": 369074176,
+          "CachedReadBytes": 777270592,
+          "CachedWriteBytes": 352288768,
+          "LoadBytes": 33554432,
+          "FlushBytes": 33554432,
+          "Load": 130775330,
+          "Flush": 13493876
+        },
+        "rows_seconds": 4.467831448,
+        "taylor_seconds": 6.553304963,
+        "total_seconds": 15.968962158,
+        "transpose_seconds": 0.602354281,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.8167753069999999
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 7.955146003000002
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.0863751719999986
+          }
+        },
+        "columns_seconds": 4.119255592,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 33554432,
+          "ReadCalls": 35030,
+          "ReadBytes": 1049064768,
+          "WriteCalls": 33368,
+          "WriteBytes": 369074176,
+          "CachedReadBytes": 777270592,
+          "CachedWriteBytes": 352288768,
+          "LoadBytes": 33554432,
+          "FlushBytes": 33554432,
+          "Load": 5747504,
+          "Flush": 8920171
+        },
+        "rows_seconds": 4.4376524889999995,
+        "taylor_seconds": 6.35831906,
+        "total_seconds": 15.616874354,
+        "transpose_seconds": 0.649719381,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.034157671
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.086848331
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.8979299380000006
+          }
+        },
+        "columns_seconds": 0.344263529,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 33554432,
+          "ReadCalls": 35030,
+          "ReadBytes": 1049064768,
+          "WriteCalls": 33368,
+          "WriteBytes": 369074176,
+          "CachedReadBytes": 777270592,
+          "CachedWriteBytes": 352288768,
+          "LoadBytes": 33554432,
+          "FlushBytes": 33554432,
+          "Load": 121098281,
+          "Flush": 13352672
+        },
+        "rows_seconds": 0.339266145,
+        "taylor_seconds": 4.521193317,
+        "total_seconds": 6.007782464,
+        "transpose_seconds": 0.618172346,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.034443296000000005
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.086866966
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.9252605390000003
+          }
+        },
+        "columns_seconds": 0.341688323,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 33554432,
+          "ReadCalls": 35030,
+          "ReadBytes": 1049064768,
+          "WriteCalls": 33368,
+          "WriteBytes": 369074176,
+          "CachedReadBytes": 777270592,
+          "CachedWriteBytes": 352288768,
+          "LoadBytes": 33554432,
+          "FlushBytes": 33554432,
+          "Load": 5241197,
+          "Flush": 8882006
+        },
+        "rows_seconds": 0.345849954,
+        "taylor_seconds": 4.468174809,
+        "total_seconds": 5.95498741,
+        "transpose_seconds": 0.711216138,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 58720256,
+    "stored_width": 4,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 4194304,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 4
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 32,
+    "forward_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+    "label": "s16-byte",
+    "oracle_seconds": 9.888733816,
+    "resident_bytes": 67108864,
+    "s": 16,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.847344842
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.073753312000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.061922219999998
+          }
+        },
+        "columns_seconds": 4.167930235,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 67108864,
+          "ReadCalls": 8,
+          "ReadBytes": 67108864,
+          "WriteCalls": 8,
+          "WriteBytes": 67108864,
+          "CachedReadBytes": 1792780928,
+          "CachedWriteBytes": 687808512,
+          "LoadBytes": 67108864,
+          "FlushBytes": 67108864,
+          "Load": 237034590,
+          "Flush": 26699604
+        },
+        "rows_seconds": 4.494971489,
+        "taylor_seconds": 6.324472054,
+        "total_seconds": 15.827631024,
+        "transpose_seconds": 0.527382802,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.8386589420000001
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 7.972224892999998
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.0979232949999993
+          }
+        },
+        "columns_seconds": 4.108373532,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 0,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 67108864,
+          "ReadCalls": 8,
+          "ReadBytes": 67108864,
+          "WriteCalls": 8,
+          "WriteBytes": 67108864,
+          "CachedReadBytes": 1792780928,
+          "CachedWriteBytes": 687808512,
+          "LoadBytes": 67108864,
+          "FlushBytes": 67108864,
+          "Load": 11803176,
+          "Flush": 17263355
+        },
+        "rows_seconds": 4.451653554,
+        "taylor_seconds": 6.343430786,
+        "total_seconds": 15.530547403,
+        "transpose_seconds": 0.538703696,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.035462086
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.08731920599999998
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.9282419550000003
+          }
+        },
+        "columns_seconds": 0.337396787,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "5e00f6762af68f8dbae9a0b6ecb35a918061ecc82217156e72da3699ed072d37",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 67108864,
+          "ReadCalls": 8,
+          "ReadBytes": 67108864,
+          "WriteCalls": 8,
+          "WriteBytes": 67108864,
+          "CachedReadBytes": 1792780928,
+          "CachedWriteBytes": 687808512,
+          "LoadBytes": 67108864,
+          "FlushBytes": 67108864,
+          "Load": 163983074,
+          "Flush": 26620860
+        },
+        "rows_seconds": 0.334521772,
+        "taylor_seconds": 4.388048906,
+        "total_seconds": 5.838644359,
+        "transpose_seconds": 0.537546628,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.035827415
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.08725452500000003
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 0.9359238280000006
+          }
+        },
+        "columns_seconds": 0.333812373,
+        "gpu_D2H_payload_bytes": 553590784,
+        "gpu_H2D_payload_bytes": 4780761088,
+        "gpu_taylor_source_return_bytes_saved": 4227170304,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d7f966b4f39284220826b13448cc6a9ad28a6a1f44371e4540ba5876e66ba8b1",
+        "owned_device_bytes": 9211444,
+        "read_bytes": 1792780928,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 67108864,
+          "ReadCalls": 8,
+          "ReadBytes": 67108864,
+          "WriteCalls": 8,
+          "WriteBytes": 67108864,
+          "CachedReadBytes": 1792780928,
+          "CachedWriteBytes": 687808512,
+          "LoadBytes": 67108864,
+          "FlushBytes": 67108864,
+          "Load": 12005220,
+          "Flush": 17479751
+        },
+        "rows_seconds": 0.337104293,
+        "taylor_seconds": 4.386422234,
+        "total_seconds": 5.69621849,
+        "transpose_seconds": 0.557609032,
+        "write_bytes": 687808512,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 92274688,
+    "stored_width": 4,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 4194304,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 4
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 36,
+    "forward_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+    "label": "s18-byte",
+    "oracle_seconds": 10.587923488,
+    "resident_bytes": 0,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.9212884330000002
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.566224545
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.7961588229999954
+          }
+        },
+        "columns_seconds": 4.5295705139999995,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "rows_seconds": 4.634706905,
+        "taylor_seconds": 6.217656398,
+        "total_seconds": 16.120467769,
+        "transpose_seconds": 0.722579174,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.991304139
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.648885934
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.8253783489999984
+          }
+        },
+        "columns_seconds": 4.567851969,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "rows_seconds": 4.608147492,
+        "taylor_seconds": 5.773859827,
+        "total_seconds": 15.569533069,
+        "transpose_seconds": 0.59569461,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.049457083
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.11704036200000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.2747011779999984
+          }
+        },
+        "columns_seconds": 0.370753334,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "rows_seconds": 0.341069056,
+        "taylor_seconds": 3.824500391,
+        "total_seconds": 5.192205248,
+        "transpose_seconds": 0.614074673,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.04763994
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.109054535
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.268251196000001
+          }
+        },
+        "columns_seconds": 0.343428821,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "rows_seconds": 0.341700263,
+        "taylor_seconds": 3.254336842,
+        "total_seconds": 4.838573033,
+        "transpose_seconds": 0.827720049,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 50331648,
+    "stored_width": 5,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 8388608,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 8
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 36,
+    "forward_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+    "label": "s18-byte",
+    "oracle_seconds": 10.628717861,
+    "resident_bytes": 20971520,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.956482676
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.540175983000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.801430665000002
+          }
+        },
+        "columns_seconds": 4.560843901,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 20971520,
+          "ReadCalls": 52373,
+          "ReadBytes": 1840255960,
+          "WriteCalls": 50063,
+          "WriteBytes": 655316480,
+          "CachedReadBytes": 421691720,
+          "CachedWriteBytes": 225415680,
+          "LoadBytes": 20971520,
+          "FlushBytes": 20971520,
+          "Load": 93456925,
+          "Flush": 8330306
+        },
+        "rows_seconds": 4.55615609,
+        "taylor_seconds": 5.905715766,
+        "total_seconds": 15.780215092,
+        "transpose_seconds": 0.628013627,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.9874094479999999
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.464639177999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.8220458690000054
+          }
+        },
+        "columns_seconds": 4.506078361,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 20971520,
+          "ReadCalls": 52373,
+          "ReadBytes": 1840255960,
+          "WriteCalls": 50063,
+          "WriteBytes": 655316480,
+          "CachedReadBytes": 421691720,
+          "CachedWriteBytes": 225415680,
+          "LoadBytes": 20971520,
+          "FlushBytes": 20971520,
+          "Load": 3364073,
+          "Flush": 5578523
+        },
+        "rows_seconds": 4.525707112,
+        "taylor_seconds": 5.733162157,
+        "total_seconds": 15.395036708,
+        "transpose_seconds": 0.575369687,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.048656935000000005
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.115105233
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.4060284609999982
+          }
+        },
+        "columns_seconds": 0.351865104,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 20971520,
+          "ReadCalls": 52373,
+          "ReadBytes": 1840255960,
+          "WriteCalls": 50063,
+          "WriteBytes": 655316480,
+          "CachedReadBytes": 421691720,
+          "CachedWriteBytes": 225415680,
+          "LoadBytes": 20971520,
+          "FlushBytes": 20971520,
+          "Load": 73449899,
+          "Flush": 8084839
+        },
+        "rows_seconds": 0.344486077,
+        "taylor_seconds": 3.571487183,
+        "total_seconds": 5.070480363,
+        "transpose_seconds": 0.663961256,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.049191019
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.11240161300000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.407746718000002
+          }
+        },
+        "columns_seconds": 0.351130846,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 20971520,
+          "ReadCalls": 52373,
+          "ReadBytes": 1840255960,
+          "WriteCalls": 50063,
+          "WriteBytes": 655316480,
+          "CachedReadBytes": 421691720,
+          "CachedWriteBytes": 225415680,
+          "LoadBytes": 20971520,
+          "FlushBytes": 20971520,
+          "Load": 3525531,
+          "Flush": 5506699
+        },
+        "rows_seconds": 0.335851953,
+        "taylor_seconds": 3.410173733,
+        "total_seconds": 4.723866928,
+        "transpose_seconds": 0.596004686,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 71303168,
+    "stored_width": 5,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 8388608,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 8
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 36,
+    "forward_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+    "label": "s18-byte",
+    "oracle_seconds": 10.668353536,
+    "resident_bytes": 41943040,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.9558600530000001
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.610609314999998
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.773475132
+          }
+        },
+        "columns_seconds": 4.628732393,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 41943040,
+          "ReadCalls": 35031,
+          "ReadBytes": 1311330960,
+          "WriteCalls": 33369,
+          "WriteBytes": 461342720,
+          "CachedReadBytes": 971588240,
+          "CachedWriteBytes": 440360960,
+          "LoadBytes": 41943040,
+          "FlushBytes": 41943040,
+          "Load": 198336020,
+          "Flush": 15911875
+        },
+        "rows_seconds": 4.549281754,
+        "taylor_seconds": 5.657252796,
+        "total_seconds": 15.63502031,
+        "transpose_seconds": 0.545566836,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.9878051299999998
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.397928537
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.793395898999999
+          }
+        },
+        "columns_seconds": 4.486846634,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 41943040,
+          "ReadCalls": 35031,
+          "ReadBytes": 1311330960,
+          "WriteCalls": 33369,
+          "WriteBytes": 461342720,
+          "CachedReadBytes": 971588240,
+          "CachedWriteBytes": 440360960,
+          "LoadBytes": 41943040,
+          "FlushBytes": 41943040,
+          "Load": 7120268,
+          "Flush": 10741319
+        },
+        "rows_seconds": 4.480874131,
+        "taylor_seconds": 5.610009444,
+        "total_seconds": 15.255514157,
+        "transpose_seconds": 0.596132108,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.049602776999999994
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.11549253799999998
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.3798720650000007
+          }
+        },
+        "columns_seconds": 0.340492869,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 41943040,
+          "ReadCalls": 35031,
+          "ReadBytes": 1311330960,
+          "WriteCalls": 33369,
+          "WriteBytes": 461342720,
+          "CachedReadBytes": 971588240,
+          "CachedWriteBytes": 440360960,
+          "LoadBytes": 41943040,
+          "FlushBytes": 41943040,
+          "Load": 135357867,
+          "Flush": 16208079
+        },
+        "rows_seconds": 0.338142222,
+        "taylor_seconds": 3.414135773,
+        "total_seconds": 4.95605177,
+        "transpose_seconds": 0.662792452,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.047594101
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.115510846
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.2664212529999992
+          }
+        },
+        "columns_seconds": 0.361034193,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 41943040,
+          "ReadCalls": 35031,
+          "ReadBytes": 1311330960,
+          "WriteCalls": 33369,
+          "WriteBytes": 461342720,
+          "CachedReadBytes": 971588240,
+          "CachedWriteBytes": 440360960,
+          "LoadBytes": 41943040,
+          "FlushBytes": 41943040,
+          "Load": 7142138,
+          "Flush": 10635129
+        },
+        "rows_seconds": 0.338420955,
+        "taylor_seconds": 3.158660877,
+        "total_seconds": 4.474655142,
+        "transpose_seconds": 0.548983462,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 92274688,
+    "stored_width": 5,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 8388608,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 8
+  },
+  {
+    "dimension": 24,
+    "elements": 16777216,
+    "field_storage_bits": 36,
+    "forward_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+    "fused_levels": 5,
+    "gpu_blocks": true,
+    "in_place": true,
+    "input_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+    "label": "s18-byte",
+    "oracle_seconds": 10.654494934,
+    "resident_bytes": 83886080,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.927634566
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.425102318999999
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.774742451000003
+          }
+        },
+        "columns_seconds": 4.480557121,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 83886080,
+          "ReadCalls": 10,
+          "ReadBytes": 83886080,
+          "WriteCalls": 10,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 2240976160,
+          "CachedWriteBytes": 859760640,
+          "LoadBytes": 83886080,
+          "FlushBytes": 83886080,
+          "Load": 267554793,
+          "Flush": 33282593
+        },
+        "rows_seconds": 4.5105155759999995,
+        "taylor_seconds": 5.447789355,
+        "total_seconds": 15.287544886,
+        "transpose_seconds": 0.487986499,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cpu",
+        "callbacks": {
+          "CPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.9798894079999999
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 8.443929202
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 2.781742879999999
+          }
+        },
+        "columns_seconds": 4.512915089,
+        "gpu_D2H_payload_bytes": 0,
+        "gpu_H2D_payload_bytes": 0,
+        "gpu_taylor_source_return_bytes_saved": 0,
+        "gpu_tile_calls": 0,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 0,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 83886080,
+          "ReadCalls": 10,
+          "ReadBytes": 83886080,
+          "WriteCalls": 10,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 2240976160,
+          "CachedWriteBytes": 859760640,
+          "LoadBytes": 83886080,
+          "FlushBytes": 83886080,
+          "Load": 27582317,
+          "Flush": 21165046
+        },
+        "rows_seconds": 4.477994365,
+        "taylor_seconds": 5.501113107,
+        "total_seconds": 15.081459226,
+        "transpose_seconds": 0.487698959,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.046187554
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.12215228600000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.2704945769999985
+          }
+        },
+        "columns_seconds": 0.359540735,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": false,
+        "oracle_matches": true,
+        "output_sha256": "63a4575a6ea5662b2ca989c88a767ce8903850ae6bbbb3dcf18474b475ec9d0e",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 83886080,
+          "ReadCalls": 10,
+          "ReadBytes": 83886080,
+          "WriteCalls": 10,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 2240976160,
+          "CachedWriteBytes": 859760640,
+          "LoadBytes": 83886080,
+          "FlushBytes": 83886080,
+          "Load": 214130214,
+          "Flush": 33435104
+        },
+        "rows_seconds": 0.32978245,
+        "taylor_seconds": 3.0848933,
+        "total_seconds": 4.551562786,
+        "transpose_seconds": 0.484666938,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      },
+      {
+        "backend": "cuda-hybrid",
+        "callbacks": {
+          "GPU_fused_blocks": {
+            "calls": 16,
+            "words": 16777216,
+            "target_words": 0,
+            "seconds": 0.049112984000000005
+          },
+          "vectors": {
+            "calls": 32,
+            "words": 33554432,
+            "target_words": 33554432,
+            "seconds": 0.11065158300000001
+          },
+          "windows": {
+            "calls": 1195,
+            "words": 1144858624,
+            "target_words": 88066048,
+            "seconds": 1.2674988219999996
+          }
+        },
+        "columns_seconds": 0.329956547,
+        "gpu_D2H_payload_bytes": 1107181568,
+        "gpu_H2D_payload_bytes": 9561522176,
+        "gpu_taylor_source_return_bytes_saved": 8454340608,
+        "gpu_tile_calls": 1243,
+        "inverse": true,
+        "oracle_matches": true,
+        "output_sha256": "d134df3a31965b264dc4938fe850cb45979d1b818a57cdc01904bec5b36ced48",
+        "owned_device_bytes": 19995404,
+        "read_bytes": 2240976160,
+        "read_calls": 69469,
+        "resident_io": {
+          "ResidentBytes": 83886080,
+          "ReadCalls": 10,
+          "ReadBytes": 83886080,
+          "WriteCalls": 10,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 2240976160,
+          "CachedWriteBytes": 859760640,
+          "LoadBytes": 83886080,
+          "FlushBytes": 83886080,
+          "Load": 14247717,
+          "Flush": 21916601
+        },
+        "rows_seconds": 0.326152119,
+        "taylor_seconds": 3.093996878,
+        "total_seconds": 4.325877578,
+        "transpose_seconds": 0.476027875,
+        "write_bytes": 859760640,
+        "write_calls": 66779
+      }
+    ],
+    "storage_host_payload_bytes": 134217728,
+    "stored_width": 5,
+    "taylor_read_mode": "coalesced",
+    "taylor_scratch_bytes": 8388608,
+    "tile_words": 1048576,
+    "transpose_edge": 512,
+    "vector_words": 1048576,
+    "width": 8
+  }
+]
