@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-14 17:12 | STREAM-085 | Completed | [95052 verified; RAM runtime-ranking API and offline policy checks passed](2026-12-14-1712-codex-stream-085-completed.md) |
 | 2026-12-14 17:05 | STREAM-085 | Started | [Verify95052 and continue RAM-budget scheduling](2026-12-14-1705-codex-stream-085-started.md) |
 | 2026-12-14 16:56 | STREAM-084 | Handoff | [95050 verified; retention plans implemented; wider CPU/GPU95052 submitted](2026-12-14-1656-codex-stream-084-handoff.md) |
 | 2026-12-14 16:49 | STREAM-084 | Started | [Verify95050 and continue RAM-budget calibration](2026-12-14-1649-codex-stream-084-started.md) |

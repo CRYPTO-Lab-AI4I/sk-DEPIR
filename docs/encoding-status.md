@@ -197,7 +197,9 @@ Backing requests2365.674→128 MiB /2957.093→160 MiB. [Exact width-specific ta
 Suite numerical RSS1446.367 MiB includes references/runtime;32 numerical checks
 passed. These are components,not full database encoding. Runtime-ranking API now
 compares feasible plans using supplied complete-cost estimates,explicit total RAM
-and headroom,with unsupported calibration left unranked. [Policy validation](../experiments/streaming-runtime-ranking/report.md).
+and headroom,with unsupported calibration left unranked. [Offline policy validation passed](../experiments/streaming-runtime-ranking/report.md#verified-offline-result):six complete small CPU/GPU anchors selected under exact budgets;
+eight held-out same-geometry component predictions had at most1.751% residual,
+not a full-size/runtime-confidence claim.
 No shipped full-size model,automatic CLI selection,hard RSS limit or new default.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

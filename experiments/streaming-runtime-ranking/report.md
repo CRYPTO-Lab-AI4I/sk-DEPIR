@@ -1,6 +1,6 @@
 # RAM-budget runtime ranking
 
-STREAM-085, December14,2026. **Prepared offline policy validation.**
+STREAM-085, December14,2026. **Offline policy validation passed.**
 [Runner](run.py), [ranking API](../../encoding/liftrs-shared/streaming_runtime.go),
 [ordinary tests](../../encoding/liftrs-shared/streaming_runtime_test.go),
 [historical complete anchors95011](../streaming-memory-client/report.md#verified-result95011),
@@ -71,3 +71,34 @@ Next: calibrate complete cost composition across supported geometries/workers,
 then wire a reviewed model into CLI selection. Current complete anchors are small
 s10 only;component data for s16/s18 does not establish a full-size cost model.
 No full-size runtime/default/feasibility estimate changes from this policy test.
+
+
+## Verified offline result
+
+[Results/input hashes](runs/offline-01/results.json),
+[ordinary test JSONL](runs/offline-01/ordinary-tests.jsonl),
+[stderr](runs/offline-01/ordinary-tests.stderr.log). Source
+`611727bf61c9b3729766f9b630d43d066f069e8a`;elapsed3.569 s,ordinary command zero.
+Four test groups passed including six real-anchor selections and eight held-out
+component predictions. No numerical encoding,GPU execution or Slurm job launched.
+
+| Historical complete anchors replayed | Principal cap15.238 MiB | One byte below21.238 MiB | Principal cap21.238 MiB |
+|---|---|---|---|
+|CPU|baseline,9.855075 s|baseline,9.855075 s|larger tile+fusion,9.195706 s|
+|GPU-assisted|baseline,8.512515 s|baseline,8.512515 s|larger tile+fusion,8.451162 s|
+
+These are saved profiled95011 complete API-total times,not newly measured runtime.
+The offline policy test adds16 MiB artificial headroom to each principal cap;it
+does not model actual small-client RSS. At the larger cap,3 configurations have
+anchor costs and9 remain uncalibrated;the selected result is best only among
+known candidates. Unsupported retention schedules were not silently treated as
+fast or assigned component-only costs. Synthetic middle-point and tie tests also
+passed,so the policy does not simply choose maximum RAM.
+
+Within each95052 exact-geometry curve,zero/full-retention interpolation predicted
+held-out quarter/half means with maximum absolute error **1.751%** (s16 GPU quarter).
+CPU maximum0.669%;s18 GPU maximum0.530%. These are screening residuals on single
+forward/inverse means,not a confidence bound or validation at larger dimensions.
+This supports a simple local interpolation ingredient;it does not supply setup,
+output,worker/shape scaling or complete full-client costs. No full-size automatic
+model,CLI selection,default or s18 ETA change is justified by this offline result.

@@ -888,3 +888,12 @@ endpoints and focused missing component measurements;wire CLI selection only
 where calibration supports it. Keep native-RAM/lifetime/arithmetic improvements
 separate from the ranking mechanism and validate both execution backends when
 changing numerical/storage behavior.
+
+
+Offline validation passed: six95011 complete CPU/GPU anchor selections obeyed
+exact RAM boundaries;unknown candidate counts were retained. Eight held-out
+quarter/half component predictions from95052 zero/full interpolation had maximum
+absolute residual1.751% (CPU0.669%). This is exact-geometry screening,not a
+full-size or statistical bound. [Reproducible result](../experiments/streaming-runtime-ranking/report.md#verified-offline-result).
+No new encoding job was needed. Next remains complete-cost composition/calibration,
+not repeated full encodings at every memory point.
