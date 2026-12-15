@@ -918,3 +918,9 @@ or a full-size cost model. Use recorded residuals/fixed-cost variability before
 choosing broader component calibration or automatic deployment. Existing s16–18
 estimates/defaults remain unchanged. Recovery compares nested metadata values;
 regressions cover both successful readback and altered-field rejection.
+
+
+Small complete model/CPU/GPU selection validation **95580 submitted**;
+[receipt/source/resource/result locations](../experiments/streaming-runtime-model/report.md#submitted95580).
+No expanded allocation or full-size run. Verify persisted evidence and model
+residuals after completion before claiming validation or wider applicability.

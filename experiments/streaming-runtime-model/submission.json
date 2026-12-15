@@ -1,0 +1,54 @@
+{
+  "job_id": "95580",
+  "name": "model-01",
+  "recorded_utc": "2026-12-15T22:53:43.135257+00:00",
+  "revision": "c0246a9a3222cdff2adcf342d741a336c8ecc12b",
+  "source_preflight_inputs": 1380,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-runtime-model/slurm-%j.log",
+    "experiments/streaming-runtime-model/run.sbatch",
+    "model-01",
+    "--revision",
+    "c0246a9a3222cdff2adcf342d741a336c8ecc12b"
+  ],
+  "results": "experiments/streaming-runtime-model/runs/model-01",
+  "log": "experiments/streaming-runtime-model/slurm-95580.log",
+  "cache": ".cache/liftrs/streaming-runtime-model/model-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/300s per CLI/1200s controller/1800s scheduler,no requeue",
+  "admission": "User-authorized RAM/runtime model integration after committed/pushed95052 work. Same bounded resources;small integration check,no full-size encoding or larger request.",
+  "scope": "Genuine s10 CPU/GPU zero/full/held-out-half retention,then actual model-selected CPU/GPU encoding and ordinary recovery. Five FFT clocks,fixed complete API overhead,independent output oracle and explicit environment/unsupported-range checks.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "c0246a9a3222cdff2adcf342d741a336c8ecc12b",
+    "source_preflight_inputs": 1380,
+    "recorded_utc": "2026-12-15T22:53:18.408857+00:00",
+    "source_paths_checked": true,
+    "preprocessing_sha256": "passed",
+    "fresh_namespaces": true,
+    "free_bytes": 11702858940416,
+    "ordinary_tests": "passed",
+    "controller_tests": "passed",
+    "selection": "passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-runtime-model/slurm-%j.log",
+        "experiments/streaming-runtime-model/run.sbatch",
+        "model-01",
+        "--revision",
+        "c0246a9a3222cdff2adcf342d741a336c8ecc12b"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95579 to start at 2026-12-15T23:53:21 a using 4 processors on nodes gnode12 in partition gpuq\n"
+    }
+  }
+}

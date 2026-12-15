@@ -203,7 +203,8 @@ not a full-size/runtime-confidence claim.
 Optional complete-cost model/CLI selection is implemented (STREAM-086),with exact
 header/settings/environment applicability and bounded retention interpolation.
 [Small CPU/GPU composition/selection validation](../experiments/streaming-runtime-model/report.md)
-is pending. Five full-transform clocks separate fixed API overhead from FFT time.
+has **job95580 submitted**. Five full-transform clocks separate fixed API overhead
+from FFT time. [Receipt and locations](../experiments/streaming-runtime-model/report.md#submitted95580).
 No shipped full-size model,hard RSS limit or new default;full measured rows unchanged.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

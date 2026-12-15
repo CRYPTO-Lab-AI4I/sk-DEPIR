@@ -1179,7 +1179,8 @@ headroom and synchronization matter; no faster-runtime or hard-RSS promise.
 [implementation](streaming_resident.go), [ordinary tests](streaming_resident_test.go),
 [paired CPU/GPU microbenchmark](../../experiments/streaming-resident-memory/report.md),
 [RAM-budget selection plan](../../docs/streaming-optimization.md#ram-budget-driven-execution-stream-083).
-Automatic fastest selection is not implemented yet.
+General full-size calibrated selection remains unavailable;optional model-based
+ranking and CLI selection are described below.
 
 
 For reuse storage, `PlanStreamingClientMemory` also enumerates quarter/half/all of

@@ -1013,7 +1013,8 @@ ranking, err := liftrs.RankStreamingClientMemory(header, options,
 
 The12-GiB difference in this example is a principal-buffer cap,not measured RSS
 headroom for every deployment. `estimate` is caller supplied;the library does not
-ship a validated full-size automatic cost model or CLI model loader yet. Component
+ship a validated full-size automatic cost model. Optional versioned CLI model loading
+is described below. Component
 curves95050/95052 alone cannot predict complete encoding. Existing full CPU/GPU
 anchors validate admission/ranking without rerunning encoding at every point;
 [offline policy checks and limitations](../experiments/streaming-runtime-ranking/report.md),
@@ -1062,5 +1063,5 @@ completed output,so later model changes cannot rerank its source binding. New
 `Encoding.Coefficients.Transforms` records the five complete FFT durations in
 seconds;aggregate phase durations remain Go nanoseconds. Old completed records
 without clocks still recover. Headroom is caller supplied,not OS enforcement.
-Small CPU/GPU composition/selection validation is pending;no validated full-size
+Small CPU/GPU composition/selection validation95580 is submitted;no validated full-size
 s16–18 model is shipped and full encoding estimates remain unchanged.

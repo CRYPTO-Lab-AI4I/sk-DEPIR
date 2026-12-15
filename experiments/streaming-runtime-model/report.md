@@ -1,6 +1,6 @@
 # Complete runtime-model composition and CLI selection
 
-STREAM-086, December15,2026. **Prepared; native CPU/GPU integration pending.**
+STREAM-086, December15,2026. **Submitted95580; native CPU/GPU integration results pending.**
 [Runner/exporter](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [model API](../../encoding/liftrs-shared/streaming_runtime_model.go),
@@ -112,3 +112,18 @@ Expected results/model `runs/model-01/`,log `slurm-<job>.log`,large reusable cod
 input/session cache `.cache/liftrs/streaming-runtime-model/model-01/` outside Git.
 Receipt/worker records exact revision,environment,commands,source/plugin/payload
 hashes and resource observations. Verify saved evidence after terminal notice.
+
+
+## Submitted95580
+
+[Receipt](submission.json), literal source
+`c0246a9a3222cdff2adcf342d741a336c8ecc12b`,1380 immutable build inputs checked.
+Ordinary model/ranking/planning/vector/cache/metadata-recovery/CLI tests,controller
+and prior shared-runner regressions passed;gofmt,whitespace,local Markdown file
+links,shell syntax,frozen quick selectors,verified preprocessing hashes,tools,
+fresh namespaces/free space and exact Slurm preflight passed. Results/model:
+`runs/model-01/`;log: `slurm-95580.log`;cache:
+`.cache/liftrs/streaming-runtime-model/model-01/`. Existing bounded resources;
+no full-size job or larger cap. Notifier registered outside Git;no agent polling.
+Native complete composition,held-out residuals,selected output/recovery and
+resource evidence remain pending the completion notice.
