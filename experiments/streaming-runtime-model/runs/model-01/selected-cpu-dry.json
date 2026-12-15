@@ -1,0 +1,368 @@
+{
+  "memory_mode": "disk-stream",
+  "implementation_revision": "c0246a9a3222cdff2adcf342d741a336c8ecc12b",
+  "version": 1,
+  "mode": "dry-run",
+  "header_only_unverified": true,
+  "runtime_ranking": {
+    "Budget": {
+      "TotalBytes": 1073741824,
+      "HeadroomBytes": 1040187392
+    },
+    "Choices": [
+      {
+        "Plan": {
+          "Header": {
+            "Spec": {
+              "FieldDegree": 10,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 146641,
+            "N": 1048576,
+            "Polynomial": 1033,
+            "Delta": 128,
+            "Omega": 1024,
+            "POffset": 25,
+            "SpectrumOffset": 586593,
+            "Bytes": 4780897
+          },
+          "Options": {
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 1572864
+            },
+            "Full": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 3145728
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 8,
+              "TagBytes": 65536,
+              "BucketBytes": 4096,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 33554432,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 18074631,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 65536,
+          "InputStagingBytes": 183303,
+          "DeviceBytes": 0,
+          "WorkspaceBytes": 3145728,
+          "ArtifactBytes": 4780897,
+          "PackedInputBytes": 183302,
+          "PackedOutputBytes": 1310720,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 9813863
+        },
+        "Estimate": {
+          "Seconds": 6.08818155,
+          "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cpu/complete-s10",
+          "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+        }
+      },
+      {
+        "Plan": {
+          "Header": {
+            "Spec": {
+              "FieldDegree": 10,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 146641,
+            "N": 1048576,
+            "Polynomial": 1033,
+            "Delta": 128,
+            "Omega": 1024,
+            "POffset": 25,
+            "SpectrumOffset": 586593,
+            "Bytes": 4780897
+          },
+          "Options": {
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 786432
+            },
+            "Full": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 1572864
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 8,
+              "TagBytes": 65536,
+              "BucketBytes": 4096,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 33554432,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 16501767,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 65536,
+          "InputStagingBytes": 183303,
+          "DeviceBytes": 0,
+          "WorkspaceBytes": 3145728,
+          "ArtifactBytes": 4780897,
+          "PackedInputBytes": 183302,
+          "PackedOutputBytes": 1310720,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 9813863
+        },
+        "Estimate": {
+          "Seconds": 7.967221227499999,
+          "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cpu/complete-s10",
+          "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+        }
+      },
+      {
+        "Plan": {
+          "Header": {
+            "Spec": {
+              "FieldDegree": 10,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 146641,
+            "N": 1048576,
+            "Polynomial": 1033,
+            "Delta": 128,
+            "Omega": 1024,
+            "POffset": 25,
+            "SpectrumOffset": 586593,
+            "Bytes": 4780897
+          },
+          "Options": {
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 393216
+            },
+            "Full": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced",
+              "ResidentBytes": 786432
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 8,
+              "TagBytes": 65536,
+              "BucketBytes": 4096,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 33554432,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 15715335,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 65536,
+          "InputStagingBytes": 183303,
+          "DeviceBytes": 0,
+          "WorkspaceBytes": 3145728,
+          "ArtifactBytes": 4780897,
+          "PackedInputBytes": 183302,
+          "PackedOutputBytes": 1310720,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 9813863
+        },
+        "Estimate": {
+          "Seconds": 8.90674106625,
+          "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cpu/complete-s10",
+          "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+        }
+      },
+      {
+        "Plan": {
+          "Header": {
+            "Spec": {
+              "FieldDegree": 10,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 146641,
+            "N": 1048576,
+            "Polynomial": 1033,
+            "Delta": 128,
+            "Omega": 1024,
+            "POffset": 25,
+            "SpectrumOffset": 586593,
+            "Bytes": 4780897
+          },
+          "Options": {
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced"
+            },
+            "Full": {
+              "TileBytes": 1048576,
+              "TransposeEdge": 512,
+              "FuseLevels": 8,
+              "TaylorReads": "coalesced"
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 8,
+              "TagBytes": 65536,
+              "BucketBytes": 4096,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 33554432,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 14929927,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 65536,
+          "InputStagingBytes": 183303,
+          "DeviceBytes": 0,
+          "WorkspaceBytes": 3145728,
+          "ArtifactBytes": 4780897,
+          "PackedInputBytes": 183302,
+          "PackedOutputBytes": 1310720,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 9813863
+        },
+        "Estimate": {
+          "Seconds": 9.846260905,
+          "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cpu/complete-s10",
+          "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+        }
+      }
+    ],
+    "Uncalibrated": 8
+  },
+  "plan": {
+    "Header": {
+      "Spec": {
+        "FieldDegree": 10,
+        "Dimension": 2,
+        "CurveDegree": 5
+      },
+      "Version": 1,
+      "CountBytes": 4,
+      "ExtensionBytes": 4,
+      "K": 146641,
+      "N": 1048576,
+      "Polynomial": 1033,
+      "Delta": 128,
+      "Omega": 1024,
+      "POffset": 25,
+      "SpectrumOffset": 586593,
+      "Bytes": 4780897
+    },
+    "Options": {
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 1048576,
+        "TransposeEdge": 512,
+        "FuseLevels": 8,
+        "TaylorReads": "coalesced",
+        "ResidentBytes": 1572864
+      },
+      "Full": {
+        "TileBytes": 1048576,
+        "TransposeEdge": 512,
+        "FuseLevels": 8,
+        "TaylorReads": "coalesced",
+        "ResidentBytes": 3145728
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 8,
+        "TagBytes": 65536,
+        "BucketBytes": 4096,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 33554432,
+      "BackendHostReserve": 8388608,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    "EncodingHostBytes": 18074631,
+    "ManagedHostReserveBytes": 1048576,
+    "CPUVectorScratchBytes": 65536,
+    "InputStagingBytes": 183303,
+    "DeviceBytes": 0,
+    "WorkspaceBytes": 3145728,
+    "ArtifactBytes": 4780897,
+    "PackedInputBytes": 183302,
+    "PackedOutputBytes": 1310720,
+    "MetadataDiskBytes": 393216,
+    "LocalFileBytes": 9813863
+  },
+  "wall_seconds": 0.002136553
+}

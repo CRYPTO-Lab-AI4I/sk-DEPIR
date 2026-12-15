@@ -1,0 +1,66 @@
+{
+  "status": "verified",
+  "job_id": "95580",
+  "revision": "c0246a9a3222cdff2adcf342d741a336c8ecc12b",
+  "residuals": [
+    {
+      "backend": "cpu",
+      "label": "baseline",
+      "predicted_API_seconds": 9.846260905,
+      "observed_API_seconds": 9.846260905,
+      "relative_error_percent": 0.0
+    },
+    {
+      "backend": "cpu",
+      "label": "full",
+      "predicted_API_seconds": 6.08818155,
+      "observed_API_seconds": 5.964463307,
+      "relative_error_percent": 2.0742560836077617
+    },
+    {
+      "backend": "cpu",
+      "label": "half",
+      "predicted_API_seconds": 7.967221227499999,
+      "observed_API_seconds": 7.860140272,
+      "relative_error_percent": 1.3623288108667753
+    },
+    {
+      "backend": "cuda",
+      "label": "baseline",
+      "predicted_API_seconds": 8.783928938,
+      "observed_API_seconds": 8.783928938,
+      "relative_error_percent": 0.0
+    },
+    {
+      "backend": "cuda",
+      "label": "full",
+      "predicted_API_seconds": 5.7352414650000005,
+      "observed_API_seconds": 5.710479191,
+      "relative_error_percent": 0.4336286530739253
+    },
+    {
+      "backend": "cuda",
+      "label": "half",
+      "predicted_API_seconds": 7.2595852015,
+      "observed_API_seconds": 7.558665574,
+      "relative_error_percent": -3.9567880014266588
+    },
+    {
+      "backend": "cpu",
+      "label": "selected",
+      "predicted_API_seconds": 6.08818155,
+      "observed_API_seconds": 6.075407119,
+      "relative_error_percent": 0.21026460860622542,
+      "uncalibrated": 8
+    },
+    {
+      "backend": "cuda",
+      "label": "selected",
+      "predicted_API_seconds": 5.7352414650000005,
+      "observed_API_seconds": 5.633415404,
+      "relative_error_percent": 1.8075368794514768,
+      "uncalibrated": 8
+    }
+  ],
+  "scope": "Genuine small s10 CPU/GPU complete composition/selection,not full-size calibration,statistical bound or automatic-default promotion."
+}

@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "Boundary": "api-total",
+  "Environment": "HPC-H200/4workers/warm-NFS/profiled/api-total",
+  "Cases": [
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "FixedSeconds": 4.539085737999999,
+      "Prefix": [
+        {
+          "ResidentBytes": 0,
+          "ForwardSeconds": 0.4448711485,
+          "InverseSeconds": 0.497538588
+        },
+        {
+          "ResidentBytes": 1572864,
+          "ForwardSeconds": 0.2525415725,
+          "InverseSeconds": 0.248807958
+        }
+      ],
+      "Full": [
+        {
+          "ResidentBytes": 0,
+          "ForwardSeconds": 1.66778486,
+          "InverseSeconds": 2.252109422
+        },
+        {
+          "ResidentBytes": 3145728,
+          "ForwardSeconds": 0.421272649,
+          "InverseSeconds": 0.37393206
+        }
+      ],
+      "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cpu/complete-s10",
+      "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+    },
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-runtime-model/model-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "FixedSeconds": 5.205554997,
+      "Prefix": [
+        {
+          "ResidentBytes": 0,
+          "ForwardSeconds": 0.317404707,
+          "InverseSeconds": 0.290075604
+        },
+        {
+          "ResidentBytes": 1572864,
+          "ForwardSeconds": 0.0977422925,
+          "InverseSeconds": 0.096160399
+        }
+      ],
+      "Full": [
+        {
+          "ResidentBytes": 0,
+          "ForwardSeconds": 1.422439837,
+          "InverseSeconds": 1.231049086
+        },
+        {
+          "ResidentBytes": 3145728,
+          "ForwardSeconds": 0.119696488,
+          "InverseSeconds": 0.118344996
+        }
+      ],
+      "Provenance": "c0246a9a3222cdff2adcf342d741a336c8ecc12b/baseline+full-cuda/complete-s10",
+      "Uncertainty": "One profiled complete run per endpoint;interpolation only at exact geometry/settings;fixed costs may vary,no statistical bound"
+    }
+  ]
+}

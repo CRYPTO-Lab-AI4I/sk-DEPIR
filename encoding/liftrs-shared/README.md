@@ -1210,3 +1210,13 @@ or encoding. [Schema,CLI example and limitations](../../docs/streaming-client.md
 [implementation](streaming_runtime_model.go), [tests](streaming_runtime_model_test.go),
 [CPU/GPU calibration/selection gate](../../experiments/streaming-runtime-model/report.md).
 Full-size models remain uncalibrated;no change to default execution.
+
+
+Retained prefix/full capacities are now independently combined at minimum/quarter/
+half/all admitted extra capacity,with normal validation and deduplication (up to16
+per tile/fusion schedule). Model cases also accept exact historical
+`APITotalSeconds` with no component curves;retention is then an exact binding too,
+with no interpolation. Measured anchors take precedence over composed predictions.
+[Verified complete95580 model/selection evidence](../../experiments/streaming-runtime-model/report.md#verified-result95580),
+[offline full-run anchor export and limitations](../../experiments/streaming-runtime-anchors/report.md).
+No new numerical behavior or execution default changes in this planner expansion.

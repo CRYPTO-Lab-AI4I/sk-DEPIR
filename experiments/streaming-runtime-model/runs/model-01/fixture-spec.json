@@ -1,0 +1,105 @@
+{
+  "s": 10,
+  "t": 5,
+  "k": 146641,
+  "n": 1048576,
+  "support_width": 8,
+  "code_sha256": "3ab552f2ea40fe7b8ee39e2aabde2852f8fc536e9945fb7237fee188f357877e",
+  "support_sha256": "21571d985385cf06cab68d9089c74879048b3f9a00592a5880798a5899cd4693",
+  "origin": "distributed-discovery-restart/recovery-01/cold",
+  "provenance": "distributed-discovery-restart/runs/recovery-01/results.json",
+  "tile_bytes": 1048576,
+  "transpose_edge": 512,
+  "fuse_levels": 8,
+  "backends": [
+    "cpu",
+    "cuda"
+  ],
+  "fixture_checks": "^TestStreaming(Runtime(Model.*|Ranking|Admission)|TransformClock|PublicRecovery|Resident(Extent|Failures|FlushError|Admission|PackedRegion))$",
+  "schedules": [
+    {
+      "prefix": "baseline-",
+      "backends": [
+        "cpu"
+      ],
+      "gpu_blocks": false,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 0,
+      "prefix_resident_bytes": 0
+    },
+    {
+      "prefix": "baseline-",
+      "backends": [
+        "cuda"
+      ],
+      "gpu_blocks": true,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 0,
+      "prefix_resident_bytes": 0
+    },
+    {
+      "prefix": "full-",
+      "backends": [
+        "cpu"
+      ],
+      "gpu_blocks": false,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 3145728,
+      "prefix_resident_bytes": 1572864
+    },
+    {
+      "prefix": "full-",
+      "backends": [
+        "cuda"
+      ],
+      "gpu_blocks": true,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 3145728,
+      "prefix_resident_bytes": 1572864
+    },
+    {
+      "prefix": "half-",
+      "backends": [
+        "cpu"
+      ],
+      "gpu_blocks": false,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 1572864,
+      "prefix_resident_bytes": 786432
+    },
+    {
+      "prefix": "half-",
+      "backends": [
+        "cuda"
+      ],
+      "gpu_blocks": true,
+      "cuda_library": "libliftrs-cuda.so",
+      "disk_mode": "reuse",
+      "record_packing": "byte",
+      "field_packing": "byte",
+      "taylor_reads": "coalesced",
+      "resident_bytes": 1572864,
+      "prefix_resident_bytes": 786432
+    }
+  ]
+}

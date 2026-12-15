@@ -17,10 +17,13 @@ type StreamingRuntimePoint struct {
 // StreamingRuntimeCase applies only to the exact header and scheduling options,
 // except admission cap and retained capacities. FixedSeconds covers everything
 // outside FFT calls: source checks, setup, preparation/products, output, commit.
-// Uncertainty describes sample/measurement limits; it is not a confidence bound.
+// APITotalSeconds instead supplies an exact complete measurement when component
+// clocks are unavailable; it cannot be combined with fixed cost/curves and does
+// not permit retention interpolation. Uncertainty is not a confidence bound.
 type StreamingRuntimeCase struct {
 	Header                  ScalingCodeHeader
 	Options                 StreamingClientOptions
+	APITotalSeconds         float64 `json:",omitempty"`
 	FixedSeconds            float64
 	Prefix, Full            []StreamingRuntimePoint
 	Provenance, Uncertainty string
@@ -40,6 +43,12 @@ type StreamingRuntimeModel struct {
 type runtimeCaseKey struct {
 	header  ScalingCodeHeader
 	options StreamingClientOptions
+}
+
+func runtimeAnchorKey(p StreamingClientPlan) runtimeCaseKey {
+	o := p.Options
+	o.HostBufferLimit = 0
+	return runtimeCaseKey{p.Header, o}
 }
 
 func runtimeModelKey(p StreamingClientPlan) runtimeCaseKey {
@@ -62,6 +71,7 @@ func (m StreamingRuntimeModel) Estimator(environment string) (StreamingRuntimeEs
 		return nil, fmt.Errorf("runtime model requires version1/api-total, matching environment and1..128 cases")
 	}
 	cases := make(map[runtimeCaseKey]StreamingRuntimeCase, len(m.Cases))
+	anchors := make(map[runtimeCaseKey]StreamingRuntimeEstimate)
 	for _, c := range m.Cases {
 		p, err := PlanStreamingClient(c.Header, c.Options)
 		if err != nil {
@@ -69,6 +79,17 @@ func (m StreamingRuntimeModel) Estimator(environment string) (StreamingRuntimeEs
 		}
 		if !finiteRuntime(c.FixedSeconds, true) || strings.TrimSpace(c.Provenance) == "" || strings.TrimSpace(c.Uncertainty) == "" {
 			return nil, fmt.Errorf("runtime model needs nonnegative fixed cost, provenance and uncertainty")
+		}
+		if c.APITotalSeconds != 0 {
+			if !finiteRuntime(c.APITotalSeconds, false) || c.FixedSeconds != 0 || len(c.Prefix) != 0 || len(c.Full) != 0 {
+				return nil, fmt.Errorf("exact API anchor requires positive total and no component costs")
+			}
+			key := runtimeAnchorKey(p)
+			if _, exists := anchors[key]; exists {
+				return nil, fmt.Errorf("duplicate exact runtime anchor")
+			}
+			anchors[key] = StreamingRuntimeEstimate{Seconds: c.APITotalSeconds, Provenance: c.Provenance, Uncertainty: c.Uncertainty}
+			continue
 		}
 		for j, curve := range [][]StreamingRuntimePoint{c.Prefix, c.Full} {
 			phase := p.internal.Prefix
@@ -99,6 +120,10 @@ func (m StreamingRuntimeModel) Estimator(environment string) (StreamingRuntimeEs
 		p, err := PlanStreamingClient(plan.Header, plan.Options)
 		if err != nil {
 			return StreamingRuntimeEstimate{}, err
+		}
+		// Prefer a matching measured complete anchor over a composed prediction.
+		if cost, ok := anchors[runtimeAnchorKey(p)]; ok {
+			return cost, nil
 		}
 		c, ok := cases[runtimeModelKey(p)]
 		if !ok {

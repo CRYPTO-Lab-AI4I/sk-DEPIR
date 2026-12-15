@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline ranking validation and same-shape retention interpolation checks."""
+import argparse
 import datetime
 import hashlib
 import json
@@ -32,7 +33,11 @@ def interpolation_checks(rows):
 
 
 def main():
-    out = HERE/'runs'/'offline-01'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--name', default='offline-01')
+    args = parser.parse_args()
+    assert args.name.replace('-', '').isalnum(), 'fresh run name required'
+    out = HERE/'runs'/args.name
     out.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     r = dict(status='running', started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -50,9 +55,11 @@ def main():
         r['interpolation'] = interpolation_checks(rows)
         assert len(r['interpolation']) == 8
         paths = [Path(__file__), ROOT/'encoding/liftrs-shared/streaming_runtime.go',
-                 ROOT/'encoding/liftrs-shared/streaming_runtime_test.go', data/'analysis.json', data/'results.json', data/'cases.json']
+                 ROOT/'encoding/liftrs-shared/streaming_runtime_test.go', ROOT/'encoding/liftrs-shared/streaming_runtime_model.go', ROOT/'encoding/liftrs-shared/streaming_runtime_model_test.go', ROOT/'encoding/liftrs-shared/streaming_memory.go', data/'analysis.json', data/'results.json', data/'cases.json']
         anchors = ROOT/'experiments/streaming-memory-client/runs/memory-01'
         paths += [anchors/f'{setting}-{backend}-fresh.json' for backend in ('cpu', 'cuda') for setting in ('baseline', 'tile', 'fused')]
+        model = ROOT/'experiments/streaming-runtime-model/runs/model-01'
+        paths += [model/'runtime-model.json', model/'selected-cpu-fresh.json', model/'selected-cuda-fresh.json']
         r['input_sha256'] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
         go = ROOT/'.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go'
         env = dict(os.environ, GOCACHE='/tmp/sk-depir-go-cache', GOTOOLCHAIN='local',
@@ -65,12 +72,16 @@ def main():
         r['exit_code'] = result.returncode
         assert result.returncode == 0
         r['ranking'] = []
+        r['phase_selection'] = []
         for line in result.stdout.splitlines():
             event = json.loads(line)
             message = event.get('Output', '')
+            if 'RUNTIME_PHASE_SELECTION ' in message:
+                r['phase_selection'].append(json.loads(message.split('RUNTIME_PHASE_SELECTION ', 1)[1]))
             if 'RUNTIME_RANKING ' in message:
                 r['ranking'].append(json.loads(message.split('RUNTIME_RANKING ', 1)[1]))
-        assert len(r['ranking']) == 6
+        assert len(r['ranking']) == 6 and len(r['phase_selection']) == 2
+        assert all(x['same_selected_options'] and x['calibrated_now'] > x['calibrated_before'] for x in r['phase_selection'])
         for offset in (0, 3):
             assert [x['selected'] for x in r['ranking'][offset:offset+3]] == ['baseline', 'baseline', 'fused']
         r.update(status='passed', scope='Offline policy test using six historical complete s10 CPU/GPU API-total anchors plus same-geometry component interpolation. No encoding/GPU allocation/new latency measurements;not a calibrated full-size automatic policy.')

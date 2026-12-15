@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-15 22:57 | STREAM-087 | Started | [Verify95580 complete cost model and continue calibration](2026-12-15-2257-codex-stream-087-started.md) |
 | 2026-12-15 22:54 | STREAM-086 | Handoff | [Complete model/CLI integration implemented; CPU/GPU95580 submitted](2026-12-15-2254-codex-stream-086-handoff.md) |
 | 2026-12-14 17:38 | STREAM-086 | Started | [Integrate complete runtime models and RAM-based CLI selection](2026-12-14-1738-codex-stream-086-started.md) |
 | 2026-12-14 17:12 | STREAM-085 | Completed | [95052 verified; RAM runtime-ranking API and offline policy checks passed](2026-12-14-1712-codex-stream-085-completed.md) |

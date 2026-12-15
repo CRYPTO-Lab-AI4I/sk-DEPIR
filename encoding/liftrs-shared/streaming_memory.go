@@ -10,7 +10,8 @@ import "math/bits"
 // is not an exhaustive search over every prefix/full combination. Workers, transpose edges,
 // TaylorWords/VectorWords, output settings, storage representation and backend remain fixed.
 // For reuse storage, each tile schedule also offers quarter/half/all of its
-// additional admitted resident capacity, with prefix/full phases checked separately.
+// additional admitted resident capacity, independently combining prefix/full
+// choices after checking each phase and the complete client.
 //
 // This is a payload-free resource comparison, not a latency optimizer or a
 // benchmark. It never executes or selects a candidate, enlarges a budget, or
@@ -132,18 +133,24 @@ func appendResidentMemoryPlans(h ScalingCodeHeader, plans []StreamingClientPlan)
 				maximum.Full.ResidentBytes = lo
 			}
 		}
-		for _, divisor := range []uint64{4, 2, 1} {
-			candidate := p.Options
-			candidate.Prefix.ResidentBytes += (maximum.Prefix.ResidentBytes - p.Options.Prefix.ResidentBytes) / divisor
-			candidate.Full.ResidentBytes += (maximum.Full.ResidentBytes - p.Options.Full.ResidentBytes) / divisor
-			if seen[candidate] {
-				continue
-			}
-			// Validate the combined phases as well; future shared buffers must
-			// not make independent admission an implicit combined guarantee.
-			if checked, err := PlanStreamingClient(h, candidate); err == nil {
-				seen[candidate] = true
-				plans = append(plans, checked)
+		capacities := func(initial, maximum uint64) []uint64 {
+			return []uint64{initial, initial + (maximum-initial)/4, initial + (maximum-initial)/2, maximum}
+		}
+		// Phase caches do not coexist. Let their retention amounts differ: a
+		// runtime curve can favor little prefix RAM and more full-domain RAM.
+		for _, prefix := range capacities(p.Options.Prefix.ResidentBytes, maximum.Prefix.ResidentBytes) {
+			for _, full := range capacities(p.Options.Full.ResidentBytes, maximum.Full.ResidentBytes) {
+				candidate := p.Options
+				candidate.Prefix.ResidentBytes, candidate.Full.ResidentBytes = prefix, full
+				if seen[candidate] {
+					continue
+				}
+				// Revalidate the combined phases; future shared buffers must not
+				// turn independent admission into an implicit joint guarantee.
+				if checked, err := PlanStreamingClient(h, candidate); err == nil {
+					seen[candidate] = true
+					plans = append(plans, checked)
+				}
 			}
 		}
 	}

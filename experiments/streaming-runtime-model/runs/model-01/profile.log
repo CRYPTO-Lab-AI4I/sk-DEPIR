@@ -1,0 +1,33 @@
+File: pir-encode
+Build ID: a7cdeaf3c1d5048f7ecd8131464ac91a800f50e3
+Type: cpu
+Time: 2026-12-15 23:55:42 CET
+Duration: 7.56s, Total samples = 1.10s (14.55%)
+Showing nodes accounting for 1.10s, 100% of 1.10s total
+Showing top 25 nodes out of 179
+      flat  flat%   sum%        cum   cum%
+     0.33s 30.00% 30.00%      0.33s 30.00%  runtime.cgocall
+     0.29s 26.36% 56.36%      0.29s 26.36%  internal/runtime/syscall/linux.Syscall6
+     0.12s 10.91% 67.27%      0.13s 11.82%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.10s  9.09% 76.36%      0.13s 11.82%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.05s  4.55% 80.91%      0.05s  4.55%  runtime.memmove
+     0.03s  2.73% 83.64%      0.03s  2.73%  encoding/binary.littleEndian.PutUint32 (inline)
+     0.03s  2.73% 86.36%      0.03s  2.73%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5.3
+     0.03s  2.73% 89.09%      0.03s  2.73%  runtime.memclrNoHeapPointers
+     0.02s  1.82% 90.91%      0.04s  3.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRowsLayout[go.shape.uint32]
+     0.01s  0.91% 91.82%      0.01s  0.91%  encoding/binary.littleEndian.Uint32 (inline)
+     0.01s  0.91% 92.73%      0.02s  1.82%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func4
+     0.01s  0.91% 93.64%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.storedBytes
+     0.01s  0.91% 94.55%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.decode
+     0.01s  0.91% 95.45%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.encode
+     0.01s  0.91% 96.36%      0.01s  0.91%  internal/runtime/atomic.(*Bool).Load
+     0.01s  0.91% 97.27%      0.01s  0.91%  runtime.findObject
+     0.01s  0.91% 98.18%      0.01s  0.91%  runtime.futex
+     0.01s  0.91% 99.09%      0.01s  0.91%  runtime.madvise
+     0.01s  0.91%   100%      0.02s  1.82%  runtime.scanblock
+         0     0%   100%      0.01s  0.91%  bufio.(*Reader).Read
+         0     0%   100%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).Tags32
+         0     0%   100%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).tags
+         0     0%   100%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*CanonicalTagger).tags.func1 (inline)
+         0     0%   100%      0.01s  0.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_canonical_tags
+         0     0%   100%      0.02s  1.82%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).ApplyParallel32

@@ -1,6 +1,6 @@
 # Complete runtime-model composition and CLI selection
 
-STREAM-086, December15,2026. **Submitted95580; native CPU/GPU integration results pending.**
+STREAM-086, December15,2026. **95580 passed and independently verified on CPU and GPU.**
 [Runner/exporter](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [model API](../../encoding/liftrs-shared/streaming_runtime_model.go),
@@ -127,3 +127,46 @@ fresh namespaces/free space and exact Slurm preflight passed. Results/model:
 no full-size job or larger cap. Notifier registered outside Git;no agent polling.
 Native complete composition,held-out residuals,selected output/recovery and
 resource evidence remain pending the completion notice.
+
+
+## Verified result95580
+
+[Raw results](runs/model-01/results.json), [complete evidence analysis](runs/model-01/analysis.json),
+[model residuals](runs/model-01/model-analysis.json), [exported model](runs/model-01/runtime-model.json),
+[actual selected runs](runs/model-01/selected.json), [scheduler log](slurm-95580.log).
+Source1380 files match immutable `c0246a9a3222cdff2adcf342d741a336c8ecc12b`;
+plugin and all saved code/input/session/oracle seals passed.32 commands zero,
+no guard events. Six calibration/held-out plus two selected outputs matched the
+independent Go canonical reference;ordinary recovery passed all eight,including
+resident statistics and five-call clocks. Selected ordinary dry plans matched
+actual native execution exactly. Final payloads17.151 MiB plus existing source
+checks;profiles/preprocessing retained. Controller155.900 seconds (2 min35.900 s).
+Maximum process-group RSS598.695 MiB was during build,not client encoding.
+
+| Complete API boundary | CPU | GPU-assisted |
+|---|---:|---:|
+|Baseline measured|9.846261 s|8.783929 s|
+|Full retention measured|5.964463 s|5.710479 s|
+|Held-out half predicted|7.967221 s|7.259585 s|
+|Held-out half measured|7.860140 s|7.558666 s|
+|Half prediction error|+1.36%|-3.96%|
+|Model-selected predicted|6.088182 s|5.735241 s|
+|Model-selected actual|6.075407 s|5.633415 s|
+|Selected prediction error|+0.21%|+1.81%|
+|Selected sampled RSS|41.016 MiB|168.008 MiB|
+
+Full retention reduces observed API total39.42% CPU/34.99% GPU on this small
+fixed-order profiled warm-NFS case,with up to3 MiB extra serialized RAM;this is
+not a full-size speedup. Selected principal+managed host18.237 MiB on both,
+owned GPU4.093 MiB unchanged (zeroCPU),context extra. Workspace3 MiB includes
+1.25-MiB tight output. Fixed baseline overhead4.539086 s CPU/5.205555 s GPU;
+full fixed overhead varied enough to yield2.07%/0.43% composed endpoint residuals.
+Observed residuals are not confidence bounds. Eight tile/fusion candidates per
+backend lacked calibration and were left unranked. Wider independent phase
+combinations are validated separately with saved evidence and ordinary policy tests.
+
+This validates component composition and CLI selection at the exact small setup,
+not across field/domain/worker/storage changes. Continue with independent prefix/
+full retention choices and [reuse older full measurements as exact anchors](../streaming-runtime-anchors/report.md),
+without rerunning full encoding at every RAM point. Keep full-size curves and
+s18 runtime/automatic deployment claims uncalibrated;no default promotion.

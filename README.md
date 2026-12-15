@@ -300,8 +300,12 @@ is counted,not guessed. [API and validation](docs/streaming-client.md#runtime-ra
 Optional model-based CLI selection is now implemented with `-runtime-model`,
 `-runtime-environment`, `-ram-bytes` and `-ram-headroom-bytes`.
 [Complete-cost schema and small CPU/GPU validation](experiments/streaming-runtime-model/report.md)
-include fixed overhead and five transform clocks;integration validation is pending.
-Full-size calibrated models and hard RSS enforcement remain future work;defaults unchanged.
+include fixed overhead and five transform clocks. **95580 passed** all eight
+complete CPU/GPU output/recovery checks;held-out total-time errors+1.36% CPU/−3.96%
+GPU. This validates the small setup,not full-size runtime curves.
+Independent phase-retention choices and [exact historical full-size anchors](experiments/streaming-runtime-anchors/report.md)
+extend the planner without numerical reruns. Larger-memory full-size curves and
+hard RSS enforcement remain future work;defaults unchanged.
 
 ## Implementation and validation history
 

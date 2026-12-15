@@ -968,8 +968,8 @@ and whole-pipeline resident lifetime are subsequent work.
 
 With `DiskMode: "reuse"`, `PlanStreamingClientMemory` / CLI `-memory-plans`
 also offers retained intermediates for every tile/fusion schedule. Each phase's
-maximum additional capacity is found through `PlanStreamingClient`; quarter,
-half and all of that extra capacity are offered and revalidated together.
+maximum additional capacity is found through `PlanStreamingClient`; minimum,quarter,
+half and all of that extra capacity are independently combined and revalidated.
 Existing explicit retained bytes are a floor,duplicates are omitted and the
 original baseline stays first. No payloads/backend are allocated. This can spend
 additional RAM without enlarging vector batches or GPU buffers. Principal buffers
@@ -1063,5 +1063,27 @@ completed output,so later model changes cannot rerank its source binding. New
 `Encoding.Coefficients.Transforms` records the five complete FFT durations in
 seconds;aggregate phase durations remain Go nanoseconds. Old completed records
 without clocks still recover. Headroom is caller supplied,not OS enforcement.
-Small CPU/GPU composition/selection validation95580 is submitted;no validated full-size
-s16–18 model is shipped and full encoding estimates remain unchanged.
+Small CPU/GPU composition/selection validation95580 passed;held-out API prediction
+errors+1.36% CPU/−3.96% GPU. [Verified evidence](../experiments/streaming-runtime-model/report.md#verified-result95580).
+Full-size memory-dependent curves remain unvalidated and full encoding estimates
+remain unchanged.
+
+
+### Independent phase retention and historical anchors
+
+Prefix/full retention now vary independently over minimum/quarter/half/all extra
+admitted capacities (up to16 combinations per existing tile schedule). Resource
+validation and explicit floors still apply. The model can favor zero prefix
+retention and more full-domain retention;the two phases execute separately.
+This expands policy choices without changing arithmetic or making the largest
+memory allocation a selection rule. Saved95580 models retain their selected
+options/forecasts when replayed over the larger family.
+
+For older complete measurements without component clocks,a case can instead
+provide positive `APITotalSeconds`,with `FixedSeconds: 0` and empty prefix/full
+curves. This exact anchor matches retained capacities too;only the host admission
+cap is ignored. There is no retention/geometry/worker interpolation. A matching
+complete measurement takes precedence over a composed forecast. Provenance and
+uncertainty remain mandatory. [Exporter and full s16/s17 source measurements](../experiments/streaming-runtime-anchors/report.md).
+These historical baseline costs do not establish a full-size memory/time curve,
+new-code latency or support for the separate full-resident encoder in this planner.

@@ -924,3 +924,31 @@ Small complete model/CPU/GPU selection validation **95580 submitted**;
 [receipt/source/resource/result locations](../experiments/streaming-runtime-model/report.md#submitted95580).
 No expanded allocation or full-size run. Verify persisted evidence and model
 residuals after completion before claiming validation or wider applicability.
+
+
+## Complete model verified; independent phase allocation and old anchors (STREAM-087)
+
+[95580 independently verified](../experiments/streaming-runtime-model/report.md#verified-result95580):
+1380 source/plugin/payload seals,eight complete CPU/GPU outputs/recovery and selected
+plan equality passed. Held-out half-retention API errors+1.36% CPU/−3.96% GPU;
+selected predictions+0.21%/+1.81%. Controller155.900 s,no guards. Small calibrated
+setup only;fixed-overhead variability and single-sample uncertainty remain explicit.
+
+Shared planning now combines prefix/full retained capacities independently over
+minimum/quarter/half/all extra capacity,admitting/deduplicating each pair. A phase
+may benefit from less retained RAM while another benefits from more;synthetic
+CPU/CUDA tests exercise that optimum and explicit floors. Existing95580 model
+replay expands4→16 calibrated combinations per backend with the same winner.
+Planning changes require no numerical rerun because the shared executor is unchanged.
+
+Version1 models may also consume exact `APITotalSeconds` anchors from complete
+historical measurements without component clocks. Those anchors bind retention
+settings too and cannot extrapolate;matching measured totals override composition.
+[Offline exporter/tests](../experiments/streaming-runtime-anchors/report.md) reuse five
+full s16/s17 cases,retaining producer/hash/hardware provenance. This supplies
+baseline coverage without inventing clocks or repeating long encodings. It does
+not place the separate resident-array architecture into the streaming family.
+Next missing calibration is larger-memory behavior across full-size geometry and
+native-RAM/cache lifetimes;use component measurements where possible,and keep
+CPU arithmetic and worker scaling separate. Full s18 and general automatic
+RAM-to-fastest claims remain unsupported until that evidence exists.

@@ -146,14 +146,14 @@ func TestStreamingMemoryRetentionPlans(t *testing.T) {
 			if p.Options.Prefix.TileBytes != o.Prefix.TileBytes || p.Options.Full.TileBytes != o.Full.TileBytes || p.Options.Prefix.FuseLevels != o.Prefix.FuseLevels || p.Options.Full.FuseLevels != o.Full.FuseLevels {
 				continue
 			}
-			if p.Options.Full.ResidentBytes > largest.Options.Full.ResidentBytes {
+			if p.Options.Full.ResidentBytes > largest.Options.Full.ResidentBytes || p.Options.Full.ResidentBytes == largest.Options.Full.ResidentBytes && p.Options.Prefix.ResidentBytes > largest.Options.Prefix.ResidentBytes {
 				largest = p
 			}
 			if p.Options.Full.ResidentBytes > 0 {
 				count++
 			}
 		}
-		if count != 3 || largest.Options.Full.ResidentBytes == 0 || largest.DeviceBytes != base.DeviceBytes || largest.WorkspaceBytes != base.WorkspaceBytes {
+		if count != 12 || largest.Options.Full.ResidentBytes == 0 || largest.DeviceBytes != base.DeviceBytes || largest.WorkspaceBytes != base.WorkspaceBytes {
 			t.Fatal("retention family", backend, count)
 		}
 		for _, prefix := range []bool{true, false} {
