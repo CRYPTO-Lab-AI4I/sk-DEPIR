@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "revision": "30b6d2ef337bc043f48dea07988025dd8510ab3a",
+  "started_utc": "2026-12-15T23:05:15.427792+00:00",
+  "input_sha256": {
+    "experiments/streaming-s16-blocks/runs/paired-01/cpu-blocks-cuda-fresh.json": "4ad745d1032467e71dbf43f86a65cf2449770585cbea37f5da338d95a49e7a7d",
+    "experiments/streaming-s16-blocks/runs/paired-01/gpu-blocks-cuda-fresh.json": "c29944545df7a511a1b2673abd9ae0928e0bb1559e1f42d9220c6ded6d850ab9",
+    "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536",
+    "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de",
+    "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json": "3be229b6fd0772b034ca13aa4c2e21de2d97bca38abdaff3de885430c8d38697"
+  },
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "-json",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingRuntime(HistoricalAnchors|ExactAnchor|IndependentPhases|SavedSelection)$",
+    "-count=1",
+    "-timeout=15s"
+  ],
+  "exit_code": 0,
+  "anchors": [
+    {
+      "s": 16,
+      "backend": "cuda",
+      "GPUBlocks": false,
+      "field_packing": "native",
+      "historical_API_seconds": 4013.450888077
+    },
+    {
+      "s": 16,
+      "backend": "cuda",
+      "GPUBlocks": true,
+      "field_packing": "native",
+      "historical_API_seconds": 3139.647827449
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "GPUBlocks": false,
+      "field_packing": "byte",
+      "historical_API_seconds": 74505.752673517
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "GPUBlocks": true,
+      "field_packing": "byte",
+      "historical_API_seconds": 25426.224542824
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "GPUBlocks": true,
+      "field_packing": "native",
+      "historical_API_seconds": 22037.649303232
+    }
+  ],
+  "scope": "Offline exact historical model export/planner tests. No new encoding,GPU execution,resource admission or general memory/runtime curve.",
+  "elapsed_seconds": 0.8676649443805218
+}

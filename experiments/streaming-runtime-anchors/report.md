@@ -1,6 +1,6 @@
 # Reusing full encoding measurements as exact runtime anchors
 
-STREAM-087, December16,2026. **Prepared offline model export/validation.**
+STREAM-087, December16,2026. **Offline model export/validation passed.**
 [Exporter/test runner](run.py),
 [model API](../../encoding/liftrs-shared/streaming_runtime_model.go),
 [ordinary anchor/selection tests](../../encoding/liftrs-shared/streaming_runtime_model_test.go),
@@ -68,3 +68,29 @@ expected under30 seconds. No Slurm resources,new encoding or numerical profiling
 this is metadata/policy analysis. Retain all existing large caches/profiles. Export
 is not an s18 cost model or a larger-memory full-size validation. The separate
 resident-array encoder endpoint is outside the current streaming candidate family.
+
+
+## Verified offline export
+
+[Exported model](runs/anchors-01/runtime-model.json),
+[results/input hashes](runs/anchors-01/results.json), [ordinary tests](runs/anchors-01/tests.jsonl).
+Source `30b6d2ef337bc043f48dea07988025dd8510ab3a`;elapsed0.868 s,
+command zero. All five real full-run anchors passed current header/resource/ranking
+checks;each matched its saved options and total exactly,with unmeasured alternatives
+unranked. Invalid/duplicate/mixed anchors and unsupported retention tests passed.
+No numerical run,new latency measurement or GPU allocation.
+
+| Historical full measurement | API total retained in model |
+|---|---:|
+|s16 CUDA,CPU Taylor blocks,native fields|4013.450888 s (1 h6 min53 s)|
+|s16 CUDA,GPU Taylor blocks,native fields|3139.647827 s (52 min20 s)|
+|s17 CPU,compact/coalesced|74505.752674 s (20 h41 min46 s)|
+|s17 CUDA,GPU blocks,compact/coalesced|25426.224543 s (7 h3 min46 s)|
+|s17 CUDA,GPU blocks,native fields|22037.649303 s (6 h7 min18 s)|
+
+These are original API totals,not encoding-only numbers or newly measured
+performance. Models preserve original plugin paths/settings/producer provenance.
+They do not infer s18 time,intermediate-memory costs,worker/hardware changes or
+speed on the current implementation. Exporting an old baseline is distinct from
+validating a general RAM/runtime predictor. Separate resident-array endpoints
+remain outside the streaming family.

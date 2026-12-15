@@ -1,0 +1,304 @@
+{
+  "Version": 1,
+  "Boundary": "api-total",
+  "Environment": "HPC-historical/4workers/H200/warm-NFS/profiled/api-total",
+  "Cases": [
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "Options": {
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 9,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 8,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-blocks/paired-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "APITotalSeconds": 4013.450888077,
+      "FixedSeconds": 0,
+      "Prefix": null,
+      "Full": null,
+      "Provenance": "experiments/streaming-s16-blocks/runs/paired-01/cpu-blocks-cuda-fresh.json/sha256:4ad745d1032467e71dbf43f86a65cf2449770585cbea37f5da338d95a49e7a7d/producer:2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+      "Uncertainty": "One historical profiled complete API measurement;exact options/header only,no retention/worker/hardware interpolation or new implementation timing validation"
+    },
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 9,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 8,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-blocks/paired-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "APITotalSeconds": 3139.647827449,
+      "FixedSeconds": 0,
+      "Prefix": null,
+      "Full": null,
+      "Provenance": "experiments/streaming-s16-blocks/runs/paired-01/gpu-blocks-cuda-fresh.json/sha256:c29944545df7a511a1b2673abd9ae0928e0bb1559e1f42d9220c6ded6d850ab9/producer:2c515fc5237b82f7c6f619c1c57ae9d2f2ae5b3c",
+      "Uncertainty": "One historical profiled complete API measurement;exact options/header only,no retention/worker/hardware interpolation or new implementation timing validation"
+    },
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "APITotalSeconds": 74505.752673517,
+      "FixedSeconds": 0,
+      "Prefix": null,
+      "Full": null,
+      "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json/sha256:bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536/producer:589bfa195d82112011516f118911dc530ff3fd23",
+      "Uncertainty": "One historical profiled complete API measurement;exact options/header only,no retention/worker/hardware interpolation or new implementation timing validation"
+    },
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "APITotalSeconds": 25426.224542824,
+      "FixedSeconds": 0,
+      "Prefix": null,
+      "Full": null,
+      "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json/sha256:412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de/producer:589bfa195d82112011516f118911dc530ff3fd23",
+      "Uncertainty": "One historical profiled complete API measurement;exact options/header only,no retention/worker/hardware interpolation or new implementation timing validation"
+    },
+    {
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 2147483648,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "APITotalSeconds": 22037.649303232,
+      "FixedSeconds": 0,
+      "Prefix": null,
+      "Full": null,
+      "Provenance": "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json/sha256:3be229b6fd0772b034ca13aa4c2e21de2d97bca38abdaff3de885430c8d38697/producer:387812a41fa4e0170130d678162041a92a2c99e9",
+      "Uncertainty": "One historical profiled complete API measurement;exact options/header only,no retention/worker/hardware interpolation or new implementation timing validation"
+    }
+  ]
+}

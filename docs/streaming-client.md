@@ -1013,7 +1013,7 @@ ranking, err := liftrs.RankStreamingClientMemory(header, options,
 
 The12-GiB difference in this example is a principal-buffer cap,not measured RSS
 headroom for every deployment. `estimate` is caller supplied;the library does not
-ship a validated full-size automatic cost model. Optional versioned CLI model loading
+ship a validated full-size memory-dependent automatic cost model. Optional versioned CLI model loading
 is described below. Component
 curves95050/95052 alone cannot predict complete encoding. Existing full CPU/GPU
 anchors validate admission/ranking without rerunning encoding at every point;

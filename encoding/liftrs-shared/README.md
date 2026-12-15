@@ -1209,7 +1209,8 @@ or extrapolation. Optional CLI model/RAM/headroom flags use it for dry selection
 or encoding. [Schema,CLI example and limitations](../../docs/streaming-client.md#complete-cost-model-and-cli-selection),
 [implementation](streaming_runtime_model.go), [tests](streaming_runtime_model_test.go),
 [CPU/GPU calibration/selection gate](../../experiments/streaming-runtime-model/report.md).
-Full-size models remain uncalibrated;no change to default execution.
+Full-size memory-dependent curves remain uncalibrated;exact historical anchors
+are supported below. No change to default execution.
 
 
 Retained prefix/full capacities are now independently combined at minimum/quarter/

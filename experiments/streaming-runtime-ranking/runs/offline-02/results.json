@@ -1,0 +1,192 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-15T23:05:15.420150+00:00",
+  "revision": "30b6d2ef337bc043f48dea07988025dd8510ab3a",
+  "interpolation": [
+    {
+      "s": 16,
+      "dimension": 24,
+      "backend": "cpu",
+      "resident_bytes": 16777216,
+      "predicted_seconds": 16.00831843025,
+      "measured_seconds": 15.954757002000001,
+      "relative_error_percent": 0.33570820441379823
+    },
+    {
+      "s": 16,
+      "dimension": 24,
+      "backend": "cpu",
+      "resident_bytes": 33554432,
+      "predicted_seconds": 15.898575358,
+      "measured_seconds": 15.792918256,
+      "relative_error_percent": 0.6690156960690974
+    },
+    {
+      "s": 16,
+      "dimension": 24,
+      "backend": "cuda-hybrid",
+      "resident_bytes": 16777216,
+      "predicted_seconds": 6.15205880025,
+      "measured_seconds": 6.046188731999999,
+      "relative_error_percent": 1.7510215599072065
+    },
+    {
+      "s": 16,
+      "dimension": 24,
+      "backend": "cuda-hybrid",
+      "resident_bytes": 33554432,
+      "predicted_seconds": 6.023849675,
+      "measured_seconds": 5.981384937,
+      "relative_error_percent": 0.7099482552497038
+    },
+    {
+      "s": 18,
+      "dimension": 24,
+      "backend": "cpu",
+      "resident_bytes": 20971520,
+      "predicted_seconds": 15.679875828250001,
+      "measured_seconds": 15.587625899999999,
+      "relative_error_percent": 0.5918151284988404
+    },
+    {
+      "s": 18,
+      "dimension": 24,
+      "backend": "cpu",
+      "resident_bytes": 41943040,
+      "predicted_seconds": 15.5147512375,
+      "measured_seconds": 15.445267233500001,
+      "relative_error_percent": 0.4498724622212569
+    },
+    {
+      "s": 18,
+      "dimension": 24,
+      "backend": "cuda-hybrid",
+      "resident_bytes": 20971520,
+      "predicted_seconds": 4.871221900875,
+      "measured_seconds": 4.8971736455,
+      "relative_error_percent": -0.5299331104758109
+    },
+    {
+      "s": 18,
+      "dimension": 24,
+      "backend": "cuda-hybrid",
+      "resident_bytes": 41943040,
+      "predicted_seconds": 4.7270546612499995,
+      "measured_seconds": 4.715353456,
+      "relative_error_percent": 0.24815118016467963
+    }
+  ],
+  "input_sha256": {
+    "experiments/streaming-runtime-ranking/run.py": "dc57d343523db32f450ff9d3934e15b71be7de60c043e07cedaaa5e16fcd22fe",
+    "encoding/liftrs-shared/streaming_runtime.go": "1dd1855a3093f31c7c882c80d73d46ee131a64c92fea0c7ff766b57284bee4da",
+    "encoding/liftrs-shared/streaming_runtime_test.go": "a83e4f16d223f19867ac4370ee4abe5f57096252aca960e56eb88ab58813a4bc",
+    "encoding/liftrs-shared/streaming_runtime_model.go": "2d96f9a9127ea5bec12c227e1312b5ba2575b93fac8f323d2a111d3286fd55ed",
+    "encoding/liftrs-shared/streaming_runtime_model_test.go": "8bfa3c4018a494823898ee2ddee47a3596fe7d0c2f641552f4ebbf7c4a276388",
+    "encoding/liftrs-shared/streaming_memory.go": "9dbd628c5fafba8590d01263218c56840f187024aadeff384121e7af0967792b",
+    "experiments/streaming-resident-width/runs/width-01/analysis.json": "04462fc12931e4611d06bd944a6ab5c797f22f1e009d353b32c96fa6caa833e1",
+    "experiments/streaming-resident-width/runs/width-01/results.json": "4f5f771ee79f17c47b7526c12bd084342523c2a44ce85ad4ea1de4c67a650e80",
+    "experiments/streaming-resident-width/runs/width-01/cases.json": "285b03c0dee88fefa3373cb5d9f17c16bca3545793fe782063f67b6fae27839a",
+    "experiments/streaming-memory-client/runs/memory-01/baseline-cpu-fresh.json": "3340c2e7019e3861c868d4ef90b796b3db437947778fa58a2cffeb378440ed83",
+    "experiments/streaming-memory-client/runs/memory-01/tile-cpu-fresh.json": "4fdfea489f1632880f65e6f8bea08facc8db56d5a287d62555a49c867e6a1439",
+    "experiments/streaming-memory-client/runs/memory-01/fused-cpu-fresh.json": "2f48dd8693e8b6b0d3e8e626b97aa926b962edcbb554d83ba7208bbcea636313",
+    "experiments/streaming-memory-client/runs/memory-01/baseline-cuda-fresh.json": "0804e9f8341fabfd6a176229f3a0b8061c175b1a514bf2c5cba1a47b524c23af",
+    "experiments/streaming-memory-client/runs/memory-01/tile-cuda-fresh.json": "fcd93cfbafa088855ee61456750711507ca16483cae33e05e24a06941ec75231",
+    "experiments/streaming-memory-client/runs/memory-01/fused-cuda-fresh.json": "e873960011aa504a456cdc45875ee376ef32ae35f06b1f359ba258d435e32a82",
+    "experiments/streaming-runtime-model/runs/model-01/runtime-model.json": "b156d47b53c36f034f3ce933f855b6a397322c058d9a5ef28c66fd451491eded",
+    "experiments/streaming-runtime-model/runs/model-01/selected-cpu-fresh.json": "b5db8ae672eb2c9617eb1fe7673290da76975c455b63c613159be46a115e1c14",
+    "experiments/streaming-runtime-model/runs/model-01/selected-cuda-fresh.json": "064e131780528ad303e3ada76c8aa3e101bb15d226aaaa65abfeea6fd526d236"
+  },
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "-json",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingRuntime.*$",
+    "-count=1",
+    "-timeout=15s"
+  ],
+  "exit_code": 0,
+  "ranking": [
+    {
+      "backend": "cpu",
+      "calibrated_candidates": 1,
+      "estimated_API_total_seconds": 9.855075197,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 15978503,
+      "selected": "baseline",
+      "total_RAM_bytes": 32755719,
+      "uncalibrated_candidates": 3
+    },
+    {
+      "backend": "cpu",
+      "calibrated_candidates": 1,
+      "estimated_API_total_seconds": 9.855075197,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 22269958,
+      "selected": "baseline",
+      "total_RAM_bytes": 39047174,
+      "uncalibrated_candidates": 47
+    },
+    {
+      "backend": "cpu",
+      "calibrated_candidates": 3,
+      "estimated_API_total_seconds": 9.195705851,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 22269959,
+      "selected": "fused",
+      "total_RAM_bytes": 39047175,
+      "uncalibrated_candidates": 21
+    },
+    {
+      "backend": "cuda",
+      "calibrated_candidates": 1,
+      "estimated_API_total_seconds": 8.512514837,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 15978503,
+      "selected": "baseline",
+      "total_RAM_bytes": 32755719,
+      "uncalibrated_candidates": 3
+    },
+    {
+      "backend": "cuda",
+      "calibrated_candidates": 1,
+      "estimated_API_total_seconds": 8.512514837,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 22269958,
+      "selected": "baseline",
+      "total_RAM_bytes": 39047174,
+      "uncalibrated_candidates": 47
+    },
+    {
+      "backend": "cuda",
+      "calibrated_candidates": 3,
+      "estimated_API_total_seconds": 8.451162056,
+      "headroom_bytes": 16777216,
+      "principal_cap_bytes": 22269959,
+      "selected": "fused",
+      "total_RAM_bytes": 39047175,
+      "uncalibrated_candidates": 21
+    }
+  ],
+  "phase_selection": [
+    {
+      "backend": "cpu",
+      "calibrated_before": 4,
+      "calibrated_now": 16,
+      "estimated_API_seconds": 6.08818155,
+      "same_selected_options": true,
+      "uncalibrated_now": 32
+    },
+    {
+      "backend": "cuda",
+      "calibrated_before": 4,
+      "calibrated_now": 16,
+      "estimated_API_seconds": 5.7352414650000005,
+      "same_selected_options": true,
+      "uncalibrated_now": 32
+    }
+  ],
+  "scope": "Offline policy test using six historical complete s10 CPU/GPU API-total anchors plus same-geometry component interpolation. No encoding/GPU allocation/new latency measurements;not a calibrated full-size automatic policy.",
+  "elapsed_seconds": 0.8864094614982605
+}
