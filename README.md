@@ -297,8 +297,11 @@ targets selection of the fastest calibrated configuration under a user RAM limit
 using component measurements and the existing full-run endpoints. `RankStreamingClientMemory` now ranks feasible plans under a RAM allowance with
 explicit headroom and a supplied complete-cost estimator. Unsupported calibration
 is counted,not guessed. [API and validation](docs/streaming-client.md#runtime-ranking-under-a-ram-allowance).
-A calibrated full-size model,automatic CLI selection and hard RSS enforcement
-remain future work;defaults unchanged.
+Optional model-based CLI selection is now implemented with `-runtime-model`,
+`-runtime-environment`, `-ram-bytes` and `-ram-headroom-bytes`.
+[Complete-cost schema and small CPU/GPU validation](experiments/streaming-runtime-model/report.md)
+include fixed overhead and five transform clocks;integration validation is pending.
+Full-size calibrated models and hard RSS enforcement remain future work;defaults unchanged.
 
 ## Implementation and validation history
 

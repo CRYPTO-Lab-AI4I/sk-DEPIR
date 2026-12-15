@@ -897,3 +897,24 @@ absolute residual1.751% (CPU0.669%). This is exact-geometry screening,not a
 full-size or statistical bound. [Reproducible result](../experiments/streaming-runtime-ranking/report.md#verified-offline-result).
 No new encoding job was needed. Next remains complete-cost composition/calibration,
 not repeated full encodings at every memory point.
+
+
+## Complete-cost models and CLI integration (STREAM-086)
+
+Implemented version1/api-total models with fixed complete-client overhead plus
+2 prefix forwards,1 prefix inverse,1 full forward/inverse pair. Shared executor
+now records these complete transform clocks including deferred preload/flush.
+Models bind exact header/settings/workers/backend/environment,interpolate only
+within retained-byte curves,and require provenance/uncertainty. No geometry or
+worker extrapolation. Optional CLI RAM/headroom/model/environment controls select
+and execute the best calibrated feasible family member,with no-model behavior
+unchanged. Ordinary dry selection needs no CUDA and fails on zero coverage.
+
+[Bounded genuine CPU/GPU validation](../experiments/streaming-runtime-model/report.md)
+calibrates zero/full retention at s10,holds half retention out,and checks two actual
+model-selected encodings plus ordinary recovery. This small integration check
+validates composition and selection;it is not full encoding at every memory point
+or a full-size cost model. Use recorded residuals/fixed-cost variability before
+choosing broader component calibration or automatic deployment. Existing s16–18
+estimates/defaults remain unchanged. Recovery compares nested metadata values;
+regressions cover both successful readback and altered-field rejection.

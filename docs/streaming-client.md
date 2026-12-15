@@ -1018,3 +1018,49 @@ curves95050/95052 alone cannot predict complete encoding. Existing full CPU/GPU
 anchors validate admission/ranking without rerunning encoding at every point;
 [offline policy checks and limitations](../experiments/streaming-runtime-ranking/report.md),
 [implementation](../encoding/liftrs-shared/streaming_runtime.go).
+
+
+## Complete-cost model and CLI selection
+
+`StreamingRuntimeModel.Estimator(environment)` provides a versioned serializable
+complete-cost estimator. Version1 boundary `api-total` sums fixed client overhead
+and the current five FFT calls:two prefix forwards,one prefix inverse,one full
+forward/inverse pair. Fixed cost includes source verification,setup,input/products,
+output and publication;CLI startup/profile shutdown are outside this boundary.
+Prefix/full curves contain `ResidentBytes`, `ForwardSeconds`, `InverseSeconds`,
+including preload/dirty flush. Curves interpolate within their calibrated ranges;
+other geometry/settings/workers/backends require separate cases. Headers and all
+options except principal cap/retained capacities must match. Environment is an
+explicit hardware/storage calibration identity,not automatic detection.
+
+Models carry version,boundary,environment and cases;each case has `Header`,
+`Options`, `FixedSeconds`, `Prefix`/`Full` curves, `Provenance` and `Uncertainty`.
+Invalid curves,duplicate cases,nonfinite costs and missing provenance/uncertainty
+fail validation. Compiled estimators snapshot their data. Model predictions are
+not statistical bounds. [Exported schema and comments](../encoding/liftrs-shared/streaming_runtime_model.go),
+[reproducible exporter/validation](../experiments/streaming-runtime-model/report.md).
+
+```sh
+pir-encode -config recipe.json -dry-run \
+  -runtime-model runtime-model.json -runtime-environment 'my-hardware-calibration' \
+  -ram-bytes 17179869184 -ram-headroom-bytes 4294967296
+```
+
+This selects under16 GiB total allowance minus4 GiB explicit headroom,and respects
+any smaller recipe principal cap. Remove `-dry-run` to encode the selected plan.
+All four model/RAM controls are explicit;`-memory-plans` cannot be combined.
+Models are strict regular JSON files <=4 MiB;relative plugin paths resolve beside
+the model. Dry planning initializes no backend and creates no output/profile.
+Report `runtime_ranking` includes alternatives,predicted API seconds,uncertainty
+and uncalibrated count. If no calibrated feasible configuration exists,the command
+fails before execution;unknown costs never select a fallback automatically.
+No-model recipes retain their previous behavior. Selection can change tile/fusion/
+retention within the shared family;other configured settings/backend stay fixed.
+
+Use the selected report's `Plan.Options` in a resolved recipe when resuming a
+completed output,so later model changes cannot rerank its source binding. New
+`Encoding.Coefficients.Transforms` records the five complete FFT durations in
+seconds;aggregate phase durations remain Go nanoseconds. Old completed records
+without clocks still recover. Headroom is caller supplied,not OS enforcement.
+Small CPU/GPU composition/selection validation is pending;no validated full-size
+s16–18 model is shipped and full encoding estimates remain unchanged.

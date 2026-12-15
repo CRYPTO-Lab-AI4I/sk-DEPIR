@@ -200,7 +200,11 @@ compares feasible plans using supplied complete-cost estimates,explicit total RA
 and headroom,with unsupported calibration left unranked. [Offline policy validation passed](../experiments/streaming-runtime-ranking/report.md#verified-offline-result):six complete small CPU/GPU anchors selected under exact budgets;
 eight held-out same-geometry component predictions had at most1.751% residual,
 not a full-size/runtime-confidence claim.
-No shipped full-size model,automatic CLI selection,hard RSS limit or new default.
+Optional complete-cost model/CLI selection is implemented (STREAM-086),with exact
+header/settings/environment applicability and bounded retention interpolation.
+[Small CPU/GPU composition/selection validation](../experiments/streaming-runtime-model/report.md)
+is pending. Five full-transform clocks separate fixed API overhead from FFT time.
+No shipped full-size model,hard RSS limit or new default;full measured rows unchanged.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

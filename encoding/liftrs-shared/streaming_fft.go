@@ -120,12 +120,20 @@ type fileFFTBackend[Word transposeWord] struct {
 	Blocks         func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
 }
 
+// StreamingTransformTime identifies a complete FFT invocation, including any
+// resident preload/flush. Non-FFT work remains outside these component clocks.
+type StreamingTransformTime struct {
+	Phase   string
+	Seconds float64
+}
+
 // StreamingIOStats counts logical file calls/bytes and phase durations. Packed
 // input uses separate counters; durations exclude backend setup. Byte counts
 // include serialized payload after optional field conversion, not filesystem metadata.
 type StreamingIOStats struct {
 	ReadCalls, WriteCalls, ReadBytes, WriteBytes uint64
-	Resident                                     *ResidentIOStats `json:",omitempty"`
+	Resident                                     *ResidentIOStats         `json:",omitempty"`
+	Transforms                                   []StreamingTransformTime `json:",omitempty"`
 	Taylor, Rows, Columns, Transpose, Pointwise  time.Duration
 }
 

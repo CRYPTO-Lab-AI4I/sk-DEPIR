@@ -19,8 +19,9 @@ type StreamingMemoryBudget struct {
 // Provenance identifies calibration and its hardware/storage/worker assumptions.
 // Seconds is a prediction, not a measured result or a conservative bound.
 type StreamingRuntimeEstimate struct {
-	Seconds    float64
-	Provenance string
+	Seconds     float64
+	Provenance  string
+	Uncertainty string `json:",omitempty"` // Model applicability/sample limits, not an error bound.
 }
 
 // ErrStreamingRuntimeUncalibrated means a model cannot predict this configuration.

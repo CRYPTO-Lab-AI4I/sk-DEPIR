@@ -1199,3 +1199,13 @@ not a shipped full-size calibrated selector or hard RSS limit.
 [Public API/usage](../../docs/streaming-client.md#runtime-ranking-under-a-ram-allowance),
 [implementation](streaming_runtime.go), [ordinary CPU/CUDA-plan/anchor tests](streaming_runtime_test.go),
 [reproducible offline validation](../../experiments/streaming-runtime-ranking/report.md).
+
+
+`StreamingRuntimeModel` version1/api-total composes fixed complete-client cost with
+five transform clocks and exact-shape prefix/full retention curves. Its snapshotted
+`Estimator(environment)` plugs into the ranker and rejects unsupported settings
+or extrapolation. Optional CLI model/RAM/headroom flags use it for dry selection
+or encoding. [Schema,CLI example and limitations](../../docs/streaming-client.md#complete-cost-model-and-cli-selection),
+[implementation](streaming_runtime_model.go), [tests](streaming_runtime_model_test.go),
+[CPU/GPU calibration/selection gate](../../experiments/streaming-runtime-model/report.md).
+Full-size models remain uncalibrated;no change to default execution.

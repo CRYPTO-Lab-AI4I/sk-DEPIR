@@ -98,7 +98,7 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 	revision := "0000000000000000000000000000000000000000"
 	_, err = manageClientOutput(plan.internal, code, reader, directory, revision, false, func(sink *os.File) (fileClientStats, error) {
 		_, e := sink.Write(expected)
-		return fileClientStats{SHA256: digest, Output: fileOutputStats{SHA256: digest, PackedBytes: uint64(len(expected))}}, e
+		return fileClientStats{SHA256: digest, Coefficients: fileFFTStats{Resident: &ResidentIOStats{ReadBytes: 11}, Transforms: []StreamingTransformTime{{Phase: "fixture-FFT", Seconds: 1}}}, Output: fileOutputStats{SHA256: digest, PackedBytes: uint64(len(expected))}}, e
 	}, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -125,6 +125,24 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 		if _, e := os.Lstat(path); !os.IsNotExist(e) {
 			t.Fatal("recovery created workspace")
 		}
+	}
+	// Separate JSON reads must compare pointed/sliced metadata by value, and a
+	// changed nested value must still invalidate the checkpoint.
+	commitPath := filepath.Join(directory, "commit.json")
+	commit, e := readClientRecord[clientOutputCommit](directory, "commit.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	commit.Stats.Coefficients.Resident.ReadBytes++
+	rawCommit, e := json.Marshal(commit)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = os.WriteFile(commitPath, rawCommit, 0600); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, options, nil); e == nil {
+		t.Fatal("altered nested checkpoint metadata recovered")
 	}
 }
 

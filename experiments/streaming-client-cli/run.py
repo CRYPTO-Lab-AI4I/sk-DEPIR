@@ -77,6 +77,9 @@ def client_options(schedule,backend,library):
         DeviceMemoryLimit=512<<20 if backend=='cuda' else 0,
         DeviceReserve=64<<20 if backend=='cuda' else 0,
         CUDAPath=str(library) if backend=='cuda' else '', CUDADevice=0)
+    for phase in ('Prefix','Full'):
+        value=schedule.get('prefix_resident_bytes',schedule.get('resident_bytes',0)) if phase=='Prefix' else schedule.get('resident_bytes',0)
+        if value:options[phase]['ResidentBytes']=value
     if schedule.get('prefix_vector_words',schedule.get('vector_words',0)):
         options['Prefix']['VectorWords']=schedule.get('prefix_vector_words',schedule.get('vector_words',0))
     if schedule.get('vector_words'):
@@ -140,6 +143,8 @@ def verify(fixture,cases):
         assert p['Options']['Full']['TileBytes']==schedule['tile_bytes'] and p['WorkspaceBytes']==work
         assert p['Options']['Prefix'].get('VectorWords',0)==schedule.get('prefix_vector_words',schedule.get('vector_words',0))
         assert p['Options']['Full'].get('VectorWords',0)==schedule.get('vector_words',0)
+        assert p['Options']['Prefix'].get('ResidentBytes',0)==schedule.get('prefix_resident_bytes',schedule.get('resident_bytes',0))
+        assert p['Options']['Full'].get('ResidentBytes',0)==schedule.get('resident_bytes',0)
         if disk_mode=='reuse':
             output=a['Encoding']['Output']
             assert 0<output['PeakWorkBytes']<=work and output['PeakWorkAndOutputBytes']<=work

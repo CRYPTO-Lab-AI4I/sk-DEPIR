@@ -24,7 +24,8 @@ implemented in the shared CPU/GPU executor; first component curve95050 passed.
 Shared planning now offers feasible retention sizes;larger two-width95052 calibration
 passed,with full-size results unchanged. Runtime ranking under explicit RAM/headroom
 is implemented with a supplied complete-cost estimator;calibrated full-size
-models and automatic CLI selection remain future work.
+models remain future work. Optional versioned model-based CLI selection is now
+implemented;small CPU/GPU composition validation is pending.
 Use microbenchmarks to choose across the memory/runtime spectrum rather than full
 encoding at every point. The proposed full s16 schedule comparison is deferred.
 Automatic fastest selection under a total client RAM limit remains future work.

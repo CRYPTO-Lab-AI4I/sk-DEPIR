@@ -84,7 +84,7 @@ func checkVectorReadAhead[Word transposeWord](t *testing.T) {
 			if !ahead {
 				expected = append([]byte(nil), memory.data...)
 				counters = stats
-			} else if !reflect.DeepEqual(expected, memory.data) || stats != counters {
+			} else if !reflect.DeepEqual(expected, memory.data) || !reflect.DeepEqual(stats, counters) {
 				t.Fatal("read-ahead output/I/O differs", total, stats, counters)
 			}
 		}
@@ -257,7 +257,7 @@ func checkVectorBatchLimit[Word transposeWord](t *testing.T) {
 			if reference == nil {
 				reference = append([]byte(nil), memory.data...)
 				referenceStats = stats
-			} else if !reflect.DeepEqual(reference, memory.data) || stats != referenceStats {
+			} else if !reflect.DeepEqual(reference, memory.data) || !reflect.DeepEqual(stats, referenceStats) {
 				t.Fatal("vector cap changed output/file I/O")
 			}
 		}
@@ -267,7 +267,7 @@ func checkVectorBatchLimit[Word transposeWord](t *testing.T) {
 		var stats fileFFTStats
 		store := fileWordStore[Word]{file: memory, raw: make([]byte, storage*width), width: width, stats: &stats}
 		backend := fileFFTBackend[Word]{Vectors: func([]Word, bool, bool, uint64, uint64) error { t.Fatal("invalid cap executed"); return nil }}
-		if err := fileVectorBatches(&store, make([]Word, storage), length, total, false, false, backend, true, limit, nil); err == nil || stats != (fileFFTStats{}) || !reflect.DeepEqual(memory.data, input) {
+		if err := fileVectorBatches(&store, make([]Word, storage), length, total, false, false, backend, true, limit, nil); err == nil || !reflect.DeepEqual(stats, fileFFTStats{}) || !reflect.DeepEqual(memory.data, input) {
 			t.Fatal("invalid cap mutated data/I/O")
 		}
 	}

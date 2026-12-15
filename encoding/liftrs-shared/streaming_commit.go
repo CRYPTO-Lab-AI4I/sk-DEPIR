@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"time"
 )
 
@@ -229,7 +230,7 @@ func manageClientOutput(p fileClientPlan, code *streamingCodeFile, message *pack
 		committed := !clientPathAbsent(directory, "commit.json")
 		if committed {
 			final, e := readClientRecord[clientOutputCommit](directory, "commit.json")
-			if e != nil || final != record {
+			if e != nil || !reflect.DeepEqual(final, record) {
 				return result, fmt.Errorf("managed commit differs from output checkpoint")
 			}
 		}

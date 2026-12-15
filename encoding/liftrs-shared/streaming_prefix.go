@@ -6,6 +6,7 @@ import (
 	"io"
 	"math/bits"
 	"os"
+	"time"
 )
 
 // filePrefixProduct computes H=(P*M) mod X^K in the first work file and promotes
@@ -166,9 +167,9 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 		if prefix.Options.InPlace {
 			temporary = region
 		}
-		result, e := applyFileFFTRegions(prefix, region, temporary, inverse, backend, func(stage string, done, total uint64) { notify(phase+"-"+stage, done, total) })
-		addFileFFTStats(&stats, result)
-		return e
+		return recordFileFFT(&stats, phase, func() (fileFFTStats, error) {
+			return applyFileFFTRegions(prefix, region, temporary, inverse, backend, func(stage string, done, total uint64) { notify(phase+"-"+stage, done, total) })
+		})
 	}
 	if err = run(left, false, "prefix-P-forward"); err != nil {
 		return stats, err
@@ -220,7 +221,19 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	return stats, nil
 }
 
+// One shared component boundary for prefix/full transforms, including deferred
+// resident flush. Preserve failed-call timing and normal numerical error identity.
+func recordFileFFT(total *fileFFTStats, phase string, run func() (fileFFTStats, error)) error {
+	started := time.Now()
+	current, err := run()
+	seconds := time.Since(started).Seconds()
+	addFileFFTStats(total, current)
+	total.Transforms = append(total.Transforms, StreamingTransformTime{Phase: phase, Seconds: seconds})
+	return err
+}
+
 func addFileFFTStats(total *fileFFTStats, current fileFFTStats) {
+	total.Transforms = append(total.Transforms, current.Transforms...)
 	if current.Resident != nil {
 		if total.Resident == nil {
 			total.Resident = &ResidentIOStats{}

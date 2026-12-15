@@ -25,16 +25,17 @@ type recipe struct {
 	Options    lrs.StreamingClientOptions `json:"options"`
 }
 type report struct {
-	MemoryMode           string                     `json:"memory_mode"`
-	Revision             string                     `json:"implementation_revision"`
-	Version              int                        `json:"version"`
-	Mode                 string                     `json:"mode"`
-	HeaderOnlyUnverified bool                       `json:"header_only_unverified"`
-	MemoryPlans          []lrs.StreamingClientPlan  `json:"memory_plans,omitempty"`
-	Plan                 lrs.StreamingClientPlan    `json:"plan"`
-	Result               *lrs.StreamingClientResult `json:"result,omitempty"`
-	Profile              string                     `json:"cpu_profile,omitempty"`
-	WallSeconds          float64                    `json:"wall_seconds"`
+	MemoryMode           string                       `json:"memory_mode"`
+	Revision             string                       `json:"implementation_revision"`
+	Version              int                          `json:"version"`
+	Mode                 string                       `json:"mode"`
+	HeaderOnlyUnverified bool                         `json:"header_only_unverified"`
+	MemoryPlans          []lrs.StreamingClientPlan    `json:"memory_plans,omitempty"`
+	RuntimeRanking       *lrs.StreamingRuntimeRanking `json:"runtime_ranking,omitempty"`
+	Plan                 lrs.StreamingClientPlan      `json:"plan"`
+	Result               *lrs.StreamingClientResult   `json:"result,omitempty"`
+	Profile              string                       `json:"cpu_profile,omitempty"`
+	WallSeconds          float64                      `json:"wall_seconds"`
 }
 
 func readRecipe(path string) (r recipe, err error) {
@@ -124,6 +125,10 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	fieldPacking := f.String("field-packing", "", "explicit native/byte temporary field storage; byte requires disk-mode reuse and extra conversion work")
 	recordPacking := f.String("record-packing", "", "explicit native/byte temporary records; byte requires disk-mode reuse")
 	diskMode := f.String("disk-mode", "", "explicit standard/reuse working storage; reuse requires bucket ordering and may add I/O")
+	runtimeModel := f.String("runtime-model", "", "version1 complete-cost model JSON; requires explicit RAM,headroom,environment")
+	runtimeEnvironment := f.String("runtime-environment", "", "explicit hardware/storage calibration identity for runtime model")
+	ramBytes := f.Uint64("ram-bytes", 0, "client RAM allowance for runtime selection; not OS RSS enforcement")
+	ramHeadroom := f.Uint64("ram-headroom-bytes", 0, "explicit runtime/GC/queue/file-cache reserve within RAM allowance")
 	residentBytes := f.Uint64("resident-bytes", 0, "explicit serialized intermediate bytes retained in RAM per transform; zero disables")
 	vectorWords := f.Uint64("vector-words", 0, "explicit maximum native values per vector compute batch; zero uses the file tile")
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
@@ -176,9 +181,52 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	if *resume {
 		r.Files.Resume = true
 	}
+	usingRuntime := false
+	f.Visit(func(v *flag.Flag) {
+		switch v.Name {
+		case "runtime-model", "runtime-environment", "ram-bytes", "ram-headroom-bytes":
+			usingRuntime = true
+		}
+	})
+	if usingRuntime {
+		headroomSpecified := false
+		f.Visit(func(v *flag.Flag) {
+			if v.Name == "ram-headroom-bytes" {
+				headroomSpecified = true
+			}
+		})
+		if *runtimeModel == "" || *runtimeEnvironment == "" || *ramBytes == 0 || !headroomSpecified || *ramHeadroom >= *ramBytes || *memoryPlans {
+			return fmt.Errorf("runtime selection requires model,environment,RAM and explicit smaller headroom; cannot combine with memory-plans")
+		}
+		cap := *ramBytes - *ramHeadroom
+		if r.Options.HostBufferLimit == 0 || r.Options.HostBufferLimit > cap {
+			r.Options.HostBufferLimit = cap
+		}
+	}
 	plan, err := headerPlan(r)
 	if err != nil {
 		return err
+	}
+	var ranking *lrs.StreamingRuntimeRanking
+	if usingRuntime {
+		model, e := readRuntimeModel(*runtimeModel)
+		if e != nil {
+			return e
+		}
+		estimate, e := model.Estimator(*runtimeEnvironment)
+		if e != nil {
+			return e
+		}
+		choices, e := lrs.RankStreamingClientMemory(plan.Header, r.Options, lrs.StreamingMemoryBudget{TotalBytes: *ramBytes, HeadroomBytes: *ramHeadroom}, estimate)
+		if e != nil {
+			return e
+		}
+		if len(choices.Choices) == 0 {
+			return fmt.Errorf("runtime model has no calibrated feasible configuration")
+		}
+		ranking = &choices
+		plan = choices.Choices[0].Plan
+		r.Options = plan.Options
 	}
 	encoder := json.NewEncoder(stdout)
 	encoder.SetIndent("", "  ")
@@ -190,7 +238,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "memory-plans", HeaderOnlyUnverified: true, Plan: plan, MemoryPlans: plans, WallSeconds: time.Since(began).Seconds()})
 	}
 	if *dry {
-		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "dry-run", HeaderOnlyUnverified: true, Plan: plan, WallSeconds: time.Since(began).Seconds()})
+		return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: "dry-run", HeaderOnlyUnverified: true, Plan: plan, RuntimeRanking: ranking, WallSeconds: time.Since(began).Seconds()})
 	}
 	// This command owns its process logging policy. Library callers retain control.
 	if os.Getenv("LIFTRS_CPU_PROGRESS") == "" {
@@ -249,7 +297,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	if result.Recovered {
 		mode = "recovered"
 	}
-	return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: mode, Plan: result.Plan, Result: &result, Profile: profile.Name(), WallSeconds: time.Since(began).Seconds()})
+	return encoder.Encode(report{MemoryMode: r.MemoryMode, Revision: r.Files.Revision, Version: 1, Mode: mode, Plan: result.Plan, RuntimeRanking: ranking, Result: &result, Profile: profile.Name(), WallSeconds: time.Since(began).Seconds()})
 }
 func main() {
 	if err := run(os.Args[1:], os.Stdout, os.Stderr); err != nil {

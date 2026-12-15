@@ -45,8 +45,9 @@ func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix,
 				}
 			}
 		}
-		current, e = applyFileFFT(full, first, second, false, fullBackend, notify("full-forward"))
-		addFileFFTStats(&stats, current)
+		e = recordFileFFT(&stats, "full-forward", func() (fileFFTStats, error) {
+			return applyFileFFT(full, first, second, false, fullBackend, notify("full-forward"))
+		})
 		if e != nil {
 			return e
 		}
@@ -59,9 +60,9 @@ func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix,
 		if e != nil {
 			return e
 		}
-		current, e = applyFileFFT(full, first, second, true, fullBackend, notify("full-inverse"))
-		addFileFFTStats(&stats, current)
-		return e
+		return recordFileFFT(&stats, "full-inverse", func() (fileFFTStats, error) {
+			return applyFileFFT(full, first, second, true, fullBackend, notify("full-inverse"))
+		})
 	})
 	return stats, err
 }

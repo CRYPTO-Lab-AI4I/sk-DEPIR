@@ -1,0 +1,114 @@
+# Complete runtime-model composition and CLI selection
+
+STREAM-086, December15,2026. **Prepared; native CPU/GPU integration pending.**
+[Runner/exporter](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
+[controller tests](test_controller.py),
+[model API](../../encoding/liftrs-shared/streaming_runtime_model.go),
+[model tests](../../encoding/liftrs-shared/streaming_runtime_model_test.go),
+[CLI reader](../../cmd/pir-encode/runtime.go), [CLI tests](../../cmd/pir-encode/runtime_test.go),
+[shared client harness](../streaming-client-cli/run.py),
+[preceding ranking policy](../streaming-runtime-ranking/report.md).
+Submission receipt will pin source revision/commands/result locations.
+
+## Model and implementation
+
+Version1/api-total composes fixed complete-client overhead plus two prefix forward
+FFTs,one prefix inverse,one full forward and one full inverse. The call counts
+match the existing shared coefficient executor. New five-call component clocks
+include resident preload/final flush. Fixed overhead is complete API TotalSeconds
+minus those clocks:source verification,setup,input/preparation,products,output and
+publication remain included. CLI startup/profile shutdown lie outside this boundary.
+No arithmetic/storage schedule is replaced. Clock instrumentation adds five timing
+records and negligible but unisolated timer/serialization cost included in timing.
+
+A case binds the exact header and all scheduling/backend/worker/plugin options
+except the host admission cap and retained capacities. Separate prefix/full
+curves interpolate only within measured serialized-byte ranges;no field,domain,
+worker,storage/backend extrapolation. Environment is an explicit caller-supplied
+calibration identity,not automatic detection. Provenance and uncertainty are
+required;estimates are not confidence bounds. Model validation checks finite
+positive durations,nonnegative fixed cost,strict curve order/extent,duplicates
+and bounded case/point counts. Compiled estimators snapshot their input.
+
+CLI optional `-runtime-model`, `-runtime-environment`, `-ram-bytes` and explicit
+`-ram-headroom-bytes` enable selection. Dry run prints the chosen plan/ranking
+without numerical initialization or writes;normal invocation executes that plan.
+Unknown candidates are counted;zero supported choices is an error. Models are
+regular strict JSON files <=4 MiB;unknown fields/trailing values are rejected.
+No-model behavior/defaults remain unchanged. CPU requires no CUDA dependency.
+Full-size s16–18 cost models are not supplied or validated by this small run.
+
+Adding timing records exposed a checkpoint comparison that compared resident
+statistics pointers by identity after separate JSON reads. Recovery now compares
+all metadata values;ordinary regression checks successful nested metadata recovery
+and rejection of changed nested content. This also supports the new timing list.
+No checksum/binding validation is removed.
+
+## Controlled numerical validation
+
+Genuine s10/t5,N1048576,K146641,retained verified preprocessing from
+`distributed-discovery-restart/recovery-01/cold`;independent Go packed-output
+oracle. Same4 workers/1-MiB tiles/fusion8/edge512/coalesced/byte fields+records/
+reuse storage;CPU-only and GPU-block hybrid. Per backend three measured recipes:
+
+| Recipe | Prefix retained RAM | Full retained RAM | Purpose |
+|---|---:|---:|---|
+|baseline|0 MiB|0 MiB|Fixed-overhead/zero-retention calibration|
+|full|1.5 MiB|3 MiB|Full-retention transform calibration|
+|half|0.75 MiB|1.5 MiB|Held-out complete composition prediction|
+
+Six complete encodings plus two actual model-selected encodings =eight encodings.
+All use independent canonical output hash,complete source/commit checks,CPU
+profiles,ordinary no-CUDA completed recovery and identical fresh/recovery stats.
+Each successful result must contain exactly the five positive component clocks,
+whose sum does not exceed complete API time. Prefix forward cost averages its two
+calls,so endpoint composition preserves their sum.
+
+Export a model from baseline/full component clocks and baseline fixed cost only;
+the half recipe is held out. Compare predicted/observed API totals at endpoints,
+half and selected recipes,record residuals and fixed-cost variability without
+assuming a negligible error or enforcing a performance pass threshold. Actual
+CLI selected plans must equal ordinary dry ranking's first choice;selected output
+and ordinary recovery must pass. Resolved options are retained for deterministic
+recovery rather than reranking a completed session. In this gate total planning
+RAM1 GiB minus992 MiB explicit headroom leaves the original32-MiB principal cap;
+this is a conservative test allowance,not measured minimum client RSS.
+
+## Resources, preflight and reproducibility
+
+Unchanged HPC envelope:one node/one H200/4 CPU cores/16 GiB requested host RAM,
+12 GiB process RSS guard,8 GiB Go soft cap,512 MiB owned device cap (context extra),
+2 GiB new retained cache,4 GiB scratch,1200-second controller/1800-second scheduler,
+no requeue. Each CLI command has300-second cutoff. Final small sessions/source/
+oracle data plus binaries fit the2-GiB cap with ample margin (individual workspace
+3 MiB,including1.25-MiB output). No cache/profile deletion. Go1.27.3/GCC14.2.0/
+CUDA12.9.1(sm90),profiled warm HPC NFS. Prior95011 six complete cases and95052
+build/component costs support a roughly4–8 minute estimate,not a bound. No long
+full database encoding at every RAM point is scheduled.
+
+Ordinary model/ranking/planning/vector/cache/recovery/CLI tests passed in
+0.056 s library/0.013 s CLI,two controller checks passed. Selection rejects invalid
+budgets,environment/range/settings,malformed model JSON and unsupported plans;
+interpolation/snapshot and complete-clock aggregation/error paths are covered.
+Snapshot tests requiring historical results are explicitly excluded from the
+allocation's frozen-source quick checks. Source/tool/path/fresh namespaces/free
+space and exact scheduler admission are checked before submission. No ownership
+concurrency changed,so no repeated race suite after95050's pass.
+
+Timestamped counted native CPU/GPU/phase work and bounded resource observations
+remain enabled. Results/profiles save per phase;later failure retains earlier
+checks separately. Complete clocks include instrumentation;no unprofiled latency
+claim. Completion notifier stays outside Git;no agent polling after submission.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-runtime-model -p test_controller.py
+python3 -B experiments/streaming-runtime-model/run.py --check
+module load slurm/slurm/25.05 gcc/14.2.0 cuda12.9/toolkit/12.9.1
+sbatch --parsable --output=experiments/streaming-runtime-model/slurm-%j.log experiments/streaming-runtime-model/run.sbatch model-01 --revision <full-commit>
+python3 -B experiments/streaming-runtime-model/analyze.py
+```
+
+Expected results/model `runs/model-01/`,log `slurm-<job>.log`,large reusable code/
+input/session cache `.cache/liftrs/streaming-runtime-model/model-01/` outside Git.
+Receipt/worker records exact revision,environment,commands,source/plugin/payload
+hashes and resource observations. Verify saved evidence after terminal notice.
