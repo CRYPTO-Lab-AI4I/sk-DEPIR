@@ -1,0 +1,54 @@
+{
+  "job_id": "95770",
+  "name": "ranges-02",
+  "recorded_utc": "2026-12-16T15:43:50.009612+00:00",
+  "revision": "99d3a9232b21de972d1ddd75a29f70aca1571d26",
+  "source_preflight_inputs": 1414,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-range-client/slurm-%j.log",
+    "experiments/streaming-range-client/run.sbatch",
+    "ranges-02",
+    "--revision",
+    "99d3a9232b21de972d1ddd75a29f70aca1571d26"
+  ],
+  "results": "experiments/streaming-range-client/runs/ranges-02",
+  "log": "experiments/streaming-range-client/slurm-95770.log",
+  "cache": ".cache/liftrs/streaming-range-client/ranges-02",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/60s ordinary+15s shutdown/60s race test/local120s+15s shutdown/range480s+15s shutdown/1200s controller/1800s scheduler,no requeue",
+  "admission": "Corrective retry of95618 within existing bounded resources;user authorized obvious continuation. No resource increase or full-size performance run.",
+  "scope": "Genuine small s6 local CPU/GPU fresh/recovery saved before twelve range/fault cases;corrected packed source admission plus CUDA-free regression. Independent scalar oracle and profiles;no HTTP/cloud endpoint,full-size resource/runtime claim,masking or unfinished resume.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "99d3a9232b21de972d1ddd75a29f70aca1571d26",
+    "source_preflight_inputs": 1414,
+    "recorded_utc": "2026-12-16T15:43:16.154672+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "No external input: genuine bounded s6 producer and independent scalar oracle pinned in snapshot;95618 verified local artifacts remain intact.",
+    "fresh_namespaces": true,
+    "free_bytes": 11702457335808,
+    "ordinary_tests": "passed;library0.039s/CLI0.045s;range prefix/missing-source/shape/local-alias regression",
+    "controller_tests": "three passed;including durable local checkpoint",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-range-client/slurm-%j.log",
+        "experiments/streaming-range-client/run.sbatch",
+        "ranges-02",
+        "--revision",
+        "99d3a9232b21de972d1ddd75a29f70aca1571d26"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95769 to start at 2026-12-16T16:43:29 a using 4 processors on nodes gnode01 in partition gpuq\n"
+    }
+  },
+  "previous_receipt": "experiments/streaming-range-client/submission.json"
+}

@@ -1,6 +1,6 @@
 # Range-input and streamed-output client integration
 
-STREAM-092, December16,2026. **95618 failed at range-message admission; local CPU/GPU phases passed. Fix implemented; retry pending.**
+STREAM-092, December16,2026. **95770 corrective retry submitted.95618 failed at range admission; its local CPU/GPU phases passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [manifest/cache](../../encoding/liftrs-shared/streaming_ranges.go),
@@ -84,7 +84,7 @@ python3 -B -m unittest discover -s experiments/streaming-range-client -p test_co
 python3 -B experiments/streaming-range-client/run.py --check
 module load slurm/slurm/25.05 gcc/14.2.0 cuda12.9/toolkit/12.9.1
 sbatch --parsable --output=experiments/streaming-range-client/slurm-%j.log experiments/streaming-range-client/run.sbatch ranges-01 --revision <full-commit>
-python3 -B experiments/streaming-range-client/analyze.py
+python3 -B experiments/streaming-range-client/analyze.py --receipt submission-ranges-02.json
 ```
 
 Expected results `runs/ranges-01/`; log `slurm-<job>.log`; retained cache
@@ -146,3 +146,19 @@ original receipt/cache/results are preserved. Analyze receipts explicitly:
 python3 -B experiments/streaming-range-client/analyze.py --receipt submission.json --partial
 python3 -B experiments/streaming-range-client/analyze.py --receipt submission-ranges-02.json
 ```
+
+
+## Submitted corrective retry95770
+
+[Current receipt](submission-ranges-02.json) pins literal source
+`99d3a9232b21de972d1ddd75a29f70aca1571d26`;1414 build inputs verified, including
+corrected prefix guard and preflight regression. Tools/source paths, local tests,
+three controller tests, fresh namespaces/free space, wrapper syntax and exact
+scheduler preflight passed. Unchanged GPU/CPU/RAM/storage/controller/scheduler caps;
+local120-second/range480-second test cutoffs, each with15-second shutdown allowance.
+
+Results `runs/ranges-02/`; log `slurm-95770.log`; retained cache
+`.cache/liftrs/streaming-range-client/ranges-02/`. Original95618 receipt, partials,
+profile/cache retained. Completion notifier registered outside Git; no monitoring
+or post-submission result inspection. After notice analyze with the current
+receipt explicitly, then proceed to transport work only if range integration passes.

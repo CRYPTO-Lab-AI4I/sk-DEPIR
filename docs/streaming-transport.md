@@ -9,7 +9,7 @@ complete local preprocessing, packed input or encoded output copy.
 **Status:**95618 passed ordinary/race checks and local CPU/GPU fresh/recovery,
 but the first range case was rejected before arithmetic by a remaining file-only
 admission check. That check is corrected with a focused regression; range CPU/GPU
-integration awaits the [bounded retry](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
+integration awaits **submitted95770**, the [bounded retry](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
 There is no HTTP/Hugging Face/object-store adapter or CLI transport wiring yet.
 This does not establish full-size remote performance, secret permutation/masking,
 production security, unfinished-transform recovery or a new TRL milestone.

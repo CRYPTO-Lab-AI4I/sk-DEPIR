@@ -1127,3 +1127,8 @@ budgets. Split local/range commands and durably checkpoint local hashes/cases/
 profile first, so later failures cannot obscure successful evidence. Keep overall
 failure separate from those passes. HTTP/upload adapters remain after this gate;
 do not broaden benchmarks or resources to diagnose this source admission issue.
+
+Corrective integration **95770 submitted**; [frozen source, resources, current
+receipt and locations](../experiments/streaming-range-client/report.md#submitted-corrective-retry95770).
+No agent polling; after notice analyze the explicit retry receipt and continue
+transport integration only after both backend/fault checks pass.

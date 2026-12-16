@@ -290,7 +290,8 @@ with32 bytes digest metadata per chunk; transport buffers/headroom are additiona
 race checks passed, but prefix admission incorrectly required a local message file.
 [Verified partial evidence and correction](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
 The guard is fixed with a focused range/missing-source/shape/local-alias regression;
-range integration retry is pending. No full-size
+range integration retry **95770 submitted**;
+[current receipt and locations](../experiments/streaming-range-client/report.md#submitted-corrective-retry95770). No full-size
 remote run, bandwidth cost measurement or revised s16–s20 ETA. HTTP/cloud transports
 and CLI wiring are not implemented. Existing local full-size rows remain valid.
 
