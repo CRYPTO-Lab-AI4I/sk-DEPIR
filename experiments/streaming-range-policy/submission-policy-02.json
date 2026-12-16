@@ -1,0 +1,56 @@
+{
+  "job_id": "95805",
+  "name": "policy-02",
+  "recorded_utc": "2026-12-16T16:40:18.423388+00:00",
+  "revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+  "source_preflight_inputs": 1428,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-range-policy/slurm-%j.log",
+    "experiments/streaming-range-policy/run.sbatch",
+    "policy-02",
+    "--revision",
+    "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0"
+  ],
+  "results": "experiments/streaming-range-policy/runs/policy-02",
+  "log": "experiments/streaming-range-policy/slurm-95805.log",
+  "cache": ".cache/liftrs/streaming-range-policy/policy-02",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/local120s+15s/policy240s+15s/1200s controller/1800s scheduler,no requeue",
+  "admission": "Corrective retry under unchanged approved resources and obvious-continuation authorization. No numerical change,resource increase or full-size benchmark.",
+  "scope": "Real low/high RAM-selected s6 CPU/GPU HTTP-input encoding,independent output oracle;retained95786 cost anchors and local fresh/recovery checks. Corrected self-contained ordinary allowlist;historical replays remain repository checks. No cloud protocol,full-size ETA or default promotion.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+    "source_preflight_inputs": 1428,
+    "recorded_utc": "2026-12-16T16:39:57.254272+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "0bb745a98bc0d899a97540bd5ef310f9817ca6ea648cf0c71ea94ddaa40de73d",
+    "numerical_source_matches": 40,
+    "fresh_namespaces": true,
+    "free_bytes": 11702370304000,
+    "ordinary_tests": "Corrected allowlist passed22 top-level tests with95799 binary and frozen snapshot lacking historical JSON;CUDA-free library/CLI0.071s/0.014s;no GPU execution",
+    "controller_tests": "Three policy controller checks passed,including explicit historical/opt-in exclusion;shell syntax and resource --check passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-range-policy/slurm-%j.log",
+        "experiments/streaming-range-policy/run.sbatch",
+        "policy-02",
+        "--revision",
+        "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95804 to start at 2026-12-16T17:42:18 a using 4 processors on nodes gnode01 in partition gpuq\n"
+    }
+  },
+  "replaces_failed_job": "95799",
+  "previous_receipt": "experiments/streaming-range-policy/submission.json"
+}

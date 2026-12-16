@@ -1214,3 +1214,9 @@ inputs. Corrected selection passed22 tests with the original binary against a
 fresh reconstructed snapshot lacking those JSON files. No numerical/default,
 anchor or admitted resource change. Retry the same bounded integration in a fresh
 namespace; component forecasting remains dependent on its actual execution gate.
+
+
+Corrective **95805 submitted**: [new receipt and exact source](../experiments/streaming-range-policy/report.md#corrective-retry95805-submitted).
+Fresh policy-02 namespace,same admitted resources; old failure/receipt preserved.
+Completion notifier registered outside Git,no monitoring. Await notice before
+reviewing dependent numerical execution evidence.

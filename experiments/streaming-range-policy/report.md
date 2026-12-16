@@ -1,6 +1,6 @@
 # RAM-selected streaming range client
 
-STREAM-095, December16,2026. **95799 failed in ordinary test selection; corrective retry prepared. Actual CPU/GPU policy execution remains unrun.**
+STREAM-095, December16,2026. **95799 failed in ordinary test selection; corrective retry95805 submitted. CPU/GPU policy execution remains unverified.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [policy implementation](../../encoding/liftrs-shared/streaming_range_policy.go),
@@ -138,3 +138,21 @@ python3 -B experiments/streaming-range-policy/analyze.py --receipt submission-po
 README checked: its HTTP pass, range policy API and full-size limitations remain
 accurate; no public API/default change requires another main README edit. Primary
 reference and current plan explicitly retain this failed gate and unrun status.
+
+
+## Corrective retry95805 submitted
+
+[New receipt](submission-policy-02.json) pins
+`2ff81af1214ca37c5d06fbaa97c73e767db5ebc0`;1428 frozen inputs and40 unchanged
+numerical sources checked. Original95799 receipt/failure/cache remain intact.
+Corrected-selector reconstructed-snapshot test,three controller regressions,
+source/anchor/tool paths,fresh namespaces/free storage,shell syntax,resource plan
+and exact scheduler preflight passed. No numerical or resource-budget change.
+
+Results `runs/policy-02/`; log `slurm-95805.log`; retained reusable fixtures/library
+`.cache/liftrs/streaming-range-policy/policy-02/`. Completion watcher registered
+outside Git with Slurm loaded. No post-submission scheduler/result inspection.
+After completion run analyzer with `--receipt submission-policy-02.json`; verify
+local and four selected outputs,source/library/payload/profile seals,resource
+ledgers and timing boundaries before continuing component forecasts. Upload stays
+generic; no full-size cost,default promotion or successful encoding is claimed yet.
