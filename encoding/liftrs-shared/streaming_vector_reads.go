@@ -20,8 +20,11 @@ func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []
 		return fmt.Errorf("vector compute batch/tile capacity")
 	}
 	batch := capacity / length
+	// Reuse one admitted interleaving tile for every storage batch. Each callback
+	// completes before reuse, including when a separate reader prefetches input.
+	packed := make([]Word, min(total, vectorWords/length)*length)
 	apply := func(data []Word, first, count uint64) error {
-		if err := rankVectorRowsLayout(data, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, nil); err != nil {
+		if err := rankVectorRowsLayoutScratch(data, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, packed, nil); err != nil {
 			return err
 		}
 		if err := store.Write(first*length, data); err != nil {
@@ -37,7 +40,7 @@ func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []
 			count := min(batch, total-first)
 			data := values[:count*length]
 			if err := store.update(first*length, data, func(tile []Word) error {
-				return rankVectorRowsLayout(tile, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, nil)
+				return rankVectorRowsLayoutScratch(tile, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, packed, nil)
 			}); err != nil {
 				return err
 			}

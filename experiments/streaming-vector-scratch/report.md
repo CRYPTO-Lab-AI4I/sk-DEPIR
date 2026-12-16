@@ -1,0 +1,96 @@
+# Reused vector packing scratch
+
+STREAM-091, December16,2026. **Implemented; CPU/GPU integration evidence pending.**
+[Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
+[controller tests](test_controller.py),
+[shared packing helper](../../encoding/liftrs-shared/distributed_vectors.go),
+[file batches](../../encoding/liftrs-shared/streaming_vector_reads.go),
+[ordinary allocation/layout/tail/error tests](../../encoding/liftrs-shared/streaming_vector_scratch_test.go),
+[CPU/GPU coefficient and independent prefix fixture](../../encoding/liftrs-shared/streaming_workspace_cuda_test.go).
+Source revision/commands/environment and result locations are pinned by the
+submission/worker records. Reuses the [verified95611 fixture](../streaming-borrowed-tiles/report.md#verified-result95611)
+and retained genuine s10 code/input/independent canonical oracle from95580.
+
+## Change and ownership
+
+The file vector executor now allocates its existing interleaving tile once per
+vector stage, reusing it for every storage batch. The shared scratch-aware helper
+keeps the existing arithmetic and scalar/native layout callbacks; the old wrapper
+supplies nil scratch and preserves allocation-per-call behavior for other callers.
+Supplied scratch must be disjoint from data. The active prefix is fully overwritten
+before use, including a short final batch. Callbacks complete synchronously and
+cannot retain either buffer. Backend/layout errors propagate as before.
+
+Read-ahead's background reader uses separate byte/word staging. Only the main
+thread uses packing scratch; joins and error paths remain unchanged. Borrowed
+native cached tiles remain owned through synchronous callback completion. No extra
+parallel worker, asynchronous lifetime, numerical representation or encoder path.
+
+Peak principal buffers, vector batch capacity, cache coverage, field packing,
+logical/private I/O, file/device sizes and CPU workers stay unchanged. Scratch
+remains allocated for the stage rather than being repeatedly allocated/cleared for
+storage batches. This reduces allocation churn, not the admitted peak RAM or disk
+requirement. No new public mode/flag: there is no material memory–time trade-off.
+Keep copy/borrow, serialized/native and transform/pipeline alternatives unchanged.
+Actual speedup remains unmeasured; allocation reduction is not an ETA.
+
+## Checks and component measurement
+
+Ordinary32/64-bit tests establish identical data for allocating/reused scratch,
+scalar/layout callbacks, nonzero vector coordinates, short tails, insufficient
+scratch before mutation and callback errors. An isolated16-call check measures
+**16 transient packing allocations versus0 with supplied scratch** for each word
+width. This is measured allocation count, not a native/GPU timing. Existing vector
+batch-limit/read-ahead/ownership tests and distributed matrix-vector/layout tests
+pass. Main/library README and streaming API/scaling documentation describe the
+new lifetime and avoid a full-size performance claim.
+
+The native worker reuses95611's eight **coefficient-stage** samples: CPU-only and
+GPU-assisted, partial1-MiB/full4-MiB native cache, explicit copy/borrow settings.
+The purpose is shared integration correctness, resource/I/O controls and profiling;
+not a full-client encoding at every memory point. Timers include preparation,
+five FFTs, products, promotion, final flush and fsync. Backend setup is separate;
+canonical output oracle verification and retained coefficient copies are outside.
+Both backends must match independent coefficient/canonical hashes; s4/s18 prefix
+convolution, ordinary checks and joined reader/borrowed writer race checks run.
+Each completed sample and profile remains saved before later phases.
+
+The analyzer binds the prior95611 record by SHA256 and checks identical plans,
+hashes, device allocations and logical/private I/O. It labels timing differences
+**cross-job profiled screening**, not isolated causal speedup or statistical bounds.
+Same four CPU workers/H200/software; shared storage and load can differ. The
+ordinary allocation assertion provides direct evidence for the intended mechanism.
+No new full-size result, s18 ETA, memory-dependent curve or default promotion.
+
+## Budget, preflight and reproduction
+
+Unchanged HPC admission: one node/one H200/four CPU cores/16 GiB requested RAM,
+12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap (context extra),
+2 GiB new retained cache/4 GiB scratch,600-second numerical test plus15-second
+shutdown,1200-second controller/1800-second scheduler, no requeue.
+Go1.27.3/GCC14.2.0/CUDA12.9.1(sm90). Prior95611 controller took143.247 seconds;
+this same-sized suite is estimated at3–8 minutes overall, not a bound. No discovery
+or expensive preprocessing/reference generation. Retain source/data/outputs outside
+Git; commit small evidence after verification. Counted native phases, periodic
+resource observations, automatic guards and notification handoff stay active.
+
+CUDA-free focused library/CLI checks passed0.079/0.015 s. Additional distributed
+matrix-vector/transpose/scratch checks passed0.015 s, confirming16→0 allocations
+on both widths. Two controller checks passed. Before submission check frozen
+source paths, input seals, tools, fresh cache/output paths, free space, wrapper
+syntax and exact scheduler request. Native compilation and CPU/GPU numerical/
+race/integration timings run inside the admitted allocation. No agent polling.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-vector-scratch -p test_controller.py
+python3 -B experiments/streaming-vector-scratch/run.py --check
+module load slurm/slurm/25.05 gcc/14.2.0 cuda12.9/toolkit/12.9.1
+sbatch --parsable --output=experiments/streaming-vector-scratch/slurm-%j.log experiments/streaming-vector-scratch/run.sbatch scratch-01 --revision <full-commit>
+python3 -B experiments/streaming-vector-scratch/analyze.py
+```
+
+Expected results `runs/scratch-01/`; log `slurm-<job>.log`; retained cache
+`.cache/liftrs/streaming-vector-scratch/scratch-01/`. Verify source/library/reference/
+payload seals and saved checks after completion notice, then continue streamed
+source/sink composition using bounded/fault-injected I/O fixtures. Separate
+random-access private work from transport; do not claim remote integration yet.

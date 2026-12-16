@@ -15,6 +15,13 @@ func rankVectorRows[Word transposeWord](data []Word, first, vectors, length, cap
 // A layout callback borrows the same disjoint row-major buffers. Nil retains the
 // original traversal; experimental native layout changes neither ownership nor math.
 func rankVectorRowsLayout[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], layout func([]Word, []Word, uint64, uint64) error, notice func(string, uint64, uint64)) error {
+	return rankVectorRowsLayoutScratch(data, first, vectors, length, capacity, columns, inverse, apply, layout, nil, notice)
+}
+
+// scratch belongs to this synchronous caller and is fully overwritten before
+// each callback. Nil preserves allocation-per-call behavior for other executors.
+// A supplied tile must be disjoint from data; no callback may retain either.
+func rankVectorRowsLayoutScratch[Word transposeWord](data []Word, first, vectors, length, capacity uint64, columns, inverse bool, apply rankVectorApply[Word], layout func([]Word, []Word, uint64, uint64) error, scratch []Word, notice func(string, uint64, uint64)) error {
 	if length == 0 || capacity < length || vectors > ^uint64(0)/length || uint64(len(data)) != vectors*length || apply == nil {
 		return fmt.Errorf("rank vector extent/callback/capacity")
 	}
@@ -30,7 +37,12 @@ func rankVectorRowsLayout[Word transposeWord](data []Word, first, vectors, lengt
 	if batch*length > uint64(^uint(0)>>1)/width {
 		return fmt.Errorf("rank vector tile exceeds platform")
 	}
-	tile := make([]Word, int(batch*length))
+	tile := scratch
+	if tile == nil {
+		tile = make([]Word, int(batch*length))
+	} else if uint64(len(tile)) < batch*length {
+		return fmt.Errorf("rank vector scratch capacity")
+	}
 	for offset := uint64(0); offset < vectors; {
 		count := min(batch, vectors-offset)
 		work := tile[:int(count*length)]

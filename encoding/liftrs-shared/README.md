@@ -1249,3 +1249,13 @@ checked output and unchanged fallback/budgets. [Shared helper/tests](streaming_n
 [CPU/GPU comparison](../../experiments/streaming-borrowed-tiles/report.md).
 Output-scope reuse and remote streams remain pending; independent per-transform
 runtime models cannot infer pipeline cost.
+
+
+95611 borrowing checks passed both backends; gains with full caching were only
+1.3% CPU/0.6% GPU and partial coverage regressed, so native-copy remains default.
+The shared file vector executor now reuses bounded packing scratch across storage
+batches, preserving callback geometry, I/O, read-ahead ownership and peak admission.
+Other callers keep the allocating wrapper. [Scratch-aware shared helper](distributed_vectors.go),
+[32/64-bit allocation/layout/tail/error tests](streaming_vector_scratch_test.go),
+[CPU/GPU integration evidence plan](../../experiments/streaming-vector-scratch/report.md).
+No full-size runtime improvement is inferred from allocation reduction.

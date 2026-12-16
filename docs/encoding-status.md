@@ -258,8 +258,22 @@ Backing-file/device capacity unchanged; full-size projections remain unchanged.
 New explicit `ResidentBorrow`/`-resident-borrow` allows synchronous fused Taylor
 and vector kernels to mutate fully cached native tiles directly; partial tiles
 and read-ahead retain staging. No added principal RAM, I/O, or arithmetic;
-[bounded CPU/GPU comparison95611](../experiments/streaming-borrowed-tiles/report.md#submitted95611)
-is submitted; timings pending. No new s16–s20 encoding claim or automatic format/default selection.
+**95611 passed** [both backends, independent references/races/seals and matched-resource checks](../experiments/streaming-borrowed-tiles/report.md#verified-result95611).
+HPC/four CPU workers/one H200 for GPU-assisted samples:
+
+| s | Native cache RAM | CPU coefficient copy / borrow | GPU-assisted coefficient copy / borrow |
+|---|---|---|---|
+|10|Partial1 MiB|3.965 /4.001 seconds (borrow0.9% slower)|2.787 /2.981 seconds (6.9% slower)|
+|10|Full4 MiB|1.227 /1.211 seconds (1.3% lower)|0.1900 /0.1890 seconds (0.6% lower)|
+
+Same plans, cache coverage, device/file capacity and logical/private I/O within
+pairs. Component-only, fixed-order screening; tiny gains are not statistical bounds.
+Keep borrowing optional and native-copy default. No new s16–s20 encoding claim,
+automatic format selection or revised full-size projection.
+[Bounded vector packing reuse](../experiments/streaming-vector-scratch/report.md)
+now retains one existing tile across batches without increasing principal RAM;
+ordinary32/64-bit tests establish16→0 packing allocations with supplied scratch.
+CPU/GPU coefficient integration measurement remains pending.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

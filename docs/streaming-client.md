@@ -1184,4 +1184,24 @@ count successful borrowed updates; each value avoids two word-staging copies.
 Cached byte counters continue to count avoided serialized bytes. Explicit
 `-resident-borrow=false` or JSON false retains the native-copy reference, including
 when overriding a recipe. CPU-only builds still need no CUDA.
-[Implementation/tests and pending CPU/GPU timing](../experiments/streaming-borrowed-tiles/report.md).
+[95611 CPU/GPU evidence](../experiments/streaming-borrowed-tiles/report.md#verified-result95611)
+shows modest full-cache reductions1.3% CPU/0.6% GPU and partial regressions0.9%/
+6.9%; these fixed-order component differences do not justify promotion.
+
+
+### Reused vector packing buffer
+
+The file executor now allocates its existing interleaving tile once per vector
+stage and reuses it across storage batches. CPU/GPU callbacks, compute batch size,
+cache coverage, I/O and admitted peak buffers are unchanged. This also applies to
+read-ahead: only the main goroutine uses packing scratch; the reader has its own
+byte/word staging and is joined before reuse or return. Each active prefix is fully
+overwritten before callback use, so short final batches need no whole-buffer clear.
+Callbacks remain synchronous and cannot retain the tile. Other distributed callers
+keep allocation-per-call behavior through the existing wrapper.
+
+Ordinary32/64-bit tests compare layouts, tails and errors and isolate16 transient
+packing allocations versus zero with a supplied tile. That is an allocation count,
+not a runtime claim. [CPU/GPU integration scope and resources](../experiments/streaming-vector-scratch/report.md).
+No new user flag, retained domain data, numerical variant or larger-memory mode is
+needed for this lifetime change. Storage and runtime/GC headroom remain required.

@@ -317,8 +317,11 @@ unchanged. Explicit `-resident-format native` retains typed RAM values under pip
 [equal-budget/coverage validation95609](experiments/streaming-native-workspace/report.md#verified-result95609)
 passed. Full native caching reduced coefficient time22% CPU/62% GPU with33% more
 cache RAM; partial coverage regressed. Optional `-resident-borrow` now lets kernels
-use fully cached native tiles directly; [CPU/GPU comparison](experiments/streaming-borrowed-tiles/report.md)
-is pending. Streamed transport remains subsequent work.
+use fully cached native tiles directly; [95611 passed CPU/GPU validation](experiments/streaming-borrowed-tiles/report.md#verified-result95611).
+Its full-cache gains were only0.6–1.3%, and partial coverage regressed, so it remains
+optional. [Vector packing scratch reuse](experiments/streaming-vector-scratch/report.md)
+now reduces repeated allocation under the same peak budget; backend integration
+measurement is pending. Streamed transport remains subsequent work.
 
 ## Implementation and validation history
 

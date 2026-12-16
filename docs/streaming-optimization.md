@@ -1045,6 +1045,33 @@ s4/s18 arithmetic and race/error checks. No full-size job or default promotion.
 After evidence, continue bounded scratch reuse and streamed adapter composition
 rather than another selector-only milestone or a benchmark at every memory point.
 
-Borrowed-tile CPU/GPU component job **95611 submitted** under the unchanged budget;
+Borrowed-tile CPU/GPU component job **95611 passed** under the unchanged budget;
 [frozen source, receipt and locations](../experiments/streaming-borrowed-tiles/report.md#submitted95611).
 No agent polling; terminal notice resumes evidence review and execution work.
+
+
+### Reuse vector packing scratch (STREAM-091)
+
+95611 passed references, races and matching I/O/resources. Whole native coverage
+borrowing reduced coefficient time only1.3% CPU/0.6% GPU; partial regressed0.9%/
+6.9%. Keep it optional. [Measured table/limits](../experiments/streaming-borrowed-tiles/report.md#verified-result95611).
+
+The next small shared execution change retains one already admitted interleaving
+tile across file vector batches. Preserve the allocating wrapper for other callers
+and comparison. No arithmetic/layout, compute batch, peak RAM, device allocation,
+cache coverage or I/O change. Active prefixes overwrite stale scratch before use;
+read-ahead keeps private reader buffers and joins. Ordinary32/64-bit assertions
+establish16→0 packing allocations with caller scratch, with exact layout/tail/error
+checks. [Existing CPU/GPU coefficient fixture](../experiments/streaming-vector-scratch/report.md)
+provides integration evidence, not a new full-client or full-size benchmark. Prior
+95611 timing comparisons must be labeled cross-job screening rather than isolated
+causal speedup; no new full-size forecast from this modest change.
+
+Next substantive boundary is streamed source/sink composition. Use immutable
+version-bound preprocessing ranges with trusted chunk digests, bounded packed
+input, and provisional canonical-output chunks followed by an explicit verified
+commit. Separate random-access private work from transport and account for it;
+streaming input/output does not eliminate transform scratch. Reuse local integrity,
+packing and commit helpers rather than duplicating an encoder. Preserve local
+file adapters and CPU/GPU parity; do not make a network service or credentials a
+requirement for correctness tests. Use in-memory/fault-injected I/O fixtures first.
