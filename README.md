@@ -323,10 +323,11 @@ optional. [Vector packing scratch reuse](experiments/streaming-vector-scratch/re
 now reduces repeated allocation under the same peak budget; **95616 passed**
 both-backend integration, without a demonstrated general runtime speedup.
 The new [range-input/provisional-upload API](docs/streaming-transport.md) shares
-that schedule and removes complete local source/output copies. 95618 passed the local CPU/GPU regression but rejected range input at an obsolete
-file-only check before arithmetic. That check is corrected; [range integration
-retry](experiments/streaming-range-client/report.md#partial-result95618-and-correction)
-is pending. HTTP/object-store adapters remain subsequent work.
+that schedule and removes complete local source/output copies. [95770 passed](experiments/streaming-range-client/report.md#verified-result95770)
+local/range CPU/GPU integration and all corruption/write/commit-failure checks.
+An optional [bounded HTTP range source](docs/streaming-transport.md#http-range-input)
+is now implemented; loopback HTTP CPU/GPU validation and chunk-size measurements
+are pending. Upload stays generic until a storage service is chosen.
 
 ## Implementation and validation history
 

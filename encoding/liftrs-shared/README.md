@@ -1269,12 +1269,12 @@ digest metadata; `EncodeStreamingRanges` uses the existing numerical/output stag
 with packed range input and `StreamingUpload` provisional writes/final commit.
 No complete local sources/output copy, but private random-access workspace remains.
 Local API checks, source binding/recovery and defaults remain. CPU/GPU range
-integration is pending; ordinary range/bounds/corruption/admission tests pass.
+integration passed95770; ordinary range/bounds/corruption/admission tests pass.
 [Public API/usage and limits](../../docs/streaming-transport.md),
 [range reader](streaming_ranges.go), [source sections](streaming_range_code.go),
 [client/commit](streaming_range_client.go), [ordinary tests](streaming_ranges_test.go),
 [CPU/GPU integration and local regression](../../experiments/streaming-range-client/report.md).
-No HTTP/cloud adapter, unfinished numerical restart or secret permutation/masking.
+No storage-specific upload, unfinished numerical restart or secret permutation/masking.
 
 
 Range integration95618 passed ordinary/race and local CPU/GPU fresh/recovery
@@ -1284,3 +1284,16 @@ now accepts an active range source and preserves local inode alias/extent checks
 missing/wrong-shape sources and still rejects local aliases. Range arithmetic and
 uploads remain unvalidated pending the bounded retry; local partials are verified
 and retained. [Failure/correction](../../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
+
+
+95770 passed local/range CPU/GPU encoding and all source/write/commit faults;
+[verified scope/resources](../../experiments/streaming-range-client/report.md#verified-result95770).
+Optional `HTTPRangeSource` now supplies bounded synchronous range GETs with
+request/parent deadlines, exact response bounds/encoding and optional ETag pin.
+It reuses the verified chunk layer and owns no chunk buffer or retry/prefetch pool.
+Caller owns HTTP transport memory/authentication. [Implementation](streaming_http.go),
+[ordinary protocol/deadline/corruption tests](streaming_http_test.go),
+[public usage and limits](../../docs/streaming-transport.md#http-range-input),
+[CPU/GPU loopback integration and chunk-size probe](../../experiments/streaming-http-input/report.md).
+Real HTTP encoding/transport measurements remain pending; public endpoints are
+untested. Upload remains generic by user choice; no cloud dependency is introduced.

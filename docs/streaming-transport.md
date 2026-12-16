@@ -6,11 +6,12 @@ schedule as `EncodeStreamingClient`, with digest-checked range inputs and a
 provisional upload sink. It retains two private random-access workfiles, but no
 complete local preprocessing, packed input or encoded output copy.
 
-**Status:**95618 passed ordinary/race checks and local CPU/GPU fresh/recovery,
-but the first range case was rejected before arithmetic by a remaining file-only
-admission check. That check is corrected with a focused regression; range CPU/GPU
-integration awaits **submitted95770**, the [bounded retry](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
-There is no HTTP/Hugging Face/object-store adapter or CLI transport wiring yet.
+**Status:**95770 passed small local/range CPU/GPU encoding, recovery and all
+corruption/write/commit-failure checks; [verified evidence](../experiments/streaming-range-client/report.md#verified-result95770).
+Optional HTTP range input is implemented with ordinary tests passed; real loopback
+CPU/GPU validation is pending below. No dedicated Hugging Face/cloud integration,
+CLI transport wiring or storage-specific upload is included. Upload stays generic
+until the user chooses storage.
 This does not establish full-size remote performance, secret permutation/masking,
 production security, unfinished-transform recovery or a new TRL milestone.
 [Existing measured full-size CPU/GPU results](encoding-status.md) remain separate.
@@ -122,3 +123,54 @@ Next work is bounded HTTP range/upload adapters, deadline/version/fault checks a
 representative transport measurements, then constraint selection with transport
 cost and buffers included. Avoid full-size runs until they remove substantial
 uncertainty; no full-size ETA is inferred from this small integration.
+
+
+## HTTP range input
+
+`NewHTTPRangeSource(ctx, client, url, HTTPRangeOptions{...})` provides the
+`io.ReaderAt` input for `NewStreamingRangeReader`. Constructor performs no requests.
+Set trusted `Bytes` from the manifest, `MaxRequestBytes` at least the cache chunk,
+and a positive per-request `RequestTimeout`; parent context cancels encoding I/O.
+Caller owns the HTTP client, transport pools/authentication/proxy policy and their
+buffers. The source adds no payload buffer or retry/prefetch worker.
+
+```go
+source, err := liftrs.NewHTTPRangeSource(ctx, httpClient, immutableURL,
+    liftrs.HTTPRangeOptions{
+        Bytes: codeManifest.Bytes,
+        MaxRequestBytes: codeManifest.ChunkBytes,
+        RequestTimeout: 30 * time.Second,
+        // ETag: `"origin-version"`, // Optional exact strong origin ETag.
+    })
+if err != nil { return err }
+codeReader, err := liftrs.NewStreamingRangeReader(source, codeManifest, readerBudget)
+```
+
+The adapter requests one byte range with `Accept-Encoding: identity` and accepts
+only206 with the exact start/end/complete object size. It rejects200 full-object
+fallback without collecting that body, compressed/automatically decompressed
+responses, duplicate/invalid range headers, wrong content length, short/trailing
+body data and deadline/cancellation failures. Body reads use caller chunk storage
+and at most one extra byte to detect trailing chunked content. Partial body data
+on an error is never released by the verified-chunk layer.
+
+Optional `ETag` must be one strong quoted value; it adds `If-Match` and requires
+the same response ETag. Omit it when the immutable endpoint has no stable origin
+ETag and rely on the trusted chunk digests. ETags do not replace those digests.
+Redirects use caller policy with a ten-hop limit and no HTTPS downgrade. URL
+userinfo/fragments are rejected; signed queries are supported and ordinary client
+URL wrappers are removed from request errors to avoid logging signed queries.
+Caller-supplied transport errors/policies remain caller responsibilities.
+
+These policies use [HTTP range/conditional semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-14)
+and [Go client/context behavior](https://pkg.go.dev/net/http#Client); requiring206
+and refusing full-object fallback is this adapter's bounded-memory policy. Use
+version-pinned trusted endpoints and a client with appropriate connection/header
+limits. HTTP transport/TLS/socket buffers are extra to the range cache ledger.
+No automatic retry, CDN-specific authentication or claimed public-Hub compatibility
+has been validated. [Tests and loopback measurement scope](../experiments/streaming-http-input/report.md).
+
+The user chose to keep uploads generic: `StreamingUpload` is retained without an
+invented cloud commit protocol. After HTTP evidence, continue constraint-driven
+selection with transport buffers/request latency/throughput and the existing
+numerical costs included. No full-size benchmark at each memory point is needed.

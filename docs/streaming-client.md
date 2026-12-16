@@ -6,7 +6,8 @@ bounded schedule supports native CPU and explicit single-GPU/CPU hybrid executio
 The two retained workfiles replace database-sized arrays; output is tightly packed
 at exactly s bits per value. The local API does not download/upload; the new
 [verified range-input/provisional-upload API](streaming-transport.md) supplies
-generic transport boundaries with CPU/GPU integration pending. Neither API adds
+generic transport boundaries validated on both backends in95770. HTTP input
+validation is pending separately. Neither API adds
 secret permutation, masking or unfinished-transform restart. This is not the application PIR API
 or production-security/constant-time validation. See [current measured scope and
 capacity](encoding-status.md#public-local-streaming-client-api).

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 15:48 | STREAM-094 | Started | [95770 verified; implement bounded HTTP range input](2026-12-16-1548-codex-stream-094-started.md) |
 | 2026-12-16 15:44 | STREAM-093 | Handoff | [95618 partial passes recorded; prefix fix retry95770 submitted](2026-12-16-1544-codex-stream-093-handoff.md) |
 | 2026-12-16 12:03 | STREAM-093 | Started | [Fix95618 prefix source admission and preserve partial validation](2026-12-16-1203-codex-stream-093-started.md) |
 | 2026-12-16 12:01 | STREAM-092 | Handoff | [95616 verified; streamed-range CPU/GPU95618 submitted](2026-12-16-1201-codex-stream-092-handoff.md) |

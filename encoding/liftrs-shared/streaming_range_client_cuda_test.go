@@ -12,13 +12,20 @@ import (
 	"time"
 )
 
-func TestStreamingRangeClientIntegration(t *testing.T) {
+func TestStreamingRangeClientIntegration(t *testing.T) { checkRangeClientIntegration(t, false) }
+func TestStreamingHTTPClientIntegration(t *testing.T)  { checkRangeClientIntegration(t, true) }
+
+func checkRangeClientIntegration(t *testing.T, httpInputs bool) {
 	out, cache := os.Getenv("PIR_STREAM_OUTPUT_OUT"), os.Getenv("PIR_STREAM_OUTPUT_CACHE")
 	if out == "" || cache == "" {
 		t.Skip("explicit range CPU/GPU integration")
 	}
 	_, raw, message, want := coefficientFileFixture(t, 6)
-	packedPath := filepath.Join(cache, "range-message-packed.bin")
+	prefix := "ranges"
+	if httpInputs {
+		prefix = "http-ranges"
+	}
+	packedPath := filepath.Join(cache, prefix+"-message-packed.bin")
 	writePackedMessageFixture(t, packedPath, message, 6)
 	packed, err := os.ReadFile(packedPath)
 	if err != nil {
@@ -29,14 +36,14 @@ func TestStreamingRangeClientIntegration(t *testing.T) {
 		for _, mode := range []string{"serialized", "native", "code-corrupt", "input-corrupt", "write-failure", "commit-failure"} {
 			codeBytes := append([]byte(nil), raw...)
 			inputBytes := append([]byte(nil), packed...)
-			reader, _ := rangeFixture(t, codeBytes, 37)
-			input, _ := rangeFixture(t, inputBytes, 17)
+			reader := clientRangeFixture(t, codeBytes, 37, httpInputs)
+			input := clientRangeFixture(t, inputBytes, 17, httpInputs)
 			code, err := OpenStreamingCodeRanges(reader, ScalingCodeLimits{4096, 1 << 20})
 			if err != nil {
 				t.Fatal(err)
 			}
 			expected := packedCoefficientOracle(t, code.header, want)
-			dir := filepath.Join(cache, "ranges-"+backend+"-"+mode)
+			dir := filepath.Join(cache, prefix+"-"+backend+"-"+mode)
 			if err = os.Mkdir(dir, 0700); err != nil {
 				t.Fatal(err)
 			}
@@ -102,12 +109,16 @@ func TestStreamingRangeClientIntegration(t *testing.T) {
 				streamTileEvent("ranges-"+backend+"-"+mode, "expected-error", 0, uint64(len(expected)), "packed-bytes", map[string]any{"error": fmt.Sprint(err)})
 			}
 
-			rows = append(rows, map[string]any{"backend": backend, "mode": mode, "result": result, "expected_success": success, "error": fmt.Sprint(err), "commits": upload.commits, "aborts": upload.aborts, "upload_bytes": upload.Len(), "code_range_fetches": reader.fetches, "code_range_bytes": reader.bytes, "message_range_fetches": input.fetches, "message_range_bytes": input.bytes})
+			rows = append(rows, map[string]any{"http_inputs": httpInputs, "backend": backend, "mode": mode, "result": result, "expected_success": success, "error": fmt.Sprint(err), "commits": upload.commits, "aborts": upload.aborts, "upload_bytes": upload.Len(), "code_range_fetches": reader.fetches, "code_range_bytes": reader.bytes, "message_range_fetches": input.fetches, "message_range_bytes": input.bytes})
 			data, e := json.MarshalIndent(rows, "", "  ")
 			if e != nil {
 				t.Fatal(e)
 			}
-			if e = os.WriteFile(filepath.Join(out, "range-cases.json"), append(data, '\n'), 0600); e != nil {
+			name := "range-cases.json"
+			if httpInputs {
+				name = "http-cases.json"
+			}
+			if e = os.WriteFile(filepath.Join(out, name), append(data, '\n'), 0600); e != nil {
 				t.Fatal(e)
 			}
 		}

@@ -113,9 +113,11 @@ At s18 the packed plaintext is34.157 GiB, required public encoding artifact572.7
 GiB and tight output 144 GiB. Work including output is512 GiB native or384 GiB
 explicit packed. A client retaining the whole artifact/input needs about 1.31 TiB
 native or 1.16 TiB packed with 20% headroom; a duplicate benchmark oracle is extra.
-Remote download/upload adapters can avoid a full artifact/output cache but do not
-remove intermediate transform work. They remain unimplemented; evaluate network
-latency and transfer volume separately before claiming remote-client feasibility.
+The range API now avoids complete local artifact/input/output copies while
+retaining intermediate transform work. Generic transport passed small CPU/GPU
+integration95770; HTTP input is implemented with its own validation pending.
+Evaluate network latency/transfer volume separately before claiming full-size
+remote-client feasibility. Upload remains generic until storage is chosen.
 
 Update the runtime model using full measurements at each width boundary, not
 bounded kernel throughput alone. Include setup/loading/checksum/recovery and
@@ -1128,7 +1130,34 @@ profile first, so later failures cannot obscure successful evidence. Keep overal
 failure separate from those passes. HTTP/upload adapters remain after this gate;
 do not broaden benchmarks or resources to diagnose this source admission issue.
 
-Corrective integration **95770 submitted**; [frozen source, resources, current
+Corrective integration **95770 passed**; [frozen source, resources, current
 receipt and locations](../experiments/streaming-range-client/report.md#submitted-corrective-retry95770).
 No agent polling; after notice analyze the explicit retry receipt and continue
 transport integration only after both backend/fault checks pass.
+
+
+### Bounded HTTP input (STREAM-094)
+
+95770 passed all local/range output, source/fault, race and capacity checks.
+[Verified small scope](../experiments/streaming-range-client/report.md#verified-result95770).
+Implemented HTTP ReaderAt input: no constructor requests, positive request deadline,
+parent cancellation, bounded single GET, exact206/Content-Range/object extent,
+identity encoding, optional strong ETag/If-Match, bounded redirects without HTTPS
+downgrade. Use the existing digest-checked chunk layer; no full-object fallback,
+prefetch/retry worker or cloud dependency. Caller transport buffers remain extra.
+
+[Next bounded gate](../experiments/streaming-http-input/report.md): real loopback
+HTTP on both encoding backends with the same independent s6 output/fault cases,
+plus a64-MiB synthetic transfer at64-KiB/1-MiB/4-MiB chunks and0/1-ms server delay.
+Record source memory, exact requests/bytes, hashing and profiles; distinguish
+loopback/common-host costs from real network bandwidth and encoding runtime.
+Preserve local successful results before later phases. No full-size run/ETA change.
+
+User explicitly chose **keep upload generic until storage is selected**. Do not
+invent a cloud wire protocol or require credentials. After HTTP validation,
+continue RAM/compute/transport-aware selection using component confidence and
+historical endpoints. Charge both source caches/digests and caller transport/output
+buffers; distinguish fixed streamed input/output cost from memory-dependent
+numerical work. Do not reuse a local full-code checksum/fsync setup model as if
+it described lazy network verification/remote commit. Keep unsupported calibration
+regions explicit, source/field/cache choices configurable and faster fitting paths.

@@ -286,14 +286,22 @@ numerical buffers and reserve. Default cache policy is one chunk per reader,
 with32 bytes digest metadata per chunk; transport buffers/headroom are additional.
 [API, integrity/admission and deployment limits](streaming-transport.md),
 [bounded CPU/GPU/local regression plan](../experiments/streaming-range-client/report.md).
-**95618 failed before range arithmetic**: local CPU/GPU fresh/recovery and ordinary/
-race checks passed, but prefix admission incorrectly required a local message file.
-[Verified partial evidence and correction](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
-The guard is fixed with a focused range/missing-source/shape/local-alias regression;
-range integration retry **95770 submitted**;
-[current receipt and locations](../experiments/streaming-range-client/report.md#submitted-corrective-retry95770). No full-size
-remote run, bandwidth cost measurement or revised s16–s20 ETA. HTTP/cloud transports
-and CLI wiring are not implemented. Existing local full-size rows remain valid.
+**95770 passed** local/range CPU/GPU integration, independent output hashes,
+ordinary/race checks, all corruption/write/ambiguous-commit policies and resource
+ledgers. [Raw evidence and small API/resource table](../experiments/streaming-range-client/report.md#verified-result95770).
+Four successful s6 range outputs plus eight expected faults; not a full-size remote
+run.95618 remains a failed source-admission attempt with verified local partials.
+No s16–s20 network encoding ETA or bandwidth measurement. Existing full-size rows
+retain their recorded local-file scope.
+
+**HTTP input (STREAM-094):** implemented bounded single-range GET with deadlines,
+exact206/Content-Range/extent checks, identity encoding and optional strong ETag pin.
+No full-object fallback or automatic retry/prefetch. Ordinary protocol/fault tests
+pass; [real loopback HTTP CPU/GPU integration and64-MiB chunk-size probe](../experiments/streaming-http-input/report.md)
+are pending. Source reader cache/digest budgets stay the same; HTTP transport/
+TLS/socket buffers are additional caller-owned overhead. Upload remains generic
+by user choice; no storage-specific upload protocol, public endpoint validation
+or revised full-size timing/capacity claim. CLI transport wiring is not present.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
@@ -525,9 +533,10 @@ not an isolated/statistical speedup. Defaults unchanged. The subsequent
 17 min 20 s encoding, measured 5 GiB work, sampled host RSS 1592.770 MiB and
 owned GPU memory 256.819 MiB. Its primary table row is updated above. Next measure
 [bounded coefficient callback/file costs](../experiments/streaming-coefficient-profile/report.md).
-Joint byte capacity
-20/80/384 GiB at s16/17/18 remains modeled; dense 18/78/336 GiB remains a design.
-GPU s16 streaming is now verified above; CPU s16 and full s17–18 streaming remain unrun.
+Joint byte work capacity20/80 GiB is measured at s16/s17 in the current tables;
+s18's384 GiB remains projected. Dense18/78/336 GiB remains an unimplemented design.
+Compact CPU s17 and GPU s16/s17 streaming passed; s18 remains unrun. The older
+measurements discussed in this progression do not replace those current rows.
 
 The current storage-priority work is [this audit and bounded storage-only study](../experiments/streaming-workspace-study/report.md).
 The study modeled capacity; the prototype subsequently passed small genuine
@@ -535,7 +544,7 @@ validation in 94467 and no default has changed. Transform scratch and output-tag
 copies are separate peaks; fixing only the former does not reduce the overall
 maximum. Proposed cumulative routes preserve the same encoding arithmetic:
 
-| s | Current working files | In-place transforms + consuming bucket log | Add byte-aligned field/suffix packing | Add dense bit packing |
+| s | Original working files | In-place transforms + consuming bucket log | Add byte-aligned field/suffix packing | Add dense bit packing |
 |---|---|---|---|---|
 |16 |64 GiB |32 GiB |20 GiB |18 GiB |
 |17 |256 GiB |128 GiB |80 GiB |78 GiB |

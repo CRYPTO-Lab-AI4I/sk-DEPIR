@@ -86,7 +86,7 @@ type StreamingRangeResult struct {
 // verified range inputs and provisional streamed output. work must be two distinct
 // empty regular caller-owned files, disjoint from all sources/transport/sink.
 // No full local code/input/output copy is retained; work still needs random access.
-// No unfinished-work resume, HTTP adapter, remote retry policy or masking is added.
+// No unfinished-work resume, storage-specific upload, automatic retry or masking is added.
 // Source construction/manifest generation are separate and must be budgeted.
 func EncodeStreamingRanges(code *StreamingCodeRanges, message *StreamingRangeReader, work [2]*os.File, upload StreamingUpload, revision string, options StreamingClientOptions, notice func(string, uint64, uint64)) (result StreamingRangeResult, err error) {
 	began := time.Now()
