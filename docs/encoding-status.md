@@ -330,7 +330,7 @@ now binds RAM/headroom/transport/disk,available CPU/GPU options,range calibratio
 and revision into a reusable client using the same ranker/encoder. Both backend
 configuration tests pass;no numerical/default change. [API/usage](streaming-transport.md#reusable-client-configuration).
 [Larger wide-field CPU/GPU cache profile](../experiments/streaming-memory-spectrum/report.md)
-is prepared within existing resources;no new measured scaling result or ETA.
+is submitted as96202 within existing resources;no new measured scaling result or ETA.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

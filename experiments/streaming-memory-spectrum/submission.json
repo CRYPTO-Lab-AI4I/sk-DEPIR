@@ -1,0 +1,56 @@
+{
+  "job_id": "96202",
+  "name": "spectrum-01",
+  "recorded_utc": "2026-12-16T18:23:39.412290+00:00",
+  "revision": "7d285e937886093ffb26f73971d41d135b4a76f1",
+  "source_preflight_inputs": 1442,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-memory-spectrum/slurm-%j.log",
+    "experiments/streaming-memory-spectrum/run.sbatch",
+    "spectrum-01",
+    "--revision",
+    "7d285e937886093ffb26f73971d41d135b4a76f1"
+  ],
+  "results": "experiments/streaming-memory-spectrum/runs/spectrum-01",
+  "log": "experiments/streaming-memory-spectrum/slurm-96202.log",
+  "cache": ".cache/liftrs/streaming-memory-spectrum/spectrum-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/900s numerical/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized obvious continuation;fits unchanged one-GPU host/device/storage and20-minute controller allocation. Per-command numerical cutoff uses900s of existing1200s controller;older shared suites keep600s. No resource cap increase or full-size encoding.",
+  "scope": "s18-field 2^25-point CPU/GPU forward/inverse transform cache curve0/40/80/160MiB;independent native oracle,logical/backing I/O and transfer/device invariants;configuration/model checks. Not full encoding or consumer GPU calibration.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "7d285e937886093ffb26f73971d41d135b4a76f1",
+    "source_preflight_inputs": 1442,
+    "recorded_utc": "2026-12-16T18:23:14.237036+00:00",
+    "source_paths_checked": true,
+    "fresh_namespaces": true,
+    "free_bytes": 11702311583744,
+    "ordinary_tests": "CUDA-free library/CLI0.092s/0.014s;both backend configuration/model/traffic and256-MiB phase admission at all four capacities passed",
+    "controller_tests": "Self-contained allowlists exclude historical replay/opt-in integration;controller regression,shell syntax,resource --check passed",
+    "planned_retained_fixture_bytes": 1409286144,
+    "planned_peak_phase_bytes_limit": 268435456,
+    "expected_numerical_seconds": "450\u2013650 projection,not bound",
+    "preprocessing": "Deterministic synthetic field input and independent native oracle;retained verified preprocessing untouched.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-memory-spectrum/slurm-%j.log",
+        "experiments/streaming-memory-spectrum/run.sbatch",
+        "spectrum-01",
+        "--revision",
+        "7d285e937886093ffb26f73971d41d135b4a76f1"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96201 to start at 2026-12-16T19:23:39 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

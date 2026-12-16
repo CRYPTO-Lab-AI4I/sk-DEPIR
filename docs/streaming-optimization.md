@@ -1281,3 +1281,9 @@ expected1344 MiB fixture storage,phase cache160 MiB,rough numerical450–650 s.
 900-s numerical cutoff uses current controller headroom;old suites keep600 s.
 Do not promote a mode or import kernels as complete API costs without the other
 setup/output/transport components and explicit geometry/calibration uncertainty.
+
+
+Larger component profile **96202 submitted**; [frozen source/receipt/resources](../experiments/streaming-memory-spectrum/report.md#submitted96202).
+1442 inputs and static memory shape checked;ordinary CPU/GPU config/model/traffic,
+controller and exact scheduler preflight passed. Completion notifier registered
+outside Git;no monitoring. Await completion before importing new numerical points.

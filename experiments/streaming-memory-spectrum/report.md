@@ -1,6 +1,6 @@
 # Larger wide-field RAM spectrum
 
-STREAM-098,December16,2026. **Prepared; measurement pending.**
+STREAM-098,December16,2026. **Submitted96202; measurement pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [profile entry](../../encoding/liftrs-shared/streaming_memory_spectrum_profile_test.go),
@@ -76,3 +76,20 @@ seals,all sixteen sample checks,exact I/O/device controls and capacity ledger on
 completion. Then import appropriately scoped numerical points into caller models;
 do not extrapolate into full s18 latency without explicit assumptions. Generic
 upload and source/warm-state calibration remain caller responsibilities.
+
+
+## Submitted96202
+
+[Receipt](submission.json) pins literal source
+`7d285e937886093ffb26f73971d41d135b4a76f1`;1442 frozen build inputs checked.
+CUDA-free focused library/CLI0.092/0.014 s,CPU/GPU configuration/model/traffic and
+all four phase-cap admission cases passed. Self-contained selector/controller,
+shell syntax,tools,source paths,fresh namespaces/free space and exact scheduler
+preflight passed. No source/calibration data from another job is required.
+
+Results `runs/spectrum-01/`;log `slurm-96202.log`;retained cache
+`.cache/liftrs/streaming-memory-spectrum/spectrum-01/`. Existing resource caps above;
+no full encoding or new runtime result claimed. Notifier registered outside Git,
+no post-submission monitoring. After terminal notice verify source/library/payload/
+profile seals,all CPU/GPU forward/inverse/oracle checks and exact private-I/O/
+transfer/device invariants;then use the measured curves only within stated scope.
