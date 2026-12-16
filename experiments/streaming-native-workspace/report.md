@@ -1,6 +1,6 @@
 # Typed native coefficient workspace
 
-STREAM-089, December16,2026. **Submitted95609; native CPU/GPU timings pending.**
+STREAM-089, December16,2026. **95609 passed CPU/GPU correctness, race, integrity and resource checks.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [typed storage](../../encoding/liftrs-shared/streaming_native_workspace.go),
@@ -27,7 +27,7 @@ charged throughout admission in addition to existing phase buffers/metadata/rese
 At s10, matching coverage costs4 versus3 bytes per value (+33.3% cache RAM); at s18,
 8 versus5 (+60%); at s16 both use4. Equal RAM therefore retains fewer packed-field
 values (s18:37.5% fewer), potentially increasing backing reads/writes. Native cached
-values avoid repeated packed conversion; actual runtime benefit remains unknown.
+values avoid repeated packed conversion; runtime depends strongly on coverage, as measured below.
 Serialized pipeline and transform-scope alternatives remain selectable; defaults
 are unchanged. Serialized95592's partial-cache CPU regression demonstrates why
 coverage and all coefficient operations must be included in this comparison.
@@ -76,7 +76,7 @@ arithmetic, native/packed backing layouts and cached boundaries through both ope
 views. Ordinary tests cover mixed cached/file words, byte views, endian staging,
 invalid values, short reads, flush failures, concurrency and host admission. Public
 source binding/recovery includes pipeline-native storage. Focused race checks run
-inside the admitted allocation. CUDA results remain pending until execution.
+inside the admitted allocation. Both backend reference suites passed in95609.
 
 A separate **host storage component probe**, common to both backends, performs32
 read/modify/write passes over2^20 values in s16/s18 widths (tile2^16). Compare
@@ -123,7 +123,7 @@ Expected results `runs/native-01/`, log `slurm-<job>.log`, retained cache
 revision; worker records exact commands, environment, source/library/reference/
 payload seals, resource observations and measurement boundaries. After terminal
 notice verify these before continuing safe cached-tile borrowing and bounded
-staging reuse. No default promotion, full-size RAM curve or new s18 ETA yet.
+staging reuse. No default promotion, full-size RAM curve or new s18 ETA.
 
 
 ## Submitted95609
@@ -140,3 +140,58 @@ registered outside Git. No agent monitoring or result inspection after submissio
 After terminal notice verify source/library/reference/payload seals, references,
 races, coefficient/output hashes, I/O and timing boundaries, then continue safe
 cached-tile borrowing and staging reuse using the measured coverage trade-offs.
+
+
+## Verified result95609
+
+[Raw results](runs/native-01/results.json), [coefficient cases](runs/native-01/cases.json),
+[host cases](runs/native-01/host-cases.json), [analysis](runs/native-01/analysis.json),
+[profile](runs/native-01/profile.log), [Slurm log](slurm-95609.log).
+1395 frozen source inputs, library/reference and82,558,823 retained payload bytes
+passed independent seal checks. Every command exited zero without guard events.
+CPU/GPU coefficient and canonical output hashes matched the independent retained
+oracle; s4/s18 prefix arithmetic, ordinary checks and focused race tests passed.
+Controller runtime176.278 seconds. CPU-only uses four workers; GPU-assisted uses
+those host workers plus one H200 under the same budgets above.
+
+| s=10 coefficient choice | RAM cache | CPU runtime | GPU-assisted runtime |
+|---|---:|---:|---:|
+|Serialized partial|0.75 MiB|4.011 s|2.739 s|
+|Native partial, same RAM|0.75 MiB|4.226 s|2.927 s|
+|Native partial, same coverage|1 MiB|4.373 s|2.893 s|
+|Serialized full|3 MiB|1.587 s|0.526 s|
+|Native, same3-MiB RAM but partial coverage|3 MiB|2.198 s|0.898 s|
+|Native full, same coverage|4 MiB|1.234 s|0.198 s|
+
+**Conclusion:** full native coverage reduced coefficient time22.2% CPU/62.4% GPU,
+using33.3% more cache RAM. Equal3-MiB RAM instead slowed CPU38.5%/GPU70.8% because
+native storage no longer covered the whole domain. At partial coverage native was
+5.4%/6.8% slower at equal RAM (CPU/GPU), and9.0%/5.6% slower at equal coverage.
+Keep native optional and serialized/transform alternatives; do not infer a
+universal gain or a full-size runtime curve. Allocation and field widths alone
+cannot select the fastest execution policy.
+
+Whole-domain choices made zero private backing reads and wrote3 MiB once at the
+coefficient/output boundary. Equal3-MiB native cache required22.578 MiB private
+reads and18.188 MiB writes. Equal-coverage partial choices had identical private
+traffic; their timing difference is not explained by file-call counts. Counters
+are logical requests, not measured physical storage. Backing-file/output extents
+and device allocations stayed unchanged. Setup/output-oracle work is outside
+these coefficient timers; final flush/fsync is inside.
+
+Host storage probe (32 read/modify/write passes over2^20 values, final flush/fsync
+included; population/readback outside):
+
+| Field width | Mode | RAM cache | Runtime |
+|---|---|---:|---:|
+|s16|Serialized full|4 MiB|0.0708 s|
+|s16|Native full, same RAM|4 MiB|0.0372 s|
+|s18|Serialized full|5 MiB|0.1429 s|
+|s18|Native partial, same RAM|5 MiB|0.1073 s|
+|s18|Native full, same coverage|8 MiB|0.0670 s|
+
+All values matched uncached readback. This common host primitive supports both
+backends but is not CPU-only or GPU-assisted polynomial encoding at s16/s18.
+It cannot override the partial-coefficient regression or justify a new full s18 ETA.
+Next: [borrow whole cached native tiles](../streaming-borrowed-tiles/report.md)
+for synchronous existing kernels, then reuse bounded staging and compose streams.

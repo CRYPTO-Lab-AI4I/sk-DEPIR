@@ -1,0 +1,1484 @@
+[
+  {
+    "backend": "cpu",
+    "case": "serialized-partial",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 786432,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15716359,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 4.011316389,
+    "setup_seconds": 0.001940798,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 786432,
+        "ReadCalls": 10539,
+        "ReadBytes": 79179264,
+        "WriteCalls": 10365,
+        "WriteBytes": 61734912,
+        "CachedReadBytes": 29325939,
+        "CachedWriteBytes": 27909120,
+        "LoadBytes": 0,
+        "FlushBytes": 786432,
+        "Load": 0,
+        "Flush": 327416
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.312843263
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.448985011
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.313461851
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.2712946600000001
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.5634359629999999
+        }
+      ],
+      "Taylor": 290460704,
+      "Rows": 620272118,
+      "Columns": 437477538,
+      "Transpose": 2541314871,
+      "Pointwise": 56471084
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "serialized-partial",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 786432,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15716359,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 2.739488782,
+    "setup_seconds": 0.558704069,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 786432,
+        "ReadCalls": 10539,
+        "ReadBytes": 79179264,
+        "WriteCalls": 10365,
+        "WriteBytes": 61734912,
+        "CachedReadBytes": 29325939,
+        "CachedWriteBytes": 27909120,
+        "LoadBytes": 0,
+        "FlushBytes": 786432,
+        "Load": 0,
+        "Flush": 353541
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.166110791
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.306029528
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.167970262
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.976584081
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.049265125
+        }
+      ],
+      "Taylor": 194841039,
+      "Rows": 72452807,
+      "Columns": 72064315,
+      "Transpose": 2311548905,
+      "Pointwise": 30611387
+    }
+  },
+  {
+    "backend": "cpu",
+    "case": "native-partial-budget",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 786432,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15716359,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 4.226227316,
+    "setup_seconds": 0.001891817,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 786432,
+        "ReadCalls": 11605,
+        "ReadBytes": 86765256,
+        "WriteCalls": 11417,
+        "WriteBytes": 68222976,
+        "CachedReadBytes": 21739947,
+        "CachedWriteBytes": 21224448,
+        "LoadBytes": 0,
+        "FlushBytes": 589824,
+        "Load": 0,
+        "Flush": 1270273
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.318048234
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.49227228
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.322798002
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.395432369
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.605540653
+        }
+      ],
+      "Taylor": 248109901,
+      "Rows": 590585485,
+      "Columns": 429451880,
+      "Transpose": 2846176751,
+      "Pointwise": 51529084
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "native-partial-budget",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 786432,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 786432
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15716359,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 2.926601052,
+    "setup_seconds": 0.004715076,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 786432,
+        "ReadCalls": 11605,
+        "ReadBytes": 86765256,
+        "WriteCalls": 11417,
+        "WriteBytes": 68222976,
+        "CachedReadBytes": 21739947,
+        "CachedWriteBytes": 21224448,
+        "LoadBytes": 0,
+        "FlushBytes": 589824,
+        "Load": 0,
+        "Flush": 1238160
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.173386771
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.295012261
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.16541932
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.035555104
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.19077009
+        }
+      ],
+      "Taylor": 157097092,
+      "Rows": 62467329,
+      "Columns": 62197166,
+      "Transpose": 2559946447,
+      "Pointwise": 25147279
+    }
+  },
+  {
+    "backend": "cpu",
+    "case": "native-partial-coverage",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 1048576,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 1048576
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 1048576
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15978503,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 4.373407477,
+    "setup_seconds": 0.00192175,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 10539,
+        "ReadBytes": 79179264,
+        "WriteCalls": 10365,
+        "WriteBytes": 61734912,
+        "CachedReadBytes": 29325939,
+        "CachedWriteBytes": 27909120,
+        "LoadBytes": 0,
+        "FlushBytes": 786432,
+        "Load": 0,
+        "Flush": 1591386
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.287787377
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.449515076
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.325935934
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.6019086219999998
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.616259417
+        }
+      ],
+      "Taylor": 241043265,
+      "Rows": 561968869,
+      "Columns": 451984398,
+      "Transpose": 3007531547,
+      "Pointwise": 48608759
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "native-partial-coverage",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 1048576,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 1048576
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 1048576
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 15978503,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 2.893288262,
+    "setup_seconds": 0.004616825,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 10539,
+        "ReadBytes": 79179264,
+        "WriteCalls": 10365,
+        "WriteBytes": 61734912,
+        "CachedReadBytes": 29325939,
+        "CachedWriteBytes": 27909120,
+        "LoadBytes": 0,
+        "FlushBytes": 786432,
+        "Load": 0,
+        "Flush": 1606811
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.148193776
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.296921772
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.125924809
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.091314204
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.16844925
+        }
+      ],
+      "Taylor": 147095028,
+      "Rows": 59974662,
+      "Columns": 59034693,
+      "Transpose": 2548251918,
+      "Pointwise": 22578831
+    }
+  },
+  {
+    "backend": "cpu",
+    "case": "serialized-full",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 3145728,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 18075655,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 1.5872805269999999,
+    "setup_seconds": 0.001808626,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 969257
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.27923924
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.234540318
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.235308861
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.366088235
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.392689707
+        }
+      ],
+      "Taylor": 284917463,
+      "Rows": 609700695,
+      "Columns": 464804309,
+      "Transpose": 147340554,
+      "Pointwise": 53452529
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "serialized-full",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 3145728,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 18075655,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 0.525751898,
+    "setup_seconds": 0.004663341,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 1120677
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.085365868
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.087381822
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.082110346
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.108230852
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.110933513
+        }
+      ],
+      "Taylor": 186091320,
+      "Rows": 71734466,
+      "Columns": 69752839,
+      "Transpose": 145741510,
+      "Pointwise": 28494997
+    }
+  },
+  {
+    "backend": "cpu",
+    "case": "native-full-budget",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 3145728,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 18075655,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 2.198247269,
+    "setup_seconds": 0.001783785,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 3161,
+        "ReadBytes": 23675136,
+        "WriteCalls": 3105,
+        "WriteBytes": 19071744,
+        "CachedReadBytes": 84830067,
+        "CachedWriteBytes": 72145152,
+        "LoadBytes": 0,
+        "FlushBytes": 2359296,
+        "Load": 0,
+        "Flush": 4705864
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.183194849
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.278404409
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.181160565
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.735043156
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.748488607
+        }
+      ],
+      "Taylor": 170099416,
+      "Rows": 525640540,
+      "Columns": 406134154,
+      "Transpose": 1016229059,
+      "Pointwise": 38978776
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "native-full-budget",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 3145728,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 3145728
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 18075655,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 0.898083388,
+    "setup_seconds": 0.004539609,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 3161,
+        "ReadBytes": 23675136,
+        "WriteCalls": 3105,
+        "WriteBytes": 19071744,
+        "CachedReadBytes": 84830067,
+        "CachedWriteBytes": 72145152,
+        "LoadBytes": 0,
+        "FlushBytes": 2359296,
+        "Load": 0,
+        "Flush": 4676640
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.033881058
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.1302112
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.030458359
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.331969517
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.328715402
+        }
+      ],
+      "Taylor": 78114570,
+      "Rows": 40173952,
+      "Columns": 40407083,
+      "Transpose": 689378087,
+      "Pointwise": 12578049
+    }
+  },
+  {
+    "backend": "cpu",
+    "case": "native-full-coverage",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 0,
+    "plan": {
+      "ResidentPoolBytes": 4194304,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 4194304
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 4194304
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 19124231,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 1.234392483,
+    "setup_seconds": 0.001818816,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 4194304,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 4,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 6096791
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.186243796
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.20962518
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.203829869
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.300677208
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.273667393
+        }
+      ],
+      "Taylor": 145250703,
+      "Rows": 566338989,
+      "Columns": 405681505,
+      "Transpose": 55061617,
+      "Pointwise": 40170008
+    }
+  },
+  {
+    "backend": "cuda",
+    "case": "native-full-coverage",
+    "coefficient_sha256": "4974b96e0ed16e78530b19ca1e2f732209fb275012ed4036c9b695477f9e051f",
+    "output_sha256": "0a6e6ac71c29a756d5ccd0dccb296460a0b4095d82b5dba252f0d5bb68a3e2f2",
+    "owned_device_bytes": 4291688,
+    "plan": {
+      "ResidentPoolBytes": 4194304,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 10,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 1,
+        "CountBytes": 4,
+        "ExtensionBytes": 4,
+        "K": 146641,
+        "N": 1048576,
+        "Polynomial": 1033,
+        "Delta": 128,
+        "Omega": 1024,
+        "POffset": 25,
+        "SpectrumOffset": 586593,
+        "Bytes": 4780897
+      },
+      "Options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 4194304
+        },
+        "Full": {
+          "TileBytes": 1048576,
+          "TransposeEdge": 512,
+          "FuseLevels": 8,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 4194304
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 8,
+          "TagBytes": 65536,
+          "BucketBytes": 4096,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 33554432,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-native-workspace/native-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 19124231,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 65536,
+      "InputStagingBytes": 183303,
+      "DeviceBytes": 71303168,
+      "WorkspaceBytes": 3145728,
+      "ArtifactBytes": 4780897,
+      "PackedInputBytes": 183302,
+      "PackedOutputBytes": 1310720,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 9813863
+    },
+    "seconds": 0.197610197,
+    "setup_seconds": 0.004590104,
+    "stats": {
+      "ReadCalls": 14728,
+      "WriteCalls": 14522,
+      "ReadBytes": 113872635,
+      "WriteBytes": 88857600,
+      "Resident": {
+        "ResidentBytes": 4194304,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 4,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 6044976
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.031562693
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 0.031693161
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.029743669
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 0.039685445
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 0.037541204
+        }
+      ],
+      "Taylor": 51649699,
+      "Rows": 30577970,
+      "Columns": 31140790,
+      "Transpose": 55113115,
+      "Pointwise": 8110381
+    }
+  }
+]

@@ -1,0 +1,280 @@
+{
+  "status": "verified",
+  "job_id": "95609",
+  "revision": "ad6db42cefddaf925e853e96380cdfa44d7b287f",
+  "comparisons": [
+    {
+      "serialized_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "native_private_io": {
+        "ReadBytes": 86765256,
+        "WriteBytes": 68222976
+      },
+      "backend": "cpu",
+      "size": "partial",
+      "comparison": "equal-budget",
+      "serialized_seconds": 4.011316389,
+      "native_seconds": 4.226227316,
+      "reduction_percent": -5.357615958425455,
+      "serialized_RAM_bytes": 786432,
+      "native_RAM_bytes": 786432
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "native_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "backend": "cpu",
+      "size": "partial",
+      "comparison": "equal-coverage",
+      "serialized_seconds": 4.011316389,
+      "native_seconds": 4.373407477,
+      "reduction_percent": -9.026739675607276,
+      "serialized_RAM_bytes": 786432,
+      "native_RAM_bytes": 1048576
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "native_private_io": {
+        "ReadBytes": 23675136,
+        "WriteBytes": 19071744
+      },
+      "backend": "cpu",
+      "size": "full",
+      "comparison": "equal-budget",
+      "serialized_seconds": 1.5872805269999999,
+      "native_seconds": 2.198247269,
+      "reduction_percent": -38.491415449715284,
+      "serialized_RAM_bytes": 3145728,
+      "native_RAM_bytes": 3145728
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "native_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "backend": "cpu",
+      "size": "full",
+      "comparison": "equal-coverage",
+      "serialized_seconds": 1.5872805269999999,
+      "native_seconds": 1.234392483,
+      "reduction_percent": 22.232241749161208,
+      "serialized_RAM_bytes": 3145728,
+      "native_RAM_bytes": 4194304
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "native_private_io": {
+        "ReadBytes": 86765256,
+        "WriteBytes": 68222976
+      },
+      "backend": "cuda",
+      "size": "partial",
+      "comparison": "equal-budget",
+      "serialized_seconds": 2.739488782,
+      "native_seconds": 2.926601052,
+      "reduction_percent": -6.830189312306523,
+      "serialized_RAM_bytes": 786432,
+      "native_RAM_bytes": 786432
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "native_private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "backend": "cuda",
+      "size": "partial",
+      "comparison": "equal-coverage",
+      "serialized_seconds": 2.739488782,
+      "native_seconds": 2.893288262,
+      "reduction_percent": -5.614167176392537,
+      "serialized_RAM_bytes": 786432,
+      "native_RAM_bytes": 1048576
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "native_private_io": {
+        "ReadBytes": 23675136,
+        "WriteBytes": 19071744
+      },
+      "backend": "cuda",
+      "size": "full",
+      "comparison": "equal-budget",
+      "serialized_seconds": 0.525751898,
+      "native_seconds": 0.898083388,
+      "reduction_percent": -70.8188579853686,
+      "serialized_RAM_bytes": 3145728,
+      "native_RAM_bytes": 3145728
+    },
+    {
+      "serialized_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "native_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "backend": "cuda",
+      "size": "full",
+      "comparison": "equal-coverage",
+      "serialized_seconds": 0.525751898,
+      "native_seconds": 0.197610197,
+      "reduction_percent": 62.413792940791254,
+      "serialized_RAM_bytes": 3145728,
+      "native_RAM_bytes": 4194304
+    }
+  ],
+  "host_cases": [
+    {
+      "RAM_bytes": 4194304,
+      "cached_values": 1048576,
+      "case": "serialized-full",
+      "elements": 1048576,
+      "native_width": 4,
+      "passes": 32,
+      "passes_seconds": 0.063676538,
+      "resident": {
+        "ResidentBytes": 4194304,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 4194304,
+        "CachedReadBytes": 134217728,
+        "CachedWriteBytes": 138412032,
+        "LoadBytes": 0,
+        "FlushBytes": 4194304,
+        "Load": 0,
+        "Flush": 1561853
+      },
+      "s": 16,
+      "stored_width": 4,
+      "total_seconds": 0.07075423
+    },
+    {
+      "RAM_bytes": 4194304,
+      "cached_values": 1048576,
+      "case": "native-budget",
+      "elements": 1048576,
+      "native_width": 4,
+      "passes": 32,
+      "passes_seconds": 0.027844766,
+      "resident": {
+        "ResidentBytes": 4194304,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 16,
+        "WriteBytes": 4194304,
+        "CachedReadBytes": 134217728,
+        "CachedWriteBytes": 138412032,
+        "LoadBytes": 0,
+        "FlushBytes": 4194304,
+        "Load": 0,
+        "Flush": 1586137
+      },
+      "s": 16,
+      "stored_width": 4,
+      "total_seconds": 0.037234368
+    },
+    {
+      "RAM_bytes": 5242880,
+      "cached_values": 1048576,
+      "case": "serialized-full",
+      "elements": 1048576,
+      "native_width": 8,
+      "passes": 32,
+      "passes_seconds": 0.135680181,
+      "resident": {
+        "ResidentBytes": 5242880,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 5242880,
+        "CachedReadBytes": 167772160,
+        "CachedWriteBytes": 173015040,
+        "LoadBytes": 0,
+        "FlushBytes": 5242880,
+        "Load": 0,
+        "Flush": 1783170
+      },
+      "s": 18,
+      "stored_width": 5,
+      "total_seconds": 0.142871994
+    },
+    {
+      "RAM_bytes": 5242880,
+      "cached_values": 655360,
+      "case": "native-budget",
+      "elements": 1048576,
+      "native_width": 8,
+      "passes": 32,
+      "passes_seconds": 0.099072713,
+      "resident": {
+        "ResidentBytes": 5242880,
+        "ReadCalls": 192,
+        "ReadBytes": 62914560,
+        "WriteCalls": 203,
+        "WriteBytes": 68157440,
+        "CachedReadBytes": 104857600,
+        "CachedWriteBytes": 108134400,
+        "LoadBytes": 0,
+        "FlushBytes": 3276800,
+        "Load": 0,
+        "Flush": 2110221
+      },
+      "s": 18,
+      "stored_width": 5,
+      "total_seconds": 0.107331647
+    },
+    {
+      "RAM_bytes": 8388608,
+      "cached_values": 1048576,
+      "case": "native-coverage",
+      "elements": 1048576,
+      "native_width": 8,
+      "passes": 32,
+      "passes_seconds": 0.057230266,
+      "resident": {
+        "ResidentBytes": 8388608,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 16,
+        "WriteBytes": 5242880,
+        "CachedReadBytes": 167772160,
+        "CachedWriteBytes": 173015040,
+        "LoadBytes": 0,
+        "FlushBytes": 5242880,
+        "Load": 0,
+        "Flush": 3498003
+      },
+      "s": 18,
+      "stored_width": 5,
+      "total_seconds": 0.066950342
+    }
+  ],
+  "controller_seconds": 176.27816468290985,
+  "scope": "Typed native/serialized persistent RAM storage at equal budgets and equal cached coverage.12 CPU/GPU coefficient-stage samples,genuine retained s10 independent oracle,plus s16/s18 host storage primitives and independent s4/s18 prefix arithmetic. Coefficient timers include final flush/fsync;setup/oracle output outside. No full-size encoding,general RAM curve or default promotion."
+}
