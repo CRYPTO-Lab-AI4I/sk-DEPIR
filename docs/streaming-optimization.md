@@ -1075,3 +1075,7 @@ streaming input/output does not eliminate transform scratch. Reuse local integri
 packing and commit helpers rather than duplicating an encoder. Preserve local
 file adapters and CPU/GPU parity; do not make a network service or credentials a
 requirement for correctness tests. Use in-memory/fault-injected I/O fixtures first.
+
+Scratch-reuse integration **95616 submitted**; [frozen source, resources, receipt
+and result locations](../experiments/streaming-vector-scratch/report.md#submitted95616).
+No agent polling; terminal notice resumes evidence review and transport integration.

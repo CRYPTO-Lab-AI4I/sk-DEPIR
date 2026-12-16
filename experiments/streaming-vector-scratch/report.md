@@ -1,6 +1,6 @@
 # Reused vector packing scratch
 
-STREAM-091, December16,2026. **Implemented; CPU/GPU integration evidence pending.**
+STREAM-091, December16,2026. **Submitted95616; CPU/GPU integration evidence pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared packing helper](../../encoding/liftrs-shared/distributed_vectors.go),
@@ -94,3 +94,16 @@ Expected results `runs/scratch-01/`; log `slurm-<job>.log`; retained cache
 payload seals and saved checks after completion notice, then continue streamed
 source/sink composition using bounded/fault-injected I/O fixtures. Separate
 random-access private work from transport; do not claim remote integration yet.
+
+
+## Submitted95616
+
+[Receipt](submission.json) pins literal source
+`be6ad78a7ae7be91e3f8cd50b97b74eb3c8bae32`;1405 frozen build inputs checked.
+Tools, independent input seals, source paths, fresh namespaces, free space,
+local tests, shell syntax and exact scheduler preflight passed. Unchanged admitted
+budget above; no full-client/full-size benchmark. Results `runs/scratch-01/`; log
+`slurm-95616.log`; cache `.cache/liftrs/streaming-vector-scratch/scratch-01/`.
+Notifier registered outside Git; no post-submission agent monitoring or result
+inspection. Terminal notice resumes saved-evidence verification and streamed
+source/sink work. Keep cross-job timing and allocation-count claims distinct.

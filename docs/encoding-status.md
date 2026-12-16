@@ -273,7 +273,8 @@ automatic format selection or revised full-size projection.
 [Bounded vector packing reuse](../experiments/streaming-vector-scratch/report.md)
 now retains one existing tile across batches without increasing principal RAM;
 ordinary32/64-bit tests establish16→0 packing allocations with supplied scratch.
-CPU/GPU coefficient integration measurement remains pending.
+CPU/GPU coefficient integration **95616 submitted**; [receipt and locations](../experiments/streaming-vector-scratch/report.md#submitted95616).
+No new full-size result or ETA.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

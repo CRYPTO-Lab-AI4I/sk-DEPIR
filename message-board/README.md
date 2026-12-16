@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 11:38 | STREAM-091 | Handoff | [95611 verified; vector scratch CPU/GPU95616 submitted](2026-12-16-1138-codex-stream-091-handoff.md) |
 | 2026-12-16 11:32 | STREAM-091 | Started | [Verify95611 and reuse bounded vector scratch](2026-12-16-1132-codex-stream-091-started.md) |
 | 2026-12-16 11:28 | STREAM-090 | Handoff | [95609 verified; borrowed CPU/GPU tiles95611 submitted](2026-12-16-1128-codex-stream-090-handoff.md) |
 | 2026-12-16 11:20 | STREAM-090 | Started | [Verify95609 and remove cached native staging copies](2026-12-16-1120-codex-stream-090-started.md) |
