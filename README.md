@@ -60,7 +60,8 @@ accounts for source caches, transport buffers and headroom before executing a
 calibrated fitting configuration. Selected low/high-RAM CPU/GPU execution
 [passed95805](experiments/streaming-range-policy/report.md#verified-result95805);
 [component forecasts](docs/streaming-transport.md#explicit-component-forecasts) keep
-numerical and transport costs explicit. Full-size remote performance and cloud-specific
+numerical and transport costs explicit. [Trusted client configuration](docs/streaming-transport.md#reusable-client-configuration)
+binds the budget,available backends and model to shared ranking/execution. Full-size remote performance and cloud-specific
 upload remain unvalidated; existing full-size results use local-file inputs/output.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)

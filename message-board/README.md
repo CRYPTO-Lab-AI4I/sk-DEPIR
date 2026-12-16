@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 18:17 | STREAM-098 | Started | [Bind range models and RAM budgets to reusable client configuration](2026-12-16-1817-codex-stream-098-started.md) |
 | 2026-12-16 16:56 | STREAM-097 | Completed | [95805 verified; range cost model and analytical traffic replay passed](2026-12-16-1656-codex-stream-097-completed.md) |
 | 2026-12-16 16:44 | STREAM-097 | Started | [Verify95805 and compose explicit range transport costs](2026-12-16-1644-codex-stream-097-started.md) |
 | 2026-12-16 16:41 | STREAM-096 | Handoff | [95799 failure verified; corrected retry95805 submitted](2026-12-16-1641-codex-stream-096-handoff.md) |

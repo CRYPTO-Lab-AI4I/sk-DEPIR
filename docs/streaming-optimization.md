@@ -1262,3 +1262,22 @@ The same low/high choices survive both scenarios. Unsupported capacities still
 need measured or honestly projected numerical cases; no global-optimum/default/
 full-size ETA claim. The current library can execute a RAM-admitted calibrated
 range configuration; broad consumer calibration and caller configuration remain.
+
+### Bound client configuration and larger kernel evidence (STREAM-098)
+
+Trusted bounded JSON/application configuration now binds explicit RAM/headroom/
+transport/disk,available CPU/GPU variants,range model/environment and implementation
+revision. Rank and execution use one immutable snapshot through existing shared
+code. Sources/work/upload remain caller-owned;upload stays generic and CLI local
+mode/defaults remain unchanged. No model-less fastest choice or automatic GPU probe.
+[Usage](streaming-transport.md#reusable-client-configuration).
+
+Next numerical coverage is a [larger wide-field RAM curve](../experiments/streaming-memory-spectrum/report.md):
+one2^25-point s18-field transform,CPU/GPU forward/inverse at0/40/80/160 MiB cache.
+Same arithmetic/tile schedule,independent oracle,preload/final-flush and I/O/device
+controls. This is a component profile rather than encoding at every RAM point.
+Fits existing one-H200/4-core/16-GiB-host/2-GiB-retained/20-minute-controller budget;
+expected1344 MiB fixture storage,phase cache160 MiB,rough numerical450–650 s.
+900-s numerical cutoff uses current controller headroom;old suites keep600 s.
+Do not promote a mode or import kernels as complete API costs without the other
+setup/output/transport components and explicit geometry/calibration uncertainty.

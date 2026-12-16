@@ -1326,3 +1326,11 @@ It excludes construction and assumes cold caches; retries/concurrent use remain
 outside the forecast. [Source](streaming_range_traffic.go),
 [read-pattern/large-header tests](streaming_range_traffic_test.go),
 [usage and limits](../../docs/streaming-transport.md#explicit-component-forecasts).
+
+
+`StreamingRangeClientConfig`/`NewStreamingRangeClient`/`ReadStreamingRangeClient`
+bind budgets,explicit CPU/GPU variants,model/environment and revision to an
+immutable application client with `Rank`/`Encode`. Strict bounded JSON support
+adds no source/backend I/O or cloud protocol. [Usage/ownership](../../docs/streaming-transport.md#reusable-client-configuration),
+[implementation](streaming_range_config.go), [tests](streaming_range_config_test.go).
+Kernel RAM coverage is being extended through a [larger component curve](../../experiments/streaming-memory-spectrum/report.md),not another full-size encoding.

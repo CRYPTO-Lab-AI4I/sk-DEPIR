@@ -15,6 +15,7 @@ EXPECTED = (('s16-native',16,8,0), ('s18-native',18,5,0), ('s18-byte',18,5,36))
 QUICK = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?|CallbackProfile)$'
 ORDINARY = '^TestStreaming(CoalescedTaylor|CoalescedAdmission|NativeIO(Errors)?)$'
 NUMERICAL = 'TestStreamingTaylorSourceProfile'
+NUMERICAL_SECONDS = 600 # New admitted suites may use more of the unchanged controller deadline.
 LABEL = 'sources'
 BEFORE_NUMERICAL = None
 
@@ -52,7 +53,7 @@ def workload(run, source, cache, out, record, env, go):
         BEFORE_NUMERICAL(run,source,cache,out,record,env,go,binary)
     data = cache/'data'; data.mkdir()
     env.update(PIR_STREAM_FFT_OUT=str(out),PIR_STREAM_FFT_CACHE=str(data),PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
-    run(LABEL, [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')], source, 615)
+    run(LABEL, [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout='+str(NUMERICAL_SECONDS)+'s','-test.cpuprofile='+str(out/'cpu.pprof')], source, NUMERICAL_SECONDS+15)
     record['cases'] = verify(json.loads((out/'cases.json').read_text()))
     run('profile', [go,'tool','pprof','-top','-nodecount=30',binary,out/'cpu.pprof'], source, 60)
     env['CGO_ENABLED'] = '0'

@@ -276,3 +276,43 @@ Retries,failures,concurrent source use or future schedule changes require update
 traffic assumptions. Both backend plans and saved95805 counters validate the small
 schedule; s16–s20 header arithmetic is not a full-size transfer measurement.
 [Derivation,tests and limits](../experiments/streaming-range-model/report.md#analytical-input-traffic).
+
+## Reusable client configuration
+
+`StreamingRangeClientConfig` binds version1,implementation `Revision`,calibration
+`Environment`,`Budget`,explicit compute/layout `Variants` and a range `Model`.
+`NewStreamingRangeClient` snapshots the configuration; `ReadStreamingRangeClient`
+loads exactly one strict JSON value with a caller1-byte–16-MiB limit. Unknown
+fields,trailing values and oversized whitespace are rejected. This is trusted
+application configuration:resolve trusted CUDA plugin paths before encoding.
+No path rewriting,hardware probing,automatic backend fallback or I/O occurs while
+loading. Ordinary builds do not need CUDA or native kernels for configuration/ranking.
+
+```go
+client, err := liftrs.ReadStreamingRangeClient(configReader, 1<<20)
+if err != nil { return err }
+ranking, err := client.Rank(code, inputReader)
+if err != nil { return err }
+// Inspect calibrated/unknown/rejected choices and exact host/device/work ledgers.
+if len(ranking.Choices) == 0 { return fmt.Errorf("no fitting calibrated choice") }
+result, err := client.Encode(code, inputReader, work, upload, progress)
+```
+
+Both methods use the same immutable budget/variants/model/revision. Execution
+reuses `EncodeStreamingRangesWithBudget`; publication/abort/ambiguous commit
+rules remain unchanged. Caller owns sources,two private workfiles,HTTP policies
+and the generic upload implementation. Reader/manifest construction must already
+fit the admitted memory;it is not retroactively made safe by ranking. Source
+metadata or storage credentials are not embedded into this configuration.
+
+JSON uses the exported Go field names,for example `Version`,`Environment`,
+`Revision`,`Budget.Memory.TotalBytes`,`Budget.Memory.HeadroomBytes`,
+`Budget.TransportBytes`,`Budget.LocalFileBytes`,`Variants`,`Model`.
+Use `json.Marshal(StreamingRangeClientConfig{...})` to export the complete model
+and explicit options,retaining their provenance and uncertainty. RAM/transport
+budgets do not synthesize missing calibration. Detailed variant admission uses
+the actual source header at Rank/Encode time;unsupported options/costs remain
+visible. CLI `pir-encode` remains the separate local-file command;this application
+API does not choose a cloud upload protocol or claim universally calibrated
+consumer performance. [Implementation](../encoding/liftrs-shared/streaming_range_config.go),
+[both-backend configuration checks](../encoding/liftrs-shared/streaming_range_config_test.go).

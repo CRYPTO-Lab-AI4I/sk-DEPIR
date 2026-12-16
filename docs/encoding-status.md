@@ -325,6 +325,13 @@ cache capacities remain uncalibrated; [offline replay and assumptions](../experi
 [validation plan](../experiments/streaming-range-policy/report.md).
 No new full-size result, universal model, default promotion or s18 ETA.
 
+**Client configuration (STREAM-098):** trusted bounded JSON or Go configuration
+now binds RAM/headroom/transport/disk,available CPU/GPU options,range calibration
+and revision into a reusable client using the same ranker/encoder. Both backend
+configuration tests pass;no numerical/default change. [API/usage](streaming-transport.md#reusable-client-configuration).
+[Larger wide-field CPU/GPU cache profile](../experiments/streaming-memory-spectrum/report.md)
+is prepared within existing resources;no new measured scaling result or ETA.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
