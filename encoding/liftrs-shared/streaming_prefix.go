@@ -61,9 +61,12 @@ func filePrefixProductWorkspace[Word transposeWord](prefix fileFFTPlan, fullElem
 		file, _ := source.(*os.File)
 		required := k * 4
 		if packed, ok := source.(*packedMessageReader); ok {
-			if packed == nil || packed.file == nil || packed.bits != s || packed.elements != k {
+			if packed == nil || (packed.file == nil && packed.source == nil) || packed.bits != s || packed.elements != k {
 				return stats, fmt.Errorf("packed message differs from code")
 			}
+			// A range-backed message has no inode to inspect; its upstream
+			// adapter owns digest checks and source/work separation. Local
+			// messages retain the file alias/extent checks below.
 			file, required = packed.file, packed.packedBytes
 		}
 		if file != nil {

@@ -41,18 +41,27 @@ def verify_ranges(rows,local):
     return rows
 
 
+
+def checkpoint_local(out,data,record):
+    """Seal completed local evidence before a later range-phase failure."""
+    record['cases']=LOCAL['verify'](json.loads((out/'cases.json').read_text()))
+    record['local_status']='passed'
+    record['payloads']={str(p):dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())for p in data.rglob('*')if p.is_file()}
+    (out/'results.json').write_text(json.dumps(record,indent=2)+'\n')
+
 def workload(run,source,cache,out,record,env,go):
     env['GOMAXPROCS']='4'
     library=cache/'libliftrs-cuda.so';binary=cache/'range-client.test'
     run('cuda-build',['nvcc','-std=c++17','-O3','-lineinfo','-arch=sm_90','-shared','-Xcompiler=-fPIC,-pthread','encoding/liftrs-cuda/matrix.cu','encoding/liftrs-cuda/preparation.cu','-o',library],source,180)
     run('build',[go,'test','-tags','liftrs_cpp,liftrs_cuda','-c','-o',binary,'./encoding/liftrs-shared'],source,420)
     record['library']=dict(path=str(library),bytes=library.stat().st_size,sha256=hashlib.sha256(library.read_bytes()).hexdigest())
-    run('ordinary-checks',[binary,'-test.run=^TestStreaming(RangeReader|RangePlan|RangeFieldAndUpload|PackedMessage(|Mutation)|PublicRecovery)$','-test.v','-test.timeout=60s'],source,75)
-    run('race-checks',[go,'test','-race','./encoding/liftrs-shared','-run','^TestStreaming(RangeReader|RangePlan|RangeFieldAndUpload|PackedMessage(|Mutation))$','-count=1','-timeout=60s'],source,240)
+    run('ordinary-checks',[binary,'-test.run=^TestStreaming(RangeReader|RangePlan|RangePrefixAdmission|RangeFieldAndUpload|PackedMessage(|Mutation)|PublicRecovery)$','-test.v','-test.timeout=60s'],source,75)
+    run('race-checks',[go,'test','-race','./encoding/liftrs-shared','-run','^TestStreaming(RangeReader|RangePlan|RangePrefixAdmission|RangeFieldAndUpload|PackedMessage(|Mutation))$','-count=1','-timeout=60s'],source,240)
     data=cache/'data';data.mkdir()
     env.update(PIR_STREAM_CLIENT_REVISION=record['revision'],PIR_STREAM_OUTPUT_OUT=str(out),PIR_STREAM_OUTPUT_CACHE=str(data),PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
-    run('client-integration',[binary,'-test.run=^TestStreaming(PublicClientIntegration|RangeClientIntegration)$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')],source,615)
-    record['cases']=LOCAL['verify'](json.loads((out/'cases.json').read_text()))
+    run('local-integration',[binary,'-test.run=^TestStreamingPublicClientIntegration$','-test.v','-test.timeout=120s','-test.cpuprofile='+str(out/'local.pprof')],source,135)
+    checkpoint_local(out,data,record)
+    run('range-integration',[binary,'-test.run=^TestStreamingRangeClientIntegration$','-test.v','-test.timeout=480s','-test.cpuprofile='+str(out/'cpu.pprof')],source,495)
     record['range_cases']=verify_ranges(json.loads((out/'range-cases.json').read_text()),record['cases'])
     record['payloads']={}
     for p in data.rglob('*'):

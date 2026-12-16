@@ -1107,6 +1107,23 @@ transport measurements, then feed transport costs/extra buffers into constraint
 selection. Do not equate transport support with finished feasible full-size remote
 encoding; no s18 ETA change without substantial new evidence.
 
-Range-client CPU/GPU integration **95618 submitted**; [frozen source, resources,
+Range-client CPU/GPU integration **95618 failed before range arithmetic**; [frozen source, resources,
 receipt and locations](../experiments/streaming-range-client/report.md#submitted95618).
 No agent polling; terminal notice resumes evidence review and transport work.
+
+
+### Range-source admission correction (STREAM-093)
+
+95618 passed ordinary/race and local CPU/GPU fresh/recovery checks; the first
+range case was rejected before arithmetic because prefix admission still required
+a packed message file. Correct the shared transport guard, retain local alias/
+extent checks and add a CUDA-free admission regression before retry. Audit found
+remaining message-file checks belong only to the separate local wrapper. This was
+an avoidable implementation omission, not resource pressure or a numerical failure.
+[Partial evidence/correction](../experiments/streaming-range-client/report.md#partial-result95618-and-correction).
+
+Retry the same small CPU/GPU/fault cases in a fresh namespace under unchanged
+budgets. Split local/range commands and durably checkpoint local hashes/cases/
+profile first, so later failures cannot obscure successful evidence. Keep overall
+failure separate from those passes. HTTP/upload adapters remain after this gate;
+do not broaden benchmarks or resources to diagnose this source admission issue.

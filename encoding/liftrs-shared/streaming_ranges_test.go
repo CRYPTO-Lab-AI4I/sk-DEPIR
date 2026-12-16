@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -188,4 +189,73 @@ func TestStreamingRangeFieldAndUpload(t *testing.T) {
 	if n, err := writer.Write(make([]byte, 4)); err != nil || n != 4 {
 		t.Fatal("bounded upload", err)
 	}
+}
+
+// Stop at metadata admission, before arithmetic or file mutation. This checks the
+// transport boundary without depending on native code or a scheduler allocation.
+func TestStreamingRangePrefixAdmission(t *testing.T) {
+	_, raw, message, _ := coefficientFileFixture(t, 4)
+	source, _ := rangeFixture(t, raw, 17)
+	code, err := OpenStreamingCodeRanges(source, ScalingCodeLimits{1 << 10, 1 << 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "packed")
+	writePackedMessageFixture(t, path, message, 4)
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input, _ := rangeFixture(t, data, 3)
+	options := smallPublicClientOptions("cpu", "")
+	options.DiskMode = "reuse"
+	plan, err := PlanStreamingRangeClient(code, input, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := plan.Numerical.internal
+	packed, err := newPackedMessageSource(input, input.size, code.header.K, 4, p.Prefix.TileWords, p.InputStagingBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, err := os.Create(filepath.Join(t.TempDir(), "a"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	b, err := os.Create(filepath.Join(t.TempDir(), "b"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer b.Close()
+	reached := errors.New("prefix reached backend metadata")
+	backend := fileFFTBackend[uint32]{Degrees: func(int) ([]uint64, error) { return nil, reached }, Vectors: func([]uint32, bool, bool, uint64, uint64) error { return nil }, Window: func([]uint32, int, bool, uint64, uint64, uint64) error { return nil }, Blocks: func([]uint32, int, int, bool) error { return nil }}
+	invoke := func() error {
+		_, e := filePrefixProduct(p.Prefix, code.header.N, code.header.K, 4, a, b, bytes.NewReader(raw), packed, backend, func([]uint32, []uint32) error { return nil }, nil)
+		return e
+	}
+	if err = invoke(); !errors.Is(err, reached) {
+		t.Fatal("valid range message rejected before metadata", err)
+	}
+	packed.source = nil
+	if err = invoke(); err == nil || errors.Is(err, reached) {
+		t.Fatal("missing source reached backend", err)
+	}
+	packed.source = input
+	packed.elements++
+	if err = invoke(); err == nil || errors.Is(err, reached) {
+		t.Fatal("wrong message shape reached backend", err)
+	}
+	// Relaxing the transport guard must not relax ordinary local inode checks.
+	if _, err = a.WriteAt(data, 0); err != nil {
+		t.Fatal(err)
+	}
+	packed, err = newPackedMessageReader(a, code.header.K, 4, p.Prefix.TileWords, p.InputStagingBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = invoke(); err == nil || errors.Is(err, reached) {
+		t.Fatal("aliased local message reached backend", err)
+	}
+
 }

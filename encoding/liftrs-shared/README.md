@@ -1275,3 +1275,12 @@ integration is pending; ordinary range/bounds/corruption/admission tests pass.
 [client/commit](streaming_range_client.go), [ordinary tests](streaming_ranges_test.go),
 [CPU/GPU integration and local regression](../../experiments/streaming-range-client/report.md).
 No HTTP/cloud adapter, unfinished numerical restart or secret permutation/masking.
+
+
+Range integration95618 passed ordinary/race and local CPU/GPU fresh/recovery
+checks, then stopped at a stale prefix guard requiring a message file. The guard
+now accepts an active range source and preserves local inode alias/extent checks.
+`TestStreamingRangePrefixAdmission` reaches metadata without native code, rejects
+missing/wrong-shape sources and still rejects local aliases. Range arithmetic and
+uploads remain unvalidated pending the bounded retry; local partials are verified
+and retained. [Failure/correction](../../experiments/streaming-range-client/report.md#partial-result95618-and-correction).

@@ -85,7 +85,7 @@ func TestStreamingRangeClientIntegration(t *testing.T) {
 			success := mode == "serialized" || mode == "native"
 			if success {
 				if err != nil || !result.Committed || upload.commits != 1 || upload.aborts != 0 || !bytes.Equal(upload.Bytes(), expected) || result.Commit.ID == "" {
-					t.Fatal("range output oracle/commit", backend, mode, err, result)
+					t.Fatalf("range output/commit backend=%s mode=%s err=%v committed=%t commits=%d aborts=%d bytes=%d expected=%d", backend, mode, err, result.Committed, upload.commits, upload.aborts, upload.Len(), len(expected))
 				}
 			} else if err == nil || result.Committed {
 				t.Fatal("fault accepted", backend, mode)
