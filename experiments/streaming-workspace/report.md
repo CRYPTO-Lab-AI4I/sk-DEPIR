@@ -1,6 +1,6 @@
 # Persistent coefficient workspace
 
-STREAM-088, December16,2026. **Submitted95592; native CPU/GPU evidence pending.**
+STREAM-088, December16,2026. **95592 passed CPU/GPU correctness, race and I/O checks.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [workspace owner](../../encoding/liftrs-shared/streaming_workspace.go),
@@ -8,7 +8,7 @@ STREAM-088, December16,2026. **Submitted95592; native CPU/GPU evidence pending.*
 [ordinary tests](../../encoding/liftrs-shared/streaming_workspace_test.go),
 [CPU/GPU reference and timing fixture](../../encoding/liftrs-shared/streaming_workspace_cuda_test.go),
 [retained independent source/oracle95580](../streaming-runtime-model/report.md#verified-result95580).
-Submission receipt will pin source revision and results.
+[Receipt](submission.json) pins source revision and results.
 
 ## Execution change and invariants
 
@@ -101,7 +101,7 @@ packed outputs12.5 MiB,inputs<5 MiB and binaries fit2 GiB with ample headroom.
 No code discovery or new expensive preprocessing/reference generation.
 
 Ordinary Go library/CLI tests passed0.064/0.013 s;two controller regressions passed.
-Native suite remains pending. Sources/preprocessing hashes,tools,fresh paths/free
+The native CPU/GPU suite passed in95592. Sources/preprocessing hashes,tools,fresh paths/free
 space,shell syntax and scheduler request are checked before submission. Quick
 selectors explicitly exclude historical-result tests. Timestamped counted native
 phase progress and bounded resource observations remain active. Results/profiles
@@ -133,6 +133,42 @@ local Markdown targets,shell syntax,frozen source/native API references,verified
 retained code/input hashes,tools,fresh namespaces/free space and exact Slurm
 preflight passed. Results: `runs/workspace-01/`;log: `slurm-95592.log`;cache:
 `.cache/liftrs/streaming-workspace/workspace-01/`. Same admitted bounded resources,
-no full-client benchmark or full-size job. Native reference/race/coefficient results
-remain pending;notifier registered outside Git,no agent polling. Continue native
-RAM representation and bounded scratch reuse after verifying this execution gate.
+no full-client benchmark or full-size job. Native reference/race/coefficient results passed; see the verified evidence below.
+The notifier remains outside Git. Native RAM representation and bounded scratch
+reuse follow this execution gate.
+
+
+## Verified result95592
+
+[Raw results](runs/workspace-01/results.json), [cases](runs/workspace-01/cases.json),
+[analysis](runs/workspace-01/analysis.json), [profile](runs/workspace-01/profile.log),
+[Slurm log](slurm-95592.log). Source/library/reference/payload seals verified;
+1388 source files and49,528,679 retained payload bytes. All commands passed without
+resource-guard events; controller runtime168.617 seconds. Both backends matched
+independent coefficient and canonical-output hashes. Independent s4/s18 prefix
+convolutions and focused race checks passed.
+
+| RAM cache | CPU transform scope | CPU pipeline scope | GPU transform scope | GPU pipeline scope |
+|---|---:|---:|---:|---:|
+|Partial1 MiB|3.689 s|4.160 s (12.8% slower)|2.878 s|2.776 s (3.6% lower)|
+|Full3 MiB requested|1.632 s|1.544 s (5.4% lower)|0.583 s|0.539 s (7.5% lower)|
+
+These are **coefficient-stage** times on HPC with four CPU workers and one H200
+for the GPU-assisted samples, not complete-client timings or full-size projections.
+The shared prefix competes between operands at partial capacity: unlike the
+per-transform cache, it cannot move its allocation to cover the second operand.
+Across the entire coefficient sequence, logical private backing reads+writes were
+111.065 MiB transform versus115.533 MiB pipeline at partial capacity, and37.920 MiB
+versus3 MiB at full capacity (same counts for both backends). Raw `Resident`
+counters have different scopes: transform covers cached FFTs; pipeline covers
+all private coefficient operations. The analyzer subtracts immutable input/code
+reads from total logical I/O and adjusts avoided/cache load/flush bytes before
+comparing those totals. These are file requests, not measured physical storage I/O.
+
+Principal+managed host admission was16.238 MiB for either partial choice and
+18.237 MiB transform versus18.238 MiB pipeline for full capacity. These are planned
+bytes, not peak RSS. Backing-file/output extents and device allocations are unchanged.
+Partial CPU regression prevents unconditional promotion: keep transform scope as
+an explicit faster alternative and retain current defaults. Full caching motivates
+[typed native RAM measurement](../streaming-native-workspace/report.md), testing
+conversion savings against reduced coverage under the same byte budget.

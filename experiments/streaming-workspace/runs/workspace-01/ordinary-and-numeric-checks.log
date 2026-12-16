@@ -1,0 +1,45 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-16T10:45:06.996204196Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001443}
+{"utc":"2026-12-16T10:45:07.003305387Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.007102633}
+{"utc":"2026-12-16T10:45:07.016590203Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":8.34e-7}
+{"utc":"2026-12-16T10:45:07.016599743Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010374}
+{"utc":"2026-12-16T10:45:07.020111164Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":8.97e-7}
+{"utc":"2026-12-16T10:45:07.020126327Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001605}
+{"utc":"2026-12-16T10:45:07.022826269Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.25e-7}
+{"utc":"2026-12-16T10:45:07.022840861Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000015217}
+{"utc":"2026-12-16T10:45:07.025507838Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.55e-7}
+{"utc":"2026-12-16T10:45:07.025518181Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010998}
+{"utc":"2026-12-16T10:45:07.028401185Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":7.1e-7}
+{"utc":"2026-12-16T10:45:07.028410913Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010438}
+--- PASS: TestStreamingPublicRecovery (0.05s)
+=== RUN   TestStreamingResidentExtent
+--- PASS: TestStreamingResidentExtent (0.00s)
+=== RUN   TestStreamingResidentFailures
+--- PASS: TestStreamingResidentFailures (0.00s)
+=== RUN   TestStreamingResidentFlushError
+--- PASS: TestStreamingResidentFlushError (0.00s)
+=== RUN   TestStreamingResidentAdmission
+--- PASS: TestStreamingResidentAdmission (0.00s)
+=== RUN   TestStreamingResidentPackedRegion
+--- PASS: TestStreamingResidentPackedRegion (0.00s)
+=== RUN   TestStreamingWorkspacePrefixReference
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":84,"total":84,"elapsed_ms":7,"unit":"windows"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":480,"total":480,"elapsed_ms":7,"unit":"coefficients"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":84,"total":84,"elapsed_ms":5,"unit":"windows"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":480,"total":480,"elapsed_ms":5,"unit":"coefficients"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":84,"total":84,"elapsed_ms":5,"unit":"windows"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":480,"total":480,"elapsed_ms":5,"unit":"coefficients"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":84,"total":84,"elapsed_ms":5,"unit":"windows"}
+{"utc":"2026-12-16T10:45:07Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":480,"total":480,"elapsed_ms":5,"unit":"coefficients"}
+--- PASS: TestStreamingWorkspacePrefixReference (0.62s)
+=== RUN   TestStreamingWorkspaceViews
+--- PASS: TestStreamingWorkspaceViews (0.00s)
+=== RUN   TestStreamingWorkspaceAdmission
+{"utc":"2026-12-16T10:45:07.656613909Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.2e-7}
+{"utc":"2026-12-16T10:45:07.656631223Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000017933}
+{"utc":"2026-12-16T10:45:07.6570304Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.41e-7}
+{"utc":"2026-12-16T10:45:07.657035645Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005586}
+--- PASS: TestStreamingWorkspaceAdmission (0.00s)
+=== RUN   TestStreamingWorkspaceFlushFailure
+--- PASS: TestStreamingWorkspaceFlushFailure (0.00s)
+PASS
