@@ -1221,3 +1221,15 @@ with no interpolation. Measured anchors take precedence over composed prediction
 [Verified complete95580 model/selection evidence](../../experiments/streaming-runtime-model/report.md#verified-result95580),
 [offline full-run anchor export and limitations](../../experiments/streaming-runtime-anchors/report.md).
 No new numerical behavior or execution default changes in this planner expansion.
+
+
+`StreamingClientOptions.ResidentScope="pipeline"` retains one shared serialized
+coefficient workspace across preparation/transforms/products/promotion. Capacity
+is the maximum requested phase retention,clamped to the full stored domain,and
+charged throughout host admission. Views share storage;zero initial load follows
+write-before-read,then one flush precedes output ordering. CPU/GPU arithmetic is
+unchanged. Old transform-scoped execution is retained. [User/API units](../../docs/streaming-client.md#persistent-coefficient-workspace),
+[workspace owner](streaming_workspace.go), [ordinary tests](streaming_workspace_test.go),
+[CPU/GPU component evidence plan](../../experiments/streaming-workspace/report.md).
+Native RAM packing removal,output-scope reuse and remote streams are not yet
+implemented;per-transform runtime models cannot infer this scope's cost.

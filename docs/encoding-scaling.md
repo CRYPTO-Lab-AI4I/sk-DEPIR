@@ -36,6 +36,11 @@ most4 days (stretch48 hours),with16 GiB client RAM and optional bounded GPU memo
 These are goals,not measurements or resource admission. Preserve native arithmetic
 optimization and explicit tile/vector/fusion controls as independent cost choices.
 
+**Execution priority (STREAM-088):** shared persistent coefficient RAM is now
+implemented,with focused CPU/GPU component validation pending. Native RAM values
+and streamed source/sink integration follow;selector calibration must support this
+execution work rather than replace it. [Active execution plan](streaming-optimization.md#execution-priority-persistent-workspace-and-native-ram-stream-088).
+
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
 it has no local-hardware or CPU-only fallback requirement. CPU/GPU/language

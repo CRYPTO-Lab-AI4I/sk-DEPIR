@@ -1087,3 +1087,40 @@ complete measurement takes precedence over a composed forecast. Provenance and
 uncertainty remain mandatory. [Exporter and full s16/s17 source measurements](../experiments/streaming-runtime-anchors/report.md).
 These historical baseline costs do not establish a full-size memory/time curve,
 new-code latency or support for the separate full-resident encoder in this planner.
+
+
+## Persistent coefficient workspace
+
+`ResidentScope: "pipeline"` / CLI `-resident-scope pipeline` retains one private
+workspace cache across prefix preparation,all transforms/products and promotion.
+It flushes once before output ordering. Empty/`transform` scope keeps the existing
+per-transform load/flush behavior. Both CPU/GPU paths use the same storage logic.
+
+```sh
+pir-encode -config recipe.json -disk-mode reuse \
+  -resident-scope pipeline -resident-bytes 268435456 -dry-run
+```
+
+This admits a256-MiB shared serialized cache when the full stored domain is large
+enough. In pipeline mode its capacity is the maximum of requested Prefix/Full
+ResidentBytes,clamped to the full stored domain;the shared pool can serve either
+phase. It is not a smaller independent limit for each phase. `ResidentPoolBytes`
+reports effective capacity,charged throughout principal host planning in addition
+to the existing phase buffers/metadata. GPU memory and backing-file capacity are
+unchanged. Runtime/GC/page-cache headroom remains additional;this is not hard RSS
+control. Defaults stay transform-scoped until execution evidence justifies choosing
+another fitting path. Explicit/manual modes remain available.
+
+Preparation and promotion establish write-before-read for the private cached data,
+so there is no initial load. Operand views borrow the same allocation. On success
+`Resident.LoadBytes` is zero and `FlushBytes` is one retained extent;fully cached
+coefficients need zero private backing reads and one final write. Those counters
+cover the shared private workspace,not immutable preprocessing/input or physical
+hardware traffic. Dirty flush errors prevent publication;failed work is not a
+restart checkpoint. Output ordering currently consumes the final flushed file.
+
+The shared representation remains serialized:packing conversion and disk extents
+are still present. Native RAM layout and stream adapters remain subsequent work.
+Independent per-transform JSON cost curves are rejected for this scope because
+its lifetime and I/O differ;use calibrated pipeline anchors/custom models when
+available. [Implementation/invariants and pending CPU/GPU component validation](../experiments/streaming-workspace/report.md).

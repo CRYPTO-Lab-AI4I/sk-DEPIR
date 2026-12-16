@@ -952,3 +952,25 @@ Next missing calibration is larger-memory behavior across full-size geometry and
 native-RAM/cache lifetimes;use component measurements where possible,and keep
 CPU arithmetic and worker scaling separate. Full s18 and general automatic
 RAM-to-fastest claims remain unsupported until that evidence exists.
+
+
+## Execution priority: persistent workspace and native RAM (STREAM-088)
+
+User clarified that planner/model work must not displace the execution changes.
+Implemented optional `ResidentScope: pipeline`:one admitted serialized private
+workspace spans preparation,the five transforms,both products and promotion,
+flushing once at the coefficient/output boundary. Views retain the same allocation;
+write-before-read avoids initial loading. Shared CPU/GPU arithmetic and old
+transform-scope reference remain intact. Charge the maximum requested retained
+capacity through host admission and keep unknown time/GC/conversion costs visible.
+
+[Focused component validation](../experiments/streaming-workspace/report.md)
+compares uncached,partial/full transform and partial/full persistent storage on
+retained genuine inputs,with independent s4/s18 prefix arithmetic and existing
+canonical oracles. Time coefficients only;setup/output verification separate.
+No full-size end-to-end proposal. After saved evidence,continue native RAM values
+and bounded buffer reuse to remove conversion and repeated allocations,then
+streaming source/sink composition and constraint-driven selection using reasonable
+component confidence. Do not invent independent-transform predictions for the
+new shared lifetime or continue selector-only milestones. Ask the user only for
+non-obvious design/resource decisions;preserve automatic job handoffs/notices.

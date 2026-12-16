@@ -307,6 +307,13 @@ Independent phase-retention choices and [exact historical full-size anchors](exp
 extend the planner without numerical reruns. Larger-memory full-size curves and
 hard RSS enforcement remain future work;defaults unchanged.
 
+The next execution change is implemented as an explicit
+[persistent coefficient workspace](experiments/streaming-workspace/report.md):
+`-resident-scope pipeline` keeps one admitted RAM allocation across preparation,
+transforms,products and promotion,then flushes once before output ordering.
+CPU/GPU component validation is pending;the existing transform-scoped path remains
+available. Native RAM representation and streamed transport remain subsequent work.
+
 ## Implementation and validation history
 
 The [complete four-worker cold/restart pipeline](experiments/distributed-pipeline-four/report.md)

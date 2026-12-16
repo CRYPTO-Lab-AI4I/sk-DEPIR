@@ -91,6 +91,9 @@ func (m StreamingRuntimeModel) Estimator(environment string) (StreamingRuntimeEs
 			anchors[key] = StreamingRuntimeEstimate{Seconds: c.APITotalSeconds, Provenance: c.Provenance, Uncertainty: c.Uncertainty}
 			continue
 		}
+		if c.Options.ResidentScope == "pipeline" {
+			return nil, fmt.Errorf("pipeline workspace needs its own cost calibration; independent transform curves do not apply")
+		}
 		for j, curve := range [][]StreamingRuntimePoint{c.Prefix, c.Full} {
 			phase := p.internal.Prefix
 			if j == 1 {

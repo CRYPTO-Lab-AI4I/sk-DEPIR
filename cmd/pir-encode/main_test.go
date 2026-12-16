@@ -293,3 +293,29 @@ func TestCommandResidentOverride(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandPipelineWorkspace(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.DiskMode = "reuse"
+	writeRecipe(t, path, r)
+	for _, scope := range []string{"pipeline", "transform"} {
+		var out, logs bytes.Buffer
+		if err := run([]string{"-config", path, "-dry-run", "-resident-scope", scope, "-resident-bytes", "512"}, &out, &logs); err != nil {
+			t.Fatal(err)
+		}
+		var result report
+		if err := json.Unmarshal(out.Bytes(), &result); err != nil {
+			t.Fatal(err)
+		}
+		want := uint64(0)
+		if scope == "pipeline" {
+			want = 512
+		}
+		if result.Plan.ResidentPoolBytes != want || result.Plan.Options.ResidentScope != scope || logs.Len() != 0 || result.Result != nil {
+			t.Fatal("cache lifetime override", result)
+		}
+	}
+	if err := run([]string{"-config", path, "-dry-run", "-resident-scope", "invalid"}, &bytes.Buffer{}, &bytes.Buffer{}); err == nil {
+		t.Fatal("unknown cache lifetime")
+	}
+}

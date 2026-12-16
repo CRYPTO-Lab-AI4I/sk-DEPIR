@@ -214,6 +214,15 @@ reuses s16/s17 API totals without inventing component clocks or a RAM curve.
 Full-size memory-dependent curves and hard RSS enforcement remain unavailable;
 no new full-size measurements or default change.
 
+**Persistent workspace (STREAM-088):** explicit pipeline lifetime now shares one
+serialized cache across the coefficient sequence and flushes once before output.
+Capacity is `min(max(Prefix.ResidentBytes,Full.ResidentBytes),N*storedWidth)` and is
+charged throughout principal admission. Public `ResidentPoolBytes` reports it.
+GPU/file capacity unchanged;runtime/RSS benefit unmeasured. [Focused CPU/GPU
+coefficient comparison and wide-field correctness checks](../experiments/streaming-workspace/report.md)
+are pending. No new full-size result/default change. Independent transform cost
+curves do not apply to this scope without new calibration.
+
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.

@@ -43,6 +43,7 @@ type StreamingOutputOptions struct {
 // not hard RSS limits. Allow runtime, allocator, heap, OS cache and GPU context
 // headroom beyond principal buffers. No fallback or automatic slower mode.
 type StreamingClientOptions struct {
+	ResidentScope                                                         string `json:",omitempty"` // Empty/transform caches one FFT; pipeline retains one shared private workspace across coefficients.
 	VectorLayout                                                          string `json:",omitempty"` // Empty/scalar keeps Go packing; native explicitly uses checked C++ transpose on existing tiles.
 	GPUBlocks                                                             bool   `json:",omitempty"` // Explicit CUDA fused Taylor blocks; adds tile uploads/downloads. CPU blocks remain default.
 	FieldPacking                                                          string `json:",omitempty"` // Optional byte temporary fields; native arithmetic/artifacts stay unchanged.
@@ -62,6 +63,7 @@ type StreamingClientOptions struct {
 // metadata, excluding existing unrelated files and storage margin. Planning does
 // not verify code data, load a backend or establish measured large-size support.
 type StreamingClientPlan struct {
+	ResidentPoolBytes                                                                                                  uint64 `json:",omitempty"` // Shared coefficient workspace capacity, included in host admission.
 	Header                                                                                                             ScalingCodeHeader
 	Options                                                                                                            StreamingClientOptions
 	EncodingHostBytes, ManagedHostReserveBytes, CPUVectorScratchBytes, InputStagingBytes                               uint64
@@ -100,14 +102,14 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
 		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, ResidentBytes: t.ResidentBytes, HostLimit: o.HostBufferLimit}
 	}
-	p, err := newFileClientPlan(h, fileClientOptions{VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
+	p, err := newFileClientPlan(h, fileClientOptions{ResidentScope: o.ResidentScope, VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {
 		return out, err
 	}
 	if managedClientHostReserve > o.HostBufferLimit-p.HostPayloadBytes {
 		return out, fmt.Errorf("managed client host reserve exceeds cap")
 	}
-	return StreamingClientPlan{Header: h, Options: o, EncodingHostBytes: p.HostPayloadBytes, ManagedHostReserveBytes: managedClientHostReserve, CPUVectorScratchBytes: p.CPUVectorScratchBytes, InputStagingBytes: p.InputStagingBytes, DeviceBytes: p.DevicePayloadBytes, WorkspaceBytes: p.WorkspaceBytes, ArtifactBytes: p.ArtifactBytes, PackedInputBytes: p.PackedInputBytes, PackedOutputBytes: p.PackedOutputBytes, MetadataDiskBytes: managedClientMetadataBytes, LocalFileBytes: p.LocalFileBytes + managedClientMetadataBytes, internal: p}, nil
+	return StreamingClientPlan{ResidentPoolBytes: p.ResidentPoolBytes, Header: h, Options: o, EncodingHostBytes: p.HostPayloadBytes, ManagedHostReserveBytes: managedClientHostReserve, CPUVectorScratchBytes: p.CPUVectorScratchBytes, InputStagingBytes: p.InputStagingBytes, DeviceBytes: p.DevicePayloadBytes, WorkspaceBytes: p.WorkspaceBytes, ArtifactBytes: p.ArtifactBytes, PackedInputBytes: p.PackedInputBytes, PackedOutputBytes: p.PackedOutputBytes, MetadataDiskBytes: managedClientMetadataBytes, LocalFileBytes: p.LocalFileBytes + managedClientMetadataBytes, internal: p}, nil
 }
 
 // StreamingClientFiles identifies immutable local sources and one new private

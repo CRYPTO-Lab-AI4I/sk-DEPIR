@@ -53,7 +53,7 @@ func TestStreamingPublicPlan(t *testing.T) {
 
 // A pure-Go oracle creates committed fixture output; public recovery must not
 // need native/CUDA code even in CGO_ENABLED=0 builds. This is not a native timing.
-func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint64) {
+func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint64, scope string) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("managed locking platforms")
 	}
@@ -69,6 +69,7 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 		t.Fatal(err)
 	}
 	options := smallPublicClientOptions("cpu", "")
+	options.ResidentScope = scope
 	options.Prefix.VectorWords, options.Full.VectorWords = vectorWords, vectorWords
 	if residentBytes != 0 {
 		options.DiskMode = "reuse"
@@ -149,7 +150,10 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 func TestStreamingPublicRecovery(t *testing.T) {
 	for _, limit := range []uint64{0, 32} {
 		for _, resident := range []uint64{0, 512} {
-			checkStreamingPublicRecovery(t, limit, resident)
+			checkStreamingPublicRecovery(t, limit, resident, "")
+			if resident != 0 {
+				checkStreamingPublicRecovery(t, limit, resident, "pipeline")
+			}
 		}
 	}
 }

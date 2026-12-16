@@ -134,7 +134,7 @@ func newFieldRegion(file *os.File, offset, bytes uint64, bits int) (fileRegion, 
 func validateFileRegion(r fileRegion) error {
 	checked, e := newFieldRegion(r.file, r.offset, r.bytes, r.fieldBits)
 	if r.resident != nil {
-		if r.resident.file != r.file || r.resident.offset != r.offset || r.resident.length != r.storedBytes(r.bytes) {
+		if r.resident.file != r.file || r.offset < r.resident.offset || r.offset-r.resident.offset > r.resident.length || r.storedBytes(r.bytes) > r.resident.length-(r.offset-r.resident.offset) {
 			return fmt.Errorf("resident region ownership/extent")
 		}
 		checked.resident = r.resident

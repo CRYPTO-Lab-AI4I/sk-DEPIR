@@ -33,12 +33,22 @@ type residentExtent struct {
 
 const residentChunk = 8 << 20
 
-func newResidentExtent(file wordFile, offset, length, capacity uint64, notice func(string, uint64, uint64)) (*residentExtent, error) {
+// allocateResidentExtent allocates private storage only. Callers must preload it
+// or establish the coefficient workspace's write-before-read invariant.
+func allocateResidentExtent(file wordFile, offset, length, capacity uint64) (*residentExtent, error) {
 	if file == nil || length == 0 || capacity == 0 || capacity > length || capacity > uint64(^uint(0)>>1) || offset > math.MaxInt64 || length > math.MaxInt64-offset {
 		return nil, fmt.Errorf("resident extent/capacity")
 	}
 	r := &residentExtent{file: file, offset: offset, length: length, data: make([]byte, int(capacity))}
 	r.stats.ResidentBytes = capacity
+	return r, nil
+}
+
+func newResidentExtent(file wordFile, offset, length, capacity uint64, notice func(string, uint64, uint64)) (*residentExtent, error) {
+	r, err := allocateResidentExtent(file, offset, length, capacity)
+	if err != nil {
+		return nil, err
+	}
 	began := time.Now()
 	if notice != nil {
 		notice("file-resident-load", 0, capacity)

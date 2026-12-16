@@ -18,6 +18,10 @@ import (
 // Existing files must be private/different regular stores. On failure retain them
 // as partial work, never publish H or imply a valid restart checkpoint.
 func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k uint64, s int, first, second *os.File, pSource, message io.ReaderAt, backend fileFFTBackend[Word], product func([]Word, []Word) error, notice func(string, uint64, uint64)) (fileFFTStats, error) {
+	return filePrefixProductWorkspace(prefix, fullElements, k, s, first, second, pSource, message, backend, product, notice, nil)
+}
+
+func filePrefixProductWorkspace[Word transposeWord](prefix fileFFTPlan, fullElements, k uint64, s int, first, second *os.File, pSource, message io.ReaderAt, backend fileFFTBackend[Word], product func([]Word, []Word) error, notice func(string, uint64, uint64), workspace *coefficientWorkspace) (fileFFTStats, error) {
 	var stats fileFFTStats
 	width := prefix.Options.Width
 	storedWidth := prefix.Options.storedWidth()
@@ -85,6 +89,9 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if err = second.Truncate(int64(scratchBytes)); err != nil {
 		return stats, err
 	}
+	if err = workspace.prepare(first, fullElements*storedWidth); err != nil {
+		return stats, err
+	}
 	left, err := newFieldRegion(first, 0, l*width, prefix.Options.FieldBits)
 	if err != nil {
 		return stats, err
@@ -99,6 +106,10 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	}
 	if err != nil {
 		return stats, err
+	}
+	left, right = workspace.bind(left), workspace.bind(right)
+	if prefix.Options.InPlace {
+		scratch = left
 	}
 	if err = checkFileRegions(left, right); err != nil {
 		return stats, err
@@ -191,6 +202,7 @@ func filePrefixProduct[Word transposeWord](prefix fileFFTPlan, fullElements, k u
 	if err != nil {
 		return stats, err
 	}
+	promoted = workspace.bind(promoted)
 	values = make([]Word, prefix.TileWords)
 	store = fileWordStore[Word]{file: promoted, raw: make([]byte, prefix.TileWords*width), width: width, stats: &stats}
 	notify("prefix-promote", 0, fullElements)
