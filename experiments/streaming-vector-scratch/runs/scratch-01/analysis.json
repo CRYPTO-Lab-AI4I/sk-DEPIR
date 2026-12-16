@@ -1,0 +1,73 @@
+{
+  "status": "verified",
+  "job_id": "95616",
+  "revision": "be6ad78a7ae7be91e3f8cd50b97b74eb3c8bae32",
+  "controller_seconds": 143.16194301610813,
+  "comparisons": [
+    {
+      "case": "partial-copy",
+      "backend": "cpu",
+      "prior_seconds": 3.96497823,
+      "current_seconds": 3.9997678370000003,
+      "screening_reduction_percent": -0.8774223963393668,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "partial-copy",
+      "backend": "cuda",
+      "prior_seconds": 2.787080161,
+      "current_seconds": 2.76169341,
+      "screening_reduction_percent": 0.9108726528659017,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "partial-borrow",
+      "backend": "cpu",
+      "prior_seconds": 4.000712264,
+      "current_seconds": 4.290469609,
+      "screening_reduction_percent": -7.242643956361272,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "partial-borrow",
+      "backend": "cuda",
+      "prior_seconds": 2.9806261960000002,
+      "current_seconds": 3.264530375,
+      "screening_reduction_percent": -9.524984360031441,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "full-copy",
+      "backend": "cpu",
+      "prior_seconds": 1.227348611,
+      "current_seconds": 1.2063581,
+      "screening_reduction_percent": 1.710232187650229,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "full-copy",
+      "backend": "cuda",
+      "prior_seconds": 0.190001182,
+      "current_seconds": 0.190746717,
+      "screening_reduction_percent": -0.39238440106126315,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "full-borrow",
+      "backend": "cpu",
+      "prior_seconds": 1.210906597,
+      "current_seconds": 1.206804937,
+      "screening_reduction_percent": 0.3387263732943291,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    },
+    {
+      "case": "full-borrow",
+      "backend": "cuda",
+      "prior_seconds": 0.188954213,
+      "current_seconds": 0.219124119,
+      "screening_reduction_percent": -15.96678132813054,
+      "scope": "cross-job profiled screening;not isolated causal speedup"
+    }
+  ],
+  "scope": "Shared vector packing scratch reuse. Ordinary32/64-bit allocation/layout/tail/error tests and joined read-ahead races;8 CPU/GPU coefficient samples with genuine retained s10 independent oracle and s4/s18 prefix arithmetic. Existing partial/full native copy/borrow choices unchanged. Same callback geometry,peak admitted RAM,device/file capacities and I/O. Timers include coefficients/final flush/fsync;setup/oracle output outside. Prior95611 timings are cross-job screening,not isolated speedup or a full-size curve."
+}

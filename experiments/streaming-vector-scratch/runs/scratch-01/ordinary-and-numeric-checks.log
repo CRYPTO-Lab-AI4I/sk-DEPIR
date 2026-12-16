@@ -1,0 +1,55 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-16T11:38:31.766754598Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001063}
+{"utc":"2026-12-16T11:38:31.784276021Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.01752249}
+{"utc":"2026-12-16T11:38:31.801358743Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":7.52e-7}
+{"utc":"2026-12-16T11:38:31.801371379Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000013388}
+{"utc":"2026-12-16T11:38:31.804068586Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.48e-7}
+{"utc":"2026-12-16T11:38:31.804078678Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001064}
+{"utc":"2026-12-16T11:38:31.807173024Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.9e-7}
+{"utc":"2026-12-16T11:38:31.807183344Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001101}
+{"utc":"2026-12-16T11:38:31.809892348Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":6.51e-7}
+{"utc":"2026-12-16T11:38:31.809902886Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000011189}
+{"utc":"2026-12-16T11:38:31.813345222Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.39e-7}
+{"utc":"2026-12-16T11:38:31.813355834Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000011151}
+{"utc":"2026-12-16T11:38:31.81605045Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.86e-7}
+{"utc":"2026-12-16T11:38:31.816060016Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010151}
+{"utc":"2026-12-16T11:38:31.81908161Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.82e-7}
+{"utc":"2026-12-16T11:38:31.819091248Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010218}
+--- PASS: TestStreamingPublicRecovery (0.08s)
+=== RUN   TestStreamingNativeBorrow
+--- PASS: TestStreamingNativeBorrow (0.00s)
+=== RUN   TestStreamingNativeBorrowAdmission
+{"utc":"2026-12-16T11:38:31.826126101Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.15e-7}
+{"utc":"2026-12-16T11:38:31.826133915Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000008329}
+--- PASS: TestStreamingNativeBorrowAdmission (0.00s)
+=== RUN   TestStreamingNativeWorkspace
+--- PASS: TestStreamingNativeWorkspace (0.00s)
+=== RUN   TestStreamingNativeWorkspaceAdmission
+{"utc":"2026-12-16T11:38:31.827472459Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.97e-7}
+{"utc":"2026-12-16T11:38:31.827478853Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006791}
+--- PASS: TestStreamingNativeWorkspaceAdmission (0.00s)
+=== RUN   TestStreamingNativeWorkspaceRace
+--- PASS: TestStreamingNativeWorkspaceRace (0.00s)
+=== RUN   TestStreamingNativeWorkspaceFlushFailure
+--- PASS: TestStreamingNativeWorkspaceFlushFailure (0.00s)
+=== RUN   TestStreamingVectorReadAhead
+--- PASS: TestStreamingVectorReadAhead (0.00s)
+=== RUN   TestStreamingVectorReadAheadErrors
+--- PASS: TestStreamingVectorReadAheadErrors (0.01s)
+=== RUN   TestStreamingVectorReadAheadPlan
+--- PASS: TestStreamingVectorReadAheadPlan (0.00s)
+=== RUN   TestStreamingVectorScratch
+    streaming_vector_scratch_test.go:10: word width 4 bytes: sixteen packing calls, transient 16 allocations versus reused 0
+    streaming_vector_scratch_test.go:11: word width 8 bytes: sixteen packing calls, transient 16 allocations versus reused 0
+--- PASS: TestStreamingVectorScratch (0.00s)
+=== RUN   TestStreamingWorkspacePrefixReference
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":252,"total":252,"elapsed_ms":19,"unit":"windows"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":1440,"total":1440,"elapsed_ms":19,"unit":"coefficients"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":252,"total":252,"elapsed_ms":17,"unit":"windows"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":1440,"total":1440,"elapsed_ms":17,"unit":"coefficients"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":252,"total":252,"elapsed_ms":17,"unit":"windows"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":1440,"total":1440,"elapsed_ms":17,"unit":"coefficients"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-windows-summary","work":"gpu-preparation","event":"completed","completed":252,"total":252,"elapsed_ms":17,"unit":"windows"}
+{"utc":"2026-12-16T11:38:32Z","phase":"rank-Taylor-coefficients-summary","work":"gpu-preparation","event":"completed","completed":1440,"total":1440,"elapsed_ms":17,"unit":"coefficients"}
+--- PASS: TestStreamingWorkspacePrefixReference (0.70s)
+PASS

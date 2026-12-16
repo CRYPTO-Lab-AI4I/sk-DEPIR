@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify coefficient integration and provenance; label cross-job timings."""
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +8,15 @@ import runpy
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+
+
+
+def comparable_plan(plan):
+    """Only a sealed, per-run library pathname is non-semantic across runs."""
+    plan=copy.deepcopy(plan)
+    if plan['Options']['Backend']=='cuda':plan['Options']['CUDAPath']='<per-run sealed library>'
+    return plan
+
 
 if __name__=='__main__':
     shared=runpy.run_path(str(ROOT/'experiments/streaming-workspace/analyze.py'))
@@ -16,7 +26,7 @@ if __name__=='__main__':
     oldrows=runpy.run_path(str(ROOT/'experiments/streaming-borrowed-tiles/run.py'))['verify'](old['cases'])
     comparisons=[]
     for a,b in zip(oldrows,rows):
-        assert (a['case'],a['backend'],a['plan'])==(b['case'],b['backend'],b['plan'])
+        assert (a['case'],a['backend'],comparable_plan(a['plan']))==(b['case'],b['backend'],comparable_plan(b['plan']))
         for k in ('coefficient_sha256','output_sha256','owned_device_bytes'):assert a[k]==b[k],k
         for k in ('ReadCalls','WriteCalls','ReadBytes','WriteBytes'):assert a['stats'][k]==b['stats'][k],k
         assert shared['coefficient_backing_io'](a)==shared['coefficient_backing_io'](b)

@@ -1,6 +1,6 @@
 # Reused vector packing scratch
 
-STREAM-091, December16,2026. **Submitted95616; CPU/GPU integration evidence pending.**
+STREAM-091, December16,2026. **95616 passed CPU/GPU integration and allocation/race/integrity checks.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared packing helper](../../encoding/liftrs-shared/distributed_vectors.go),
@@ -107,3 +107,35 @@ budget above; no full-client/full-size benchmark. Results `runs/scratch-01/`; lo
 Notifier registered outside Git; no post-submission agent monitoring or result
 inspection. Terminal notice resumes saved-evidence verification and streamed
 source/sink work. Keep cross-job timing and allocation-count claims distinct.
+
+
+## Verified result95616
+
+[Raw results](runs/scratch-01/results.json), [cases](runs/scratch-01/cases.json),
+[analysis](runs/scratch-01/analysis.json), [profile](runs/scratch-01/profile.log),
+[Slurm log](slurm-95616.log). All worker commands passed without resource guards;
+1405 frozen inputs, library/prior-reference/payload seals verified. Independent
+coefficient/canonical hashes, s4/s18 prefix arithmetic,32/64-bit16→0 packing
+allocation checks and read-ahead/borrowed writer race checks passed. Controller
+runtime143.162 seconds;40,615,783 retained payload bytes.
+
+Cross-job comparison initially rejected differing run-local `CUDAPath` strings.
+The analyzer now normalizes only that pathname; each job's library remains sealed
+and other options/plans must still match. Added a regression proving worker/resource
+changes are not normalized. No worker rerun was needed; three controller tests pass.
+
+HPC/four CPU workers/one H200 for GPU-assisted samples, s10 coefficient-stage times:
+
+| Native cache/access | Prior CPU | Current CPU | Prior GPU | Current GPU |
+|---|---:|---:|---:|---:|
+|Partial1 MiB/copy|3.965 s|4.000 s|2.787 s|2.762 s|
+|Partial1 MiB/borrow|4.001 s|4.290 s|2.981 s|3.265 s|
+|Full4 MiB/copy|1.227 s|1.206 s|0.1900 s|0.1907 s|
+|Full4 MiB/borrow|1.211 s|1.207 s|0.1890 s|0.2191 s|
+
+Plans (except sealed plugin location), output hashes, device allocations and
+logical/private I/O matched. Timings are mixed cross-job screening, not an isolated
+causal estimate. The allocation reduction is established; a general runtime gain
+is not. No new full-size result or ETA, and no borrowing promotion. Continue the
+[verified transport boundary](../streaming-range-client/report.md) using the same
+numerical schedule, preserving faster fitting alternatives and bounded budgets.
