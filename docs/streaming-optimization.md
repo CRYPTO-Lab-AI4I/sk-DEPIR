@@ -1162,7 +1162,35 @@ numerical work. Do not reuse a local full-code checksum/fsync setup model as if
 it described lazy network verification/remote commit. Keep unsupported calibration
 regions explicit, source/field/cache choices configurable and faster fitting paths.
 
-HTTP input validation/probes **95786 submitted**; [frozen source, resources,
+HTTP input validation/probes **95786 passed**; [frozen source, resources,
 receipt and locations](../experiments/streaming-http-input/report.md#submitted95786).
 No agent polling; terminal notice resumes evidence review and constraint-driven
 client selection. Preserve the user's generic-upload decision.
+
+
+### Executable range RAM policy (STREAM-095)
+
+95786 passed immutable source/library/payload seals, local/HTTP CPU/GPU oracles,
+eight fault cases and six controlled transfer probes. Larger chunks reduce request
+latency; digest metadata can dominate small chunks on large objects. Neither
+loopback rates nor tiny s6 timings change full-size forecasts.
+[Verified results](../experiments/streaming-http-input/report.md#verified-result95786).
+
+Implement shared ranking directly above `EncodeStreamingRanges`, keeping explicit
+variants for available compute and storage choices. Subtract transport and both
+reader caches before enumeration, retain rejected/uncalibrated alternatives and
+fix shared native cache enumeration to count arithmetic RAM width. Add per-call
+fetch/chunk-hash, provisional Write and commit counters so local setup assumptions
+are not reused for lazy remote inputs.
+
+[Next necessary integration](../experiments/streaming-range-policy/report.md)
+executes low/high RAM choices on both CPU/GPU with an independent tiny oracle,
+replaying retained95786 cost anchors. No new complete scaling benchmark is needed
+at these points; this validates new selection-to-execution behavior. Then build
+range component forecasts from existing numerical microbenchmarks plus explicit
+transport latency/bandwidth, chunk amplification and upload/commit costs, returning
+unknown outside supported shapes. Keep units, provenance and uncertainty visible;
+validate models against historical endpoints without treating local filesystem
+and network timing boundaries as interchangeable. Generic upload remains the
+user's decision until storage is chosen. Do not silently select slower modes,
+change existing defaults or claim globally optimal encoding.

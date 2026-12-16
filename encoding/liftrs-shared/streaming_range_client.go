@@ -41,6 +41,7 @@ type StreamingUploadCommit struct {
 // and the existing conservative managed reserve; transport/manifest memory and
 // runtime/OS/GPU context overhead require caller headroom. It is not hard RSS.
 type StreamingRangePlan struct {
+	CodeChunkBytes, MessageChunkBytes                            uint64 // Verification chunk shapes bind transport predictions.
 	Numerical                                                    StreamingClientPlan
 	HostBytes, CodeRangeBytes, MessageRangeBytes, LocalFileBytes uint64
 }
@@ -66,13 +67,14 @@ func PlanStreamingRangeClient(code *StreamingCodeRanges, message *StreamingRange
 		}
 		host += extra
 	}
-	return StreamingRangePlan{Numerical: p, HostBytes: host, CodeRangeBytes: code.source.ResourceBytes(), MessageRangeBytes: message.ResourceBytes(), LocalFileBytes: p.WorkspaceBytes}, nil
+	return StreamingRangePlan{CodeChunkBytes: code.source.chunkBytes, MessageChunkBytes: message.chunkBytes, Numerical: p, HostBytes: host, CodeRangeBytes: code.source.ResourceBytes(), MessageRangeBytes: message.ResourceBytes(), LocalFileBytes: p.WorkspaceBytes}, nil
 }
 
 // StreamingRangeResult contains successful numerical/upload measurements. A
 // returned error never authorizes publication; Committed is set only after Commit
 // succeeds. Reader transport/verification time is included in encoding stages.
 type StreamingRangeResult struct {
+	InputFetchSeconds, ProvisionalWriteSeconds       float64             // Per-call fetch+chunk-hash and synchronous upload Write time; overlap is not introduced.
 	CodeSourceStats, MessageSourceStats              StreamingRangeStats // Cumulative source-reader counters at return, including construction.
 	Plan                                             StreamingRangePlan
 	Encoding                                         StreamingClientStats
@@ -90,13 +92,22 @@ type StreamingRangeResult struct {
 // Source construction/manifest generation are separate and must be budgeted.
 func EncodeStreamingRanges(code *StreamingCodeRanges, message *StreamingRangeReader, work [2]*os.File, upload StreamingUpload, revision string, options StreamingClientOptions, notice func(string, uint64, uint64)) (result StreamingRangeResult, err error) {
 	began := time.Now()
+	var codeBefore, inputBefore time.Duration
+	if code != nil && code.source != nil {
+		codeBefore = code.source.Stats().FetchTime
+	}
+	if message != nil {
+		inputBefore = message.Stats().FetchTime
+	}
 	defer func() {
 		result.TotalSeconds = time.Since(began).Seconds()
 		if code != nil && code.source != nil {
 			result.CodeSourceStats = code.source.Stats()
+			result.InputFetchSeconds += (result.CodeSourceStats.FetchTime - codeBefore).Seconds()
 		}
 		if message != nil {
 			result.MessageSourceStats = message.Stats()
+			result.InputFetchSeconds += (result.MessageSourceStats.FetchTime - inputBefore).Seconds()
 		}
 	}()
 	if upload == nil {
@@ -187,6 +198,7 @@ func encodeStreamingRangesTyped[Word transposeWord](code *StreamingCodeRanges, s
 	bounded := &rangeUploadWriter{target: upload, limit: p.PackedOutputBytes}
 	result.Encoding, err = runClientStages(p, code, message, work[0], work[1], bounded, owner.backend, notice)
 	result.BackendOwnedDeviceBytes = owner.backend.OwnedDeviceBytes()
+	result.ProvisionalWriteSeconds = bounded.elapsed.Seconds()
 	if err != nil {
 		return err
 	}
@@ -200,6 +212,7 @@ func encodeStreamingRangesTyped[Word transposeWord](code *StreamingCodeRanges, s
 }
 
 type rangeUploadWriter struct {
+	elapsed        time.Duration
 	target         io.Writer
 	limit, written uint64
 }
@@ -208,7 +221,9 @@ func (w *rangeUploadWriter) Write(data []byte) (int, error) {
 	if uint64(len(data)) > w.limit-w.written {
 		return 0, fmt.Errorf("upload exceeds packed extent")
 	}
+	started := time.Now()
 	n, err := w.target.Write(data)
+	w.elapsed += time.Since(started)
 	if n < 0 || n > len(data) {
 		return 0, fmt.Errorf("invalid upload count")
 	}

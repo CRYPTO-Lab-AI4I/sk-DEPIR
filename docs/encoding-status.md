@@ -298,11 +298,22 @@ retain their recorded local-file scope.
 exact206/Content-Range/extent checks, identity encoding and optional strong ETag pin.
 No full-object fallback or automatic retry/prefetch. Ordinary protocol/fault tests
 pass; [real loopback HTTP CPU/GPU integration and64-MiB chunk-size probe](../experiments/streaming-http-input/report.md)
-are **submitted95786**; [receipt and locations](../experiments/streaming-http-input/report.md#submitted95786).
+**passed95786**: local CPU/GPU fresh/recovery, four HTTP outputs, eight expected faults and all six transport samples. [Verified timings/resources](../experiments/streaming-http-input/report.md#verified-result95786).
 Source reader cache/digest budgets stay the same; HTTP transport/
 TLS/socket buffers are additional caller-owned overhead. Upload remains generic
 by user choice; no storage-specific upload protocol, public endpoint validation
 or revised full-size timing/capacity claim. CLI transport wiring is not present.
+
+**Range RAM policy (STREAM-095):** `RankStreamingRangeClientMemory` and
+`EncodeStreamingRangesWithBudget` reuse the shared memory family and encoder,
+debiting both source caches/digests, explicit transport reserve and runtime
+headroom. Caller supplies available compute/layout variants and range-specific
+cost predictions; unknown costs are excluded rather than treated as free.
+Native shared-cache capacity now uses arithmetic RAM width. Ordinary CPU/CUDA
+planning tests passed; actual CPU/GPU selected execution is the next bounded gate.
+[API and limitations](streaming-transport.md#ram-and-runtime-selection),
+[validation plan](../experiments/streaming-range-policy/report.md).
+No new full-size result, universal model, default promotion or s18 ETA.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

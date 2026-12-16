@@ -1295,5 +1295,15 @@ Caller owns HTTP transport memory/authentication. [Implementation](streaming_htt
 [ordinary protocol/deadline/corruption tests](streaming_http_test.go),
 [public usage and limits](../../docs/streaming-transport.md#http-range-input),
 [CPU/GPU loopback integration and chunk-size probe](../../experiments/streaming-http-input/report.md).
-Real HTTP encoding/transport measurements remain pending; public endpoints are
-untested. Upload remains generic by user choice; no cloud dependency is introduced.
+Real loopback HTTP CPU/GPU encoding and six transport probes passed95786;
+[verified evidence](../../experiments/streaming-http-input/report.md#verified-result95786). Public endpoints remain untested. Upload remains generic by user choice; no cloud dependency is introduced.
+
+
+`RankStreamingRangeClientMemory`/`EncodeStreamingRangesWithBudget` now connect
+shared memory/runtime ranking to actual range execution, accounting for both
+reader caches, transport reserve and headroom. Available backend/layout variants
+and cost estimates are explicit; unknown regions do not become zero-cost choices.
+[Usage, timing boundaries and constraints](../../docs/streaming-transport.md#ram-and-runtime-selection),
+[implementation](streaming_range_policy.go), [ordinary regressions](streaming_range_policy_test.go),
+[CPU/GPU execution validation](../../experiments/streaming-range-policy/report.md).
+No CLI/default promotion or full-size remote timing is implied.

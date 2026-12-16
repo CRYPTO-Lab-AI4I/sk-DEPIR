@@ -8,8 +8,8 @@ complete local preprocessing, packed input or encoded output copy.
 
 **Status:**95770 passed small local/range CPU/GPU encoding, recovery and all
 corruption/write/commit-failure checks; [verified evidence](../experiments/streaming-range-client/report.md#verified-result95770).
-Optional HTTP range input is implemented with ordinary tests passed; real loopback
-CPU/GPU validation is pending below. No dedicated Hugging Face/cloud integration,
+Optional HTTP range input passed real loopback CPU/GPU validation95786 and six
+controlled chunk probes; [evidence and limits](../experiments/streaming-http-input/report.md#verified-result95786). No dedicated Hugging Face/cloud integration,
 CLI transport wiring or storage-specific upload is included. Upload stays generic
 until the user chooses storage.
 This does not establish full-size remote performance, secret permutation/masking,
@@ -174,3 +174,54 @@ The user chose to keep uploads generic: `StreamingUpload` is retained without an
 invented cloud commit protocol. After HTTP evidence, continue constraint-driven
 selection with transport buffers/request latency/throughput and the existing
 numerical costs included. No full-size benchmark at each memory point is needed.
+
+
+## RAM and runtime selection
+
+`RankStreamingRangeClientMemory` enumerates existing tile/fusion/cache plans for
+up to16 explicit `StreamingClientOptions` variants. Supply only available CPU or
+GPU configurations and their workers/device limits. It reserves runtime headroom,
+caller HTTP/upload buffers (`TransportBytes`) and both reader caches/digest lists
+before shared numerical search. `LocalFileBytes` optionally limits private work.
+No domain-sized allocation or source I/O occurs while ranking. Source construction
+already requires its admitted chunk/digest allocations; transport and retained
+manifest copies must be budgeted separately. Budgets are planning limits, not OS
+RSS or filesystem enforcement. Native shared pools count arithmetic-word RAM,
+including when private file fields are byte-packed.
+
+```go
+budget := liftrs.StreamingRangeMemoryBudget{
+    Memory: liftrs.StreamingMemoryBudget{TotalBytes: ramBytes, HeadroomBytes: runtimeReserve},
+    TransportBytes: httpAndUploadReserve, LocalFileBytes: privateDiskLimit,
+}
+result, err := liftrs.EncodeStreamingRangesWithBudget(code, inputReader, work,
+    upload, implementationRevision, availableVariants, budget, predictRangeCost, progress)
+```
+
+`predictRangeCost` returns complete range-client seconds with provenance, or
+`ErrStreamingRuntimeUncalibrated` for unsupported hardware, code, options or
+transport. No model-less automatic choice is made. Local API full-checksum/fsync
+costs cannot silently stand in for lazy range verification and remote commit.
+Predictions may use approximate component measurements with their limitations
+stated. Ranking means best among admitted calibrated choices, not a global optimum.
+Rejected variants and unknown-cost counts remain in the result. Explicit options
+choose slower storage/borrowing modes; admission does not silently enable them.
+Existing API/CLI defaults remain unchanged; this policy is currently a library API.
+
+`InputFetchSeconds` measures only this encoding call's underlying reads and chunk
+SHA checks (excluding earlier header/source construction). Cumulative
+`CodeSourceStats`/`MessageSourceStats` include construction; `FetchTime` there is a
+Go duration serialized in nanoseconds. `ProvisionalWriteSeconds` measures synchronous
+sink `Write` calls; `CommitSeconds` measures commit. They are included in API
+`TotalSeconds`, not added to it. The residual includes setup, arithmetic, private
+I/O and packing. No asynchronous overlap is introduced. Avoid concurrent unrelated
+use of the same readers when attributing their fetch time to one encoding.
+Selection time is separate in `StreamingRangeBudgetResult`; its total includes
+selection and execution. This makes future numerical/transport component models
+possible without assuming all RAM points need complete benchmark runs.
+
+[Bounded policy validation](../experiments/streaming-range-policy/report.md) replays
+95786's exact s6 anchor configurations and executes low/high selections on both
+backends. These anchors are profiled single samples, not a general performance
+model. Full-size remote cost calibration, public endpoint measurements, storage-
+specific upload, unfinished restart and secret permutation/masking remain open.

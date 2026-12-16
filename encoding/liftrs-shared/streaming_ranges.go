@@ -35,6 +35,7 @@ type StreamingRangeReader struct {
 	buffer                       []byte
 	cached                       uint64
 	fetches, bytes               uint64
+	fetchTime                    time.Duration
 }
 
 func rangeShape(size, chunk uint64, count int, hostLimit uint64) (uint64, error) {
@@ -117,28 +118,11 @@ func (r *StreamingRangeReader) ReadAt(out []byte, offset int64) (int, error) {
 		head := position % r.chunkBytes
 		size := min(r.chunkBytes, r.size-index*r.chunkBytes)
 		if r.cached != index {
-			r.cached = math.MaxUint64
-			raw := r.buffer[:size]
-			n, err := r.source.ReadAt(raw, int64(index*r.chunkBytes))
-			r.fetches++
-			if n < 0 || n > len(raw) {
-				return int(done), fmt.Errorf("range read count")
-			}
-			r.bytes += uint64(n)
-			if n != len(raw) {
-				if err == nil {
-					err = io.ErrUnexpectedEOF
-				}
+			if err := r.fetchChunk(index, size); err != nil {
 				return int(done), err
 			}
-			if err != nil && err != io.EOF {
-				return int(done), err
-			}
-			if sha256.Sum256(raw) != r.hashes[index] {
-				return int(done), fmt.Errorf("range chunk %d checksum", index)
-			}
-			r.cached = index
 		}
+
 		take := min(want-done, size-head)
 		copy(out[done:done+take], r.buffer[head:head+take])
 		done += take
@@ -147,6 +131,35 @@ func (r *StreamingRangeReader) ReadAt(out []byte, offset int64) (int, error) {
 		return int(done), io.EOF
 	}
 	return int(done), nil
+}
+
+// Called with the reader lock held. Failed fetch/hash work is timed too; no
+// cached chunk becomes visible until its complete digest passes.
+func (r *StreamingRangeReader) fetchChunk(index, size uint64) error {
+	started := time.Now()
+	defer func() { r.fetchTime += time.Since(started) }()
+	r.cached = math.MaxUint64
+	raw := r.buffer[:size]
+	n, err := r.source.ReadAt(raw, int64(index*r.chunkBytes))
+	r.fetches++
+	if n < 0 || n > len(raw) {
+		return fmt.Errorf("range read count")
+	}
+	r.bytes += uint64(n)
+	if n != len(raw) {
+		if err == nil {
+			err = io.ErrUnexpectedEOF
+		}
+		return err
+	}
+	if err != nil && err != io.EOF {
+		return err
+	}
+	if sha256.Sum256(raw) != r.hashes[index] {
+		return fmt.Errorf("range chunk %d checksum", index)
+	}
+	r.cached = index
+	return nil
 }
 
 // ResourceBytes reports retained payload+digest capacity, excluding fixed object
@@ -210,11 +223,14 @@ func BuildStreamingRangeManifest(source io.Reader, objectID string, size, chunk 
 // StreamingRangeStats counts cumulative underlying ReaderAt payload requests,
 // including retries/re-fetches and constructor header access. It excludes transport
 // framing, transport-internal caching/buffers and physical network measurements.
-type StreamingRangeStats struct{ FetchCalls, FetchedBytes, ResidentBytes uint64 }
+type StreamingRangeStats struct {
+	FetchCalls, FetchedBytes, ResidentBytes uint64
+	FetchTime                               time.Duration // Underlying fetch plus chunk hash, including failed attempts; excludes cache copies.
+}
 
 // Stats snapshots this reader's lifetime counters; sources can be reused by callers.
 func (r *StreamingRangeReader) Stats() StreamingRangeStats {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	return StreamingRangeStats{r.fetches, r.bytes, r.hostBytes}
+	return StreamingRangeStats{FetchCalls: r.fetches, FetchedBytes: r.bytes, ResidentBytes: r.hostBytes, FetchTime: r.fetchTime}
 }

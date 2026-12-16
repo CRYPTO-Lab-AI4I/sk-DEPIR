@@ -118,20 +118,28 @@ func (u *rangeTestUpload) Commit(c StreamingUploadCommit) error {
 }
 func (u *rangeTestUpload) Abort() error { u.aborts++; return nil }
 
-func TestStreamingRangePlan(t *testing.T) {
-	_, raw, message, _ := coefficientFileFixture(t, 4)
+func rangeClientFixture(t *testing.T, s int) (*StreamingCodeRanges, *StreamingRangeReader, []byte) {
+	t.Helper()
+
+	_, raw, message, _ := coefficientFileFixture(t, s)
 	source, _ := rangeFixture(t, raw, 17)
-	code, err := OpenStreamingCodeRanges(source, ScalingCodeLimits{1 << 10, 1 << 20})
+	code, err := OpenStreamingCodeRanges(source, ScalingCodeLimits{1 << uint(2*s), 1 << 20})
 	if err != nil {
 		t.Fatal(err)
 	}
 	inputPath := filepath.Join(t.TempDir(), "packed")
-	writePackedMessageFixture(t, inputPath, message, 4)
+	writePackedMessageFixture(t, inputPath, message, s)
 	packed, err := os.ReadFile(inputPath)
 	if err != nil {
 		t.Fatal(err)
 	}
 	input, _ := rangeFixture(t, packed, 3)
+	return code, input, message
+}
+
+func TestStreamingRangePlan(t *testing.T) {
+	code, input, message := rangeClientFixture(t, 4)
+	source := code.source
 	for _, backend := range []string{"cpu", "cuda"} {
 		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
 		o.DiskMode = "reuse"

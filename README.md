@@ -52,6 +52,14 @@ Complete-client streaming CPU and GPU results are independently verified through
 s17 (CPU94945/audit95009, GPU94946/audit94972; native GPU94900/audit94938). Consumer-GPU and full s18 costs remain unmeasured. Secret permutation/masking remain
 deferred until feasible mathematical encoding.
 
+The [streamed transport API](docs/streaming-transport.md) now supports verified
+HTTP range inputs and generic provisional uploads. Small CPU/GPU HTTP encoding
+and chunk probes [passed95786](experiments/streaming-http-input/report.md#verified-result95786).
+[RAM/runtime selection](docs/streaming-transport.md#ram-and-runtime-selection)
+accounts for source caches, transport buffers and headroom before executing a
+calibrated fitting configuration. Full-size remote performance and cloud-specific
+upload remain unvalidated; existing full-size results use local-file inputs/output.
+
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.
 [`PlanStreamingEncoding`](encoding/liftrs-shared/README.md#streaming-client-resource-planning)

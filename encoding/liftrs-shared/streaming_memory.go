@@ -11,7 +11,8 @@ import "math/bits"
 // TaylorWords/VectorWords, output settings, storage representation and backend remain fixed.
 // For reuse storage, each tile schedule also offers quarter/half/all of its
 // additional admitted resident capacity, independently combining prefix/full
-// choices after checking each phase and the complete client.
+// choices after checking each phase and the complete client. Pipeline scope instead
+// varies one shared pool, using native RAM width when selected.
 //
 // This is a payload-free resource comparison, not a latency optimizer or a
 // benchmark. It never executes or selects a candidate, enlarges a budget, or
@@ -106,6 +107,39 @@ func appendResidentMemoryPlans(h ScalingCodeHeader, plans []StreamingClientPlan)
 	// Iterate only the original tile/fusion family, not the appended variants.
 	schedules := plans
 	for _, p := range schedules {
+		if p.Options.ResidentScope == "pipeline" {
+			// Prefix/full views share one allocation. Native capacity is measured
+			// in arithmetic words, not packed file bytes; search whole words.
+			unit, extent := uint64(1), p.Header.N*p.internal.Full.Options.storedWidth()
+			if p.Options.ResidentFormat == "native" {
+				unit = uint64(p.Header.ExtensionBytes)
+				extent = p.Header.N * unit
+			}
+			lo, hi := p.ResidentPoolBytes/unit, extent/unit
+			for lo < hi {
+				mid := lo + (hi-lo+1)/2
+				trial := p.Options
+				trial.Full.ResidentBytes = max(trial.Full.ResidentBytes, mid*unit)
+				if _, err := PlanStreamingClient(h, trial); err == nil {
+					lo = mid
+				} else {
+					hi = mid - 1
+				}
+			}
+			initial := p.ResidentPoolBytes / unit
+			for _, units := range []uint64{initial + (lo-initial)/4, initial + (lo-initial)/2, lo} {
+				candidate := p.Options
+				candidate.Full.ResidentBytes = max(candidate.Full.ResidentBytes, units*unit)
+				if seen[candidate] {
+					continue
+				}
+				if checked, err := PlanStreamingClient(h, candidate); err == nil && checked.ResidentPoolBytes > p.ResidentPoolBytes {
+					seen[candidate] = true
+					plans = append(plans, checked)
+				}
+			}
+			continue
+		}
 		maximum := p.Options
 		for _, prefix := range []bool{true, false} {
 			phase, initial := p.internal.Full, p.Options.Full.ResidentBytes
