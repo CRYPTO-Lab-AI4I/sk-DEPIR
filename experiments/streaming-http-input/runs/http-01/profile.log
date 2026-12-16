@@ -1,0 +1,33 @@
+File: range-client.test
+Build ID: 7aa6e84abb144bc4cd81b2719ccdd14cad0333aa
+Type: cpu
+Time: 2026-12-16 17:12:27 CET
+Duration: 5.42s, Total samples = 980ms (18.09%)
+Showing nodes accounting for 860ms, 87.76% of 980ms total
+Showing top 25 nodes out of 276
+      flat  flat%   sum%        cum   cum%
+     420ms 42.86% 42.86%      420ms 42.86%  runtime.cgocall
+     130ms 13.27% 56.12%      130ms 13.27%  internal/runtime/syscall/linux.Syscall6
+      30ms  3.06% 59.18%       30ms  3.06%  [range-client.test]
+      20ms  2.04% 61.22%       20ms  2.04%  [libc.so.6]
+      20ms  2.04% 63.27%       20ms  2.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+      20ms  2.04% 65.31%       20ms  2.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.validateNativeWords[go.shape.uint32]
+      20ms  2.04% 67.35%       20ms  2.04%  net/textproto.canonicalMIMEHeaderKey
+      20ms  2.04% 69.39%       20ms  2.04%  runtime.futex
+      20ms  2.04% 71.43%       20ms  2.04%  runtime.tryDeferToSpanScan
+      10ms  1.02% 72.45%       10ms  1.02%  bufio.(*Reader).ReadSlice
+      10ms  1.02% 73.47%       20ms  2.04%  bufio.(*Reader).fill
+      10ms  1.02% 74.49%       10ms  1.02%  bytes.TrimLeft
+      10ms  1.02% 75.51%       10ms  1.02%  context.parentCancelCtx
+      10ms  1.02% 76.53%       10ms  1.02%  fmt.(*pp).doPrintf
+      10ms  1.02% 77.55%       10ms  1.02%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+      10ms  1.02% 78.57%       10ms  1.02%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func5
+      10ms  1.02% 79.59%       10ms  1.02%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newFileFFTPlan
+      10ms  1.02% 80.61%       10ms  1.02%  internal/runtime/maps.memHashAES
+      10ms  1.02% 81.63%       10ms  1.02%  internal/strconv.ParseUint
+      10ms  1.02% 82.65%       10ms  1.02%  io.(*SectionReader).Read
+      10ms  1.02% 83.67%       10ms  1.02%  net/http.(*wantConn).tryDeliver
+      10ms  1.02% 84.69%       30ms  3.06%  net/http.readRequestLimit
+      10ms  1.02% 85.71%       10ms  1.02%  reflect.Value.MapIndex
+      10ms  1.02% 86.73%       10ms  1.02%  runtime.(*mspan).nextFreeIndex
+      10ms  1.02% 87.76%       10ms  1.02%  runtime.(*mspan).writeHeapBitsSmall

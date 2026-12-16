@@ -1,6 +1,6 @@
 # Bounded HTTP input and chunk costs
 
-STREAM-094, December16,2026. **Submitted95786; loopback CPU/GPU integration pending.**
+STREAM-094, December16,2026. **95786 verified: local/HTTP CPU/GPU integration and six chunk probes passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [HTTP ReaderAt](../../encoding/liftrs-shared/streaming_http.go),
@@ -114,3 +114,51 @@ checkpointed before transport probes; profiles/manifests retained. Notifier
 registered outside Git; no post-submission monitoring/result inspection. After
 terminal notice verify all seals, both backend/fault cases, manifests and exact
 transport counts before interpreting chunk costs. Upload remains generic.
+
+
+## Verified result95786
+
+[Analysis](runs/http-01/analysis.json), [raw results](runs/http-01/results.json),
+[HTTP cases](runs/http-01/http-cases.json), [transport cases](runs/http-01/transport-cases.json),
+[submission](submission.json), [Slurm log](slurm-95786.log).
+Source `8216005524e7ae57bd39880947d490205f621aa1`; all1421 frozen input seals,
+CUDA library,215,238 retained payload bytes, manifests and profiles verified.
+Two local CPU/GPU fresh/recovery cases, four successful HTTP encodings and eight
+expected source/write/ambiguous-commit faults passed. Controller119.024 s.
+Largest sampled command RSS was622.359 MiB during build; HTTP integration151.688
+MiB (combined fixture/server/client/backend process, not isolated client memory).
+Every command exited0 with no guard violation. Retained reusable fixtures/library
+remain in `.cache/liftrs/streaming-http-input/http-01/`; profiles alongside results.
+
+| HPC s6 HTTP mode | CPU API total | GPU API total | Planned host buffers/reserve incl readers | Private work |
+|---|---|---|---|---|
+| Serialized shared cache |1.396 s |2.092 s |9,528,247 bytes (9.087 MiB) |8 KiB |
+| Native full cache with explicit borrowing |0.372 s |0.386 s |9,540,535 bytes (9.099 MiB) |8 KiB |
+
+Four workers; GPU one H200,80,488 owned device bytes (context extra).
+These profiled, fixed-order, tiny correctness samples differ in RAM coverage and
+borrowing; they do not establish an isolated representation speedup. Input/code/
+output were442/18,769/3072 bytes. Independent scalar polynomial and coordinate
+oracle matches; no full-size or public endpoint result.
+
+| Verification chunk | Added server delay/request |64 MiB delivery + chunk/whole hashing | Throughput | GETs | Reader cache + digests |
+|---|---|---|---|---|---|
+|64 KiB |0 ms |0.162861 s |392.973 MiB/s |1024 |96 KiB |
+|64 KiB |1 ms |1.249513 s |51.220 MiB/s |1024 |96 KiB |
+|1 MiB |0 ms |0.093876 s |681.752 MiB/s |64 |1 MiB +2 KiB |
+|1 MiB |1 ms |0.161085 s |397.305 MiB/s |64 |1 MiB +2 KiB |
+|4 MiB |0 ms |0.091979 s |695.813 MiB/s |16 |4 MiB +512 bytes |
+|4 MiB |1 ms |0.109568 s |584.114 MiB/s |16 |4 MiB +512 bytes |
+
+Each delivered67,108,864 bytes with the same verified complete digest. Manifest
+generation0.102–0.106 s is outside transfer timers. This shows request latency
+sensitivity on loopback, not internet bandwidth or full encoding speedup. At
+large object sizes larger chunks may reduce digest RAM:1 TiB needs about33 MiB
+at1 MiB chunks versus12 MiB at4 MiB. Trusted manifests fix chunk boundaries;
+clients cannot silently rechunk their existing digests. Source memory excludes
+caller transport/manifest copies and runtime headroom.
+
+Next: execute the best admitted calibrated range configuration, debiting source
+and transport memory before search and separating fetch/write/commit timings.
+Keep upload generic and unknown calibration regions explicit. Full s18 forecasts
+and existing full-size tables retain their local-file scope.

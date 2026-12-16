@@ -1,0 +1,107 @@
+{
+  "status": "verified",
+  "job_id": "95786",
+  "revision": "8216005524e7ae57bd39880947d490205f621aa1",
+  "local_cases": 2,
+  "HTTP_range_cases": 12,
+  "transport_cases": [
+    {
+      "HTTP_requests": 1024,
+      "MiB_per_second": 392.97278211565146,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 65536,
+      "delay_per_request_microseconds": 0,
+      "manifest_generation_seconds": 0.10246033,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 0.162861152,
+      "source": {
+        "FetchCalls": 1024,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 98304
+      }
+    },
+    {
+      "HTTP_requests": 1024,
+      "MiB_per_second": 51.219937258137854,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 65536,
+      "delay_per_request_microseconds": 1000,
+      "manifest_generation_seconds": 0.10246033,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 1.24951344,
+      "source": {
+        "FetchCalls": 1024,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 98304
+      }
+    },
+    {
+      "HTTP_requests": 64,
+      "MiB_per_second": 681.7523622106838,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 1048576,
+      "delay_per_request_microseconds": 0,
+      "manifest_generation_seconds": 0.10222861,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 0.093875729,
+      "source": {
+        "FetchCalls": 64,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 1050624
+      }
+    },
+    {
+      "HTTP_requests": 64,
+      "MiB_per_second": 397.3052818918843,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 1048576,
+      "delay_per_request_microseconds": 1000,
+      "manifest_generation_seconds": 0.10222861,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 0.161085198,
+      "source": {
+        "FetchCalls": 64,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 1050624
+      }
+    },
+    {
+      "HTTP_requests": 16,
+      "MiB_per_second": 695.8132092918721,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 4194304,
+      "delay_per_request_microseconds": 0,
+      "manifest_generation_seconds": 0.105980048,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 0.091978708,
+      "source": {
+        "FetchCalls": 16,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 4194816
+      }
+    },
+    {
+      "HTTP_requests": 16,
+      "MiB_per_second": 584.1139301078113,
+      "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+      "bytes": 67108864,
+      "chunk_bytes": 4194304,
+      "delay_per_request_microseconds": 1000,
+      "manifest_generation_seconds": 0.105980048,
+      "scope": "common host loopback transport+chunk/whole hashing;not network bandwidth or encoding",
+      "seconds": 0.109567666,
+      "source": {
+        "FetchCalls": 16,
+        "FetchedBytes": 67108864,
+        "ResidentBytes": 4194816
+      }
+    }
+  ],
+  "controller_seconds": 119.02443710400257,
+  "scope": "Small genuine s6 CPU/GPU encoding through real loopback HTTP verified ranges,local fresh/recovery regression and corruption/write/ambiguous-commit faults;upload interface remains generic. Separate64-MiB synthetic transfer compares64-KiB/1-MiB/4-MiB chunks and0/1-ms server delay,with chunk+whole hashing. No external service/cloud credentials,network bandwidth measurement,full-size ETA or storage-specific upload protocol."
+}

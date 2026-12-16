@@ -1,0 +1,24 @@
+{
+  "ObjectID": "synthetic-64MiB@v1",
+  "SHA256": "418cd99f0a59cf9b72e908a8c0cae4b7e89baa179d7e0c1c53f597908f08e194",
+  "Bytes": 67108864,
+  "ChunkBytes": 4194304,
+  "Chunks": [
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5",
+    "176bbc719dd870faaf5082618c5495f3fef739acc8db39cfade0cc187afe38d5"
+  ]
+}

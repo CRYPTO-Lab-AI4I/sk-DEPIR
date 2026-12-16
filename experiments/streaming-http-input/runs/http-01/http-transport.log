@@ -1,0 +1,15 @@
+=== RUN   TestStreamingHTTPTransportProfile
+{"completed":0,"event":"started","phase":"http-chunk-65536-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:39.983027716Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-65536-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:40.145833947Z"}
+{"completed":0,"event":"started","phase":"http-chunk-65536-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:40.149578058Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-65536-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.399058157Z"}
+{"completed":0,"event":"started","phase":"http-chunk-1048576-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.508094655Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-1048576-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.601941535Z"}
+{"completed":0,"event":"started","phase":"http-chunk-1048576-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.60511725Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-1048576-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.766171675Z"}
+{"completed":0,"event":"started","phase":"http-chunk-4194304-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.878776719Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-4194304-delay-0","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.970726778Z"}
+{"completed":0,"event":"started","phase":"http-chunk-4194304-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:41.973932247Z"}
+{"completed":67108864,"event":"progress","phase":"http-chunk-4194304-delay-1000","total":67108864,"unit":"bytes","utc":"2026-12-16T16:12:42.083462261Z"}
+--- PASS: TestStreamingHTTPTransportProfile (2.21s)
+PASS
