@@ -1,6 +1,6 @@
 # Range-client component cost model
 
-STREAM-097, December16,2026. **Initial offline replay passed; analytical cold-input replay prepared.**
+STREAM-097, December16,2026. **Both offline replays passed; analytical source demand matches saved CPU/GPU fixture counts.**
 [Runner](run.py), [model](../../encoding/liftrs-shared/streaming_range_model.go),
 [ordinary arithmetic/validation tests](../../encoding/liftrs-shared/streaming_range_model_test.go),
 [CPU/GPU evidence replay](../../encoding/liftrs-shared/streaming_range_model_replay_test.go),
@@ -105,3 +105,38 @@ Numerical residuals still come only from the verified tiny samples; this expands
 traffic planning,not calibrated full-size numerical runtime or consumer throughput.
 Initial `replay-01` remains unchanged and pinned to46e2f165; use a fresh name for
 updated source. No additional encoding or GPU job is needed for this arithmetic.
+
+
+## Offline result
+
+Initial [replay-01](runs/replay-01/results.json),source46e2f165,uses explicit
+constructor-inclusive counter demands. Updated [replay-02](runs/replay-02/results.json),
+sourcec90b4a1b6931cea6e9531b2472894fd9ee3d3868,uses analytical cold-cache demands;
+[source/plan forecasts](runs/replay-02/forecasts.json),
+[tests](runs/replay-02/tests.log), [artifact seals](runs/replay-02/artifact-seals.json),
+[profile](runs/replay-02/model.pprof). Both preserve eight CPU/GPU low/high forecasts
+and choose the same two known modes. Updated six top-level tests pass0.055 s;
+this is test-suite latency,not encoding. Complete focused library/CLI0.084/0.013 s.
+Original95805 evidence reverified before each replay. No new Slurm/GPU job.
+
+| Hypothetical s6 service | CPU low serialized | CPU high native | GPU low serialized | GPU high native |
+|---|---|---|---|---|
+|100 MiB/s verified input,20 MiB/s upload,50-ms commit,no per-fetch delay |1.222 s forecast |0.322 s forecast |1.791 s forecast |0.357 s forecast |
+|Same,plus5 ms per input call |3.897 s forecast |2.997 s forecast |4.466 s forecast |3.032 s forecast |
+
+These are calculations,not measured network or encoding times. Input demands535
+calls/19,228 bytes match the four saved fixture lifetime counters under the
+explained cold/header coincidence. The5-ms scenario adds2.675 seconds exactly.
+Upload3072 bytes. Preserve local residuals separately and do not claim new speedups.
+Replay retains the saved variants' explicit host caps,so candidate/unknown counts
+can differ from95786-anchor execution enumeration; selected known modes remain
+unchanged. No configuration lacking calibration is called optimal or free.
+
+The library now accepts a total RAM/headroom/transport/disk budget,explicit compute
+variants,and a range-specific cost model,and executes its best admitted calibrated
+choice. Actual small CPU/GPU integration95805 passed. Practical full-size consumer
+prediction still needs numerical/transport calibration for the deployment; this
+is not automatic hardware discovery or a universally calibrated client. Continue
+by importing existing numerical profiles/endpoint evidence into appropriately
+labeled models and exposing configuration through caller integration. Storage-
+specific upload remains intentionally deferred. No full-size benchmark is proposed.

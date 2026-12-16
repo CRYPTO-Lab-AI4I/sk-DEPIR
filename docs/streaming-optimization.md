@@ -1253,3 +1253,12 @@ checks and saved CPU/GPU counters validate its schedule. Header-only s16–s20
 arithmetic does not claim full-size measurements. This separates public-source
 transfer demand from repeated private FFT traffic without a new encoding run.
 Numerical/real-transport calibration and configuration integration remain next.
+
+
+Both offline model replays passed; [results,explicit hypothetical service table
+and limits](../experiments/streaming-range-model/report.md#offline-result).
+Six arithmetic/read-pattern/replay tests0.055 s,zero new GPU/Slurm allocation.
+The same low/high choices survive both scenarios. Unsupported capacities still
+need measured or honestly projected numerical cases; no global-optimum/default/
+full-size ETA claim. The current library can execute a RAM-admitted calibrated
+range configuration; broad consumer calibration and caller configuration remain.

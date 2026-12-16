@@ -1,0 +1,782 @@
+{
+  "status": "passed",
+  "revision": "c90b4a1b6931cea6e9531b2472894fd9ee3d3868",
+  "recorded_utc": "2026-12-16T16:54:52.203779+00:00",
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingRange(Model(Composition|Unknown|Validation|Replay)|Traffic(|Large))$",
+    "-count=1",
+    "-timeout=15s",
+    "-v",
+    "-cpuprofile=/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-range-model/runs/replay-02/model.pprof",
+    "-o",
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-model/replay-02/range-model.test"
+  ],
+  "exit_code": 0,
+  "evidence": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-range-policy/runs/policy-02/budget-cases.json",
+  "evidence_sha256": "0912930eb4bee11ab55e66f3daa22d87d5f19cf9f97d647d89b3da5243cb96de",
+  "scope": "Pure-Go CPU/GPU plan replay and model arithmetic,not CPU/GPU execution or a network benchmark;hypothetical transport and analytical cold-cache input demand,validated against saved CPU/GPU counters.",
+  "forecasts": [
+    {
+      "backend": "cpu",
+      "calibrated": 1,
+      "capacity": "low",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 1.2218950768725585,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0,
+      "rejected": [
+        {
+          "Variant": 1,
+          "Reason": "managed client host reserve exceeds cap"
+        }
+      ],
+      "uncalibrated": 2
+    },
+    {
+      "backend": "cpu",
+      "calibrated": 2,
+      "capacity": "high",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 0.3216173158725586,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0,
+      "rejected": null,
+      "uncalibrated": 8
+    },
+    {
+      "backend": "cuda",
+      "calibrated": 1,
+      "capacity": "low",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 1.7914911058725587,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0,
+      "rejected": [
+        {
+          "Variant": 1,
+          "Reason": "managed client host reserve exceeds cap"
+        }
+      ],
+      "uncalibrated": 2
+    },
+    {
+      "backend": "cuda",
+      "calibrated": 2,
+      "capacity": "high",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 0.35734406487255854,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0,
+      "rejected": null,
+      "uncalibrated": 8
+    },
+    {
+      "backend": "cpu",
+      "calibrated": 1,
+      "capacity": "low",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 3.8968950768725588,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0.005,
+      "rejected": [
+        {
+          "Variant": 1,
+          "Reason": "managed client host reserve exceeds cap"
+        }
+      ],
+      "uncalibrated": 2
+    },
+    {
+      "backend": "cpu",
+      "calibrated": 2,
+      "capacity": "high",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 2.996617315872559,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0.005,
+      "rejected": null,
+      "uncalibrated": 8
+    },
+    {
+      "backend": "cuda",
+      "calibrated": 1,
+      "capacity": "low",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 4.466491105872558,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0.005,
+      "rejected": [
+        {
+          "Variant": 1,
+          "Reason": "managed client host reserve exceeds cap"
+        }
+      ],
+      "uncalibrated": 2
+    },
+    {
+      "backend": "cuda",
+      "calibrated": 2,
+      "capacity": "high",
+      "choice": {
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 3.0323440648725586,
+          "Provenance": "95805 measured nontransport residual;analytical cold-cache input demand; transport: Assumed100 MiB/s verified fetch,20 MiB/s upload,50-ms commit",
+          "Uncertainty": "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast; transport: Hypothetical rates,not measured;0/5-ms overhead per synchronous input call;no overlap"
+        }
+      },
+      "input_call_seconds": 0.005,
+      "rejected": null,
+      "uncalibrated": 8
+    }
+  ],
+  "profile": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-range-model/runs/replay-02/model.pprof",
+  "binary": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-model/replay-02/range-model.test"
+}
