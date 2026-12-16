@@ -1,0 +1,33 @@
+File: range-client.test
+Build ID: bf38cfd8a1d6facf6dc453d7c0a4581544957d36
+Type: cpu
+Time: 2026-12-16 16:45:05 CET
+Duration: 4.39s, Total samples = 580ms (13.22%)
+Showing nodes accounting for 580ms, 100% of 580ms total
+Showing top 25 nodes out of 130
+      flat  flat%   sum%        cum   cum%
+     350ms 60.34% 60.34%      360ms 62.07%  runtime.cgocall
+      70ms 12.07% 72.41%       70ms 12.07%  internal/runtime/syscall/linux.Syscall6
+      30ms  5.17% 77.59%       30ms  5.17%  [libc.so.6]
+      20ms  3.45% 81.03%       20ms  3.45%  [range-client.test]
+      20ms  3.45% 84.48%       20ms  3.45%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.karatsuba
+      10ms  1.72% 86.21%       10ms  1.72%  [[vdso]]
+      10ms  1.72% 87.93%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+      10ms  1.72% 89.66%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+      10ms  1.72% 91.38%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+      10ms  1.72% 93.10%       10ms  1.72%  runtime.gcComputeStartingStackSize
+      10ms  1.72% 94.83%       10ms  1.72%  runtime.gcmarknewobject
+      10ms  1.72% 96.55%       10ms  1.72%  runtime.lock2
+      10ms  1.72% 98.28%       20ms  3.45%  runtime.mallocgc
+      10ms  1.72%   100%       10ms  1.72%  runtime.reentersyscall
+         0     0%   100%       10ms  1.72%  encoding/json.MarshalIndent
+         0     0%   100%       10ms  1.72%  encoding/json/v2.Marshal
+         0     0%   100%       10ms  1.72%  encoding/json/v2.makeMapArshaler.func2
+         0     0%   100%       10ms  1.72%  encoding/json/v2.makeSliceArshaler.func2
+         0     0%   100%       10ms  1.72%  encoding/json/v2.marshalEncode
+         0     0%   100%       10ms  1.72%  encoding/json/v2.newAddressableValue
+         0     0%   100%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorWindow32
+         0     0%   100%       40ms  6.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors32
+         0     0%   100%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorWindow
+         0     0%   100%       40ms  6.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0%   100%       10ms  1.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.NewWideMatrix

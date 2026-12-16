@@ -1,6 +1,6 @@
 # Range-input and streamed-output client integration
 
-STREAM-092, December16,2026. **95770 corrective retry submitted.95618 failed at range admission; its local CPU/GPU phases passed.**
+STREAM-092, December16,2026. **95770 passed local and range CPU/GPU integration and all fault checks.95618 remains a recorded failed attempt.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [manifest/cache](../../encoding/liftrs-shared/streaming_ranges.go),
@@ -72,7 +72,7 @@ minutes, not a bound. No large discovery/cache generation. s6 scalar reference i
 small and previously validated by the local API experiments.
 
 Focused CUDA-free library/CLI checks passed0.053/0.014 s; controller checks passed.
-Current integration remains pending. Check source/API/tool paths, fresh namespaces,
+95770 integration passed; HTTP validation is separate. Check source/API/tool paths, fresh namespaces,
 free space, shell syntax and exact scheduler request before submission. Worker's
 source snapshot/build checks all participating paths. Counted phase/completion/
 expected-error events and periodic resources are saved; no agent monitoring.
@@ -162,3 +162,41 @@ Results `runs/ranges-02/`; log `slurm-95770.log`; retained cache
 profile/cache retained. Completion notifier registered outside Git; no monitoring
 or post-submission result inspection. After notice analyze with the current
 receipt explicitly, then proceed to transport work only if range integration passes.
+
+
+## Verified result95770
+
+[Raw results](runs/ranges-02/results.json), [analysis](runs/ranges-02/analysis.json),
+[range cases](runs/ranges-02/range-cases.json), [local cases](runs/ranges-02/cases.json),
+[range log](runs/ranges-02/range-integration.log), [profile](runs/ranges-02/profile.log),
+[Slurm log](slurm-95770.log).1414 frozen build inputs, library and all215,254
+retained payload bytes passed independent seal checks. All commands passed without
+guard events. Both local CPU/GPU fresh/recovery cases passed. All twelve range
+cases passed: four successful serialized/native CPU/GPU outputs matched the
+independent Go oracle; eight corruption/write/ambiguous-commit cases followed the
+required abort/publication policy. Original95618 failure remains separate.
+
+HPC/four CPU workers/one H200 for GPU-assisted cases; genuine s6/N4096/K589,
+18,769-byte code,442-byte input and3072-byte output. These tiny API timings are
+accounting/integration evidence, not backend performance or full-size projections:
+
+| Backend / storage | Total API runtime | Planned principal+reserve+source host memory | Planned private work | Owned GPU memory |
+|---|---:|---:|---:|---:|
+|CPU / serialized cache|1.205 s|9.087 MiB|8 KiB|0 KiB|
+|CPU / native full cache|0.265 s|9.099 MiB|8 KiB|0 KiB|
+|GPU-assisted / serialized cache|1.789 s|9.087 MiB|8 KiB|78.602 KiB|
+|GPU-assisted / native full cache|0.290 s|9.099 MiB|8 KiB|78.602 KiB|
+
+Native uses a larger cache and explicit borrowing; these are not equal-memory
+comparisons. API times exclude source/manifest construction and include backend
+setup/commit; encoding timers are in raw results. Sampled process peak across the
+entire range suite was144.652 MiB (includes both backends/context/fault cases,
+not per-case RSS). GPU-owned memory excludes context. Controller88.774 seconds.
+
+Every successful case fetched code508 times/18,769 bytes and input27 times/459
+bytes. The input's17-byte tail was fetched during padding admission, then again
+in the sequential pass. These are underlying ReaderAt payload requests, not network
+measurements. Source/digest memory and private work remained within plans; no local
+complete source/output copy was required by the range API (fixtures retain local
+reference artifacts). HTTP is subsequent work, not validated by95770.
+[HTTP input adapter and loopback validation](../streaming-http-input/report.md).

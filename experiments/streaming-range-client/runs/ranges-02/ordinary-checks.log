@@ -1,0 +1,53 @@
+=== RUN   TestStreamingPublicRecovery
+--- PASS: TestStreamingPublicRecovery (0.05s)
+=== RUN   TestStreamingPackedMessage
+=== RUN   TestStreamingPackedMessage/2
+=== RUN   TestStreamingPackedMessage/3
+=== RUN   TestStreamingPackedMessage/4
+=== RUN   TestStreamingPackedMessage/5
+=== RUN   TestStreamingPackedMessage/6
+=== RUN   TestStreamingPackedMessage/7
+=== RUN   TestStreamingPackedMessage/8
+=== RUN   TestStreamingPackedMessage/9
+=== RUN   TestStreamingPackedMessage/10
+=== RUN   TestStreamingPackedMessage/11
+=== RUN   TestStreamingPackedMessage/12
+=== RUN   TestStreamingPackedMessage/13
+=== RUN   TestStreamingPackedMessage/14
+=== RUN   TestStreamingPackedMessage/15
+=== RUN   TestStreamingPackedMessage/16
+=== RUN   TestStreamingPackedMessage/17
+=== RUN   TestStreamingPackedMessage/18
+=== RUN   TestStreamingPackedMessage/19
+=== RUN   TestStreamingPackedMessage/20
+--- PASS: TestStreamingPackedMessage (0.01s)
+    --- PASS: TestStreamingPackedMessage/2 (0.00s)
+    --- PASS: TestStreamingPackedMessage/3 (0.00s)
+    --- PASS: TestStreamingPackedMessage/4 (0.00s)
+    --- PASS: TestStreamingPackedMessage/5 (0.00s)
+    --- PASS: TestStreamingPackedMessage/6 (0.00s)
+    --- PASS: TestStreamingPackedMessage/7 (0.00s)
+    --- PASS: TestStreamingPackedMessage/8 (0.00s)
+    --- PASS: TestStreamingPackedMessage/9 (0.00s)
+    --- PASS: TestStreamingPackedMessage/10 (0.00s)
+    --- PASS: TestStreamingPackedMessage/11 (0.00s)
+    --- PASS: TestStreamingPackedMessage/12 (0.00s)
+    --- PASS: TestStreamingPackedMessage/13 (0.00s)
+    --- PASS: TestStreamingPackedMessage/14 (0.00s)
+    --- PASS: TestStreamingPackedMessage/15 (0.00s)
+    --- PASS: TestStreamingPackedMessage/16 (0.00s)
+    --- PASS: TestStreamingPackedMessage/17 (0.00s)
+    --- PASS: TestStreamingPackedMessage/18 (0.00s)
+    --- PASS: TestStreamingPackedMessage/19 (0.00s)
+    --- PASS: TestStreamingPackedMessage/20 (0.00s)
+=== RUN   TestStreamingPackedMessageMutation
+--- PASS: TestStreamingPackedMessageMutation (0.00s)
+=== RUN   TestStreamingRangeReader
+--- PASS: TestStreamingRangeReader (0.00s)
+=== RUN   TestStreamingRangePlan
+--- PASS: TestStreamingRangePlan (0.00s)
+=== RUN   TestStreamingRangeFieldAndUpload
+--- PASS: TestStreamingRangeFieldAndUpload (0.00s)
+=== RUN   TestStreamingRangePrefixAdmission
+--- PASS: TestStreamingRangePrefixAdmission (0.00s)
+PASS

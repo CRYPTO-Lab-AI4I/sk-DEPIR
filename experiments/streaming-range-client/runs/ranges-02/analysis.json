@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "job_id": "95770",
+  "revision": "99d3a9232b21de972d1ddd75a29f70aca1571d26",
+  "local_cases": 2,
+  "range_cases": 12,
+  "local_payloads": {
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-02/data/cpu-session/encoded.bin": {
+      "bytes": 3072,
+      "sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-02/data/online.bin": {
+      "bytes": 18769,
+      "sha256": "f01c76e912777620e28645b60f07cab4f3176332f8cb58b20893d43f705db191"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-02/data/message-packed.bin": {
+      "bytes": 442,
+      "sha256": "f08fecfd671e06e934e6cc3847c496af12f81fd2d1a85592c0909ac4a65a453d"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-02/data/cuda-session/encoded.bin": {
+      "bytes": 3072,
+      "sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+    }
+  },
+  "controller_seconds": 88.77401311788708,
+  "scope": "Small genuine s6 CPU/GPU integration:unchanged local fresh/recovery plus verified range inputs and provisional streamed canonical upload;independent scalar oracle. Serialized/native storage and code/input corruption,write failure and ambiguous commit faults. No HTTP/object-store adapter,no full-size resource/runtime claim,no unfinished restart or masking. Profiles/transport payload counts include stated source checks;producer manifest generation separate."
+}
