@@ -120,8 +120,9 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 // do not prove polynomial identities or production security. Revision is the
 // caller-supplied 40/64-hex implementation revision, not detected automatically.
 // Resume verifies completed output only; unfinished numerical work is retained
-// and refused. Neither remote download/upload nor secret permutation/masking is
-// implemented. The destination parent must exist; existing fresh runs fail.
+// and refused. This local-file API does not download/upload or apply secret
+// permutation/masking. EncodeStreamingRanges supplies generic transport I/O.
+// The destination parent must exist; existing fresh runs fail.
 type StreamingClientFiles struct {
 	CodePath, CodeSHA256, MessagePath, Directory, Revision string
 	CodeLimits                                             ScalingCodeLimits

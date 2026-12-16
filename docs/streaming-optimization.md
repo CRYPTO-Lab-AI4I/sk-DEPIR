@@ -1076,6 +1076,33 @@ packing and commit helpers rather than duplicating an encoder. Preserve local
 file adapters and CPU/GPU parity; do not make a network service or credentials a
 requirement for correctness tests. Use in-memory/fault-injected I/O fixtures first.
 
-Scratch-reuse integration **95616 submitted**; [frozen source, resources, receipt
+Scratch-reuse integration **95616 passed**; [frozen source, resources, receipt
 and result locations](../experiments/streaming-vector-scratch/report.md#submitted95616).
 No agent polling; terminal notice resumes evidence review and transport integration.
+
+
+### Verified transport boundary (STREAM-092)
+
+95616 passed CPU/GPU hashes, references/races/allocation and capacity/I/O controls.
+Cross-job timings are mixed; do not infer general speedup. Normalize only the
+per-run CUDA plugin path in cross-job plan comparison, retaining independent
+library seals and other settings; regression added. [Saved evidence](../experiments/streaming-vector-scratch/report.md#verified-result95616).
+
+Implemented the next substantive boundary: trusted byte-chunk manifests, a
+single-chunk verified ReaderAt, checked code sections, shared packed input decoding
+and shared numerical/output stages. New range-client API retains random-access
+work only and streams provisional canonical bytes to a caller upload implementation.
+Commit binds source manifests, checked parameters/options/revision and output
+length/hash; abort pre-commit failures, preserve ambiguous commit attempts for
+reconciliation. Plan charges source buffers/digest metadata; no hidden full input
+or output spool. Keep local inode/fsync/commit/recovery wrapper and defaults.
+
+[Bounded integration](../experiments/streaming-range-client/report.md) uses genuine
+s6 independent Go oracle, both backends, serialized/native choices, corrupt code/
+input, failed write and ambiguous commit, plus the old local fresh/recovery API.
+Ordinary range/cap/packed decoder checks precede native execution. This is necessary
+correctness integration, not end-to-end performance benchmarking at RAM points.
+After evidence, add bounded HTTP range/object upload adapters and fault-injected
+transport measurements, then feed transport costs/extra buffers into constraint
+selection. Do not equate transport support with finished feasible full-size remote
+encoding; no s18 ETA change without substantial new evidence.

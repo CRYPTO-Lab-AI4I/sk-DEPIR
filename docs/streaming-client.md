@@ -1,11 +1,13 @@
-# Local streaming encoding client
+# Streaming encoding client
 
 `PlanStreamingClient` and `EncodeStreamingClient` provide an experimental Go API
 for mathematical Lift-RS encoding from immutable local code/input files. One
 bounded schedule supports native CPU and explicit single-GPU/CPU hybrid execution.
 The two retained workfiles replace database-sized arrays; output is tightly packed
-at exactly s bits per value. No secret permutation, masking, remote download/upload
-or unfinished-transform restart is included. This is not the application PIR API
+at exactly s bits per value. The local API does not download/upload; the new
+[verified range-input/provisional-upload API](streaming-transport.md) supplies
+generic transport boundaries with CPU/GPU integration pending. Neither API adds
+secret permutation, masking or unfinished-transform restart. This is not the application PIR API
 or production-security/constant-time validation. See [current measured scope and
 capacity](encoding-status.md#public-local-streaming-client-api).
 
@@ -46,8 +48,8 @@ nor CUDA libraries for planning or completed-output recovery. Linux is tested;
 macOS CPU/locking code is present but not executed by the HPC tests.
 
 CPU arithmetic admits s2–20 and the CUDA tile constructor through s18; full-size
-low-memory CPU encoding is measured through s15 and GPU-assisted encoding through
-s16,including [independently verified GPU blocks94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
+low-memory CPU and GPU-assisted encoding are measured through s17; see the
+[verified candidate reference](encoding-status.md). Earlier s16 evidence includes [independently verified GPU blocks94839/audit94855](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855).
 [Approved native s17 run94900](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900)
 passed independent audit94938 (encoding6 h3 min35 s). Full s18 remains unrun. Bounded wider-field kernels are separate evidence. Backend selection
 does not change code parameters, representation or functionality. Existing
@@ -61,7 +63,7 @@ bounded component,a small complete codeword,or a full database;the links below
 state which. Keep those evidence levels separate. Private prototypes and designs
 are not advertised as public modes. Parameter choices do not depend on backend.
 
-Current approved **s17 job94900** enables GPU blocks,disk reuse and byte output
+The full native-temporary-field **s17 measurement94900** enabled GPU blocks,disk reuse and byte output
 records,with native temporary fields and small default Taylor batches. It does
 not enable source coalescing,large batches,compact fields or private row fusion.
 [Exact submitted recipe/preset and resource plan](../experiments/streaming-s17-gpu/report.md#approved-native-gpu-block-run94900).

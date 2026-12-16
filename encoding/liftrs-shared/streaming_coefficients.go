@@ -14,11 +14,11 @@ import (
 // Backend callbacks must derive from the same verified header; selection remains
 // explicit. The source is rechecked around the whole operation, with two private
 // work files and bounded source/transform buffers; runtime/backend costs are extra.
-func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64)) (fileFFTStats, error) {
+func fileCyclicCoefficients[Word transposeWord](code streamingCodeSections, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64)) (fileFFTStats, error) {
 	return fileCyclicCoefficientsWorkspace(code, prefix, full, first, second, message, prefixBackend, fullBackend, prefixProduct, fullProduct, notice, coefficientMemory{})
 }
 
-func fileCyclicCoefficientsWorkspace[Word transposeWord](code *streamingCodeFile, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64), memory coefficientMemory) (fileFFTStats, error) {
+func fileCyclicCoefficientsWorkspace[Word transposeWord](code streamingCodeSections, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64), memory coefficientMemory) (fileFFTStats, error) {
 	var stats fileFFTStats
 	if code == nil || message == nil || prefixProduct == nil || fullProduct == nil {
 		return stats, fmt.Errorf("coefficient code/input/products")

@@ -1259,3 +1259,19 @@ Other callers keep the allocating wrapper. [Scratch-aware shared helper](distrib
 [32/64-bit allocation/layout/tail/error tests](streaming_vector_scratch_test.go),
 [CPU/GPU integration evidence plan](../../experiments/streaming-vector-scratch/report.md).
 No full-size runtime improvement is inferred from allocation reduction.
+
+
+`BuildStreamingRangeManifest` publishes chunk metadata from an exact, full-digest-
+checked byte stream; `NewStreamingRangeReader` verifies fetched chunks with one
+bounded cache. `OpenStreamingCodeRanges` validates header/P constant and checks
+field values on access. `PlanStreamingRangeClient` charges both reader caches/
+digest metadata; `EncodeStreamingRanges` uses the existing numerical/output stages
+with packed range input and `StreamingUpload` provisional writes/final commit.
+No complete local sources/output copy, but private random-access workspace remains.
+Local API checks, source binding/recovery and defaults remain. CPU/GPU range
+integration is pending; ordinary range/bounds/corruption/admission tests pass.
+[Public API/usage and limits](../../docs/streaming-transport.md),
+[range reader](streaming_ranges.go), [source sections](streaming_range_code.go),
+[client/commit](streaming_range_client.go), [ordinary tests](streaming_ranges_test.go),
+[CPU/GPU integration and local regression](../../experiments/streaming-range-client/report.md).
+No HTTP/cloud adapter, unfinished numerical restart or secret permutation/masking.

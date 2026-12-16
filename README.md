@@ -320,8 +320,11 @@ cache RAM; partial coverage regressed. Optional `-resident-borrow` now lets kern
 use fully cached native tiles directly; [95611 passed CPU/GPU validation](experiments/streaming-borrowed-tiles/report.md#verified-result95611).
 Its full-cache gains were only0.6–1.3%, and partial coverage regressed, so it remains
 optional. [Vector packing scratch reuse](experiments/streaming-vector-scratch/report.md)
-now reduces repeated allocation under the same peak budget; backend integration
-measurement is pending. Streamed transport remains subsequent work.
+now reduces repeated allocation under the same peak budget; **95616 passed**
+both-backend integration, without a demonstrated general runtime speedup.
+The new [range-input/provisional-upload API](docs/streaming-transport.md) shares
+that schedule and removes complete local source/output copies. Small CPU/GPU
+integration is pending; HTTP/object-store adapters remain subsequent work.
 
 ## Implementation and validation history
 

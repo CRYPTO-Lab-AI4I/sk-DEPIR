@@ -273,8 +273,22 @@ automatic format selection or revised full-size projection.
 [Bounded vector packing reuse](../experiments/streaming-vector-scratch/report.md)
 now retains one existing tile across batches without increasing principal RAM;
 ordinary32/64-bit tests establish16→0 packing allocations with supplied scratch.
-CPU/GPU coefficient integration **95616 submitted**; [receipt and locations](../experiments/streaming-vector-scratch/report.md#submitted95616).
-No new full-size result or ETA.
+**95616 passed** CPU/GPU integration, allocation/race/reference and source/payload
+checks. [Verified results and cross-job timing table](../experiments/streaming-vector-scratch/report.md#verified-result95616).
+No general runtime speedup demonstrated and no new full-size result or ETA.
+
+**Range streaming (STREAM-092):** new library `EncodeStreamingRanges` consumes
+manifest-checked source chunks and provisional canonical output uploads using the
+same CPU/GPU stages. No complete local code/input/output copy is retained; two
+random-access private workfiles remain. `StreamingRangePlan.LocalFileBytes` reports
+that workspace; `HostBytes` adds both source caches/digest metadata to existing
+numerical buffers and reserve. Default cache policy is one chunk per reader,
+with32 bytes digest metadata per chunk; transport buffers/headroom are additional.
+[API, integrity/admission and deployment limits](streaming-transport.md),
+[bounded CPU/GPU/local regression plan](../experiments/streaming-range-client/report.md).
+Fresh range-client correctness/resource integration remains pending; no full-size
+remote run, bandwidth cost measurement or revised s16–s20 ETA. HTTP/cloud transports
+and CLI wiring are not implemented. Existing local full-size rows remain valid.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

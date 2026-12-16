@@ -11,6 +11,12 @@ import (
 	"time"
 )
 
+// streamingCodeSections borrows verified read-only coefficients and spectrum.
+// Implementations retain their own source integrity/immutability checks.
+type streamingCodeSections interface {
+	useSections(*os.File, *os.File, func(ScalingCodeHeader, io.ReaderAt, io.ReaderAt) error) error
+}
+
 // streamingCodeFile owns an immutable local cache file verified against a trusted
 // digest and explicit limits. Payloads stay on disk; verification streams bounded
 // buffers. Digest identity/ranges do not establish polynomial identities, trusted

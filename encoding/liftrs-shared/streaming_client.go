@@ -189,7 +189,7 @@ type StreamingClientStats struct {
 	Output                                          fileOutputStats
 	PackedInputReadCalls, PackedInputReadBytes      uint64
 	CoefficientSeconds, OutputSeconds, TotalSeconds float64
-	SHA256                                          string // Valid only after successful final source checks and sink fsync.
+	SHA256                                          string // Valid only after successful source/output checks; local output also requires fsync.
 }
 
 type fileClientStats = StreamingClientStats
@@ -249,6 +249,32 @@ func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile
 	if os.SameFile(out, code.identity) {
 		return stats, fmt.Errorf("client sink aliases code")
 	}
+	stats, err = runClientStages(p, code, message, first, second, sink, backend, notice)
+	if err != nil {
+		return stats, err
+	}
+	finalStage := time.Now()
+	final, e := sink.Stat()
+	if e != nil {
+		return stats, e
+	}
+	if uint64(final.Size()) != p.PackedOutputBytes {
+		return stats, fmt.Errorf("client packed sink extent")
+	}
+	if err = sink.Sync(); err != nil {
+		return stats, err
+	}
+	stats.OutputSeconds += time.Since(finalStage).Seconds()
+	stats.SHA256 = stats.Output.SHA256
+	return stats, nil
+}
+
+// runClientStages is the shared numerical/output schedule. Local callers add
+// inode/position/fsync/publication checks; range callers add digest-bound sources
+// and provisional upload commit. Both keep the same backend and workfiles.
+func runClientStages[Word transposeWord](p fileClientPlan, code streamingCodeSections, message *packedMessageReader, first, second *os.File, sink io.Writer, backend fileClientBackend[Word], notice func(string, uint64, uint64)) (stats fileClientStats, err error) {
+	began := time.Now()
+	defer func() { stats.TotalSeconds = time.Since(began).Seconds() }()
 	readCalls, readBytes := message.ReadCalls, message.ReadBytes
 	stage := time.Now()
 	stats.Coefficients, err = fileCyclicCoefficientsWorkspace(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat, borrow: p.Options.ResidentBorrow})
@@ -257,7 +283,8 @@ func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile
 	if err != nil {
 		return stats, err
 	}
-	if err = admitDevice(); err != nil {
+	if owned := backend.OwnedDeviceBytes(); owned > p.DevicePayloadBytes || (p.Options.Backend == "cpu" && owned != 0) {
+		err = fmt.Errorf("client backend owned-device admission")
 		return stats, err
 	}
 	stage = time.Now()
@@ -270,16 +297,6 @@ func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile
 		return stats, err
 	}
 	if err = code.useSections(first, second, func(ScalingCodeHeader, io.ReaderAt, io.ReaderAt) error { return nil }); err != nil {
-		return stats, err
-	}
-	final, e := sink.Stat()
-	if e != nil {
-		return stats, e
-	}
-	if uint64(final.Size()) != p.PackedOutputBytes {
-		return stats, fmt.Errorf("client packed sink extent")
-	}
-	if err = sink.Sync(); err != nil {
 		return stats, err
 	}
 	stats.OutputSeconds = time.Since(stage).Seconds()
