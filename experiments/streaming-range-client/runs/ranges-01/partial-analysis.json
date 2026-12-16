@@ -1,0 +1,27 @@
+{
+  "status": "partial-local-verified;overall-failed",
+  "job_id": "95618",
+  "revision": "7716bbde0f359f754980e1c907c82db29f2de49c",
+  "local_cases": 2,
+  "range_cases": 0,
+  "local_payloads": {
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-01/data/cpu-session/encoded.bin": {
+      "bytes": 3072,
+      "sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-01/data/online.bin": {
+      "bytes": 18769,
+      "sha256": "f01c76e912777620e28645b60f07cab4f3176332f8cb58b20893d43f705db191"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-01/data/message-packed.bin": {
+      "bytes": 442,
+      "sha256": "f08fecfd671e06e934e6cc3847c496af12f81fd2d1a85592c0909ac4a65a453d"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-client/ranges-01/data/cuda-session/encoded.bin": {
+      "bytes": 3072,
+      "sha256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+    }
+  },
+  "controller_seconds": 72.9450382438954,
+  "scope": "Local CPU/GPU fresh/recovery passed;first range rejected at source admission before arithmetic;not overall success."
+}

@@ -1,6 +1,6 @@
 # Range-input and streamed-output client integration
 
-STREAM-092, December16,2026. **Submitted95618; CPU/GPU integration pending.**
+STREAM-092, December16,2026. **95618 failed at range-message admission; local CPU/GPU phases passed. Fix implemented; retry pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [manifest/cache](../../encoding/liftrs-shared/streaming_ranges.go),
@@ -108,3 +108,41 @@ notifier registered outside Git. No agent polling or post-submission result
 inspection. Verify local/range hashes, deliberate-fault policy, resources,
 source/library/payload seals and profiles on terminal notice; continue bounded
 HTTP/upload adapters and transport cost measurements after that integration gate.
+
+
+## Partial result95618 and correction
+
+[Raw failure](runs/ranges-01/results.json), [partial verification](runs/ranges-01/partial-analysis.json),
+[local cases](runs/ranges-01/cases.json), [integration log](runs/ranges-01/client-integration.log),
+[Slurm log](slurm-95618.log). Overall **failed**, not completed range validation.
+Source/library seals and ordinary/race checks passed. Both local CPU/GPU fresh
+encodings matched independent output, and completed-output recovery passed. Raw
+local input/code/output hashes were independently rechecked. Profile and completed
+JSON remain retained; controller runtime72.945 seconds. No resource guard fired.
+
+The first range case stopped before arithmetic: prefix source admission still
+required `packedMessageReader.file`, although the shared decoder now accepts a
+verified range ReaderAt. Corrected that guard to require an active file **or**
+reader, preserving shape checks and local file alias/extent checks. Generic source/
+work separation remains the documented caller invariant. Audited remaining packed
+file checks: they are inside the separate local file/commit wrapper and remain.
+A new CUDA-free regression reaches backend metadata with range input, rejects
+missing/wrong-shape sources, and still rejects aliased local messages before any
+numerical work/file mutation. Latest focused library/CLI0.039/0.045 s.
+
+The retry separates local and range integration commands. It checkpoints verified
+local cases and payload hashes before range work, and writes distinct profiles
+(`local.pprof` and `cpu.pprof`). A controller regression proves local evidence
+survives a later failure. Three controller tests pass. Total numerical test cutoffs
+remain600 seconds (local120/range480), each with15-second shutdown allowance;
+controller1200/scheduler1800 seconds and all resource caps stay unchanged.
+Range cases still save each completed mode. Failure messages now report concise
+phase/commit/count context rather than dumping a full nested resource plan.
+
+No range arithmetic or upload behavior passed yet. Retry uses a fresh namespace;
+original receipt/cache/results are preserved. Analyze receipts explicitly:
+
+```sh
+python3 -B experiments/streaming-range-client/analyze.py --receipt submission.json --partial
+python3 -B experiments/streaming-range-client/analyze.py --receipt submission-ranges-02.json
+```
