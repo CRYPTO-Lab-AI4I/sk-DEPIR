@@ -218,11 +218,30 @@ no new full-size measurements or default change.
 serialized cache across the coefficient sequence and flushes once before output.
 Capacity is `min(max(Prefix.ResidentBytes,Full.ResidentBytes),N*storedWidth)` and is
 charged throughout principal admission. Public `ResidentPoolBytes` reports it.
-GPU/file capacity unchanged;runtime/RSS benefit unmeasured. [Focused CPU/GPU
-coefficient comparison and wide-field correctness checks](../experiments/streaming-workspace/report.md)
-have **job95592 submitted**. [Receipt and locations](../experiments/streaming-workspace/report.md#submitted95592).
-No new full-size result/default change. Independent transform cost
-curves do not apply to this scope without new calibration.
+GPU/file capacity unchanged. **95592 passed** both backends, independent s4/s18
+prefix arithmetic, canonical hashes and race checks. HPC/four CPU workers/one H200
+for GPU samples, coefficient-stage timings (setup/output oracle outside):
+
+| s | RAM cache | CPU transform / pipeline runtime | GPU transform / pipeline runtime | Complete encoding? |
+|---|---|---|---|---|
+|10|Partial1 MiB|3.689 /4.160 seconds (pipeline12.8% slower)|2.878 /2.776 seconds (3.6% lower)|No; coefficient stages only|
+|10|Full3 MiB requested|1.632 /1.544 seconds (5.4% lower)|0.583 /0.539 seconds (7.5% lower)|No; coefficient stages only|
+
+[Exact resources, normalized I/O, source and results](../experiments/streaming-workspace/report.md#verified-result95592).
+Principal+managed host admission: partial16.238 MiB either choice; full18.237 MiB
+transform/18.238 MiB pipeline. These are plans, not RSS. Private read+write requests:
+partial111.065/115.533 MiB; full37.920/3 MiB. No new full-size result or default change.
+Independent transform cost curves do not apply to pipeline scope without calibration.
+
+**Typed RAM storage (STREAM-089):** explicit pipeline `ResidentFormat: native`
+uses32/64-bit arithmetic arrays while backing files/output retain existing packing.
+Shared host cap uses native rather than stored width; effective capacity rounds down
+to whole words, clips to N values and is charged through phase admission. At s18,
+equal coverage uses8 RAM bytes versus5 serialized bytes per value (+60%); equal RAM
+therefore covers37.5% fewer values. At s16 both widths are4 bytes. Conversion savings,
+uncached I/O and latency are pending [equal-budget/coverage CPU/GPU component tests](../experiments/streaming-native-workspace/report.md).
+Device memory/disk extents unchanged; no new s16–s20 encoding claim or automatic
+format selection. Existing faster fitting options remain explicit.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

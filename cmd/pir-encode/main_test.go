@@ -319,3 +319,24 @@ func TestCommandPipelineWorkspace(t *testing.T) {
 		t.Fatal("unknown cache lifetime")
 	}
 }
+
+func TestCommandNativeWorkspace(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.DiskMode = "reuse"
+	writeRecipe(t, path, r)
+	var out, logs bytes.Buffer
+	args := []string{"-config", path, "-dry-run", "-resident-scope", "pipeline", "-resident-format", "native", "-resident-bytes", "513"}
+	if err := run(args, &out, &logs); err != nil {
+		t.Fatal(err)
+	}
+	var result report
+	if err := json.Unmarshal(out.Bytes(), &result); err != nil {
+		t.Fatal(err)
+	}
+	if result.Plan.ResidentPoolBytes != 512 || result.Plan.Options.ResidentFormat != "native" || logs.Len() != 0 {
+		t.Fatal("native pool override/rounding")
+	}
+	if err := run(append(args, "-resident-scope", "transform"), &bytes.Buffer{}, &bytes.Buffer{}); err == nil {
+		t.Fatal("native per-transform cache")
+	}
+}

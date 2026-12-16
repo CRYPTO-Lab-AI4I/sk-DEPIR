@@ -129,8 +129,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	runtimeEnvironment := f.String("runtime-environment", "", "explicit hardware/storage calibration identity for runtime model")
 	ramBytes := f.Uint64("ram-bytes", 0, "client RAM allowance for runtime selection; not OS RSS enforcement")
 	ramHeadroom := f.Uint64("ram-headroom-bytes", 0, "explicit runtime/GC/queue/file-cache reserve within RAM allowance")
+	residentFormat := f.String("resident-format", "", "explicit serialized/native RAM values; native requires pipeline lifetime")
 	residentScope := f.String("resident-scope", "", "explicit transform/pipeline cache lifetime; pipeline retains one workspace across coefficient stages")
-	residentBytes := f.Uint64("resident-bytes", 0, "explicit serialized intermediate bytes retained in RAM per transform; zero disables")
+	residentBytes := f.Uint64("resident-bytes", 0, "explicit retained RAM bytes; per transform or shared pipeline according to resident-scope; zero disables")
 	vectorWords := f.Uint64("vector-words", 0, "explicit maximum native values per vector compute batch; zero uses the file tile")
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
 	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
@@ -156,6 +157,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	if *diskMode != "" {
 		r.Options.DiskMode = *diskMode
+	}
+	if *residentFormat != "" {
+		r.Options.ResidentFormat = *residentFormat
 	}
 	if *residentScope != "" {
 		r.Options.ResidentScope = *residentScope

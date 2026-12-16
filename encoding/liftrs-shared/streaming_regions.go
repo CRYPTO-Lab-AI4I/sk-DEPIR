@@ -18,6 +18,7 @@ type fileRegion struct {
 	offset, bytes uint64
 	fieldBits     int
 	resident      *residentExtent
+	native        *nativeWorkspace
 }
 
 func newFileRegion(file *os.File, offset, bytes uint64) (fileRegion, error) {
@@ -38,6 +39,9 @@ func (r fileRegion) ReadAt(p []byte, offset int64) (int, error) {
 	if offset < 0 || uint64(offset) > r.bytes || uint64(len(p)) > r.bytes-uint64(offset) {
 		return 0, io.ErrUnexpectedEOF
 	}
+	if r.native != nil {
+		return r.native.readBytes(r, p, uint64(offset))
+	}
 	if r.fieldBits != 0 {
 		return r.readFields(p, offset)
 	}
@@ -46,6 +50,9 @@ func (r fileRegion) ReadAt(p []byte, offset int64) (int, error) {
 func (r fileRegion) WriteAt(p []byte, offset int64) (int, error) {
 	if offset < 0 || uint64(offset) > r.bytes || uint64(len(p)) > r.bytes-uint64(offset) {
 		return 0, io.ErrShortWrite
+	}
+	if r.native != nil {
+		return r.native.writeBytes(r, p, uint64(offset))
 	}
 	if r.fieldBits != 0 {
 		return r.writeFields(p, offset)

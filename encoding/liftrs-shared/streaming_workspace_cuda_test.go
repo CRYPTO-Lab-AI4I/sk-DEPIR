@@ -78,43 +78,53 @@ func checkWorkspacePrefix[Word transposeWord](t *testing.T, s int) {
 			if backend == "cuda" {
 				apply, mul = hybrid, gpuProduct
 			}
-			for _, capacity := range []uint64{1, 7, 32*plan.Options.storedWidth() + 3, 256 * plan.Options.storedWidth()} {
-				dir := t.TempDir()
-				first, err := os.Create(filepath.Join(dir, "first"))
-				if err != nil {
-					t.Fatal(err)
+			for _, format := range []string{"serialized", "native"} {
+				capacities := []uint64{1, 7, 32*plan.Options.storedWidth() + 3, 256 * plan.Options.storedWidth()}
+				if format == "native" {
+					capacities = []uint64{width, 3 * width, 33 * width, 256 * width}
 				}
-				second, err := os.Create(filepath.Join(dir, "second"))
-				if err != nil {
-					t.Fatal(err)
-				}
-				workspace := &coefficientWorkspace{capacity: capacity}
-				stats, err := filePrefixProductWorkspace(plan, 256, 13, s, first, second, bytes.NewReader(fileFFTWordBytes(p, 4)), bytes.NewReader(fileFFTWordBytes(m, 4)), apply, mul, nil, workspace)
-				if err != nil {
-					t.Fatal(s, packed, backend, capacity, err)
-				}
-				if err = workspace.finish(&stats, nil); err != nil {
-					t.Fatal(err)
-				}
-				region, err := newFieldRegion(first, 0, 256*width, fieldBits)
-				if err != nil {
-					t.Fatal(err)
-				}
-				store := fileWordStore[Word]{file: region, raw: make([]byte, 256*width), width: width, stats: &fileFFTStats{}}
-				got := make([]Word, 256)
-				if err = store.Read(0, got); err != nil {
-					t.Fatal(err)
-				}
-				for j := range got {
-					if got[j] != want[j] {
-						t.Fatal("independent prefix convolution", s, packed, backend, capacity, j)
+				for _, capacity := range capacities {
+					dir := t.TempDir()
+					first, err := os.Create(filepath.Join(dir, "first"))
+					if err != nil {
+						t.Fatal(err)
 					}
+					second, err := os.Create(filepath.Join(dir, "second"))
+					if err != nil {
+						t.Fatal(err)
+					}
+					workspace := &coefficientWorkspace{capacity: capacity, format: format, width: width, fieldBits: fieldBits, flushWords: 8}
+					stats, err := filePrefixProductWorkspace(plan, 256, 13, s, first, second, bytes.NewReader(fileFFTWordBytes(p, 4)), bytes.NewReader(fileFFTWordBytes(m, 4)), apply, mul, nil, workspace)
+					if err != nil {
+						t.Fatal(s, packed, backend, capacity, err)
+					}
+					if err = workspace.finish(&stats, nil); err != nil {
+						t.Fatal(err)
+					}
+					region, err := newFieldRegion(first, 0, 256*width, fieldBits)
+					if err != nil {
+						t.Fatal(err)
+					}
+					store := fileWordStore[Word]{file: region, raw: make([]byte, 256*width), width: width, stats: &fileFFTStats{}}
+					got := make([]Word, 256)
+					if err = store.Read(0, got); err != nil {
+						t.Fatal(err)
+					}
+					for j := range got {
+						if got[j] != want[j] {
+							t.Fatal("independent prefix convolution", s, packed, backend, capacity, j)
+						}
+					}
+					expectedFlush := capacity
+					if format == "native" {
+						expectedFlush = capacity / width * plan.Options.storedWidth()
+					}
+					if stats.Resident.LoadBytes != 0 || stats.Resident.FlushBytes != expectedFlush {
+						t.Fatal("workspace lifetime", stats.Resident)
+					}
+					first.Close()
+					second.Close()
 				}
-				if stats.Resident.LoadBytes != 0 || stats.Resident.FlushBytes != capacity {
-					t.Fatal("workspace lifetime", stats.Resident)
-				}
-				first.Close()
-				second.Close()
 			}
 		}
 		gpu.Close()
@@ -122,7 +132,13 @@ func checkWorkspacePrefix[Word transposeWord](t *testing.T, s int) {
 	}
 }
 
-func TestStreamingWorkspaceCoefficientProfile(t *testing.T) {
+func TestStreamingWorkspaceCoefficientProfile(t *testing.T) { measureWorkspaceCoefficients(t, false) }
+func TestStreamingNativeWorkspaceCoefficientProfile(t *testing.T) {
+	measureWorkspaceCoefficients(t, true)
+	measureNativeFieldStores(t)
+}
+
+func measureWorkspaceCoefficients(t *testing.T, nativeComparison bool) {
 	manifest, out, cache := os.Getenv("PIR_WORKSPACE_MANIFEST"), os.Getenv("PIR_WORKSPACE_OUT"), os.Getenv("PIR_WORKSPACE_CACHE")
 	if manifest == "" || out == "" || cache == "" {
 		t.Skip("explicit coefficient workspace comparison")
@@ -144,12 +160,17 @@ func TestStreamingWorkspaceCoefficientProfile(t *testing.T) {
 		t.Fatal("bounded retained shape")
 	}
 	var rows []map[string]any
-	for _, choice := range []struct {
-		name, scope string
-		bytes       uint64
-	}{{"file", "", 0}, {"transform-partial", "", 1 << 20}, {"pipeline-partial", "pipeline", 1 << 20}, {"transform-full", "", 3 << 20}, {"pipeline-full", "pipeline", 3 << 20}} {
+	type choice struct {
+		name, scope, format string
+		bytes               uint64
+	}
+	choices := []choice{{"file", "", "", 0}, {"transform-partial", "", "", 1 << 20}, {"pipeline-partial", "pipeline", "", 1 << 20}, {"transform-full", "", "", 3 << 20}, {"pipeline-full", "pipeline", "", 3 << 20}}
+	if nativeComparison {
+		choices = []choice{{"serialized-partial", "pipeline", "serialized", 3 << 18}, {"native-partial-budget", "pipeline", "native", 3 << 18}, {"native-partial-coverage", "pipeline", "native", 1 << 20}, {"serialized-full", "pipeline", "serialized", 3 << 20}, {"native-full-budget", "pipeline", "native", 3 << 20}, {"native-full-coverage", "pipeline", "native", 4 << 20}}
+	}
+	for _, choice := range choices {
 		for _, backend := range []string{"cpu", "cuda"} {
-			o := StreamingClientOptions{ResidentScope: choice.scope, Backend: backend, Workers: 4, DiskMode: "reuse", FieldPacking: "byte", Prefix: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Full: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Output: StreamingOutputOptions{RecordPacking: "byte", Mode: "bucket", BucketBits: 8, TagBytes: 65536, BucketBytes: 4096, ChunkBytes: 65536}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20}
+			o := StreamingClientOptions{ResidentFormat: choice.format, ResidentScope: choice.scope, Backend: backend, Workers: 4, DiskMode: "reuse", FieldPacking: "byte", Prefix: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Full: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Output: StreamingOutputOptions{RecordPacking: "byte", Mode: "bucket", BucketBits: 8, TagBytes: 65536, BucketBytes: 4096, ChunkBytes: 65536}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20}
 			if backend == "cuda" {
 				o.GPUBlocks = true
 				o.CUDAPath = os.Getenv("PIR_GPU_PREPARATION_LIBRARY")
@@ -193,7 +214,7 @@ func TestStreamingWorkspaceCoefficientProfile(t *testing.T) {
 					streamTileEvent(choice.name+"-"+backend+"-"+stage, "progress", done, total, "phase-work", nil)
 					last = time.Now()
 				}
-			}, p.ResidentPoolBytes)
+			}, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat})
 			if err != nil {
 				t.Fatal(err)
 			}

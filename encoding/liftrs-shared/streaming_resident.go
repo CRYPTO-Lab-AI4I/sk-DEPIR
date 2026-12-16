@@ -163,12 +163,18 @@ func (r *residentExtent) snapshot() ResidentIOStats {
 }
 
 func (r fileRegion) readPhysical(p []byte, offset int64) (int, error) {
+	if r.native != nil {
+		return 0, fmt.Errorf("native workspace requires native views")
+	}
 	if r.resident != nil {
 		return r.resident.ReadAt(p, offset)
 	}
 	return r.file.ReadAt(p, offset)
 }
 func (r fileRegion) writePhysical(p []byte, offset int64) (int, error) {
+	if r.native != nil {
+		return 0, fmt.Errorf("native workspace requires native views")
+	}
 	if r.resident != nil {
 		return r.resident.WriteAt(p, offset)
 	}

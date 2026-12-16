@@ -42,6 +42,10 @@ func (p fieldByteLayout) encode(native, stored []byte) error {
 	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
 		return fmt.Errorf("field encode extent")
 	}
+	if p.stored == p.native {
+		copy(stored, native)
+		return nil
+	} // Full-width slots have no padding to validate.
 	// The large-domain compact view uses five-byte slots. Move the low
 	// four bytes together instead of looping over five individual bytes.
 	if p.native == 8 && p.stored == 5 {
@@ -76,6 +80,10 @@ func (p fieldByteLayout) encode(native, stored []byte) error {
 func (p fieldByteLayout) decode(stored, native []byte) error {
 	if uint64(len(native))%p.native != 0 || uint64(len(stored)) != uint64(len(native))/p.native*p.stored {
 		return fmt.Errorf("field decode extent")
+	}
+	if p.stored == p.native {
+		copy(native, stored)
+		return nil
 	}
 	if p.native == 8 && p.stored == 5 {
 		limit := uint64(1) << uint(p.bits)
@@ -133,6 +141,12 @@ func newFieldRegion(file *os.File, offset, bytes uint64, bits int) (fileRegion, 
 }
 func validateFileRegion(r fileRegion) error {
 	checked, e := newFieldRegion(r.file, r.offset, r.bytes, r.fieldBits)
+	if r.native != nil {
+		if !r.native.contains(r) {
+			return fmt.Errorf("native workspace ownership/extent")
+		}
+		checked.native = r.native
+	}
 	if r.resident != nil {
 		if r.resident.file != r.file || r.offset < r.resident.offset || r.offset-r.resident.offset > r.resident.length || r.storedBytes(r.bytes) > r.resident.length-(r.offset-r.resident.offset) {
 			return fmt.Errorf("resident region ownership/extent")

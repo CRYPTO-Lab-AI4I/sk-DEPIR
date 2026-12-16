@@ -1231,5 +1231,14 @@ write-before-read,then one flush precedes output ordering. CPU/GPU arithmetic is
 unchanged. Old transform-scoped execution is retained. [User/API units](../../docs/streaming-client.md#persistent-coefficient-workspace),
 [workspace owner](streaming_workspace.go), [ordinary tests](streaming_workspace_test.go),
 [CPU/GPU component evidence plan](../../experiments/streaming-workspace/report.md).
-Native RAM packing removal,output-scope reuse and remote streams are not yet
-implemented;per-transform runtime models cannot infer this scope's cost.
+Serialized workspace validation95592 passed both backends; partial CPU regressed,
+so defaults remain unchanged. `ResidentFormat="native"` explicitly retains typed
+32/64-bit arrays under pipeline scope. Host admission uses native width and rounds
+capacity to whole values; backing-file/output packing remains unchanged. Cached
+values bypass packing; final serialization uses bounded staging. At s18 equal
+coverage costs60% more cache RAM (8 versus5 bytes/value); equal RAM retains fewer
+values. [Implementation](streaming_native_workspace.go),
+[ordinary boundary/error/concurrency tests](streaming_native_workspace_test.go),
+[equal-budget/coverage CPU/GPU validation](../../experiments/streaming-native-workspace/report.md).
+Native timings, output-scope reuse and remote streams remain pending; independent
+per-transform runtime models cannot infer pipeline cost.

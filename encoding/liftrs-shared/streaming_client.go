@@ -11,6 +11,7 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	ResidentFormat                                            string `json:",omitempty"` // Empty/serialized or explicit native arithmetic words.
 	ResidentScope                                             string `json:",omitempty"` // Empty/transform or explicit pipeline cache lifetime.
 	VectorLayout                                              string `json:",omitempty"`
 	GPUBlocks                                                 bool   `json:",omitempty"`
@@ -91,14 +92,30 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	if o.ResidentScope != "" && o.ResidentScope != "transform" && o.ResidentScope != "pipeline" {
 		return p, fmt.Errorf("explicit transform/pipeline resident scope")
 	}
+	if o.ResidentFormat != "" && o.ResidentFormat != "serialized" && o.ResidentFormat != "native" {
+		return p, fmt.Errorf("explicit serialized/native resident format")
+	}
+	if o.ResidentFormat == "native" && o.ResidentScope != "pipeline" {
+		return p, fmt.Errorf("native resident values require pipeline lifetime")
+	}
 	poolBytes := uint64(0)
 	prefixOptions, fullOptions := o.Prefix, o.Full
 	if o.ResidentScope == "pipeline" {
 		if !reuse {
 			return p, fmt.Errorf("pipeline resident scope requires disk reuse")
 		}
-		poolBytes = min(max(o.Prefix.ResidentBytes, o.Full.ResidentBytes), h.N*o.Full.storedWidth())
+		width := o.Full.storedWidth()
+		if o.ResidentFormat == "native" {
+			width = uint64(h.ExtensionBytes)
+		}
+		poolBytes = min(max(o.Prefix.ResidentBytes, o.Full.ResidentBytes), h.N*width)
+		if o.ResidentFormat == "native" {
+			poolBytes -= poolBytes % width
+		}
 		prefixOptions.ResidentBytes, fullOptions.ResidentBytes = 0, 0
+	}
+	if poolBytes > uint64(^uint(0)>>1) {
+		return p, fmt.Errorf("resident pool exceeds allocator extent")
 	}
 	prefix, err := newFileFFTPlan(prefixOptions)
 	if err != nil {
@@ -229,7 +246,7 @@ func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile
 	}
 	readCalls, readBytes := message.ReadCalls, message.ReadBytes
 	stage := time.Now()
-	stats.Coefficients, err = fileCyclicCoefficientsWorkspace(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice, p.ResidentPoolBytes)
+	stats.Coefficients, err = fileCyclicCoefficientsWorkspace(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat})
 	stats.CoefficientSeconds = time.Since(stage).Seconds()
 	stats.PackedInputReadCalls, stats.PackedInputReadBytes = message.ReadCalls-readCalls, message.ReadBytes-readBytes
 	if err != nil {

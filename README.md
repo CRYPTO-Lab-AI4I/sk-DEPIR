@@ -311,8 +311,11 @@ The next execution change is implemented as an explicit
 [persistent coefficient workspace](experiments/streaming-workspace/report.md):
 `-resident-scope pipeline` keeps one admitted RAM allocation across preparation,
 transforms,products and promotion,then flushes once before output ordering.
-CPU/GPU component validation is pending;the existing transform-scoped path remains
-available. Native RAM representation and streamed transport remain subsequent work.
+CPU/GPU component validation95592 passed. Full caching reduced coefficient time
+by5.4% CPU/7.5% GPU; partial CPU caching regressed12.8%, so defaults remain
+unchanged. Explicit `-resident-format native` now retains typed RAM values under
+pipeline scope; [equal-budget/coverage validation](experiments/streaming-native-workspace/report.md)
+is the next bounded CPU/GPU measurement. Streamed transport remains subsequent work.
 
 ## Implementation and validation history
 

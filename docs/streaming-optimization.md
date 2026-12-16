@@ -976,11 +976,45 @@ new shared lifetime or continue selector-only milestones. Ask the user only for
 non-obvious design/resource decisions;preserve automatic job handoffs/notices.
 
 
-Coefficient-workspace CPU/GPU component gate **95592 submitted**;
+Coefficient-workspace CPU/GPU component gate **95592 passed**;
 [source/receipt/resources/results](../experiments/streaming-workspace/report.md#submitted95592).
-The completion notifier resumes saved-evidence review automatically. No resource
+Full caching reduced coefficient time5.4% CPU/7.5% GPU; partial CPU regressed12.8%.
+Keep transform scope available and defaults unchanged. No resource
 increase,full-client latency benchmark or full-size job. Continue execution work
 after the gate:typed native RAM fields under the same byte budget and at matched
 coverage,then reuse bounded staging and complete streamed source/sink composition.
 Do not request another go-ahead for obvious work;ask only about a non-obvious
 tradeoff/resource decision. Preserve long-job handoff/no-polling rules.
+
+
+### Typed RAM execution and subsequent work (STREAM-089)
+
+Implemented explicit native pipeline storage: typed values replace serialized RAM
+slots, reusing the existing arithmetic and checked backing codecs. Cached field
+packing is removed; final flush serializes bounded tiles once. Plans charge actual
+32/64-bit arrays. Preserve serialized RAM and per-transform retention because native
+values cover fewer elements at equal RAM (s18:8 versus5 bytes/value). No default
+promotion without timing evidence.
+
+1. [Bounded CPU/GPU comparison](../experiments/streaming-native-workspace/report.md):
+   retained genuine s10 coefficients, six choices per backend, comparing equal RAM
+   and equal coverage at partial/full retention. Include preparation, all five FFTs,
+   products, promotion and final flush/fsync. Verify independent canonical hashes,
+   s4/s18 prefix arithmetic, race/error paths. Supplement with s16/s18-width host
+   read/modify/write primitives; these isolate common storage, not full encoding.
+2. Use that result to remove remaining staging copies where a native cached tile
+   can be borrowed safely by existing kernels; otherwise reuse bounded buffers.
+   Document ownership, padding, synchronous/asynchronous lifetimes and fallback.
+   Compare representative CPU/GPU kernels and coefficient work, not every full
+   memory point. Preserve fitting faster paths when coverage loss dominates.
+3. Compose streamed source/sink adapters with explicit integrity and final commit
+   semantics. Keep random-access private work separate from streamed preprocessing,
+   input and canonical output; report scratch requirements and bounded buffering.
+4. Extend constraint-driven selection using the measured component costs and
+   historical endpoints. Keep hardware, CPU workers, device limits and unknown
+   regions explicit. A full benchmark is warranted only for substantial unresolved
+   uncertainty, not each RAM setting or another selector-only milestone.
+
+Current validation uses the unchanged admitted one-H200/four-core/16-GiB request
+with12-GiB RSS guard,512-MiB owned-device cap,2-GiB retained cache,4-GiB scratch and
+30-minute scheduler cutoff. No full-size encoding or new runtime projection.

@@ -15,15 +15,16 @@ import (
 // explicit. The source is rechecked around the whole operation, with two private
 // work files and bounded source/transform buffers; runtime/backend costs are extra.
 func fileCyclicCoefficients[Word transposeWord](code *streamingCodeFile, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64)) (fileFFTStats, error) {
-	return fileCyclicCoefficientsWorkspace(code, prefix, full, first, second, message, prefixBackend, fullBackend, prefixProduct, fullProduct, notice, 0)
+	return fileCyclicCoefficientsWorkspace(code, prefix, full, first, second, message, prefixBackend, fullBackend, prefixProduct, fullProduct, notice, coefficientMemory{})
 }
 
-func fileCyclicCoefficientsWorkspace[Word transposeWord](code *streamingCodeFile, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64), poolBytes uint64) (fileFFTStats, error) {
+func fileCyclicCoefficientsWorkspace[Word transposeWord](code *streamingCodeFile, prefix, full fileFFTPlan, first, second *os.File, message io.ReaderAt, prefixBackend, fullBackend fileFFTBackend[Word], prefixProduct, fullProduct func([]Word, []Word) error, notice func(string, uint64, uint64), memory coefficientMemory) (fileFFTStats, error) {
 	var stats fileFFTStats
 	if code == nil || message == nil || prefixProduct == nil || fullProduct == nil {
 		return stats, fmt.Errorf("coefficient code/input/products")
 	}
-	workspace := &coefficientWorkspace{capacity: poolBytes}
+	poolBytes := memory.bytes
+	workspace := &coefficientWorkspace{capacity: poolBytes, format: memory.format, width: full.Options.Width, fieldBits: full.Options.FieldBits, flushWords: min(uint64(1<<20), prefix.TileWords, full.TileWords)}
 	if poolBytes != 0 {
 		for _, p := range []fileFFTPlan{prefix, full} {
 			if !p.Options.InPlace || p.Options.ResidentBytes != 0 || p.HostPayloadBytes > p.Options.HostLimit || poolBytes > p.Options.HostLimit-p.HostPayloadBytes {
@@ -68,7 +69,7 @@ func fileCyclicCoefficientsWorkspace[Word transposeWord](code *streamingCodeFile
 			if inverse {
 				phase = "full-inverse"
 			}
-			if workspace.resident == nil {
+			if workspace.resident == nil && workspace.native == nil {
 				return applyFileFFT(full, first, second, inverse, fullBackend, notify(phase))
 			}
 			return applyFileFFTRegions(full, region, region, inverse, fullBackend, notify(phase))
@@ -84,7 +85,7 @@ func fileCyclicCoefficientsWorkspace[Word transposeWord](code *streamingCodeFile
 				notice("full-spectrum-product", done, total)
 			}
 		}
-		if workspace.resident == nil {
+		if workspace.resident == nil && workspace.native == nil {
 			current, e = filePointwise(first, spectrum, 0, h.N, full.TileWords, full.Options.HostLimit, fullProduct, pointNotice, full.Options.FieldBits)
 		} else {
 			current, e = pointwiseFileRegion(region, spectrum, 0, h.N, full.TileWords, full.Options.HostLimit, fullProduct, pointNotice)

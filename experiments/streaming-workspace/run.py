@@ -12,6 +12,9 @@ BASE=runpy.run_path(str(ROOT/'experiments/streaming-coefficient-profile/run.py')
 BASE['main'].__globals__['HERE']=HERE
 EXPECTED=('file','transform-partial','pipeline-partial','transform-full','pipeline-full')
 SOURCE=ROOT/'experiments/streaming-runtime-model/runs/model-01/results.json'
+NUMERICAL='TestStreamingWorkspaceCoefficientProfile'
+QUICK='^TestStreaming(Workspace(Views|Admission|FlushFailure|PrefixReference)|Resident(Extent|Failures|FlushError|Admission|PackedRegion)|PublicRecovery)$'
+RACE='^TestStreaming(Workspace(Views|FlushFailure)|Resident(Extent|Failures|FlushError|PackedRegion))$'
 
 
 def verify(rows):
@@ -62,12 +65,12 @@ def workload(run,source,cache,out,record,env,go):
     record['library']=dict(path=str(library),bytes=library.stat().st_size,sha256=hashlib.sha256(library.read_bytes()).hexdigest())
     env.update(PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     # Neither selector matches the saved-data replay tests or timed profile.
-    checks='^TestStreaming(Workspace(Views|Admission|FlushFailure|PrefixReference)|Resident(Extent|Failures|FlushError|Admission|PackedRegion)|PublicRecovery)$'
+    checks=QUICK
     run('ordinary-and-numeric-checks',[binary,'-test.run='+checks,'-test.v','-test.timeout=120s'],source,135)
-    run('race-checks',[go,'test','-race','./encoding/liftrs-shared','-run','^TestStreaming(Workspace(Views|FlushFailure)|Resident(Extent|Failures|FlushError|PackedRegion))$','-count=1','-timeout=60s'],source,240)
+    run('race-checks',[go,'test','-race','./encoding/liftrs-shared','-run',RACE,'-count=1','-timeout=60s'],source,240)
     env.update(PIR_WORKSPACE_MANIFEST=str(manifest),PIR_WORKSPACE_OUT=str(out),PIR_WORKSPACE_CACHE=str(cache/'data'))
     (cache/'data').mkdir()
-    run('coefficients',[binary,'-test.run=^TestStreamingWorkspaceCoefficientProfile$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')],source,615)
+    run('coefficients',[binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout=600s','-test.cpuprofile='+str(out/'cpu.pprof')],source,615)
     record['cases']=verify(json.loads((out/'cases.json').read_text()))
     run('profile',[go,'tool','pprof','-top','-nodecount=30',binary,out/'cpu.pprof'],source,60)
     record['payloads']={}

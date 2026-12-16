@@ -1119,8 +1119,44 @@ cover the shared private workspace,not immutable preprocessing/input or physical
 hardware traffic. Dirty flush errors prevent publication;failed work is not a
 restart checkpoint. Output ordering currently consumes the final flushed file.
 
-The shared representation remains serialized:packing conversion and disk extents
-are still present. Native RAM layout and stream adapters remain subsequent work.
+The default shared representation remains serialized; typed native RAM is an
+explicit alternative below. Backing disk extents remain present. Stream adapters
+remain subsequent work.
 Independent per-transform JSON cost curves are rejected for this scope because
 its lifetime and I/O differ;use calibrated pipeline anchors/custom models when
-available. [Implementation/invariants and pending CPU/GPU component validation](../experiments/streaming-workspace/report.md).
+available. [Implementation/invariants and verified CPU/GPU component validation](../experiments/streaming-workspace/report.md).
+
+
+### Typed native RAM values
+
+`ResidentFormat: "native"` / `-resident-format native` requires pipeline scope and
+retains arithmetic values in typed32/64-bit arrays. Empty/`serialized` retains the
+serialized cache. This flag controls **RAM** representation; `FieldPacking` still
+controls the backing file, and canonical output remains tightly packed.
+
+```sh
+pir-encode -config recipe.json -disk-mode reuse \
+  -resident-scope pipeline -resident-format native \
+  -resident-bytes 268435456 -dry-run
+```
+
+The shared allocation is the maximum requested retained bytes, rounded down to a
+whole native word and clipped to N values. `ResidentPoolBytes` reports actual
+bytes charged throughout host admission, in addition to buffers, metadata and
+runtime headroom. Sub-word capacity retains no values. Same RAM can cover fewer
+values: s18 uses8 RAM bytes versus5 packed backing bytes per value; matching cached
+coverage costs60% more RAM. s16 uses4 bytes in either format. Cached operations use
+typed copies and avoid packed conversion; uncached values still use checked codecs.
+A bounded staging buffer serializes final cached values once before output ordering.
+Byte views validate field padding; callers cannot access stale backing bytes through
+raw adapters. Write-before-read, flush-error propagation and backend independence
+remain the same. No new unsafe casts or asynchronous ownership are introduced.
+
+`Resident.CachedReadBytes`/`CachedWriteBytes` count avoided **serialized** bytes;
+`ResidentBytes` counts actual RAM; `FlushBytes` counts serialized bytes written.
+Thus native capacity need not equal flush bytes. Final flush and fsync belong inside
+coefficient timings. Neither mode reduces backing-file extents yet. [Measured
+serialized behavior](../experiments/streaming-workspace/report.md#verified-result95592)
+includes a partial-cache CPU regression, so selection must account for coverage,
+not assume more retention is faster. [Native comparison and limitations](../experiments/streaming-native-workspace/report.md).
+Native latency remains unmeasured; flags preserve alternatives and current defaults.
