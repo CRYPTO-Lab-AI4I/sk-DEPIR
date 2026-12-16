@@ -220,7 +220,8 @@ Capacity is `min(max(Prefix.ResidentBytes,Full.ResidentBytes),N*storedWidth)` an
 charged throughout principal admission. Public `ResidentPoolBytes` reports it.
 GPU/file capacity unchanged;runtime/RSS benefit unmeasured. [Focused CPU/GPU
 coefficient comparison and wide-field correctness checks](../experiments/streaming-workspace/report.md)
-are pending. No new full-size result/default change. Independent transform cost
+have **job95592 submitted**. [Receipt and locations](../experiments/streaming-workspace/report.md#submitted95592).
+No new full-size result/default change. Independent transform cost
 curves do not apply to this scope without new calibration.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 10:44 | STREAM-088 | Handoff | [Persistent coefficient workspace implemented; CPU/GPU95592 submitted](2026-12-16-1044-codex-stream-088-handoff.md) |
 | 2026-12-16 10:28 | STREAM-088 | Started | [Implement persistent shared coefficient workspace](2026-12-16-1028-codex-stream-088-started.md) |
 | 2026-12-15 23:06 | STREAM-087 | Completed | [95580 verified; independent phase planning and historical anchors validated](2026-12-15-2306-codex-stream-087-completed.md) |
 | 2026-12-15 22:57 | STREAM-087 | Started | [Verify95580 complete cost model and continue calibration](2026-12-15-2257-codex-stream-087-started.md) |

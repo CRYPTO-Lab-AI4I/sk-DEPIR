@@ -1,6 +1,6 @@
 # Persistent coefficient workspace
 
-STREAM-088, December16,2026. **Prepared; native CPU/GPU evidence pending.**
+STREAM-088, December16,2026. **Submitted95592; native CPU/GPU evidence pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [workspace owner](../../encoding/liftrs-shared/streaming_workspace.go),
@@ -121,3 +121,18 @@ output cache `.cache/liftrs/streaming-workspace/workspace-01/`. Exact revision,
 commands,source/plugin/payload/reference seals and resource observations are in
 the submission/worker records. Verify saved evidence after terminal notice,then
 continue execution improvements without requiring full-size timing at every point.
+
+
+## Submitted95592
+
+[Receipt](submission.json), literal source
+`82211fb4261ada656fb2f0b7d1a3a4243d1848a9`,1388 immutable build inputs checked.
+Ordinary scope/view/flush-error/resource/recovery/CLI and existing cache/planner
+regressions passed0.064/0.013 s;two controller checks passed. gofmt,whitespace,
+local Markdown targets,shell syntax,frozen source/native API references,verified
+retained code/input hashes,tools,fresh namespaces/free space and exact Slurm
+preflight passed. Results: `runs/workspace-01/`;log: `slurm-95592.log`;cache:
+`.cache/liftrs/streaming-workspace/workspace-01/`. Same admitted bounded resources,
+no full-client benchmark or full-size job. Native reference/race/coefficient results
+remain pending;notifier registered outside Git,no agent polling. Continue native
+RAM representation and bounded scratch reuse after verifying this execution gate.

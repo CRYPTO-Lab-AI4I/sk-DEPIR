@@ -1,0 +1,53 @@
+{
+  "job_id": "95592",
+  "name": "workspace-01",
+  "recorded_utc": "2026-12-16T10:43:03.054172+00:00",
+  "revision": "82211fb4261ada656fb2f0b7d1a3a4243d1848a9",
+  "source_preflight_inputs": 1388,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-workspace/slurm-%j.log",
+    "experiments/streaming-workspace/run.sbatch",
+    "workspace-01",
+    "--revision",
+    "82211fb4261ada656fb2f0b7d1a3a4243d1848a9"
+  ],
+  "results": "experiments/streaming-workspace/runs/workspace-01",
+  "log": "experiments/streaming-workspace/slurm-95592.log",
+  "cache": ".cache/liftrs/streaming-workspace/workspace-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/120s reference+15s flush/60s race test/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User directed autonomous execution improvements using component measurements after95580. Same admitted bounded resources,no full database performance run or resource increase.",
+  "scope": "Persistent coefficient workspace versus uncached/per-transform storage on retained s10 input,CPU/GPU partial/full caches. Coefficient-stage timings only;independent s4/s18 prefix reference and focused race checks. No full-size encoding,model/default promotion or disk-capacity claim.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "82211fb4261ada656fb2f0b7d1a3a4243d1848a9",
+    "source_preflight_inputs": 1388,
+    "recorded_utc": "2026-12-16T10:42:29.974955+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "passed",
+    "fresh_namespaces": true,
+    "free_bytes": 11702777151488,
+    "ordinary_tests": "passed",
+    "controller_tests": "passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-workspace/slurm-%j.log",
+        "experiments/streaming-workspace/run.sbatch",
+        "workspace-01",
+        "--revision",
+        "82211fb4261ada656fb2f0b7d1a3a4243d1848a9"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95591 to start at 2026-12-16T11:42:32 a using 4 processors on nodes gnode01 in partition gpuq\n"
+    }
+  }
+}
