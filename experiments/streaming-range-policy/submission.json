@@ -1,0 +1,54 @@
+{
+  "job_id": "95799",
+  "name": "policy-01",
+  "recorded_utc": "2026-12-16T16:34:56.350241+00:00",
+  "revision": "d2b1910d98126c9f201611f4bc370f21b3db16e9",
+  "source_preflight_inputs": 1428,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-range-policy/slurm-%j.log",
+    "experiments/streaming-range-policy/run.sbatch",
+    "policy-01",
+    "--revision",
+    "d2b1910d98126c9f201611f4bc370f21b3db16e9"
+  ],
+  "results": "experiments/streaming-range-policy/runs/policy-01",
+  "log": "experiments/streaming-range-policy/slurm-95799.log",
+  "cache": ".cache/liftrs/streaming-range-policy/policy-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/local120s+15s/policy240s+15s/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized obvious continuation under unchanged bounded resources; upload explicitly kept generic. No increased resource admission or full-size benchmark.",
+  "scope": "Real low/high RAM-selected s6 CPU/GPU HTTP-input encoding,independent output oracle;retained95786 exact cost anchors and local fresh/recovery checks. No cloud protocol,full-size ETA or default promotion.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "d2b1910d98126c9f201611f4bc370f21b3db16e9",
+    "source_preflight_inputs": 1428,
+    "recorded_utc": "2026-12-16T16:34:20.147065+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "0bb745a98bc0d899a97540bd5ef310f9817ca6ea648cf0c71ea94ddaa40de73d",
+    "numerical_source_matches": 40,
+    "fresh_namespaces": true,
+    "free_bytes": 11702392324096,
+    "ordinary_tests": "CUDA-free library/CLI0.078s/0.014s;tagged native/CUDA compile and plan0.005s;no GPU execution",
+    "controller_tests": "two policy,three HTTP and three shared range tests passed;shell syntax and resource --check passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-range-policy/slurm-%j.log",
+        "experiments/streaming-range-policy/run.sbatch",
+        "policy-01",
+        "--revision",
+        "d2b1910d98126c9f201611f4bc370f21b3db16e9"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95798 to start at 2026-12-16T17:37:32 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

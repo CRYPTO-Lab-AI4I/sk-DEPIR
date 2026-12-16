@@ -1194,3 +1194,10 @@ validate models against historical endpoints without treating local filesystem
 and network timing boundaries as interchangeable. Generic upload remains the
 user's decision until storage is chosen. Do not silently select slower modes,
 change existing defaults or claim globally optimal encoding.
+
+
+Policy integration **95799 submitted** under unchanged one-H200/four-core/16-GiB
+host admission; [receipt/source/resources](../experiments/streaming-range-policy/report.md#submitted95799).
+1428 frozen inputs,40 unchanged numerical sources and retained anchor SHA checked.
+Completion notifier registered outside Git; no monitoring. Await notice before
+reviewing evidence or continuing dependent component-model work.

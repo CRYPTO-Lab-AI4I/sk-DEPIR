@@ -1,6 +1,6 @@
 # RAM-selected streaming range client
 
-STREAM-095, December16,2026. **Prepared; actual CPU/GPU execution pending.**
+STREAM-095, December16,2026. **Submitted95799; actual CPU/GPU execution pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [policy implementation](../../encoding/liftrs-shared/streaming_range_policy.go),
@@ -82,3 +82,19 @@ is transport-aware component forecasts using existing numerical measurements,
 explicit request/chunk amplification and upload/commit costs, not a full-size run.
 No universal cost model, CLI wiring, real network estimate, s18 default/ETA change,
 unfinished restart or masking is established by this gate.
+
+
+## Submitted95799
+
+[Receipt](submission.json) pins source
+`d2b1910d98126c9f201611f4bc370f21b3db16e9`;1428 frozen build inputs checked.
+All40 C++/CUDA numerical sources match95786; anchor SHA, source paths, available
+tools, fresh namespaces, free space and scheduler preflight passed. No change to
+the admitted resources above. Results `runs/policy-01/`; log `slurm-95799.log`;
+retained cache `.cache/liftrs/streaming-range-policy/policy-01/`.
+
+Completion notifier registered outside Git after loading its Slurm module; no
+scheduler polling or result inspection after submission. After terminal notice,
+verify receipt/source/library/payload/profile seals, local independent hashes,
+all four selected executions, exclusion counts, budgets and timing boundaries.
+Then proceed to component forecasting, retaining the generic upload interface.
