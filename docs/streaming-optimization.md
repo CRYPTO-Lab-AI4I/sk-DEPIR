@@ -1044,3 +1044,7 @@ will compare same-capacity native copy/borrow, partial/full, plus focused indepe
 s4/s18 arithmetic and race/error checks. No full-size job or default promotion.
 After evidence, continue bounded scratch reuse and streamed adapter composition
 rather than another selector-only milestone or a benchmark at every memory point.
+
+Borrowed-tile CPU/GPU component job **95611 submitted** under the unchanged budget;
+[frozen source, receipt and locations](../experiments/streaming-borrowed-tiles/report.md#submitted95611).
+No agent polling; terminal notice resumes evidence review and execution work.

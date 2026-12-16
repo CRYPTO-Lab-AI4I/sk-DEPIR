@@ -1,6 +1,6 @@
 # Borrowed native coefficient tiles
 
-STREAM-090, December16,2026. **Implemented; CPU/GPU timing pending.**
+STREAM-090, December16,2026. **Submitted95611; CPU/GPU timing pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared native update helper](../../encoding/liftrs-shared/streaming_native_workspace.go),
@@ -101,3 +101,20 @@ Expected results `runs/borrow-01/`; log `slurm-<job>.log`; retained cache
 payload seals and all saved checks after completion notice, then use measured
 component confidence to continue bounded scratch reuse and streamed adapter
 composition. No default promotion or end-to-end rerun for every memory point.
+
+
+## Submitted95611
+
+[Receipt](submission.json) pins literal source
+`dc7f11033f67c4df702e41ce86a3335ffefb0421`;1400 frozen build inputs checked.
+Tools, input seals, source paths, fresh namespaces, free space, local checks,
+wrapper syntax and exact scheduler preflight passed. Latest ordinary Go checks:
+library0.072 s/CLI0.014 s. Initial explicit-false CLI assertion reused a decoded
+JSON report whose omitted false field retained the earlier true value; resetting
+the test destination corrected that test-only issue before final checks/submission.
+
+Results `runs/borrow-01/`; log `slurm-95611.log`; retained cache
+`.cache/liftrs/streaming-borrowed-tiles/borrow-01/`. Unchanged admitted resources;
+notifier registered outside Git. No agent polling or post-submission result
+inspection. Verify saved evidence after terminal notice, then continue bounded
+scratch reuse and stream composition using reasonable component confidence.

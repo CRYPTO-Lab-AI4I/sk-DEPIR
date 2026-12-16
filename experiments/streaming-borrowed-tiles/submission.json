@@ -1,0 +1,53 @@
+{
+  "job_id": "95611",
+  "name": "borrow-01",
+  "recorded_utc": "2026-12-16T11:27:32.895014+00:00",
+  "revision": "dc7f11033f67c4df702e41ce86a3335ffefb0421",
+  "source_preflight_inputs": 1400,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-borrowed-tiles/slurm-%j.log",
+    "experiments/streaming-borrowed-tiles/run.sbatch",
+    "borrow-01",
+    "--revision",
+    "dc7f11033f67c4df702e41ce86a3335ffefb0421"
+  ],
+  "results": "experiments/streaming-borrowed-tiles/runs/borrow-01",
+  "log": "experiments/streaming-borrowed-tiles/slurm-95611.log",
+  "cache": ".cache/liftrs/streaming-borrowed-tiles/borrow-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/120s reference+15s flush/60s race test/600s numerical+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User directed autonomous execution improvements using component measurements after95580/95592/95609. Same admitted bounded resources,no full database performance run or resource increase.",
+  "scope": "Eight CPU/GPU coefficient-stage samples,partial/full native RAM copy versus borrowed whole tiles;same capacity,host/device plans,logical/private I/O and independent oracle;s4/s18 prefix arithmetic and focused race/errors. No full-size encoding,general RAM curve or default promotion.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "dc7f11033f67c4df702e41ce86a3335ffefb0421",
+    "source_preflight_inputs": 1400,
+    "recorded_utc": "2026-12-16T11:26:54.688172+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "passed",
+    "fresh_namespaces": true,
+    "free_bytes": 11702597844992,
+    "ordinary_tests": "passed",
+    "controller_tests": "passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-borrowed-tiles/slurm-%j.log",
+        "experiments/streaming-borrowed-tiles/run.sbatch",
+        "borrow-01",
+        "--revision",
+        "dc7f11033f67c4df702e41ce86a3335ffefb0421"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95610 to start at 2026-12-16T12:27:10 a using 4 processors on nodes gnode01 in partition gpuq\n"
+    }
+  }
+}

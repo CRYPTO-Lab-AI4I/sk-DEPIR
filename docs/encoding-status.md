@@ -258,8 +258,8 @@ Backing-file/device capacity unchanged; full-size projections remain unchanged.
 New explicit `ResidentBorrow`/`-resident-borrow` allows synchronous fused Taylor
 and vector kernels to mutate fully cached native tiles directly; partial tiles
 and read-ahead retain staging. No added principal RAM, I/O, or arithmetic;
-[bounded CPU/GPU comparison](../experiments/streaming-borrowed-tiles/report.md)
-is pending. No new s16–s20 encoding claim or automatic format/default selection.
+[bounded CPU/GPU comparison95611](../experiments/streaming-borrowed-tiles/report.md#submitted95611)
+is submitted; timings pending. No new s16–s20 encoding claim or automatic format/default selection.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
