@@ -1244,3 +1244,12 @@ numerical/traffic coverage from existing kernels/verified endpoints with stated
 uncertainty,then expose shared range policy through client configuration. Full-size
 network amplification,real transport calibration and generic-upload durability
 remain explicit gaps; user storage choice is still deferred.
+
+
+The next traffic-coverage step is implemented analytically: sequential P/spectrum
+and packed-input passes,tail-padding check and verified-chunk/cache rounding.
+The planner is constant-space and performs no input I/O; small read-pattern
+checks and saved CPU/GPU counters validate its schedule. Header-only s16–s20
+arithmetic does not claim full-size measurements. This separates public-source
+transfer demand from repeated private FFT traffic without a new encoding run.
+Numerical/real-transport calibration and configuration integration remain next.

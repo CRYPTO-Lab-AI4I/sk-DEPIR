@@ -315,7 +315,10 @@ failure remains documented. Corrective **95805 passed** all four actual low/high
 CPU/GPU selections and independent outputs,local fresh/recovery,race and resource
 checks. [Verified timings and units](../experiments/streaming-range-policy/report.md#verified-result95805).
 The range-specific component model now composes explicit numerical/private-I/O,
-fetch/verification,upload and commit costs. Unknown throughput,options/chunks and
+fetch/verification,upload and commit costs. A constant-space analytical input
+traffic planner counts shared sequential P/spectrum/input passes and chunk
+rounding; it matches the small saved backend counters. No full-size transfer
+measurement is claimed. Unknown throughput,options/chunks and
 cache capacities remain uncalibrated; [offline replay and assumptions](../experiments/streaming-range-model/report.md).
 [API and limitations](streaming-transport.md#ram-and-runtime-selection),
 [validation plan](../experiments/streaming-range-policy/report.md).

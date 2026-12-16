@@ -1,6 +1,6 @@
 # Range-client component cost model
 
-STREAM-097, December16,2026. **Implemented; offline replay prepared.**
+STREAM-097, December16,2026. **Initial offline replay passed; analytical cold-input replay prepared.**
 [Runner](run.py), [model](../../encoding/liftrs-shared/streaming_range_model.go),
 [ordinary arithmetic/validation tests](../../encoding/liftrs-shared/streaming_range_model_test.go),
 [CPU/GPU evidence replay](../../encoding/liftrs-shared/streaming_range_model_replay_test.go),
@@ -36,14 +36,15 @@ profiled observations do not calibrate s16–s18 or consumer hardware.
 
 Assume100 MiB/s verified input service,20 MiB/s upload and50-ms commit,then compare
 0 versus5-ms per synchronous source-call overhead. These are hypothetical scenario
-parameters,not measured network rates. Both source lifetime counters are used as
-conservative per-call demands,including constructor calls; this deliberately
-slightly overcounts range-encode work.535 such calls add2.675 seconds at5 ms.
+parameters,not measured network rates. The initial replay uses source lifetime counters as conservative per-call demands,
+including constructor calls. The updated replay uses the analytical cold-cache
+source schedule below; both give535 calls for this fixture,adding2.675 seconds at5 ms.
 Upload uses one aggregate service unit with zero per-call latency because actual
 sink call counts were not retained; no remote request-count claim is made.
 Trusted chunk sizes37/17 bytes are tiny integration fixtures,not recommended
 production boundaries. Artifact size is not assumed to describe full-size
-repeated fetches. Full-size network amplification remains unmeasured.
+repeated fetches. Full-size network amplification remains unmeasured; the current deterministic
+source schedule now has the explicit cold-cache forecast below.
 
 For both backends and two RAM budgets,the model/ranker should keep serialized
 low-memory and native high-memory choices; unknown schedules stay excluded.
@@ -73,3 +74,34 @@ range policy through client configuration. Source manifests,transport buffers,
 private scratch,durability,hardware availability and unknown regions remain
 explicit. Upload stays generic; full-size remote ETA and s18 feasibility are not
 established by hypothetical scenarios. No full end-to-end benchmark is proposed.
+
+
+## Analytical input traffic
+
+[Planner](../../encoding/liftrs-shared/streaming_range_traffic.go),
+[ordinary read-pattern checks](../../encoding/liftrs-shared/streaming_range_traffic_test.go).
+`PlanStreamingRangeInputTraffic` uses constant space/time and no source I/O:
+P preparation reads its first K coefficients sequentially; the spectrum product
+reads its section sequentially; packed-message preparation reads its bytes
+sequentially after a possible tail-padding check. Both numerical backends share
+these source passes. Internal FFT/workfile passes are separate and do not imply
+repeated preprocessing downloads. Whole-chunk rounding,section boundary reuse,
+partial tails and the single cached chunk are counted arithmetically.
+
+Forecast starts cold,excludes constructor/header access and may overcount an
+already warm first chunk. Retries,failed reads,concurrent reader use or a changed
+schedule require a different forecast. Source manifests fix chunk boundaries;
+no automatic rechunking. Byte-at-a-time,unaligned,ordinary and whole-object chunks
+are checked against actual verified ReaderAt calls on both backend plans; header-
+only s16–s20 arithmetic runs without allocating domain arrays. Large planning
+examples use explicit4-GiB host caps/64-MiB tiles/4096 output buckets solely to
+admit existing output metadata; no such allocation or capacity run is performed.
+
+Updated offline replay uses this forecast for each of the four95805 plans and
+checks agreement with saved source lifetime counters. Equality is fixture-specific:
+its header shares the first P chunk,and cold planning replaces that earlier fetch.
+Do not treat this coincidence as a general equality of per-call/lifetime counters.
+Numerical residuals still come only from the verified tiny samples; this expands
+traffic planning,not calibrated full-size numerical runtime or consumer throughput.
+Initial `replay-01` remains unchanged and pinned to46e2f165; use a fresh name for
+updated source. No additional encoding or GPU job is needed for this arithmetic.

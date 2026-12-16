@@ -43,7 +43,17 @@ func TestStreamingRangeModelReplay(t *testing.T) {
 		r := row.Result.Result
 		p := r.Plan
 		local := r.TotalSeconds - r.InputFetchSeconds - r.ProvisionalWriteSeconds - r.CommitSeconds
-		cases = append(cases, StreamingRangeRuntimeCase{Header: p.Numerical.Header, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: local, Code: StreamingRangeTraffic{r.CodeSourceStats.FetchCalls, r.CodeSourceStats.FetchedBytes}, Message: StreamingRangeTraffic{r.MessageSourceStats.FetchCalls, r.MessageSourceStats.FetchedBytes}, Upload: StreamingRangeTraffic{1, r.Commit.Bytes}, Provenance: "95805 measured nontransport residual;source lifetime counters used as conservative demand", Uncertainty: "s6 profiled single sample;demand includes constructor calls;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast"})
+		demand, e := PlanStreamingRangeInputTraffic(p)
+		if e != nil {
+			t.Fatal(e)
+		}
+		// Independent saved CPU/GPU fetch counts agree for this tiny cold-span
+		// fixture (its already fetched header lies in the same first P chunk).
+		if demand.Code.Calls != r.CodeSourceStats.FetchCalls || demand.Code.Bytes != r.CodeSourceStats.FetchedBytes || demand.Message.Calls != r.MessageSourceStats.FetchCalls || demand.Message.Bytes != r.MessageSourceStats.FetchedBytes {
+			t.Fatal("analytical traffic differs from saved evidence")
+		}
+
+		cases = append(cases, StreamingRangeRuntimeCase{Header: p.Numerical.Header, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: local, Code: demand.Code, Message: demand.Message, Upload: StreamingRangeTraffic{1, r.Commit.Bytes}, Provenance: "95805 measured nontransport residual;analytical cold-cache input demand", Uncertainty: "s6 profiled single sample;cold cache may overcount an already warm first P chunk;constructor excluded;one aggregate upload service unit with zero per-call latency;not isolated compute or full-size forecast"})
 	}
 	var forecasts []map[string]any
 	for _, latency := range []float64{0, .005} {

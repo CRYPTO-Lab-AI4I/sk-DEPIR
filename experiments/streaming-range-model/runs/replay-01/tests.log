@@ -1,0 +1,10 @@
+=== RUN   TestStreamingRangeModelReplay
+--- PASS: TestStreamingRangeModelReplay (0.03s)
+=== RUN   TestStreamingRangeModelComposition
+--- PASS: TestStreamingRangeModelComposition (0.00s)
+=== RUN   TestStreamingRangeModelUnknown
+--- PASS: TestStreamingRangeModelUnknown (0.00s)
+=== RUN   TestStreamingRangeModelValidation
+--- PASS: TestStreamingRangeModelValidation (0.01s)
+PASS
+ok  	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	0.050s

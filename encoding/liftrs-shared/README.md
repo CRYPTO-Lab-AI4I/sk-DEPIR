@@ -1319,3 +1319,10 @@ uncalibrated. [Public model/units](../../docs/streaming-transport.md#explicit-co
 [ordinary tests](streaming_range_model_test.go),
 [offline CPU/GPU replay](../../experiments/streaming-range-model/report.md).
 No new numerical backend/default or full-size remote performance claim.
+
+`PlanStreamingRangeInputTraffic` forecasts shared sequential source passes with
+chunk rounding/padding/cache-boundary reuse without source I/O or domain arrays.
+It excludes construction and assumes cold caches; retries/concurrent use remain
+outside the forecast. [Source](streaming_range_traffic.go),
+[read-pattern/large-header tests](streaming_range_traffic_test.go),
+[usage and limits](../../docs/streaming-transport.md#explicit-component-forecasts).

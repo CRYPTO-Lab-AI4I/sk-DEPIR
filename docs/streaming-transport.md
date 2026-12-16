@@ -264,3 +264,15 @@ result, err := liftrs.EncodeStreamingRangesWithBudget(code, inputReader, work,
 [Offline model replay](../experiments/streaming-range-model/report.md) uses saved
 s6 residuals and hypothetical transport rates,with constructor-counter overcount
 explicit. No new GPU job,full-size remote timing,cloud protocol or default change.
+
+
+`PlanStreamingRangeInputTraffic(plan)` supplies a constant-space cold-cache input
+forecast from the numerical plan and verification chunks. It counts sequential
+P/spectrum access,packed input and tail-padding check,whole-chunk rounding and
+section-boundary cache reuse. It performs no input I/O or domain allocation.
+Header construction remains separate; an already warm first chunk may reduce
+fetches. Private FFT/workfile I/O does not become repeated source downloads.
+Retries,failures,concurrent source use or future schedule changes require updated
+traffic assumptions. Both backend plans and saved95805 counters validate the small
+schedule; s16–s20 header arithmetic is not a full-size transfer measurement.
+[Derivation,tests and limits](../experiments/streaming-range-model/report.md#analytical-input-traffic).
