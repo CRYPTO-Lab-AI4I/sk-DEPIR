@@ -1,0 +1,103 @@
+# Borrowed native coefficient tiles
+
+STREAM-090, December16,2026. **Implemented; CPU/GPU timing pending.**
+[Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
+[controller tests](test_controller.py),
+[shared native update helper](../../encoding/liftrs-shared/streaming_native_workspace.go),
+[ordinary tests](../../encoding/liftrs-shared/streaming_borrow_test.go),
+[shared fused blocks](../../encoding/liftrs-shared/streaming_fft.go),
+[vector batches](../../encoding/liftrs-shared/streaming_vector_reads.go),
+[CPU/GPU coefficient and independent prefix fixture](../../encoding/liftrs-shared/streaming_workspace_cuda_test.go).
+Source revision/commands/environment and result paths will be pinned in the
+submission receipt and worker records. Uses the [verified native95609 baseline](../streaming-native-workspace/report.md#verified-result95609)
+and [retained independent s10 source/oracle95580](../streaming-runtime-model/report.md#verified-result95580).
+
+## Execution change, ownership and costs
+
+Optional `ResidentBorrow: true` / CLI `-resident-borrow` requires native pipeline
+storage. A shared word-store update helper passes a **whole cached tile** directly
+to the existing synchronous fused Taylor/vector callback, avoiding the copies from
+RAM to the word staging tile and back. Partially cached tiles use the existing
+checked read/callback/write sequence. Read-ahead retains its joined staging path;
+pointwise products, unfused Taylor windows and transpose keep their existing paths.
+No alternate encoder, arithmetic duplication or new unsafe cast.
+
+One mutex owns the tile until the callback has completed, including CPU workers
+and synchronous GPU transfers/kernels. Callbacks may mutate the borrowed slice
+but must not retain pointers or reenter the store. Same locks protect concurrent
+cache readers. Validate callback results before accepting a successful update.
+Mark dirty before calling the backend: failed callbacks may leave diagnostic
+partial values, but errors propagate and no successful publication follows.
+Final serialization/flush invariants remain unchanged. Actual staging arrays remain
+allocated/admitted for fallback, so no claimed RAM reduction from skipped copies.
+
+Cache coverage/RAM budget, disk extents, device buffers, arithmetic and logical
+I/O remain unchanged. No extra storage/transfer/compute mode is introduced; expected
+benefit is less host copying, with lock/dispatch overhead measured rather than
+assumed free. `BorrowedCalls`/`BorrowedValues` count successful in-place callbacks;
+one borrowed value avoids two word-staging copies. Existing cached byte counters
+still count serialized bytes, preserving normalized private I/O comparisons.
+Defaults and explicit native-copy/serialized/transform alternatives remain.
+CLI false overrides a true recipe; ordinary Go builds remain CUDA-free.
+[Public flags/limits](../../docs/streaming-client.md#borrowing-cached-native-tiles).
+
+## Component comparison and validation
+
+Genuine retained s10 code/input; four CPU workers, one H200 for GPU-assisted
+samples, reuse storage, byte backing/output, coalesced Taylor reads, fusion8,
+edge512,1-MiB storage tiles, small default Taylor batches, GPU blocks for CUDA.
+Eight samples: partial1-MiB native cache and full4-MiB native cache, each with copy
+or borrow on CPU-only and GPU-assisted. Pairwise host plans, owned device memory,
+cache capacity, logical/private file counts/bytes and coefficient/output hashes
+must match. Borrowed calls/values must be positive only when explicitly selected.
+Full-domain cases must have zero private backing reads and3 MiB final flush.
+
+Coefficient timer includes preparation, five FFTs, two products, promotion,
+final flush and fsync. Backend setup is timed separately. Canonical output oracle
+verification and retained coefficient copies are outside the timer. Results persist
+per sample before later work; CPU profile is retained. Fixed-order warm HPC NFS
+screening, not a statistical bound, consumer benchmark or full-client speedup.
+No new full-size encoding, s18 ETA or general RAM runtime curve.
+
+Independent quadratic prefix convolution tests s4/s18 fields, both backends,
+32/64-bit arithmetic, native/packed backing and cache boundaries across operand
+views, now with serialized/copy-native/borrow-native modes. Ordinary tests verify
+untouched staging on borrowed access, cache-crossing fallback, offset views, exact
+flushed values, error/dirty propagation, invalid kernel output, bounds, admission
+and public recovery. Concurrent cached reader/borrowed writer is race checked.
+Existing prefix and native failure tests remain; no external reference is replaced.
+
+## Resources, preflight and reproduction
+
+Unchanged HPC admission: one node/one H200/four CPU cores/16 GiB requested RAM,
+12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU cap (context extra),
+2 GiB new retained cache/4 GiB scratch,600-second numerical test plus15-second
+shutdown,1200-second controller/1800-second scheduler, no requeue.
+Go1.27.3/GCC14.2.0/CUDA12.9.1(sm90). Previous95609's twelve coefficient samples,
+five host cases, references and race checks took176.278 s controller. Eight
+samples plus expanded small prefix references are expected to fit3–10 minutes;
+this is an estimate, not a bound. No expensive setup/reference generation.
+Cache/source/inputs/output remain outside Git; small evidence is committed after
+verification. Job-side counted phase progress and periodic resources stay active;
+no agent monitoring after submission.
+
+CUDA-free focused library/CLI tests passed0.086/0.015 s. Two controller tests
+passed, including workload selection and accounting-corruption rejection. Check
+frozen source paths/API callbacks, input seals, tools, fresh output/cache paths,
+free space, shell syntax and exact scheduler request before submission. Native
+compilation, both backend references, races and timed samples run in the admitted
+allocation. Keep incomplete phases separate from successful evidence if it fails.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-borrowed-tiles -p test_controller.py
+python3 -B experiments/streaming-borrowed-tiles/run.py --check
+module load slurm/slurm/25.05 gcc/14.2.0 cuda12.9/toolkit/12.9.1
+sbatch --parsable --output=experiments/streaming-borrowed-tiles/slurm-%j.log experiments/streaming-borrowed-tiles/run.sbatch borrow-01 --revision <full-commit>
+python3 -B experiments/streaming-borrowed-tiles/analyze.py
+```
+
+Expected results `runs/borrow-01/`; log `slurm-<job>.log`; retained cache
+`.cache/liftrs/streaming-borrowed-tiles/borrow-01/`. Verify source/library/reference/
+payload seals and all saved checks after completion notice, then use measured
+component confidence to continue bounded scratch reuse and streamed adapter
+composition. No default promotion or end-to-end rerun for every memory point.

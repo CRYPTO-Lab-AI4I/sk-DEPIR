@@ -36,11 +36,13 @@ func fileVectorBatches[Word transposeWord](store *fileWordStore[Word], values []
 		for first := uint64(0); first < total; {
 			count := min(batch, total-first)
 			data := values[:count*length]
-			if err := store.Read(first*length, data); err != nil {
+			if err := store.update(first*length, data, func(tile []Word) error {
+				return rankVectorRowsLayout(tile, first, count, length, vectorWords, columns, inverse, backend.Vectors, backend.Layout, nil)
+			}); err != nil {
 				return err
 			}
-			if err := apply(data, first, count); err != nil {
-				return err
+			if notice != nil {
+				notice(first + count)
 			}
 			first += count
 		}

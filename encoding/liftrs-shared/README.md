@@ -1240,5 +1240,12 @@ coverage costs60% more cache RAM (8 versus5 bytes/value); equal RAM retains fewe
 values. [Implementation](streaming_native_workspace.go),
 [ordinary boundary/error/concurrency tests](streaming_native_workspace_test.go),
 [equal-budget/coverage CPU/GPU validation](../../experiments/streaming-native-workspace/report.md).
-Native timings, output-scope reuse and remote streams remain pending; independent
-per-transform runtime models cannot infer pipeline cost.
+Native95609 passed both backends: full cached coefficient work improved22.2% CPU/
+62.4% GPU with33.3% more RAM; partial coverage regressed. These small measurements
+do not establish a full-size curve. Optional `ResidentBorrow` removes staging
+copies for fully cached fused Taylor/vector tiles, with locked synchronous ownership,
+checked output and unchanged fallback/budgets. [Shared helper/tests](streaming_native_workspace.go),
+[focused boundary/error tests](streaming_borrow_test.go),
+[CPU/GPU comparison](../../experiments/streaming-borrowed-tiles/report.md).
+Output-scope reuse and remote streams remain pending; independent per-transform
+runtime models cannot infer pipeline cost.

@@ -11,6 +11,8 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	ResidentBorrow bool `json:",omitempty"`
+
 	ResidentFormat                                            string `json:",omitempty"` // Empty/serialized or explicit native arithmetic words.
 	ResidentScope                                             string `json:",omitempty"` // Empty/transform or explicit pipeline cache lifetime.
 	VectorLayout                                              string `json:",omitempty"`
@@ -97,6 +99,9 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	if o.ResidentFormat == "native" && o.ResidentScope != "pipeline" {
 		return p, fmt.Errorf("native resident values require pipeline lifetime")
+	}
+	if o.ResidentBorrow && o.ResidentFormat != "native" {
+		return p, fmt.Errorf("resident borrowing requires native pipeline values")
 	}
 	poolBytes := uint64(0)
 	prefixOptions, fullOptions := o.Prefix, o.Full
@@ -246,7 +251,7 @@ func runFileClient[Word transposeWord](p fileClientPlan, code *streamingCodeFile
 	}
 	readCalls, readBytes := message.ReadCalls, message.ReadBytes
 	stage := time.Now()
-	stats.Coefficients, err = fileCyclicCoefficientsWorkspace(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat})
+	stats.Coefficients, err = fileCyclicCoefficientsWorkspace(code, p.Prefix, p.Full, first, second, message, backend.Prefix, backend.Full, backend.PrefixProduct, backend.FullProduct, notice, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat, borrow: p.Options.ResidentBorrow})
 	stats.CoefficientSeconds = time.Since(stage).Seconds()
 	stats.PackedInputReadCalls, stats.PackedInputReadBytes = message.ReadCalls-readCalls, message.ReadBytes-readBytes
 	if err != nil {

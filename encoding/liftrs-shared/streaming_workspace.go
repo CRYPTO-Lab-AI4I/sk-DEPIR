@@ -7,6 +7,7 @@ import (
 
 // coefficientMemory specifies private RAM capacity and its value representation.
 type coefficientMemory struct {
+	borrow bool
 	bytes  uint64
 	format string
 }
@@ -18,6 +19,7 @@ type coefficientMemory struct {
 // This write-before-read invariant permits zero initial backing-file loads.
 // Output ordering starts only after finish has flushed the final coefficients.
 type coefficientWorkspace struct {
+	borrow     bool
 	format     string
 	width      uint64
 	fieldBits  int
@@ -39,6 +41,7 @@ func (w *coefficientWorkspace) prepare(file *os.File, bytes uint64) error {
 		if err != nil {
 			return err
 		}
+		r.borrow = w.borrow
 		w.native = r
 		return nil
 	}

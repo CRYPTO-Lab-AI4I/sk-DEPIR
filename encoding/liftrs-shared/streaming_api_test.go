@@ -71,6 +71,7 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 	options := smallPublicClientOptions("cpu", "")
 	options.ResidentScope = scope
 	options.ResidentFormat = format
+	options.ResidentBorrow = format == "native"
 	options.Prefix.VectorWords, options.Full.VectorWords = vectorWords, vectorWords
 	if residentBytes != 0 {
 		options.DiskMode = "reuse"

@@ -129,6 +129,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	runtimeEnvironment := f.String("runtime-environment", "", "explicit hardware/storage calibration identity for runtime model")
 	ramBytes := f.Uint64("ram-bytes", 0, "client RAM allowance for runtime selection; not OS RSS enforcement")
 	ramHeadroom := f.Uint64("ram-headroom-bytes", 0, "explicit runtime/GC/queue/file-cache reserve within RAM allowance")
+	residentBorrow := f.Bool("resident-borrow", false, "explicit synchronous kernel borrowing of fully cached native tiles; requires resident-format native")
 	residentFormat := f.String("resident-format", "", "explicit serialized/native RAM values; native requires pipeline lifetime")
 	residentScope := f.String("resident-scope", "", "explicit transform/pipeline cache lifetime; pipeline retains one workspace across coefficient stages")
 	residentBytes := f.Uint64("resident-bytes", 0, "explicit retained RAM bytes; per transform or shared pipeline according to resident-scope; zero disables")
@@ -176,6 +177,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	// Omitted overrides preserve the recipe; explicit false/zero reset it.
 	f.Visit(func(v *flag.Flag) {
+		if v.Name == "resident-borrow" {
+			r.Options.ResidentBorrow = *residentBorrow
+		}
 		if v.Name == "gpu-blocks" {
 			r.Options.GPUBlocks = *gpuBlocks
 		}

@@ -238,10 +238,28 @@ uses32/64-bit arithmetic arrays while backing files/output retain existing packi
 Shared host cap uses native rather than stored width; effective capacity rounds down
 to whole words, clips to N values and is charged through phase admission. At s18,
 equal coverage uses8 RAM bytes versus5 serialized bytes per value (+60%); equal RAM
-therefore covers37.5% fewer values. At s16 both widths are4 bytes. Conversion savings,
-uncached I/O and latency await **submitted95609** [equal-budget/coverage CPU/GPU component tests](../experiments/streaming-native-workspace/report.md).
-Device memory/disk extents unchanged; no new s16–s20 encoding claim or automatic
-format selection. Existing faster fitting options remain explicit.
+therefore covers37.5% fewer values. At s16 both widths are4 bytes. **95609 passed** CPU/GPU coefficient/oracle, independent s4/s18 prefix, race and
+integrity checks. HPC/four CPU workers/one H200 for GPU-assisted samples:
+
+| s | Cached coverage / representation | Cache RAM | CPU coefficient runtime | GPU-assisted coefficient runtime |
+|---|---|---|---|---|
+|10|Partial serialized|0.75 MiB|4.011 seconds|2.739 seconds|
+|10|Partial native, equal RAM|0.75 MiB|4.226 seconds|2.927 seconds|
+|10|Partial native, equal coverage|1 MiB|4.373 seconds|2.893 seconds|
+|10|Full serialized|3 MiB|1.587 seconds|0.526 seconds|
+|10|Partial native, equal3-MiB RAM|3 MiB|2.198 seconds|0.898 seconds|
+|10|Full native, equal coverage|4 MiB|1.234 seconds|0.198 seconds|
+
+[Exact resources, raw results, I/O and common s16/s18-width host-storage probe](../experiments/streaming-native-workspace/report.md#verified-result95609).
+Coefficient timings include final flush/fsync, exclude setup/output-oracle work;
+these are not complete encodings. Native full coverage reduces22.2% CPU/62.4% GPU
+at33.3% more cache RAM. Partial native coverage regresses, including equal coverage.
+Backing-file/device capacity unchanged; full-size projections remain unchanged.
+New explicit `ResidentBorrow`/`-resident-borrow` allows synchronous fused Taylor
+and vector kernels to mutate fully cached native tiles directly; partial tiles
+and read-ahead retain staging. No added principal RAM, I/O, or arithmetic;
+[bounded CPU/GPU comparison](../experiments/streaming-borrowed-tiles/report.md)
+is pending. No new s16–s20 encoding claim or automatic format/default selection.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only

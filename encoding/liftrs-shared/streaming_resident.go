@@ -13,6 +13,7 @@ import (
 // measurements. ResidentBytes is a peak, while the other byte/call totals sum.
 // Load/Flush are included in complete encoding time, not FFT phase clocks.
 type ResidentIOStats struct {
+	BorrowedCalls, BorrowedValues                               uint64 `json:",omitempty"` // Successful synchronous updates; values avoid both staging copies.
 	ResidentBytes, ReadCalls, ReadBytes, WriteCalls, WriteBytes uint64
 	CachedReadBytes, CachedWriteBytes, LoadBytes, FlushBytes    uint64
 	Load, Flush                                                 time.Duration

@@ -313,9 +313,12 @@ The next execution change is implemented as an explicit
 transforms,products and promotion,then flushes once before output ordering.
 CPU/GPU component validation95592 passed. Full caching reduced coefficient time
 by5.4% CPU/7.5% GPU; partial CPU caching regressed12.8%, so defaults remain
-unchanged. Explicit `-resident-format native` now retains typed RAM values under
-pipeline scope; [equal-budget/coverage validation](experiments/streaming-native-workspace/report.md)
-is the next bounded CPU/GPU measurement. Streamed transport remains subsequent work.
+unchanged. Explicit `-resident-format native` retains typed RAM values under pipeline scope:
+[equal-budget/coverage validation95609](experiments/streaming-native-workspace/report.md#verified-result95609)
+passed. Full native caching reduced coefficient time22% CPU/62% GPU with33% more
+cache RAM; partial coverage regressed. Optional `-resident-borrow` now lets kernels
+use fully cached native tiles directly; [CPU/GPU comparison](experiments/streaming-borrowed-tiles/report.md)
+is pending. Streamed transport remains subsequent work.
 
 ## Implementation and validation history
 

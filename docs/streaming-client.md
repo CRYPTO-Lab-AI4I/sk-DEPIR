@@ -1159,4 +1159,29 @@ coefficient timings. Neither mode reduces backing-file extents yet. [Measured
 serialized behavior](../experiments/streaming-workspace/report.md#verified-result95592)
 includes a partial-cache CPU regression, so selection must account for coverage,
 not assume more retention is faster. [Native comparison and limitations](../experiments/streaming-native-workspace/report.md).
-Native latency remains unmeasured; flags preserve alternatives and current defaults.
+95609 passed: full native coverage reduced coefficient time22.2% CPU/62.4% GPU
+with33.3% extra cache RAM; partial coverage regressed. These are s10 coefficient
+measurements, not complete latency or full-size projections. Flags preserve
+alternatives and current defaults.
+
+
+### Borrowing cached native tiles
+
+`ResidentBorrow: true` / `-resident-borrow` requires native pipeline storage.
+Existing fused Taylor and synchronous vector kernels can then update a whole
+cached tile directly, avoiding the copies into/out of a word staging tile. Cache
+capacity, principal buffers, file/device sizes and logical I/O are unchanged;
+existing staging allocations remain available for fallback. Partially cached
+operations, unfused Taylor windows, pointwise products, transposes and vector
+read-ahead retain their existing staging paths. This is a bounded copy reduction,
+not full-array kernel execution or an additional parallel worker strategy.
+
+The callback borrows the slice only synchronously; it must not retain its pointer
+or reenter the store. A mutex spans native/GPU completion. Backend output retains
+field checks. Callback errors may leave diagnostic partial private data; errors
+propagate and cannot publish output. `Resident.BorrowedCalls` and `BorrowedValues`
+count successful borrowed updates; each value avoids two word-staging copies.
+Cached byte counters continue to count avoided serialized bytes. Explicit
+`-resident-borrow=false` or JSON false retains the native-copy reference, including
+when overriding a recipe. CPU-only builds still need no CUDA.
+[Implementation/tests and pending CPU/GPU timing](../experiments/streaming-borrowed-tiles/report.md).

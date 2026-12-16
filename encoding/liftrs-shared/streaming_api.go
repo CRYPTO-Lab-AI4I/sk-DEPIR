@@ -43,6 +43,8 @@ type StreamingOutputOptions struct {
 // not hard RSS limits. Allow runtime, allocator, heap, OS cache and GPU context
 // headroom beyond principal buffers. No fallback or automatic slower mode.
 type StreamingClientOptions struct {
+	ResidentBorrow bool `json:",omitempty"` // Explicit synchronous kernel access to fully cached native tiles; otherwise copy staging.
+
 	ResidentFormat                                                        string `json:",omitempty"` // Native retains arithmetic words; requires pipeline scope and changes cached coverage per byte.
 	ResidentScope                                                         string `json:",omitempty"` // Empty/transform caches one FFT; pipeline retains one shared private workspace across coefficients.
 	VectorLayout                                                          string `json:",omitempty"` // Empty/scalar keeps Go packing; native explicitly uses checked C++ transpose on existing tiles.
@@ -103,7 +105,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
 		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, ResidentBytes: t.ResidentBytes, HostLimit: o.HostBufferLimit}
 	}
-	p, err := newFileClientPlan(h, fileClientOptions{ResidentFormat: o.ResidentFormat, ResidentScope: o.ResidentScope, VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
+	p, err := newFileClientPlan(h, fileClientOptions{ResidentBorrow: o.ResidentBorrow, ResidentFormat: o.ResidentFormat, ResidentScope: o.ResidentScope, VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {
 		return out, err
 	}

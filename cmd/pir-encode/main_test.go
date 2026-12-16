@@ -325,7 +325,7 @@ func TestCommandNativeWorkspace(t *testing.T) {
 	r.Options.DiskMode = "reuse"
 	writeRecipe(t, path, r)
 	var out, logs bytes.Buffer
-	args := []string{"-config", path, "-dry-run", "-resident-scope", "pipeline", "-resident-format", "native", "-resident-bytes", "513"}
+	args := []string{"-config", path, "-dry-run", "-resident-scope", "pipeline", "-resident-format", "native", "-resident-bytes", "513", "-resident-borrow"}
 	if err := run(args, &out, &logs); err != nil {
 		t.Fatal(err)
 	}
@@ -333,9 +333,20 @@ func TestCommandNativeWorkspace(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &result); err != nil {
 		t.Fatal(err)
 	}
-	if result.Plan.ResidentPoolBytes != 512 || result.Plan.Options.ResidentFormat != "native" || logs.Len() != 0 {
+	if result.Plan.ResidentPoolBytes != 512 || !result.Plan.Options.ResidentBorrow || result.Plan.Options.ResidentFormat != "native" || logs.Len() != 0 {
 		t.Fatal("native pool override/rounding")
 	}
+	r.Options.ResidentBorrow = true
+	writeRecipe(t, path, r)
+	out.Reset()
+	result = report{}
+	if err := run(append(args[:len(args)-1], "-resident-borrow=false"), &out, &logs); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(out.Bytes(), &result); err != nil || result.Plan.Options.ResidentBorrow {
+		t.Fatal("explicit false did not override recipe", err)
+	}
+
 	if err := run(append(args, "-resident-scope", "transform"), &bytes.Buffer{}, &bytes.Buffer{}); err == nil {
 		t.Fatal("native per-transform cache")
 	}

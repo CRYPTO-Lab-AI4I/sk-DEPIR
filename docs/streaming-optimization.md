@@ -1019,7 +1019,28 @@ Current validation uses the unchanged admitted one-H200/four-core/16-GiB request
 with12-GiB RSS guard,512-MiB owned-device cap,2-GiB retained cache,4-GiB scratch and
 30-minute scheduler cutoff. No full-size encoding or new runtime projection.
 
-Native equal-budget/coverage component job **95609 submitted**; [frozen revision,
+Native equal-budget/coverage component job **95609 passed**; [frozen revision,
 receipt and locations](../experiments/streaming-native-workspace/report.md#submitted95609).
 Completion notice resumes evidence review and the next execution improvement; no
 agent monitoring or new full-client benchmark.
+
+
+### Native storage result and borrowed tiles (STREAM-090)
+
+95609 passed both backends and all reference/race/seal checks. Whole-domain native
+RAM reduced coefficient time22.2% CPU/62.4% GPU at33.3% extra cache RAM; partial
+native coverage regressed even at equal coverage. Keep format/lifetime choices
+explicit and preserve serialized alternatives; do not derive a full-size curve
+from these small samples. [Results and host primitive limits](../experiments/streaming-native-workspace/report.md#verified-result95609).
+
+Implemented the next execution improvement: explicit `ResidentBorrow` synchronously
+borrows whole native cached tiles for fused Taylor/vector kernels. Partial-cache,
+read-ahead and other operations retain existing staging. Lock across callback
+completion, validate backend output and propagate partial-work errors. Same cache
+capacity, principal RAM, files, device allocations and logical I/O. No extra
+parallelism or asynchronous lifetime; no claimed resource saving from buffers
+that remain admitted. [Eight CPU/GPU coefficient samples](../experiments/streaming-borrowed-tiles/report.md)
+will compare same-capacity native copy/borrow, partial/full, plus focused independent
+s4/s18 arithmetic and race/error checks. No full-size job or default promotion.
+After evidence, continue bounded scratch reuse and streamed adapter composition
+rather than another selector-only milestone or a benchmark at every memory point.

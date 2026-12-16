@@ -78,7 +78,11 @@ func checkWorkspacePrefix[Word transposeWord](t *testing.T, s int) {
 			if backend == "cuda" {
 				apply, mul = hybrid, gpuProduct
 			}
-			for _, format := range []string{"serialized", "native"} {
+			for _, mode := range []struct {
+				format string
+				borrow bool
+			}{{"serialized", false}, {"native", false}, {"native", true}} {
+				format := mode.format
 				capacities := []uint64{1, 7, 32*plan.Options.storedWidth() + 3, 256 * plan.Options.storedWidth()}
 				if format == "native" {
 					capacities = []uint64{width, 3 * width, 33 * width, 256 * width}
@@ -93,7 +97,7 @@ func checkWorkspacePrefix[Word transposeWord](t *testing.T, s int) {
 					if err != nil {
 						t.Fatal(err)
 					}
-					workspace := &coefficientWorkspace{capacity: capacity, format: format, width: width, fieldBits: fieldBits, flushWords: 8}
+					workspace := &coefficientWorkspace{borrow: mode.borrow, capacity: capacity, format: format, width: width, fieldBits: fieldBits, flushWords: 8}
 					stats, err := filePrefixProductWorkspace(plan, 256, 13, s, first, second, bytes.NewReader(fileFFTWordBytes(p, 4)), bytes.NewReader(fileFFTWordBytes(m, 4)), apply, mul, nil, workspace)
 					if err != nil {
 						t.Fatal(s, packed, backend, capacity, err)
@@ -132,13 +136,17 @@ func checkWorkspacePrefix[Word transposeWord](t *testing.T, s int) {
 	}
 }
 
-func TestStreamingWorkspaceCoefficientProfile(t *testing.T) { measureWorkspaceCoefficients(t, false) }
+func TestStreamingWorkspaceCoefficientProfile(t *testing.T) { measureWorkspaceCoefficients(t, "") }
 func TestStreamingNativeWorkspaceCoefficientProfile(t *testing.T) {
-	measureWorkspaceCoefficients(t, true)
+	measureWorkspaceCoefficients(t, "native")
 	measureNativeFieldStores(t)
 }
 
-func measureWorkspaceCoefficients(t *testing.T, nativeComparison bool) {
+func TestStreamingBorrowWorkspaceCoefficientProfile(t *testing.T) {
+	measureWorkspaceCoefficients(t, "borrow")
+}
+
+func measureWorkspaceCoefficients(t *testing.T, comparison string) {
 	manifest, out, cache := os.Getenv("PIR_WORKSPACE_MANIFEST"), os.Getenv("PIR_WORKSPACE_OUT"), os.Getenv("PIR_WORKSPACE_CACHE")
 	if manifest == "" || out == "" || cache == "" {
 		t.Skip("explicit coefficient workspace comparison")
@@ -163,14 +171,18 @@ func measureWorkspaceCoefficients(t *testing.T, nativeComparison bool) {
 	type choice struct {
 		name, scope, format string
 		bytes               uint64
+		borrow              bool
 	}
-	choices := []choice{{"file", "", "", 0}, {"transform-partial", "", "", 1 << 20}, {"pipeline-partial", "pipeline", "", 1 << 20}, {"transform-full", "", "", 3 << 20}, {"pipeline-full", "pipeline", "", 3 << 20}}
-	if nativeComparison {
-		choices = []choice{{"serialized-partial", "pipeline", "serialized", 3 << 18}, {"native-partial-budget", "pipeline", "native", 3 << 18}, {"native-partial-coverage", "pipeline", "native", 1 << 20}, {"serialized-full", "pipeline", "serialized", 3 << 20}, {"native-full-budget", "pipeline", "native", 3 << 20}, {"native-full-coverage", "pipeline", "native", 4 << 20}}
+	choices := []choice{{"file", "", "", 0, false}, {"transform-partial", "", "", 1 << 20, false}, {"pipeline-partial", "pipeline", "", 1 << 20, false}, {"transform-full", "", "", 3 << 20, false}, {"pipeline-full", "pipeline", "", 3 << 20, false}}
+	if comparison == "native" {
+		choices = []choice{{"serialized-partial", "pipeline", "serialized", 3 << 18, false}, {"native-partial-budget", "pipeline", "native", 3 << 18, false}, {"native-partial-coverage", "pipeline", "native", 1 << 20, false}, {"serialized-full", "pipeline", "serialized", 3 << 20, false}, {"native-full-budget", "pipeline", "native", 3 << 20, false}, {"native-full-coverage", "pipeline", "native", 4 << 20, false}}
+	}
+	if comparison == "borrow" {
+		choices = []choice{{"partial-copy", "pipeline", "native", 1 << 20, false}, {"partial-borrow", "pipeline", "native", 1 << 20, true}, {"full-copy", "pipeline", "native", 4 << 20, false}, {"full-borrow", "pipeline", "native", 4 << 20, true}}
 	}
 	for _, choice := range choices {
 		for _, backend := range []string{"cpu", "cuda"} {
-			o := StreamingClientOptions{ResidentFormat: choice.format, ResidentScope: choice.scope, Backend: backend, Workers: 4, DiskMode: "reuse", FieldPacking: "byte", Prefix: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Full: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Output: StreamingOutputOptions{RecordPacking: "byte", Mode: "bucket", BucketBits: 8, TagBytes: 65536, BucketBytes: 4096, ChunkBytes: 65536}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20}
+			o := StreamingClientOptions{ResidentBorrow: choice.borrow, ResidentFormat: choice.format, ResidentScope: choice.scope, Backend: backend, Workers: 4, DiskMode: "reuse", FieldPacking: "byte", Prefix: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Full: StreamingTileOptions{TileBytes: 1 << 20, TransposeEdge: 512, FuseLevels: 8, TaylorReads: "coalesced", ResidentBytes: choice.bytes}, Output: StreamingOutputOptions{RecordPacking: "byte", Mode: "bucket", BucketBits: 8, TagBytes: 65536, BucketBytes: 4096, ChunkBytes: 65536}, HostBufferLimit: 32 << 20, BackendHostReserve: 8 << 20}
 			if backend == "cuda" {
 				o.GPUBlocks = true
 				o.CUDAPath = os.Getenv("PIR_GPU_PREPARATION_LIBRARY")
@@ -214,7 +226,7 @@ func measureWorkspaceCoefficients(t *testing.T, nativeComparison bool) {
 					streamTileEvent(choice.name+"-"+backend+"-"+stage, "progress", done, total, "phase-work", nil)
 					last = time.Now()
 				}
-			}, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat})
+			}, coefficientMemory{bytes: p.ResidentPoolBytes, format: p.Options.ResidentFormat, borrow: p.Options.ResidentBorrow})
 			if err != nil {
 				t.Fatal(err)
 			}

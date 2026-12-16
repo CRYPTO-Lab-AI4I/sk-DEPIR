@@ -418,13 +418,9 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 				for offset := uint64(0); offset < p.Options.Elements; {
 					take := min(batch, p.Options.Elements-offset)
 					data := values[:take]
-					if e := store.Read(offset, data); e != nil {
-						return e
-					}
-					if e := backend.Blocks(data, 0, fused, inverse); e != nil {
-						return e
-					}
-					if e := store.Write(offset, data); e != nil {
+					if e := store.update(offset, data, func(tile []Word) error {
+						return backend.Blocks(tile, 0, fused, inverse)
+					}); e != nil {
 						return e
 					}
 					offset += take

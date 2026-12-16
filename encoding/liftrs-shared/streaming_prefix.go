@@ -256,6 +256,8 @@ func addFileFFTStats(total *fileFFTStats, current fileFFTStats) {
 		a.ReadBytes += b.ReadBytes
 		a.WriteCalls += b.WriteCalls
 		a.WriteBytes += b.WriteBytes
+		a.BorrowedCalls += b.BorrowedCalls
+		a.BorrowedValues += b.BorrowedValues
 		a.CachedReadBytes += b.CachedReadBytes
 		a.CachedWriteBytes += b.CachedWriteBytes
 		a.LoadBytes += b.LoadBytes

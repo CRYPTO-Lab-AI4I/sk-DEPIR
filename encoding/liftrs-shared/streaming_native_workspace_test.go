@@ -197,6 +197,7 @@ func TestStreamingNativeWorkspaceRace(t *testing.T) {
 		t.Fatal(err)
 	}
 	r.native = cache
+	cache.borrow = true
 	values := []uint32{1, 2, 3, 4, 5, 6, 7, 8}
 	store := fileWordStore[uint32]{file: r, raw: make([]byte, 32), width: 4, stats: &fileFFTStats{}}
 	if err = store.Write(0, values); err != nil {
@@ -221,7 +222,7 @@ func TestStreamingNativeWorkspaceRace(t *testing.T) {
 		s := fileWordStore[uint32]{file: r, raw: make([]byte, 16), width: 4, stats: &fileFFTStats{}}
 		data := []uint32{9, 10, 11, 12}
 		for j := 0; j < 100; j++ {
-			if e := s.Write(4, data); e != nil {
+			if e := s.update(4, data, func(words []uint32) error { copy(words, data); return nil }); e != nil {
 				failures <- e
 				return
 			}
