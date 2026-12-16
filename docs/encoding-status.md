@@ -298,7 +298,8 @@ retain their recorded local-file scope.
 exact206/Content-Range/extent checks, identity encoding and optional strong ETag pin.
 No full-object fallback or automatic retry/prefetch. Ordinary protocol/fault tests
 pass; [real loopback HTTP CPU/GPU integration and64-MiB chunk-size probe](../experiments/streaming-http-input/report.md)
-are pending. Source reader cache/digest budgets stay the same; HTTP transport/
+are **submitted95786**; [receipt and locations](../experiments/streaming-http-input/report.md#submitted95786).
+Source reader cache/digest budgets stay the same; HTTP transport/
 TLS/socket buffers are additional caller-owned overhead. Upload remains generic
 by user choice; no storage-specific upload protocol, public endpoint validation
 or revised full-size timing/capacity claim. CLI transport wiring is not present.

@@ -1161,3 +1161,8 @@ buffers; distinguish fixed streamed input/output cost from memory-dependent
 numerical work. Do not reuse a local full-code checksum/fsync setup model as if
 it described lazy network verification/remote commit. Keep unsupported calibration
 regions explicit, source/field/cache choices configurable and faster fitting paths.
+
+HTTP input validation/probes **95786 submitted**; [frozen source, resources,
+receipt and locations](../experiments/streaming-http-input/report.md#submitted95786).
+No agent polling; terminal notice resumes evidence review and constraint-driven
+client selection. Preserve the user's generic-upload decision.

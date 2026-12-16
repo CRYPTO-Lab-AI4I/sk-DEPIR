@@ -1,6 +1,6 @@
 # Bounded HTTP input and chunk costs
 
-STREAM-094, December16,2026. **Implemented; loopback CPU/GPU integration pending.**
+STREAM-094, December16,2026. **Submitted95786; loopback CPU/GPU integration pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [HTTP ReaderAt](../../encoding/liftrs-shared/streaming_http.go),
@@ -97,3 +97,20 @@ before the transport probe. Verify frozen source/library/payload seals, both
 backend outputs/fault policies, exact requests/bytes, manifests/profiles and
 resource ledgers after notice. Then continue RAM/compute/transport-aware policy,
 keeping upload generic and unsupported calibration regions explicit.
+
+
+## Submitted95786
+
+[Receipt](submission.json) pins literal source
+`8216005524e7ae57bd39880947d490205f621aa1`;1421 frozen build inputs checked.
+Tools/source paths, local tests, three HTTP and three shared controller tests,
+fresh namespaces/free space, shell syntax and exact scheduler preflight passed.
+Genuine bounded s6 oracle and deterministic virtual transport object are pinned;
+no external source or cloud credentials required. Same admitted resources above.
+
+Results `runs/http-01/`; log `slurm-95786.log`; retained cache
+`.cache/liftrs/streaming-http-input/http-01/`. Local and HTTP successes are
+checkpointed before transport probes; profiles/manifests retained. Notifier
+registered outside Git; no post-submission monitoring/result inspection. After
+terminal notice verify all seals, both backend/fault cases, manifests and exact
+transport counts before interpreting chunk costs. Upload remains generic.

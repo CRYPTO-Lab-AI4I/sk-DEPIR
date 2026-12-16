@@ -1,0 +1,53 @@
+{
+  "job_id": "95786",
+  "name": "http-01",
+  "recorded_utc": "2026-12-16T16:10:43.190701+00:00",
+  "revision": "8216005524e7ae57bd39880947d490205f621aa1",
+  "source_preflight_inputs": 1421,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-http-input/slurm-%j.log",
+    "experiments/streaming-http-input/run.sbatch",
+    "http-01",
+    "--revision",
+    "8216005524e7ae57bd39880947d490205f621aa1"
+  ],
+  "results": "experiments/streaming-http-input/runs/http-01",
+  "log": "experiments/streaming-http-input/slurm-95786.log",
+  "cache": ".cache/liftrs/streaming-http-input/http-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/ordinary60s/race60s/local120s+15s shutdown/HTTP encoding360s+15s/transport120s+15s/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized obvious continuation under existing bounded resources;upload explicitly kept generic. No resource increase,external endpoint or full-size performance run.",
+  "scope": "Genuine small s6 local CPU/GPU fresh/recovery plus twelve real loopback-HTTP range/fault cases,independent scalar oracle. Six64-MiB synthetic transfer probes at64-KiB/1-MiB/4-MiB chunks and0/1-ms server delay. No cloud credentials/upload protocol,public endpoint/network bandwidth claim,full-size ETA,masking or unfinished resume.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "8216005524e7ae57bd39880947d490205f621aa1",
+    "source_preflight_inputs": 1421,
+    "recorded_utc": "2026-12-16T16:09:36.283417+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "No external input: pinned genuine s6 producer/oracle plus deterministic64-MiB virtual HTTP object;95770 retained artifacts unchanged.",
+    "fresh_namespaces": true,
+    "free_bytes": 11702433218560,
+    "ordinary_tests": "passed;library0.039s/CLI0.015s;mock HTTP/body deadline,range/local checks",
+    "controller_tests": "three HTTP and three shared range tests passed",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-http-input/slurm-%j.log",
+        "experiments/streaming-http-input/run.sbatch",
+        "http-01",
+        "--revision",
+        "8216005524e7ae57bd39880947d490205f621aa1"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95784 to start at 2026-12-16T17:10:08 a using 4 processors on nodes gnode10 in partition gpuq\n"
+    }
+  }
+}
