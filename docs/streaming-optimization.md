@@ -1018,3 +1018,8 @@ promotion without timing evidence.
 Current validation uses the unchanged admitted one-H200/four-core/16-GiB request
 with12-GiB RSS guard,512-MiB owned-device cap,2-GiB retained cache,4-GiB scratch and
 30-minute scheduler cutoff. No full-size encoding or new runtime projection.
+
+Native equal-budget/coverage component job **95609 submitted**; [frozen revision,
+receipt and locations](../experiments/streaming-native-workspace/report.md#submitted95609).
+Completion notice resumes evidence review and the next execution improvement; no
+agent monitoring or new full-client benchmark.

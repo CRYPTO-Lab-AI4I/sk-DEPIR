@@ -1,6 +1,6 @@
 # Typed native coefficient workspace
 
-STREAM-089, December16,2026. **Implemented; native CPU/GPU timings pending.**
+STREAM-089, December16,2026. **Submitted95609; native CPU/GPU timings pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [typed storage](../../encoding/liftrs-shared/streaming_native_workspace.go),
@@ -124,3 +124,19 @@ revision; worker records exact commands, environment, source/library/reference/
 payload seals, resource observations and measurement boundaries. After terminal
 notice verify these before continuing safe cached-tile borrowing and bounded
 staging reuse. No default promotion, full-size RAM curve or new s18 ETA yet.
+
+
+## Submitted95609
+
+[Receipt](submission.json) pins literal source
+`ad6db42cefddaf925e853e96380cdfa44d7b287f`;1395 frozen build inputs checked.
+Tools, source paths, independent code/input hashes, fresh namespaces, free space,
+local tests, shell syntax and exact scheduler preflight passed. Source changes are
+committed separately from verified95592 evidence. Same admitted resources above.
+
+Results: `runs/native-01/`; log: `slurm-95609.log`; cache:
+`.cache/liftrs/streaming-native-workspace/native-01/`. Automatic completion notifier
+registered outside Git. No agent monitoring or result inspection after submission.
+After terminal notice verify source/library/reference/payload seals, references,
+races, coefficient/output hashes, I/O and timing boundaries, then continue safe
+cached-tile borrowing and staging reuse using the measured coverage trade-offs.

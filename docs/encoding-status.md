@@ -239,7 +239,7 @@ Shared host cap uses native rather than stored width; effective capacity rounds 
 to whole words, clips to N values and is charged through phase admission. At s18,
 equal coverage uses8 RAM bytes versus5 serialized bytes per value (+60%); equal RAM
 therefore covers37.5% fewer values. At s16 both widths are4 bytes. Conversion savings,
-uncached I/O and latency are pending [equal-budget/coverage CPU/GPU component tests](../experiments/streaming-native-workspace/report.md).
+uncached I/O and latency await **submitted95609** [equal-budget/coverage CPU/GPU component tests](../experiments/streaming-native-workspace/report.md).
 Device memory/disk extents unchanged; no new s16–s20 encoding claim or automatic
 format selection. Existing faster fitting options remain explicit.
 
