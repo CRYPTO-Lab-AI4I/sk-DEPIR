@@ -1,0 +1,105 @@
+=== RUN   TestStreamingPublicRecovery
+{"utc":"2026-12-16T18:24:42.725116334Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000002459}
+{"utc":"2026-12-16T18:24:42.732655987Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.007542111}
+{"utc":"2026-12-16T18:24:42.747510522Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.14e-7}
+{"utc":"2026-12-16T18:24:42.747523744Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000013735}
+{"utc":"2026-12-16T18:24:42.752655645Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001068}
+{"utc":"2026-12-16T18:24:42.752672437Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001786}
+{"utc":"2026-12-16T18:24:42.75560189Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001047}
+{"utc":"2026-12-16T18:24:42.755627255Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000026411}
+{"utc":"2026-12-16T18:24:42.758375218Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001212}
+{"utc":"2026-12-16T18:24:42.758386723Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012716}
+{"utc":"2026-12-16T18:24:42.761497284Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001177}
+{"utc":"2026-12-16T18:24:42.761510094Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000013987}
+{"utc":"2026-12-16T18:24:42.76482602Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000001122}
+{"utc":"2026-12-16T18:24:42.764837508Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001261}
+{"utc":"2026-12-16T18:24:42.767633744Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.53e-7}
+{"utc":"2026-12-16T18:24:42.767643359Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010169}
+--- PASS: TestStreamingPublicRecovery (0.06s)
+=== RUN   TestStreamingCallbackProfile
+--- PASS: TestStreamingCallbackProfile (0.00s)
+=== RUN   TestStreamingMemorySpectrumAdmission
+--- PASS: TestStreamingMemorySpectrumAdmission (0.00s)
+=== RUN   TestStreamingRangeConfiguration
+{"utc":"2026-12-16T18:24:42.775386613Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.41e-7}
+{"utc":"2026-12-16T18:24:42.775396106Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010034}
+{"utc":"2026-12-16T18:24:42.775925566Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.55e-7}
+{"utc":"2026-12-16T18:24:42.775932619Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000007407}
+{"utc":"2026-12-16T18:24:42.778397233Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.38e-7}
+{"utc":"2026-12-16T18:24:42.778405172Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000008378}
+{"utc":"2026-12-16T18:24:42.778862328Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.45e-7}
+{"utc":"2026-12-16T18:24:42.778875376Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000013393}
+--- PASS: TestStreamingRangeConfiguration (0.01s)
+=== RUN   TestStreamingRangeConfigurationJSON
+{"utc":"2026-12-16T18:24:42.781097018Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.82e-7}
+{"utc":"2026-12-16T18:24:42.781104038Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000007403}
+{"utc":"2026-12-16T18:24:42.782061793Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.99e-7}
+{"utc":"2026-12-16T18:24:42.782070826Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000009533}
+{"utc":"2026-12-16T18:24:42.782535011Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.41e-7}
+{"utc":"2026-12-16T18:24:42.782541327Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006658}
+{"utc":"2026-12-16T18:24:42.782984627Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.11e-7}
+{"utc":"2026-12-16T18:24:42.782990539Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006222}
+{"utc":"2026-12-16T18:24:42.78341109Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":2.94e-7}
+{"utc":"2026-12-16T18:24:42.78341664Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005844}
+{"utc":"2026-12-16T18:24:42.783845212Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.42e-7}
+{"utc":"2026-12-16T18:24:42.783850761Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00000589}
+{"utc":"2026-12-16T18:24:42.784261636Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":2.85e-7}
+{"utc":"2026-12-16T18:24:42.784266823Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005471}
+{"utc":"2026-12-16T18:24:42.784683067Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":7.04e-7}
+{"utc":"2026-12-16T18:24:42.784688126Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005763}
+--- PASS: TestStreamingRangeConfigurationJSON (0.01s)
+=== RUN   TestStreamingRangeModelComposition
+{"utc":"2026-12-16T18:24:42.785366786Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.24e-7}
+{"utc":"2026-12-16T18:24:42.785372511Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006049}
+{"utc":"2026-12-16T18:24:42.785853166Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.16e-7}
+{"utc":"2026-12-16T18:24:42.785865142Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012292}
+--- PASS: TestStreamingRangeModelComposition (0.00s)
+=== RUN   TestStreamingRangeModelUnknown
+{"utc":"2026-12-16T18:24:42.786417102Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.12e-7}
+{"utc":"2026-12-16T18:24:42.78642745Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010659}
+--- PASS: TestStreamingRangeModelUnknown (0.00s)
+=== RUN   TestStreamingRangeModelValidation
+{"utc":"2026-12-16T18:24:42.787223947Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.03e-7}
+{"utc":"2026-12-16T18:24:42.787232047Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000008503}
+{"utc":"2026-12-16T18:24:42.7877158Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.16e-7}
+{"utc":"2026-12-16T18:24:42.787722621Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000007137}
+{"utc":"2026-12-16T18:24:42.788158219Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.28e-7}
+{"utc":"2026-12-16T18:24:42.78816389Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005999}
+{"utc":"2026-12-16T18:24:42.78858145Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.1e-7}
+{"utc":"2026-12-16T18:24:42.788586754Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005614}
+{"utc":"2026-12-16T18:24:42.789008422Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.09e-7}
+{"utc":"2026-12-16T18:24:42.789013644Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005532}
+{"utc":"2026-12-16T18:24:42.789408926Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.1e-7}
+{"utc":"2026-12-16T18:24:42.78941381Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005194}
+{"utc":"2026-12-16T18:24:42.789951741Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.55e-7}
+{"utc":"2026-12-16T18:24:42.789957911Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006626}
+{"utc":"2026-12-16T18:24:42.790401155Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.32e-7}
+{"utc":"2026-12-16T18:24:42.790406654Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005831}
+{"utc":"2026-12-16T18:24:42.790814823Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":2.46e-7}
+{"utc":"2026-12-16T18:24:42.790824131Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000009554}
+{"utc":"2026-12-16T18:24:42.791504836Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":5.06e-7}
+{"utc":"2026-12-16T18:24:42.791517292Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000012962}
+{"utc":"2026-12-16T18:24:42.79198988Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":2.91e-7}
+{"utc":"2026-12-16T18:24:42.791996071Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006481}
+{"utc":"2026-12-16T18:24:42.792409265Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.25e-7}
+{"utc":"2026-12-16T18:24:42.79241977Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.00001083}
+{"utc":"2026-12-16T18:24:42.79285591Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.15e-7}
+{"utc":"2026-12-16T18:24:42.792861413Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000005817}
+--- PASS: TestStreamingRangeModelValidation (0.01s)
+=== RUN   TestStreamingRangeTraffic
+{"utc":"2026-12-16T18:24:42.793556696Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":3.09e-7}
+{"utc":"2026-12-16T18:24:42.793562503Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000006115}
+--- PASS: TestStreamingRangeTraffic (0.00s)
+=== RUN   TestStreamingRangeTrafficLarge
+--- PASS: TestStreamingRangeTrafficLarge (0.00s)
+=== RUN   TestStreamingResidentExtent
+--- PASS: TestStreamingResidentExtent (0.00s)
+=== RUN   TestStreamingResidentFailures
+--- PASS: TestStreamingResidentFailures (0.00s)
+=== RUN   TestStreamingResidentFlushError
+--- PASS: TestStreamingResidentFlushError (0.00s)
+=== RUN   TestStreamingResidentAdmission
+--- PASS: TestStreamingResidentAdmission (0.00s)
+=== RUN   TestStreamingResidentPackedRegion
+--- PASS: TestStreamingResidentPackedRegion (0.00s)
+PASS

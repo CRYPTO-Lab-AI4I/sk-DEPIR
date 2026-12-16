@@ -1334,3 +1334,11 @@ immutable application client with `Rank`/`Encode`. Strict bounded JSON support
 adds no source/backend I/O or cloud protocol. [Usage/ownership](../../docs/streaming-transport.md#reusable-client-configuration),
 [implementation](streaming_range_config.go), [tests](streaming_range_config_test.go).
 Kernel RAM coverage is being extended through a [larger component curve](../../experiments/streaming-memory-spectrum/report.md),not another full-size encoding.
+
+
+The larger RAM curve **passed96202**; [table/evidence](../../experiments/streaming-memory-spectrum/report.md#verified-result96202).
+`StreamingTransformCalibration` imports independent serialized per-transform
+CPU/GPU curves with exact geometry/environment and explicit boundary;it is not a
+complete client forecast or native/pipeline-cache model. [Usage/limits](../../docs/streaming-transport.md#component-calibration-boundaries),
+[source](streaming_transform_model.go), [tests](streaming_transform_model_test.go),
+[reusable import](../../experiments/streaming-transform-calibration/report.md).

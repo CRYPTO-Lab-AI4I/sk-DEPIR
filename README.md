@@ -61,7 +61,9 @@ calibrated fitting configuration. Selected low/high-RAM CPU/GPU execution
 [passed95805](experiments/streaming-range-policy/report.md#verified-result95805);
 [component forecasts](docs/streaming-transport.md#explicit-component-forecasts) keep
 numerical and transport costs explicit. [Trusted client configuration](docs/streaming-transport.md#reusable-client-configuration)
-binds the budget,available backends and model to shared ranking/execution. Full-size remote performance and cloud-specific
+binds the budget,available backends and model to shared ranking/execution. [Measured transform RAM curves](experiments/streaming-memory-spectrum/report.md#verified-result96202)
+and [component calibration](experiments/streaming-transform-calibration/report.md)
+remain distinct from complete-client forecasts. Full-size remote performance and cloud-specific
 upload remain unvalidated; existing full-size results use local-file inputs/output.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)

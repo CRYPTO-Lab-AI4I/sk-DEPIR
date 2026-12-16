@@ -1287,3 +1287,20 @@ Larger component profile **96202 submitted**; [frozen source/receipt/resources](
 1442 inputs and static memory shape checked;ordinary CPU/GPU config/model/traffic,
 controller and exact scheduler preflight passed. Completion notifier registered
 outside Git;no monitoring. Await completion before importing new numerical points.
+
+
+### Verified wider curve and reusable calibration (STREAM-099)
+
+96202 passed all16 CPU/GPU sample/oracle/inverse/I/O/device checks;1442 frozen
+inputs,library and1344 MiB retained fixtures verified. Runtime573.010 s overall,
+479.063 s numerical. [Maintained result table](../experiments/streaming-memory-spectrum/report.md#verified-result96202).
+Full160-MiB cache adds160 MiB principal RAM,eliminates95.72% of backing payload,
+yet complete transform improves only5.20% CPU/12.86% GPU;arithmetic/packing and
+transfers remain. No automatic mode/default or full s18 estimate changes.
+
+Import95052/96202 as six exact-shape component calibrations with bounded cache
+interpolation and explicit `file-transform` boundary. Offline exact-point/held-out
+checks cover both backends;no new encoding run. Keep independent per-transform
+serialized curves distinct from native/pipeline cache measurements and full API
+models. Extend complete forecasts only with all remaining components and explicit
+projection assumptions,using historical full CPU/GPU endpoints for consistency.

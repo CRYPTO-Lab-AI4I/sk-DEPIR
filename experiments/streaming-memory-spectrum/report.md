@@ -1,6 +1,6 @@
 # Larger wide-field RAM spectrum
 
-STREAM-098,December16,2026. **Submitted96202; measurement pending.**
+STREAM-098,December16,2026. **96202 verified: all sixteen CPU/GPU transform samples and resource checks passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [profile entry](../../encoding/liftrs-shared/streaming_memory_spectrum_profile_test.go),
@@ -93,3 +93,39 @@ no full encoding or new runtime result claimed. Notifier registered outside Git,
 no post-submission monitoring. After terminal notice verify source/library/payload/
 profile seals,all CPU/GPU forward/inverse/oracle checks and exact private-I/O/
 transfer/device invariants;then use the measured curves only within stated scope.
+
+
+## Verified result96202
+
+[Analysis](runs/spectrum-01/analysis.json), [raw results](runs/spectrum-01/results.json),
+[curve](runs/spectrum-01/cases.json), [profile](runs/spectrum-01/profile.log),
+[Slurm log](slurm-96202.log), [receipt](submission.json).
+All1442 frozen inputs,CUDA library and eight retained files totaling1344 MiB
+passed seals. Sixteen CPU/GPU forward/inverse samples matched independent oracle
+and inverse checks;logical I/O,callbacks,transfer payloads and owned-device controls
+were invariant across cache sizes. All commands exited0,no guard events.
+Controller573.010 s (9 min33 s);numerical479.063 s. Largest sampled command RSS
+2.489 GiB includes independent references/serialization/backend/context,not an
+isolated encoding client's RAM or a per-cache measurement. One H200/four CPU workers.
+
+| Serialized cache | Phase principal host buffers incl cache | CPU mean complete transform | GPU-assisted mean complete transform | Mean private backing read + write payload |
+|---|---|---|---|---|
+|0 MiB |48.008 MiB |35.719238 s |12.097260 s |7480.104 MiB |
+|40 MiB |88.008 MiB |35.213981 s |11.553467 s |5973.603 MiB |
+|80 MiB |128.008 MiB |34.817872 s |11.213972 s |4203.050 MiB |
+|160 MiB |208.008 MiB |33.860814 s |10.541739 s |320.000 MiB |
+
+Forward/inverse means,fixed order,profiled warm HPC NFS. Complete transform
+includes cache preload,dirty flush and fsync;setup/oracle outside. Logical payload
+requests,not physical disk traffic. Full cache adds160 MiB RAM and reduces private
+backing payload95.72%,but complete latency only5.20% CPU/12.86% GPU. Arithmetic,
+packing and transfers remain. Owned GPU19.069 MiB (context extra),zero CPU;
+private files/output and logical transform traffic unchanged. No slower mode
+promoted and no new full-size encoding or ETA claim.
+
+Keep these as exact-geometry independent serialized per-transform curves. They
+cannot be applied to persistent/native workspace caches or complete client cost
+without calibration for those behaviors and all remaining setup/output/transport
+stages. [Reusable import and interpolation checks](../streaming-transform-calibration/report.md).
+Existing95052 dimension24 curves and native95609 coefficient results remain
+separate evidence;do not multiply one component reduction into a full s18 speedup.

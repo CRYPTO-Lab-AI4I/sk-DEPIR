@@ -316,3 +316,22 @@ visible. CLI `pir-encode` remains the separate local-file command;this applicati
 API does not choose a cloud upload protocol or claim universally calibrated
 consumer performance. [Implementation](../encoding/liftrs-shared/streaming_range_config.go),
 [both-backend configuration checks](../encoding/liftrs-shared/streaming_range_config_test.go).
+
+
+## Component calibration boundaries
+
+`StreamingTransformCalibration.Estimator(environment)` provides an independent
+serialized-cache FFT estimate at an exact `StreamingTransformShape`,RAM capacity
+and direction. Boundary is `file-transform`:preload/final dirty flush/fsync included,
+setup/oracle excluded. Shape pins canonical field,dimension,workers,backend,
+representation,tile/vector/fusion/read options and in-place layout. No read-ahead,
+persistent pipeline cache or native-word cache is modeled. It interpolates only
+within measured cache capacities;unsupported shape/capacity remains uncalibrated.
+
+[Verified CPU/GPU imports](../experiments/streaming-transform-calibration/report.md)
+export six exact-geometry curves from95052/96202,with provenance,uncertainty and
+held-out interpolation checks. They can supply applicable terms of a complete
+forecast;they cannot replace `StreamingRangeRuntimeModel.LocalSeconds` by themselves.
+Include every other numerical/setup/private-I/O/output term and the separate range
+transport components exactly once. No domain/worker/backend extrapolation is
+silently inferred,and these curves do not apply to a different cache lifetime.
