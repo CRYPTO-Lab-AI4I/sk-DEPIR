@@ -1,0 +1,65 @@
+{
+  "status": "verified",
+  "job_id": "95611",
+  "revision": "dc7f11033f67c4df702e41ce86a3335ffefb0421",
+  "comparisons": [
+    {
+      "backend": "cpu",
+      "size": "partial",
+      "copy_seconds": 3.96497823,
+      "borrow_seconds": 4.000712264,
+      "reduction_percent": -0.9012416191752859,
+      "RAM_bytes": 1048576,
+      "private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "borrowed_calls": 12,
+      "borrowed_values": 3145728
+    },
+    {
+      "backend": "cpu",
+      "size": "full",
+      "copy_seconds": 1.227348611,
+      "borrow_seconds": 1.210906597,
+      "reduction_percent": 1.3396368279264825,
+      "RAM_bytes": 4194304,
+      "private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "borrowed_calls": 42,
+      "borrowed_values": 11010048
+    },
+    {
+      "backend": "cuda",
+      "size": "partial",
+      "copy_seconds": 2.787080161,
+      "borrow_seconds": 2.9806261960000002,
+      "reduction_percent": -6.944401445940329,
+      "RAM_bytes": 1048576,
+      "private_io": {
+        "ReadBytes": 79179264,
+        "WriteBytes": 61734912
+      },
+      "borrowed_calls": 12,
+      "borrowed_values": 3145728
+    },
+    {
+      "backend": "cuda",
+      "size": "full",
+      "copy_seconds": 0.190001182,
+      "borrow_seconds": 0.188954213,
+      "reduction_percent": 0.5510328877848636,
+      "RAM_bytes": 4194304,
+      "private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "borrowed_calls": 42,
+      "borrowed_values": 11010048
+    }
+  ],
+  "controller_seconds": 143.24675312289037,
+  "scope": "8 CPU/GPU native coefficient-stage samples,partial/full cache,copy versus synchronous whole-tile borrowing. Same RAM,device buffers and logical/private I/O. Genuine retained s10 independent oracle;s4/s18 prefix arithmetic and focused race/errors. Timers include coefficient preparation/five FFTs/products/promotion/final flush/fsync;setup/oracle output outside. No full-size encoding,universal default or general RAM curve."
+}

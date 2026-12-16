@@ -1,6 +1,6 @@
 # Borrowed native coefficient tiles
 
-STREAM-090, December16,2026. **Submitted95611; CPU/GPU timing pending.**
+STREAM-090, December16,2026. **95611 passed CPU/GPU correctness, race, integrity and matched-resource checks.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared native update helper](../../encoding/liftrs-shared/streaming_native_workspace.go),
@@ -118,3 +118,36 @@ Results `runs/borrow-01/`; log `slurm-95611.log`; retained cache
 notifier registered outside Git. No agent polling or post-submission result
 inspection. Verify saved evidence after terminal notice, then continue bounded
 scratch reuse and stream composition using reasonable component confidence.
+
+
+## Verified result95611
+
+[Raw results](runs/borrow-01/results.json), [cases](runs/borrow-01/cases.json),
+[analysis](runs/borrow-01/analysis.json), [profile](runs/borrow-01/profile.log),
+[Slurm log](slurm-95611.log). Frozen source, library/reference/payload seals and
+all command exits/guards passed. CPU/GPU coefficient and canonical output hashes
+matched independent retained oracles; s4/s18 independent prefix arithmetic and
+focused race/error checks passed. Controller runtime143.247 seconds.
+
+HPC/four CPU workers/one H200 for GPU-assisted samples, s10 coefficient-stage times:
+
+| Native RAM cache | CPU copy | CPU borrow | GPU copy | GPU borrow |
+|---|---:|---:|---:|---:|
+|Partial1 MiB|3.965 s|4.001 s (0.9% slower)|2.787 s|2.981 s (6.9% slower)|
+|Full4 MiB|1.227 s|1.211 s (1.3% lower)|0.1900 s|0.1890 s (0.6% lower)|
+
+Borrowing made12 successful calls/3,145,728 values at partial coverage and42 calls/
+11,010,048 values at full coverage (same counts on both backends). Each avoided two
+word-staging copies. Capacity, principal RAM, device allocations, backing counts/
+bytes, logical I/O and hashes matched exactly within each pair. Partial private
+traffic:75.511 MiB reads+58.875 MiB writes; full:zero reads+3 MiB final flush.
+These are file requests, not measured physical storage. Setup/output-oracle work
+is outside coefficient timers; final flush/fsync is inside.
+
+Full-cache changes are modest fixed-order screening differences, not statistical
+proof of a general speedup. Partial coverage regressed. Retain the explicit flag
+and native-copy default; no new s16–s20 complete result, ETA or RAM curve.
+[Next shared execution change](../streaming-vector-scratch/report.md) reuses the
+already admitted vector packing buffer across batches. Independent allocation
+checks can establish reduced churn without a full-size benchmark or stronger
+runtime claim than the measured component evidence supports.

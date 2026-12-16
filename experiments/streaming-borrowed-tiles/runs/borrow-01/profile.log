@@ -1,0 +1,39 @@
+File: workspace.test
+Build ID: dd19ae24b71292316ba2ad9b1c1db46445f618cd
+Type: cpu
+Time: 2026-12-16 12:28:42 CET
+Duration: 56.78s, Total samples = 19.63s (34.57%)
+Showing nodes accounting for 19.12s, 97.40% of 19.63s total
+Dropped 120 nodes (cum <= 0.10s)
+Showing top 30 nodes out of 111
+      flat  flat%   sum%        cum   cum%
+    11.16s 56.85% 56.85%     11.16s 56.85%  [workspace.test]
+     4.52s 23.03% 79.88%      4.52s 23.03%  runtime.cgocall
+     1.03s  5.25% 85.12%      1.03s  5.25%  internal/runtime/syscall/linux.Syscall6
+     0.57s  2.90% 88.03%      0.57s  2.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.51s  2.60% 90.63%      0.51s  2.60%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.30s  1.53% 92.15%      3.69s 18.80%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankVectorRowsLayout[go.shape.uint32]
+     0.22s  1.12% 93.28%      0.22s  1.12%  [libc.so.6]
+     0.20s  1.02% 94.29%      0.81s  4.13%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func5
+     0.19s  0.97% 95.26%      0.19s  0.97%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*nativeWorkspace).validBytes
+     0.15s  0.76% 96.03%      0.15s  0.76%  crypto/internal/fips140/sha256.blockSHANI
+     0.14s  0.71% 96.74%      0.14s  0.71%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.outputRecordLayout.decode
+     0.07s  0.36% 97.10%      0.18s  0.92%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func4
+     0.01s 0.051% 97.15%      0.52s  2.65%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*nativeWorkspace).writeBytes
+     0.01s 0.051% 97.20%      1.29s  6.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32]
+     0.01s 0.051% 97.25%      0.11s  0.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func3
+     0.01s 0.051% 97.30%      0.33s  1.68%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileConsumingOutput[go.shape.uint32].func5
+     0.01s 0.051% 97.35%      0.53s  2.70%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlace.func2
+     0.01s 0.051% 97.40%     11.39s 58.02%  runtime._ExternalCode
+         0     0% 97.40%      0.15s  0.76%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 97.40%      0.15s  0.76%  crypto/internal/fips140/sha256.block
+         0     0% 97.40%      0.14s  0.71%  crypto/sha256.Sum256
+         0     0% 97.40%      0.33s  1.68%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorBlocks32
+         0     0% 97.40%      0.21s  1.07%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyTaylorWindow32
+         0     0% 97.40%      3.36s 17.12%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors32
+         0     0% 97.40%      0.13s  0.66%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).Pointwise32
+         0     0% 97.40%      0.33s  1.68%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorBlocks
+         0     0% 97.40%      0.21s  1.07%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyTaylorWindow
+         0     0% 97.40%      3.36s 17.12%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0% 97.40%      0.13s  0.66%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).pointwise
+         0     0% 97.40%      0.13s  0.66%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_pointwise
