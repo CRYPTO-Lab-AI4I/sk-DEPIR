@@ -310,11 +310,13 @@ debiting both source caches/digests, explicit transport reserve and runtime
 headroom. Caller supplies available compute/layout variants and range-specific
 cost predictions; unknown costs are excluded rather than treated as free.
 Native shared-cache capacity now uses arithmetic RAM width. Ordinary CPU/CUDA
-planning tests passed.95799 failed before encoding: its ordinary selector included
-historical tests whose result JSON is absent from frozen snapshots. Corrective
-retry uses an explicit self-contained allowlist, preflighted against the saved
-binary and a reconstructed snapshot. Corrective retry95805 is submitted under
-unchanged resources; CPU/GPU policy execution remains unverified.
+planning tests passed.95799 failed its ordinary selector before encoding; preserved
+failure remains documented. Corrective **95805 passed** all four actual low/high
+CPU/GPU selections and independent outputs,local fresh/recovery,race and resource
+checks. [Verified timings and units](../experiments/streaming-range-policy/report.md#verified-result95805).
+The range-specific component model now composes explicit numerical/private-I/O,
+fetch/verification,upload and commit costs. Unknown throughput,options/chunks and
+cache capacities remain uncalibrated; [offline replay and assumptions](../experiments/streaming-range-model/report.md).
 [API and limitations](streaming-transport.md#ram-and-runtime-selection),
 [validation plan](../experiments/streaming-range-policy/report.md).
 No new full-size result, universal model, default promotion or s18 ETA.

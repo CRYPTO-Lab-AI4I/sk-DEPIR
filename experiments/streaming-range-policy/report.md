@@ -1,6 +1,6 @@
 # RAM-selected streaming range client
 
-STREAM-095, December16,2026. **95799 failed in ordinary test selection; corrective retry95805 submitted. CPU/GPU policy execution remains unverified.**
+STREAM-095, December16,2026. **95805 verified: all four RAM-selected CPU/GPU outputs passed. Earlier95799 selector failure retained.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [policy implementation](../../encoding/liftrs-shared/streaming_range_policy.go),
@@ -156,3 +156,44 @@ After completion run analyzer with `--receipt submission-policy-02.json`; verify
 local and four selected outputs,source/library/payload/profile seals,resource
 ledgers and timing boundaries before continuing component forecasts. Upload stays
 generic; no full-size cost,default promotion or successful encoding is claimed yet.
+
+
+## Verified result95805
+
+[Analysis](runs/policy-02/analysis.json), [raw results](runs/policy-02/results.json),
+[selected cases](runs/policy-02/budget-cases.json), [receipt](submission-policy-02.json),
+[Slurm log](slurm-95805.log). Source2ff81af1;1428 frozen source inputs,library,
+anchor,payload and profiles verified. Local CPU/GPU fresh/recovery and all four
+selected range outputs match the independent scalar oracle. Ordinary/race checks
+passed; all commands exited0 without a guard violation. Controller99.986 seconds.
+Peak sampled build RSS607.750 MiB; policy integration150.840 MiB includes fixture,
+loopback server,client and backend/context. This is not isolated client RSS.
+
+| Backend and budget | Selected mode | API execution | Selection time | Fetch + chunk hash | Principal host buffers/reserve incl readers | Private work | Owned GPU |
+|---|---|---|---|---|---|---|---|
+| CPU low | Serialized shared cache |1.202790 s |0.137 ms |0.031212 s |9,528,247 bytes (9.087 MiB) |8 KiB |0 bytes |
+| CPU high | Native full cache,explicit borrowing |0.302277 s |0.486 ms |0.030976 s |9,540,535 bytes (9.099 MiB) |8 KiB |0 bytes |
+| GPU low | Serialized shared cache |1.771482 s |0.102 ms |0.030310 s |9,528,247 bytes (9.087 MiB) |8 KiB |80,488 bytes (78.602 KiB) |
+| GPU high | Native full cache,explicit borrowing |0.336983 s |0.488 ms |0.029956 s |9,540,535 bytes (9.099 MiB) |8 KiB |80,488 bytes (78.602 KiB) |
+
+HPC four CPU workers; GPU one H200,context extra. Low budgets admitted one anchor,
+high two;2/33 feasible schedules respectively remain explicitly uncalibrated. Low
+rejects the larger native floor; high selects its faster retained95786 anchor.
+Each reserves192 MiB runtime headroom and4 MiB caller transport buffers; high
+RAM allowance256 MiB. This is fixture admission,not a consumer RSS recommendation.
+API times exclude selection and source construction. Sink Write8.189–11.279
+microseconds; Commit2.378–2.719 microseconds. The in-memory generic sink is not a
+remote upload or durability measurement. These tiny profiled ordered samples
+validate execution and accounting,not a general speedup or a fitted full-size model.
+
+Both readers' lifetime counters report508 code fetches/18,769 bytes and27 input
+fetches/459 bytes. They include constructor header access; per-call fetch timings
+exclude that access. Do not equate these counters to per-call transfer demand
+without subtracting the pre-encoding snapshot. Model demonstrations may deliberately
+use them as conservative demands,with that overcount stated. No full-size forecast
+or default changes. Reusable cache/library and profiles retained at prior locations.
+
+Next step: explicit numerical/private-I/O residual plus serial source,upload and
+commit forecasts with exact option/chunk/environment applicability. Unknown
+throughput/capacity shapes remain uncalibrated; use existing component evidence
+and hypothetical transport scenarios rather than another encoding benchmark.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 16:44 | STREAM-097 | Started | [Verify95805 and compose explicit range transport costs](2026-12-16-1644-codex-stream-097-started.md) |
 | 2026-12-16 16:41 | STREAM-096 | Handoff | [95799 failure verified; corrected retry95805 submitted](2026-12-16-1641-codex-stream-096-handoff.md) |
 | 2026-12-16 16:37 | STREAM-096 | Started | [Correct frozen-suite historical replay selection after95799](2026-12-16-1637-codex-stream-096-started.md) |
 | 2026-12-16 16:22 | STREAM-095 | Started | [95786 verified; connect RAM-aware range selection to execution](2026-12-16-1622-codex-stream-095-started.md) |

@@ -1,0 +1,73 @@
+=== RUN   TestStreamingPublicRecovery
+--- PASS: TestStreamingPublicRecovery (0.06s)
+=== RUN   TestStreamingHTTPRanges
+--- PASS: TestStreamingHTTPRanges (0.00s)
+=== RUN   TestStreamingHTTPFailures
+=== RUN   TestStreamingHTTPFailures/decoded
+=== RUN   TestStreamingHTTPFailures/precondition
+=== RUN   TestStreamingHTTPFailures/wrong-extent
+=== RUN   TestStreamingHTTPFailures/missing-range
+=== RUN   TestStreamingHTTPFailures/etag
+=== RUN   TestStreamingHTTPFailures/short
+=== RUN   TestStreamingHTTPFailures/trailing-chunked
+=== RUN   TestStreamingHTTPFailures/full-response
+=== RUN   TestStreamingHTTPFailures/wrong-range
+=== RUN   TestStreamingHTTPFailures/duplicate-range
+=== RUN   TestStreamingHTTPFailures/length
+=== RUN   TestStreamingHTTPFailures/duplicate-etag
+=== RUN   TestStreamingHTTPFailures/compressed
+=== RUN   TestStreamingHTTPFailures/duplicate-encoding
+--- PASS: TestStreamingHTTPFailures (0.00s)
+    --- PASS: TestStreamingHTTPFailures/decoded (0.00s)
+    --- PASS: TestStreamingHTTPFailures/precondition (0.00s)
+    --- PASS: TestStreamingHTTPFailures/wrong-extent (0.00s)
+    --- PASS: TestStreamingHTTPFailures/missing-range (0.00s)
+    --- PASS: TestStreamingHTTPFailures/etag (0.00s)
+    --- PASS: TestStreamingHTTPFailures/short (0.00s)
+    --- PASS: TestStreamingHTTPFailures/trailing-chunked (0.00s)
+    --- PASS: TestStreamingHTTPFailures/full-response (0.00s)
+    --- PASS: TestStreamingHTTPFailures/wrong-range (0.00s)
+    --- PASS: TestStreamingHTTPFailures/duplicate-range (0.00s)
+    --- PASS: TestStreamingHTTPFailures/length (0.00s)
+    --- PASS: TestStreamingHTTPFailures/duplicate-etag (0.00s)
+    --- PASS: TestStreamingHTTPFailures/compressed (0.00s)
+    --- PASS: TestStreamingHTTPFailures/duplicate-encoding (0.00s)
+=== RUN   TestStreamingHTTPDeadlineAndRedirect
+--- PASS: TestStreamingHTTPDeadlineAndRedirect (0.00s)
+=== RUN   TestStreamingHTTPBodyDeadline
+--- PASS: TestStreamingHTTPBodyDeadline (0.00s)
+=== RUN   TestStreamingMemoryPlans
+--- PASS: TestStreamingMemoryPlans (0.02s)
+=== RUN   TestStreamingMemoryPlansSaturate
+--- PASS: TestStreamingMemoryPlansSaturate (0.00s)
+=== RUN   TestStreamingMemoryRetentionPlans
+--- PASS: TestStreamingMemoryRetentionPlans (0.00s)
+=== RUN   TestStreamingRangeMemoryRanking
+--- PASS: TestStreamingRangeMemoryRanking (0.00s)
+=== RUN   TestStreamingPipelineNativeMemoryExtent
+--- PASS: TestStreamingPipelineNativeMemoryExtent (0.00s)
+=== RUN   TestStreamingRangePolicyErrors
+--- PASS: TestStreamingRangePolicyErrors (0.00s)
+=== RUN   TestStreamingRangeReader
+--- PASS: TestStreamingRangeReader (0.00s)
+=== RUN   TestStreamingRangePlan
+--- PASS: TestStreamingRangePlan (0.00s)
+=== RUN   TestStreamingRangeFieldAndUpload
+--- PASS: TestStreamingRangeFieldAndUpload (0.00s)
+=== RUN   TestStreamingRangePrefixAdmission
+--- PASS: TestStreamingRangePrefixAdmission (0.00s)
+=== RUN   TestStreamingRuntimeModelComposition
+--- PASS: TestStreamingRuntimeModelComposition (0.00s)
+=== RUN   TestStreamingRuntimeModelValidation
+--- PASS: TestStreamingRuntimeModelValidation (0.00s)
+=== RUN   TestStreamingRuntimeIndependentPhases
+--- PASS: TestStreamingRuntimeIndependentPhases (0.00s)
+=== RUN   TestStreamingRuntimeExactAnchor
+--- PASS: TestStreamingRuntimeExactAnchor (0.00s)
+=== RUN   TestStreamingRuntimeRanking
+--- PASS: TestStreamingRuntimeRanking (0.00s)
+=== RUN   TestStreamingRuntimeAdmission
+--- PASS: TestStreamingRuntimeAdmission (0.00s)
+=== RUN   TestStreamingRuntimeModelErrors
+--- PASS: TestStreamingRuntimeModelErrors (0.00s)
+PASS

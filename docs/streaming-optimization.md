@@ -1220,3 +1220,27 @@ Corrective **95805 submitted**: [new receipt and exact source](../experiments/st
 Fresh policy-02 namespace,same admitted resources; old failure/receipt preserved.
 Completion notifier registered outside Git,no monitoring. Await notice before
 reviewing dependent numerical execution evidence.
+
+
+### Verified range execution and component forecasting (STREAM-097)
+
+95805 passed both actual CPU/GPU low/high selections and independent oracles,
+local fresh/recovery,race and source/library/payload/profile/resource checks.
+[Exact small-scope results](../experiments/streaming-range-policy/report.md#verified-result95805).
+No guard violation; controller99.986 s. Earlier95799 selector failure remains
+preserved. Full-size results and defaults are unchanged.
+
+Implement a range-specific model with exact header/options/chunks and explicit
+environment: numerical/setup/private-I/O/packing residue + serial fetch/verification,
+upload Write and commit components. Unknown required throughput or unsupported
+capacities stay uncalibrated. Do not import local full-checksum/fsync totals as
+remote estimates or interpolate pipeline caches from independent FFT curves.
+
+[Offline replay](../experiments/streaming-range-model/report.md) exercises the
+shared ranker on saved CPU/GPU residues with hypothetical throughput/call latency
+and constructor-inclusive demands explicitly labeled. Cost arithmetic only;
+no additional encoding/GPU run or benchmark at each memory point. Next extend
+numerical/traffic coverage from existing kernels/verified endpoints with stated
+uncertainty,then expose shared range policy through client configuration. Full-size
+network amplification,real transport calibration and generic-upload durability
+remain explicit gaps; user storage choice is still deferred.

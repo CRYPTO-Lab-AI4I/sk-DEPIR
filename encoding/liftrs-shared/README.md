@@ -1307,3 +1307,15 @@ and cost estimates are explicit; unknown regions do not become zero-cost choices
 [implementation](streaming_range_policy.go), [ordinary regressions](streaming_range_policy_test.go),
 [CPU/GPU execution validation](../../experiments/streaming-range-policy/report.md).
 No CLI/default promotion or full-size remote timing is implied.
+
+
+Selected low/high RAM range execution **passed95805** on both backends;
+[verified evidence](../../experiments/streaming-range-policy/report.md#verified-result95805).
+`StreamingRangeRuntimeModel.Estimator` composes explicit local work,fetch/hash,
+provisional Write and Commit costs for exact calibrated shapes,including pipeline
+native cases. Zero required throughput and unknown configurations remain
+uncalibrated. [Public model/units](../../docs/streaming-transport.md#explicit-component-forecasts),
+[model source](streaming_range_model.go),
+[ordinary tests](streaming_range_model_test.go),
+[offline CPU/GPU replay](../../experiments/streaming-range-model/report.md).
+No new numerical backend/default or full-size remote performance claim.

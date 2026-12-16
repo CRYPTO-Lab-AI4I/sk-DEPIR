@@ -1,0 +1,1044 @@
+[
+  {
+    "backend": "cpu",
+    "capacity": "low",
+    "result": {
+      "Result": {
+        "InputFetchSeconds": 0.031212438,
+        "ProvisionalWriteSeconds": 0.000009654,
+        "CodeSourceStats": {
+          "FetchCalls": 508,
+          "FetchedBytes": 18769,
+          "ResidentBytes": 16293,
+          "FetchTime": 30537721
+        },
+        "MessageSourceStats": {
+          "FetchCalls": 27,
+          "FetchedBytes": 459,
+          "ResidentBytes": 849,
+          "FetchTime": 1718689
+        },
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Encoding": {
+          "Coefficients": {
+            "ReadCalls": 5683,
+            "WriteCalls": 3111,
+            "ReadBytes": 487234,
+            "WriteBytes": 282688,
+            "Resident": {
+              "ResidentBytes": 4096,
+              "ReadCalls": 2126,
+              "ReadBytes": 185152,
+              "WriteCalls": 1240,
+              "WriteBytes": 117568,
+              "CachedReadBytes": 280986,
+              "CachedWriteBytes": 169216,
+              "LoadBytes": 0,
+              "FlushBytes": 4096,
+              "Load": 0,
+              "Flush": 11450
+            },
+            "Transforms": [
+              {
+                "Phase": "prefix-P-forward",
+                "Seconds": 0.005727295
+              },
+              {
+                "Phase": "prefix-message-forward",
+                "Seconds": 0.412422853
+              },
+              {
+                "Phase": "prefix-inverse",
+                "Seconds": 0.004263559
+              },
+              {
+                "Phase": "full-forward",
+                "Seconds": 0.260141194
+              },
+              {
+                "Phase": "full-inverse",
+                "Seconds": 0.23852658
+              }
+            ],
+            "Taylor": 102316809,
+            "Rows": 6224753,
+            "Columns": 6383916,
+            "Transpose": 803941174,
+            "Pointwise": 25844292
+          },
+          "Output": {
+            "ReadBytes": 23998,
+            "WriteBytes": 18880,
+            "ReadCalls": 255,
+            "WriteCalls": 263,
+            "PackedBytes": 3072,
+            "Tag": 9140162,
+            "NativeTags": 39399,
+            "Partition": 0,
+            "Pack": 233548174,
+            "PeakWorkBytes": 8192,
+            "PeakWorkAndOutputBytes": 8192,
+            "ChunkRelocationBytes": 15232,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          },
+          "PackedInputReadCalls": 3,
+          "PackedInputReadBytes": 442,
+          "CoefficientSeconds": 0.957941304,
+          "OutputSeconds": 0.244250195,
+          "TotalSeconds": 1.202191822,
+          "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+        },
+        "Commit": {
+          "ID": "ec15430c4b66914b724c533c04bddff1c0f63af1f3ba0ffebbd9a97dac150479",
+          "Version": 1,
+          "CodeManifestSHA256": "3237548f59971ac49dae0957239427a513b4eda0a2c1c0ee00095fe7a553ee76",
+          "MessageManifestSHA256": "dddd605ba33949f73611661c7d92d324f41050e4adb2a5ff7b1f45969a265ebf",
+          "Revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+          "OutputSHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "Header": {
+            "Spec": {
+              "FieldDegree": 6,
+              "Dimension": 2,
+              "CurveDegree": 4
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 589,
+            "N": 4096,
+            "Polynomial": 67,
+            "Delta": 32,
+            "Omega": 68,
+            "POffset": 25,
+            "SpectrumOffset": 2385,
+            "Bytes": 18769
+          },
+          "Options": {
+            "ResidentFormat": "serialized",
+            "ResidentScope": "pipeline",
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1024,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Full": {
+              "TileBytes": 2048,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 4,
+              "TagBytes": 4096,
+              "BucketBytes": 256,
+              "ChunkBytes": 257
+            },
+            "HostBufferLimit": 9528247,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "Bytes": 3072
+        },
+        "Committed": true,
+        "BackendSetupSeconds": 0.000272376,
+        "CommitSeconds": 0.000002719,
+        "TotalSeconds": 1.202790031,
+        "BackendOwnedHostBytes": 40840,
+        "BackendOwnedDeviceBytes": 0
+      },
+      "Selection": {
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 215049143,
+            "HeadroomBytes": 201326592
+          },
+          "TransportBytes": 4194304,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 1.3963948560000001,
+          "Provenance": "95786 exact s6 loopback API-total; profiled single sample, not a general model"
+        },
+        "Calibrated": 1,
+        "Uncalibrated": 2,
+        "Rejected": [
+          {
+            "Variant": 1,
+            "Reason": "managed client host reserve exceeds cap"
+          }
+        ]
+      },
+      "SelectionSeconds": 0.000136887,
+      "TotalSeconds": 1.202928717
+    }
+  },
+  {
+    "backend": "cpu",
+    "capacity": "high",
+    "result": {
+      "Result": {
+        "InputFetchSeconds": 0.030975865999999998,
+        "ProvisionalWriteSeconds": 0.000011279,
+        "CodeSourceStats": {
+          "FetchCalls": 508,
+          "FetchedBytes": 18769,
+          "ResidentBytes": 16293,
+          "FetchTime": 29587293
+        },
+        "MessageSourceStats": {
+          "FetchCalls": 27,
+          "FetchedBytes": 459,
+          "ResidentBytes": 849,
+          "FetchTime": 1631655
+        },
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Encoding": {
+          "Coefficients": {
+            "ReadCalls": 5683,
+            "WriteCalls": 3111,
+            "ReadBytes": 487234,
+            "WriteBytes": 282688,
+            "Resident": {
+              "BorrowedCalls": 120,
+              "BorrowedValues": 43008,
+              "ResidentBytes": 16384,
+              "ReadCalls": 0,
+              "ReadBytes": 0,
+              "WriteCalls": 16,
+              "WriteBytes": 8192,
+              "CachedReadBytes": 466138,
+              "CachedWriteBytes": 282688,
+              "LoadBytes": 0,
+              "FlushBytes": 8192,
+              "Load": 0,
+              "Flush": 786823
+            },
+            "Transforms": [
+              {
+                "Phase": "prefix-P-forward",
+                "Seconds": 0.004059787
+              },
+              {
+                "Phase": "prefix-message-forward",
+                "Seconds": 0.003994626
+              },
+              {
+                "Phase": "prefix-inverse",
+                "Seconds": 0.004269892
+              },
+              {
+                "Phase": "full-forward",
+                "Seconds": 0.003018256
+              },
+              {
+                "Phase": "full-inverse",
+                "Seconds": 0.003022037
+              }
+            ],
+            "Taylor": 8578833,
+            "Rows": 3848263,
+            "Columns": 3292807,
+            "Transpose": 2585184,
+            "Pointwise": 25569345
+          },
+          "Output": {
+            "ReadBytes": 23998,
+            "WriteBytes": 18880,
+            "ReadCalls": 255,
+            "WriteCalls": 263,
+            "PackedBytes": 3072,
+            "Tag": 12674489,
+            "NativeTags": 39654,
+            "Partition": 0,
+            "Pack": 235231376,
+            "PeakWorkBytes": 8192,
+            "PeakWorkAndOutputBytes": 8192,
+            "ChunkRelocationBytes": 15232,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          },
+          "PackedInputReadCalls": 3,
+          "PackedInputReadBytes": 442,
+          "CoefficientSeconds": 0.052249528,
+          "OutputSeconds": 0.249512502,
+          "TotalSeconds": 0.301762417,
+          "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+        },
+        "Commit": {
+          "ID": "a8de286334b4fd2e5832b5ce2d1fa28f08ba73c77e4b2e8e743c23e67e4cfaa0",
+          "Version": 1,
+          "CodeManifestSHA256": "3237548f59971ac49dae0957239427a513b4eda0a2c1c0ee00095fe7a553ee76",
+          "MessageManifestSHA256": "dddd605ba33949f73611661c7d92d324f41050e4adb2a5ff7b1f45969a265ebf",
+          "Revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+          "OutputSHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "Header": {
+            "Spec": {
+              "FieldDegree": 6,
+              "Dimension": 2,
+              "CurveDegree": 4
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 589,
+            "N": 4096,
+            "Polynomial": 67,
+            "Delta": 32,
+            "Omega": 68,
+            "POffset": 25,
+            "SpectrumOffset": 2385,
+            "Bytes": 18769
+          },
+          "Options": {
+            "ResidentBorrow": true,
+            "ResidentFormat": "native",
+            "ResidentScope": "pipeline",
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1024,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Full": {
+              "TileBytes": 2048,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 16384
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 4,
+              "TagBytes": 4096,
+              "BucketBytes": 256,
+              "ChunkBytes": 257
+            },
+            "HostBufferLimit": 62914560,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "Bytes": 3072
+        },
+        "Committed": true,
+        "BackendSetupSeconds": 0.000229243,
+        "CommitSeconds": 0.000002399,
+        "TotalSeconds": 0.302277003,
+        "BackendOwnedHostBytes": 40840,
+        "BackendOwnedDeviceBytes": 0
+      },
+      "Selection": {
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 268435456,
+            "HeadroomBytes": 201326592
+          },
+          "TransportBytes": 4194304,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 0.372393263,
+          "Provenance": "95786 exact s6 loopback API-total; profiled single sample, not a general model"
+        },
+        "Calibrated": 2,
+        "Uncalibrated": 33,
+        "Rejected": null
+      },
+      "SelectionSeconds": 0.000486471,
+      "TotalSeconds": 0.302765204
+    }
+  },
+  {
+    "backend": "cuda",
+    "capacity": "low",
+    "result": {
+      "Result": {
+        "InputFetchSeconds": 0.030309984999999998,
+        "ProvisionalWriteSeconds": 0.000008189,
+        "CodeSourceStats": {
+          "FetchCalls": 508,
+          "FetchedBytes": 18769,
+          "ResidentBytes": 16293,
+          "FetchTime": 28924273
+        },
+        "MessageSourceStats": {
+          "FetchCalls": 27,
+          "FetchedBytes": 459,
+          "ResidentBytes": 849,
+          "FetchTime": 1597322
+        },
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 4096,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 9528247,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8462529,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9528247,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Encoding": {
+          "Coefficients": {
+            "ReadCalls": 5683,
+            "WriteCalls": 3111,
+            "ReadBytes": 487234,
+            "WriteBytes": 282688,
+            "Resident": {
+              "ResidentBytes": 4096,
+              "ReadCalls": 2126,
+              "ReadBytes": 185152,
+              "WriteCalls": 1240,
+              "WriteBytes": 117568,
+              "CachedReadBytes": 280986,
+              "CachedWriteBytes": 169216,
+              "LoadBytes": 0,
+              "FlushBytes": 4096,
+              "Load": 0,
+              "Flush": 11563
+            },
+            "Transforms": [
+              {
+                "Phase": "prefix-P-forward",
+                "Seconds": 0.013032877
+              },
+              {
+                "Phase": "prefix-message-forward",
+                "Seconds": 0.408472236
+              },
+              {
+                "Phase": "prefix-inverse",
+                "Seconds": 0.010459996
+              },
+              {
+                "Phase": "full-forward",
+                "Seconds": 0.262161662
+              },
+              {
+                "Phase": "full-inverse",
+                "Seconds": 0.236511386
+              }
+            ],
+            "Taylor": 124781237,
+            "Rows": 6444446,
+            "Columns": 7632577,
+            "Transpose": 789561556,
+            "Pointwise": 26196830
+          },
+          "Output": {
+            "ReadBytes": 23998,
+            "WriteBytes": 18880,
+            "ReadCalls": 255,
+            "WriteCalls": 263,
+            "PackedBytes": 3072,
+            "Tag": 9210188,
+            "NativeTags": 37970,
+            "Partition": 0,
+            "Pack": 232854630,
+            "PeakWorkBytes": 8192,
+            "PeakWorkAndOutputBytes": 8192,
+            "ChunkRelocationBytes": 15232,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          },
+          "PackedInputReadCalls": 3,
+          "PackedInputReadBytes": 442,
+          "CoefficientSeconds": 0.967635625,
+          "OutputSeconds": 0.243729297,
+          "TotalSeconds": 1.211366626,
+          "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+        },
+        "Commit": {
+          "ID": "9120b201a8e4f3663c1e4210400d4b7c421b522c406f61f8bad61cfb48e7fd3a",
+          "Version": 1,
+          "CodeManifestSHA256": "3237548f59971ac49dae0957239427a513b4eda0a2c1c0ee00095fe7a553ee76",
+          "MessageManifestSHA256": "dddd605ba33949f73611661c7d92d324f41050e4adb2a5ff7b1f45969a265ebf",
+          "Revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+          "OutputSHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "Header": {
+            "Spec": {
+              "FieldDegree": 6,
+              "Dimension": 2,
+              "CurveDegree": 4
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 589,
+            "N": 4096,
+            "Polynomial": 67,
+            "Delta": 32,
+            "Omega": 68,
+            "POffset": 25,
+            "SpectrumOffset": 2385,
+            "Bytes": 18769
+          },
+          "Options": {
+            "ResidentFormat": "serialized",
+            "ResidentScope": "pipeline",
+            "GPUBlocks": true,
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cuda",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1024,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Full": {
+              "TileBytes": 2048,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 4,
+              "TagBytes": 4096,
+              "BucketBytes": 256,
+              "ChunkBytes": 257
+            },
+            "HostBufferLimit": 9528247,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 536870912,
+            "DeviceReserve": 67108864,
+            "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+            "CUDADevice": 0
+          },
+          "Bytes": 3072
+        },
+        "Committed": true,
+        "BackendSetupSeconds": 0.559606353,
+        "CommitSeconds": 0.000002378,
+        "TotalSeconds": 1.771481801,
+        "BackendOwnedHostBytes": 41600,
+        "BackendOwnedDeviceBytes": 80488
+      },
+      "Selection": {
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 215049143,
+            "HeadroomBytes": 201326592
+          },
+          "TransportBytes": 4194304,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 2.092008285,
+          "Provenance": "95786 exact s6 loopback API-total; profiled single sample, not a general model"
+        },
+        "Calibrated": 1,
+        "Uncalibrated": 2,
+        "Rejected": [
+          {
+            "Variant": 1,
+            "Reason": "managed client host reserve exceeds cap"
+          }
+        ]
+      },
+      "SelectionSeconds": 0.000101911,
+      "TotalSeconds": 1.771585408
+    }
+  },
+  {
+    "backend": "cuda",
+    "capacity": "high",
+    "result": {
+      "Result": {
+        "InputFetchSeconds": 0.029956079,
+        "ProvisionalWriteSeconds": 0.000010649,
+        "CodeSourceStats": {
+          "FetchCalls": 508,
+          "FetchedBytes": 18769,
+          "ResidentBytes": 16293,
+          "FetchTime": 42184076
+        },
+        "MessageSourceStats": {
+          "FetchCalls": 27,
+          "FetchedBytes": 459,
+          "ResidentBytes": 849,
+          "FetchTime": 2009647
+        },
+        "Plan": {
+          "CodeChunkBytes": 37,
+          "MessageChunkBytes": 17,
+          "Numerical": {
+            "ResidentPoolBytes": 16384,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 6,
+                "Dimension": 2,
+                "CurveDegree": 4
+              },
+              "Version": 1,
+              "CountBytes": 4,
+              "ExtensionBytes": 4,
+              "K": 589,
+              "N": 4096,
+              "Polynomial": 67,
+              "Delta": 32,
+              "Omega": 68,
+              "POffset": 25,
+              "SpectrumOffset": 2385,
+              "Bytes": 18769
+            },
+            "Options": {
+              "ResidentBorrow": true,
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 1024,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 4096
+              },
+              "Full": {
+                "TileBytes": 2048,
+                "TransposeEdge": 16,
+                "FuseLevels": 1,
+                "TaylorReads": "packed",
+                "ResidentBytes": 16384
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 4,
+                "TagBytes": 4096,
+                "BucketBytes": 256,
+                "ChunkBytes": 257
+              },
+              "HostBufferLimit": 62914560,
+              "BackendHostReserve": 8388608,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 8474817,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4096,
+            "InputStagingBytes": 193,
+            "DeviceBytes": 67115008,
+            "WorkspaceBytes": 8192,
+            "ArtifactBytes": 18769,
+            "PackedInputBytes": 442,
+            "PackedOutputBytes": 3072,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 423691
+          },
+          "HostBytes": 9540535,
+          "CodeRangeBytes": 16293,
+          "MessageRangeBytes": 849,
+          "LocalFileBytes": 8192
+        },
+        "Encoding": {
+          "Coefficients": {
+            "ReadCalls": 5683,
+            "WriteCalls": 3111,
+            "ReadBytes": 487234,
+            "WriteBytes": 282688,
+            "Resident": {
+              "BorrowedCalls": 120,
+              "BorrowedValues": 43008,
+              "ResidentBytes": 16384,
+              "ReadCalls": 0,
+              "ReadBytes": 0,
+              "WriteCalls": 16,
+              "WriteBytes": 8192,
+              "CachedReadBytes": 466138,
+              "CachedWriteBytes": 282688,
+              "LoadBytes": 0,
+              "FlushBytes": 8192,
+              "Load": 0,
+              "Flush": 865487
+            },
+            "Transforms": [
+              {
+                "Phase": "prefix-P-forward",
+                "Seconds": 0.010031224
+              },
+              {
+                "Phase": "prefix-message-forward",
+                "Seconds": 0.009908198
+              },
+              {
+                "Phase": "prefix-inverse",
+                "Seconds": 0.009475699
+              },
+              {
+                "Phase": "full-forward",
+                "Seconds": 0.004921042
+              },
+              {
+                "Phase": "full-inverse",
+                "Seconds": 0.004940953
+              }
+            ],
+            "Taylor": 27881492,
+            "Rows": 4402570,
+            "Columns": 4514123,
+            "Transpose": 2415723,
+            "Pointwise": 25468315
+          },
+          "Output": {
+            "ReadBytes": 23998,
+            "WriteBytes": 18880,
+            "ReadCalls": 255,
+            "WriteCalls": 263,
+            "PackedBytes": 3072,
+            "Tag": 9582601,
+            "NativeTags": 38091,
+            "Partition": 0,
+            "Pack": 251708192,
+            "PeakWorkBytes": 8192,
+            "PeakWorkAndOutputBytes": 8192,
+            "ChunkRelocationBytes": 15232,
+            "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+          },
+          "PackedInputReadCalls": 3,
+          "PackedInputReadBytes": 442,
+          "CoefficientSeconds": 0.072095474,
+          "OutputSeconds": 0.263019191,
+          "TotalSeconds": 0.33511683,
+          "SHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1"
+        },
+        "Commit": {
+          "ID": "3888592ded82c6ca7ccbbbe5662504c328f47395c0a873ae0d41db898be07972",
+          "Version": 1,
+          "CodeManifestSHA256": "3237548f59971ac49dae0957239427a513b4eda0a2c1c0ee00095fe7a553ee76",
+          "MessageManifestSHA256": "dddd605ba33949f73611661c7d92d324f41050e4adb2a5ff7b1f45969a265ebf",
+          "Revision": "2ff81af1214ca37c5d06fbaa97c73e767db5ebc0",
+          "OutputSHA256": "20211df83b3d10ec8bf47414eb934b9724e807ecea62c27e1e830ec50306deb1",
+          "Header": {
+            "Spec": {
+              "FieldDegree": 6,
+              "Dimension": 2,
+              "CurveDegree": 4
+            },
+            "Version": 1,
+            "CountBytes": 4,
+            "ExtensionBytes": 4,
+            "K": 589,
+            "N": 4096,
+            "Polynomial": 67,
+            "Delta": 32,
+            "Omega": 68,
+            "POffset": 25,
+            "SpectrumOffset": 2385,
+            "Bytes": 18769
+          },
+          "Options": {
+            "ResidentBorrow": true,
+            "ResidentFormat": "native",
+            "ResidentScope": "pipeline",
+            "GPUBlocks": true,
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cuda",
+            "Workers": 4,
+            "Prefix": {
+              "TileBytes": 1024,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 4096
+            },
+            "Full": {
+              "TileBytes": 2048,
+              "TransposeEdge": 16,
+              "FuseLevels": 1,
+              "TaylorReads": "packed",
+              "ResidentBytes": 16384
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 4,
+              "TagBytes": 4096,
+              "BucketBytes": 256,
+              "ChunkBytes": 257
+            },
+            "HostBufferLimit": 62914560,
+            "BackendHostReserve": 8388608,
+            "DeviceMemoryLimit": 536870912,
+            "DeviceReserve": 67108864,
+            "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-range-policy/policy-02/libliftrs-cuda.so",
+            "CUDADevice": 0
+          },
+          "Bytes": 3072
+        },
+        "Committed": true,
+        "BackendSetupSeconds": 0.000935997,
+        "CommitSeconds": 0.000002545,
+        "TotalSeconds": 0.336983481,
+        "BackendOwnedHostBytes": 41600,
+        "BackendOwnedDeviceBytes": 80488
+      },
+      "Selection": {
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 268435456,
+            "HeadroomBytes": 201326592
+          },
+          "TransportBytes": 4194304,
+          "LocalFileBytes": 8192
+        },
+        "Estimate": {
+          "Seconds": 0.386236755,
+          "Provenance": "95786 exact s6 loopback API-total; profiled single sample, not a general model"
+        },
+        "Calibrated": 2,
+        "Uncalibrated": 33,
+        "Rejected": null
+      },
+      "SelectionSeconds": 0.000487539,
+      "TotalSeconds": 0.337472799
+    }
+  }
+]

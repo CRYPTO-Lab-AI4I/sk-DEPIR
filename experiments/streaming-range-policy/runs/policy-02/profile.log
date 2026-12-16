@@ -1,0 +1,33 @@
+File: range-client.test
+Build ID: 4699a5fc537f9589bb9023c7de15f3b542af0d98
+Type: cpu
+Time: 2026-12-16 17:41:49 CET
+Duration: 3.71s, Total samples = 620ms (16.73%)
+Showing nodes accounting for 600ms, 96.77% of 620ms total
+Showing top 25 nodes out of 197
+      flat  flat%   sum%        cum   cum%
+     300ms 48.39% 48.39%      300ms 48.39%  runtime.cgocall
+      30ms  4.84% 53.23%       30ms  4.84%  internal/runtime/syscall/linux.Syscall6
+      20ms  3.23% 56.45%       20ms  3.23%  [range-client.test]
+      20ms  3.23% 59.68%       20ms  3.23%  net/textproto.canonicalMIMEHeaderKey
+      20ms  3.23% 62.90%       20ms  3.23%  runtime.mallocgcSmallScanNoHeaderSC2
+      20ms  3.23% 66.13%       20ms  3.23%  runtime.memclrNoHeapPointers
+      10ms  1.61% 67.74%       10ms  1.61%  context.(*cancelCtx).Done
+      10ms  1.61% 69.35%       10ms  1.61%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-go.(*Transform).Recurse
+      10ms  1.61% 70.97%       20ms  3.23%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.karatsuba
+      10ms  1.61% 72.58%       20ms  3.23%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.orbitField.mul
+      10ms  1.61% 74.19%       30ms  4.84%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.serveTestRange
+      10ms  1.61% 75.81%       10ms  1.61%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared/field.QuadraticField.Mul
+      10ms  1.61% 77.42%       10ms  1.61%  internal/poll.runtime_pollReset
+      10ms  1.61% 79.03%       10ms  1.61%  internal/poll.runtime_pollWait
+      10ms  1.61% 80.65%       10ms  1.61%  internal/poll.setDeadlineImpl
+      10ms  1.61% 82.26%       10ms  1.61%  net/http.(*Request).write
+      10ms  1.61% 83.87%       10ms  1.61%  net/http.(*response).ReadFrom
+      10ms  1.61% 85.48%       10ms  1.61%  net/url.parseHost
+      10ms  1.61% 87.10%       10ms  1.61%  reflect.(*MapIter).Next
+      10ms  1.61% 88.71%       10ms  1.61%  reflect.Value.SetIterKey
+      10ms  1.61% 90.32%       10ms  1.61%  runtime.getempty
+      10ms  1.61% 91.94%       30ms  4.84%  runtime.mallocgcSmallScanNoHeader
+      10ms  1.61% 93.55%       10ms  1.61%  runtime.memmove
+      10ms  1.61% 95.16%       30ms  4.84%  runtime.scanblock
+      10ms  1.61% 96.77%       10ms  1.61%  runtime.tryDeferToSpanScan

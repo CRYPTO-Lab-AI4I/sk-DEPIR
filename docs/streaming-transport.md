@@ -225,3 +225,42 @@ possible without assuming all RAM points need complete benchmark runs.
 backends. These anchors are profiled single samples, not a general performance
 model. Full-size remote cost calibration, public endpoint measurements, storage-
 specific upload, unfinished restart and secret permutation/masking remain open.
+
+
+## Explicit component forecasts
+
+`StreamingRangeRuntimeModel.Estimator(environment)` produces the callback for
+`EncodeStreamingRangesWithBudget`. Its version1 boundary is `range-encode`:
+backend setup + numerical/private-I/O/packing seconds + code fetch/verification +
+message fetch/verification + provisional upload Writes + Commit. Source construction,
+manifest production and selection remain separate. This does not import local
+full-checksum/fsync anchors as network costs.
+
+Each `StreamingRangeRuntimeCase` binds exact code/options and verification chunks,
+with `LocalSeconds`,per-encoding `Code`/`Message`/`Upload` call and byte demand,
+provenance and uncertainty. `StreamingRangeServiceCost` predicts
+`Calls * CallSeconds + Bytes / BytesPerSecond`. Input rates must include chunk
+verification; upload calls describe the client's sink interface,not automatically
+HTTP requests. Services are synchronous; no overlap is assumed. The model also
+requires explicit environment,transport provenance/uncertainty and commit seconds.
+Models are immutable after compilation and do not probe hardware.
+
+Zero throughput for required bytes returns `ErrStreamingRuntimeUncalibrated`.
+Empty demand needs no throughput calibration. Incorrect ledgers,nonfinite costs,
+invalid traffic/output extent and duplicate cases fail. Unknown options,chunk
+sizes or cache capacities stay uncalibrated. Add measured or honestly projected
+cases from component evidence; there is no requirement to benchmark every RAM
+point or imply unlimited extrapolation. Runtime predictions remain neither bounds
+nor evidence that sufficient memory is available.
+
+```go
+estimate, err := rangeModel.Estimator(calibratedEnvironment)
+if err != nil { return err }
+result, err := liftrs.EncodeStreamingRangesWithBudget(code, inputReader, work,
+    upload, implementationRevision, availableVariants, budget, estimate, progress)
+```
+
+95805 passed selected execution on both backends; [results](../experiments/streaming-range-policy/report.md#verified-result95805).
+[Offline model replay](../experiments/streaming-range-model/report.md) uses saved
+s6 residuals and hypothetical transport rates,with constructor-counter overcount
+explicit. No new GPU job,full-size remote timing,cloud protocol or default change.
