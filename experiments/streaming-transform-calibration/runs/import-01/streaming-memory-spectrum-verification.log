@@ -1,0 +1,65 @@
+{
+  "status": "verified",
+  "job_id": "96202",
+  "revision": "7d285e937886093ffb26f73971d41d135b4a76f1",
+  "source_files": 1442,
+  "payloads": 8,
+  "controller_seconds": 573.0096250190109,
+  "rows": [
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 35.719238084500006,
+      "quarter_seconds": 35.213980698499995,
+      "reduction_percent": 1.4145245338233026,
+      "extra_host_staging_MiB": 40.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 12.0972597855,
+      "quarter_seconds": 11.553466913000001,
+      "reduction_percent": 4.495173966188604,
+      "extra_host_staging_MiB": 40.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 35.719238084500006,
+      "half_seconds": 34.817871665,
+      "reduction_percent": 2.5234760533460188,
+      "extra_host_staging_MiB": 80.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 12.0972597855,
+      "half_seconds": 11.213972445,
+      "reduction_percent": 7.3015489140666805,
+      "extra_host_staging_MiB": 80.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 35.719238084500006,
+      "all_seconds": 33.8608136115,
+      "reduction_percent": 5.202867061731786,
+      "extra_host_staging_MiB": 160.0,
+      "comparison": "all"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 12.0972597855,
+      "all_seconds": 10.541738715000001,
+      "reduction_percent": 12.858458015132278,
+      "extra_host_staging_MiB": 160.0,
+      "comparison": "all"
+    }
+  ],
+  "limitations": "Profiled fixed-order warm HPC NFS s18-field dimension25 CPU/GPU transform curve. Includes preload,dirty flush and fsync;not full encoding,consumer storage,statistical bound or measured full-size runtime."
+}

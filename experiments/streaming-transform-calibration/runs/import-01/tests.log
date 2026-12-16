@@ -1,0 +1,6 @@
+=== RUN   TestStreamingTransformCalibration
+--- PASS: TestStreamingTransformCalibration (0.00s)
+=== RUN   TestStreamingTransformCalibrationReplay
+--- PASS: TestStreamingTransformCalibrationReplay (0.00s)
+PASS
+ok  	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	0.006s

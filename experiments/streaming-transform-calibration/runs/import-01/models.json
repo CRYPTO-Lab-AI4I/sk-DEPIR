@@ -1,0 +1,278 @@
+[
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-95052",
+    "Shape": {
+      "FieldDegree": 16,
+      "Dimension": 24,
+      "Workers": 4,
+      "Backend": "cpu",
+      "Tile": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": false
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 16.41444982,
+        "InverseSeconds": 15.821673185
+      },
+      {
+        "ResidentBytes": 16777216,
+        "ForwardSeconds": 16.06954323,
+        "InverseSeconds": 15.839970774
+      },
+      {
+        "ResidentBytes": 33554432,
+        "ForwardSeconds": 15.968962158,
+        "InverseSeconds": 15.616874354
+      },
+      {
+        "ResidentBytes": 67108864,
+        "ForwardSeconds": 15.827631024,
+        "InverseSeconds": 15.530547403
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-resident-width/runs/width-01/results.json; source c2bf9a01f41cbf9e8b275f73698935cbadc3737d; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  },
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-95052",
+    "Shape": {
+      "FieldDegree": 16,
+      "Dimension": 24,
+      "Workers": 4,
+      "Backend": "cuda",
+      "Tile": {
+        "TileBytes": 4194304,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": true
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 6.505385836,
+        "InverseSeconds": 6.055150015
+      },
+      {
+        "ResidentBytes": 16777216,
+        "ForwardSeconds": 6.140891662,
+        "InverseSeconds": 5.951485802
+      },
+      {
+        "ResidentBytes": 33554432,
+        "ForwardSeconds": 6.007782464,
+        "InverseSeconds": 5.95498741
+      },
+      {
+        "ResidentBytes": 67108864,
+        "ForwardSeconds": 5.838644359,
+        "InverseSeconds": 5.69621849
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-resident-width/runs/width-01/results.json; source c2bf9a01f41cbf9e8b275f73698935cbadc3737d; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  },
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-95052",
+    "Shape": {
+      "FieldDegree": 18,
+      "Dimension": 24,
+      "Workers": 4,
+      "Backend": "cpu",
+      "Tile": {
+        "TileBytes": 8388608,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": false
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 16.120467769,
+        "InverseSeconds": 15.569533069
+      },
+      {
+        "ResidentBytes": 20971520,
+        "ForwardSeconds": 15.780215092,
+        "InverseSeconds": 15.395036708
+      },
+      {
+        "ResidentBytes": 41943040,
+        "ForwardSeconds": 15.63502031,
+        "InverseSeconds": 15.255514157
+      },
+      {
+        "ResidentBytes": 83886080,
+        "ForwardSeconds": 15.287544886,
+        "InverseSeconds": 15.081459226
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-resident-width/runs/width-01/results.json; source c2bf9a01f41cbf9e8b275f73698935cbadc3737d; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  },
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-95052",
+    "Shape": {
+      "FieldDegree": 18,
+      "Dimension": 24,
+      "Workers": 4,
+      "Backend": "cuda",
+      "Tile": {
+        "TileBytes": 8388608,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": true
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 5.192205248,
+        "InverseSeconds": 4.838573033
+      },
+      {
+        "ResidentBytes": 20971520,
+        "ForwardSeconds": 5.070480363,
+        "InverseSeconds": 4.723866928
+      },
+      {
+        "ResidentBytes": 41943040,
+        "ForwardSeconds": 4.95605177,
+        "InverseSeconds": 4.474655142
+      },
+      {
+        "ResidentBytes": 83886080,
+        "ForwardSeconds": 4.551562786,
+        "InverseSeconds": 4.325877578
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-resident-width/runs/width-01/results.json; source c2bf9a01f41cbf9e8b275f73698935cbadc3737d; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  },
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-96202",
+    "Shape": {
+      "FieldDegree": 18,
+      "Dimension": 25,
+      "Workers": 4,
+      "Backend": "cpu",
+      "Tile": {
+        "TileBytes": 8388608,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": false
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 36.579581486,
+        "InverseSeconds": 34.858894683
+      },
+      {
+        "ResidentBytes": 41943040,
+        "ForwardSeconds": 35.704982986,
+        "InverseSeconds": 34.722978411
+      },
+      {
+        "ResidentBytes": 83886080,
+        "ForwardSeconds": 35.439912825,
+        "InverseSeconds": 34.195830505
+      },
+      {
+        "ResidentBytes": 167772160,
+        "ForwardSeconds": 34.156211579,
+        "InverseSeconds": 33.565415644
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-memory-spectrum/runs/spectrum-01/results.json; source 7d285e937886093ffb26f73971d41d135b4a76f1; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  },
+  {
+    "Version": 1,
+    "Boundary": "file-transform",
+    "Environment": "HPC-4workers-warmNFS/profile-96202",
+    "Shape": {
+      "FieldDegree": 18,
+      "Dimension": 25,
+      "Workers": 4,
+      "Backend": "cuda",
+      "Tile": {
+        "TileBytes": 8388608,
+        "TransposeEdge": 512,
+        "FuseLevels": 5,
+        "TaylorReads": "coalesced",
+        "VectorWords": 1048576
+      },
+      "FieldPacking": "byte",
+      "VectorLayout": "scalar",
+      "InPlace": true,
+      "GPUBlocks": true
+    },
+    "Points": [
+      {
+        "ResidentBytes": 0,
+        "ForwardSeconds": 12.688099137,
+        "InverseSeconds": 11.506420434
+      },
+      {
+        "ResidentBytes": 41943040,
+        "ForwardSeconds": 11.964532789,
+        "InverseSeconds": 11.142401037
+      },
+      {
+        "ResidentBytes": 83886080,
+        "ForwardSeconds": 11.529181589,
+        "InverseSeconds": 10.898763301
+      },
+      {
+        "ResidentBytes": 167772160,
+        "ForwardSeconds": 10.729975626,
+        "InverseSeconds": 10.353501804
+      }
+    ],
+    "Provenance": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-memory-spectrum/runs/spectrum-01/results.json; source 7d285e937886093ffb26f73971d41d135b4a76f1; complete transform incl preload/flush/fsync",
+    "Uncertainty": "Profiled fixed-order warm HPC NFS,one forward/inverse sample per point;exact geometry only;not pipeline/native cache,complete encoding,consumer storage or confidence bound."
+  }
+]

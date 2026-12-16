@@ -1,0 +1,119 @@
+{
+  "status": "verified",
+  "job_id": "95052",
+  "revision": "c2bf9a01f41cbf9e8b275f73698935cbadc3737d",
+  "source_files": 1369,
+  "payloads": 16,
+  "controller_seconds": 515.5575719224289,
+  "rows": [
+    {
+      "label": "s16-byte",
+      "backend": "cpu",
+      "file_seconds": 16.1180615025,
+      "quarter_seconds": 15.954757002000001,
+      "reduction_percent": 1.0131770528029715,
+      "extra_host_staging_MiB": 16.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s16-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 6.2802679255000005,
+      "quarter_seconds": 6.046188731999999,
+      "reduction_percent": 3.7272166773261506,
+      "extra_host_staging_MiB": 16.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 15.845000419000002,
+      "quarter_seconds": 15.587625899999999,
+      "reduction_percent": 1.6243263628531124,
+      "extra_host_staging_MiB": 20.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 5.0153891405,
+      "quarter_seconds": 4.8971736455,
+      "reduction_percent": 2.3570552889982777,
+      "extra_host_staging_MiB": 20.0,
+      "comparison": "quarter"
+    },
+    {
+      "label": "s16-byte",
+      "backend": "cpu",
+      "file_seconds": 16.1180615025,
+      "half_seconds": 15.792918256,
+      "reduction_percent": 2.017260242179686,
+      "extra_host_staging_MiB": 32.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s16-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 6.2802679255000005,
+      "half_seconds": 5.981384937,
+      "reduction_percent": 4.759080218320544,
+      "extra_host_staging_MiB": 32.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 15.845000419000002,
+      "half_seconds": 15.445267233500001,
+      "reduction_percent": 2.5227716940964817,
+      "extra_host_staging_MiB": 40.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 5.0153891405,
+      "half_seconds": 4.715353456,
+      "reduction_percent": 5.982301195278506,
+      "extra_host_staging_MiB": 40.0,
+      "comparison": "half"
+    },
+    {
+      "label": "s16-byte",
+      "backend": "cpu",
+      "file_seconds": 16.1180615025,
+      "all_seconds": 15.6790892135,
+      "reduction_percent": 2.723480667522671,
+      "extra_host_staging_MiB": 64.0,
+      "comparison": "all"
+    },
+    {
+      "label": "s16-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 6.2802679255000005,
+      "all_seconds": 5.7674314245,
+      "reduction_percent": 8.165837940093478,
+      "extra_host_staging_MiB": 64.0,
+      "comparison": "all"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cpu",
+      "file_seconds": 15.845000419000002,
+      "all_seconds": 15.184502056,
+      "reduction_percent": 4.16849697402335,
+      "extra_host_staging_MiB": 80.0,
+      "comparison": "all"
+    },
+    {
+      "label": "s18-byte",
+      "backend": "cuda-hybrid",
+      "file_seconds": 5.0153891405,
+      "all_seconds": 4.438720182,
+      "reduction_percent": 11.497990332261832,
+      "extra_host_staging_MiB": 80.0,
+      "comparison": "all"
+    }
+  ],
+  "limitations": "Fixed-order profiled warm HPC NFS dimension24/s16/s18-field CPU/GPU component curves. Complete includes preload/flush. One forward/inverse per point;not full encoding,statistical bound,consumer storage,RSS guarantee or automatic fastest selection."
+}

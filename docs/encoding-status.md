@@ -333,7 +333,9 @@ configuration tests pass;no numerical/default change. [API/usage](streaming-tran
 **passed96202**:full160-MiB serialized cache reduced mean transform latency5.20%
 CPU/12.86% GPU for the tested s18-field2^25 geometry. [Exact runtime,host/device
 memory and I/O table](../experiments/streaming-memory-spectrum/report.md#verified-result96202).
-Component calibration imports remain separate from full-client estimates;no new
+Six component calibrations passed48 exact-point/24 held-out CPU/GPU checks
+(max observed interpolation error1.23% CPU/3.22% GPU);these remain separate from
+full-client estimates. [Exported models and limits](../experiments/streaming-transform-calibration/report.md#offline-result). No new
 full-size encoding result or ETA.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).

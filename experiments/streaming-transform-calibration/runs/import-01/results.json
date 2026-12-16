@@ -1,0 +1,609 @@
+{
+  "status": "passed",
+  "revision": "6a7e3da1010a00502ee50505cd707cca984c1fe5",
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingTransformCalibration(Replay)?$",
+    "-count=1",
+    "-timeout=15s",
+    "-v"
+  ],
+  "sources": {
+    "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-resident-width/runs/width-01/results.json": {
+      "bytes": 231524,
+      "sha256": "4f5f771ee79f17c47b7526c12bd084342523c2a44ce85ad4ea1de4c67a650e80",
+      "revision": "c2bf9a01f41cbf9e8b275f73698935cbadc3737d",
+      "job_id": "95052"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-memory-spectrum/runs/spectrum-01/results.json": {
+      "bytes": 209441,
+      "sha256": "bcf9f911a50abfd7d0d4b3d252ca16074447a49c1f444177c5a4a41ea1fccb46",
+      "revision": "7d285e937886093ffb26f73971d41d135b4a76f1",
+      "job_id": "96202"
+    }
+  },
+  "models_sha256": "5386d7293b3a3c0ec7e5d43b0366628cbce16482ed3751ce559d96668ac15e8f",
+  "models": 6,
+  "heldout": [
+    {
+      "error_percent": 1.233400901090831,
+      "inverse": false,
+      "measured_seconds": 16.06954323,
+      "predicted_seconds": 16.267745121,
+      "resident_bytes": 16777216,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": -0.5749949655809883,
+      "inverse": true,
+      "measured_seconds": 15.839970774,
+      "predicted_seconds": 15.7488917395,
+      "resident_bytes": 16777216,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.9523365544692686,
+      "inverse": false,
+      "measured_seconds": 15.968962158,
+      "predicted_seconds": 16.121040422,
+      "resident_bytes": 33554432,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.3793072714632473,
+      "inverse": true,
+      "measured_seconds": 15.616874354,
+      "predicted_seconds": 15.676110294,
+      "resident_bytes": 33554432,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 3.221173986410575,
+      "inverse": false,
+      "measured_seconds": 6.140891662,
+      "predicted_seconds": 6.33870046675,
+      "resident_bytes": 16777216,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 0.2340815758195891,
+      "inverse": true,
+      "measured_seconds": 5.951485802,
+      "predicted_seconds": 5.96541713375,
+      "resident_bytes": 16777216,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 2.7336647837054695,
+      "inverse": false,
+      "measured_seconds": 6.007782464,
+      "predicted_seconds": 6.1720150975,
+      "resident_bytes": 33554432,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": -1.3317099103657193,
+      "inverse": true,
+      "measured_seconds": 5.95498741,
+      "predicted_seconds": 5.875684252499999,
+      "resident_bytes": 33554432,
+      "shape": {
+        "FieldDegree": 16,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 4194304,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 0.8366296370505788,
+      "inverse": false,
+      "measured_seconds": 15.780215092,
+      "predicted_seconds": 15.91223704825,
+      "resident_bytes": 20971520,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.3408754473623876,
+      "inverse": true,
+      "measured_seconds": 15.395036708,
+      "predicted_seconds": 15.44751460825,
+      "resident_bytes": 20971520,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.4412275528409726,
+      "inverse": false,
+      "measured_seconds": 15.63502031,
+      "predicted_seconds": 15.7040063275,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.4587324280243221,
+      "inverse": true,
+      "measured_seconds": 15.255514157,
+      "predicted_seconds": 15.3254961475,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": -0.7580293729262944,
+      "inverse": false,
+      "measured_seconds": 5.070480363,
+      "predicted_seconds": 5.0320446325,
+      "resident_bytes": 20971520,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": -0.2851002992944385,
+      "inverse": true,
+      "measured_seconds": 4.723866928,
+      "predicted_seconds": 4.7103991692500005,
+      "resident_bytes": 20971520,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": -1.6982823607591402,
+      "inverse": false,
+      "measured_seconds": 4.95605177,
+      "predicted_seconds": 4.871884016999999,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 2.4039877954018296,
+      "inverse": true,
+      "measured_seconds": 4.474655142,
+      "predicted_seconds": 4.5822253055,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 24,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 0.7527129290479939,
+      "inverse": false,
+      "measured_seconds": 35.704982986,
+      "predicted_seconds": 35.973739009250004,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": -0.5398542876454804,
+      "inverse": true,
+      "measured_seconds": 34.722978411,
+      "predicted_seconds": 34.53552492325,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": -0.2032067427919837,
+      "inverse": false,
+      "measured_seconds": 35.439912825,
+      "predicted_seconds": 35.3678965325,
+      "resident_bytes": 83886080,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 0.04773873966186226,
+      "inverse": true,
+      "measured_seconds": 34.195830505,
+      "predicted_seconds": 34.2121551635,
+      "resident_bytes": 83886080,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cpu",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": false
+      }
+    },
+    {
+      "error_percent": 1.9560769682972268,
+      "inverse": false,
+      "measured_seconds": 11.964532789,
+      "predicted_seconds": 12.198568259249999,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 0.6801921708645242,
+      "inverse": true,
+      "measured_seconds": 11.142401037,
+      "predicted_seconds": 11.218190776500002,
+      "resident_bytes": 41943040,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 1.5600048547383505,
+      "inverse": false,
+      "measured_seconds": 11.529181589,
+      "predicted_seconds": 11.7090373815,
+      "resident_bytes": 83886080,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    },
+    {
+      "error_percent": 0.28625099140504595,
+      "inverse": true,
+      "measured_seconds": 10.898763301,
+      "predicted_seconds": 10.929961119000001,
+      "resident_bytes": 83886080,
+      "shape": {
+        "FieldDegree": 18,
+        "Dimension": 25,
+        "Workers": 4,
+        "Backend": "cuda",
+        "Tile": {
+          "TileBytes": 8388608,
+          "TransposeEdge": 512,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "VectorWords": 1048576
+        },
+        "FieldPacking": "byte",
+        "VectorLayout": "scalar",
+        "InPlace": true,
+        "GPUBlocks": true
+      }
+    }
+  ],
+  "scope": "Offline exact-geometry independent serialized per-transform CPU/GPU cache curves;not complete-client/range forecasts or native/pipeline-cache interpolation. No encoding,GPU allocation or new performance measurement."
+}

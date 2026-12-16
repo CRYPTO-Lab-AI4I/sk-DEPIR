@@ -1304,3 +1304,11 @@ checks cover both backends;no new encoding run. Keep independent per-transform
 serialized curves distinct from native/pipeline cache measurements and full API
 models. Extend complete forecasts only with all remaining components and explicit
 projection assumptions,using historical full CPU/GPU endpoints for consistency.
+
+
+Component import passed: [six models,48 exact values,24 held-out predictions](../experiments/streaming-transform-calibration/report.md#offline-result).
+Maximum observed interpolation error1.23% CPU/3.22% GPU,not a confidence bound.
+No new GPU allocation or encoding run. Next expand complete forecasts from
+coupled-coefficient profiles and independent complete endpoints,with all remaining
+setup/output/transport and any geometry/lifetime projection explicit. Unsupported
+combinations remain unknown;do not apply independent FFT gains to pipeline caches.
