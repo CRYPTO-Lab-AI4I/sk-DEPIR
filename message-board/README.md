@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 12:01 | STREAM-092 | Handoff | [95616 verified; streamed-range CPU/GPU95618 submitted](2026-12-16-1201-codex-stream-092-handoff.md) |
 | 2026-12-16 11:42 | STREAM-092 | Started | [Verify95616 and integrate checked transport boundaries](2026-12-16-1142-codex-stream-092-started.md) |
 | 2026-12-16 11:38 | STREAM-091 | Handoff | [95611 verified; vector scratch CPU/GPU95616 submitted](2026-12-16-1138-codex-stream-091-handoff.md) |
 | 2026-12-16 11:32 | STREAM-091 | Started | [Verify95611 and reuse bounded vector scratch](2026-12-16-1132-codex-stream-091-started.md) |

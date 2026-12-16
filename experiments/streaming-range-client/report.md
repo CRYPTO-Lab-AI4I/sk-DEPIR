@@ -1,6 +1,6 @@
 # Range-input and streamed-output client integration
 
-STREAM-092, December16,2026. **Implemented; CPU/GPU integration pending.**
+STREAM-092, December16,2026. **Submitted95618; CPU/GPU integration pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [manifest/cache](../../encoding/liftrs-shared/streaming_ranges.go),
@@ -91,3 +91,20 @@ Expected results `runs/ranges-01/`; log `slurm-<job>.log`; retained cache
 `.cache/liftrs/streaming-range-client/ranges-01/`. Verify frozen source/library/
 payload seals, local/range hashes, faults and capacity accounting after notice,
 then implement actual bounded transport adapters and component measurements.
+
+
+## Submitted95618
+
+[Receipt](submission.json) pins literal source
+`7716bbde0f359f754980e1c907c82db29f2de49c`;1414 frozen build inputs checked.
+Tools/source paths, fresh namespaces, free space, local checks, shell syntax and
+exact scheduler preflight passed. No transferred input needed: small genuine s6
+producer and independent scalar oracle are pinned in the frozen source, with raw
+artifacts retained by the worker. Latest ordinary library/CLI0.049/0.014 s.
+
+Results `runs/ranges-01/`; log `slurm-95618.log`; retained cache
+`.cache/liftrs/streaming-range-client/ranges-01/`. Unchanged admitted resources;
+notifier registered outside Git. No agent polling or post-submission result
+inspection. Verify local/range hashes, deliberate-fault policy, resources,
+source/library/payload seals and profiles on terminal notice; continue bounded
+HTTP/upload adapters and transport cost measurements after that integration gate.

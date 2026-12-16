@@ -286,7 +286,8 @@ numerical buffers and reserve. Default cache policy is one chunk per reader,
 with32 bytes digest metadata per chunk; transport buffers/headroom are additional.
 [API, integrity/admission and deployment limits](streaming-transport.md),
 [bounded CPU/GPU/local regression plan](../experiments/streaming-range-client/report.md).
-Fresh range-client correctness/resource integration remains pending; no full-size
+Fresh range-client correctness/resource integration **95618 submitted**;
+[receipt and locations](../experiments/streaming-range-client/report.md#submitted95618). No full-size
 remote run, bandwidth cost measurement or revised s16–s20 ETA. HTTP/cloud transports
 and CLI wiring are not implemented. Existing local full-size rows remain valid.
 

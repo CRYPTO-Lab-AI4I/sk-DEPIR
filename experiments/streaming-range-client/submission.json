@@ -1,0 +1,53 @@
+{
+  "job_id": "95618",
+  "name": "ranges-01",
+  "recorded_utc": "2026-12-16T12:00:16.017887+00:00",
+  "revision": "7716bbde0f359f754980e1c907c82db29f2de49c",
+  "source_preflight_inputs": 1414,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-range-client/slurm-%j.log",
+    "experiments/streaming-range-client/run.sbatch",
+    "ranges-01",
+    "--revision",
+    "7716bbde0f359f754980e1c907c82db29f2de49c"
+  ],
+  "results": "experiments/streaming-range-client/runs/ranges-01",
+  "log": "experiments/streaming-range-client/slurm-95618.log",
+  "cache": ".cache/liftrs/streaming-range-client/ranges-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/60s ordinary+15s flush/60s race test/600s integration+15s flush/1200s controller/1800s scheduler,no requeue",
+  "admission": "User directed autonomous shared execution and streamed I/O implementation with focused necessary validation. Same admitted bounded resources,no full database performance run or resource increase.",
+  "scope": "Genuine small s6 local CPU/GPU fresh/recovery regression plus twelve range-input/provisional-upload cases,independent scalar oracle,serialized/native choices and deliberate corruption/write/ambiguous-commit faults. No HTTP/cloud endpoint,full-size resource/runtime claim,masking or unfinished numerical resume.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "7716bbde0f359f754980e1c907c82db29f2de49c",
+    "source_preflight_inputs": 1414,
+    "recorded_utc": "2026-12-16T11:59:32.801132+00:00",
+    "source_paths_checked": true,
+    "reference_input_sha256": "No external input: genuine bounded s6 producer and independent scalar oracle pinned in source snapshot; raw data/results retained by worker.",
+    "fresh_namespaces": true,
+    "free_bytes": 11702475161600,
+    "ordinary_tests": "passed;library0.049s/CLI0.014s",
+    "controller_tests": "passed;two range-controller plus three corrected scratch-analyzer tests",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-range-client/slurm-%j.log",
+        "experiments/streaming-range-client/run.sbatch",
+        "ranges-01",
+        "--revision",
+        "7716bbde0f359f754980e1c907c82db29f2de49c"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 95617 to start at 2026-12-16T12:59:42 a using 4 processors on nodes gnode01 in partition gpuq\n"
+    }
+  }
+}

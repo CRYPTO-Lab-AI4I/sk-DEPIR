@@ -1106,3 +1106,7 @@ After evidence, add bounded HTTP range/object upload adapters and fault-injected
 transport measurements, then feed transport costs/extra buffers into constraint
 selection. Do not equate transport support with finished feasible full-size remote
 encoding; no s18 ETA change without substantial new evidence.
+
+Range-client CPU/GPU integration **95618 submitted**; [frozen source, resources,
+receipt and locations](../experiments/streaming-range-client/report.md#submitted95618).
+No agent polling; terminal notice resumes evidence review and transport work.
