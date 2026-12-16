@@ -310,7 +310,10 @@ debiting both source caches/digests, explicit transport reserve and runtime
 headroom. Caller supplies available compute/layout variants and range-specific
 cost predictions; unknown costs are excluded rather than treated as free.
 Native shared-cache capacity now uses arithmetic RAM width. Ordinary CPU/CUDA
-planning tests passed; actual CPU/GPU selected execution is submitted as95799.
+planning tests passed.95799 failed before encoding: its ordinary selector included
+historical tests whose result JSON is absent from frozen snapshots. Corrective
+retry uses an explicit self-contained allowlist, preflighted against the saved
+binary and a reconstructed snapshot. CPU/GPU policy execution remains unrun.
 [API and limitations](streaming-transport.md#ram-and-runtime-selection),
 [validation plan](../experiments/streaming-range-policy/report.md).
 No new full-size result, universal model, default promotion or s18 ETA.

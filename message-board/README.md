@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-16 16:37 | STREAM-096 | Started | [Correct frozen-suite historical replay selection after95799](2026-12-16-1637-codex-stream-096-started.md) |
 | 2026-12-16 16:22 | STREAM-095 | Started | [95786 verified; connect RAM-aware range selection to execution](2026-12-16-1622-codex-stream-095-started.md) |
 | 2026-12-16 16:11 | STREAM-094 | Handoff | [95770 verified; HTTP input CPU/GPU95786 submitted](2026-12-16-1611-codex-stream-094-handoff.md) |
 | 2026-12-16 15:48 | STREAM-094 | Started | [95770 verified; implement bounded HTTP range input](2026-12-16-1548-codex-stream-094-started.md) |

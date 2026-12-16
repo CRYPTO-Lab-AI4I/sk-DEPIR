@@ -1,0 +1,7 @@
+{
+  "status": "verified-launcher-failure;encoding-unrun",
+  "job_id": "95799",
+  "revision": "d2b1910d98126c9f201611f4bc370f21b3db16e9",
+  "controller_seconds": 70.23383290300262,
+  "cause": "Three selected historical replay tests required JSON absent from the frozen build snapshot. Builds and self-contained planning/HTTP tests passed;local/policy encoding,race and profiles not reached."
+}

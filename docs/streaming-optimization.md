@@ -1201,3 +1201,16 @@ host admission; [receipt/source/resources](../experiments/streaming-range-policy
 1428 frozen inputs,40 unchanged numerical sources and retained anchor SHA checked.
 Completion notifier registered outside Git; no monitoring. Await notice before
 reviewing evidence or continuing dependent component-model work.
+
+
+### Frozen validation selector correction (STREAM-096)
+
+95799 failed before CPU/GPU encoding: broad ordinary selectors included three
+historical runtime replays requiring result JSON not copied into build snapshots.
+Source/library/anchor seals and new self-contained planning/HTTP tests passed;
+no resource guard or numerical failure. [Preserved evidence and correction](../experiments/streaming-range-policy/report.md#failure95799-and-correction).
+Use an explicit self-contained allowlist and regression for omitted historical
+inputs. Corrected selection passed22 tests with the original binary against a
+fresh reconstructed snapshot lacking those JSON files. No numerical/default,
+anchor or admitted resource change. Retry the same bounded integration in a fresh
+namespace; component forecasting remains dependent on its actual execution gate.

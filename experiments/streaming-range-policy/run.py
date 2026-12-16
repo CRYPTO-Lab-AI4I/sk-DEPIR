@@ -34,9 +34,11 @@ def verify_ranges(rows,local):
     return rows
 
 
-PREVIOUS['workload'].__globals__.update(QUICK='^TestStreaming(Range.*|PipelineNativeMemoryExtent|HTTP(Ranges|Failures|DeadlineAndRedirect|BodyDeadline)|Memory.*|Runtime.*|PublicRecovery)$',RACE='^TestStreaming(RangeReader|RangeMemoryRanking|RangePolicyErrors|PipelineNativeMemoryExtent|HTTP(Ranges|Failures|DeadlineAndRedirect|BodyDeadline))$',RANGE_TEST='TestStreamingRangeBudgetIntegration',RANGE_CASE_FILE='budget-cases.json',RANGE_SECONDS=240,verify_ranges=verify_ranges)
-# Exclude opt-in integration from ordinary selectors, even when env is present.
-PREVIOUS['workload'].__globals__['QUICK']='^TestStreaming(Range(Reader|Plan|PrefixAdmission|FieldAndUpload|MemoryRanking|PolicyErrors)|PipelineNativeMemoryExtent|HTTP(Ranges|Failures|DeadlineAndRedirect|BodyDeadline)|Memory.*|Runtime.*|PublicRecovery)$'
+# Frozen snapshots contain build inputs, not historical result JSON. Keep this
+# allowlist self-contained: repository replay tests run separately with their data.
+QUICK='^TestStreaming(Range(Reader|Plan|PrefixAdmission|FieldAndUpload|MemoryRanking|PolicyErrors)|PipelineNativeMemoryExtent|HTTP(Ranges|Failures|DeadlineAndRedirect|BodyDeadline)|Memory(Plans|PlansSaturate|RetentionPlans)|Runtime(ModelComposition|ModelValidation|IndependentPhases|ExactAnchor|Ranking|Admission|ModelErrors)|PublicRecovery)$'
+RACE='^TestStreaming(RangeReader|RangeMemoryRanking|RangePolicyErrors|PipelineNativeMemoryExtent|HTTP(Ranges|Failures|DeadlineAndRedirect|BodyDeadline))$'
+PREVIOUS['workload'].__globals__.update(QUICK=QUICK,RACE=RACE,RANGE_TEST='TestStreamingRangeBudgetIntegration',RANGE_CASE_FILE='budget-cases.json',RANGE_SECONDS=240,verify_ranges=verify_ranges)
 BASE['main'].__globals__['HERE']=HERE
 
 

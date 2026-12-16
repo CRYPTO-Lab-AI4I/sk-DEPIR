@@ -1,6 +1,6 @@
 # RAM-selected streaming range client
 
-STREAM-095, December16,2026. **Submitted95799; actual CPU/GPU execution pending.**
+STREAM-095, December16,2026. **95799 failed in ordinary test selection; corrective retry prepared. Actual CPU/GPU policy execution remains unrun.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [policy implementation](../../encoding/liftrs-shared/streaming_range_policy.go),
@@ -98,3 +98,43 @@ scheduler polling or result inspection after submission. After terminal notice,
 verify receipt/source/library/payload/profile seals, local independent hashes,
 all four selected executions, exclusion counts, budgets and timing boundaries.
 Then proceed to component forecasting, retaining the generic upload interface.
+
+
+## Failure95799 and correction
+
+[Failure analysis](runs/policy-01/failure-analysis.json),
+[raw record](runs/policy-01/results.json),
+[ordinary log](runs/policy-01/ordinary-checks.log), [Slurm log](slurm-95799.log).
+Source/library/anchor seals and all1428 frozen build inputs verified. CUDA and
+Go builds passed. New range ranking, native extent, failure-abort and HTTP checks
+passed, but three historical runtime replay tests failed because their result JSON
+is deliberately absent from source snapshots. Controller70.234 s; no resource
+guard violation. Race, local CPU/GPU recovery and policy encoding were not reached;
+there are no numerical output/profile results to claim from this job. Preserve the
+original receipt and reusable binary/library under `policy-01/`.
+
+This was an avoidable broad-selector error. Replace `Memory.*`/`Runtime.*` with an
+explicit self-contained test allowlist; historical replay remains available in the
+repository with its data. A controller regression excludes all three historical
+tests, opt-in benchmarks and integrations, and requires intended policy checks.
+[Corrected-selector preflight](frozen-selector-preflight.log) ran the actual95799
+binary against a freshly reconstructed1428-input snapshot without historical JSON:
+22 top-level tests passed. Node-local scratch is not shared with the development
+node; reconstructing the pinned snapshot avoids assuming its `/tmp` is accessible.
+
+Three controller tests pass; CUDA-free library/CLI focused checks0.071/0.014 s,
+including historical replays in the complete repository. No numerical code,
+RAM/device/storage request, cost anchors or measurement boundary changes. Retry
+in a fresh `policy-02/` namespace with the same four tiny CPU/GPU selections and
+original independent oracle. The analyzer accepts an explicit receipt and separately
+verifies this pre-numerical failure:
+
+```sh
+python3 -B experiments/streaming-range-policy/analyze.py --receipt submission.json --preflight-failure
+# After corrective retry completion:
+python3 -B experiments/streaming-range-policy/analyze.py --receipt submission-policy-02.json
+```
+
+README checked: its HTTP pass, range policy API and full-size limitations remain
+accurate; no public API/default change requires another main README edit. Primary
+reference and current plan explicitly retain this failed gate and unrun status.

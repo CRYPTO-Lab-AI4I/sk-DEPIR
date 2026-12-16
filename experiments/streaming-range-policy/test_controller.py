@@ -15,6 +15,14 @@ class ControllerTests(unittest.TestCase):
         for name in ('TestStreamingRangeBudgetIntegration','TestStreamingRangeClientIntegration','TestStreamingHTTPClientIntegration'):
             self.assertFalse(re.search(g['QUICK'],name));self.assertFalse(re.search(g['RACE'],name))
         self.assertLessEqual(g['RANGE_SECONDS']+120,600)
+    def test_frozen_suite_excludes_historical_payloads(self):
+        g=S['PREVIOUS']['workload'].__globals__
+        for name in ('TestStreamingRuntimeSavedSelection','TestStreamingRuntimeHistoricalAnchors','TestStreamingRuntimeMeasuredAnchors','TestStreamingMemoryClientSchedules','TestStreamingMemoryWidthProfile','TestStreamingMemoryVectorProfile'):
+            self.assertFalse(re.search(g['QUICK'],name),name)
+            self.assertFalse(re.search(g['RACE'],name),name)
+        for name in ('TestStreamingRangeMemoryRanking','TestStreamingRangePolicyErrors','TestStreamingPipelineNativeMemoryExtent','TestStreamingRuntimeExactAnchor','TestStreamingMemoryRetentionPlans'):
+            self.assertTrue(re.search(g['QUICK'],name),name)
+
     def test_anchor_seal(self):
         self.assertEqual(hashlib.sha256(S['ANCHORS'].read_bytes()).hexdigest(),S['ANCHOR_SHA'])
 if __name__=='__main__':unittest.main()
