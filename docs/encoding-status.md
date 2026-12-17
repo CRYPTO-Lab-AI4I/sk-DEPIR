@@ -3367,7 +3367,21 @@ portable/clmul choices with separate assumptions for native phase share and cach
 interaction. No new full-size validation or automatic default promotion.
 
 
-Next decision-changing measurement: [coupled arithmetic/cache interaction](../experiments/streaming-coupled-arithmetic/report.md)
-on CPU/GPU under unchanged bounded admission. Existing full s17 results remain
-measured anchors; full s18 encoding remains unrun. The test does not require
-another full end-to-end benchmark at each RAM allowance.
+Completed decision-changing measurement: [coupled arithmetic/cache interaction96893](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
+on CPU/GPU passed under unchanged bounded admission. Existing full s17 results
+remain measured anchors; full s18 encoding remains unrun. No additional full
+end-to-end benchmark was needed at each RAM allowance.
+
+
+**Coupled arithmetic/cache96893 verified:** all CPU/GPU correctness, paired
+hashes, logical-I/O/resource and ordinary-build dispatch checks passed.
+[Component results](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893):
+CPU coefficient component14–17% faster with/without cache; GPU arithmetic
+unchanged (one total difference arose from transpose/storage variation).
+Controller6 min37.730 s; numerical RSS at most403.980 MiB, owned GPU14.138 MiB,
+context extra. These are small synthetic components, not new full-size rows.
+The [conditional forecast reference](encoding-budget-forecasts.md) retains its
+phase-share sensitivities and now links the completed interaction audit.
+Next: [metadata-only Taylor transfer audit](../experiments/streaming-taylor-transfer/report.md)
+at real s17/s18 schedules, plus CPU/GPU snapshot correctness. No full-size encoding
+or material memory/time trade-off is being adopted.

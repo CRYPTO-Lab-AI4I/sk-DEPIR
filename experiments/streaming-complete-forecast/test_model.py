@@ -1,6 +1,7 @@
 """Projection arithmetic self-checks,not accuracy claims."""
 import unittest
 import model
+import audit_arithmetic
 
 class ModelTests(unittest.TestCase):
  def test_arithmetic_only_prices_matching_native_phases(self):
@@ -11,6 +12,15 @@ class ModelTests(unittest.TestCase):
   self.assertAlmostEqual(result['EligibleSeconds'],60*scale)
   self.assertAlmostEqual(result['ArithmeticSavingsSeconds'],30*scale)
   with self.assertRaises(ValueError):model.arithmetic_phase_evidence(anchor,17,verified)
+ def test_coupled_audit_uses_absolute_phase_savings(self):
+  rows=[]
+  for s in (17,18):
+   for percent in (0,16):
+    rows.append(dict(s=s,backend='cpu',coverage_percent=percent,phase_seconds={p:dict(portable=10,clmul=5)for p in ('Rows','Columns')}))
+  result=audit_arithmetic.checks(rows)
+  self.assertEqual(len(result),2)
+  self.assertTrue(all(r['absolute_savings_change_percent']==0 for r in result))
+  with self.assertRaises(AssertionError):audit_arithmetic.checks(rows[:-1])
  def test_stage_scale(self):
   self.assertEqual(model.stage_scale(17,17,'coefficient'),1)
   self.assertAlmostEqual(model.stage_scale(17,18,'coefficient'),4*18/17)

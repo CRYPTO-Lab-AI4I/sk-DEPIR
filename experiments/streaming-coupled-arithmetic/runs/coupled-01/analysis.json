@@ -1,0 +1,283 @@
+{
+  "status": "verified",
+  "job_id": "96893",
+  "revision": "a9b9d85fc09b0b84c23888eb09f45845917136e6",
+  "source_files": 1497,
+  "payloads": 48,
+  "controller_seconds": 397.73037899599876,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 16.866604486,
+      "candidate_seconds": 14.476804863,
+      "change_percent": -14.168824703179794,
+      "baseline_setup_seconds": 0.004699584,
+      "candidate_setup_seconds": 0.004586279,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 3.946305191,
+          "clmul": 4.017518341
+        },
+        "Rows": {
+          "portable": 2.92348818,
+          "clmul": 1.378003081
+        },
+        "Columns": {
+          "portable": 2.351624592,
+          "clmul": 1.408690373
+        },
+        "Transpose": {
+          "portable": 7.232049472,
+          "clmul": 7.360816892
+        },
+        "Pointwise": {
+          "portable": 0.256675049,
+          "clmul": 0.088679852
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.221441582,
+      "candidate_seconds": 11.336591948,
+      "change_percent": 1.0261637522999578,
+      "baseline_setup_seconds": 1.192786557,
+      "candidate_setup_seconds": 1.238876739,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 2.184567442,
+          "clmul": 2.184202489
+        },
+        "Rows": {
+          "portable": 0.207249044,
+          "clmul": 0.208836431
+        },
+        "Columns": {
+          "portable": 0.202350414,
+          "clmul": 0.255196457
+        },
+        "Transpose": {
+          "portable": 8.379775983,
+          "clmul": 8.441586692
+        },
+        "Pointwise": {
+          "portable": 0.070861515,
+          "clmul": 0.074942629
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 14.782181212,
+      "candidate_seconds": 12.338667708,
+      "change_percent": -16.53012819255919,
+      "baseline_setup_seconds": 0.004648522,
+      "candidate_setup_seconds": 0.005059768,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 3.935316826,
+          "clmul": 3.984530763
+        },
+        "Rows": {
+          "portable": 2.90834495,
+          "clmul": 1.38543428
+        },
+        "Columns": {
+          "portable": 2.419672611,
+          "clmul": 1.476672384
+        },
+        "Transpose": {
+          "portable": 5.124562738,
+          "clmul": 5.263424713
+        },
+        "Pointwise": {
+          "portable": 0.255149993,
+          "clmul": 0.086845656
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 8.188639497,
+      "candidate_seconds": 8.182080361,
+      "change_percent": -0.08010043673802869,
+      "baseline_setup_seconds": 0.012944483,
+      "candidate_setup_seconds": 0.013299582,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 2.125271133,
+          "clmul": 2.136521584
+        },
+        "Rows": {
+          "portable": 0.19940702,
+          "clmul": 0.197644311
+        },
+        "Columns": {
+          "portable": 0.196791255,
+          "clmul": 0.213042584
+        },
+        "Transpose": {
+          "portable": 5.467878414,
+          "clmul": 5.418087385
+        },
+        "Pointwise": {
+          "portable": 0.069225991,
+          "clmul": 0.070596575
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 16.190898745,
+      "candidate_seconds": 13.789094492,
+      "change_percent": -14.834286167972689,
+      "baseline_setup_seconds": 0.004932745,
+      "candidate_setup_seconds": 0.004790891,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 4.055106179,
+          "clmul": 3.977280252
+        },
+        "Rows": {
+          "portable": 2.836295564,
+          "clmul": 1.467016198
+        },
+        "Columns": {
+          "portable": 2.557735525,
+          "clmul": 1.509257212
+        },
+        "Transpose": {
+          "portable": 6.305982506,
+          "clmul": 6.536383186
+        },
+        "Pointwise": {
+          "portable": 0.253199467,
+          "clmul": 0.103190788
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.207873295,
+      "candidate_seconds": 11.279752536,
+      "change_percent": 0.641328101309524,
+      "baseline_setup_seconds": 0.01576911,
+      "candidate_setup_seconds": 0.01528293,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 2.164887557,
+          "clmul": 2.17328754
+        },
+        "Rows": {
+          "portable": 0.205743241,
+          "clmul": 0.209114365
+        },
+        "Columns": {
+          "portable": 0.20287176,
+          "clmul": 0.202893747
+        },
+        "Transpose": {
+          "portable": 8.400834732,
+          "clmul": 8.451430474
+        },
+        "Pointwise": {
+          "portable": 0.072416803,
+          "clmul": 0.073792228
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 14.93901848,
+      "candidate_seconds": 12.82049507,
+      "change_percent": -14.181141905917238,
+      "baseline_setup_seconds": 0.004791604,
+      "candidate_setup_seconds": 0.00478008,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 3.972925151,
+          "clmul": 4.08065735
+        },
+        "Rows": {
+          "portable": 2.923707917,
+          "clmul": 1.465327636
+        },
+        "Columns": {
+          "portable": 2.462655091,
+          "clmul": 1.413182014
+        },
+        "Transpose": {
+          "portable": 5.175365005,
+          "clmul": 5.603822519
+        },
+        "Pointwise": {
+          "portable": 0.251449369,
+          "clmul": 0.100095688
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 9.692886364,
+      "candidate_seconds": 8.696662278,
+      "change_percent": -10.27788884124382,
+      "baseline_setup_seconds": 0.015106333,
+      "candidate_setup_seconds": 0.01555115,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "portable": 2.153694989,
+          "clmul": 2.146418171
+        },
+        "Rows": {
+          "portable": 0.198666592,
+          "clmul": 0.202482129
+        },
+        "Columns": {
+          "portable": 0.198556402,
+          "clmul": 0.198864547
+        },
+        "Transpose": {
+          "portable": 6.890918481,
+          "clmul": 5.939605161
+        },
+        "Pointwise": {
+          "portable": 0.068717675,
+          "clmul": 0.072629456
+        }
+      },
+      "scope": "Complete bounded coefficient operation including cache flush/fsync;not full encoding or actual full-domain vector geometry."
+    }
+  ],
+  "limitations": "Matched runtime arithmetic/cache coupled synthetic coefficient component. Small geometry/sparse generator/warm storage;not full encoding,actual full-domain vector lengths,statistical bound or consumer measurement."
+}

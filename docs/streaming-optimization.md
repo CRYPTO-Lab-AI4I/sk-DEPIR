@@ -1629,3 +1629,23 @@ per-phase clocks to revise the combined model only where evidence supports it;
 keep actual full-vector geometry and small coupled geometry distinct. Then
 optimize the dominant Taylor/private-I/O cost on the recommended GPU path.
 Keep both backends, explicit options and the known faster fitting alternatives.
+
+
+### Coupled evidence and Taylor transfer decision (STREAM-111)
+
+[96893 passed](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893).
+CPU complete components improve14–17%; row/column absolute savings are similar
+with/without cache, supporting the current combined forecast at measured fractions.
+Keep half-native-share plus zero/full sensitivities; full-size compute share stays
+unknown. Do not credit GPU arithmetic with the observed transpose variation.
+
+Before implementing another Taylor layout, quantify source-slot duplication at
+true s17/s18 schedules using the existing cursor/source/union logic. The
+[bounded audit](../experiments/streaming-taylor-transfer/report.md) groups equivalent
+tickets instead of allocating domain data. Compare grouped counts with exhaustive
+small cursors and preserve both CPU/GPU snapshot/degree correctness. A compact
+indexed interface could avoid expanding repeated sources, but extra map handling,
+transfer calls and kernel indexing have unknown runtime cost. Counts alone do
+not justify implementation/default promotion or changing complete forecasts.
+If the saving is substantial, prototype that interface as an explicit option and
+measure both backends before integrating it; otherwise target another Taylor cost.

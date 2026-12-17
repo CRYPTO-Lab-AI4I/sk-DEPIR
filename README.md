@@ -17,8 +17,10 @@ CPU-only and GPU-assisted streaming encoding through s=18, including explicit
 CPU arithmetic choices and their uncertainty. [Runtime arithmetic validation](experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
 passed both backends; callback gains are distinguished from projected complete
 encoding times. These optional choices do not change library defaults. The
-[next bounded coefficient/cache check](experiments/streaming-coupled-arithmetic/report.md)
-tests how their gains combine.
+[coefficient/cache check96893](experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
+also passed both backends; CPU component timings improve14–17% with/without cache.
+Next is a [Taylor transfer audit](experiments/streaming-taylor-transfer/report.md)
+before a further layout change.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

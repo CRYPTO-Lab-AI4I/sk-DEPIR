@@ -1,6 +1,6 @@
 # Coupled coefficient arithmetic and cache interaction
 
-STREAM-110, December 17, 2026. Prepared; allocation result pending.
+STREAM-110, December 17, 2026. **Completed: passed96893.** See [verified results](#verified-result96893).
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py), [local preflight](local_preflight.py),
 [shared operator/oracle](../../encoding/liftrs-shared/streaming_coupled_profile_test.go).
@@ -98,3 +98,48 @@ Completion notifier registered locally and excluded from Git; registration
 valid, delivery/wakeup not tested. No agent monitoring and no result claim yet.
 When notified, verify this receipt and all saved evidence, then refine only
 supported arithmetic/cache interactions in the maintained forecast/selector.
+
+
+## Verified result96893
+
+[Analyzer](analyze.py), [analysis](runs/coupled-01/analysis.json),
+[raw cases](runs/coupled-01/cases.json), [controller](runs/coupled-01/results.json),
+[Slurm log](slurm-96893.log). Frozen source
+ a9b9d85fc09b0b84c23888eb09f45845917136e6:1497 source inputs,48 retained payloads,
+both binaries/libraries and profiles verified. All32 controller commands exited
+zero with no guard. All16 coefficient/oracle/paired-hash/logical-I/O/cache/device
+controls passed. Runtime dispatch, exhaustive/wide arithmetic, mixed Go owners,
+tiny direct convolution and canonical output on CPU/GPU passed before timing.
+
+| Field / serialized cache coverage | CPU portable | CPU clmul | CPU complete component change | GPU portable / clmul |
+|---|---|---|---|---|
+|s17 /0% |16.867 s |14.477 s |−14.2% |11.221 s /11.337 s |
+|s17 /30% |14.782 s |12.339 s |−16.5% |8.189 s /8.182 s |
+|s18 /0% |16.191 s |13.789 s |−14.8% |11.208 s /11.280 s |
+|s18 /16% |14.939 s |12.820 s |−14.2% |9.693 s /8.697 s |
+
+CPU row+column absolute savings were2.488/2.466 seconds without/with cache at
+s17 (−0.9% difference), and2.418/2.508 seconds at s18 (+3.7%). This supports the
+forecast's additive arithmetic savings at these fractions. It does not measure
+the full-size native phase share or prove independence for other geometries.
+Pointwise also improved, but full-size forecasts continue to omit that gain.
+CPU transpose/Taylor work varied; no improvement is assigned to it.
+
+The GPU s18 cached total fell10.3%, almost entirely from transpose6.891→5.940 s.
+Its Taylor/row/column/device arithmetic was unchanged. Do not attribute this
+storage variation to CPU clmul or update GPU arithmetic forecasts from it.
+Other GPU totals varied approximately−0.1% to+1.0%. Fixed order/profiled warm
+NFS measurements provide neither a statistical bound nor consumer performance.
+
+Controller397.730 seconds (6 min37.730 s); numerical fixtures113.678/103.530
+seconds, including excluded generation/oracles/profile work. Sampled numerical
+RSS403.980/353.176 MiB; maximum command RSS624.078 MiB during build. These are
+fixture/process values, not isolated client memory. Owned GPU14.138 MiB in both
+policies, context extra. Payloads601.600 MiB plus binaries/profiles retained.
+No cache, logical I/O, device allocation or disk-layout increase. HPC Xeon6710E,
+four workers,one H200; full hardware record retained.
+
+[Forecast interaction audit](../streaming-complete-forecast/runs/arithmetic-audit-01/results.json)
+retains forecast06 unchanged: half-native-share scenario plus zero/full
+sensitivities. Next inspect true-domain Taylor transfer duplication before an
+indexed-source interface rewrite; [audit plan](../streaming-taylor-transfer/report.md).

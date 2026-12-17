@@ -106,9 +106,15 @@ now validates portable/clmul choices on both backends. This replaces the earlier
 integration-pending status. The model includes only matched s17/s18 CPU vector
 ratios; no s16 or GPU arithmetic gain is invented.
 
-The [next bounded measurement, job96893](../experiments/streaming-coupled-arithmetic/report.md#submitted96893),
-compares complete coupled coefficient operators
-under portable/clmul at selected cache fractions on CPU and GPU. This checks
-whether cache response and arithmetic gains combine as assumed, using existing
-small fixtures rather than full RAM-point database benchmarks. Taylor remains
-the main GPU coefficient bottleneck and a subsequent optimization target.
+[Coupled check96893 passed](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
+on CPU/GPU. CPU complete coefficient components improve14–17%; cached and
+uncached absolute row/column savings differ by−0.9% at s17 and+3.7% at s18.
+This supports combining the modeled gains at those fractions, while leaving
+full-size phase share unknown. Forecast06 values and zero/full-share sensitivities
+remain unchanged. GPU's one large total difference came from transpose variation;
+no GPU arithmetic gain is assigned. [Reproducible interaction audit](../experiments/streaming-complete-forecast/runs/arithmetic-audit-01/results.json).
+
+Next: [true-domain Taylor transfer audit](../experiments/streaming-taylor-transfer/report.md)
+before committing to a compact indexed-source interface. It counts existing
+source duplication without a full database allocation; no throughput gain or
+implemented new layout is claimed.

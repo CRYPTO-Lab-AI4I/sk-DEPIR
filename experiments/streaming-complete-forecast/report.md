@@ -321,3 +321,29 @@ The [visible RAM reference](../../docs/encoding-budget-forecasts.md) is updated.
 Next: a bounded paired coupled-operator/cache measurement to test the assumed
 independence and aggregate phase response, on both backends. Full-size runs per
 RAM point would not be justified by this model update.
+
+
+### Coupled interaction verified (STREAM-111)
+
+[96893 evidence](../streaming-coupled-arithmetic/report.md#verified-result96893)
+passes both backends. CPU complete coefficient components improve14–17% with
+and without representative cache. Absolute row+column savings differ only−0.9%
+(s17) and+3.7% (s18) across those fractions. This supports subtracting arithmetic
+phase savings after the portable cache response. It still does not determine the
+full-size native phase share. Retain forecast06/half-share plus zero/full
+sensitivities, rather than multiply complete CPU time by a bounded total ratio.
+GPU's one large total improvement is transpose variation, not arithmetic benefit.
+
+[Reproducible audit script](audit_arithmetic.py),
+[checks/source seal](runs/arithmetic-audit-01/results.json),
+[verification log](runs/arithmetic-audit-01/verification.log):
+
+```sh
+python3 -B experiments/streaming-complete-forecast/audit_arithmetic.py arithmetic-audit-01
+python3 -B -m unittest discover -s experiments/streaming-complete-forecast -p test_model.py
+```
+
+Six model/audit tests pass, including absolute savings rather than a whole-stage
+ratio. No new forecast grid/configuration duplication is needed because prices
+are unchanged. The next measured optimization question is Taylor transfer layout,
+with [metadata audit and CPU/GPU correctness](../streaming-taylor-transfer/report.md).

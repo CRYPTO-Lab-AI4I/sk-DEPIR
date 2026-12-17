@@ -21,32 +21,9 @@ func readCoalescedTaylorSnapshot[Word transposeWord](p rankTaylorPlan, t taylorT
 	if uint64(len(snapshot)) < words || uint64(len(staging)) < p.Capacity {
 		return fmt.Errorf("coalesced Taylor buffer capacity")
 	}
-	type interval struct{ start, end, packed uint64 }
-	var storage [21]interval
-	spans := storage[:0]
-	for slot := range p.Degrees {
-		source, count, _ := taylorSource(p, t, slot, 0, half)
-		if count > 0 {
-			spans = append(spans, interval{start: source, end: source + count})
-		}
-	}
-	slices.SortFunc(spans, func(a, b interval) int {
-		if a.start < b.start {
-			return -1
-		}
-		if a.start > b.start {
-			return 1
-		}
-		return 0
-	})
-	merged := spans[:0]
-	for _, span := range spans {
-		if len(merged) > 0 && span.start <= merged[len(merged)-1].end {
-			merged[len(merged)-1].end = max(merged[len(merged)-1].end, span.end)
-		} else {
-			merged = append(merged, span)
-		}
-	}
+	var storage [21]taylorInterval
+	merged := coalescedTaylorIntervals(p, t, half, storage[:0])
+
 	target := t.Block + t.First
 	if p.Quotient {
 		target += half
@@ -99,4 +76,37 @@ func clearTaylorFilePadding[Word transposeWord](p rankTaylorPlan, t taylorTicket
 			clear(snapshot[offset+count : end])
 		}
 	}
+}
+
+// taylorInterval describes a union source extent and its staging position.
+// This helper operates on scheduler-validated local tickets. Keeping the union
+// construction separate lets metadata audits use the exact read geometry without
+// allocating snapshots or reproducing the merging rules.
+type taylorInterval struct{ start, end, packed uint64 }
+
+func coalescedTaylorIntervals(p rankTaylorPlan, t taylorTicket, half uint64, spans []taylorInterval) []taylorInterval {
+	for slot := range p.Degrees {
+		source, count, _ := taylorSource(p, t, slot, 0, half)
+		if count > 0 {
+			spans = append(spans, taylorInterval{start: source, end: source + count})
+		}
+	}
+	slices.SortFunc(spans, func(a, b taylorInterval) int {
+		if a.start < b.start {
+			return -1
+		}
+		if a.start > b.start {
+			return 1
+		}
+		return 0
+	})
+	merged := spans[:0]
+	for _, span := range spans {
+		if len(merged) > 0 && span.start <= merged[len(merged)-1].end {
+			merged[len(merged)-1].end = max(merged[len(merged)-1].end, span.end)
+		} else {
+			merged = append(merged, span)
+		}
+	}
+	return merged
 }

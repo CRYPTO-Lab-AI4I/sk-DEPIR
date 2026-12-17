@@ -1,0 +1,8 @@
+{"s":17,"dimension":21,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":322432,"setup_seconds":0.00207186}
+{"s":17,"dimension":22,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":351128,"setup_seconds":0.00207113}
+{"s":17,"dimension":33,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":741168,"setup_seconds":0.00454175}
+{"s":17,"dimension":34,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":416960,"setup_seconds":0.00303467}
+{"s":18,"dimension":21,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":322784,"setup_seconds":0.00216477}
+{"s":18,"dimension":22,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":351496,"setup_seconds":0.00235265}
+{"s":18,"dimension":35,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":840248,"setup_seconds":0.00581478}
+{"s":18,"dimension":36,"table_bits":4,"clmul_requested":1,"clmul_active":1,"owned_metadata_bytes":464768,"setup_seconds":0.00404508}

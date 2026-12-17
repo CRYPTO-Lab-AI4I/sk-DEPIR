@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 21:09 | STREAM-111 | Started | [Verify96893 and audit Taylor transfer duplication](2026-12-17-2109-codex-stream-111-started.md) |
 | 2026-12-17 21:00 | STREAM-110 | Handoff | [Paired CPU/GPU coefficient/cache job96893 submitted](2026-12-17-2100-codex-stream-110-handoff.md) |
 | 2026-12-17 20:57 | STREAM-110 | Started | [Measure coupled CPU/GPU arithmetic and cache interaction](2026-12-17-2057-codex-stream-110-started.md) |
 | 2026-12-17 21:08 | STREAM-109 | Completed | [96891 verified; arithmetic choices in complete RAM forecasts](2026-12-17-2108-codex-stream-109-completed.md) |

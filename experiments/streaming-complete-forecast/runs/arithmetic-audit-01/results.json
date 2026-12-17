@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source": "experiments/streaming-coupled-arithmetic/runs/coupled-01/analysis.json",
+  "source_sha256": "e6034b85f1619dd7f2890a4c66551b9ddc655668183dc5800c9e5b240111cf9a",
+  "revision": "57a09f1a7fa77b3d01569818a54c1afc8876fab3",
+  "checks": [
+    {
+      "s": 17,
+      "cached_coverage_percent": 30,
+      "uncached_row_column_savings_seconds": 2.488419318,
+      "cached_row_column_savings_seconds": 2.4659108970000005,
+      "absolute_savings_change_percent": -0.9045268551479468,
+      "scope": "Single paired coupled observation;supports additive phase modeling at these fractions,not universal independence or full-size native phase share."
+    },
+    {
+      "s": 18,
+      "cached_coverage_percent": 16,
+      "uncached_row_column_savings_seconds": 2.4177576789999997,
+      "cached_row_column_savings_seconds": 2.507853358,
+      "absolute_savings_change_percent": 3.726414759533081,
+      "scope": "Single paired coupled observation;supports additive phase modeling at these fractions,not universal independence or full-size native phase share."
+    }
+  ],
+  "forecast": "forecast-06 unchanged",
+  "decision": "Retain explicit half-native-share scenario plus zero/full sensitivities. No GPU arithmetic gain inferred;Taylor/transpose/output untouched."
+}
