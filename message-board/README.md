@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 18:48 | STREAM-103 | Started | [Verify96878 and replace field17 proxy](2026-12-17-1848-codex-stream-103-started.md) |
 | 2026-12-17 18:37 | STREAM-102 | Handoff | [Wide forecasts updated;direct s17 CPU/GPU probe96878 submitted](2026-12-17-1837-codex-stream-102-handoff.md) |
 | 2026-12-17 17:51 | STREAM-102 | Started | [Verify96875 and refit field-width cache response forecasts](2026-12-17-1751-codex-stream-102-started.md) |
 | 2026-12-17 17:39 | STREAM-101 | Handoff | [135 complete scenarios; decision-changing coupled profile96875 submitted](2026-12-17-1739-codex-stream-101-handoff.md) |

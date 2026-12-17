@@ -1,5 +1,6 @@
 """Explicit projection assumptions over saved complete and coupled-stage evidence."""
 import copy
+from collections import defaultdict
 
 GIB=1<<30
 
@@ -54,3 +55,27 @@ def measured_width_curves(rows,target_s,backend):
             points[row['cache_bytes']/(row['elements']*width)]=row['seconds']/zero['seconds']
         curves[fmt]=[dict(Fraction=k,Ratio=v)for k,v in sorted(points.items())]
     return source_s,curves
+
+
+def combined_width_evidence(original, direct):
+    """Normalize within each run,then average every observation at each coverage.
+
+    s17 uses only direct-field evidence. For s18 retain the original and both
+    opposite-order repeats. Range describes observed variation,not a confidence
+    bound. Missing coverage remains missing;no monotonic smoothing is applied.
+    """
+    groups=defaultdict(list)
+    for label,rows in (("96875",original),("96878",direct)):
+        for row in rows:
+            if row['s']==17 and label!='96878':continue
+            repeat=row.get('repeat',0)
+            baseline=next(r['seconds']for r in rows if r['s']==row['s']and r['backend']==row['backend']and r['coverage_percent']==0 and r.get('repeat',0)==repeat)
+            groups[(row['s'],row['backend'],row['format'],row['coverage_percent'])].append(dict(job=label,repeat=repeat,ratio=row['seconds']/baseline,row=row))
+    rows,evidence=[],[]
+    for (s,backend,fmt,percent),samples in sorted(groups.items()):
+        ratios=[r['ratio']for r in samples]
+        row=copy.deepcopy(samples[0]['row'])
+        row['seconds']=sum(ratios)/len(ratios) # Dimensionless normalized response.
+        rows.append(row)
+        evidence.append(dict(s=s,backend=backend,format=fmt,coverage_percent=percent,mean_ratio=row['seconds'],min_ratio=min(ratios),max_ratio=max(ratios),samples=[{k:v for k,v in sample.items()if k!='row'}for sample in samples]))
+    return rows,evidence

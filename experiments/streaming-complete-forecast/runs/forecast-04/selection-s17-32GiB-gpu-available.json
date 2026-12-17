@@ -1,0 +1,1638 @@
+{
+  "Version": 1,
+  "Environment": "projected-HPC-four-workers-gpu-available",
+  "Revision": "9934754dec33772b47f0d49bd841d56f4ee05764",
+  "Budget": {
+    "Memory": {
+      "TotalBytes": 34359738368,
+      "HeadroomBytes": 6871947673
+    },
+    "TransportBytes": 268435456,
+    "LocalFileBytes": 0
+  },
+  "Variants": [
+    {
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "serialized",
+      "ResidentScope": "pipeline",
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "native",
+      "ResidentScope": "pipeline",
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cpu",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 0,
+      "DeviceReserve": 0,
+      "CUDAPath": "",
+      "CUDADevice": 0
+    },
+    {
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "serialized",
+      "ResidentScope": "pipeline",
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "native",
+      "ResidentScope": "pipeline",
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    {
+      "GPUBlocks": true,
+      "FieldPacking": "native",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "packed"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "packed"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    }
+  ],
+  "Model": {
+    "Version": 1,
+    "Boundary": "range-encode",
+    "Environment": "projected-HPC-four-workers-gpu-available",
+    "Cases": [
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 26007347878
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 62436.17843060885,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 13003673939
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 67252.07870581602,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 13003673936
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 67600.58296989833,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 26007347872
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 68126.74354261014,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6501836968
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 70741.04328272866,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6501836969
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 70832.35843020237,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 74281.886974086,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 74281.886974086,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 74281.886974086,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 26007347878
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 18690.478625287324,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 26007347872
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 19568.834098749387,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 13003673939
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 21379.31171487311,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 13003673936
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 22552.78595067084,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6501836969
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 23316.465156410348,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6501836968
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 23838.3252326255,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 25208.417776169,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 25208.417776169,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 25208.417776169,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 17,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 3,
+          "CountBytes": 8,
+          "ExtensionBytes": 8,
+          "K": 3876566203,
+          "N": 17179869184,
+          "Polynomial": 131081,
+          "Delta": 1,
+          "Omega": 131074,
+          "POffset": 53,
+          "SpectrumOffset": 15506264869,
+          "Bytes": 152945218341
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "native",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "packed"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "packed"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 27219355239,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 21816.286299904004,
+        "Code": {
+          "Calls": 36465,
+          "Bytes": 152945218341
+        },
+        "Message": {
+          "Calls": 1966,
+          "Bytes": 8237793308
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 36507222016
+        },
+        "Provenance": "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport",
+        "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound"
+      }
+    ],
+    "Code": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0.005
+    },
+    "Message": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0.005
+    },
+    "Upload": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0
+    },
+    "CommitSeconds": 0.05,
+    "Provenance": "hypothetical100MiB/s service,5ms/fetch,50ms commit",
+    "Uncertainty": "Not measured network;baseline retains unseparated warm source service"
+  }
+}

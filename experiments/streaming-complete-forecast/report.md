@@ -1,6 +1,6 @@
 # Complete streaming cost forecasts across host RAM
 
-STREAM-101,December17,2026. **forecast-03 passed:135 scenarios/45 projected configurations refit from verified field16/18 response;field17/order check pending.**
+STREAM-101,December17,2026. **Direct field17 and repeated field18 evidence verified96878. Current refit and combined CPU/GPU selection are described below.**
 [Runner](run.py), [projection assumptions](model.py), [arithmetic checks](test_model.py),
 [shared planner/configuration replay](../../encoding/liftrs-shared/streaming_complete_forecast_test.go),
 [active plan](../../docs/streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
@@ -18,7 +18,7 @@ is projected from CPU s15. GPU compact s16 backcasts compact s17,including expli
 wide/narrow coefficient factor. GPU native s16/s17 and compact CPU/GPU s17 are
 measured zero-cache-path anchors. s18 is entirely projected from s17.
 
-Coupled coefficient responses come from verified95592 and95609 s10 profiles,
+Historical forecast-02 coupled coefficient responses came from verified95592 and95609 s10 profiles,
 not independent FFT clocks. Serialized curve uses zero/one-third/full coverage
 from95592. Native curve joins95592 zero-cache to95609 native coverage points;
 this cross-job join is explicitly a hypothesis. Setup/output are outside these
@@ -224,3 +224,44 @@ half-workspace prefix-view boundary may matter. The [next bounded probe](../stre
 measures field17/boundary fractions directly and repeats selected field18 modes in
 opposite orders. Do not take new single-sample curves as universal speedup or a
 new full benchmark requirement. No source/kernel/default change is inferred.
+
+## Direct-field and combined-selection update (STREAM-103)
+
+[96878 evidence](../streaming-coupled-s17/report.md#verified-result96878) supplies
+field17 curves directly and two opposite-order field18 repeats. Import all96875
+and96878 observations,normalize each by its run/repeat's uncached baseline,and
+average ratios per field/backend/format/coverage. Keep the individual ratios and
+observed ranges in response-evidence.json. This is neither a statistical bound
+nor a monotonic fit. In particular,the earlier small field18 GPU gain did not
+repeat. All geometry/storage/generator extrapolation limitations remain.
+
+The payload-free runner now accepts --ram-gib for total16–128-GiB planning
+allowances and --disk-gib for a private-workspace cap in combined selection.
+No job allocation changes. Defaults retain16/24/32/48/64 GiB. Unknown hardware,
+worker counts,schedules and native-file CPU costs remain excluded rather than
+filled with another backend's timing. --curve-source wide/s10 reproduces older
+response policies;default verified uses the direct/repeated evidence.
+
+With --allow-projection-configs,the runner also exports two public-client
+configurations per s/RAM point:CPU-only and GPU-available. The latter compares
+CPU compact,GPU compact and GPU native-file through the existing common ranker,
+explicit available variants,exact resource ledger and runtime-case keys. A disk
+cap can exclude native-file;it never silently changes field layout. Source/sink
+adapters stay generic. Strict JSON load/rerank checks each exported selection;
+CPU-only asserts no CUDA choice and disk limits are checked. Ordinary builds
+need neither CUDA nor native code for this planning replay. These are explicit
+projection opt-ins,not library defaults or a claim of universal fastest hardware.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-complete-forecast -p test_model.py
+python3 -B experiments/streaming-complete-forecast/run.py forecast-05 --allow-projection-configs
+python3 -B experiments/streaming-complete-forecast/run.py selection-40 --ram-gib 40 --disk-gib 384 --allow-projection-configs
+```
+
+[selection-40](runs/selection-40/results.json) passed27 rows,9 per-family configs
+and6 combined configs. This is an off-grid RAM/disk admission check,not a timing
+measurement. All sources,working-tree source hashes,commands and limitations are
+recorded. forecast-04 is retained as a development replay before source-hash
+instrumentation;it used the STREAM-103 working tree based on9934754d,so its base
+revision alone does not identify the modified model. The final frozen-source
+forecast-05 will supersede it. No useful cache/profile was removed.

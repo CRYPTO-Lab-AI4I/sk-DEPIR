@@ -1,0 +1,1068 @@
+{
+  "SourceSHA256": {
+    "experiments/streaming-complete-forecast/run.py": "599d96a767382db78ddfec34171e5c69941ff267b2a0053a7ab954eaa8c78e80",
+    "experiments/streaming-complete-forecast/model.py": "af64cf101f10a85d1c3a3ab21cc3f4bf949cb0f2501b1641be6cdaedb379871c",
+    "experiments/streaming-complete-forecast/test_model.py": "44f8d558818e4d4999d10149124f23bb85319ad1a7adeefde279586504a037c2",
+    "encoding/liftrs-shared/streaming_complete_forecast_test.go": "abdcb7fdbdeb0c4ed30d50e6ed89f162f92943214ab431ca6c66c3331480541f"
+  },
+  "RAMGiB": [
+    40
+  ],
+  "CombinedFileBytes": 412316860416,
+  "Items": [
+    {
+      "S": 16,
+      "Backend": "cpu",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "HeaderPath": "",
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 13017.379765678932,
+        "OutputSeconds": 798.4325550464,
+        "SetupSeconds": 0.012266989999999998,
+        "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json",
+        "SourceS": 15,
+        "MeasuredAtTarget": false
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 1.0003097001909373
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 1.0045445374507822
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.9892473560736157
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.9575052805596316
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.947055304254227
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.9500173445405898
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.8758915788209908
+          }
+        ]
+      },
+      "CurveSourceS": 16,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile"
+    },
+    {
+      "S": 16,
+      "Backend": "cuda",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "HeaderPath": "",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 2613.195528834,
+        "OutputSeconds": 704.7097796825882,
+        "SetupSeconds": 1.239217429,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": false
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9826601119856038
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.9850777303400134
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.9786855728313273
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.7803505752480688
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.8215020326915754
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8515325245730464
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.5847200620552948
+          }
+        ]
+      },
+      "CurveSourceS": 16,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile"
+    },
+    {
+      "S": 16,
+      "Backend": "cuda",
+      "Family": "native",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 16,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 2,
+        "CountBytes": 8,
+        "ExtensionBytes": 4,
+        "K": 918672421,
+        "N": 4294967296,
+        "Polynomial": 65581,
+        "Delta": 2048,
+        "Omega": 65536,
+        "POffset": 33,
+        "SpectrumOffset": 3674689721,
+        "Bytes": 20854558905
+      },
+      "HeaderPath": "",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 9,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 4096,
+          "FuseLevels": 8,
+          "TaylorReads": "packed",
+          "TaylorWords": 1048576
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 8388608,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s16-blocks/paired-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 2370.468954177,
+        "OutputSeconds": 747.261618165,
+        "SetupSeconds": 0.685997842,
+        "Provenance": "experiments/streaming-s16-blocks/runs/paired-01/gpu-blocks-cuda-fresh.json",
+        "SourceS": 16,
+        "MeasuredAtTarget": true
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9826601119856038
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.9850777303400134
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.9786855728313273
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.7803505752480688
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.8215020326915754
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8515325245730464
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.5847200620552948
+          }
+        ]
+      },
+      "CurveSourceS": 16,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile"
+    },
+    {
+      "S": 17,
+      "Backend": "cpu",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "",
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 71209.083296446,
+        "OutputSeconds": 3072.201880133,
+        "SetupSeconds": 0.6017975069999999,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": true
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.9104004660103094
+          },
+          {
+            "Fraction": 0.2199997901916504,
+            "Ratio": 0.8462959749260842
+          },
+          {
+            "Fraction": 0.2999999523162842,
+            "Ratio": 0.8335388355963993
+          },
+          {
+            "Fraction": 0.45999979972839355,
+            "Ratio": 0.8399075020230008
+          },
+          {
+            "Fraction": 0.5,
+            "Ratio": 0.786150098653622
+          },
+          {
+            "Fraction": 0.619999885559082,
+            "Ratio": 0.7799055658076073
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.6200362295336652
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.08999991416931152,
+            "Ratio": 0.9054008531079494
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.9137724619550393
+          },
+          {
+            "Fraction": 0.18999981880187988,
+            "Ratio": 0.9135590913937551
+          },
+          {
+            "Fraction": 0.28999996185302734,
+            "Ratio": 0.8473079643622806
+          },
+          {
+            "Fraction": 0.3899998664855957,
+            "Ratio": 0.8452740661130325
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.5825549060634134
+          }
+        ]
+      },
+      "CurveSourceS": 17,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile"
+    },
+    {
+      "S": 17,
+      "Backend": "cuda",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 22212.161995089,
+        "OutputSeconds": 2995.016563651,
+        "SetupSeconds": 1.239217429,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": true
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.8424563776389753
+          },
+          {
+            "Fraction": 0.2199997901916504,
+            "Ratio": 0.7381295051176557
+          },
+          {
+            "Fraction": 0.2999999523162842,
+            "Ratio": 0.7087996363608122
+          },
+          {
+            "Fraction": 0.45999979972839355,
+            "Ratio": 0.5792143838455206
+          },
+          {
+            "Fraction": 0.5,
+            "Ratio": 0.5702436135376853
+          },
+          {
+            "Fraction": 0.619999885559082,
+            "Ratio": 0.5049591102177603
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.2570232394741467
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.08999991416931152,
+            "Ratio": 0.8826522059483314
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.8587073270424533
+          },
+          {
+            "Fraction": 0.18999981880187988,
+            "Ratio": 0.7443391870303959
+          },
+          {
+            "Fraction": 0.28999996185302734,
+            "Ratio": 0.7156482873002997
+          },
+          {
+            "Fraction": 0.3899998664855957,
+            "Ratio": 0.6070877784798662
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.18843962345079587
+          }
+        ]
+      },
+      "CurveSourceS": 17,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile"
+    },
+    {
+      "S": 17,
+      "Backend": "cuda",
+      "Family": "native",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 18859.874433518,
+        "OutputSeconds": 2955.124768957,
+        "SetupSeconds": 1.2870974290000001,
+        "Provenance": "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": true
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.8424563776389753
+          },
+          {
+            "Fraction": 0.2199997901916504,
+            "Ratio": 0.7381295051176557
+          },
+          {
+            "Fraction": 0.2999999523162842,
+            "Ratio": 0.7087996363608122
+          },
+          {
+            "Fraction": 0.45999979972839355,
+            "Ratio": 0.5792143838455206
+          },
+          {
+            "Fraction": 0.5,
+            "Ratio": 0.5702436135376853
+          },
+          {
+            "Fraction": 0.619999885559082,
+            "Ratio": 0.5049591102177603
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.2570232394741467
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.08999991416931152,
+            "Ratio": 0.8826522059483314
+          },
+          {
+            "Fraction": 0.1399998664855957,
+            "Ratio": 0.8587073270424533
+          },
+          {
+            "Fraction": 0.18999981880187988,
+            "Ratio": 0.7443391870303959
+          },
+          {
+            "Fraction": 0.28999996185302734,
+            "Ratio": 0.7156482873002997
+          },
+          {
+            "Fraction": 0.3899998664855957,
+            "Ratio": 0.6070877784798662
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.18843962345079587
+          }
+        ]
+      },
+      "CurveSourceS": 17,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile"
+    },
+    {
+      "S": 18,
+      "Backend": "cpu",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/s18-code.bin",
+      "Options": {
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 301591.4116084772,
+        "OutputSeconds": 13011.67855115153,
+        "SetupSeconds": 0.6017975069999999,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": false
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.974602196753026
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.9983610082276969
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.9291617249907548
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.669982237286587
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 1.0043723196395413
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 1.011517890309903
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.6299676937860104
+          }
+        ]
+      },
+      "CurveSourceS": 18,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile"
+    },
+    {
+      "S": 18,
+      "Backend": "cuda",
+      "Family": "compact",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/s18-code.bin",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 94075.03903802401,
+        "OutputSeconds": 12684.77603428659,
+        "SetupSeconds": 1.239217429,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": false
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9611455298348748
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8720087052413621
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.8262434213874105
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.25511947031610255
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9948330184479843
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8737029413929576
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.18504793817643303
+          }
+        ]
+      },
+      "CurveSourceS": 18,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile"
+    },
+    {
+      "S": 18,
+      "Backend": "cuda",
+      "Family": "native",
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "HeaderPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/s18-code.bin",
+      "Options": {
+        "GPUBlocks": true,
+        "FieldPacking": "native",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "packed"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "packed"
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 0,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-gpu/native-gpu-blocks-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "Baseline": {
+        "CoefficientSeconds": 79877.11524784095,
+        "OutputSeconds": 12515.822550876706,
+        "SetupSeconds": 1.2870974290000001,
+        "Provenance": "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json",
+        "SourceS": 17,
+        "MeasuredAtTarget": false
+      },
+      "Curves": {
+        "serialized": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9611455298348748
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8720087052413621
+          },
+          {
+            "Fraction": 0.15999984741210938,
+            "Ratio": 0.8262434213874105
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.25511947031610255
+          }
+        ],
+        "native": [
+          {
+            "Fraction": 0.0,
+            "Ratio": 1.0
+          },
+          {
+            "Fraction": 0.029999971389770508,
+            "Ratio": 0.9948330184479843
+          },
+          {
+            "Fraction": 0.09999990463256836,
+            "Ratio": 0.8737029413929576
+          },
+          {
+            "Fraction": 1.0,
+            "Ratio": 0.18504793817643303
+          }
+        ]
+      },
+      "CurveSourceS": 18,
+      "CurveProvenance": "experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile"
+    }
+  ],
+  "AllowProjectionConfigs": true,
+  "Revision": "9934754dec33772b47f0d49bd841d56f4ee05764"
+}

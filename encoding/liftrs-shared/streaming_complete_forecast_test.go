@@ -1,11 +1,13 @@
 package liftrs
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"testing"
 )
 
@@ -27,6 +29,8 @@ type completeForecastInput struct {
 		Baseline                    completeForecastBaseline
 		Curves                      map[string][]completeForecastPoint
 	}
+	RAMGiB                 []uint64
+	CombinedFileBytes      uint64
 	AllowProjectionConfigs bool
 	Revision               string
 }
@@ -81,6 +85,15 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 	if err = json.Unmarshal(raw, &input); err != nil {
 		t.Fatal(err)
 	}
+	if len(input.RAMGiB) == 0 {
+		input.RAMGiB = []uint64{16, 24, 32, 48, 64}
+	}
+	for _, ram := range input.RAMGiB {
+		if ram < 16 || ram > 128 {
+			t.Fatal("forecast RAM outside16..128GiB")
+		}
+	}
+	combined := make(map[string][]StreamingRangeClientConfig)
 	var rows []map[string]any
 	for _, item := range input.Items {
 		h := item.Header
@@ -111,7 +124,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 		}
 		code := &StreamingCodeRanges{header: h, source: reader(h.Bytes)}
 		message := reader((h.K*uint64(item.S) + 7) / 8)
-		for _, ram := range []uint64{16, 24, 32, 48, 64} {
+		for _, ram := range input.RAMGiB {
 			for _, reservePercent := range []uint64{10, 20, 30} {
 				total := ram << 30
 				budget := StreamingRangeMemoryBudget{Memory: StreamingMemoryBudget{TotalBytes: total, HeadroomBytes: max(2<<30, total*reservePercent/100)}, TransportBytes: 256 << 20}
@@ -222,6 +235,8 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*factor + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
 					}
 					config := StreamingRangeClientConfig{Version: 1, Environment: model.Environment, Revision: input.Revision, Budget: budget, Variants: variants, Model: model}
+					group := fmt.Sprintf("s%d-%dGiB", item.S, ram)
+					combined[group] = append(combined[group], config)
 					client, e := NewStreamingRangeClient(config)
 					if e != nil {
 						t.Fatal(e)
@@ -243,6 +258,9 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				rows = append(rows, record)
 			}
 		}
+	}
+	if input.AllowProjectionConfigs {
+		completeForecastCombined(t, out, combined, input.CombinedFileBytes)
 	}
 	bytes, err := json.MarshalIndent(rows, "", "  ")
 	if err != nil {
@@ -283,5 +301,100 @@ func TestStreamingCompleteForecastSchedule(t *testing.T) {
 		if _, _, err = completeForecastSchedule(h, got); err == nil {
 			t.Fatal("unrelated invalid option swallowed")
 		}
+	}
+}
+
+// Merge exact per-family costs into the existing public selector. Availability
+// stays explicit:CPU-only excludes every CUDA variant;GPU-available compares CPU
+// and CUDA without initializing either. This is projection opt-in,not promotion
+// to the library defaults. File caps filter choices without altering layouts.
+func completeForecastCombined(t *testing.T, out string, groups map[string][]StreamingRangeClientConfig, diskCap uint64) {
+	t.Helper()
+	var selections []map[string]any
+	for group, configs := range groups {
+		for _, available := range []string{"cpu-only", "gpu-available"} {
+			c := configs[0]
+			c.Variants = nil
+			c.Model.Cases = nil
+			c.Budget.LocalFileBytes = diskCap
+			c.Environment = "projected-HPC-four-workers-" + available
+			c.Model.Environment = c.Environment
+			seen := make(map[StreamingClientOptions]bool)
+			cases := make(map[rangeRuntimeKey]bool)
+			for _, source := range configs {
+				if available == "cpu-only" && source.Variants[0].Backend != "cpu" {
+					continue
+				}
+				for _, v := range source.Variants {
+					if !seen[v] {
+						seen[v] = true
+						c.Variants = append(c.Variants, v)
+					}
+				}
+				for _, sample := range source.Model.Cases {
+					key := rangeModelKey(sample.Header, sample.Options, sample.CodeChunkBytes, sample.MessageChunkBytes)
+					if !cases[key] {
+						cases[key] = true
+						c.Model.Cases = append(c.Model.Cases, sample)
+					}
+				}
+			}
+			// Metadata-only source ledgers match those used for family forecasts.
+			// No fake reader is exposed to numerical encoding or exported.
+			sample := c.Model.Cases[0]
+			reader := func(size, chunk uint64) *StreamingRangeReader {
+				bytes, e := rangeShape(size, chunk, int((size-1)/chunk+1), math.MaxUint64)
+				if e != nil {
+					t.Fatal(e)
+				}
+				return &StreamingRangeReader{size: size, chunkBytes: chunk, hostBytes: bytes}
+			}
+			code := &StreamingCodeRanges{header: sample.Header, source: reader(sample.Header.Bytes, sample.CodeChunkBytes)}
+			message := reader((sample.Header.K*uint64(sample.Header.Spec.FieldDegree)+7)/8, sample.MessageChunkBytes)
+			client, e := NewStreamingRangeClient(c)
+			if e != nil {
+				t.Fatal(e)
+			}
+			ranking, e := client.Rank(code, message)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if len(ranking.Choices) == 0 {
+				t.Fatal("combined projection has no fitting cost", group, available, diskCap)
+			}
+			choice := ranking.Choices[0]
+			if diskCap != 0 && choice.Plan.LocalFileBytes > diskCap {
+				t.Fatal("combined disk cap escaped")
+			}
+			if available == "cpu-only" && choice.Plan.Numerical.Options.Backend != "cpu" {
+				t.Fatal("CUDA entered CPU-only selection")
+			}
+			// Round-trip the exported config through the actual strict reader.
+			raw, e := json.MarshalIndent(c, "", "  ")
+			if e != nil {
+				t.Fatal(e)
+			}
+			loaded, e := ReadStreamingRangeClient(bytes.NewReader(raw), 16<<20)
+			if e != nil {
+				t.Fatal(e)
+			}
+			replay, e := loaded.Rank(code, message)
+			if e != nil || replay.Choices[0].Estimate.Seconds != choice.Estimate.Seconds {
+				t.Fatal("combined config replay", e)
+			}
+			name := "selection-" + group + "-" + available + ".json"
+			if e = os.WriteFile(filepath.Join(out, name), append(raw, '\n'), 0600); e != nil {
+				t.Fatal(e)
+			}
+			selections = append(selections, map[string]any{"group": group, "available": available, "config": name, "choice": choice, "choices": len(ranking.Choices), "uncalibrated": ranking.Uncalibrated, "rejected": ranking.Rejected, "scope": "Hypothesis-based automatic selection among explicit admitted choices;not measured hardware calibration or a global optimum"})
+		}
+	}
+	sort.Slice(selections, func(i, j int) bool { return selections[i]["config"].(string) < selections[j]["config"].(string) })
+	raw, e := json.MarshalIndent(selections, "", "  ")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = os.WriteFile(filepath.Join(out, "selection.json"), append(raw, '\n'), 0600); e != nil {
+		t.Fatal(e)
 	}
 }

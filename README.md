@@ -76,8 +76,10 @@ separates exact capacity plans from RAM/runtime hypotheses.
 with projected modes and uncertainty distinct from verified full-size results.
 [Wide coupled-cache measurements96875](experiments/streaming-coupled-cache/report.md#verified-result96875)
 now replace the initial s10 cache-response hypothesis where fields match.
-The next [bounded s17 CPU/GPU cache probe](experiments/streaming-coupled-s17/report.md)
-checks the remaining field proxy and cache boundary before selection changes.
+The [direct s17 and repeated s18 CPU/GPU probe96878](experiments/streaming-coupled-s17/report.md#verified-result96878)
+passed. Opt-in [combined selection configurations](experiments/streaming-complete-forecast/report.md#direct-field-and-combined-selection-update-stream-103)
+compare available CPU/GPU paths with RAM and private-disk constraints;these retain
+explicit projection uncertainty and do not change defaults.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

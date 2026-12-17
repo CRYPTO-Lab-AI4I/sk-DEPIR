@@ -83,3 +83,48 @@ CUDA-free library/CLI checks passed0.090s/0.015s;native CPU tiny references
 passed0.071s;five Python controller/model tests passed. GPU correctness awaits
 the admitted allocation. Completion notifier registered locally and excluded
 from Git;registration passed,delivery/wakeup not tested. No agent monitoring.
+
+## Verified result96878
+
+[Analyzer](analyze.py),[sealed analysis](runs/s17-01/analysis.json),
+[raw cases](runs/s17-01/cases.json),[controller](runs/s17-01/results.json),
+[profile](runs/s17-01/profile.log),[Slurm log](slurm-96878.log).
+Source29cb044eede7e7e3812701b3592a50de44732608:1459 build inputs and96 retained
+payload files verified;all44 timed coefficient/oracle/five-transform/logical-I/O/
+device controls and tiny CPU/GPU proofs passed. All eight controller commands
+exit0,no guards. Numerical554.569 seconds;controller657.010 seconds. Peak sampled
+numerical RSS458.754 MiB;maximum command RSS596.820 MiB during build. These include
+fixtures/reference/setup and are not an isolated client-memory minimum. Maximum
+owned GPU14.138 MiB,context extra. Retained payload1020.800 MiB plus binaries.
+HPC Intel Xeon6710E,four active workers,one H200;hardware log retained.
+
+| Field17 coverage/format | CPU coefficient runtime | GPU coefficient runtime | CPU/GPU change against uncached |
+|---|---|---|---|
+|0%,uncached |18.310 s |11.412 s |reference |
+|14%,serialized |16.670 s |9.614 s |−9.0% / −15.8% |
+|22%,serialized |15.496 s |8.424 s |−15.4% / −26.2% |
+|30%,serialized |15.262 s |8.089 s |−16.6% / −29.1% |
+|46%,serialized |15.379 s |6.610 s |−16.0% / −42.1% |
+|50%,serialized |14.395 s |6.508 s |−21.4% / −43.0% |
+|62%,serialized |14.280 s |5.763 s |−22.0% / −49.5% |
+|100%,serialized |11.353 s |2.933 s |−38.0% / −74.3% |
+|100%,native |10.667 s |2.151 s |−41.7% / −81.2% |
+
+Raw evidence also includes native9/14/19/29/39% for approximately equal-RAM
+comparison with serialized14/22/30/46/62%. Serialized wins most of these pairs;
+CPU's smallest pair is close and reverses slightly. Direct field17 curves replace
+the field18 proxy;coverage still extrapolates from smaller synthetic geometry.
+At46→50% CPU improves around6.4%,GPU around1.5%;do not convert this one observation
+into a guaranteed full-size boundary speedup. Nonmonotonic samples remain visible.
+
+Opposite-order field18 GPU averages:uncached11.356 s,serialized3%11.383 s,
+native3%11.336 s,serialized16%9.843 s. Thus the earlier96875 serialized3%12.1%
+improvement did not repeat;near-zero benefit is plausible there. Serialized16%
+retains13.3% mean improvement versus25.5% earlier. CPU means:17.423/16.732/
+17.467/16.148 s respectively. Two observations are not a confidence interval;
+retain all individual orders and normalize each against its own repeat baseline.
+
+The forecast importer averages normalized responses from every retained field18
+observation,records individual ratios/min/max,and does not choose fastest samples.
+This produces hypotheses for selection,not validated target-RAM acceleration.
+No extra full encoding,network benchmark,default change or source-cache deletion.

@@ -28,4 +28,13 @@ class ModelTests(unittest.TestCase):
   source,curve=model.measured_width_curves(rows,17,'cpu')
   self.assertEqual(source,18);self.assertEqual(curve['serialized'][1],dict(Fraction=.03,Ratio=.9))
 
+class CombinedEvidenceTests(unittest.TestCase):
+ def test_each_sample_preserved_and_normalized_with_its_own_repeat(self):
+  def r(percent,seconds,repeat=0):
+   return dict(s=18,backend='cuda',format='serialized',coverage_percent=percent,seconds=seconds,repeat=repeat)
+  rows,evidence=model.combined_width_evidence([r(0,10),r(3,8)],[r(0,20),r(3,22),r(0,40,1),r(3,40,1)])
+  point=next(p for p in evidence if p['coverage_percent']==3)
+  self.assertAlmostEqual(point['mean_ratio'],(.8+1.1+1)/3)
+  self.assertEqual((point['min_ratio'],point['max_ratio'],len(point['samples'])),(.8,1.1,3))
+
 if __name__=='__main__':unittest.main()

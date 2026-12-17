@@ -1359,3 +1359,11 @@ Low-fraction native cache can regress;measured-width curves replace older s10
 assumptions without changing library defaults. The shared coupled fixture now
 supports selectable test-only case lists;[field17/boundary and order checks](../../experiments/streaming-coupled-s17/report.md)
 reuse the same operator/oracle. No public admission or source contract is relaxed.
+
+The offline [complete-forecast tool](../../experiments/streaming-complete-forecast/report.md#direct-field-and-combined-selection-update-stream-103)
+can export combined CPU-only or CPU/GPU-available StreamingRangeClientConfig
+examples for explicit16–128-GiB planning allowances and a private-disk cap. Use
+--allow-projection-configs to opt in:these contain microbenchmark extrapolations,
+not measured deployment calibration. They use the existing Rank/Encode API and
+generic source/upload interfaces;planning requires no CUDA. Treat a model's
+hardware/storage/transport assumptions as application inputs,not detected facts.
