@@ -115,3 +115,25 @@ Expected results runs/union-01/;cache
 .cache/liftrs/streaming-taylor-union/union-01/. Freeze source before submission;
 preflight tools/inputs/shared paths/fresh namespaces/free space/scheduler. GPU
 numerical validation runs at allocation start. Submit then yield without polling.
+
+
+## Submitted96918
+
+[Receipt](submission.json), [preflight](submission-preflight.json),
+[local checks/source hashes](local-preflight.json).
+Frozen source650f0fb4399225d59ad2df6c1f55d7d944cdabfa;1515 build inputs.
+Results runs/union-01/;log slurm-96918.log;cache as specified above. Source
+snapshot/shared paths/tools/fresh namespaces/free space/scheduler preflight passed.
+CPU union/scalar-Go target/packed-reference and malformed-input/source-preservation
+checks passed0.143s; CUDA-free library/CLI0.044/0.014s; controller test passed.
+Final CUDA plugin compilation and Go CPU/CUDA bindings compiled locally. GPU
+correctness/timing remain allocation work; no device result claim yet. An explicit
+Go level-range guard prevents oversized levels wrapping through the C ABI, with
+negative tests in the admitted CPU/GPU fixture. Existing clients use packed APIs.
+
+Completion notifier registered locally/excluded from Git; registration valid,
+delivery/wakeup not tested. No agent monitoring. On completion verify all48 cases,
+384 calls, source/plugin/payload/profile seals, target/source/error controls and
+both backend timings. Compare prefix/full patterns separately. Integrate only
+modes justified by measured costs, with flags and independent references; do not
+promote a payload ratio to a complete-runtime speedup.

@@ -3406,3 +3406,7 @@ on both CPU/GPU, separating prefix/full schedules and timing assembly, validatio
 copies,transfers and shared arithmetic. It reuses bounded buffers with at most
 1 KiB transient map/kernel metadata, but indexed lookup/setup cost is unmeasured.
 No automatic API default or forecast runtime change. Packed paths remain available.
+
+Union-window CPU/GPU comparison **96918 submitted** under unchanged bounded admission;
+[receipt and expected results](../experiments/streaming-taylor-union/report.md#submitted96918).
+Runtime benefit,full-size latency and streaming-client integration remain unmeasured.

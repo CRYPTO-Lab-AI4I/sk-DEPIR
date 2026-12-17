@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-17T22:27:30.390097+00:00",
+  "revision": "650f0fb4399225d59ad2df6c1f55d7d944cdabfa",
+  "source_preflight_inputs": 1515,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11699220381696,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "ordinary_tests": "CUDA-free shared/CLI0.044/0.014s;native CPU union/scalar-Go targets/portable packed/source preservation/invalid shape and fields0.143s;both Go CUDA bindings and final CUDA library compile passed. Controller selector check passed. Device correctness and 384 timed paired windows run in allocation.",
+  "resource_preflight": "48 shapes,384 bounded CPU/GPU calls at1M-word capacity. Principal reusable host24MiB plus bounded target/suffix/reference/hash/heap/backend/context. At most1KiB transient host map and1KiB CUDA kernel arguments,no persistent map/device/domain allocation.512MiB owned device/2GiB retained cap,project<64MiB targets plus binaries.450s numerical/1200s controller/1800s Slurm.",
+  "decision": "Measured40% source payload potential warrants explicit union-window CPU/GPU prototype. Prefix/full geometry and assembly/validation/transfers/arithmetic included;no private-file/decode/full-size timing,default or forecast promotion.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-taylor-union/slurm-%j.log",
+      "experiments/streaming-taylor-union/run.sbatch",
+      "union-01",
+      "--revision",
+      "650f0fb4399225d59ad2df6c1f55d7d944cdabfa"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 96917 to start at 2026-12-17T23:37:30 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

@@ -130,3 +130,7 @@ compares the explicit compact representation with packed snapshots on CPU/GPU.
 No numerical prices change before those measurements. New local map/indexing
 cost and absent private-I/O timing remain explicit; do not turn40% input-payload
 saving into40% Taylor or complete encoding acceleration.
+
+Union-window CPU/GPU comparison **96918 submitted** under unchanged bounded admission;
+[receipt and expected results](../experiments/streaming-taylor-union/report.md#submitted96918).
+Runtime benefit,full-size latency and streaming-client integration remain unmeasured.

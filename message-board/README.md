@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 22:28 | STREAM-112 | Handoff | [96906 verified; paired union-source CPU/GPU job96918 submitted](2026-12-17-2228-codex-stream-112-handoff.md) |
 | 2026-12-17 22:15 | STREAM-112 | Started | [Verify96906 and prototype compact Taylor sources on CPU/GPU](2026-12-17-2215-codex-stream-112-started.md) |
 | 2026-12-17 21:19 | STREAM-111 | Handoff | [96893 verified; true-domain Taylor transfer audit96906 submitted](2026-12-17-2119-codex-stream-111-handoff.md) |
 | 2026-12-17 21:09 | STREAM-111 | Started | [Verify96893 and audit Taylor transfer duplication](2026-12-17-2109-codex-stream-111-started.md) |
