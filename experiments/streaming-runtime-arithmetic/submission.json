@@ -1,0 +1,55 @@
+{
+  "job_id": "96891",
+  "name": "runtime-01",
+  "recorded_utc": "2026-12-17T20:38:19.080134+00:00",
+  "revision": "76be1ef529eed1ee0c1c5dbc33afef44df284e48",
+  "source_preflight_inputs": 1492,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-runtime-arithmetic/slurm-%j.log",
+    "experiments/streaming-runtime-arithmetic/run.sbatch",
+    "runtime-01",
+    "--revision",
+    "76be1ef529eed1ee0c1c5dbc33afef44df284e48"
+  ],
+  "results": "experiments/streaming-runtime-arithmetic/runs/runtime-01",
+  "log": "experiments/streaming-runtime-arithmetic/slurm-96891.log",
+  "cache": ".cache/liftrs/streaming-runtime-arithmetic/runtime-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/450s numerical per mode within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged admitted bounded budget;user authorized obvious continuation. Per-client arithmetic integration in ordinary native build,not full FFT/database or default promotion.",
+  "scope": "Per-owner portable/clmul CPU policy with identical ordinary compile flags,actuals17/s18 full row/column vector lengths/end origins,8/64MiB caller batches,128 CPU/GPU forward/inverse calls and tiny complete canonical-output/mixed-owner proofs. Model keys,availability,setup/metadata/profiles/dispatch checked;no full-domain allocation or storage/network benchmark.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "76be1ef529eed1ee0c1c5dbc33afef44df284e48",
+    "source_preflight_inputs": 1492,
+    "recorded_utc": "2026-12-17T20:35:47.548523+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11700005765120,
+    "ordinary_tests": "CUDA-free library/CLI0.104s/0.015s including flag/plan/unknown arithmetic-cost-key regressions;four controller suites passed. Mixed native C ABI owners/high-origin canonical tags and87376 exhaustive/32768 wide cases passed under runtime0/1 with ordinary build flags. Local CUDA shared-library compilation passed. Go/native/CUDA integration checks run in allocation.",
+    "controller_tests": "Actual quick allowlist includes tiny CPU/GPU canonical arithmetic test;native tests include mixed Go owners. Same compiler flags across modes,runtime policy env recorded/checked;source/binary/library/dispatch seals retained.",
+    "resource_preflight": "Same8/64MiB geometry batches,principal arrays24/192MiB plus native scratch<=32MiB at s18,metadata/runtime/context. Policy metadata80bytes now shared by portable/fast owners;unchanged64MiB backend reserve.64MiB reusable references retained;total cache/binaries/profiles projected<256MiB.",
+    "decision": "Verify per-client portable/clmul in ordinary native build,immutable coexisting owners,availability and distinct model keys,32 shape cases/128 callbacks plus tiny canonical outputs on both backends. No full-size database or default promotion.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-runtime-arithmetic/slurm-%j.log",
+        "experiments/streaming-runtime-arithmetic/run.sbatch",
+        "runtime-01",
+        "--revision",
+        "76be1ef529eed1ee0c1c5dbc33afef44df284e48"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96888 to start at 2026-12-17T21:35:47 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

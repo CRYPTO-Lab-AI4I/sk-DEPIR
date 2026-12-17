@@ -1,6 +1,6 @@
 # Per-client native CPU arithmetic
 
-STREAM-108,December17,2026. **Implemented;allocated integration validation pending.**
+STREAM-108,December17,2026. **Submitted96891;allocated integration validation pending.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[local ABI/proof runner](local_preflight.py),
 [local results](local-preflight.json),[mixed C ABI proof](check_api.cpp),
@@ -94,3 +94,18 @@ local_preflight.py refuses to overwrite results;use fresh output/checkout when
 reproducing and fresh temporary binaries for its saved commands. Adopt through
 explicit supported variants only after integration checks;derive complete-time
 forecasts from existing phase clocks rather than a uniform kernel speed factor.
+
+
+## Submitted96891
+
+[Receipt](submission.json),frozen source76be1ef529eed1ee0c1c5dbc33afef44df284e48,
+1492 build inputs. Results:runs/runtime-01/;log:slurm-96891.log;cache:
+.cache/liftrs/streaming-runtime-arithmetic/runtime-01/. Source/tool paths,shared/fresh
+namespaces,free space and scheduler preflight passed. CUDA-free library/CLI0.104s/
+0.015s(including new option/cost-key checks),four controller suites,local native
+ABI/mixed-owner/high-origin tag proofs,exhaustive/wide/runtime/table proofs and
+local CUDA library compilation passed. Native Go bindings,mixed owners,tiny
+canonical CPU/GPU output and timed ordinary-build policy checks run in allocation.
+A local submission-helper typo was corrected before execution;no job was submitted
+by that failed parse. Completion notifier registered locally(excluded from Git);
+registration valid,delivery/wakeup not tested. No agent monitoring/default promotion.

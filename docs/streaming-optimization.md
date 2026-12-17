@@ -1605,3 +1605,8 @@ retained. This is not a full FFT/database. Leading CPU candidate now has an
 [explicit per-client runtime option](../experiments/streaming-runtime-arithmetic/report.md);
 ordinary native build,portable/clmul owners coexist,availability/model keys explicit.
 Runtime integration validation pending;defaults/full-size forecasts unchanged.
+
+Per-client runtime arithmetic integration **96891 submitted**;
+[resources,receipt and limitations](../experiments/streaming-runtime-arithmetic/report.md#submitted96891).
+Ordinary native build,portable/clmul owners,CPU/GPU correctness and actual-vector
+callback timing pending. No new full-size/default claim.
