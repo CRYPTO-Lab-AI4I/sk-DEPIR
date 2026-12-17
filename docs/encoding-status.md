@@ -345,8 +345,11 @@ checks. Baselines,no/half/full transferred cache-response and10/20/30% headroom
 remain separate assumptions;none is a newly measured target-RAM speedup.
 [Decision-changing wide coupled profile](../experiments/streaming-coupled-cache/report.md)
 **passed96875**;it measured s16 full coverage and s18 low-fraction native/serialized
-response. Tiny CPU partial gains/native regressions invalidate an assumed universal
-cache benefit;conditional forecasts are being refit with field provenance explicit.
+response. The updated135-scenario/45-config grid uses measured-width coupled
+responses rather than s10 ratios,with source field explicit and s17 still a proxy. Tiny CPU partial gains/native regressions invalidate an assumed universal
+cache benefit;[current conditional table](encoding-budget-forecasts.md) now reflects
+this correction. [Direct s17/boundary/order probe](../experiments/streaming-coupled-s17/report.md)
+is prepared to resolve remaining ranking uncertainty.
 [Measured result](../experiments/streaming-coupled-cache/report.md#verified-result96875). Existing full-size rows/ETAs and
 defaults are unchanged;native-file s16 with byte output records plans20 GiB work,
 so historical32-GiB different-layout models must not be used for that recipe.

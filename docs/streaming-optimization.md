@@ -1505,3 +1505,13 @@ and keep source-field/geometry assumptions explicit;no full-size ETA/default
 changes. Field17 still needs direct evidence,especially serialized24–64-GiB
 coverage near a half-workspace boundary. Do not interpolate that as a measured
 field17 gain or spend RAM for negligible uncertain CPU differences.
+
+
+Forecast-03 refit passed135 scenarios/45 config reranks. [Current budget table](encoding-budget-forecasts.md)
+now shows negligible projected CPU benefit at24–32 GiB and serialized RAM cache
+preferred over the old native-cache hypothesis at s18. Geometry/storage remain
+uncertain;do not promote a cache for tiny apparent gains. Field17 still proxies18,
+with14–62% serialized coverage crossing a half-workspace boundary. A [targeted
+field17/order probe](../experiments/streaming-coupled-s17/report.md) now covers that
+range and repeats field18 low-cache choices in reversed order. Same resource caps,
+no full encoding or new isolated optimization before this model check.

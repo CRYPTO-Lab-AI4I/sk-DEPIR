@@ -1,6 +1,6 @@
 # Complete streaming cost forecasts across host RAM
 
-STREAM-101,December17,2026. **forecast-02 passed:135 admitted model scenarios and45 explicitly projected configurations. Wide coupled profile pending.**
+STREAM-101,December17,2026. **forecast-03 passed:135 scenarios/45 projected configurations refit from verified field16/18 response;field17/order check pending.**
 [Runner](run.py), [projection assumptions](model.py), [arithmetic checks](test_model.py),
 [shared planner/configuration replay](../../encoding/liftrs-shared/streaming_complete_forecast_test.go),
 [active plan](../../docs/streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
@@ -198,3 +198,29 @@ Generate a fresh forecast-03 with the same135 scenarios/45 opt-in configs. Do no
 silently update forecast-02 or treat its optimistic s16 full-cache predictions as
 current recommendations. Tiny CPU partial gains need conservative interpretation;
 field17 mid-coverage/prefix-boundary behavior is still a decision-changing gap.
+
+
+### Updated forecast-03 result
+
+[Current summary](runs/forecast-03/summary.md), [grid](runs/forecast-03/grid.json),
+[input curves/provenance](runs/forecast-03/input.json), [results](runs/forecast-03/results.json),
+[tests](runs/forecast-03/tests.log). Source21283f85.135 scenarios and45 opt-in configs
+again pass admission/load/rerank. Source96875 evidence reverified first. Each row
+records response source field;field17 explicitly proxies18. Default study source
+is wide;--curve-source s10 retains the old hypothesis as a reproducible option.
+
+Current s18 complete CPU nominal89.72/89.68/89.65/88.10/84.15 hours for16/24/32/48/
+64 GiB;GPU compact28.82/28.77/28.73/27.82/25.62 hours. Native-file reference28.02
+hours and512-GiB work;compact384 GiB work. All include the same hypothetical
+transport and remain projections,not new validated ETAs. Serialized RAM cache now
+wins nominally. CPU24–32-GiB effects are tiny,not a reason to spend RAM or promote
+a mode. s16 full native cache now predicts3.48-hour CPU/0.71-hour GPU rather than
+old1.16/0.32,exposing the optimism of unqualified s10 response transfer.
+
+The new measurements resolve one assumption but leave field17/geometry/order
+uncertainty. Its modest-server budgets cover14–62% serialized or9–39% native
+workspace;source18 curve only samples up to16% before its full endpoint. A
+half-workspace prefix-view boundary may matter. The [next bounded probe](../streaming-coupled-s17/report.md)
+measures field17/boundary fractions directly and repeats selected field18 modes in
+opposite orders. Do not take new single-sample curves as universal speedup or a
+new full benchmark requirement. No source/kernel/default change is inferred.

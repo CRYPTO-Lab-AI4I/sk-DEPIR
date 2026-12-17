@@ -12,10 +12,10 @@ NUMERICAL='TestStreamingCoupledMemoryProfile'
 CHOICES=(('serialized',0),('serialized',3),('native',3),('serialized',10),('native',10),('serialized',16),('serialized',100),('native',100))
 
 
-def verify(rows):
-    assert len(rows)==32
+def verify_rows(rows,fields=(16,18),choices=CHOICES):
+    assert len(rows)==len(fields)*len(choices)*2
     references={}
-    for r,(s,(fmt,percent),backend)in zip(rows,[(s,c,b)for s in(16,18)for c in CHOICES for b in('cpu','cuda')]):
+    for r,(s,(fmt,percent),backend)in zip(rows,[(s,c,b)for s in fields for c in choices for b in('cpu','cuda')]):
         assert (r['s'],r['format'],r['coverage_percent'],r['backend'])==(s,fmt,percent,backend)
         n=1<<22;width=4 if s==16 else 8;stored=(2*s+7)//8
         assert (r['dimension'],r['elements'],r['K'],r['native_width'],r['stored_width'])==(22,n,n//5,width,stored)
@@ -35,6 +35,10 @@ def verify(rows):
         for k in('ReadCalls','WriteCalls','ReadBytes','WriteBytes'):assert stats[k]==ref['stats'][k],k
         assert r['owned_device_bytes']==ref['owned_device_bytes']
     return rows
+
+
+def verify(rows):
+    return verify_rows(rows)
 
 
 def summarize(rows,labels=None):

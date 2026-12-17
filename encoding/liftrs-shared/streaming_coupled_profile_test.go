@@ -223,7 +223,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {
-	for _, s := range []int{16, 18} {
+	for _, s := range []int{16, 17, 18} {
 		if s == 16 {
 			f := makeCoupledComponentFixture[uint32](t, s, 8, filepath.Join(t.TempDir(), "fixture"))
 			for _, choice := range []struct {
@@ -244,14 +244,16 @@ func TestStreamingCoupledFixtureReference(t *testing.T) {
 	}
 }
 
-func profileCoupledComponent[Word transposeWord](t *testing.T, s int, out, cache string, rows *[]map[string]any) {
-	f := makeCoupledComponentFixture[Word](t, s, 22, filepath.Join(cache, fmt.Sprintf("s%d", s)))
-	for _, choice := range []struct {
-		format  string
-		percent int
-	}{{"serialized", 0}, {"serialized", 3}, {"native", 3}, {"serialized", 10}, {"native", 10}, {"serialized", 16}, {"serialized", 100}, {"native", 100}} {
+type coupledCacheChoice struct {
+	format  string
+	percent int
+}
+
+func profileCoupledChoices[Word transposeWord](t *testing.T, f coupledComponentFixture[Word], out string, rows *[]map[string]any, choices []coupledCacheChoice, group string, repeat int) {
+	for _, choice := range choices {
 		for _, backend := range []string{"cpu", "cuda"} {
 			row := measureCoupledComponent(t, f, backend, choice.format, choice.percent)
+			row["probe_group"], row["repeat"] = group, repeat
 			*rows = append(*rows, row)
 			data, err := json.MarshalIndent(*rows, "", "  ")
 			if err != nil {
@@ -262,6 +264,11 @@ func profileCoupledComponent[Word transposeWord](t *testing.T, s int, out, cache
 			}
 		}
 	}
+}
+
+func profileCoupledComponent[Word transposeWord](t *testing.T, s int, out, cache string, rows *[]map[string]any) {
+	f := makeCoupledComponentFixture[Word](t, s, 22, filepath.Join(cache, fmt.Sprintf("s%d", s)))
+	profileCoupledChoices(t, f, out, rows, []coupledCacheChoice{{"serialized", 0}, {"serialized", 3}, {"native", 3}, {"serialized", 10}, {"native", 10}, {"serialized", 16}, {"serialized", 100}, {"native", 100}}, "original-grid", 0)
 }
 
 func TestStreamingCoupledMemoryProfile(t *testing.T) {
@@ -278,7 +285,7 @@ func TestStreamingCoupledGPUReference(t *testing.T) {
 	if !cudaStreamingAvailable() || os.Getenv("PIR_GPU_PREPARATION_LIBRARY") == "" {
 		t.Skip("explicit admitted GPU allocation required")
 	}
-	for _, s := range []int{16, 18} {
+	for _, s := range []int{16, 17, 18} {
 		if s == 16 {
 			f := makeCoupledComponentFixture[uint32](t, s, 8, filepath.Join(t.TempDir(), "fixture"))
 			for _, c := range []struct {
@@ -296,5 +303,30 @@ func TestStreamingCoupledGPUReference(t *testing.T) {
 				measureCoupledComponent(t, f, "cuda", c.format, c.percent)
 			}
 		}
+	}
+}
+
+// s17 primary-budget fractions straddle the half-workspace threshold. The paired
+// s18 order check tests whether low-fraction mode differences survive reversal.
+func TestStreamingCoupledS17Profile(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit field17 grid and field18 order check")
+	}
+	var rows []map[string]any
+	f := makeCoupledComponentFixture[uint64](t, 17, 22, filepath.Join(cache, "s17"))
+	profileCoupledChoices(t, f, out, &rows, []coupledCacheChoice{{"serialized", 0}, {"serialized", 14}, {"serialized", 22}, {"serialized", 30}, {"serialized", 46}, {"serialized", 50}, {"serialized", 62}, {"serialized", 100}, {"native", 9}, {"native", 14}, {"native", 19}, {"native", 29}, {"native", 39}, {"native", 100}}, "s17-grid", 0)
+	g := makeCoupledComponentFixture[uint64](t, 18, 22, filepath.Join(cache, "s18-order"))
+	for repeat, choices := range [][]coupledCacheChoice{
+		{{"serialized", 0}, {"serialized", 3}, {"native", 3}, {"serialized", 16}},
+		{{"serialized", 16}, {"native", 3}, {"serialized", 3}, {"serialized", 0}},
+	} {
+		dir := filepath.Join(g.directory, fmt.Sprintf("pass-%d", repeat))
+		if err := os.Mkdir(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+		pass := g
+		pass.directory = dir
+		profileCoupledChoices(t, pass, out, &rows, choices, "s18-order", repeat)
 	}
 }

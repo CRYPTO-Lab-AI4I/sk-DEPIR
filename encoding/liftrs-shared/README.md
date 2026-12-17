@@ -1352,3 +1352,10 @@ The [coupled-cache test fixture](../../experiments/streaming-coupled-cache/repor
 uses bounded real-field polynomial operators rather than a canonical Lift-RS
 artifact;it never relaxes public source validation or claims protocol encoding.
 Tiny direct-Go checks and resident-matrix references precede both backend profiles.
+
+
+96875 verified both backends and refit the [conditional budget grid](../../docs/encoding-budget-forecasts.md).
+Low-fraction native cache can regress;measured-width curves replace older s10
+assumptions without changing library defaults. The shared coupled fixture now
+supports selectable test-only case lists;[field17/boundary and order checks](../../experiments/streaming-coupled-s17/report.md)
+reuse the same operator/oracle. No public admission or source contract is relaxed.
