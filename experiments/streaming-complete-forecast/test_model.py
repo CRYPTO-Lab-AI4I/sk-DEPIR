@@ -3,6 +3,14 @@ import unittest
 import model
 
 class ModelTests(unittest.TestCase):
+ def test_arithmetic_only_prices_matching_native_phases(self):
+  anchor={'result':{'Plan':{'Header':{'Spec':{'FieldDegree':17}}},'Encoding':{'Coefficients':{'Rows':20e9,'Columns':40e9,'Taylor':900e9}}}}
+  verified={'rows':[dict(s=18,backend='cpu',columns=c,baseline_seconds=10,candidate_seconds=5)for c in (False,True)]}
+  result=model.arithmetic_phase_evidence(anchor,18,verified)
+  scale=4*18/17
+  self.assertAlmostEqual(result['EligibleSeconds'],60*scale)
+  self.assertAlmostEqual(result['ArithmeticSavingsSeconds'],30*scale)
+  with self.assertRaises(ValueError):model.arithmetic_phase_evidence(anchor,17,verified)
  def test_stage_scale(self):
   self.assertEqual(model.stage_scale(17,17,'coefficient'),1)
   self.assertAlmostEqual(model.stage_scale(17,18,'coefficient'),4*18/17)

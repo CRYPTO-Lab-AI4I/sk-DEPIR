@@ -553,4 +553,4 @@ without owner/GPU allocation. Explicit clmul fails on unsupported hardware;
 portable remains available. Policy is set on a private new owner before sharing,
 so portable/fast plans can coexist. Legacy constructors retain build-policy
 semantics. No global mutable arithmetic switch or runtime table-format change.
-[Integration evidence and pending CPU/GPU validation](../../experiments/streaming-runtime-arithmetic/report.md).
+[Verified CPU/GPU integration evidence96891](../../experiments/streaming-runtime-arithmetic/report.md#verified-result96891).

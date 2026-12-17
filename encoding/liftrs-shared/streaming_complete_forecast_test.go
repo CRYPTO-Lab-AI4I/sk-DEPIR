@@ -18,8 +18,24 @@ type completeForecastBaseline struct {
 	SourceS                                         int
 	MeasuredAtTarget                                bool
 }
+
+// Only the native fraction of measured phase wall time can inherit callback gains.
+// This is an offline sensitivity assumption, not fitted end-to-end evidence.
+type completeForecastArithmetic struct {
+	EligibleSeconds, ArithmeticSavingsSeconds float64
+}
+
+func completeForecastCoefficient(base, response, share float64, arithmetic completeForecastArithmetic, mode string) float64 {
+	seconds := base * response
+	if mode == "clmul" {
+		seconds -= math.Min(arithmetic.ArithmeticSavingsSeconds*share, arithmetic.EligibleSeconds*response)
+	}
+	return seconds
+}
+
 type completeForecastInput struct {
 	Items []struct {
+		Arithmetic                  completeForecastArithmetic
 		S                           int
 		Backend, Family, HeaderPath string
 		CurveSourceS                int
@@ -29,6 +45,7 @@ type completeForecastInput struct {
 		Baseline                    completeForecastBaseline
 		Curves                      map[string][]completeForecastPoint
 	}
+	NativePhaseShare       float64
 	RAMGiB                 []uint64
 	CombinedFileBytes      uint64
 	AllowProjectionConfigs bool
@@ -93,6 +110,9 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 			t.Fatal("forecast RAM outside16..128GiB")
 		}
 	}
+	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 {
+		t.Fatal("native phase share outside0..1")
+	}
 	combined := make(map[string][]StreamingRangeClientConfig)
 	var rows []map[string]any
 	for _, item := range input.Items {
@@ -141,8 +161,16 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						variants = append(variants, v)
 					}
 				}
+				if item.Arithmetic.ArithmeticSavingsSeconds > 0 {
+					portable := append([]StreamingClientOptions(nil), variants...)
+					for _, v := range portable {
+						v.CPUArithmetic = "clmul"
+						variants = append(variants, v)
+					}
+				}
 				key := func(o StreamingClientOptions) StreamingClientOptions {
 					o.HostBufferLimit = 0
+					o.CPUArithmetic = ""
 					o.ResidentScope = ""
 					o.ResidentFormat = ""
 					o.Prefix.ResidentBytes = 0
@@ -150,6 +178,9 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					return o
 				}
 				original := key(o)
+				coefficient := func(p StreamingRangePlan, response, share float64) float64 {
+					return completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, share, item.Arithmetic, p.Numerical.Options.CPUArithmetic)
+				}
 				ratio := func(p StreamingRangePlan) (float64, error) {
 					options := p.Numerical.Options
 					if key(options) != original {
@@ -186,8 +217,8 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					// Hypothetical effective100-MiB/s fetch+verification and upload,5-ms fetch
 					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
 					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
-					seconds := item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*response + item.Baseline.OutputSeconds + transport
-					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
+					seconds := item.Baseline.SetupSeconds + coefficient(p, response, input.NativePhaseShare) + item.Baseline.OutputSeconds + transport
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891,assumed native phase share and independent cache response", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured cache/arithmetic interaction and native phase share;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
@@ -199,7 +230,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					t.Fatal(e)
 				}
 				for _, v := range ranked.Choices {
-					if v.Plan.Numerical.ResidentPoolBytes == 0 {
+					if v.Plan.Numerical.ResidentPoolBytes == 0 && v.Plan.Numerical.Options.CPUArithmetic != "clmul" {
 						base = v.Plan
 						break
 					}
@@ -219,7 +250,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				if chosen.Plan.HostBytes+budget.Memory.HeadroomBytes+budget.TransportBytes > total {
 					t.Fatal("budget escaped")
 				}
-				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "arithmetic_native_phase_share": input.NativePhaseShare, "arithmetic_savings_seconds": coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "zero_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "full_phase_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 1) - coefficient(chosen.Plan, response, input.NativePhaseShare), "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
 				if reservePercent == 20 && input.AllowProjectionConfigs {
 					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", item.CurveSourceS), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
@@ -232,7 +263,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						if e != nil {
 							t.Fatal(e)
 						}
-						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*factor + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
+						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + coefficient(p, factor, input.NativePhaseShare) + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
 					}
 					config := StreamingRangeClientConfig{Version: 1, Environment: model.Environment, Revision: input.Revision, Budget: budget, Variants: variants, Model: model}
 					group := fmt.Sprintf("s%d-%dGiB", item.S, ram)
@@ -396,5 +427,20 @@ func completeForecastCombined(t *testing.T, out string, groups map[string][]Stre
 	}
 	if e = os.WriteFile(filepath.Join(out, "selection.json"), append(raw, '\n'), 0600); e != nil {
 		t.Fatal(e)
+	}
+}
+
+func TestStreamingCompleteForecastArithmetic(t *testing.T) {
+	a := completeForecastArithmetic{EligibleSeconds: 40, ArithmeticSavingsSeconds: 20}
+	for _, c := range []struct {
+		response, share, want float64
+		mode                  string
+	}{
+		{1, .5, 90, "clmul"}, {1, .5, 100, "portable"}, {.5, .5, 40, "clmul"},
+		{.1, 1, 6, "clmul"}, {1, 0, 100, "clmul"}, {1, 1, 80, "clmul"},
+	} {
+		if got := completeForecastCoefficient(100, c.response, c.share, a, c.mode); math.Abs(got-c.want) > 1e-10 {
+			t.Fatalf("%+v: %g", c, got)
+		}
 	}
 }

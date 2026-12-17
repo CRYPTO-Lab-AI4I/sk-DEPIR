@@ -12,6 +12,13 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+The [RAM/runtime forecast table](docs/encoding-budget-forecasts.md) compares
+CPU-only and GPU-assisted streaming encoding through s=18, including explicit
+CPU arithmetic choices and their uncertainty. [Runtime arithmetic validation](experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
+passed both backends; callback gains are distinguished from projected complete
+encoding times. These optional choices do not change library defaults.
+
+
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
 02:08 CET**. CPU and optional GPU database encoding are validated through **s=17**;
 **s=18 database encoding remains unrun**.

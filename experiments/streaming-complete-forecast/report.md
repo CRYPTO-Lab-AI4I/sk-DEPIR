@@ -277,3 +277,47 @@ Small nonmonotonic RAM results reflect noisy curves/bounded candidate enumeratio
 retaining an earlier fitting configuration remains allowed. No cache monotonicity
 or physicalRAM guarantee is inferred. Broader useful coverage remains a model
 extension task,not an excuse to fill unknown modes with another backend's costs.
+
+
+## Runtime arithmetic update (STREAM-109)
+
+[96891 verified callbacks](../streaming-runtime-arithmetic/report.md#verified-result96891)
+add explicit CPU portable/clmul variants at s17/s18. No s16 or GPU gain is inferred.
+The existing shared ranker, resource ledger and exact arithmetic option keys
+select and export both fitting alternatives. These projections target the HPC
+Xeon 6710E with PCLMUL; callers must check availability on other hardware. Library
+defaults are unchanged and ordinary planning still requires no CUDA/native code.
+
+`model.arithmetic_phase_evidence` sums field-matched callback times before taking
+candidate/baseline ratios for rows and columns. Scale the corresponding complete
+CPU17 phase clocks with the existing NlogN rule. Those clocks include I/O/packing,
+so only an assumed native fraction can inherit the callback gain. Default
+`--native-phase-share .5`; accept 0..1. No Taylor, pointwise, transpose, setup,
+output or transport gain. Subtract the resulting absolute phase savings after
+applying the portable cache response, capped by the remaining eligible phase
+seconds. Cache/arithmetic independence is an explicit unvalidated hypothesis.
+All rows retain zero/full arithmetic-share sensitivities, portable uncached
+baseline, and unchanged sources. `--cpu-arithmetic portable` excludes fast
+variants. Unknown modes remain excluded. This is not a calibrated uncertainty
+interval or full FFT/database validation.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-complete-forecast -p test_model.py
+python3 -B experiments/streaming-complete-forecast/run.py forecast-06 --allow-projection-configs
+```
+
+[forecast-06 results](runs/forecast-06/results.json), [summary](runs/forecast-06/summary.md),
+[grid including sensitivities](runs/forecast-06/grid.json),
+[combined choices](runs/forecast-06/selection.json). 135 scenarios, 45 per-family
+and 30 combined public configuration load/rerank checks passed. Source hashes
+and working-tree changes identify this development replay precisely. Both
+calculation and exported local-cost cases use one coefficient-cost helper;
+regressions check unit conversion, field matching, phase exclusion and clamping.
+Current CPU complete projections improve to 13.94–16.46 hours at s17 and
+72.01–75.57 hours at s18 under the half-native-share assumption. GPU values are
+unchanged. No numerical encoding, CUDA initialization or network service ran.
+The [visible RAM reference](../../docs/encoding-budget-forecasts.md) is updated.
+
+Next: a bounded paired coupled-operator/cache measurement to test the assumed
+independence and aggregate phase response, on both backends. Full-size runs per
+RAM point would not be justified by this model update.

@@ -109,3 +109,44 @@ canonical CPU/GPU output and timed ordinary-build policy checks run in allocatio
 A local submission-helper typo was corrected before execution;no job was submitted
 by that failed parse. Completion notifier registered locally(excluded from Git);
 registration valid,delivery/wakeup not tested. No agent monitoring/default promotion.
+
+
+## Verified result96891
+
+[Analyzer](analyze.py), [analysis](runs/runtime-01/analysis.json),
+[raw cases](runs/runtime-01/cases.json), [controller](runs/runtime-01/results.json),
+[Slurm log](slurm-96891.log). Frozen source
+76be1ef529eed1ee0c1c5dbc33afef44df284e48: 1492 source inputs, eight retained
+payloads (64 MiB), both binaries/libraries and profiles verified. All 34 controller
+commands exited zero; no resource guard fired. Mixed-owner Go checks and tiny
+complete canonical output passed on CPU and GPU. Exhaustive 87376 small-field
+pairs, 32768 sampled wide cases, native/imported constants and fallback checks
+passed. Actual runtime dispatch was portable=0 active fields, clmul=7 active fields.
+Both builds used identical ordinary flags with all arithmetic prototypes disabled.
+
+The 32 paired cases/128 calls cover actual s17/s18 row/column vector lengths,
+first/end affine origins, 8/64 MiB batches and both directions. Independent Go
+Horner spots, full inverse/input and forward CPU/GPU/paired hashes passed.
+
+| Callback aggregate | Portable runtime | clmul runtime | Change |
+|---|---|---|---|
+| CPU s17 rows | 15.153 s | 7.690 s | −49.2% |
+| CPU s17 columns | 13.594 s | 7.307 s | −46.2% |
+| CPU s18 rows | 17.145 s | 8.895 s | −48.1% |
+| CPU s18 columns | 15.148 s | 7.939 s | −47.6% |
+
+GPU aggregate changes range from −1.35% to +0.82%, consistent with no device
+arithmetic change; no GPU benefit is inferred. These are profiled fixed-order
+callback sums, not complete FFT/database speedups or statistical bounds.
+Controller time 277.428 seconds; numerical fixtures 67.113/38.538 seconds,
+including oracle/generation/profiling work outside callback clocks. Sampled
+numerical RSS 663.64/667.36 MiB includes references/runtime and is not isolated
+client memory. Maximum owned GPU memory 198.138 MiB in both modes, context extra.
+No cache, I/O, disk-layout or GPU-allocation increase. Runtime reduction metadata
+is present in both policies; its earlier 80-byte increase is covered by admission.
+HPC Intel Xeon 6710E, four workers, one H200; full hardware log is retained.
+
+The per-client option is validated and remains explicit. Portable defaults and
+CUDA-free ordinary builds remain available. Complete forecasts now compare
+explicit clmul CPU choices using phase-specific assumptions rather than applying
+the callback ratio to the whole encoding. See the [forecast reference](../../docs/encoding-budget-forecasts.md).

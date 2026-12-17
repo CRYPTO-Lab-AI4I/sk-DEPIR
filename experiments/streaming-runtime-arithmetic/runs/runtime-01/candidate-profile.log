@@ -1,0 +1,28 @@
+File: vector-geometry.test
+Build ID: f8f627aac6db098d5f18134b61f529e2a3ed9bc7
+Type: cpu
+Time: 2026-12-17 21:42:08 CET
+Duration: 37.33s, Total samples = 122.66s (328.59%)
+Showing nodes accounting for 121.64s, 99.17% of 122.66s total
+Dropped 72 nodes (cum <= 0.61s)
+      flat  flat%   sum%        cum   cum%
+    88.23s 71.93% 71.93%     88.23s 71.93%  [vector-geometry.test]
+    30.39s 24.78% 96.71%     30.39s 24.78%  runtime.cgocall
+     1.43s  1.17% 97.87%      1.43s  1.17%  crypto/internal/fips140/sha256.blockSHANI
+     0.67s  0.55% 98.42%      0.67s  0.55%  [libc.so.6]
+     0.53s  0.43% 98.85%     33.70s 27.47%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.profileVectorGeometry
+     0.39s  0.32% 99.17%      1.82s  1.48%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.geometryHash
+         0     0% 99.17%      1.43s  1.17%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 99.17%      1.43s  1.17%  crypto/internal/fips140/sha256.block
+         0     0% 99.17%     29.27s 23.86%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors64
+         0     0% 99.17%     29.27s 23.86%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0% 99.17%     29.27s 23.86%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_vectors
+         0     0% 99.17%      0.78s  0.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).ApplyParallel64
+         0     0% 99.17%      0.78s  0.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).apply
+         0     0% 99.17%      0.78s  0.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_vector_stage_parallel
+         0     0% 99.17%     33.70s 27.47%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingVectorGeometryProfile
+         0     0% 99.17%     29.27s 23.86%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.cppFileFFTBackend[go.shape.uint64].func1
+         0     0% 99.17%      0.78s  0.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.cudaFileFFTBackend[go.shape.uint64].func1
+         0     0% 99.17%     31.51s 25.69%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.profileVectorGeometry.func2
+         0     0% 99.17%     88.90s 72.48%  runtime._ExternalCode
+         0     0% 99.17%     33.70s 27.47%  testing.tRunner

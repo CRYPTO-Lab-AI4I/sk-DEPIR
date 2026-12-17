@@ -3353,9 +3353,15 @@ numerical fixture RSS≤774.602 MiB,not isolated client memory;64 MiB references
 retained. This is not a full FFT/database. Leading CPU candidate now has an
 [explicit per-client runtime option](../experiments/streaming-runtime-arithmetic/report.md);
 ordinary native build,portable/clmul owners coexist,availability/model keys explicit.
-Runtime integration validation pending;defaults/full-size forecasts unchanged.
+Runtime integration validation passed; API defaults remain unchanged.
 
-Per-client runtime arithmetic integration **96891 submitted**;
-[resources,receipt and limitations](../experiments/streaming-runtime-arithmetic/report.md#submitted96891).
-Ordinary native build,portable/clmul owners,CPU/GPU correctness and actual-vector
-callback timing pending. No new full-size/default claim.
+Per-client runtime arithmetic integration **96891 verified**:
+[results and resource evidence](../experiments/streaming-runtime-arithmetic/report.md#verified-result96891).
+CPU row/column callback aggregates fell 46–49% at actual s17/s18 vector lengths;
+GPU timing was essentially unchanged. Independent Go/Horner, full inverse and
+CPU/GPU hashes, mixed owners and tiny canonical CPU/GPU output passed. Controller
+4 min 37.428 s; fixture RSS at most 667.36 MiB, owned GPU 198.138 MiB (context
+extra). These are component measurements, not full encoding times. The maintained
+[RAM forecast table](encoding-budget-forecasts.md) now compares explicit CPU
+portable/clmul choices with separate assumptions for native phase share and cache
+interaction. No new full-size validation or automatic default promotion.

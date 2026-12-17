@@ -79,3 +79,26 @@ def combined_width_evidence(original, direct):
         rows.append(row)
         evidence.append(dict(s=s,backend=backend,format=fmt,coverage_percent=percent,mean_ratio=row['seconds'],min_ratio=min(ratios),max_ratio=max(ratios),samples=[{k:v for k,v in sample.items()if k!='row'}for sample in samples]))
     return rows,evidence
+
+
+def arithmetic_phase_evidence(anchor, target_s, verified):
+    """Potential row/column savings before an explicitly assumed native-work share.
+
+    Complete phase clocks include I/O and packing. Callback ratios only price
+    their native portion; they do not measure that portion or cache interaction.
+    No Taylor, pointwise, setup, output or transport gain is inferred.
+    """
+    phases=anchor['result']['Encoding']['Coefficients']
+    source_s=anchor['result']['Plan']['Header']['Spec']['FieldDegree']
+    scale=stage_scale(source_s,target_s,'coefficient')
+    eligible=savings=0.0
+    evidence=[]
+    for columns,name in ((False,'Rows'),(True,'Columns')):
+        rows=[r for r in verified['rows']if r['s']==target_s and r['backend']=='cpu'and r['columns']==columns]
+        if not rows:raise ValueError('missing field-matched CPU callback evidence')
+        ratio=sum(r['candidate_seconds']for r in rows)/sum(r['baseline_seconds']for r in rows)
+        seconds=phases[name]/1e9*scale
+        eligible+=seconds;savings+=seconds*(1-ratio)
+        evidence.append(dict(phase=name,phase_seconds=seconds,callback_ratio=ratio,calls=len(rows)))
+    if not 0<=savings<=eligible:raise ValueError('arithmetic evidence requires nonnegative savings')
+    return dict(EligibleSeconds=eligible,ArithmeticSavingsSeconds=savings,Evidence=evidence)
