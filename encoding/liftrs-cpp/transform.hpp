@@ -2,6 +2,7 @@
 // Portable polynomial-basis kernels matching liftrs-go. Tables and transform
 // constants are trusted experiment fixtures, not a public cache format. There is
 // no cryptographic stage or application encoder here; arithmetic is not constant-time.
+#include "binary_clmul.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <stdexcept>
@@ -31,6 +32,23 @@ template <class Word> struct FieldT {
   uint64_t q =
       uint64_t(1)
       << 26; // Cardinality needs64 bits even for the32-bit value specialization.
+#if LIFTRS_HAS_FIELD_CLMUL
+  binary_cpu::Reduction base_reduction;
+#endif
+  // Called during validated native field construction,before worker sharing.
+  // Direct legacy field users may omit it and retain the portable reference.
+  void prepare_fast() {
+#if LIFTRS_HAS_FIELD_CLMUL
+    base_reduction.prepare(s,polynomial);
+#endif
+  }
+  bool accelerated_base_product() const {
+#if LIFTRS_HAS_FIELD_CLMUL
+    return base_reduction.matches(s,polynomial);
+#else
+    return false;
+#endif
+  }
   uint32_t base_mul(uint32_t a, uint32_t b) const {
 #if LIFTRS_FIELD_SHORTCUTS
     // Inputs already satisfy the same validated polynomial-basis field range.
@@ -39,6 +57,11 @@ template <class Word> struct FieldT {
     if (!a || !b) return 0;
     if (a == 1) return b;
     if (b == 1) return a;
+#endif
+#if LIFTRS_HAS_FIELD_CLMUL
+    // Immutable cached signature prevents a stale reduction when a trusted
+    // legacy fixture mutates public field metadata after construction.
+    if(base_reduction.matches(s,polynomial))return base_reduction.multiply(a,b);
 #endif
     uint32_t r = 0;
     while (b) {

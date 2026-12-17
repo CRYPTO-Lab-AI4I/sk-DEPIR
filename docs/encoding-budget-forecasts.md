@@ -81,3 +81,9 @@ component timings do not justify multiplying the forecast table by a single
 speedup. Optional scalar/wider-table builds are not included in the current
 RAM model/defaults. Wider tables' principal host metadata is accounted separately
 in [their study](../experiments/streaming-product-tables/report.md).
+
+[Wider tables96882](../experiments/streaming-product-tables/report.md#verified-result96882)
+also passed both backends,but mixed component totals and extra metadata/setup do
+not justify changing these projections. The optional [carryless CPU path](../experiments/streaming-field-clmul/report.md)
+has independent local proofs;its complete component/setup costs remain unmeasured.
+No unknown benefit is inserted into automatic selection or forecast tables.

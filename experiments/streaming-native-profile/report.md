@@ -97,3 +97,11 @@ with independent arithmetic checks and CPU-only plus GPU-assisted behavior/timin
 before another full database job. Include setup/table bytes and complete I/O,
 not just multiplication throughput. No speedup, new default, RAM-time trade-off
 or new s18 ETA is established by symbolization. No additional job submitted.
+
+
+Follow-up(current December17):[scalar shortcuts96880](../streaming-arithmetic/report.md#verified-result96880)
+and [wider tables96882](../streaming-product-tables/report.md#verified-result96882)
+are implemented as explicit build prototypes and passed both backend checks;
+mixed complete timings leave defaults unchanged. The next [carryless CPU study](../streaming-field-clmul/report.md)
+keeps portable fallback. Earlier statements above describe the original STREAM-078
+snapshot and do not supersede these measured follow-ups.

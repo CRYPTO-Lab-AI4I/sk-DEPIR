@@ -1,0 +1,175 @@
+{
+  "utc": "2026-12-17T19:30:12.065300+00:00",
+  "revision": "184e50a37a43c4196a025245d8578a9930cc5788",
+  "source_sha256": {
+    "experiments/streaming-field-clmul/check.cpp": "e3588128055cc95292731fb64a3a950d2adb7b2de0687fb7e403deae8564cb38",
+    "experiments/streaming-arithmetic/check.cpp": "b82fe3fe3f542ec18127fb14bc8531e147e3018c4e729f6392e1f9d470b82637",
+    "experiments/streaming-arithmetic/oracle.hpp": "fe4891ba5f99fa19cef8e99c982b2fefe8f3e17e2306911486fad79250b17477",
+    "experiments/streaming-product-tables/inventory.cpp": "85e414a863452021f3791e87e649beff909656b3ca4ea9f290c5b3e1b40059e9",
+    "encoding/liftrs-cpp/binary_clmul.hpp": "a3050906ee73455f5d05fd5433fa08a7ff2fd6782ddd0b1f7adc43b7613416dc",
+    "encoding/liftrs-cpp/transform.hpp": "a56b83234c722fd411e4a06ba1f7586c775df80edb33e87797ce629525262436",
+    "encoding/liftrs-cpp/arithmetic.hpp": "2cd18c8744337870e7204059dc057d4202f9d913dfe23b4edeb713af91d9720b",
+    "encoding/liftrs-cpp/prepare_plan.hpp": "60826dbb136d2021543876a80358fd4c2b21ac841c033d6340957b3fc078acf0",
+    "encoding/liftrs-cpp/plan.hpp": "29e70b4fa649149554d8abf75aec2870add0a264fa99a72aff1fc561a1ea138d"
+  },
+  "compiler": "g++ (GCC) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "commands": [
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=0",
+        "experiments/streaming-field-clmul/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/exhaustive-0"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/exhaustive-0"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"exhaustive_cases\":87376,\"active_fields\":0,\"requested\":0,\"fallback_checks\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=0",
+        "experiments/streaming-arithmetic/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/wide-0"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/wide-0"
+      ],
+      "exit_code": 0,
+      "stdout": "32768 wide arithmetic oracle cases passed;mode=1;product_bits=4;native/imported constant tables checked\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=0",
+        "experiments/streaming-product-tables/inventory.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/inventory-0"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/inventory-0"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"s\":17,\"dimension\":21,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":322400,\"setup_seconds\":0.00148116}\n{\"s\":17,\"dimension\":22,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":351096,\"setup_seconds\":0.00146083}\n{\"s\":17,\"dimension\":33,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":741136,\"setup_seconds\":0.00323558}\n{\"s\":17,\"dimension\":34,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":416928,\"setup_seconds\":0.00208409}\n{\"s\":18,\"dimension\":21,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":322752,\"setup_seconds\":0.00157217}\n{\"s\":18,\"dimension\":22,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":351464,\"setup_seconds\":0.00171586}\n{\"s\":18,\"dimension\":35,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":840216,\"setup_seconds\":0.00425223}\n{\"s\":18,\"dimension\":36,\"table_bits\":4,\"clmul_requested\":0,\"clmul_active\":0,\"owned_metadata_bytes\":464736,\"setup_seconds\":0.00295508}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=1",
+        "experiments/streaming-field-clmul/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/exhaustive-1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/exhaustive-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"exhaustive_cases\":87376,\"active_fields\":7,\"requested\":1,\"fallback_checks\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=1",
+        "experiments/streaming-arithmetic/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/wide-1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/wide-1"
+      ],
+      "exit_code": 0,
+      "stdout": "32768 wide arithmetic oracle cases passed;mode=1;product_bits=4;native/imported constant tables checked\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "-DLIFTRS_FIELD_SHORTCUTS=1",
+        "-DLIFTRS_PRODUCT_BITS=4",
+        "-DLIFTRS_FIELD_CLMUL=1",
+        "experiments/streaming-product-tables/inventory.cpp",
+        "-o",
+        "/tmp/depir-clmul-proof-489sh5cw/inventory-1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-proof-489sh5cw/inventory-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"s\":17,\"dimension\":21,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":322432,\"setup_seconds\":0.00055208}\n{\"s\":17,\"dimension\":22,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":351128,\"setup_seconds\":0.000450258}\n{\"s\":17,\"dimension\":33,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":741168,\"setup_seconds\":0.00106724}\n{\"s\":17,\"dimension\":34,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":416960,\"setup_seconds\":0.000593725}\n{\"s\":18,\"dimension\":21,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":322784,\"setup_seconds\":0.000428888}\n{\"s\":18,\"dimension\":22,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":351496,\"setup_seconds\":0.000463212}\n{\"s\":18,\"dimension\":35,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":840248,\"setup_seconds\":0.00119178}\n{\"s\":18,\"dimension\":36,\"table_bits\":4,\"clmul_requested\":1,\"clmul_active\":1,\"owned_metadata_bytes\":464768,\"setup_seconds\":0.00073698}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "HPC login exhaustive/sampled arithmetic and fallback proofs plus metadata-only admission;no encoding/grid/GPU allocation or runtime projection."
+}

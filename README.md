@@ -82,8 +82,10 @@ compare available CPU/GPU paths with RAM and private-disk constraints;these reta
 explicit projection uncertainty and do not change defaults.
 The [scalar arithmetic comparison96880](experiments/streaming-arithmetic/report.md#verified-result96880)
 passed correctness on both backends;CPU arithmetic phases improved,while GPU
-complete timings were mixed. Optional [wider constant-product tables](experiments/streaming-product-tables/report.md)
-are the next bounded comparison,including their extra metadata/setup cost.
+complete timings were mixed. Optional [wider constant-product tables96882](experiments/streaming-product-tables/report.md#verified-result96882)
+passed correctness but gave mixed complete timings,so four-bit tables remain default.
+The next [CPU carryless-product comparison](experiments/streaming-field-clmul/report.md)
+retains a portable fallback and measures both backends.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

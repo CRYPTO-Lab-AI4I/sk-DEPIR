@@ -527,3 +527,13 @@ measures setup/aggregate metadata alongside both CPU/GPU coefficient paths.
 For34/36-bit values,each nontrivial table grows1152→10240 bytes while lookups
 fall9→5. This explicit prototype build option is not a runtime flag or a selected
 default;fewer lookups do not establish complete encoding speedup.
+
+LIFTRS_FIELD_CLMUL=1 optionally enables x86 PCLMUL base products and polynomial
+reduction through [binary_clmul.hpp](binary_clmul.hpp),prepared once per immutable
+field by set_field. Runtime feature detection preserves portable fallback;direct
+legacy fields without preparation or changed degree/polynomial signatures also
+fall back. Default0 preserves the original field layout and bit loop. No global
+instruction-set flag is needed. The [paired CPU/GPU study](../../experiments/streaming-field-clmul/report.md)
+retains exhaustive/sampled/fallback proofs,metadata inventory and complete
+coefficient/setup clocks. This is a prototype build option,not an enabled client
+default or a new constant-time primitive;CUDA device kernels do not change.

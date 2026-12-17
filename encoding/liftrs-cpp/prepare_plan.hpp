@@ -15,6 +15,7 @@ void set_field(FieldT<Word> &f, unsigned s, uint32_t polynomial, uint32_t delta,
   f.polynomial = polynomial;
   f.delta = delta;
   f.q = uint64_t(1) << (base ? s : 2 * s);
+  f.prepare_fast();
 }
 template <class Word>
 Word evaluate_linear(const FieldT<Word> &f, const std::vector<Word> &p, Word x) {

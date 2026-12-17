@@ -1,0 +1,478 @@
+[
+  {
+    "K": 838860,
+    "backend": "cpu",
+    "cache_bytes": 0,
+    "coefficient_sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042",
+    "coverage_percent": 0,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 674712,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 17,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 16.077624975,
+    "setup_seconds": 0.003795592,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 2.612878139
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 2.6114997559999997
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 2.476040883
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 3.6340013730000003
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 4.388643353
+        }
+      ],
+      "Taylor": 4111559354,
+      "Rows": 2699321168,
+      "Columns": 2145664034,
+      "Transpose": 6709102445,
+      "Pointwise": 221672767
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cuda",
+    "cache_bytes": 0,
+    "coefficient_sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042",
+    "coverage_percent": 0,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 11679256,
+    "owned_host_metadata_bytes": 2247568,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 17,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 10.190731075,
+    "setup_seconds": 1.1477661989999999,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 1.570261333
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 1.584315954
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 1.525164913
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 2.190913833
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 3.138212882
+        }
+      ],
+      "Taylor": 2016439666,
+      "Rows": 194868177,
+      "Columns": 196064996,
+      "Transpose": 7536478443,
+      "Pointwise": 67131074
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cpu",
+    "cache_bytes": 6291455,
+    "coefficient_sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042",
+    "coverage_percent": 30,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 674712,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 17,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 15.197323425,
+    "setup_seconds": 0.003942117,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Resident": {
+        "ResidentBytes": 6291455,
+        "ReadCalls": 90521,
+        "ReadBytes": 1303060780,
+        "WriteCalls": 84898,
+        "WriteBytes": 537680175,
+        "CachedReadBytes": 508039400,
+        "CachedWriteBytes": 302075600,
+        "LoadBytes": 0,
+        "FlushBytes": 6291455,
+        "Load": 0,
+        "Flush": 3341636
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 1.9023079200000002
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 2.406277932
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 1.883138298
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 4.367859298
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 4.328528615
+        }
+      ],
+      "Taylor": 4163681134,
+      "Rows": 2691838759,
+      "Columns": 2207091582,
+      "Transpose": 5784395622,
+      "Pointwise": 203336732
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cuda",
+    "cache_bytes": 6291455,
+    "coefficient_sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042",
+    "coverage_percent": 30,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 11679256,
+    "owned_host_metadata_bytes": 2247568,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 17,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 7.247452997,
+    "setup_seconds": 0.015901128,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Resident": {
+        "ResidentBytes": 6291455,
+        "ReadCalls": 90521,
+        "ReadBytes": 1303060780,
+        "WriteCalls": 84898,
+        "WriteBytes": 537680175,
+        "CachedReadBytes": 508039400,
+        "CachedWriteBytes": 302075600,
+        "LoadBytes": 0,
+        "FlushBytes": 6291455,
+        "Load": 0,
+        "Flush": 2254762
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 0.908996954
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 1.63461308
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 0.916670854
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 1.7711923139999999
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 1.823064166
+        }
+      ],
+      "Taylor": 1978922694,
+      "Rows": 189875088,
+      "Columns": 190921902,
+      "Transpose": 4649758938,
+      "Pointwise": 63852050
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cpu",
+    "cache_bytes": 0,
+    "coefficient_sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84",
+    "coverage_percent": 0,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 675432,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 18,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 16.473044614,
+    "setup_seconds": 0.003988382,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 2.504881628
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 2.57051148
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 2.661762404
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 3.998678149
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 4.36174013
+        }
+      ],
+      "Taylor": 4218640518,
+      "Rows": 2708651912,
+      "Columns": 2346454072,
+      "Transpose": 6760800315,
+      "Pointwise": 244204473
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cuda",
+    "cache_bytes": 0,
+    "coefficient_sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84",
+    "coverage_percent": 0,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 14824984,
+    "owned_host_metadata_bytes": 3821152,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 18,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 11.432211664,
+    "setup_seconds": 0.017734704,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 1.497353747
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 1.474502093
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 1.655692079
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 3.310973356
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 3.308371058
+        }
+      ],
+      "Taylor": 2000455552,
+      "Rows": 197102839,
+      "Columns": 200658245,
+      "Transpose": 8788420106,
+      "Pointwise": 67445982
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cpu",
+    "cache_bytes": 3355440,
+    "coefficient_sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84",
+    "coverage_percent": 16,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 675432,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 18,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 15.387302509,
+    "setup_seconds": 0.004340581,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Resident": {
+        "ResidentBytes": 3355440,
+        "ReadCalls": 112651,
+        "ReadBytes": 1568931440,
+        "WriteCalls": 106108,
+        "WriteBytes": 672550960,
+        "CachedReadBytes": 242168740,
+        "CachedWriteBytes": 164268800,
+        "LoadBytes": 0,
+        "FlushBytes": 3355440,
+        "Load": 0,
+        "Flush": 1742147
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 2.157050051
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 2.660490586
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 2.111781367
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 3.836990805
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 4.250864686
+        }
+      ],
+      "Taylor": 4075448988,
+      "Rows": 2851980932,
+      "Columns": 2231586822,
+      "Transpose": 5807147951,
+      "Pointwise": 241774093
+    },
+    "stored_width": 5
+  },
+  {
+    "K": 838860,
+    "backend": "cuda",
+    "cache_bytes": 3355440,
+    "coefficient_sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84",
+    "coverage_percent": 16,
+    "dimension": 22,
+    "elements": 4194304,
+    "format": "serialized",
+    "native_width": 8,
+    "owned_device_bytes": 14824984,
+    "owned_host_metadata_bytes": 3821152,
+    "probe_group": "arithmetic",
+    "repeat": 0,
+    "s": 18,
+    "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+    "seconds": 9.436341243,
+    "setup_seconds": 0.017966278,
+    "stats": {
+      "ReadCalls": 137495,
+      "WriteCalls": 130375,
+      "ReadBytes": 1851365492,
+      "WriteBytes": 833464320,
+      "Resident": {
+        "ResidentBytes": 3355440,
+        "ReadCalls": 112651,
+        "ReadBytes": 1568931440,
+        "WriteCalls": 106108,
+        "WriteBytes": 672550960,
+        "CachedReadBytes": 242168740,
+        "CachedWriteBytes": 164268800,
+        "LoadBytes": 0,
+        "FlushBytes": 3355440,
+        "Load": 0,
+        "Flush": 1279801
+      },
+      "Transforms": [
+        {
+          "Phase": "prefix-P-forward",
+          "Seconds": 1.217042596
+        },
+        {
+          "Phase": "prefix-message-forward",
+          "Seconds": 1.582760399
+        },
+        {
+          "Phase": "prefix-inverse",
+          "Seconds": 1.255822105
+        },
+        {
+          "Phase": "full-forward",
+          "Seconds": 2.402057581
+        },
+        {
+          "Phase": "full-inverse",
+          "Seconds": 2.793535285
+        }
+      ],
+      "Taylor": 2013077108,
+      "Rows": 193285255,
+      "Columns": 194338193,
+      "Transpose": 6815608627,
+      "Pointwise": 65675541
+    },
+    "stored_width": 5
+  }
+]

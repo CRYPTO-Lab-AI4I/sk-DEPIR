@@ -1,6 +1,6 @@
 # Optional wider native constant-product tables
 
-STREAM-105,December17,2026. **Submitted96882;paired allocated validation pending.**
+STREAM-105,December17,2026. **96882 verified;four-bit defaults retained.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[local admission/oracle runner](local_inventory.py),
 [local results](local-inventory.json),[full-geometry metadata construction](inventory.cpp),
@@ -91,9 +91,9 @@ python3 -B experiments/streaming-product-tables/analyze.py
 
 local_inventory.py deliberately refuses to overwrite its saved result;use a fresh
 checkout/output when reproducing. Compare saved raw commands and hashes. All
-preprocessing and earlier profiles remain intact. Allocation proofs/timings are
-pending;retain four-bit defaults and the scalar mode0 reference until evidence
-supports a deployment choice with metadata/setup costs accounted for.
+preprocessing and earlier profiles remain intact. Allocation proofs/timings passed96882 below;retain four-bit defaults and the scalar
+mode0 reference. Wider tables have mixed complete timings despite some improved
+CPU phases.
 
 
 ## Submitted96882
@@ -106,3 +106,49 @@ two controller regressions,independent scalar/table proofs and metadata admissio
 passed. Mode-specific Go/native and GPU checks precede numerical work inside the
 allocation. Completion notifier registered locally(excluded from Git);registration
 valid,delivery/wakeup not tested. No agent monitoring or default promotion.
+
+
+## Verified result96882
+
+[Analyzer](analyze.py),[analysis](runs/tables-01/analysis.json),
+[raw/controller](runs/tables-01/results.json),[cases](runs/tables-01/cases.json),
+[Slurm log](slurm-96882.log). Frozen5e627e9c:1470 source inputs,48 payload files,
+both binaries/libraries and16 coefficient cases verified. All28 commands exited0,
+no guard events. Standalone scalar/native/imported-table proofs,Go pointwise/affine
+checks,tiny CPU/GPU coefficient proofs and full-geometry metadata admission passed.
+Controller418.088 seconds;baseline numerical112.400 s,candidate110.903 s including
+fixtures/oracle/profiling. Peak sampled numerical RSS376.465/361.980 MiB;maximum
+command RSS628.746 MiB during build. Retained payload601.600 MiB plus binaries.
+RSS includes fixture/reference/setup and does not demonstrate a client saving.
+Hardware:HPC four Xeon6710E workers/one H200;hardware logs retained. GPU ownership
+unchanged(max14.138 MiB,context extra),logical I/O/cache/workfile extents unchanged.
+
+| Field / backend / cache | Four-bit coefficient time | Eight-bit coefficient time | Change |
+|---|---|---|---|
+|s17 CPU,uncached |16.078 s |16.609 s |+3.3% |
+|s17 CPU,serialized30% |15.197 s |14.126 s |−7.0% |
+|s18 CPU,uncached |16.473 s |15.850 s |−3.8% |
+|s18 CPU,serialized16% |15.387 s |15.397 s |+0.1% |
+|s17 GPU,uncached |10.191 s |11.634 s |+14.2% |
+|s17 GPU,serialized30% |7.247 s |7.198 s |−0.7% |
+|s18 GPU,uncached |11.432 s |11.508 s |+0.7% |
+|s18 GPU,serialized16% |9.436 s |8.667 s |−8.2% |
+
+Owned host metadata in this smaller geometry grows by4,934,784 bytes(4.706 MiB)
+for both backends. CPU metadata~0.644→5.350 MiB;GPU host metadata/setup inventory
+~2.144→6.850 MiB at s17 and~3.644→8.350 MiB at s18. This is separate from larger
+full-geometry matrix-only inventory above. CPU setup~0.0038–0.0043→0.0255–0.0290 s;
+GPU noninitial setup~0.016–0.018→0.036–0.042 s(first context separate).
+
+CPU Taylor improves3.8–7.9%,rows0.3–10.9%,columns0.3–11.5%. Transpose changes
+−8.8% to+15.1%,obscuring some arithmetic gains. GPU arithmetic is largely unchanged;
+the s17 uncached regression is predominantly transpose(+1.415 s out of+1.443 s)
+and s18 cached gain is likewise transpose(−0.784 s versus−0.769 s total). These
+fixed-order profiled warm-storage samples are not a robust GPU speedup claim.
+
+Decision:retain four-bit default and explicit eight-bit prototype;no repeat/full
+encoding is justified by these small/mixed gains. Do not apply a uniform factor
+to the full-size forecast. Next target general multiplication's28.893% full CPU
+sample share through an optional hardware-assisted carryless-product comparison,
+with portable fallback,identical polynomial representation,independent proofs and
+both backend validation. More lookup tables are not the current priority.

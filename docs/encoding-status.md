@@ -3320,6 +3320,15 @@ including setup/metadata cost on both backends. Full-geometry matrix-only metada
 1.1–1.2→9.3–10.4 MiB projects no change to the64-MiB backend reserve;other buffers
 remain extra. Local independent table proofs passed;allocated timings pending.
 
-Wider-table CPU/GPU comparison **96882 submitted**;
-[resources,receipt and limits](../experiments/streaming-product-tables/report.md#submitted96882).
-Results pending;four-bit table/scalar-mode0 defaults and full-size forecasts unchanged.
+Wider-table CPU/GPU comparison **96882 verified**:
+[16 samples and evidence](../experiments/streaming-product-tables/report.md#verified-result96882).
+CPU complete change−7.0% to+3.3%,GPU−8.2% to+14.2%;mixed totals do not establish
+an improved default. Extra owned host metadata4.706 MiB at test geometry,setup
+~20–25 ms extra;logical I/O/device/workfile extents unchanged. Full-geometry
+matrix inventory is separate(see report). Controller6 min58.088 s;maximum numerical
+RSS376.465 MiB/ownedGPU14.138 MiB(context extra),not isolated client memory.
+Four-bit/scalar0 defaults and full-size forecasts unchanged. Next optional CPU
+[carryless-product prototype](../experiments/streaming-field-clmul/report.md):
+87376 exhaustive small-field and32768 sampled wide-field proofs plus fallback/
+table checks passed locally;CPU/GPU coefficient/setup validation pending. Runtime
+CPU dispatch keeps portable fallback;no new workfiles/device buffers/representation.

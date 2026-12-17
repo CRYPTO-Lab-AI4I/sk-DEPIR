@@ -5,10 +5,12 @@ on a modest client, retaining CPU and optional GPU execution. Permutation/maskin
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
 This plan supersedes batch-size-only tuning as the immediate runtime priority.
-**Current priority:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100),
-before further isolated optimization or another full encoding run. Existing
-selection/configuration is implemented;broader useful cost coverage is the missing
-step. Historical execution/calibration milestones follow below.
+**Current progress:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100)
+now have direct field-response evidence and opt-in combined CPU/GPU selection.
+Broader hardware/schedule coverage remains incomplete. The next bottleneck work
+is [optional CPU carryless multiplication](../experiments/streaming-field-clmul/report.md),
+after scalar/wider-table component comparisons. No full-size run or default
+promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 
@@ -1571,6 +1573,13 @@ including setup/metadata cost on both backends. Full-geometry matrix-only metada
 1.1–1.2→9.3–10.4 MiB projects no change to the64-MiB backend reserve;other buffers
 remain extra. Local independent table proofs passed;allocated timings pending.
 
-Wider-table CPU/GPU comparison **96882 submitted**;
-[resources,receipt and limits](../experiments/streaming-product-tables/report.md#submitted96882).
-Results pending;four-bit table/scalar-mode0 defaults and full-size forecasts unchanged.
+Wider-table CPU/GPU comparison **96882 verified**:
+[16 samples,resources and limits](../experiments/streaming-product-tables/report.md#verified-result96882).
+CPU complete change−7.0% to+3.3%,GPU−8.2% to+14.2%;transpose variation dominates
+several changes. Extra owned host metadata4.706 MiB in the test geometry,setup
+~20–25 ms extra;no device/workfile/cache/I/O growth. Retain four-bit table and
+scalar-mode0 defaults. Controller6 min58.088 s;max numerical RSS376.465 MiB,
+ownedGPU14.138 MiB(context extra),not isolated client memory. No full-size result
+or changed full-size forecast. Next:[optional CPU carryless products](../experiments/streaming-field-clmul/report.md),
+with portable fallback,identical canonical representation,local exhaustive/wide/
+fallback proofs passed,and both backend component/setup validation pending.
