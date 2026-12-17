@@ -81,3 +81,20 @@ Expected results runs/coupled-01/; retained references/binaries at
 use a fresh checkout/output if reproducing. Worker source pins the literal commit.
 Verify executable/shared paths, fresh namespaces, free space and scheduler
 admission before submission; GPU checks run at the start of the admitted job.
+
+
+## Submitted96893
+
+[Receipt](submission.json), [submission preflight](submission-preflight.json).
+Frozen source a9b9d85fc09b0b84c23888eb09f45845917136e6;1497 build inputs.
+Results runs/coupled-01/;log slurm-96893.log; cache as specified above. Source
+snapshot, tools/shared paths, fresh namespaces, free space and scheduler test
+passed. Two controller regressions passed, including historical-shape replay
+and deliberate policy/hash mismatch rejection. Both portable/clmul tiny direct-Go
+CPU fixtures passed locally; CUDA-free library/CLI0.026/0.014 seconds. GPU and
+ordinary-build dispatch checks run in allocation before timed work.
+
+Completion notifier registered locally and excluded from Git; registration
+valid, delivery/wakeup not tested. No agent monitoring and no result claim yet.
+When notified, verify this receipt and all saved evidence, then refine only
+supported arithmetic/cache interactions in the maintained forecast/selector.

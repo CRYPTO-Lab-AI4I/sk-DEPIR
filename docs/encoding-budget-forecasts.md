@@ -106,7 +106,8 @@ now validates portable/clmul choices on both backends. This replaces the earlier
 integration-pending status. The model includes only matched s17/s18 CPU vector
 ratios; no s16 or GPU arithmetic gain is invented.
 
-The next bounded measurement compares complete coupled coefficient operators
+The [next bounded measurement, job96893](../experiments/streaming-coupled-arithmetic/report.md#submitted96893),
+compares complete coupled coefficient operators
 under portable/clmul at selected cache fractions on CPU and GPU. This checks
 whether cache response and arithmetic gains combine as assumed, using existing
 small fixtures rather than full RAM-point database benchmarks. Taylor remains

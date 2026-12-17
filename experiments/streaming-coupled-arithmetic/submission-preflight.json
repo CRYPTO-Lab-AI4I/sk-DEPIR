@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-17T20:59:23.127309+00:00",
+  "revision": "a9b9d85fc09b0b84c23888eb09f45845917136e6",
+  "source_preflight_inputs": 1497,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11699873644544,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "ordinary_tests": "CUDA-free library/CLI0.026s/0.014s;two controller regressions passed;both runtime policies pass tiny direct-Go CPU convolution fixtures;GPU/native dispatch/canonical-output checks run at allocation start.",
+  "resource_preflight": "Same field17/18 dimension22 paired operator as96884;112.44/102.65s numerical and417.56s prior controller. New per-owner policy adds no substantial work/buffers;450s per mode/1200s controller/1800s Slurm,2GiB retained cap,project<1GiB plus binaries.",
+  "decision": "Test coefficient/cache interaction at zero and30%/16% serialized cache on CPU/GPU;no full-size run,resource increase or default promotion.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-coupled-arithmetic/slurm-%j.log",
+      "experiments/streaming-coupled-arithmetic/run.sbatch",
+      "coupled-01",
+      "--revision",
+      "a9b9d85fc09b0b84c23888eb09f45845917136e6"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 96892 to start at 2026-12-17T21:59:42 a using 4 processors on nodes gnode17 in partition gpuq\n"
+  }
+}
