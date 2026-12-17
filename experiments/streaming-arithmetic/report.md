@@ -1,6 +1,6 @@
 # Optional portable CPU field shortcuts
 
-STREAM-104,December17,2026. **Prepared;paired allocated validation not yet run.**
+STREAM-104,December17,2026. **Submitted96880;paired allocated validation pending.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[independent wide oracle](check.cpp),
 [shared coefficient fixture](../../encoding/liftrs-shared/streaming_coupled_profile_test.go),
@@ -74,3 +74,15 @@ For local independent checks compile check.cpp with g++ -std=c++17 -O2 -I . and
 -DLIFTRS_FIELD_SHORTCUTS=0/1;run each binary. Mode-specific native/Go and GPU
 correctness/timing remain pending allocation. Ordinary/default builds remain
 unchanged until evidence supports adoption and the documented selection policy.
+
+
+## Submitted96880
+
+[Receipt](submission.json),frozen source34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4,
+1464 source inputs. Results:runs/arithmetic-01/;log:slurm-96880.log;retained cache:
+.cache/liftrs/streaming-arithmetic/arithmetic-01/. Source/tools/paths/fresh namespace/
+free space/scheduler preflight passed. Both standalone oracle modes passed locally;
+CUDA-free library/CLI0.090s/0.015s and controller/resource/shell/diff checks passed.
+Mode-specific Go/native and GPU checks await allocation. Completion notifier
+registered locally(excluded from Git);registration valid,delivery/wakeup not tested.
+No agent monitoring or full-size/default claim.

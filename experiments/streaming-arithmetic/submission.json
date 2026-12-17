@@ -1,0 +1,55 @@
+{
+  "job_id": "96880",
+  "name": "arithmetic-01",
+  "recorded_utc": "2026-12-17T19:01:06.925735+00:00",
+  "revision": "34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4",
+  "source_preflight_inputs": 1464,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-arithmetic/slurm-%j.log",
+    "experiments/streaming-arithmetic/run.sbatch",
+    "arithmetic-01",
+    "--revision",
+    "34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4"
+  ],
+  "results": "experiments/streaming-arithmetic/runs/arithmetic-01",
+  "log": "experiments/streaming-arithmetic/slurm-96880.log",
+  "cache": ".cache/liftrs/streaming-arithmetic/arithmetic-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/450s numerical per mode within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged existing bounded budget;user authorized obvious continuation. Optional CPU arithmetic comparison validated on both client backends,not full encoding.",
+  "scope": "16 total CPU/GPU coefficient samples across baseline/candidate fields17/18 and uncached/serialized30% or16% coverage. Independent local and allocated arithmetic checks,setup/profiles/logical I/O/device controls retained. No default change.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4",
+    "source_preflight_inputs": 1464,
+    "recorded_utc": "2026-12-17T19:00:48.492165+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11702176317440,
+    "ordinary_tests": "CUDA-free library/CLI0.090s/0.015s;both standalone arithmetic modes32768 independent wide cases passed. Mode-specific Go/native and GPU checks run before numerical samples in allocation.",
+    "controller_tests": "Admission/selector regression,resource/shell/diff checks passed;historical and opt-in profiles excluded",
+    "planned_cache_payload": "Under1.3GiB projected retained plus conservative2GiB guard;no new client buffers/tables.",
+    "decision": "Compare zero/one base-field and fixed-delta operand-order shortcuts on CPU/GPU coefficient operators;no full-size encoding or default change.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-arithmetic/slurm-%j.log",
+        "experiments/streaming-arithmetic/run.sbatch",
+        "arithmetic-01",
+        "--revision",
+        "34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96879 to start at 2026-12-17T20:00:48 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

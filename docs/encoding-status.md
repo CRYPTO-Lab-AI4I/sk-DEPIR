@@ -3307,3 +3307,7 @@ full-size timing/default claim. CPU-only planning still builds without CUDA.
 adds no RAM/disk payload. Both build modes passed independent local wide arithmetic
 checks;paired CPU/GPU coefficient/setup validation is pending. No new encoding
 measurement or default change is implied.
+
+Arithmetic comparison **96880 submitted**,16 paired CPU/GPU coefficient cases;
+[resources,receipt and limitations](../experiments/streaming-arithmetic/report.md#submitted96880).
+Results pending;defaults unchanged.

@@ -1558,3 +1558,7 @@ zero/one base products and commutative fixed-delta ordering,no new buffers/table
 Both modes retain the same canonical representation and public APIs. Independent
 wide oracle passed locally;CPU/GPU setup/component timing and mode-specific Go
 proofs await the admitted bounded allocation. Default remains portable mode0.
+
+Arithmetic comparison **96880 submitted**,16 paired CPU/GPU coefficient cases;
+[resources,receipt and limitations](../experiments/streaming-arithmetic/report.md#submitted96880).
+Results pending;defaults unchanged.
