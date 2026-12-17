@@ -17,4 +17,15 @@ class ModelTests(unittest.TestCase):
   self.assertEqual(curves['serialized'],[dict(Fraction=0,Ratio=1),dict(Fraction=1,Ratio=.5)])
   self.assertEqual(curves['native'],[dict(Fraction=0,Ratio=1),dict(Fraction=1,Ratio=.2)])
 
+ def test_measured_field_curves_preserve_regression_and_proxy(self):
+  rows=[]
+  for s in (16,18):
+   width=4 if s==16 else 8;stored=(2*s+7)//8
+   for fmt,percent,seconds in (('serialized',0,10),('serialized',3,9),('native',3,11),('serialized',100,8),('native',100,7)):
+    rows.append(dict(s=s,backend='cpu',coverage_percent=percent,format=fmt,elements=100,native_width=width,stored_width=stored,cache_bytes=percent*(width if fmt=='native'else stored),seconds=seconds))
+  source,curve=model.measured_width_curves(rows,16,'cpu')
+  self.assertEqual(source,16);self.assertEqual(curve['native'][1],dict(Fraction=.03,Ratio=1.1))
+  source,curve=model.measured_width_curves(rows,17,'cpu')
+  self.assertEqual(source,18);self.assertEqual(curve['serialized'][1],dict(Fraction=.03,Ratio=.9))
+
 if __name__=='__main__':unittest.main()

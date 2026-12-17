@@ -1492,3 +1492,16 @@ Tiny CPU proofs passed,both backend tiny preflights precede the32 timed cases.
 1455 source inputs and tools/fresh namespaces/free space/scheduler request checked.
 Notifier registered outside Git;no monitoring. Dependent forecast updates await
 terminal evidence. No critical non-obvious design decision required user input.
+
+
+### Measured-width cache response (STREAM-102)
+
+96875 passed32 timed CPU/GPU cases,tiny direct-Go/GPU preflights and all source/
+library/payload/profile/I/O/device checks;397.798 s controller. [Exact table](../experiments/streaming-coupled-cache/report.md#verified-result96875).
+At s18,3–10% serialized cache barely changes CPU time,while native can regress;
+GPU serialized partial cache is more useful. Full native gains are12.41% CPU/
+41.53% GPU at s16 and37.00%/81.50% at s18,not the old s10 ratios. Refit forecasts
+and keep source-field/geometry assumptions explicit;no full-size ETA/default
+changes. Field17 still needs direct evidence,especially serialized24–64-GiB
+coverage near a half-workspace boundary. Do not interpolate that as a measured
+field17 gain or spend RAM for negligible uncertain CPU differences.

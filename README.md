@@ -74,6 +74,8 @@ isolated optimization;broader hardware calibration follows the HPC model.
 separates exact capacity plans from RAM/runtime hypotheses.
 [RAM-budget forecast tables](docs/encoding-budget-forecasts.md) cover16–64 GiB,
 with projected modes and uncertainty distinct from verified full-size results.
+[Wide coupled-cache measurements96875](experiments/streaming-coupled-cache/report.md#verified-result96875)
+now replace the initial s10 cache-response hypothesis where fields match.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

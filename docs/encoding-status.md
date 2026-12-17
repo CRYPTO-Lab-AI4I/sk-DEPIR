@@ -344,8 +344,10 @@ explicitly projected client configurations pass offline admission/serialization
 checks. Baselines,no/half/full transferred cache-response and10/20/30% headroom
 remain separate assumptions;none is a newly measured target-RAM speedup.
 [Decision-changing wide coupled profile](../experiments/streaming-coupled-cache/report.md)
-is submitted as96875 to check s16 full coverage and s18 low-fraction native/serialized
-response before changing the recommended path. Existing full-size rows/ETAs and
+**passed96875**;it measured s16 full coverage and s18 low-fraction native/serialized
+response. Tiny CPU partial gains/native regressions invalidate an assumed universal
+cache benefit;conditional forecasts are being refit with field provenance explicit.
+[Measured result](../experiments/streaming-coupled-cache/report.md#verified-result96875). Existing full-size rows/ETAs and
 defaults are unchanged;native-file s16 with byte output records plans20 GiB work,
 so historical32-GiB different-layout models must not be used for that recipe.
 

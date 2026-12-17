@@ -179,3 +179,22 @@ s10 response without launching a full encoding. Its synthetic sparse-generator
 scope and remaining geometry/storage uncertainty stay explicit. Retain the known
 fitting path unless stronger evidence supports changing it. Ordinary defaults and
 measured full-size scaling rows remain unchanged.
+
+
+## Measured-width response update (STREAM-102)
+
+[96875 verified](../streaming-coupled-cache/report.md#verified-result96875) changes
+the response assumptions. The runner now defaults to those measured s16/s18
+synthetic coupled fractions;`--curve-source s10` explicitly reproduces the older
+hypothesis with current code. Literal old outputs/source remain preserved.
+Nonmonotonic response and native slowdowns are retained,not smoothed away.
+Field17 temporarily uses field18's identical8-byte native/5-byte stored layout
+as an explicit field proxy;every row/config records source field and provenance.
+Geometry,generator distribution,tile schedule,storage and complete-stage scaling
+remain projections. No full-size speedup or deployment calibration is created by
+using measured-width component ratios.
+
+Generate a fresh forecast-03 with the same135 scenarios/45 opt-in configs. Do not
+silently update forecast-02 or treat its optimistic s16 full-cache predictions as
+current recommendations. Tiny CPU partial gains need conservative interpretation;
+field17 mid-coverage/prefix-boundary behavior is still a decision-changing gap.

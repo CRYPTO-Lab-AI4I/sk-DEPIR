@@ -1,6 +1,6 @@
 # Coupled coefficient cache fractions at client field widths
 
-STREAM-101,December17,2026. **Submitted96875; paired CPU/GPU validation pending.**
+STREAM-101,December17,2026. **96875 verified: all32 samples,tiny CPU/GPU proofs and resource checks passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller check](test_controller.py),
 [fixture and direct-Go checks](../../encoding/liftrs-shared/streaming_coupled_profile_test.go),
@@ -111,3 +111,48 @@ small GPU preflights,logical-I/O and owned-device invariants. Update coupled
 response projections and the visible budget table within their stated limits.
 Do not treat synthetic generator/geometry as full Lift-RS encoding or promote a
 slower/unvalidated default from nominal forecasts.
+
+
+## Verified result96875
+
+[Analysis](runs/coupled-01/analysis.json), [raw results](runs/coupled-01/results.json),
+[cases](runs/coupled-01/cases.json), [profile](runs/coupled-01/profile.log),
+[CPU hardware](runs/coupled-01/cpu-hardware.log), [Slurm log](slurm-96875.log).
+Source289cca7c,1455 frozen inputs,library and72 retained files (684.800 MiB)
+verified. Tiny CPU/direct-Go and GPU references passed;all32 timed coefficients
+matched reference and shared hashes. Five clocks,logical-I/O and owned-device
+invariants passed. All commands exited0,no guard events. Controller397.798 s,
+numerical296.180 s. Sampled numerical RSS364.379 MiB includes reference/setup;
+maximum command RSS594.590 MiB was build. HPC Intel Xeon6710E,four active workers,
+one H200 for GPU. Owned GPU5.569 MiB at s16/14.138 MiB at s18,context extra.
+
+| Field / cache coverage | Serialized CPU / GPU | Native CPU / GPU | Extra cache RAM serialized / native |
+|---|---|---|---|
+|s16 zero |10.235 /2.323 seconds |Same zero-cache reference |0 /0 MiB |
+|s16 3% |10.239 /2.283 seconds |9.693 /1.908 seconds |0.480 /0.480 MiB |
+|s16 10% |10.282 /2.288 seconds |9.724 /1.978 seconds |1.600 /1.600 MiB |
+|s16 16% |10.125 /2.273 seconds |Not sampled |2.560 MiB /unknown |
+|s16 full |9.800 /1.813 seconds |8.965 /1.358 seconds |16 /16 MiB |
+|s18 zero |16.793 /11.533 seconds |Same zero-cache reference |0 /0 MiB |
+|s18 3% |16.790 /10.134 seconds |16.810 /11.395 seconds |0.600 /0.960 MiB |
+|s18 10% |16.766 /10.057 seconds |16.987 /10.076 seconds |2 /3.200 MiB |
+|s18 16% |15.578 /8.595 seconds |Not sampled |3.200 MiB /unknown |
+|s18 full |11.251 /2.942 seconds |10.579 /2.134 seconds |20 /32 MiB |
+
+Complete coefficient operator times,including prepare/five FFTs/products/final
+flush+fsync;setup/oracle outside. Fixed-order profiled warm HPC NFS,one sample per
+point. Sparse generator and bounded geometry remain limitations. Near-zero CPU
+partial differences are not evidence of a stable benefit. At s18,native partial
+was0.10–1.15% slower than zero;serialized3/10% CPU gains0.02/0.16% were tiny.
+GPU serialized3/10/16% gains12.13/12.80/25.47%;native3/10% gains1.20/12.63%.
+Full native gains12.41% CPU/41.53% GPU at s16,37.00%/81.50% at s18. File capacity
+and logical arithmetic unchanged;these are not complete s16/s18 runtime gains.
+
+The prior s10 response transfer was too optimistic for this measured-width
+component,especially CPU full-cache and low-fraction native cache. Refit conditional
+forecasts rather than promote that curve or spend RAM for negligible apparent
+CPU gain. s17 is still unmeasured here;same8/5-byte layout is a proxy assumption,
+not a field17 result. Its24–64-GiB serialized coverage also crosses a half-workspace
+boundary absent from these3–16%/full samples. A targeted field17/mid-coverage probe
+can resolve that decision without full encoding. Native/pipeline validation and
+independent per-transform curves remain distinct.

@@ -38,3 +38,19 @@ def prediction_checks(anchors):
         seconds=pred['CoefficientSeconds']+pred['OutputSeconds'];measured=b['result']['Encoding']['TotalSeconds']
         rows.append(dict(source=earlier,target=later,predicted_encoding_seconds=seconds,measured_encoding_seconds=measured,error_percent=100*(seconds/measured-1),scope='Historical cross-schedule/field/implementation check;not isolated RAM validation or an uncertainty bound.'))
     return rows
+
+
+def measured_width_curves(rows,target_s,backend):
+    """Use field-matched coupled response;s17 temporarily proxies the same 8/5-byte s18 layout."""
+    source_s=target_s if any(r['s']==target_s for r in rows) else 18
+    selected=[r for r in rows if r['s']==source_s and r['backend']==backend]
+    zero=next(r for r in selected if r['coverage_percent']==0)
+    curves={}
+    for fmt in ('serialized','native'):
+        points={0.0:1.0}
+        for row in selected:
+            if row['format']!=fmt:continue
+            width=row['native_width']if fmt=='native'else row['stored_width']
+            points[row['cache_bytes']/(row['elements']*width)]=row['seconds']/zero['seconds']
+        curves[fmt]=[dict(Fraction=k,Ratio=v)for k,v in sorted(points.items())]
+    return source_s,curves

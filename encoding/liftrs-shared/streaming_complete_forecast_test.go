@@ -20,6 +20,8 @@ type completeForecastInput struct {
 	Items []struct {
 		S                           int
 		Backend, Family, HeaderPath string
+		CurveSourceS                int
+		CurveProvenance             string
 		Header                      ScalingCodeHeader
 		Options                     StreamingClientOptions
 		Baseline                    completeForecastBaseline
@@ -30,7 +32,7 @@ type completeForecastInput struct {
 }
 
 // Offline hypothesis,not a measured large-RAM speedup: transfer normalized
-// coupled coefficient response from s10 with exact resource admission at target.
+// coupled coefficient response across geometry/field with exact resource admission.
 func completeForecastRatio(points []completeForecastPoint, coverage float64) float64 {
 	for i, p := range points {
 		if coverage == p.Fraction {
@@ -172,7 +174,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
 					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
 					seconds := item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*response + item.Baseline.OutputSeconds + transport
-					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; projected s10 coupled coverage response; hypothetical transport", Uncertainty: "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"}, nil
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
@@ -204,9 +206,9 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				if chosen.Plan.HostBytes+budget.Memory.HeadroomBytes+budget.TransportBytes > total {
 					t.Fatal("budget escaped")
 				}
-				record := map[string]any{"target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
 				if reservePercent == 20 && input.AllowProjectionConfigs {
-					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: "projected-HPC-four-workers-warmNFS", Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
+					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", item.CurveSourceS), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
 						p := choice.Plan
 						factor, e := ratio(p)

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 17:51 | STREAM-102 | Started | [Verify96875 and refit field-width cache response forecasts](2026-12-17-1751-codex-stream-102-started.md) |
 | 2026-12-17 17:39 | STREAM-101 | Handoff | [135 complete scenarios; decision-changing coupled profile96875 submitted](2026-12-17-1739-codex-stream-101-handoff.md) |
 | 2026-12-17 17:05 | STREAM-101 | Started | [Build complete forecast grid from saved coupled profiles and anchors](2026-12-17-1705-codex-stream-101-started.md) |
 | 2026-12-17 14:01 | STREAM-100 | Completed | [Complete-model priority and detailed24–64-GiB plan recorded](2026-12-17-1401-codex-stream-100-completed.md) |

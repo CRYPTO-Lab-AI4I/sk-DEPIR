@@ -1,8 +1,13 @@
 # Conditional encoding forecasts by RAM allowance
 
-December17,2026,STREAM-101. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
+December17,2026,STREAM-102. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
 [methodology and exact evidence](../experiments/streaming-complete-forecast/report.md#complete-grid-result),
 [all s16–s18 CPU/GPU rows](../experiments/streaming-complete-forecast/runs/forecast-02/summary.md).
+**Response update:**96875 passed and the measured-width curves are being imported.
+The table below retains the earlier s10-transfer scenario until the new grid is
+recorded;its optimistic native-cache choice is not a recommendation.
+[Measured coefficients](../experiments/streaming-coupled-cache/report.md#verified-result96875).
+
 These are complete-cost hypotheses with exact resource admission,not newly measured
 encoding times. Full s18 encoding remains unrun. Automatic defaults stay unchanged.
 
