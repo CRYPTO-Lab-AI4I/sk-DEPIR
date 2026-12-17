@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Verify paired configurable-client coefficients, immutable inputs and profiles."""
+from pathlib import Path
+import hashlib
+import json
+import runpy
+
+HERE = Path(__file__).resolve().parent
+if __name__ == '__main__':
+    receipt = json.loads((HERE / 'submission.json').read_text())
+    out = HERE / 'runs' / receipt['name']
+    result = json.loads((out / 'results.json').read_text())
+    suite = runpy.run_path(str(HERE / 'run.py'))
+    suite['verify'](result['cases'])
+    for mode in ('baseline', 'candidate'):
+        version = result['versions'][mode]
+        for path, digest in ((version['binary_path'], version['binary_sha256']),
+                             (version['library']['path'], version['library']['sha256'])):
+            assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+        assert (out / mode / 'cpu.pprof').stat().st_size > 0
+        assert version['runtime_cpu_arithmetic'] == 'clmul'
+    shared = runpy.run_path(str(HERE.parents[1] / 'experiments/streaming-taylor-sources/analyze.py'))['analyze']
+    shared.__globals__.update(HERE=HERE, summarize=suite['summarize'])
+    shared(limitations='Matched small five-transform coefficient components with byte I/O/cache;not true-domain/full encoding or consumer performance. Fixed order/profiled warm HPC storage,not a statistical bound. Explicit client options/defaults and staging reservations retained.')

@@ -137,6 +137,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
 	cpuArithmetic := f.String("cpu-arithmetic", "", "explicit portable/clmul native CPU policy;clmul requires local CPU support,including for CUDA host work")
 	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
+	taylorSnapshot := f.String("taylor-snapshot", "", "explicit packed/union snapshots for both transforms;union requires coalesced reads")
 	taylorReads := f.String("taylor-reads", "", "packed/coalesced reads for both prefix and full transforms")
 	gpuBlocks := f.Bool("gpu-blocks", false, "explicit CUDA Taylor blocks; use =false to override a recipe")
 	resume := f.Bool("resume", false, "verify/reuse completed output; no unfinished numerical restart")
@@ -174,6 +175,10 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	if *backend != "" {
 		r.Options.Backend = *backend
+	}
+	if *taylorSnapshot != "" {
+		r.Options.Prefix.TaylorSnapshot = *taylorSnapshot
+		r.Options.Full.TaylorSnapshot = *taylorSnapshot
 	}
 	if *taylorReads != "" {
 		r.Options.Prefix.TaylorReads = *taylorReads

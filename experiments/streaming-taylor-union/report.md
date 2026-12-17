@@ -1,6 +1,6 @@
 # Compact union-source Taylor window prototype
 
-STREAM-112,December17,2026. **Prepared; GPU/runtime validation pending.**
+STREAM-112,December17,2026. **Completed: passed96918.** See [verified results](#verified-result96918).
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [CPU numerical/Go oracle](../../encoding/liftrs-shared/streaming_taylor_union_cpp_test.go),
@@ -137,3 +137,43 @@ delivery/wakeup not tested. No agent monitoring. On completion verify all48 case
 both backend timings. Compare prefix/full patterns separately. Integrate only
 modes justified by measured costs, with flags and independent references; do not
 promote a payload ratio to a complete-runtime speedup.
+
+
+## Verified result96918
+
+[Analyzer](analyze.py), [analysis](runs/union-01/analysis.json),
+[raw cases](runs/union-01/cases.json), [controller](runs/union-01/results.json),
+[Slurm log](slurm-96918.log). Frozen source
+650f0fb4399225d59ad2df6c1f55d7d944cdabfa:1515 source inputs,plugin,profile and
+six expected-target files (11.165 MiB) verified. All8 controller commands exited
+zero/no guard.48 cases/384 CPU/GPU calls passed complete portable-oracle target
+hashes,independent scalar Go spots,source preservation and malformed payload/
+block/level/field rejection. Quick CPU/GPU numerical and canonical checks passed.
+
+| Field / dimension | CPU packed / union callback+assembly sum | CPU change | GPU packed / union callback+assembly sum | GPU change |
+|---|---|---|---|---|
+|s16 prefix31 |0.044476 /0.031355 s |−29.5% |0.030761 /0.014163 s |−54.0% |
+|s16 full32 |0.021461 /0.018625 s |−13.2% |0.021002 /0.017358 s |−17.4% |
+|s17 prefix33 |0.063765 /0.037558 s |−41.1% |0.041539 /0.017571 s |−57.7% |
+|s17 full34 |0.028910 /0.019125 s |−33.8% |0.029986 /0.022803 s |−24.0% |
+|s18 prefix35 |0.061100 /0.038001 s |−37.8% |0.040765 /0.018148 s |−55.5% |
+|s18 full36 |0.031312 /0.021762 s |−30.5% |0.033341 /0.023670 s |−29.0% |
+
+Sums cover mid/high levels,both passes/positions,two reverse orders. These small
+absolute clocks are profiled component evidence,not statistical intervals or
+complete-Taylor/database ratios. One s16/full32/mid-level GPU case regressed16.5%;
+all other case aggregates improved. Full patterns can save assembly expansion/
+clearing even when compact payload equals packed. Preserve per-case evidence,
+not just averages. No private-file read/decode/network cost was timed here.
+
+Controller90.096 seconds; numerical fixture3.572 seconds including oracle/hash/
+profiling work outside listed clocks. Numerical sampled RSS234.250 MiB; maximum
+command RSS655.160 MiB during build. Owned GPU≤11.069 MiB,context extra. No new
+persistent device allocation; transient map metadata bounded by static assertions.
+HPC Xeon6710E,four workers,one H200. References/profiles remain reusable.
+
+The result warrants [explicit streaming-client integration and a coupled-I/O check](../streaming-union-client/report.md).
+Both per-transform options remain selectable; no automatic API default or full-size
+forecast change. The next comparison includes byte fields,private I/O,caching and
+fsync on CPU/GPU,plus tiny canonical output and exact model-key tests. It uses
+small coupled components instead of a full database benchmark per RAM point.

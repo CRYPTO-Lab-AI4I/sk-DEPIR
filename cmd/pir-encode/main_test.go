@@ -367,3 +367,23 @@ func TestCommandCPUArithmeticOverride(t *testing.T) {
 		t.Fatal("invalid arithmetic")
 	}
 }
+
+func TestCommandTaylorSnapshotOverride(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run", "-taylor-reads", "coalesced", "-taylor-snapshot", "union"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var got report
+	if e := json.Unmarshal(out.Bytes(), &got); e != nil || got.Plan.Options.Prefix.TaylorSnapshot != "union" || got.Plan.Options.Full.TaylorSnapshot != "union" {
+		t.Fatal("snapshot override", e)
+	}
+	for _, args := range [][]string{
+		{"-config", path, "-dry-run", "-taylor-snapshot", "union"},
+		{"-config", path, "-dry-run", "-taylor-reads", "coalesced", "-taylor-snapshot", "invalid"},
+	} {
+		if e := run(args, &bytes.Buffer{}, &bytes.Buffer{}); e == nil {
+			t.Fatal("invalid snapshot mode/reads admitted")
+		}
+	}
+}

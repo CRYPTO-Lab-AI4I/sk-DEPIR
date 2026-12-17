@@ -34,6 +34,17 @@ func cudaFileFFTBackend[Word transposeWord](backend fileFFTBackend[Word], gpu *c
 		}
 		return fmt.Errorf("CUDA window slot width")
 	}
+	backend.UnionWindow = func(data []Word, level int, q bool, block, first, count uint64) error {
+		tile := cuda.TaylorTile{Level: level, Quotient: q, Block: block, First: first, Count: count}
+		switch v := any(data).(type) {
+		case []uint32:
+			return gpu.TaylorUnion32(v, tile)
+		case []uint64:
+			return gpu.TaylorUnion64(v, tile)
+		}
+		return fmt.Errorf("CUDA union slot width")
+	}
+
 	return backend
 }
 

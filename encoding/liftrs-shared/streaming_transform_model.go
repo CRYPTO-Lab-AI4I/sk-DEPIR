@@ -58,7 +58,7 @@ func (m StreamingTransformCalibration) Estimator(environment string) (StreamingT
 	t := s.Tile
 	// Admission here validates geometry only. Actual deployment RAM is rechecked
 	// by the client planner; this large arithmetic cap allocates no payloads.
-	p, err := newFileFFTPlan(fileFFTOptions{Elements: uint64(1) << uint(s.Dimension), Width: width, FieldBits: bits, InPlace: s.InPlace, TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, HostLimit: 1 << 50})
+	p, err := newFileFFTPlan(fileFFTOptions{Elements: uint64(1) << uint(s.Dimension), Width: width, FieldBits: bits, InPlace: s.InPlace, TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorSnapshot: t.TaylorSnapshot, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, HostLimit: 1 << 50})
 	if err != nil {
 		return nil, err
 	}

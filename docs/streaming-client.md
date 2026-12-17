@@ -1224,9 +1224,47 @@ switch or output-format change. [Evidence/integration status](../experiments/str
 
 
 The [Taylor union-source prototype](../experiments/streaming-taylor-union/report.md)
-is an explicit native CPU/GPU operation, not yet a streaming-client flag or a new
-configuration default. It reuses coalesced source geometry and arithmetic, with
+is now available through explicit per-transform client options and a CLI flag;
+packed remains the configuration default. It reuses coalesced source geometry and arithmetic, with
 small bounded map metadata instead of padded per-term source expansion. Existing
 packed client paths/options remain unchanged. Actual CPU/GPU runtime measurements
 must justify integration; [traffic counts96906](../experiments/streaming-taylor-transfer/report.md#verified-result96906)
 only establish payload potential, not encoding acceleration or private-disk savings.
+
+
+### Explicit Taylor snapshot selection
+
+`StreamingTileOptions.TaylorSnapshot` selects `"packed"` (also the empty default)
+or `"union"` independently for Prefix and Full. Union requires
+`TaylorReads: "coalesced"`. It keeps each merged source interval once through the
+native CPU/GPU update instead of expanding padded per-term slots. The scheduler,
+source dependencies, arithmetic and canonical output stay shared. Ordinary CPU
+builds require no CUDA; optional GPU plugins must export `pg_taylor_union`, with
+an explicit unsupported error for older plugins.
+
+For both transforms using a local recipe:
+
+```sh
+pir-encode -config client.json -taylor-reads coalesced -taylor-snapshot union
+```
+
+Use the per-transform JSON fields for mixed choices (for example union Prefix
+and packed Full). `-taylor-snapshot packed` explicitly restores packed snapshots.
+A dry run records the choice without loading CUDA or opening payload streams.
+The RAM/runtime selector distinguishes snapshot modes in exact configuration keys;
+packed measurements never silently price union. Existing forecast configurations
+remain packed until supported complete component costs are imported.
+
+[Window validation96918](../experiments/streaming-taylor-union/report.md#verified-result96918)
+passed both backends and found lower aggregate assembly/update time, with small
+absolute clocks and one GPU case regression. This is not a full encoding speedup.
+[Coupled client validation](../experiments/streaming-union-client/report.md) next
+includes byte-field I/O, cache handling and final flushes on both backends, plus
+tiny canonical output. Packed paths/defaults remain available.
+
+Initially retain existing coalesced staging allocation/admission and batch limits
+in both modes. Union adds at most 1 KiB transient map/kernel metadata within backend
+reserves and reduces source copies/uploads; map validation/indexing adds work.
+No host/device capacity saving, private-disk/output reduction or extra transforms
+are claimed. Faster fitting validated alternatives and explicit memory constraints
+remain required; this integration does not make union a library default.

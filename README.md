@@ -22,8 +22,10 @@ also passed both backends; CPU component timings improve14–17% with/without ca
 The [Taylor audit96906](experiments/streaming-taylor-transfer/report.md#verified-result96906)
 passed, finding40% potential input-payload reduction. A bounded
 [CPU/GPU union-snapshot prototype](experiments/streaming-taylor-union/report.md)
-will measure the runtime trade-off; no new encoder default or full-size speedup
-is claimed.
+passed [window validation96918](experiments/streaming-taylor-union/report.md#verified-result96918).
+The [explicit client snapshot option](docs/streaming-client.md#explicit-taylor-snapshot-selection)
+now retains both modes; [coupled CPU/GPU I/O validation](experiments/streaming-union-client/report.md)
+is next. No new encoder default or full-size speedup is claimed.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

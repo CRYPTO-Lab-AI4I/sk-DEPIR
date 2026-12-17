@@ -650,4 +650,11 @@ err := vectors.TaylorUnion64(snapshot, liftrscuda.TaylorTile{
 Less source copying/upload competes with map construction and kernel indexing;
 benefit is unmeasured pending the [CPU/GPU window comparison](../../experiments/streaming-taylor-union/report.md).
 No private-disk/output reduction, asynchronous overlap, complete encoding speedup
-or default/streaming-client integration is implied.
+or default promotion is implied; explicit client integration is described below.
+
+
+The shared streaming client now exposes these operations through explicit
+`Prefix.TaylorSnapshot` / `Full.TaylorSnapshot` options and `-taylor-snapshot`;
+[usage and retained defaults](../../docs/streaming-client.md#explicit-taylor-snapshot-selection).
+Window checks passed96918, but [coupled file-I/O/cache validation](../../experiments/streaming-union-client/report.md)
+is still pending. No new complete encoding/runtime or memory-saving claim.

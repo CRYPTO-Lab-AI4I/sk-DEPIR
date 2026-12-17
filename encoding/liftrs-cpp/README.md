@@ -579,5 +579,12 @@ elapsed, err := matrix.ApplyTaylorUnion64(snapshot, 4, liftrscpp.TaylorWindow{
 })
 ```
 
-This explicit native operation is not yet a streaming-client flag or a new
-recommended path; packed operations remain the reference and fitting alternative.
+The explicit client/CLI snapshot option below now exposes this operation.
+Packed remains the default, reference and fitting alternative.
+
+
+The shared streaming client now exposes these operations through explicit
+`Prefix.TaylorSnapshot` / `Full.TaylorSnapshot` options and `-taylor-snapshot`;
+[usage and retained defaults](../../docs/streaming-client.md#explicit-taylor-snapshot-selection).
+Window checks passed96918, but [coupled file-I/O/cache validation](../../experiments/streaming-union-client/report.md)
+is still pending. No new complete encoding/runtime or memory-saving claim.

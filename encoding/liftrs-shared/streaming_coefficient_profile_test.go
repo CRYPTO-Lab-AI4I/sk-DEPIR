@@ -58,6 +58,14 @@ func profileFileCallbacks[Word transposeWord](backend fileFFTBackend[Word], gpuB
 		defer p.record("windows", len(data), count, began)
 		return window(data, level, q, block, first, count)
 	}
+	if backend.UnionWindow != nil {
+		union := backend.UnionWindow
+		backend.UnionWindow = func(data []Word, level int, q bool, block, first, count uint64) error {
+			began := time.Now()
+			defer p.record("union_windows", len(data), count, began)
+			return union(data, level, q, block, first, count)
+		}
+	}
 	backend.Blocks = func(data []Word, first, end int, inverse bool) error {
 		began := time.Now()
 		defer p.record(blockName, len(data), 0, began)

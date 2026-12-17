@@ -3407,6 +3407,28 @@ copies,transfers and shared arithmetic. It reuses bounded buffers with at most
 1 KiB transient map/kernel metadata, but indexed lookup/setup cost is unmeasured.
 No automatic API default or forecast runtime change. Packed paths remain available.
 
-Union-window CPU/GPU comparison **96918 submitted** under unchanged bounded admission;
-[receipt and expected results](../experiments/streaming-taylor-union/report.md#submitted96918).
-Runtime benefit,full-size latency and streaming-client integration remain unmeasured.
+Union-window CPU/GPU comparison **96918 passed** under unchanged admission;
+[window measurements and limits](../experiments/streaming-taylor-union/report.md#verified-result96918).
+Explicit client integration is implemented below; coupled I/O/cache and full-size
+latency remain unmeasured.
+
+
+
+**Taylor union window comparison96918 passed:**
+[48 cases / 384 calls, source/reference/resource evidence](../experiments/streaming-taylor-union/report.md#verified-result96918).
+True s16/s17/s18 prefix-window aggregates improve 29.5–41.1% CPU and 54.0–57.7%
+GPU; full-window aggregates improve too, but absolute clocks are small and one
+s16/full GPU case regresses 16.5%. These exclude private I/O/decode/full-transform
+work and do not become complete encoding speedups. Controller 90.096 seconds;
+numerical fixture RSS 234.250 MiB, owned GPU at most 11.069 MiB (context extra).
+All target/oracle/source/error checks pass. No full-size encoding was run.
+
+The client now supports explicit per-transform `TaylorSnapshot` and CLI
+`-taylor-snapshot packed|union`, retaining packed defaults. Union requires coalesced
+reads and an explicit native backend callback; exact model keys remain separate.
+Existing staging reservations, disk/output and device caps stay unchanged.
+At most 1 KiB transient map/kernel metadata is covered by backend reserves.
+[API/CLI usage](streaming-client.md#explicit-taylor-snapshot-selection).
+Next: [complete coupled coefficient I/O/cache comparison](../experiments/streaming-union-client/report.md)
+on CPU/GPU, plus tiny independent canonical outputs. Do not change full-size
+forecasts or automatic selection prices before applicable measurements.

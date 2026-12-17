@@ -23,6 +23,7 @@ type fileFFTOptions struct {
 	ResidentBytes                                        uint64 `json:",omitempty"` // Serialized private extent retained across FFT stages; zero keeps file I/O.
 	VectorWords                                          uint64 `json:",omitempty"` // Vector compute/packing batch, independent of the file tile; zero uses full tile.
 	TaylorWords                                          uint64 `json:",omitempty"` // Zero preserves the validated one-million-word default.
+	TaylorSnapshot                                       string `json:",omitempty"` // Explicit union uses existing staging admission;empty/packed unchanged.
 	TaylorReads                                          string // Empty/packed preserves per-term reads; coalesced uses extra bounded staging.
 }
 type fileFFTPlan struct {
@@ -57,6 +58,12 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	}
 	if o.TaylorReads != "" && o.TaylorReads != "packed" && o.TaylorReads != "coalesced" {
 		return p, fmt.Errorf("file FFT Taylor read mode")
+	}
+	if o.TaylorSnapshot != "" && o.TaylorSnapshot != "packed" && o.TaylorSnapshot != "union" {
+		return p, fmt.Errorf("file FFT Taylor snapshot mode")
+	}
+	if o.TaylorSnapshot == "union" && o.TaylorReads != "coalesced" {
+		return p, fmt.Errorf("union Taylor snapshots require coalesced reads")
 	}
 	scratch := uint64(0)
 	if o.TaylorReads == "coalesced" {
@@ -116,6 +123,7 @@ type fileFFTBackend[Word transposeWord] struct {
 	Layout         func([]Word, []Word, uint64, uint64) error // Nil keeps scalar vector packing; no extra buffer.
 	Degrees        func(int) ([]uint64, error)
 	Vectors        rankVectorApply[Word]
+	UnionWindow    rankTaylorApply[Word] // Optional compact snapshot callback;required only by explicit union plans.
 	Window         rankTaylorApply[Word]
 	Blocks         func([]Word, int, int, bool) error // Required only for explicit FuseLevels>0.
 }
@@ -231,6 +239,8 @@ func (s *fileWordStore[Word]) Write(offset uint64, source []Word) error {
 }
 
 type fileTaylorStorage[Word transposeWord] struct {
+	union          bool
+	unionWords     uint64 // Live prefix from the immediately preceding successful local snapshot.
 	selectiveClear bool
 	store          *fileWordStore[Word]
 	apply          rankTaylorApply[Word]
@@ -239,7 +249,12 @@ type fileTaylorStorage[Word transposeWord] struct {
 
 // File Snapshot overwrites every active input after preparation; errors abort
 // before Apply. Only inactive source padding needs zeroing in the candidate.
-func (s fileTaylorStorage[Word]) PrepareSnapshot(p rankTaylorPlan, t taylorTicket, half uint64, snapshot []Word) {
+func (s *fileTaylorStorage[Word]) PrepareSnapshot(p rankTaylorPlan, t taylorTicket, half uint64, snapshot []Word) {
+	if s.union {
+		// Every compact live word is overwritten;unused tail is never sent.
+		s.unionWords = 0
+		return
+	}
 	if s.selectiveClear {
 		clearTaylorFilePadding(p, t, half, snapshot)
 	} else {
@@ -247,16 +262,31 @@ func (s fileTaylorStorage[Word]) PrepareSnapshot(p rankTaylorPlan, t taylorTicke
 	}
 }
 
-func (s fileTaylorStorage[Word]) Snapshot(p rankTaylorPlan, t taylorTicket, first, half uint64, snapshot []Word) error {
+func (s *fileTaylorStorage[Word]) Snapshot(p rankTaylorPlan, t taylorTicket, first, half uint64, snapshot []Word) error {
+	if s.union {
+		s.unionWords = 0
+		used, err := readTaylorUnionSnapshot(p, t, first, half, snapshot, s.store.Read)
+		if err == nil {
+			s.unionWords = used
+		}
+		return err
+	}
 	if s.staging != nil {
 		return readCoalescedTaylorSnapshot(p, t, first, half, snapshot, s.staging, s.store.Read)
 	}
 	return readTaylorSnapshot(p, t, first, half, snapshot, s.store.Read)
 }
-func (s fileTaylorStorage[Word]) Send(int, taylorPacket, uint64, uint64, taylorLink[Word]) error {
+func (s *fileTaylorStorage[Word]) Send(int, taylorPacket, uint64, uint64, taylorLink[Word]) error {
 	return fmt.Errorf("file Taylor is single client")
 }
-func (s fileTaylorStorage[Word]) Apply(p rankTaylorPlan, t taylorTicket, offset uint64, snapshot []Word) error {
+func (s *fileTaylorStorage[Word]) Apply(p rankTaylorPlan, t taylorTicket, offset uint64, snapshot []Word) error {
+	if s.union {
+		if s.unionWords < t.Count || s.unionWords > uint64(len(snapshot)) {
+			return fmt.Errorf("Taylor union missing snapshot")
+		}
+		snapshot = snapshot[:s.unionWords]
+		s.unionWords = 0 // One snapshot authorizes one update;errors cannot replay stale payloads.
+	}
 	if err := s.apply(snapshot, p.Level, p.Quotient, t.Block, t.First, t.Count); err != nil {
 		return err
 	}
@@ -295,7 +325,7 @@ func applyFileFFTWithRows[Word transposeWord](p fileFFTPlan, first, second *os.F
 	if _, ok := any(zero).(uint32); ok {
 		width = 4
 	}
-	if err != nil || p != checked || width != p.Options.Width || first == nil || second == nil || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
+	if err != nil || p != checked || width != p.Options.Width || first == nil || second == nil || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) || (p.Options.TaylorSnapshot == "union" && backend.UnionWindow == nil) {
 		return stats, fmt.Errorf("file FFT plan/width/callbacks")
 	}
 	a, err := first.Stat()
@@ -348,7 +378,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 	if _, ok := any(zero).(uint32); ok {
 		width = 4
 	}
-	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || first.fieldBits != p.Options.FieldBits || second.fieldBits != p.Options.FieldBits || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) {
+	if err != nil || p != checked || width != p.Options.Width || first.bytes != p.Options.Elements*width || second.bytes != first.bytes || first.fieldBits != p.Options.FieldBits || second.fieldBits != p.Options.FieldBits || backend.Degrees == nil || backend.Vectors == nil || backend.Window == nil || (p.Options.FuseLevels > 0 && backend.Blocks == nil) || (p.Options.TaylorSnapshot == "union" && backend.UnionWindow == nil) {
 		return stats, fmt.Errorf("file FFT region plan/callback/width")
 	}
 	if p.Options.InPlace {
@@ -428,7 +458,12 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 				}
 				return nil
 			}
-			return rankTaylorStoredPass(pass, values, fileTaylorStorage[Word]{store: &store, apply: backend.Window, staging: staging, selectiveClear: backend.SelectiveClear}, fileTaylorLink[Word]{}, progress)
+			apply := backend.Window
+			union := p.Options.TaylorSnapshot == "union"
+			if union {
+				apply = backend.UnionWindow
+			}
+			return rankTaylorStoredPass(pass, values, &fileTaylorStorage[Word]{union: union, store: &store, apply: apply, staging: staging, selectiveClear: backend.SelectiveClear}, fileTaylorLink[Word]{}, progress)
 		}, notice)
 	}
 	vectors := func(file fileRegion, columns bool) error {

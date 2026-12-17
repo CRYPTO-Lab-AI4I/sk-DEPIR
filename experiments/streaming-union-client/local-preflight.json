@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-17T22:38:52.996699+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_api.go": "5b4cdbefd67567e79a3a7f4293e68d8ec34f2b5147339c7f4c31516a62cbb405",
+    "encoding/liftrs-shared/streaming_fft.go": "9d747766c501e1cab470200e976fe3203811afaf6ac3b272d6d79528a36accd4",
+    "encoding/liftrs-shared/streaming_backend_cpp.go": "3436cec922d4ca58b75834f3d5b9c67486ea58a76dbf13cb42f48963cc96ee34",
+    "encoding/liftrs-shared/streaming_backend_cuda.go": "95f217fa0fb3fe5701c7ecf748e50b07e80adbbb8babf1166a7b5df72a51e839",
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "d5643369d85e3b03eaa8f987f4fe3a55b8df11ac40b16c9ebeedbcb4caf9ccd2",
+    "encoding/liftrs-shared/streaming_taylor_snapshot_cpp_test.go": "2aca74b583e299234a7969f4de5140be85d58c5fb38a91955556b22c9978671c",
+    "encoding/liftrs-shared/streaming_taylor_snapshot_gpu_test.go": "f7294a3933f587a47421af4add14df59702b8d45afce35b0682b8668897a2c7d",
+    "encoding/liftrs-shared/streaming_taylor_snapshot_test.go": "f483a04ef725e6b08d276b3be95c84048e451062ba452228aa72073f448b718a",
+    "cmd/pir-encode/main.go": "2da639260c20e203ddf1051388e3723715ff16b5e5b006da4ffb8ae016c93bcc",
+    "cmd/pir-encode/main_test.go": "a898d09135c398478bdd4f289a6dbeb788465de5cd9dd8c9b48eaaefb71e897b"
+  },
+  "checks": [
+    {
+      "command": "GOCACHE=/tmp/sk-depir-go-cache GOTOOLCHAIN=local CGO_ENABLED=0 GOMAXPROCS=2 GOPROXY=off GOSUMDB=off timeout 25s .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test ./encoding/liftrs-shared ./cmd/pir-encode -run '^(TestStreaming(TaylorSnapshot.*|TransformTaylorSnapshotCostKey|Range.*|TaylorUnionSnapshot|TaylorTransferCounts|CoalescedTaylor|CoalescedAdmission|SnapshotPadding)|TestCommand.*)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "shared0.045s;CLI0.014s"
+    },
+    {
+      "command": "GOCACHE=/tmp/sk-depir-go-cache GOTOOLCHAIN=local CGO_ENABLED=1 GOMAXPROCS=2 GOPROXY=off GOSUMDB=off timeout 29s .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test -tags liftrs_cpp,liftrs_cuda ./encoding/liftrs-shared -run '^TestStreaming(UnionCoefficientsCPU|TaylorSnapshot(CPU|Plan|MissingBackend|OneUse)|TransformTaylorSnapshotCostKey|RangeTaylorSnapshotCostKey|TaylorUnionCPU|TaylorUnionSnapshot|CoalescedTaylor|CoalescedAdmission|SnapshotPadding)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.120s;includes forced-unfused wide byte-I/O/partial-cache regression and tiny canonical CPU choices;CUDA Go bindings compile,no GPU runtime invoked"
+    },
+    {
+      "command": "PIR_COUPLED_TAYLOR_SNAPSHOT=union PIR_COUPLED_CPU_ARITHMETIC=clmul CGO_ENABLED=1 go test -tags liftrs_cpp ./encoding/liftrs-shared -run ^TestStreamingCoupledFixtureReference$ -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.062s;normal all-fused tiny fixture,so a separate forced-unfused regression was also added"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s experiments/streaming-union-client -p test_controller.py",
+      "exit_code": 0,
+      "result": "two tests pass:budget/selector/configuration separation and saved-evidence mutation rejection"
+    }
+  ],
+  "scope": "Local CPU/Go-model/CLI checks and native/CUDA Go binding compilation;device correctness and paired real-I/O timing remain allocation work. No full-size benchmark or default promotion."
+}

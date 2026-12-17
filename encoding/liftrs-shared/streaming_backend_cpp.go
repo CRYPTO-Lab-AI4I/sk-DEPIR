@@ -35,6 +35,18 @@ func cppFileFFTBackend[Word transposeWord](m *cpp.WideMatrix, p fileFFTPlan, wor
 			}
 			return err
 		},
+		UnionWindow: func(data []Word, level int, q bool, block, first, count uint64) error {
+			tile := cpp.TaylorWindow{Level: level, Quotient: q, Block: block, First: first, Count: count}
+			switch v := any(data).(type) {
+			case []uint32:
+				_, err := m.ApplyTaylorUnion32(v, workers, tile)
+				return err
+			case []uint64:
+				_, err := m.ApplyTaylorUnion64(v, workers, tile)
+				return err
+			}
+			return fmt.Errorf("CPU union slot width")
+		},
 		Blocks: func(data []Word, first, end int, inverse bool) error {
 			var err error
 			switch v := any(data).(type) {

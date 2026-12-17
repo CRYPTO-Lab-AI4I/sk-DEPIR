@@ -1393,8 +1393,19 @@ or-clmul. [Study and validation status](../../experiments/streaming-runtime-arit
 
 The experimental [Taylor union snapshot](../../experiments/streaming-taylor-union/report.md)
 retains the existing coalesced source representation through native CPU/GPU work,
-using shared read/interval geometry and the existing arithmetic recurrence. Only
-explicit backend APIs and benchmark fixtures select it; public streaming-client
-options/defaults are unchanged. Metadata/CPU reference checks precede GPU/runtime
-validation. Counts from the [true-domain audit](../../experiments/streaming-taylor-transfer/report.md#verified-result96906)
+using shared read/interval geometry and the existing arithmetic recurrence. It now has
+explicit per-transform streaming-client options; packed defaults are unchanged.
+Window CPU/GPU validation passed96918; coupled I/O/cache validation is pending. Counts from the [true-domain audit](../../experiments/streaming-taylor-transfer/report.md#verified-result96906)
 are payload estimates, not measured encoding gains.
+
+
+Union snapshots now have an explicit client selection:
+`Options.Prefix.TaylorSnapshot` and `Options.Full.TaylorSnapshot` accept `"union"`
+with coalesced reads; empty/`"packed"` retains the old path. The file adapter
+borrows one compact live prefix per scheduler ticket and never sends unused
+padding to the native callback. A consumed or failed snapshot cannot be replayed.
+CPU/GPU adapters share the existing source ordering and arithmetic; missing union
+callbacks are rejected before private-file mutation. No domain/extra persistent
+payload allocation is added. Existing staging admission remains unchanged.
+[CLI/API usage and limits](../../docs/streaming-client.md#explicit-taylor-snapshot-selection),
+[paired I/O/cache validation](../../experiments/streaming-union-client/report.md).
