@@ -1,0 +1,792 @@
+{
+  "Version": 1,
+  "Environment": "projected-HPC-four-workers-warmNFS",
+  "Revision": "1b4ff8514da8c6a4b0798f7c89411cef13bd6725",
+  "Budget": {
+    "Memory": {
+      "TotalBytes": 17179869184,
+      "HeadroomBytes": 3435973836
+    },
+    "TransportBytes": 268435456,
+    "LocalFileBytes": 0
+  },
+  "Variants": [
+    {
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "serialized",
+      "ResidentScope": "pipeline",
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    },
+    {
+      "ResidentFormat": "native",
+      "ResidentScope": "pipeline",
+      "GPUBlocks": true,
+      "FieldPacking": "byte",
+      "DiskMode": "reuse",
+      "Backend": "cuda",
+      "Workers": 4,
+      "Prefix": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 7,
+        "TaylorReads": "coalesced"
+      },
+      "Full": {
+        "TileBytes": 67108864,
+        "TransposeEdge": 2048,
+        "FuseLevels": 6,
+        "TaylorReads": "coalesced"
+      },
+      "Output": {
+        "RecordPacking": "byte",
+        "Mode": "bucket",
+        "BucketBits": 12,
+        "TagBytes": 4194304,
+        "BucketBytes": 262144,
+        "ChunkBytes": 65536
+      },
+      "HostBufferLimit": 0,
+      "BackendHostReserve": 33554432,
+      "DeviceMemoryLimit": 536870912,
+      "DeviceReserve": 67108864,
+      "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+      "CUDADevice": 0
+    }
+  ],
+  "Model": {
+    "Version": 1,
+    "Boundary": "range-encode",
+    "Environment": "projected-HPC-four-workers-warmNFS",
+    "Cases": [
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 12290723504
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 1250.3756262715842,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 12290723507
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 1490.852359428474,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6145361752
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 2000.41666502602,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 6145361753
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 2121.553873059843,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 3072680876
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 2293.3522854143457,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced",
+            "ResidentBytes": 3072680876
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 2699.623336036812,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 3319.144525945588,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "serialized",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 3319.144525945588,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      },
+      {
+        "Header": {
+          "Spec": {
+            "FieldDegree": 16,
+            "Dimension": 2,
+            "CurveDegree": 5
+          },
+          "Version": 2,
+          "CountBytes": 8,
+          "ExtensionBytes": 4,
+          "K": 918672421,
+          "N": 4294967296,
+          "Polynomial": 65581,
+          "Delta": 2048,
+          "Omega": 65536,
+          "POffset": 33,
+          "SpectrumOffset": 3674689721,
+          "Bytes": 20854558905
+        },
+        "Options": {
+          "ResidentFormat": "native",
+          "ResidentScope": "pipeline",
+          "GPUBlocks": true,
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 12,
+            "TagBytes": 4194304,
+            "BucketBytes": 262144,
+            "ChunkBytes": 65536
+          },
+          "HostBufferLimit": 13475459892,
+          "BackendHostReserve": 33554432,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "LocalSeconds": 3319.144525945588,
+        "Code": {
+          "Calls": 4973,
+          "Bytes": 20854558905
+        },
+        "Message": {
+          "Calls": 439,
+          "Bytes": 1837344842
+        },
+        "Upload": {
+          "Calls": 1,
+          "Bytes": 8589934592
+        },
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; projected s10 coupled coverage response; hypothetical transport",
+        "Uncertainty": "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"
+      }
+    ],
+    "Code": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0.005
+    },
+    "Message": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0.005
+    },
+    "Upload": {
+      "BytesPerSecond": 104857600,
+      "CallSeconds": 0
+    },
+    "CommitSeconds": 0.05,
+    "Provenance": "hypothetical100MiB/s service,5ms/fetch,50ms commit",
+    "Uncertainty": "Not measured network;baseline retains unseparated warm source service"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "status": "verified",
+  "job_id": "95592",
+  "revision": "82211fb4261ada656fb2f0b7d1a3a4243d1848a9",
+  "source_files": 1388,
+  "payload_bytes": 49528679,
+  "controller_seconds": 168.61688508000225,
+  "comparisons": [
+    {
+      "transform_private_io": {
+        "ReadBytes": 64225077,
+        "WriteBytes": 52235264
+      },
+      "pipeline_private_io": {
+        "ReadBytes": 68060460,
+        "WriteBytes": 53084160
+      },
+      "backend": "cpu",
+      "size": "partial",
+      "transform_seconds": 3.689160995,
+      "pipeline_seconds": 4.160251553,
+      "reduction_percent": -12.769585242782288,
+      "transform_resident_io": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 7726,
+        "ReadBytes": 57493698,
+        "WriteCalls": 7590,
+        "WriteBytes": 41225216,
+        "CachedReadBytes": 49523006,
+        "CachedWriteBytes": 41865216,
+        "LoadBytes": 5242880,
+        "FlushBytes": 5242880,
+        "Load": 1757166,
+        "Flush": 1826161
+      },
+      "pipeline_resident_io": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 9143,
+        "ReadBytes": 68060460,
+        "WriteCalls": 8989,
+        "WriteBytes": 53084160,
+        "CachedReadBytes": 40444743,
+        "CachedWriteBytes": 36822016,
+        "LoadBytes": 0,
+        "FlushBytes": 1048576,
+        "Load": 0,
+        "Flush": 475556
+      },
+      "transform_host_bytes": 17027079,
+      "pipeline_host_bytes": 17027079
+    },
+    {
+      "transform_private_io": {
+        "ReadBytes": 17741427,
+        "WriteBytes": 22020096
+      },
+      "pipeline_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "backend": "cpu",
+      "size": "full",
+      "transform_seconds": 1.632253819,
+      "pipeline_seconds": 1.544082827,
+      "reduction_percent": 5.401794192401887,
+      "transform_resident_io": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 5,
+        "ReadBytes": 11010048,
+        "WriteCalls": 5,
+        "WriteBytes": 11010048,
+        "CachedReadBytes": 101773824,
+        "CachedWriteBytes": 77847552,
+        "LoadBytes": 11010048,
+        "FlushBytes": 11010048,
+        "Load": 5429229,
+        "Flush": 3604405
+      },
+      "pipeline_resident_io": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 1012886
+      },
+      "transform_host_bytes": 19123207,
+      "pipeline_host_bytes": 19124231
+    },
+    {
+      "transform_private_io": {
+        "ReadBytes": 64225077,
+        "WriteBytes": 52235264
+      },
+      "pipeline_private_io": {
+        "ReadBytes": 68060460,
+        "WriteBytes": 53084160
+      },
+      "backend": "cuda",
+      "size": "partial",
+      "transform_seconds": 2.878401873,
+      "pipeline_seconds": 2.7758141849999998,
+      "reduction_percent": 3.5640502100243165,
+      "transform_resident_io": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 7726,
+        "ReadBytes": 57493698,
+        "WriteCalls": 7590,
+        "WriteBytes": 41225216,
+        "CachedReadBytes": 49523006,
+        "CachedWriteBytes": 41865216,
+        "LoadBytes": 5242880,
+        "FlushBytes": 5242880,
+        "Load": 1355323,
+        "Flush": 1625559
+      },
+      "pipeline_resident_io": {
+        "ResidentBytes": 1048576,
+        "ReadCalls": 9143,
+        "ReadBytes": 68060460,
+        "WriteCalls": 8989,
+        "WriteBytes": 53084160,
+        "CachedReadBytes": 40444743,
+        "CachedWriteBytes": 36822016,
+        "LoadBytes": 0,
+        "FlushBytes": 1048576,
+        "Load": 0,
+        "Flush": 401837
+      },
+      "transform_host_bytes": 17027079,
+      "pipeline_host_bytes": 17027079
+    },
+    {
+      "transform_private_io": {
+        "ReadBytes": 17741427,
+        "WriteBytes": 22020096
+      },
+      "pipeline_private_io": {
+        "ReadBytes": 0,
+        "WriteBytes": 3145728
+      },
+      "backend": "cuda",
+      "size": "full",
+      "transform_seconds": 0.582771042,
+      "pipeline_seconds": 0.538818841,
+      "reduction_percent": 7.541932908876414,
+      "transform_resident_io": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 5,
+        "ReadBytes": 11010048,
+        "WriteCalls": 5,
+        "WriteBytes": 11010048,
+        "CachedReadBytes": 101773824,
+        "CachedWriteBytes": 77847552,
+        "LoadBytes": 11010048,
+        "FlushBytes": 11010048,
+        "Load": 2669191,
+        "Flush": 3710275
+      },
+      "pipeline_resident_io": {
+        "ResidentBytes": 3145728,
+        "ReadCalls": 0,
+        "ReadBytes": 0,
+        "WriteCalls": 1,
+        "WriteBytes": 3145728,
+        "CachedReadBytes": 108505203,
+        "CachedWriteBytes": 88857600,
+        "LoadBytes": 0,
+        "FlushBytes": 3145728,
+        "Load": 0,
+        "Flush": 1039001
+      },
+      "transform_host_bytes": 19123207,
+      "pipeline_host_bytes": 19124231
+    }
+  ],
+  "scope": "Coefficient-stage CPU/GPU microbenchmarks on retained genuine s10 code/input,zero/partial/full transform versus persistent workspace cache. Setup and canonical-oracle validation outside timer;preparation,five FFTs,two products,promotion,final flush/fsync inside. Independent s4/s18 prefix-convolution and focused race checks. No full-size encoding,performance model/default promotion or disk-capacity saving."
+}

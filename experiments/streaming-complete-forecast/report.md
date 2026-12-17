@@ -1,6 +1,6 @@
 # Complete streaming cost forecasts across host RAM
 
-STREAM-101,December17,2026. **Prepared offline study; predictions pending.**
+STREAM-101,December17,2026. **forecast-02 passed:135 admitted model scenarios and45 explicitly projected configurations. Wide coupled profile pending.**
 [Runner](run.py), [projection assumptions](model.py), [arithmetic checks](test_model.py),
 [shared planner/configuration replay](../../encoding/liftrs-shared/streaming_complete_forecast_test.go),
 [active plan](../../docs/streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
@@ -114,3 +114,68 @@ CPU/GPU metadata regressions prove fit and stable adjustment,and reject unrelate
 bad options. No production encoder/default or physical allocation changes.
 Use fresh forecast-02 for the complete grid;initial Python scalar syntax and
 omitted-zero-field summary accesses were also corrected in bounded local checks.
+
+
+## Complete grid result
+
+[Summary table](runs/forecast-02/summary.md), [full resource/stage records](runs/forecast-02/grid.json),
+[evidence/command/scaling checks](runs/forecast-02/results.json), [model inputs](runs/forecast-02/input.json),
+[test log](runs/forecast-02/tests.log). Source1b4ff851.135 scenarios cover the
+primary grid and10/20/30% headroom;45 explicitly projected JSON configurations
+loaded and reranked identically through the public client. This validates model
+serialization/admission,not target-RAM speedups. No numerical encoding was run.
+Coupled source/profile/library/payload seals95592/95609 reverified. All target
+resource/traffic ledgers come from existing Go planners. CPU-only uses no CUDA.
+
+With20% headroom(min2 GiB),256 MiB transport reserve and fixed measured tile/output
+settings,the16/24/32/48/64-GiB allowances leave about11/18/24/37/50 GiB for application
+pipeline cache. s16 full native16-GiB coverage fits24 GiB;s17/s18 remain partial
+through64 GiB. CPU native-file costs and changed tile/vector schedules remain
+unknown. Current byte-record plans give20 GiB work at s16 for both field formats,
+80/128 GiB compact/native at s17,and384/512 GiB at s18. Older32-GiB s16 disk models
+used different record layouts;do not transfer them to these recipes.
+
+### Conditional s18 complete-time scenarios
+
+All figures below are **hypotheses including assumed transport**,not measured
+s18 runtime or new validated ETAs. Four workers,one H200 for GPU. The no-response
+scenario is89.74 hours CPU/32.01 hours GPU compact at every allowance;native-file
+GPU baseline28.02 hours,with512 GiB private work. Compact work384 GiB. Hypothetical
+transport contributes about2.35 hours,so do not compare these complete times to
+older encoding-only87.4/26–30-hour figures without correcting boundaries.
+
+| Total RAM | Planned application cache | CPU compact nominal | GPU compact nominal | GPU native-file reference scenario |
+|---|---|---|---|---|
+|16 GiB |11.27 GiB |87.76 hours |30.75 hours |28.02 hours |
+|24 GiB |17.67 GiB |86.64 hours |30.03 hours |28.02 hours |
+|32 GiB |24.07 GiB |85.51 hours |29.31 hours |28.02 hours |
+|48 GiB |36.87 GiB |83.27 hours |27.88 hours |28.02 hours |
+|64 GiB |49.67 GiB |81.02 hours |26.44 hours |28.02 hours |
+
+Half-response scenarios lie halfway between nominal/no-response;headroom variants
+change admitted cache. These are assumption sensitivities,not confidence intervals.
+No automatic native-cache recommendation follows:s18 native versus serialized
+partial response and compact GPU versus native-file ordering depend on the s10
+transfer hypothesis. s16 full-coverage scenarios are especially optimistic:
+~1.16-hour CPU/~0.32-hour compact GPU complete model at24 GiB+,compared with
+~3.93/~1.01-hour no-response scenarios. They need field-width/coupling evidence.
+The real GPU native s16 encoding was0.866 hours before hypothetical transport.
+
+### Independent consistency limits and next decision
+
+Historical NlogN/width scaling GPU native s16→s17 predicts23,324.85 seconds versus
+21,815.00 measured(+6.92%);CPU s15→s17 predicts114,041.07 versus74,281.29(+53.53%).
+These are cross-schedule/revision/field checks,not controlled RAM validation.
+The CPU discrepancy rules out treating the scaling law as accurate generally;
+CPU s16 is a weak historical projection. s18 instead uses same-width s17 anchors
+but changes fused settings for admission,and still lacks independent size validation.
+No anchor matching itself is counted as a held-out test. Existing small complete
+client95580 residuals and transform95052/96202 residuals retain their own scopes.
+
+A [bounded wide coupled profile](../streaming-coupled-cache/report.md) is now the
+next decision-changing measurement:real s16/s18 fields,low cache fractions matching
+24–64-GiB s18 and full s16 coverage,on both backends. It can falsify the normalized
+s10 response without launching a full encoding. Its synthetic sparse-generator
+scope and remaining geometry/storage uncertainty stay explicit. Retain the known
+fitting path unless stronger evidence supports changing it. Ordinary defaults and
+measured full-size scaling rows remain unchanged.

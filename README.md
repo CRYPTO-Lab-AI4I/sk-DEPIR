@@ -72,6 +72,8 @@ Reuse existing full runs and decision-changing microbenchmarks before further
 isolated optimization;broader hardware calibration follows the HPC model.
 [Complete forecast methodology and evidence](experiments/streaming-complete-forecast/report.md)
 separates exact capacity plans from RAM/runtime hypotheses.
+[RAM-budget forecast tables](docs/encoding-budget-forecasts.md) cover16–64 GiB,
+with projected modes and uncertainty distinct from verified full-size results.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

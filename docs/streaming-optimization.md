@@ -1463,3 +1463,24 @@ No new GPU allocation or encoding run. Next expand complete forecasts from
 coupled-coefficient profiles and independent complete endpoints,with all remaining
 setup/output/transport and any geometry/lifetime projection explicit. Unsupported
 combinations remain unknown;do not apply independent FFT gains to pipeline caches.
+
+
+### Complete scenarios and decision-changing profile (STREAM-101)
+
+[135-row forecast study](../experiments/streaming-complete-forecast/report.md#complete-grid-result)
+and [visible budget table](encoding-budget-forecasts.md) now cover the requested
+s16–s18 ×16/24/32/48/64-GiB grid with headroom sensitivity.45 projected configs
+replay through the existing client;no model-less selection or default promotion.
+Separate baseline stage clocks from hypothetical transfer and coupled-cache
+response. Historical GPU cross-size sanity residual6.92% versus CPU53.53% exposes
+how limited an unqualified NlogN law would be. s18 fixed64-MiB tiles need fused
+levels6/5 rather than s17 levels7/6;this schedule adjustment is projected and
+checked by metadata admission,not a new measured s18 run.
+
+Nominal compact GPU complete time at48–64 GiB approaches/crosses the native-file
+baseline,but this relies on transferred s10 low-fraction cache behavior. s16 at
+24 GiB also crosses a full native coverage threshold. These are material decisions,
+so the next [bounded coupled profile](../experiments/streaming-coupled-cache/report.md)
+measures real s16/s18 field arithmetic at the relevant cache fractions,on both
+backends. Uses a synthetic five-FFT coefficient operator with independent checks,
+not full preprocessing/encoding. Existing resource caps remain unchanged.

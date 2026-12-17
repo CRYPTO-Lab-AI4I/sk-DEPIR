@@ -1342,3 +1342,13 @@ CPU/GPU curves with exact geometry/environment and explicit boundary;it is not a
 complete client forecast or native/pipeline-cache model. [Usage/limits](../../docs/streaming-transport.md#component-calibration-boundaries),
 [source](streaming_transform_model.go), [tests](streaming_transform_model_test.go),
 [reusable import](../../experiments/streaming-transform-calibration/report.md).
+
+
+[Complete RAM-grid forecasts](../../experiments/streaming-complete-forecast/report.md)
+reuse the public planner/ranker/configuration without numeric execution. Models
+and native/serialized cache gains remain explicitly projected;45 opt-in configs
+are reranked offline and do not change defaults. [Visible tables](../../docs/encoding-budget-forecasts.md).
+The [coupled-cache test fixture](../../experiments/streaming-coupled-cache/report.md)
+uses bounded real-field polynomial operators rather than a canonical Lift-RS
+artifact;it never relaxes public source validation or claims protocol encoding.
+Tiny direct-Go checks and resident-matrix references precede both backend profiles.
