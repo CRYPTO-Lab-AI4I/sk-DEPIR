@@ -27,7 +27,9 @@ The [explicit client snapshot option](docs/streaming-client.md#explicit-taylor-s
 now retains both modes; [coupled I/O validation96922](experiments/streaming-union-client/report.md#verified-result96922)
 passed both backends, reducing Taylor-phase time 15–17% CPU / 36–39% GPU.
 The RAM table now includes conditional Taylor-only projections and packed
-alternatives. No new encoder default or measured full-size speedup is claimed.
+alternatives. No new encoder default or measured full-size speedup is claimed. The
+[next bounded conversion check](experiments/streaming-union-codec/report.md)
+reuses existing codecs on the selected union path.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

@@ -12,6 +12,7 @@ import (
 	"math/bits"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -162,6 +163,24 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	defer owner.close()
+	// Test-only policy: reuse the existing codec callbacks,with call counts to
+	// prove wide private conversion is reached. No public client/default change.
+	codecMode := os.Getenv("PIR_COUPLED_FIELD_CODEC")
+	var decodeCalls, encodeCalls atomic.Uint64
+	switch codecMode {
+	case "", "go":
+	case "native", "native-decode":
+		codec := cppFieldWordCodec(codecMode == "native-decode")
+		decode, encode := codec.Decode, codec.Encode
+		codec.Decode = func(out []uint64, in []byte, bits int) error { decodeCalls.Add(1); return decode(out, in, bits) }
+		if encode != nil {
+			codec.Encode = func(out []byte, in []uint64, bits int) error { encodeCalls.Add(1); return encode(out, in, bits) }
+		}
+		owner.backend.Prefix.FieldCodec = codec
+		owner.backend.Full.FieldCodec = codec
+	default:
+		t.Fatal("unsupported coupled field codec", codecMode)
+	}
 	setupSeconds := time.Since(setup).Seconds()
 	stored := (uint64(2*h.Spec.FieldDegree) + 7) / 8
 	cachedWidth := stored
@@ -226,7 +245,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	streamTileEvent(fmt.Sprintf("coupled-s%d-%s", h.Spec.FieldDegree, name), "verified", h.N, h.N, "coefficients", nil)
-	return map[string]any{"taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
+	return map[string]any{"field_codec": codecMode, "codec_decode_calls": decodeCalls.Load(), "codec_encode_calls": encodeCalls.Load(), "taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {

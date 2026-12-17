@@ -55,7 +55,12 @@ func checkStreamingUnionCoefficients(t *testing.T, backend string) {
 			format  string
 			percent int
 		}{{"serialized", 0}, {"serialized", 30}, {"native", 30}} {
-			measureCoupledComponent(t, fixture, backend, choice.format, choice.percent, 0)
+			row := measureCoupledComponent(t, fixture, backend, choice.format, choice.percent, 0)
+			if codec := os.Getenv("PIR_COUPLED_FIELD_CODEC"); codec == "native" || codec == "native-decode" {
+				if row["codec_decode_calls"].(uint64) == 0 || (row["codec_encode_calls"].(uint64) > 0) != (codec == "native") {
+					t.Fatal("requested wide codec was not exercised", backend, codec, choice)
+				}
+			}
 		}
 	}
 }

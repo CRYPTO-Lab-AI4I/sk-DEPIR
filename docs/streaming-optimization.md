@@ -1708,3 +1708,17 @@ nor a full database benchmark. A matched coupled operator under the newly select
 union/clmul schedule can determine whether conversion is worth exposing to clients.
 Measure both backends and keep source/layout/private-I/O/setup boundaries explicit.
 No principal-buffer/disk trade-off or default change is authorized by a projection.
+
+
+### Residual conversion under union/clmul (STREAM-115)
+
+[Coupled three-policy study](../experiments/streaming-union-codec/report.md):
+reuse verified Go/native-both/native-decode codecs, actual byte I/O/cache and the
+current union/clmul coefficient path. This closes a combined-path gap, not another
+kernel/directional-transform sweep. Call counters prove native conversion and
+Go-writer fallback; compare both CPU/GPU and preserve phase boundaries. Expected
+benefit may be modest. No new buffers, public option, default or forecast price;
+existing caps and fitting alternatives remain unchanged. Tiny wide unfused/private
+cache references and codec error checks precede timed work. A three-arm summary
+regression caught a shared two-arm summarizer assumption locally before admission;
+no allocation spent on that controller issue.

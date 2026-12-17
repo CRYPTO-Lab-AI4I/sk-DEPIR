@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 22:59 | STREAM-115 | Started | [Measure existing native conversion on the union client path](2026-12-17-2259-codex-stream-115-started.md) |
 | 2026-12-17 22:58 | STREAM-114 | Completed | [96922 verified; current RAM table and phase-aware configs updated](2026-12-17-2258-codex-stream-114-completed.md) |
 | 2026-12-17 22:49 | STREAM-114 | Started | [Verify96922 and price supported union Taylor choices](2026-12-17-2249-codex-stream-114-started.md) |
 | 2026-12-17 22:40 | STREAM-113 | Handoff | [96918 verified; configurable client I/O/cache job96922 submitted](2026-12-17-2240-codex-stream-113-handoff.md) |

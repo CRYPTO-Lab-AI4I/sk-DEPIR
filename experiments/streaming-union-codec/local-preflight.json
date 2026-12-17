@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-17T23:04:23.558116+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "89138c4523ed82814db30389c1637109bc1ddb9916405b6f7d37daf34fb27d87",
+    "encoding/liftrs-shared/streaming_taylor_snapshot_cpp_test.go": "0d2fc161969bed1b0d49997f57914af7720d21f5f5a3fcf706eb420cdb4024ca",
+    "experiments/streaming-union-codec/run.py": "b8a1784a0583c02224a8bb166c6356ad5bd3fe8eaa7197982ae06b4afe2340b6",
+    "experiments/streaming-union-codec/test_controller.py": "5102e16f063ddaefca9ca1405369c017f809d11cbdda56db10078680808902a8"
+  },
+  "checks": [
+    {
+      "command": "PIR_COUPLED_FIELD_CODEC=native PIR_COUPLED_CPU_ARITHMETIC=clmul GOCACHE=/tmp/sk-depir-go-cache GOTOOLCHAIN=local CGO_ENABLED=1 GOMAXPROCS=2 GOPROXY=off GOSUMDB=off timeout 29s .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test -tags liftrs_cpp ./encoding/liftrs-shared -run '^TestStreaming(UnionCoefficientsCPU|FieldCodecFiveBytes|FieldCodecCallbacks)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.033s;actual native decode/encode call proofs and independent wide byte-I/O/cache output passed"
+    },
+    {
+      "command": "PIR_COUPLED_FIELD_CODEC=native-decode PIR_COUPLED_CPU_ARITHMETIC=clmul go test -tags liftrs_cpp ./encoding/liftrs-shared -run '^TestStreaming(UnionCoefficientsCPU|FieldCodecFiveBytes|FieldCodecCallbacks)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "final decoder-only/native-call and Go-encode fallback proof passed;see submission preflight for latency"
+    },
+    {
+      "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared ./cmd/pir-encode -run focused model/snapshot/range/codec/CLI tests -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.028/0.016s"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s experiments/streaming-union-codec -p test_controller.py",
+      "exit_code": 0,
+      "result": "two tests pass;three-way summary,policy/call-proof mutation rejection,budget and selector coverage"
+    }
+  ],
+  "scope": "Local CPU/wide private-I/O/callback proofs and ordinary builds only. GPU device and24-case timings run in admitted allocation. Existing native codec kernels/ABI unchanged. One local inherited two-arm summary mismatch was fixed before admission."
+}

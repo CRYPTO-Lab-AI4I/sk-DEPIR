@@ -3459,3 +3459,10 @@ Current s18 complete-cost scenarios are 69.94–73.50 hours CPU / 24.61–27.86 
 compact GPU across 16–64 GiB RAM. These remain conditional hypotheses; native-file
 union, portable CPU-union and s16 union complete prices are unknown. No extra
 principal buffers, disk capacity, device cap or new full-size validation is claimed.
+
+
+Next bounded component: [existing codec policies under union/clmul](../experiments/streaming-union-codec/report.md).
+Compare Go, native-both and native-decode/Go-encode with actual byte I/O/cache
+on CPU/GPU. This reuses verified kernels rather than repeating their sweep or
+launching full databases. No new public mode, forecast gain or resource capacity
+is claimed before results.
