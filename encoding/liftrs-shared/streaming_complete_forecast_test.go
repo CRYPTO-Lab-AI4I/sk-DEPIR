@@ -45,6 +45,27 @@ func completeForecastRatio(points []completeForecastPoint, coverage float64) flo
 	return math.NaN()
 }
 
+// Preserve64-MiB tiles when wider geometry makes the prior fused block too
+// large. The shared validator determines fit; the changed target schedule is
+// explicitly a projection,not an unchanged measured tuning.
+func completeForecastSchedule(h ScalingCodeHeader, o StreamingClientOptions) (StreamingClientOptions, bool, error) {
+	original := o
+	for {
+		trial := o
+		trial.HostBufferLimit = 16 << 30
+		_, err := PlanStreamingClient(h, trial)
+		if err == nil {
+			o.HostBufferLimit = 0
+			return o, o.Prefix.FuseLevels != original.Prefix.FuseLevels || o.Full.FuseLevels != original.Full.FuseLevels, nil
+		}
+		if err.Error() != "file FFT vector/fused block capacity" || (o.Prefix.FuseLevels == 0 && o.Full.FuseLevels == 0) {
+			return o, false, err
+		}
+		o.Prefix.FuseLevels = max(0, o.Prefix.FuseLevels-1)
+		o.Full.FuseLevels = max(0, o.Full.FuseLevels-1)
+	}
+}
+
 func TestStreamingCompleteForecastGrid(t *testing.T) {
 	manifest, out := os.Getenv("PIR_COMPLETE_FORECAST_INPUT"), os.Getenv("PIR_COMPLETE_FORECAST_OUT")
 	if manifest == "" || out == "" {
@@ -92,8 +113,10 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 			for _, reservePercent := range []uint64{10, 20, 30} {
 				total := ram << 30
 				budget := StreamingRangeMemoryBudget{Memory: StreamingMemoryBudget{TotalBytes: total, HeadroomBytes: max(2<<30, total*reservePercent/100)}, TransportBytes: 256 << 20}
-				o := item.Options
-				o.HostBufferLimit = 0
+				o, adjusted, scheduleErr := completeForecastSchedule(h, item.Options)
+				if scheduleErr != nil {
+					t.Fatal(scheduleErr)
+				}
 				variants := []StreamingClientOptions{o}
 				if item.Family == "compact" {
 					for _, format := range []string{"serialized", "native"} {
@@ -153,7 +176,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
-					t.Fatal("forecast admission", item.S, item.Backend, item.Family, ram, e)
+					t.Fatal("forecast admission", item.S, item.Backend, item.Family, ram, e, ranked.Rejected, ranked.Uncalibrated)
 				}
 				chosen := ranked.Choices[0]
 				base, e := PlanStreamingRangeClient(code, message, ranked.Choices[0].Plan.Numerical.Options)
@@ -181,7 +204,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				if chosen.Plan.HostBytes+budget.Memory.HeadroomBytes+budget.TransportBytes > total {
 					t.Fatal("budget escaped")
 				}
-				record := map[string]any{"s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				record := map[string]any{"target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
 				if reservePercent == 20 && input.AllowProjectionConfigs {
 					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: "projected-HPC-four-workers-warmNFS", Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
@@ -232,5 +255,31 @@ func TestStreamingCompleteForecastResponse(t *testing.T) {
 	curve := []completeForecastPoint{{0, 1}, {.25, .9}, {1, .5}}
 	if completeForecastRatio(curve, .125) != .95 || completeForecastRatio(curve, 1) != .5 || !math.IsNaN(completeForecastRatio(curve, 1.1)) {
 		t.Fatal("normalized coupled interpolation")
+	}
+}
+
+func TestStreamingCompleteForecastSchedule(t *testing.T) {
+	h, _, err := canonicalScalingCodeHeader(18, 5, (uint64(1)<<36)/5, uint64(1)<<36)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+		o.Prefix.TileBytes, o.Full.TileBytes = 64<<20, 64<<20
+		o.Prefix.FuseLevels, o.Full.FuseLevels = 7, 6
+		o.Output = StreamingOutputOptions{Mode: "bucket", BucketBits: 12, TagBytes: 4 << 20, BucketBytes: 256 << 10, ChunkBytes: 64 << 10, RecordPacking: "byte"}
+		o.DiskMode, o.FieldPacking = "reuse", "byte"
+		got, changed, err := completeForecastSchedule(h, o)
+		if err != nil || !changed || got.Prefix.FuseLevels != 6 || got.Full.FuseLevels != 5 || got.Prefix.TileBytes != o.Prefix.TileBytes {
+			t.Fatal("s18 fixed-tile admission", backend, got, changed, err)
+		}
+		_, again, err := completeForecastSchedule(h, got)
+		if err != nil || again {
+			t.Fatal("schedule unstable", err)
+		}
+		got.Full.TaylorReads = "invalid"
+		if _, _, err = completeForecastSchedule(h, got); err == nil {
+			t.Fatal("unrelated invalid option swallowed")
+		}
 	}
 }

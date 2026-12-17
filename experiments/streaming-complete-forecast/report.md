@@ -100,3 +100,17 @@ cross-field/coupled-response assumption determines the winner,prepare a bounded
 paired CPU/GPU component measurement for that assumption. Do not launch full
 encoding at every RAM point. Keep unranked schedules,uncalibrated CPU native-file
 costs,source cache state and consumer hardware limitations visible.
+
+
+## Static s18 schedule discovery
+
+Initial forecast-01 failed metadata admission before any numerical work:the s17
+prefix/full fused levels7/6 require blocks larger than64-MiB tiles at s18.
+[Original preflight](runs/forecast-01/results.json), [log](runs/forecast-01/tests.log).
+Preserve the partial export as incomplete evidence. The revised forecaster asks
+the shared validator to reduce fused levels while retaining64-MiB tiles;s18 needs
+6/5. This target tuning is explicitly projected,not an unchanged measured recipe.
+CPU/GPU metadata regressions prove fit and stable adjustment,and reject unrelated
+bad options. No production encoder/default or physical allocation changes.
+Use fresh forecast-02 for the complete grid;initial Python scalar syntax and
+omitted-zero-field summary accesses were also corrected in bounded local checks.

@@ -1,0 +1,8 @@
+=== RUN   TestStreamingCompleteForecastGrid
+    streaming_complete_forecast_test.go:156: forecast admission 18 cpu compact 16 <nil>
+--- FAIL: TestStreamingCompleteForecastGrid (0.34s)
+=== RUN   TestStreamingCompleteForecastResponse
+--- PASS: TestStreamingCompleteForecastResponse (0.00s)
+FAIL
+FAIL	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	0.342s
+FAIL

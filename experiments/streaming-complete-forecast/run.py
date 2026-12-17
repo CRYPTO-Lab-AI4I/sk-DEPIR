@@ -60,13 +60,13 @@ def main():
   p=row['nominal_choice']['Plan'];b=row['budget']
   assert p['HostBytes']+b['Memory']['HeadroomBytes']+b['TransportBytes']<=b['Memory']['TotalBytes']
   assert row['s']in(16,17,18)and row['RAM_GiB']in(16,24,32,48,64)
-  if row['family']=='native':assert p['Numerical']['ResidentPoolBytes']==0
+  if row['family']=='native':assert p['Numerical'].get('ResidentPoolBytes',0)==0
  record=dict(status='passed',revision=revision,command=cmd,sources=seals,source_s18_header=dict(path=str(S18_CODE),bytes=S18_CODE.stat().st_size,scope='Read canonical53-byte header/extent only;whole artifact verification remains published85695 evidence,not repeated here.'),historical_checks=checks,rows=len(rows),projection_configs=a.allow_projection_configs,scope='Exact resource/traffic plans plus explicit coupled coverage/NlogN hypotheses and hypothetical serial transport. Not measured target RAM speedups,consumer predictions,default promotion or a conservative runtime bound.')
  (out/'results.json').write_text(json.dumps(record,indent=2)+'\n')
  summary=['# Complete forecast grid','', 'All times below are hypotheses in hours. Four CPU workers;one H200 for CUDA.20% headroom(min2 GiB),256 MiB transport reserve,4-MiB verified chunks,assumed100 MiB/s input/output +5 ms/fetch +50-ms commit.','', '|s|Backend / family|RAM GiB|Nominal cache GiB / format|Peak work GiB|No cache-response hours|Nominal hours|','|---|---|---|---|---|---|---|']
  for row in rows:
   if row['reserve_percent']!=20:continue
-  choice=row['nominal_choice'];p=choice['Plan'];o=p['Numerical']['Options'];summary.append(f'|{row["s"]}|{row["backend"]} / {row["family"]}|{row["RAM_GiB"]}|{p["Numerical"]["ResidentPoolBytes"]/model.GIB:.2f} / {o.get("ResidentFormat")or"none"}|{p["LocalFileBytes"]/model.GIB:.2f}|{row["baseline_complete_seconds"]/3600:.2f}|{choice["Estimate"]["Seconds"]/3600:.2f}|')
+  choice=row['nominal_choice'];p=choice['Plan'];o=p['Numerical']['Options'];summary.append(f'|{row["s"]}|{row["backend"]} / {row["family"]}|{row["RAM_GiB"]}|{p["Numerical"].get("ResidentPoolBytes",0)/model.GIB:.2f} / {o.get("ResidentFormat")or"none"}|{p["LocalFileBytes"]/model.GIB:.2f}|{row["baseline_complete_seconds"]/3600:.2f}|{choice["Estimate"]["Seconds"]/3600:.2f}|')
  (out/'summary.md').write_text('\n'.join(summary)+'\n');print(json.dumps(dict(status='passed',rows=len(rows),projection_configs=len(list(out.glob('projection-*.json'))),results=str(out))))
 
 

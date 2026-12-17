@@ -1,0 +1,6 @@
+{
+  "status": "failed-offline-preflight",
+  "revision": "faa01494",
+  "cause": "Copied s17 fused blocks exceed s18 64-MiB tile capacity;all s18 variants rejected by shared planner before any numerical execution. Earlier partial projection configs are incomplete evidence,not an admitted deployment.",
+  "scope": "Metadata-only export failure,no encoding/GPU allocation;preserved input/test logs and partial configs."
+}
