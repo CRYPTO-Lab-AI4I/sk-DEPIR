@@ -10,6 +10,8 @@ ROOT=HERE.parents[1]
 OLD=runpy.run_path(str(ROOT/'experiments/streaming-coupled-cache/run.py'))
 COMMON,BASE=OLD['COMMON'],OLD['BASE']
 NUMERICAL='TestStreamingArithmeticProfile'
+VARIANTS=(('baseline','-DLIFTRS_FIELD_SHORTCUTS=0'),('candidate','-DLIFTRS_FIELD_SHORTCUTS=1'))
+MODE_PREFLIGHT=None
 
 
 def verify_one(rows):
@@ -42,15 +44,17 @@ BASE['main'].__globals__['HERE']=HERE
 def workload(run,source,cache,out,record,env,go):
     rows=[];payloads={};record['versions']={}
     env['GOMAXPROCS']='4'
-    for mode,value in (('baseline','0'),('candidate','1')):
+    for mode,defines in VARIANTS:
         subcache,subout=cache/mode,out/mode
         subcache.mkdir();subout.mkdir()
-        env.update(CGO_ENABLED='1',CGO_CXXFLAGS='-O2 -g -DLIFTRS_FIELD_SHORTCUTS='+value)
+        env.update(CGO_ENABLED='1',CGO_CXXFLAGS='-O2 -g '+defines)
         subrecord={}
         def prefixed(label,*args):return run(mode+'-'+label,*args)
         oracle=subcache/'arithmetic-check'
-        prefixed('oracle-build',['g++','-std=c++17','-O2','-I',str(source),'-DLIFTRS_FIELD_SHORTCUTS='+value,'experiments/streaming-arithmetic/check.cpp','-o',oracle],source,30)
+        prefixed('oracle-build',['g++','-std=c++17','-O2','-I',str(source),*defines.split(),'experiments/streaming-arithmetic/check.cpp','-o',oracle],source,30)
         prefixed('oracle',[oracle],source,15)
+        if MODE_PREFLIGHT is not None:
+            MODE_PREFLIGHT(prefixed,source,subcache,subout,subrecord,defines)
         prefixed('arithmetic-checks',[go,'test','-tags','liftrs_cpp','./encoding/liftrs-cpp','-run','^(TestBoundedCPUPointwise|TestWidePlan)$','-count=1','-timeout=30s'],source,180)
         COMMON['workload'](prefixed,source,subcache,subout,subrecord,env,go)
         subrecord['CGO_CXXFLAGS']=env['CGO_CXXFLAGS']

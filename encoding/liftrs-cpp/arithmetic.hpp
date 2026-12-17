@@ -42,10 +42,14 @@ ProductT<Word> constant_product(const FieldT<Word> &field, Word coefficient) {
     unsigned width = 0;
     for (auto q = field.q; q > 1; q >>= 1)
       ++width;
-    product.rows.resize(((width + 3) / 4) * 16);
+    // Wider native-owned tables are an explicit build option. Their payload is
+    // included by existing rows.capacity accounting;preparation and cache cost
+    // must be measured together with the shorter lookup loop.
+    constexpr unsigned bits = LIFTRS_PRODUCT_BITS, cells = 1u << bits;
+    product.rows.resize(((width + bits - 1) / bits) * cells);
     for (size_t j = 0; j < product.rows.size(); ++j)
-      product.rows[j] =
-          field.mul(coefficient, (Word(j % 16) << (4 * (j / 16))) & Word(field.q - 1));
+      product.rows[j] = field.mul(
+          coefficient, (Word(j % cells) << (bits * (j / cells))) & Word(field.q - 1));
   }
   return product;
 }

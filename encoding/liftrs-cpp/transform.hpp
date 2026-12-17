@@ -16,6 +16,14 @@
 #if LIFTRS_FIELD_SHORTCUTS != 0 && LIFTRS_FIELD_SHORTCUTS != 1
 #error "LIFTRS_FIELD_SHORTCUTS must be0 or1"
 #endif
+// Only native-owned constant tables may use8-bit chunks. Imported Go tables
+// remain4-bit and their existing size/representation is unchanged.
+#ifndef LIFTRS_PRODUCT_BITS
+#define LIFTRS_PRODUCT_BITS 4
+#endif
+#if LIFTRS_PRODUCT_BITS != 4 && LIFTRS_PRODUCT_BITS != 8
+#error "LIFTRS_PRODUCT_BITS must be4 or8"
+#endif
 namespace liftrs {
 template <class Word> struct FieldT {
   static_assert(std::is_same_v<Word, uint32_t> || std::is_same_v<Word, uint64_t>);
@@ -49,7 +57,7 @@ template <class Word> struct FieldT {
     const uint32_t mask = (1u << s) - 1, aa = a & mask, ab = a >> s, ba = b & mask,
                    bb = b >> s;
     const uint32_t ac = base_mul(aa, ba), bd = base_mul(ab, bb);
-    #if LIFTRS_FIELD_SHORTCUTS
+#if LIFTRS_FIELD_SHORTCUTS
     // Multiplication is commutative. Iterating over the public fixed delta,
     // usually small,avoids iterating over every bit of the variable product bd.
     const uint32_t scaled = base_mul(bd, delta);
@@ -71,6 +79,18 @@ template <class Word> struct ProductT {
     if (rows.empty())
       return f.mul(coefficient, x);
     Word y = 0;
+#if LIFTRS_PRODUCT_BITS == 8
+    // Supported fields have at most40 bits:4-bit tables have <=160 cells,
+    // while8-bit tables have >=256. This disjoint size range distinguishes
+    // native byte tables without changing ProductT or imported-table layout.
+    if (rows.size() >= 256) {
+      for (size_t j = 0; j < rows.size(); j += 256) {
+        y ^= rows[j + (x & 255)];
+        x >>= 8;
+      }
+      return y;
+    }
+#endif
     for (size_t j = 0; j < rows.size(); j += 16) {
       y ^= rows[j + (x & 15)];
       x >>= 4;

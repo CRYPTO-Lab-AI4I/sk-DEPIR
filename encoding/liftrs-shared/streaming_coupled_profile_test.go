@@ -219,7 +219,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	streamTileEvent(fmt.Sprintf("coupled-s%d-%s", h.Spec.FieldDegree, name), "verified", h.N, h.N, "coefficients", nil)
-	return map[string]any{"s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
+	return map[string]any{"s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {

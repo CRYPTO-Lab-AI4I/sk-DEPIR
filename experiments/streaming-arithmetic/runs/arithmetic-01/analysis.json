@@ -1,0 +1,99 @@
+{
+  "status": "verified",
+  "job_id": "96880",
+  "revision": "34b9a70dffcd790f1f0c9d2ac8700ed0a32c67d4",
+  "source_files": 1464,
+  "payloads": 48,
+  "controller_seconds": 421.68972541502444,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 17.013385544,
+      "candidate_seconds": 16.130700058,
+      "change_percent": -5.188182467958535,
+      "baseline_setup_seconds": 0.005660194,
+      "candidate_setup_seconds": 0.003788967,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 10.164145459,
+      "candidate_seconds": 11.441393378,
+      "change_percent": 12.566210550135736,
+      "baseline_setup_seconds": 1.146788823,
+      "candidate_setup_seconds": 1.265742111,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 15.327376465,
+      "candidate_seconds": 15.279530551,
+      "change_percent": -0.3121598409829396,
+      "baseline_setup_seconds": 0.005579988,
+      "candidate_setup_seconds": 0.00378573,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 8.018558286,
+      "candidate_seconds": 7.378456618,
+      "change_percent": -7.982752574332275,
+      "baseline_setup_seconds": 0.015851752,
+      "candidate_setup_seconds": 0.014092084,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 17.768024862,
+      "candidate_seconds": 16.561292503,
+      "change_percent": -6.791595398883111,
+      "baseline_setup_seconds": 0.006470221,
+      "candidate_setup_seconds": 0.004243007,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.217394293,
+      "candidate_seconds": 10.153713079,
+      "change_percent": -9.482426900726582,
+      "baseline_setup_seconds": 0.019924502,
+      "candidate_setup_seconds": 0.01857876,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 16.593977962,
+      "candidate_seconds": 15.376576442,
+      "change_percent": -7.336405548975867,
+      "baseline_setup_seconds": 0.006343098,
+      "candidate_setup_seconds": 0.003956629,
+      "extra_cache_bytes": 0
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 8.617896355,
+      "candidate_seconds": 8.692432896,
+      "change_percent": 0.8649041242733801,
+      "baseline_setup_seconds": 0.019770297,
+      "candidate_setup_seconds": 0.018056303,
+      "extra_cache_bytes": 0
+    }
+  ],
+  "limitations": "Fixed-order profiled paired synthetic five-FFT coefficient components;independent tiny Go proofs,large resident-matrix oracle shares native FFT arithmetic. Geometry/storage/generator extrapolation and consumer calibration remain unknown. No default,full-size speedup or constant-time claim."
+}

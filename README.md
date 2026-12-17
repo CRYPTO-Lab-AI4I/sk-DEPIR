@@ -80,8 +80,10 @@ The [direct s17 and repeated s18 CPU/GPU probe96878](experiments/streaming-coupl
 passed. Opt-in [combined selection configurations](experiments/streaming-complete-forecast/report.md#direct-field-and-combined-selection-update-stream-103)
 compare available CPU/GPU paths with RAM and private-disk constraints;these retain
 explicit projection uncertainty and do not change defaults.
-The next [bounded arithmetic comparison](experiments/streaming-arithmetic/report.md)
-targets native CPU multiplication using optional algebraic shortcuts.
+The [scalar arithmetic comparison96880](experiments/streaming-arithmetic/report.md#verified-result96880)
+passed correctness on both backends;CPU arithmetic phases improved,while GPU
+complete timings were mixed. Optional [wider constant-product tables](experiments/streaming-product-tables/report.md)
+are the next bounded comparison,including their extra metadata/setup cost.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

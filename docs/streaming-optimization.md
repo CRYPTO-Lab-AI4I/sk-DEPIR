@@ -1556,9 +1556,17 @@ alone is not evidence that the remaining CPU arithmetic cost disappears.
 STREAM-104 begins the [optional arithmetic shortcut comparison](../experiments/streaming-arithmetic/report.md):
 zero/one base products and commutative fixed-delta ordering,no new buffers/tables.
 Both modes retain the same canonical representation and public APIs. Independent
-wide oracle passed locally;CPU/GPU setup/component timing and mode-specific Go
-proofs await the admitted bounded allocation. Default remains portable mode0.
+wide oracle and CPU/GPU setup/component timing and mode-specific Go proofs passed
+96880 below. Default remains portable mode0;wider-table validation is separate.
 
-Arithmetic comparison **96880 submitted**,16 paired CPU/GPU coefficient cases;
-[resources,receipt and limitations](../experiments/streaming-arithmetic/report.md#submitted96880).
-Results pending;defaults unchanged.
+Arithmetic comparison **96880 verified**,16 paired CPU/GPU coefficient cases;
+[results and limits](../experiments/streaming-arithmetic/report.md#verified-result96880).
+CPU coefficient gains0.3–7.3%;pointwise53–61%,rows3–14%,columns21–26%,Taylor4–6%.
+GPU totals mixed;transpose variation explains most uncached changes. No extra
+cache/buffers/I/O;controller7 min1.690 s,maximum numerical RSS379.500 MiB,
+owned GPU14.138 MiB(context extra). This synthetic component is not a full-size
+encoding or client-memory measurement. Default scalar mode remains0.
+Next:[optional wider fixed-product tables](../experiments/streaming-product-tables/report.md),
+including setup/metadata cost on both backends. Full-geometry matrix-only metadata
+1.1–1.2→9.3–10.4 MiB projects no change to the64-MiB backend reserve;other buffers
+remain extra. Local independent table proofs passed;allocated timings pending.

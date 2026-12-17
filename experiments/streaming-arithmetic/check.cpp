@@ -1,5 +1,5 @@
 // Independent carryless convolution and long division;not the native bit loop.
-#include "encoding/liftrs-cpp/transform.hpp"
+#include "encoding/liftrs-cpp/arithmetic.hpp"
 #include <iostream>
 #include <random>
 uint32_t reference(uint32_t a,uint32_t b,unsigned s,uint32_t polynomial) {
@@ -21,6 +21,21 @@ int main() {
     // tests separately validate the actual irreducible-tower choice.
     for(uint32_t delta:{1u,2u,1u<<(s-1),mask}) {
       f.delta=delta;
+      for(uint64_t coefficient:{uint64_t(0),uint64_t(1),uint64_t(mask),f.q-1,uint64_t(1)<<s}) {
+        auto native=liftrs::constant_product(f,coefficient);
+        auto imported=native;
+        imported.rows.resize(((2*s+3)/4)*16);
+        for(size_t j=0;j<imported.rows.size();j++)
+          imported.rows[j]=f.mul(coefficient,(uint64_t(j%16)<<(4*(j/16)))&(f.q-1));
+        for(unsigned trial=0;trial<32;trial++) {
+          uint64_t y=random()&(f.q-1);
+          uint32_t a=coefficient&mask,b=coefficient>>s,c=y&mask,d=y>>s;
+          auto mul=[&](uint32_t v,uint32_t w){return reference(v,w,s,f.polynomial);};
+          uint64_t want=uint64_t(mul(a,c)^mul(delta,mul(b,d)))|
+            (uint64_t(mul(a,d)^mul(b,c)^mul(b,d))<<s);
+          if(native.mul(f,y)!=want || imported.mul(f,y)!=want)return 2;
+        }
+      }
       for(unsigned trial=0;trial<2048;trial++) {
         uint64_t x=random()&(f.q-1),y=random()&(f.q-1);
         switch(trial%8) {
@@ -35,5 +50,5 @@ int main() {
       }
     }
   }
-  std::cout<<"32768 wide arithmetic oracle cases passed;mode="<<LIFTRS_FIELD_SHORTCUTS<<"\n";
+  std::cout<<"32768 wide arithmetic oracle cases passed;mode="<<LIFTRS_FIELD_SHORTCUTS<<";product_bits="<<LIFTRS_PRODUCT_BITS<<";native/imported constant tables checked\n";
 }

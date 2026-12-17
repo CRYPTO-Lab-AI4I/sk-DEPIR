@@ -73,3 +73,11 @@ among explicit available choices. They are opt-in planning examples,not measured
 large-RAM calibration or automatic deployment defaults. Unknown worker counts,
 hardware,schedules and CPU native-file costs stay excluded. Existing independently
 verified full results remain in [the primary scaling reference](encoding-status.md).
+
+
+[Arithmetic96880](../experiments/streaming-arithmetic/report.md#verified-result96880)
+passed on CPU/GPU and reduced CPU multiplication-phase cost. Mixed complete
+component timings do not justify multiplying the forecast table by a single
+speedup. Optional scalar/wider-table builds are not included in the current
+RAM model/defaults. Wider tables' principal host metadata is accounted separately
+in [their study](../experiments/streaming-product-tables/report.md).

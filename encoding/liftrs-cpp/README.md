@@ -520,3 +520,10 @@ Until measured it is a prototype,not a validated faster default. Both modes are
 variable-time arithmetic;CUDA device code and ordinary CPU build dependencies
 are unchanged. Select through CGO_CXXFLAGS when building an experiment;no runtime
 client flag is claimed for this compiled comparison.
+
+LIFTRS_PRODUCT_BITS=8 optionally builds wider native-owned constant tables;
+default4 and imported Go nibble tables remain unchanged. The [wider-table study](../../experiments/streaming-product-tables/report.md)
+measures setup/aggregate metadata alongside both CPU/GPU coefficient paths.
+For34/36-bit values,each nontrivial table grows1152→10240 bytes while lookups
+fall9→5. This explicit prototype build option is not a runtime flag or a selected
+default;fewer lookups do not establish complete encoding speedup.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 19:11 | STREAM-105 | Started | [Verify arithmetic96880 and compare wider constant-product tables](2026-12-17-1911-codex-stream-105-started.md) |
 | 2026-12-17 19:01 | STREAM-104 | Handoff | [Optional arithmetic prototype;paired CPU/GPU job96880 submitted](2026-12-17-1901-codex-stream-104-handoff.md) |
 | 2026-12-17 18:56 | STREAM-104 | Started | [Prototype bounded CPU arithmetic shortcuts](2026-12-17-1856-codex-stream-104-started.md) |
 | 2026-12-17 18:55 | STREAM-103 | Completed | [Direct-field forecasts and combined budget selection verified](2026-12-17-1855-codex-stream-103-completed.md) |

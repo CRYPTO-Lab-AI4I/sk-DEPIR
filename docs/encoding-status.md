@@ -3305,9 +3305,17 @@ full-size timing/default claim. CPU-only planning still builds without CUDA.
 
 [Optional scalar arithmetic prototype](../experiments/streaming-arithmetic/report.md)
 adds no RAM/disk payload. Both build modes passed independent local wide arithmetic
-checks;paired CPU/GPU coefficient/setup validation is pending. No new encoding
-measurement or default change is implied.
+checks and paired CPU/GPU component validation96880 below. This is not a new
+full-size encoding measurement or default change.
 
-Arithmetic comparison **96880 submitted**,16 paired CPU/GPU coefficient cases;
-[resources,receipt and limitations](../experiments/streaming-arithmetic/report.md#submitted96880).
-Results pending;defaults unchanged.
+Arithmetic comparison **96880 verified**,16 paired CPU/GPU coefficient cases;
+[results and limits](../experiments/streaming-arithmetic/report.md#verified-result96880).
+CPU coefficient gains0.3–7.3%;pointwise53–61%,rows3–14%,columns21–26%,Taylor4–6%.
+GPU totals mixed;transpose variation explains most uncached changes. No extra
+cache/buffers/I/O;controller7 min1.690 s,maximum numerical RSS379.500 MiB,
+owned GPU14.138 MiB(context extra). This synthetic component is not a full-size
+encoding or client-memory measurement. Default scalar mode remains0.
+Next:[optional wider fixed-product tables](../experiments/streaming-product-tables/report.md),
+including setup/metadata cost on both backends. Full-geometry matrix-only metadata
+1.1–1.2→9.3–10.4 MiB projects no change to the64-MiB backend reserve;other buffers
+remain extra. Local independent table proofs passed;allocated timings pending.
