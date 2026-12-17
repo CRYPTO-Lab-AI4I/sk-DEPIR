@@ -346,7 +346,8 @@ remain separate assumptions;none is a newly measured target-RAM speedup.
 [Decision-changing wide coupled profile](../experiments/streaming-coupled-cache/report.md)
 **passed96875**;it measured s16 full coverage and s18 low-fraction native/serialized
 response. The updated135-scenario/45-config grid uses measured-width coupled
-responses rather than s10 ratios,with source field explicit and s17 still a proxy. Tiny CPU partial gains/native regressions invalidate an assumed universal
+responses rather than s10 ratios. Verified96878 adds direct s17 curves and
+repeated s18 observations;the former s17 proxy is removed. Tiny CPU partial gains/native regressions invalidate an assumed universal
 cache benefit;[current conditional table](encoding-budget-forecasts.md) now reflects
 this correction. [Direct s17/boundary/order probe](../experiments/streaming-coupled-s17/report.md)
 is prepared to resolve remaining ranking uncertainty.
@@ -3290,7 +3291,13 @@ four workers,64/128-MiB tiles over a256-MiB native subdomain,s18 field arithmeti
 CPU/GPU complete transforms. Existing bounded resources;one shared synthetic cache
 avoids storage growth. No new full-database result or changed s18 ETA/capacity.
 
-Bounded direct s17 CPU/GPU cache probe **96878 submitted**;
-[receipt and scope](../experiments/streaming-coupled-s17/report.md#submitted96878).
-It also checks s18 order sensitivity. Results pending;no new full-size result
-or default change.
+Bounded direct s17 CPU/GPU cache probe **96878 verified**:
+[44 samples and evidence](../experiments/streaming-coupled-s17/report.md#verified-result96878).
+Controller10 min57.010 s;numerical9 min14.569 s;sampled numerical RSS458.754 MiB;
+owned GPU14.138 MiB,context extra. Synthetic component,not full encoding.
+Direct s17 curves replace the field18 proxy. Repeated s18 measurements weaken
+small-cache GPU gains. [Current RAM-budget tables](encoding-budget-forecasts.md)
+use all retained normalized observations. Forecast-05 passed135 planning scenarios,
+45 per-family and30 combined CPU/GPU-availability configuration replays;40-GiB
+planning with384-GiB private disk also passed. All are projection opt-ins;no
+full-size timing/default claim. CPU-only planning still builds without CUDA.

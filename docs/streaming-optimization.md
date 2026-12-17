@@ -1516,7 +1516,38 @@ field17/order probe](../experiments/streaming-coupled-s17/report.md) now covers 
 range and repeats field18 low-cache choices in reversed order. Same resource caps,
 no full encoding or new isolated optimization before this model check.
 
-Bounded direct s17 CPU/GPU cache probe **96878 submitted**;
-[receipt and scope](../experiments/streaming-coupled-s17/report.md#submitted96878).
-It also checks s18 order sensitivity. Results pending;no new full-size result
-or default change.
+Bounded direct s17 CPU/GPU cache probe **96878 verified**:
+[44 samples and evidence](../experiments/streaming-coupled-s17/report.md#verified-result96878).
+Controller10 min57.010 s;numerical9 min14.569 s;sampled numerical RSS458.754 MiB;
+owned GPU14.138 MiB,context extra. Synthetic component,not full encoding.
+Direct s17 curves replace the field18 proxy. Repeated s18 measurements weaken
+small-cache GPU gains. [Current RAM-budget tables](encoding-budget-forecasts.md)
+use all retained normalized observations. Forecast-05 passed135 planning scenarios,
+45 per-family and30 combined CPU/GPU-availability configuration replays;40-GiB
+planning with384-GiB private disk also passed. All are projection opt-ins;no
+full-size timing/default claim. CPU-only planning still builds without CUDA.
+
+
+### STREAM-103 selection coverage and next bottlenecks
+
+Complete reference forecasts now cover the requested16/24/32/48/64-GiB points on
+both backends with direct field response evidence,retained uncertainty and
+combined availability/disk-constrained public-client configurations. The generator
+also accepts off-grid16–128-GiB allowances;40 GiB passed without numerical work.
+This completes the initial HPC model-to-selector connection. It does not solve
+consumer calibration or prove a global optimum. Changing hardware/workers/storage
+requires an explicit model;unknown schedules stay unranked.
+
+No new full encoding is justified by these small differences. For CPU,prioritize
+native arithmetic/vector execution over another cache-only sweep:the full s17
+profile attributes67.4% of samples to native executable code and22.9% to cgo
+(native work may be charged there). The existing [symbolized analysis](../experiments/streaming-native-profile/report.md)
+already resolves general field multiplication28.893% and fixed-coefficient
+multiplication19.710% of all CPU samples. Reuse that evidence and counted callback
+clocks;sample shares are not independent wall-time decomposition. Next compare
+zero/one and extension-constant arithmetic shortcuts before larger lookup tables
+or architecture-specific multiplication. Keep the current portable path while
+benefit is unmeasured;validate CPU-only and GPU-assisted behavior separately. GPU priorities remain transfer/vector/Taylor arithmetic
+according to separate clocks;do not infer CPU benefit from CUDA speedups. Keep
+known fitting alternatives,profiles and configurations. Additional RAM/cache
+alone is not evidence that the remaining CPU arithmetic cost disappears.

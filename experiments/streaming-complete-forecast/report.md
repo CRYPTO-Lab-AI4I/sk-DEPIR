@@ -264,4 +264,16 @@ measurement. All sources,working-tree source hashes,commands and limitations are
 recorded. forecast-04 is retained as a development replay before source-hash
 instrumentation;it used the STREAM-103 working tree based on9934754d,so its base
 revision alone does not identify the modified model. The final frozen-source
-forecast-05 will supersede it. No useful cache/profile was removed.
+forecast-05 supersedes it. No useful cache/profile was removed.
+
+
+[forecast-05](runs/forecast-05/results.json),frozen source dde05dc3,passed135
+scenarios,45 per-family configurations and30 combined configuration replays.
+[Summary](runs/forecast-05/summary.md),[combined choices](runs/forecast-05/selection.json),
+[normalized samples/ranges](runs/forecast-05/response-evidence.json).
+No numerical computation,CUDA initialization or network service was run.
+The forecast table is maintained in [the visible RAM reference](../../docs/encoding-budget-forecasts.md).
+Small nonmonotonic RAM results reflect noisy curves/bounded candidate enumeration;
+retaining an earlier fitting configuration remains allowed. No cache monotonicity
+or physicalRAM guarantee is inferred. Broader useful coverage remains a model
+extension task,not an excuse to fill unknown modes with another backend's costs.
