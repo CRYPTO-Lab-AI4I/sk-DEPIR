@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-17T23:05:29.115352+00:00",
+  "revision": "002d1ef08ab69ec03089cc6ef07925f854c0b0a5",
+  "source_preflight_inputs": 1527,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11698475892736,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "ordinary_tests": "Native-both and native-decode/Go-encode wide unfused byte-I/O/cache proofs each0.033s with actual callback counts;codec range/error and canonical CPU protections pass. CUDA-free shared/CLI0.028/0.016s;two three-policy controller/selector/proof regressions passed. Existing codec kernels and CUDA plugin ABI unchanged;GPU checks run at allocation start.",
+  "resource_preflight": "Three8-case policies,24 CPU/GPU coefficient cases total. Same principal buffers/device/cache as96922;902.4MiB projected retained payloads plus binaries/profiles within2GiB cap. Existing97-114s per-policy numerical plus build/profile costs project6-12min,450s numerical per policy within1200s controller/1800s Slurm. Additional atomic counters/closures metadata only;no resource increase.",
+  "decision": "Compare existing Go/native-both/native-decode policies on selected union/clmul coefficients with actual byte I/O/cache before public codec exposure. No repeated kernel sweep,full database run,default or forecast promotion.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-union-codec/slurm-%j.log",
+      "experiments/streaming-union-codec/run.sbatch",
+      "codec-01",
+      "--revision",
+      "002d1ef08ab69ec03089cc6ef07925f854c0b0a5"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 96925 to start at 2026-12-18T00:24:29 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

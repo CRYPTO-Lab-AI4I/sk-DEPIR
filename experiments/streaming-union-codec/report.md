@@ -101,3 +101,29 @@ shared input/executable paths, fresh namespaces, free space and scheduler before
 submission. GPU checks run at allocation start. On completion verify all three
 mode seals/profiles and24 cases, then decide separately for CPU/GPU whether public
 exposure is justified. No repeated full-size sweep is planned.
+
+
+## Submitted96926
+
+[Receipt](submission.json), [submission preflight](submission-preflight.json),
+[local checks/source hashes](local-preflight.json). Frozen source
+002d1ef08ab69ec03089cc6ef07925f854c0b0a5;1527 build inputs.
+Results runs/codec-01/;log slurm-96926.log;cache as specified above. Source snapshot,
+shared paths/tools,fresh namespaces,free space and scheduler preflight passed.
+Native-both and decoder-only wide unfused/private-cache tests each passed0.033s,
+including actual native-call/Go-writer fallback proofs and independent coefficients.
+CUDA-free shared/CLI0.028/0.016s;two three-policy controller/selector/source-proof
+regressions passed. GPU checks and24 timed cases remain allocation work.
+
+The expanded three-policy summary initially reused a two-policy verifier through
+shared function globals. A focused controller regression caught that mismatch
+locally; comparison summaries now validate the complete three-policy shape once
+and report each candidate against Go. No allocation spent on that defect.
+Existing numerical/operator/codec implementations were not duplicated or changed.
+
+Completion notifier registered locally/excluded from Git;registration valid,
+delivery/wakeup not tested. No agent monitoring or result claim yet. After notice,
+verify three binary/plugin/profile sets,all72 payload seals,24 complete cases and
+actual codec calls. Attribute only supported phase effects,retain Go and faster
+fitting alternatives,and decide CPU/GPU exposure separately before changing API
+or complete-model prices.

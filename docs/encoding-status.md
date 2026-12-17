@@ -3466,3 +3466,7 @@ Compare Go, native-both and native-decode/Go-encode with actual byte I/O/cache
 on CPU/GPU. This reuses verified kernels rather than repeating their sweep or
 launching full databases. No new public mode, forecast gain or resource capacity
 is claimed before results.
+
+Existing codec comparison **96926 submitted** within unchanged bounded admission;
+[receipt and expected evidence](../experiments/streaming-union-codec/report.md#submitted96926).
+Current full-size measurements and conditional forecast08 remain unchanged.
