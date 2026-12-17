@@ -1,0 +1,55 @@
+{
+  "job_id": "96878",
+  "name": "s17-01",
+  "recorded_utc": "2026-12-17T18:37:16.520863+00:00",
+  "revision": "29cb044eede7e7e3812701b3592a50de44732608",
+  "source_preflight_inputs": 1459,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-coupled-s17/slurm-%j.log",
+    "experiments/streaming-coupled-s17/run.sbatch",
+    "s17-01",
+    "--revision",
+    "29cb044eede7e7e3812701b3592a50de44732608"
+  ],
+  "results": "experiments/streaming-coupled-s17/runs/s17-01",
+  "log": "experiments/streaming-coupled-s17/slurm-96878.log",
+  "cache": ".cache/liftrs/streaming-coupled-s17/s17-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/900s numerical/1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged existing bounded budget;user authorized obvious continuation. Decision-changing component measurements,not full encoding.",
+  "scope": "28 direct field17 CPU/GPU coefficient/cache samples plus16 opposite-order field18 samples;synthetic algebra,not canonical preprocessing/full encoding.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "29cb044eede7e7e3812701b3592a50de44732608",
+    "source_preflight_inputs": 1459,
+    "recorded_utc": "2026-12-17T18:36:57.400418+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11703286759424,
+    "ordinary_tests": "CUDA-free library/CLI0.090s/0.015s;native CPU tiny fields16/17/18 proof0.071s;GPU proof deferred to allocation",
+    "controller_tests": "Five Python checks,resource/shell/diff checks passed;historical and opt-in profiles excluded",
+    "planned_cache_payload": "Approximately1021MiB plus binaries,under1.3GiB projected retained;max32MiB native workspace plus bounded phase buffers",
+    "decision": "Direct field17 cache response at16\u201364GiB fractions and50% boundary;two opposite-order field18 checks. No full-size encoding.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-coupled-s17/slurm-%j.log",
+        "experiments/streaming-coupled-s17/run.sbatch",
+        "s17-01",
+        "--revision",
+        "29cb044eede7e7e3812701b3592a50de44732608"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96877 to start at 2026-12-17T19:36:57 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

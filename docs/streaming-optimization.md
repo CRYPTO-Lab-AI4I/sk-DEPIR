@@ -1515,3 +1515,8 @@ with14–62% serialized coverage crossing a half-workspace boundary. A [targeted
 field17/order probe](../experiments/streaming-coupled-s17/report.md) now covers that
 range and repeats field18 low-cache choices in reversed order. Same resource caps,
 no full encoding or new isolated optimization before this model check.
+
+Bounded direct s17 CPU/GPU cache probe **96878 submitted**;
+[receipt and scope](../experiments/streaming-coupled-s17/report.md#submitted96878).
+It also checks s18 order sensitivity. Results pending;no new full-size result
+or default change.

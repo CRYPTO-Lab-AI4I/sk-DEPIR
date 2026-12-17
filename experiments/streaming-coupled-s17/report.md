@@ -73,3 +73,13 @@ payload/profile/oracle and all44 samples,five-transform/logical-I/O/device contr
 then replace the s17 field proxy and assess s18 repeated-order sensitivity.
 Recompute both CPU/GPU grid recommendations while preserving uncertainty and
 known fitting alternatives. No full-size benchmark or default promotion.
+
+## Submitted96878
+
+[Receipt](submission.json):job96878,frozen revision29cb044eede7e7e3812701b3592a50de44732608,1459 source inputs.
+Results:runs/s17-01/;log:slurm-96878.log;cache:.cache/liftrs/streaming-coupled-s17/s17-01/.
+Source snapshot,tool paths,fresh namespaces,free space and scheduler test passed.
+CUDA-free library/CLI checks passed0.090s/0.015s;native CPU tiny references
+passed0.071s;five Python controller/model tests passed. GPU correctness awaits
+the admitted allocation. Completion notifier registered locally and excluded
+from Git;registration passed,delivery/wakeup not tested. No agent monitoring.

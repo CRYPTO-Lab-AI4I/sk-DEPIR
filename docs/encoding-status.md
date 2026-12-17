@@ -3289,3 +3289,8 @@ GPU is near-flat. Larger tiles/fusion remain explicit,no universal default chang
 four workers,64/128-MiB tiles over a256-MiB native subdomain,s18 field arithmetic,
 CPU/GPU complete transforms. Existing bounded resources;one shared synthetic cache
 avoids storage growth. No new full-database result or changed s18 ETA/capacity.
+
+Bounded direct s17 CPU/GPU cache probe **96878 submitted**;
+[receipt and scope](../experiments/streaming-coupled-s17/report.md#submitted96878).
+It also checks s18 order sensitivity. Results pending;no new full-size result
+or default change.
