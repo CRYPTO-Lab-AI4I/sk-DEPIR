@@ -1,6 +1,6 @@
 # Explicit client codec integration
 
-STREAM-116, December 17, 2026 (UTC). **Prepared; GPU integration pending.**
+STREAM-116, December 17, 2026 (UTC). **Submitted96928; GPU integration pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [CPU integration](../../encoding/liftrs-shared/streaming_codec_client_cpp_test.go),
@@ -100,3 +100,14 @@ Expected results runs/client-01/; retained references/binaries at
 submission. Check six groups,24 canonical/recovery records,36 wide coefficient
 cases and codec calls, source/plugin/payload/profile seals, ordinary replay and
 resource guards. No new performance sweep or full-size/default promotion.
+
+## Submission96928
+
+Submitted at revision `49abf6936f1905b125befc0cc4ffa7414a681c9f`.
+[Receipt](submission.json), [submission preflight](submission-preflight.json),
+[local checks](local-preflight.json), expected [results](runs/client-01/) and
+[Slurm log](slurm-96928.log). All1534 selected source inputs were frozen and
+required paths/tools/free storage/scheduler admission checked before submission.
+Resources and timing boundaries are unchanged above. Ignored local notifier
+registered; no scheduler or log monitoring after submission. Completion remains
+unverified; ordinary replay of actual GPU outputs awaits saved job evidence.

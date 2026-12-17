@@ -3490,3 +3490,7 @@ conversion and canonical output, and have distinct model/source-binding keys.
 wide execution and independent canonical output/recovery without repeating the
 performance benchmark. Existing Go defaults, fitting alternatives and forecast08
 prices remain unchanged pending applicable calibration.
+
+Focused explicit codec client integration **96928 is submitted**, not yet verified:
+CPU/GPU canonical/coefficient checks and ordinary Go replay; [scope and receipt](../experiments/streaming-codec-client/report.md#submission96928).
+Go remains default; current complete-cost forecasts are unchanged.

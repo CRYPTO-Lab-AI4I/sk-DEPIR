@@ -1,0 +1,52 @@
+{
+  "job_id": "96928",
+  "name": "client-01",
+  "recorded_utc": "2026-12-17T23:35:10.168560+00:00",
+  "revision": "49abf6936f1905b125befc0cc4ffa7414a681c9f",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-codec-client/slurm-%j.log",
+    "experiments/streaming-codec-client/run.sbatch",
+    "client-01",
+    "--revision",
+    "49abf6936f1905b125befc0cc4ffa7414a681c9f"
+  ],
+  "results": "experiments/streaming-codec-client/runs/client-01",
+  "log": "experiments/streaming-codec-client/slurm-96928.log",
+  "cache": ".cache/liftrs/streaming-codec-client/client-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/120s numerical within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged admitted bounded budget;authorized obvious continuation. Focused integration,not full-size or new performance study.",
+  "scope": "Shared explicit go/native/native-decode policy on CPU/GPU;24 retained tiny canonical outputs/recoveries,36 actual wide codec/cache proofs,and ordinary Go replay without native/GPU initialization. Go default and forecasts unchanged.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "recorded_utc": "2026-12-17T23:35:10.142567+00:00",
+    "revision": "49abf6936f1905b125befc0cc4ffa7414a681c9f",
+    "source_preflight_inputs": 1534,
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11697441996800,
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "local_checks": "See local-preflight.json;CPU/native factory,CLI,ordinary recovery,model keys,and two controller regressions passed.",
+    "resource_preflight": "Six groups,24 tiny canonical/recovery and36 wide coefficient checks;120s numerical deadline,1200s controller,1800s scheduler. Retained tiny data below16MiB plus build/source/profiles. Same admitted budget.",
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-codec-client/slurm-%j.log",
+        "experiments/streaming-codec-client/run.sbatch",
+        "client-01",
+        "--revision",
+        "49abf6936f1905b125befc0cc4ffa7414a681c9f"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96927 to start at 2026-12-18T00:54:10 a using 4 processors on nodes gnode11 in partition gpuq\n"
+    }
+  }
+}
