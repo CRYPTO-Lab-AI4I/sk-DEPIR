@@ -3467,6 +3467,26 @@ on CPU/GPU. This reuses verified kernels rather than repeating their sweep or
 launching full databases. No new public mode, forecast gain or resource capacity
 is claimed before results.
 
-Existing codec comparison **96926 submitted** within unchanged bounded admission;
-[receipt and expected evidence](../experiments/streaming-union-codec/report.md#submitted96926).
+Existing codec comparison **96926 passed** within unchanged admission;
+[verified evidence and policy decision](../experiments/streaming-union-codec/report.md#verified-result96926).
 Current full-size measurements and conditional forecast08 remain unchanged.
+
+
+
+**Existing-codec study96926 verified:** [24 cases, source/call/resource evidence](../experiments/streaming-union-codec/report.md#verified-result96926).
+Go/native-both/native-decode policies pass independent CPU/GPU coefficients, byte
+I/O/cache and actual callback proofs. Native conversion reduces Taylor roughly
+5–8% CPU / 18–20% GPU, but complete means vary with transpose and neither native
+policy wins universally. Go remains default; no new full-size forecast gain.
+Controller 8 min 22.389 s; numerical RSS at most 457.715 MiB, owned GPU 14.138 MiB,
+context extra. No extra principal buffer, device allocation, logical I/O or disk
+layout. Profiles/references retained.
+
+The client now has explicit `FieldCodec` / `-field-codec` choices, shared across
+CPU/GPU; [usage](streaming-client.md#explicit-private-field-codec-selection).
+They affect wide five-byte private FFT-word conversion, preserve generic narrow
+conversion and canonical output, and have distinct model/source-binding keys.
+[Focused integration gate](../experiments/streaming-codec-client/report.md) checks
+wide execution and independent canonical output/recovery without repeating the
+performance benchmark. Existing Go defaults, fitting alternatives and forecast08
+prices remain unchanged pending applicable calibration.

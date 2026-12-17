@@ -28,8 +28,9 @@ now retains both modes; [coupled I/O validation96922](experiments/streaming-unio
 passed both backends, reducing Taylor-phase time 15–17% CPU / 36–39% GPU.
 The RAM table now includes conditional Taylor-only projections and packed
 alternatives. No new encoder default or measured full-size speedup is claimed. The
-[next bounded conversion check](experiments/streaming-union-codec/report.md)
-reuses existing codecs on the selected union path.
+[conversion comparison96926](experiments/streaming-union-codec/report.md#verified-result96926)
+passed both backends; [explicit codec options](docs/streaming-client.md#explicit-private-field-codec-selection)
+retain Go defaults and await a focused client integration check.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

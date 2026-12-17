@@ -11,6 +11,7 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	FieldCodec    string `json:",omitempty"`
 	CPUArithmetic string
 
 	ResidentBorrow bool `json:",omitempty"`
@@ -53,6 +54,9 @@ func newFileClientPlan(h ScalingCodeHeader, o fileClientOptions) (fileClientPlan
 	}
 	if o.FieldPacking != "" && o.FieldPacking != "native" && o.FieldPacking != "byte" {
 		return p, fmt.Errorf("explicit native/byte field packing")
+	}
+	if err := validateFieldCodec(o.FieldCodec, o.FieldPacking); err != nil {
+		return p, err
 	}
 	fieldBits := 0
 	if o.FieldPacking == "byte" {

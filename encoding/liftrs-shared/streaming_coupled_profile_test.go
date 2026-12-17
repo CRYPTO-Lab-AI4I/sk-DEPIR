@@ -153,7 +153,8 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 	// Only this opt-in experiment fixture reads an environment policy. Production
 	// clients pass their immutable per-owner option through the public API.
 	arithmetic := os.Getenv("PIR_COUPLED_CPU_ARITHMETIC")
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: arithmetic, Backend: backend, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
+	codecMode := os.Getenv("PIR_COUPLED_FIELD_CODEC")
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{FieldPacking: "byte", FieldCodec: codecMode, CPUArithmetic: arithmetic, Backend: backend, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
 	if backend == "cuda" {
 		plan.DevicePayloadBytes = 512 << 20
 	}
@@ -163,23 +164,18 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	defer owner.close()
-	// Test-only policy: reuse the existing codec callbacks,with call counts to
-	// prove wide private conversion is reached. No public client/default change.
-	codecMode := os.Getenv("PIR_COUPLED_FIELD_CODEC")
+	// Fixture-only counters wrap the production-selected immutable callbacks.
+	// This proves execution without duplicating client policy or codec kernels.
 	var decodeCalls, encodeCalls atomic.Uint64
-	switch codecMode {
-	case "", "go":
-	case "native", "native-decode":
-		codec := cppFieldWordCodec(codecMode == "native-decode")
+	if selected := owner.backend.Prefix.FieldCodec; selected != nil {
+		codec := *selected
 		decode, encode := codec.Decode, codec.Encode
 		codec.Decode = func(out []uint64, in []byte, bits int) error { decodeCalls.Add(1); return decode(out, in, bits) }
 		if encode != nil {
 			codec.Encode = func(out []byte, in []uint64, bits int) error { encodeCalls.Add(1); return encode(out, in, bits) }
 		}
-		owner.backend.Prefix.FieldCodec = codec
-		owner.backend.Full.FieldCodec = codec
-	default:
-		t.Fatal("unsupported coupled field codec", codecMode)
+		owner.backend.Prefix.FieldCodec = &codec
+		owner.backend.Full.FieldCodec = &codec
 	}
 	setupSeconds := time.Since(setup).Seconds()
 	stored := (uint64(2*h.Spec.FieldDegree) + 7) / 8

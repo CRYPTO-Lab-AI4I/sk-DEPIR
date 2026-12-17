@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-17T23:31:39.368998+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_api.go": "4efb2e61807b4aa3f61b0f5c0bc6f1adee92a7a8ac69b6c7ad71dc02e308206d",
+    "encoding/liftrs-shared/streaming_api_test.go": "fd099f12fea408aed62c79efbd916c6005058bb511576b6e6792bffb5b3957dd",
+    "encoding/liftrs-shared/streaming_backend_cpp.go": "ec87674bd0bc5fc1f7aa5c50c098a9a80030c52c538ae3fc1b9deafffc88b497",
+    "encoding/liftrs-shared/streaming_client.go": "223aaf579c6db1c271c2528413a5cbc661d36cf01ef8d93ce1dfb9b66e58d4ea",
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "655d7ab7c7d4d773b72fac96760c3f3b34f6072149cbe35aa326f51143f0119e",
+    "encoding/liftrs-shared/streaming_field_words.go": "1c534b982127ccca49f76da7df91fe1b66a62c533844c491547db6316b454adf",
+    "encoding/liftrs-shared/streaming_transform_model.go": "46d0fce2dea761ff442bb7ef1a4c2b6071e55bbc5e12a6467a7dad98d1b17684",
+    "encoding/liftrs-shared/streaming_taylor_snapshot_cpp_test.go": "0809b952a35e099a0b7ac06b8f234d4083f1d64d6d361d1bac770b4eced75c39",
+    "encoding/liftrs-shared/streaming_codec_policy_test.go": "dd9b24acb6170a3a2a8b7fd3e2ab26ee5379f31fbec0d9abab8299226f2a1472",
+    "encoding/liftrs-shared/streaming_codec_client_cpp_test.go": "43db148eb35bbd0c5b399cedf9e1e71ddba4e41ec552eff3a46f0b0982bade98",
+    "encoding/liftrs-shared/streaming_codec_client_gpu_test.go": "663396ccc5b7e5caa2d27fa8265e395e8a028f27718c75acb0c4c99a348532b2",
+    "cmd/pir-encode/main.go": "1e410e9039aae02344c6bf298a3b5f33a93b54e53c060bfa36d3051c30bd3fdc"
+  },
+  "checks": [
+    {
+      "command": "GOCACHE=/tmp/sk-depir-go-cache GOTOOLCHAIN=local CGO_ENABLED=0 GOMAXPROCS=2 GOPROXY=off GOSUMDB=off timeout 25s .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test ./encoding/liftrs-shared ./cmd/pir-encode -run '^(TestStreaming(Codec.*|Range.*|TransformCalibration|PublicRecovery)|TestCommand.*)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "shared0.059s;CLI0.016s;ordinary native-policy fixture recovery and changed-codec binding rejection pass. Saved actual native/GPU output replay is allocation work."
+    },
+    {
+      "command": "GOCACHE=/tmp/sk-depir-go-cache GOTOOLCHAIN=local CGO_ENABLED=1 GOMAXPROCS=2 GOPROXY=off GOSUMDB=off timeout 29s .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test -tags liftrs_cpp,liftrs_cuda ./encoding/liftrs-shared -run '^TestStreaming(CodecClientCPU|CodecPlan|CodecCostKeys|CodecOrdinaryRecovery|FieldCodecFiveBytes|FieldCodecCallbacks)$' -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.116s;12 tiny CPU canonical/recovery choices and native five-byte production-factory/callback/cache proofs,Go CUDA bindings compile. Device checks remain allocation work."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s experiments/streaming-codec-client -p test_controller.py",
+      "exit_code": 0,
+      "result": "two tests:selectors/admission and six-group schema/native-call rejection"
+    }
+  ],
+  "scope": "Local CPU/factory/CLI/model/recovery/compiler checks. GPU device and ordinary replay of actual GPU outputs await admitted allocation;no repeated performance study/full-size benchmark."
+}

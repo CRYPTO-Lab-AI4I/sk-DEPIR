@@ -387,3 +387,25 @@ func TestCommandTaylorSnapshotOverride(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandFieldCodecOverride(t *testing.T) {
+	path, _ := commandFixture(t)
+	for _, codec := range []string{"go", "native", "native-decode"} {
+		var out, logs bytes.Buffer
+		if e := run([]string{"-config", path, "-dry-run", "-disk-mode", "reuse", "-field-packing", "byte", "-field-codec", codec}, &out, &logs); e != nil {
+			t.Fatal(codec, e)
+		}
+		var got report
+		if e := json.Unmarshal(out.Bytes(), &got); e != nil || got.Plan.Options.FieldCodec != codec {
+			t.Fatal("codec flag", e)
+		}
+	}
+	for _, args := range [][]string{
+		{"-config", path, "-dry-run", "-field-codec", "invalid"},
+		{"-config", path, "-dry-run", "-field-codec", "native"},
+	} {
+		if e := run(args, &bytes.Buffer{}, &bytes.Buffer{}); e == nil {
+			t.Fatal("invalid codec/storage admitted")
+		}
+	}
+}

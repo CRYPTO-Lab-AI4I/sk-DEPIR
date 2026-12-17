@@ -111,7 +111,14 @@ disk. CPU s16 is a weak projection from an older CPU s15 anchor, not a measured
 full CPU s16 streaming run. No union response is applied at that field.
 
 Historical forecasts02–07 are retained with source hashes and assumptions; the
-current reference is forecast08. Unsupported native-codec and wider-table gains
+current reference is forecast08. Additional codec and wider-table gains
 are not silently added. Next optimization work should use residual phase/profile
 costs on the selected paths, with both backends validated and memory/time costs
 explicit, rather than rerun full databases for each RAM point.
+
+
+[Codec comparison96926 passed](../experiments/streaming-union-codec/report.md#verified-result96926).
+Complete-policy rankings are mixed; Go remains default. The new
+[explicit client codec option](streaming-client.md#explicit-private-field-codec-selection)
+has distinct model keys and a focused integration gate. Forecast08 does not price
+native codecs or inherit unrelated transpose changes.

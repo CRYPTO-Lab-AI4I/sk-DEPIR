@@ -143,6 +143,15 @@ func newCPUStreamingBackend[Word transposeWord](p fileClientPlan) (out streaming
 		return out, fmt.Errorf("native metadata exceeds host reserve")
 	}
 	out = streamingBackendOwner[Word]{backend: fileClientBackend[Word]{Name: "cpu", Prefix: cppFileFFTBackend[Word](pre, p.Prefix, p.Options.Workers), Full: cppFileFFTBackend[Word](full, p.Full, p.Options.Workers), PrefixProduct: cppFileProduct[Word](pre, p.Options.Workers), FullProduct: cppFileProduct[Word](full, p.Options.Workers), Tags: cppFileTags[Word](tags, p.Options.Workers), OwnedDeviceBytes: func() uint64 { return 0 }}, close: closeAll, hostBytes: owned}
+	if err := validateFieldCodec(p.Options.FieldCodec, p.Options.FieldPacking); err != nil {
+		closeAll()
+		return streamingBackendOwner[Word]{}, err
+	}
+	if p.Options.FieldCodec == "native" || p.Options.FieldCodec == "native-decode" {
+		codec := cppFieldWordCodec(p.Options.FieldCodec == "native-decode")
+		out.backend.Prefix.FieldCodec = codec
+		out.backend.Full.FieldCodec = codec
+	}
 	if p.Options.VectorLayout == "native" {
 		out.backend.Prefix.Layout = cppVectorLayout[Word](p.Options.Workers)
 		out.backend.Full.Layout = cppVectorLayout[Word](p.Options.Workers)

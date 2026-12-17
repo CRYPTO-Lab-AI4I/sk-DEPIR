@@ -53,7 +53,7 @@ func TestStreamingPublicPlan(t *testing.T) {
 
 // A pure-Go oracle creates committed fixture output; public recovery must not
 // need native/CUDA code even in CGO_ENABLED=0 builds. This is not a native timing.
-func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint64, scope, format string) {
+func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint64, scope, format string, codecs ...string) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("managed locking platforms")
 	}
@@ -69,6 +69,12 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 		t.Fatal(err)
 	}
 	options := smallPublicClientOptions("cpu", "")
+	if len(codecs) > 0 {
+		options.FieldCodec = codecs[0]
+		options.FieldPacking = "byte"
+		options.DiskMode = "reuse"
+		options.Output.RecordPacking = "byte"
+	}
 	options.ResidentScope = scope
 	options.ResidentFormat = format
 	options.ResidentBorrow = format == "native"
@@ -109,6 +115,16 @@ func checkStreamingPublicRecovery(t *testing.T, vectorWords, residentBytes uint6
 	result, err := EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, options, nil)
 	if err != nil || !result.Recovered || result.SHA256 != digest || result.BackendSetupSeconds != 0 || result.BackendOwnedDeviceBytes != 0 {
 		t.Fatal(result, err)
+	}
+	if len(codecs) > 0 {
+		changed := options
+		changed.FieldCodec = "native"
+		if changed.FieldCodec == options.FieldCodec {
+			changed.FieldCodec = "go"
+		}
+		if _, err := EncodeStreamingClient(StreamingClientFiles{CodePath: codePath, CodeSHA256: codeDigest(raw), MessagePath: inputPath, Directory: directory, Revision: revision, CodeLimits: ScalingCodeLimits{h.N, h.Bytes}, Resume: true}, changed, nil); err == nil {
+			t.Fatal("changed codec reused incompatible source metadata")
+		}
 	}
 	if vectorWords != 0 {
 		changed := options

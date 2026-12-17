@@ -146,8 +146,9 @@ reductions were not reproduced at the same magnitude;retain both measurements.
 
 **Keep Go as the public client conversion default.** Do not integrate or promote
 mixed conversion as a universal candidate based on its kernel result. The private
-fixture retains explicit `go`, `native`, `native-decode` selections;these are not
-public CLI flags. Existing client packing/read/layout/backend flags remain available.
+fixture retains explicit `go`, `native`, `native-decode` selections;these were not
+public CLI flags at that checkpoint. The later [explicit client codec integration](../streaming-codec-client/report.md)
+retains Go defaults after combined-path evidence96926. Existing client packing/read/layout/backend flags remain available.
 Native both directions remains a plausible later optimization,not a demonstrated
 full-client speedup. No additional screening sweep or full-size allocation is
 submitted. Conditional shared-client integration is deferred until the outstanding

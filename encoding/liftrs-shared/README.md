@@ -1409,3 +1409,12 @@ callbacks are rejected before private-file mutation. No domain/extra persistent
 payload allocation is added. Existing staging admission remains unchanged.
 [CLI/API usage and limits](../../docs/streaming-client.md#explicit-taylor-snapshot-selection),
 [paired I/O/cache validation](../../experiments/streaming-union-client/report.md).
+
+
+The shared client now exposes `Options.FieldCodec` / `-field-codec` for Go,
+native-both and native-decode/Go-encode conversion of five-byte private FFT words.
+Both CPU/GPU use one codec factory; ordinary planning/recovery stays CUDA/native
+free, and Go remains the default. Narrower byte fields keep generic conversion.
+Input artifacts and canonical packed output are unchanged. Existing buffer/device/
+disk admission is retained. [Usage and evidence](../../docs/streaming-client.md#explicit-private-field-codec-selection),
+[focused integration validation](../../experiments/streaming-codec-client/report.md).

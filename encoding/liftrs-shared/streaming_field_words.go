@@ -14,6 +14,23 @@ type fieldWordCodec struct {
 	Encode func([]byte, []uint64, int) error
 }
 
+// Codec policy changes execution only,never private/canonical representation.
+// Native kernels operate on wide five-byte fields; narrower byte fields use the
+// generic reader/writer. Planning validates the choice without loading native code.
+func validateFieldCodec(mode, packing string) error {
+	switch mode {
+	case "", "go":
+		return nil
+	case "native", "native-decode":
+		if packing != "byte" {
+			return fmt.Errorf("native field codec requires byte private fields")
+		}
+		return nil
+	default:
+		return fmt.Errorf("field codec must be go,native or native-decode")
+	}
+}
+
 // fieldWordBuffer maps a native-byte offset to five-byte private field slots.
 // Storage is borrowed from the word executor, not allocated per transfer. Region
 // bounds are checked by read/write separately to preserve their I/O error types.

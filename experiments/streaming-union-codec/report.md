@@ -1,6 +1,6 @@
 # Existing field codecs on the union coefficient path
 
-STREAM-115, December 17, 2026 (UTC). **Prepared; measurement pending.**
+STREAM-115, December 17, 2026 (UTC). **Completed: passed96926.** See [verified results](#verified-result96926).
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared operator/oracle](../../encoding/liftrs-shared/streaming_coupled_profile_test.go),
@@ -127,3 +127,51 @@ verify three binary/plugin/profile sets,all72 payload seals,24 complete cases an
 actual codec calls. Attribute only supported phase effects,retain Go and faster
 fitting alternatives,and decide CPU/GPU exposure separately before changing API
 or complete-model prices.
+
+
+## Verified result96926
+
+[Analyzer](analyze.py), [analysis](runs/codec-01/analysis.json),
+[raw cases](runs/codec-01/cases.json), [controller](runs/codec-01/results.json),
+[Slurm log](slurm-96926.log). Frozen source
+002d1ef08ab69ec03089cc6ef07925f854c0b0a5:1527 source inputs,three binaries/plugins,
+all profiles and72 payloads(902.400 MiB) verified. All33 controller commands exited
+zero/no guard. All24 CPU/GPU coefficient/hash/logical-I/O/cache/device controls,
+actual native decode/encode and Go-encode fallback proofs passed. Quick independent
+wide byte/private-cache and tiny canonical/source/error tests passed.
+
+| Field / backend / cache | Go coefficient runtime | Native both | Native decode + Go encode |
+|---|---|---|---|
+|s17 / CPU /0% |13.370 s |13.394 s(+0.2%) |13.379 s(+0.1%) |
+|s17 / CPU /30% |11.882 s |11.855 s(−0.2%) |11.842 s(−0.3%) |
+|s18 / CPU /0% |13.904 s |13.001 s(−6.5%) |13.153 s(−5.4%) |
+|s18 / CPU /16% |11.966 s |11.997 s(+0.3%) |12.001 s(+0.3%) |
+|s17 / GPU /0% |9.889 s |10.067 s(+1.8%) |9.952 s(+0.6%) |
+|s17 / GPU /30% |6.790 s |6.934 s(+2.1%) |6.981 s(+2.8%) |
+|s18 / GPU /0% |10.663 s |9.485 s(−11.1%) |9.571 s(−10.2%) |
+|s18 / GPU /16% |10.201 s |9.471 s(−7.2%) |9.353 s(−8.3%) |
+
+Taylor improves consistently: native both reduces it5.1–7.6% CPU/18.2–20.4% GPU;
+decoder-only reduces it4.8–7.0% CPU/17.6–20.4% GPU. GPU row/column phases generally
+improve too. Complete results include unrelated transpose variation: s17 GPU
+transpose rises8.000→8.447/8.336 s without cache,offsetting the codec savings;
+s18 no-cache transpose falls7.462→6.781/6.899 s CPU and8.728→7.848/7.912 s GPU,
+contributing substantially to observed total gains. Do not assign those differences
+to conversion or claim a universal complete winner. Neither policy dominates.
+
+**Decision for both backends:** keep Go as default. Expose both measured native
+choices only as explicit client options,with unknown full-size runtime and faster
+fitting alternatives retained. [Focused integration gate](../streaming-codec-client/report.md)
+checks the shared factory,configuration/model keys,wide private paths and canonical
+output/recovery without repeating this24-case performance study. Forecast08 and
+full-size tables receive no extra codec gain before applicable calibration.
+
+Controller502.389 seconds(8 min22.389 s); numerical fixtures98.802/96.401/96.459
+seconds for Go/native-both/decoder-only,including oracle/profiling work outside
+listed component clocks. Sampled numerical RSS354.031/457.715/362.789 MiB;
+maximum command RSS638.531 MiB during build. These are fixture/process values,
+not isolated client memory. Owned GPU14.138 MiB in every policy,context extra.
+Principal buffers,private file sizes,logical I/O and pipeline-cache controls match.
+Counter/cgo/extra-validation overhead is inside timings. Profiles and caches remain
+reusable. HPC Xeon6710E,four workers,one H200. Fixed-order small sparse-generator
+geometry/warm NFS results are not statistical bounds or consumer/full-size ETAs.

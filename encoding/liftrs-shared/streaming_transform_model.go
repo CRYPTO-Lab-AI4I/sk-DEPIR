@@ -14,6 +14,7 @@ type StreamingTransformShape struct {
 	FieldDegree, Dimension, Workers int
 	Backend                         string // cpu or cuda (one optional GPU plus host workers).
 	Tile                            StreamingTileOptions
+	FieldCodec                      string `json:",omitempty"`
 	FieldPacking, VectorLayout      string
 	InPlace, GPUBlocks              bool
 }
@@ -46,6 +47,9 @@ func (m StreamingTransformCalibration) Estimator(environment string) (StreamingT
 	}
 	if s.FieldDegree < 2 || s.FieldDegree > 20 || s.Dimension < 1 || s.Dimension > 2*s.FieldDegree || s.Workers < 1 || s.Workers > 64 || (s.Backend != "cpu" && s.Backend != "cuda") || (s.Backend == "cuda" && s.FieldDegree > 18) || (s.GPUBlocks && s.Backend != "cuda") || s.Tile.ResidentBytes != 0 || (s.VectorLayout != "scalar" && s.VectorLayout != "native") || (s.FieldPacking != "byte" && s.FieldPacking != "native") {
 		return nil, fmt.Errorf("transform calibration shape/available backend/explicit representation")
+	}
+	if err := validateFieldCodec(s.FieldCodec, s.FieldPacking); err != nil {
+		return nil, err
 	}
 	width := uint64(4)
 	if s.FieldDegree > 16 {

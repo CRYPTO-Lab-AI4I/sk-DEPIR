@@ -135,6 +135,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	residentBytes := f.Uint64("resident-bytes", 0, "explicit retained RAM bytes; per transform or shared pipeline according to resident-scope; zero disables")
 	vectorWords := f.Uint64("vector-words", 0, "explicit maximum native values per vector compute batch; zero uses the file tile")
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
+	fieldCodec := f.String("field-codec", "", "explicit go/native/native-decode private FFT conversion;native choices require byte fields")
 	cpuArithmetic := f.String("cpu-arithmetic", "", "explicit portable/clmul native CPU policy;clmul requires local CPU support,including for CUDA host work")
 	backend := f.String("backend", "", "explicit cpu/cuda backend; CUDA requires plugin/device configuration")
 	taylorSnapshot := f.String("taylor-snapshot", "", "explicit packed/union snapshots for both transforms;union requires coalesced reads")
@@ -169,6 +170,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	}
 	if *vectorLayout != "" {
 		r.Options.VectorLayout = *vectorLayout
+	}
+	if *fieldCodec != "" {
+		r.Options.FieldCodec = *fieldCodec
 	}
 	if *cpuArithmetic != "" {
 		r.Options.CPUArithmetic = *cpuArithmetic

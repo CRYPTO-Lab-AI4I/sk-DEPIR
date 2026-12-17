@@ -1278,3 +1278,37 @@ preserve zero/full sensitivities. Native-file union, portable CPU-union and s16
 union complete costs remain unknown. Do not copy these HPC-specific prices to
 unmeasured hardware or silently use packed cases for union. Library defaults and
 explicit source/backend availability checks remain unchanged.
+
+
+### Explicit private-field codec selection
+
+`StreamingClientOptions.FieldCodec` accepts empty/`"go"` (default), `"native"`
+(native decode and encode), or `"native-decode"` (native decode, Go encode).
+Native choices require `FieldPacking: "byte"`. They select host conversion of
+five-byte private **FFT intermediate words**, independently of CPU/GPU arithmetic.
+Narrower fields keep their generic converter. Input artifacts, protocol field
+representation, canonical output packing and output storage remain unchanged.
+CUDA clients use the same host codec; no new GPU kernel/plugin symbol is needed.
+CPU encoding does not acquire a CUDA dependency.
+
+```sh
+pir-encode -config client.json -disk-mode reuse -field-packing byte \
+  -field-codec native-decode
+```
+
+Use `-field-codec go` to restore the default. The recipe's `Options.FieldCodec`
+records the exact policy; dry-run planning and completed-output recovery need
+neither a native backend nor CUDA. Fresh encoding uses the existing native client
+build. Recovery binds the policy in source metadata, so changing it does not reuse
+an incompatible run's statistics. Range/transform models keep codec keys separate;
+existing Go prices never silently apply to a native choice.
+
+[96926 measured both backends](../experiments/streaming-union-codec/report.md#verified-result96926).
+Native conversion consistently reduced Taylor time, but neither policy won all
+complete component cases and transpose timing varied. **Go remains default.**
+Native options reuse the admitted buffers and add validation/cgo overhead; no new
+principal RAM/device/disk allocation or full-size runtime saving is claimed.
+The [focused integration gate](../experiments/streaming-codec-client/report.md)
+checks the shared factory, wide five-byte execution, independent canonical output,
+recovery, flags and model keys on CPU/GPU without repeating the performance study.
+Forecast08 remains a Go-codec projection until applicable codec costs are imported.

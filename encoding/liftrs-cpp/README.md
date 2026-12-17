@@ -588,3 +588,12 @@ The shared streaming client now exposes these operations through explicit
 [usage and retained defaults](../../docs/streaming-client.md#explicit-taylor-snapshot-selection).
 Window checks passed96918 and [coupled file-I/O/cache validation96922](../../experiments/streaming-union-client/report.md#verified-result96922)
 also passed both backends. No new complete encoding/runtime or memory-saving claim.
+
+
+The existing `DecodeField40` / `EncodeField40` kernels are now selectable through
+shared-client `FieldCodec` / CLI `-field-codec`, for five-byte private FFT words.
+This adds no kernel, payload scratch or CUDA dependency. Go and decoder-only writer
+fallback remain explicit. [API/usage and limits](../../docs/streaming-client.md#explicit-private-field-codec-selection),
+[96926 component evidence](../../experiments/streaming-union-codec/report.md#verified-result96926),
+[CPU/GPU integration gate](../../experiments/streaming-codec-client/report.md).
+No universal complete-runtime/default promotion is claimed.
