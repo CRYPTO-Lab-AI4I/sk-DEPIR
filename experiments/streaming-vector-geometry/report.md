@@ -1,6 +1,6 @@
 # Bounded full-geometry CPU/GPU vector comparison
 
-STREAM-107,December17,2026. **Prepared;allocated validation pending.**
+STREAM-107,December17,2026. **Submitted96887;allocated validation pending.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared fixture](../../encoding/liftrs-shared/streaming_vector_geometry_test.go),
@@ -94,3 +94,18 @@ Before submission check source/tool paths,shared/fresh namespaces,permissions,
 free space,test allowlists and scheduler admission. Allocated proofs and the
 small8-MiB case precede64-MiB work,with results preserved before larger shapes.
 Do not repeat full encoding or sweep every RAM point for this decision.
+
+
+## Submitted96887
+
+[Receipt](submission.json),frozen source1cfff5c586cae719ce300e26f7e38d51f8cb317d,
+1483 source inputs. Results:runs/geometry-01/;log:slurm-96887.log;cache:
+.cache/liftrs/streaming-vector-geometry/geometry-01/. Source/tool paths,shared/fresh
+namespaces,free space and scheduler preflight passed. CUDA-free library/CLI0.095s/
+0.015s and three controller regressions/resource/shell/diff checks passed. The
+paired runner resolves its binary name from the selected fixture label rather
+than an arithmetic-specific filename;regression checks this. Nested scope labels
+now name the actual fixture. Mode-specific native/Go/CUDA compilation/proofs and
+full-geometry Horner/CPU/GPU checks await allocation. Small batches on both fields
+precede64-MiB growth. Completion notifier registered locally(excluded from Git);
+registration valid,delivery/wakeup not tested. No agent monitoring or default claim.

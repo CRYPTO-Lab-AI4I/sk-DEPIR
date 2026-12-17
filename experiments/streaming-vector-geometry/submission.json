@@ -1,0 +1,55 @@
+{
+  "job_id": "96887",
+  "name": "geometry-01",
+  "recorded_utc": "2026-12-17T19:57:41.556697+00:00",
+  "revision": "1cfff5c586cae719ce300e26f7e38d51f8cb317d",
+  "source_preflight_inputs": 1483,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-vector-geometry/slurm-%j.log",
+    "experiments/streaming-vector-geometry/run.sbatch",
+    "geometry-01",
+    "--revision",
+    "1cfff5c586cae719ce300e26f7e38d51f8cb317d"
+  ],
+  "results": "experiments/streaming-vector-geometry/runs/geometry-01",
+  "log": "experiments/streaming-vector-geometry/slurm-96887.log",
+  "cache": ".cache/liftrs/streaming-vector-geometry/geometry-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/450s numerical per mode within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged admitted bounded budget;user authorized obvious continuation. Leading CPU candidate geometry check,not full FFT/database or default adoption.",
+  "scope": "Actuals17/s18 full row/column vector lengths and end-of-domain origins,8/64MiB caller batches,128 CPU/GPU forward/inverse calls acrossCLMUL0/1 builds with scalar shortcuts1/four-bit tables fixed. Go Horner spots and complete inverse/CPU/GPU/paired hashes,setup/metadata/profiles/dispatch proofs. No full-domain allocation or storage/network benchmark.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "1cfff5c586cae719ce300e26f7e38d51f8cb317d",
+    "source_preflight_inputs": 1483,
+    "recorded_utc": "2026-12-17T19:57:21.262642+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11700127399936,
+    "ordinary_tests": "CUDA-free library/CLI0.095s/0.015s;three controller regressions,resource/shell/diff checks passed. Go/native/CUDA fixture compile and independent full-geometry checks run in admitted allocation,small8MiB batches on both fields before64MiB growth.",
+    "controller_tests": "Dynamic binary-name regression and test allowlists exclude historical/opt-in profiles. Existing paired source/guard/dispatch/proof patterns reused.",
+    "resource_preflight": "Actual fulls17/s18 metadata admitted by96884;new vector arrays3x8/64MiB plus native scratch<=32MiB at s18 and metadata/context/runtime.512MiB owned GPU cap unchanged;no full domain allocation.64MiB reusable references retained;total cache/binaries/profiles projected<256MiB.",
+    "decision": "Settle whether CPU carryless benefit survives true131072/262144-point row/column vectors and high34/36-bit affine origins.128 CPU/GPU forward/inverse calls across two builds,independent Go Horner spots and complete hashes. No FFT/database/I/O benchmark/default adoption.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-vector-geometry/slurm-%j.log",
+        "experiments/streaming-vector-geometry/run.sbatch",
+        "geometry-01",
+        "--revision",
+        "1cfff5c586cae719ce300e26f7e38d51f8cb317d"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96886 to start at 2026-12-17T20:57:21 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

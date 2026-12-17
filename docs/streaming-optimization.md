@@ -1594,3 +1594,8 @@ context extra,not an isolated client-memory measurement. Leading CPU candidate;
 portable defaults/full-size forecasts unchanged pending
 [bounded actual-vector geometry](../experiments/streaming-vector-geometry/report.md),
 not another full encoding.
+
+Bounded actual-vector CPU/GPU check **96887 submitted**;
+[resources,receipt and limits](../experiments/streaming-vector-geometry/report.md#submitted96887).
+This checks fulls17/s18 vector lengths/origins,not a full FFT/database.
+Results pending;defaults/full-size forecasts unchanged.
