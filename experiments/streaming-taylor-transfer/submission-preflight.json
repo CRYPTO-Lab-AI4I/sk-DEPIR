@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-17T21:18:22.592403+00:00",
+  "revision": "9b9a57e4b69f8393741b45ccab219c4fcbea3c4f",
+  "source_preflight_inputs": 1505,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11699246596096,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "ordinary_tests": "CUDA-free four-plan admission/grouped-exhaustive counts/coalesced/poisoned-padding preflight passed. Native CPU tiny direct-Go fixture0.082s;focused CUDA-free library/CLI0.044/0.014s;six model tests/one controller test passed. Native/GPU owner metadata and snapshot/numerical checks run at allocation start.",
+  "resource_preflight": "Metadata-only true-domain plans,never resident/domain arrays. Existing backend metadata/tile allocations within512MiB owned device cap. Same quick tiny CPU/GPU fixtures as admitted predecessors,120s metadata/1200s controller/1800s Slurm;2GiB retained cap,project<64MiB plus binaries.",
+  "decision": "Count exact packed/union Taylor source payload at true s17/s18 schedules before choosing an indexed-source prototype. No runtime gain/full-size numerical run/default promotion.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-taylor-transfer/slurm-%j.log",
+      "experiments/streaming-taylor-transfer/run.sbatch",
+      "transfer-01",
+      "--revision",
+      "9b9a57e4b69f8393741b45ccab219c4fcbea3c4f"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 96905 to start at 2026-12-17T22:25:22 a using 4 processors on nodes gnode17 in partition gpuq\n"
+  }
+}

@@ -86,3 +86,22 @@ python3 -B experiments/streaming-taylor-transfer/analyze.py
 Expected results runs/transfer-01/;cache
 .cache/liftrs/streaming-taylor-transfer/transfer-01/. Local preflight refuses to
 overwrite evidence; reproduce with fresh output. Submit then yield; no polling.
+
+
+## Submitted96906
+
+[Receipt](submission.json), [preflight](submission-preflight.json).
+Frozen source9b9a57e4b69f8393741b45ccab219c4fcbea3c4f;1505 build inputs.
+Results runs/transfer-01/;log slurm-96906.log;cache as specified above. Source
+snapshot/shared paths/tools/fresh namespaces/free space/scheduler preflight passed.
+CUDA-free four-plan admission, grouped/exhaustive counts, coalescing/poisoned
+padding and native CPU tiny direct-convolution checks passed locally. Focused
+CUDA-free library/CLI0.044/0.014s; six model tests and one controller test passed.
+GPU metadata and numerical checks run in allocation; no result claim yet.
+
+One local metadata path issue was corrected before submission: CPU plans retain
+empty CUDA paths. The four-plan admission preflight now checks both CPU/GPU shapes
+without loading CUDA. No allocation was spent on that correction. Completion
+notifier registered in ignored local paths; registration valid, delivery/wakeup
+not tested. No agent monitoring. After completion, verify the saved counts and
+correctness before deciding whether the indexed-source prototype is worthwhile.

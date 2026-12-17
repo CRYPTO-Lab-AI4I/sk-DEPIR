@@ -118,3 +118,7 @@ Next: [true-domain Taylor transfer audit](../experiments/streaming-taylor-transf
 before committing to a compact indexed-source interface. It counts existing
 source duplication without a full database allocation; no throughput gain or
 implemented new layout is claimed.
+
+Taylor transfer audit **96906 submitted** within unchanged bounded admission;
+[receipt, resources and expected output](../experiments/streaming-taylor-transfer/report.md#submitted96906).
+No traffic/runtime result yet; previous measured results and forecast values remain unchanged.

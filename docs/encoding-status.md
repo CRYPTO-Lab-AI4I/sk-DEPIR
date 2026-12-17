@@ -3385,3 +3385,7 @@ phase-share sensitivities and now links the completed interaction audit.
 Next: [metadata-only Taylor transfer audit](../experiments/streaming-taylor-transfer/report.md)
 at real s17/s18 schedules, plus CPU/GPU snapshot correctness. No full-size encoding
 or material memory/time trade-off is being adopted.
+
+Taylor transfer audit **96906 submitted** within unchanged bounded admission;
+[receipt, resources and expected output](../experiments/streaming-taylor-transfer/report.md#submitted96906).
+No traffic/runtime result yet; previous measured results and forecast values remain unchanged.
