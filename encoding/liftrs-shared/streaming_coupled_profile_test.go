@@ -145,7 +145,10 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		return p
 	}
 	pre, full := phase(prefixElements), phase(h.N)
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{Backend: backend, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
+	// Only this opt-in experiment fixture reads an environment policy. Production
+	// clients pass their immutable per-owner option through the public API.
+	arithmetic := os.Getenv("PIR_COUPLED_CPU_ARITHMETIC")
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: arithmetic, Backend: backend, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
 	if backend == "cuda" {
 		plan.DevicePayloadBytes = 512 << 20
 	}
@@ -219,7 +222,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	streamTileEvent(fmt.Sprintf("coupled-s%d-%s", h.Spec.FieldDegree, name), "verified", h.N, h.N, "coefficients", nil)
-	return map[string]any{"s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
+	return map[string]any{"cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {

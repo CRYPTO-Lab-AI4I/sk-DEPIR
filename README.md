@@ -16,7 +16,9 @@ The [RAM/runtime forecast table](docs/encoding-budget-forecasts.md) compares
 CPU-only and GPU-assisted streaming encoding through s=18, including explicit
 CPU arithmetic choices and their uncertainty. [Runtime arithmetic validation](experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
 passed both backends; callback gains are distinguished from projected complete
-encoding times. These optional choices do not change library defaults.
+encoding times. These optional choices do not change library defaults. The
+[next bounded coefficient/cache check](experiments/streaming-coupled-arithmetic/report.md)
+tests how their gains combine.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

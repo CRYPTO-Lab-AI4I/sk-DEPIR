@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-17T20:57:41.587338+00:00",
+  "source_sha256": "8973f7bac1c5fd1b73d68bbe01d3206d995127640d474cc7748529d2665b19f7",
+  "scope": "Tiny direct-Go convolution and owner policy checks;not GPU or performance validation.",
+  "commands": [
+    {
+      "policy": "portable",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "-tags",
+        "liftrs_cpp",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCoupledFixtureReference$",
+        "-count=1",
+        "-timeout=10s"
+      ],
+      "exit_code": 0,
+      "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.066s\n",
+      "stderr": ""
+    },
+    {
+      "policy": "clmul",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "-tags",
+        "liftrs_cpp",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCoupledFixtureReference$",
+        "-count=1",
+        "-timeout=10s"
+      ],
+      "exit_code": 0,
+      "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.065s\n",
+      "stderr": ""
+    }
+  ]
+}

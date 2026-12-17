@@ -3365,3 +3365,9 @@ extra). These are component measurements, not full encoding times. The maintaine
 [RAM forecast table](encoding-budget-forecasts.md) now compares explicit CPU
 portable/clmul choices with separate assumptions for native phase share and cache
 interaction. No new full-size validation or automatic default promotion.
+
+
+Next decision-changing measurement: [coupled arithmetic/cache interaction](../experiments/streaming-coupled-arithmetic/report.md)
+on CPU/GPU under unchanged bounded admission. Existing full s17 results remain
+measured anchors; full s18 encoding remains unrun. The test does not require
+another full end-to-end benchmark at each RAM allowance.

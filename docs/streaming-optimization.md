@@ -1616,3 +1616,16 @@ extra). These are component measurements, not full encoding times. The maintaine
 [RAM forecast table](encoding-budget-forecasts.md) now compares explicit CPU
 portable/clmul choices with separate assumptions for native phase share and cache
 interaction. No new full-size validation or automatic default promotion.
+
+
+### Coupled arithmetic/cache check (STREAM-110)
+
+[Bounded experiment and resource plan](../experiments/streaming-coupled-arithmetic/report.md).
+The validated CPU arithmetic option is now included in conditional complete-cost
+selection, with explicit phase-share/cache assumptions. Next test the existing
+five-transform coefficient operator with both policies and representative cache
+fractions on CPU/GPU. Reuse small fixtures, not a full database benchmark. Use
+per-phase clocks to revise the combined model only where evidence supports it;
+keep actual full-vector geometry and small coupled geometry distinct. Then
+optimize the dominant Taylor/private-I/O cost on the recommended GPU path.
+Keep both backends, explicit options and the known faster fitting alternatives.

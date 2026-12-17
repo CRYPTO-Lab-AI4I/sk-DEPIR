@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 20:57 | STREAM-110 | Started | [Measure coupled CPU/GPU arithmetic and cache interaction](2026-12-17-2057-codex-stream-110-started.md) |
 | 2026-12-17 21:08 | STREAM-109 | Completed | [96891 verified; arithmetic choices in complete RAM forecasts](2026-12-17-2108-codex-stream-109-completed.md) |
 | 2026-12-17 20:52 | STREAM-109 | Started | [Verify96891 and refit explicit CPU arithmetic forecasts](2026-12-17-2052-codex-stream-109-started.md) |
 | 2026-12-17 20:39 | STREAM-108 | Handoff | [96887 verified;per-client arithmetic integration96891 submitted](2026-12-17-2039-codex-stream-108-handoff.md) |
