@@ -554,3 +554,30 @@ portable remains available. Policy is set on a private new owner before sharing,
 so portable/fast plans can coexist. Legacy constructors retain build-policy
 semantics. No global mutable arithmetic switch or runtime table-format change.
 [Verified CPU/GPU integration evidence96891](../../experiments/streaming-runtime-arithmetic/report.md#verified-result96891).
+
+
+### Explicit compact Taylor source snapshots
+
+`ApplyTaylorUnion32/64` is an experimental alternative to `ApplyTaylorWindow32/64`:
+pass `Count` target words followed by the sorted union of active source intervals
+(touching intervals merge, inactive padding is omitted). The immutable owner
+reconstructs the map from its sparse degrees and window coordinates before any
+mutation. Only targets change; source words stay unchanged. No caller pointer or
+payload scratch is retained. The API does not perform reads, a full FFT or encoding.
+Native timing includes map/field validation and arithmetic; assembly and I/O must
+be accounted separately. Existing packed APIs/defaults are unchanged.
+
+The shared [source geometry](taylor_union.hpp) bounds transient map metadata to
+1 KiB and reuses the established Taylor recurrence. This can avoid per-term source
+expansion and validation but adds indexed lookup/map validation. Runtime benefit
+is unmeasured pending the [paired CPU/GPU experiment](../../experiments/streaming-taylor-union/report.md).
+Example after assembling the documented compact snapshot:
+
+```go
+elapsed, err := matrix.ApplyTaylorUnion64(snapshot, 4, liftrscpp.TaylorWindow{
+    Level: level, Quotient: quotient, Block: block, First: first, Count: count,
+})
+```
+
+This explicit native operation is not yet a streaming-client flag or a new
+recommended path; packed operations remain the reference and fitting alternative.

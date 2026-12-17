@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-17T22:26:01.400912+00:00",
+  "source_sha256": {
+    "encoding/liftrs-cpp/taylor_union.hpp": "ca76cbdbe6d1e286522e537b8ee17b3565c40ab86face65d771cf78e127fb53c",
+    "encoding/liftrs-cpp/wide_api.cpp": "6674395616ab196fbba7db179210df94156ef460c7c22488c05717ffebbf4fc5",
+    "encoding/liftrs-cpp/taylor_union.go": "d7edf558e4159a43935041c1f4bd0bd84760c13896faeb533bc895712c7c694a",
+    "encoding/liftrs-cuda/preparation.cu": "5593b7ebc29c6e2f81404f0f0b1b5f2b276a34eecb8626a16735923a8003f278",
+    "encoding/liftrs-cuda/vector_stage.cuh": "50d57bf913b976e57cc4da3c8dcb5e60e547ad0d6b3028e2cf744368dcff0f93",
+    "encoding/liftrs-cuda/taylor_window.cuh": "cb9952cc5df38d6dd06d926053018d6cef09b2c7b665c65549748f63aa5dab21",
+    "encoding/liftrs-cuda/taylor_union.go": "a485815da220bb5d15dff1167076f1b3fcb6a8482c36895dcfa8403d8b1522e6",
+    "encoding/liftrs-shared/streaming_taylor.go": "b1728c9af10941f7ac70a78c954bc50851267362d852b4b3d105e9367b86a8d1",
+    "encoding/liftrs-shared/streaming_taylor_union_cpp_test.go": "457eb80f2e2545fcb3ea580e3585917c1581d8dbd01df59370ad083a95dd419d",
+    "encoding/liftrs-shared/streaming_taylor_union_gpu_test.go": "3c1f3b2e697f25c39a32c0616673012f2cee7516cbcc35f1031b5c886d5cd6e4",
+    "encoding/liftrs-shared/streaming_taylor_union_test.go": "909c293b2ec6485351e66e668fc1e0f03a39593a37dadc470be6aa0bcf810f11"
+  },
+  "checks": [
+    {
+      "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared ./cmd/pir-encode -run focused Taylor/snapshot/range/arithmetic/CLI tests -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "library0.044s;CLI0.014s"
+    },
+    {
+      "command": "CGO_ENABLED=1 go test -tags liftrs_cpp,liftrs_cuda ./encoding/liftrs-shared -run ^TestStreaming(TaylorUnion(CPU|Snapshot)|CoalescedTaylor|CoalescedAdmission|SnapshotPadding|TaylorTransferCounts|CoupledFixtureReference)$ -count=1 -timeout=15s",
+      "exit_code": 0,
+      "result": "0.143s;new native CPU full target comparisons/scalar Go oracle/padding/shape tests passed;CUDA bindings compiled,no device test invoked"
+    },
+    {
+      "command": "nvcc -std=c++17 -O3 -lineinfo -arch=sm_90 -shared -Xcompiler=-fPIC,-pthread encoding/liftrs-cuda/matrix.cu encoding/liftrs-cuda/preparation.cu -o /tmp/liftrs-union-final-preflight.so",
+      "exit_code": 0,
+      "result": "new optional CUDA union symbol and bounded kernel-map static assertion compiled"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s experiments/streaming-taylor-union -p test_controller.py",
+      "exit_code": 0,
+      "result": "one controller regression passed"
+    }
+  ],
+  "scope": "Local CPU/oracle/compiler preflight only. GPU device correctness/timings run in admitted allocation. Source hashes include final Go level-range guard and its allocated negative-level regression;GPU tests not run locally."
+}

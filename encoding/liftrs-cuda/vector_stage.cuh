@@ -225,6 +225,31 @@ public:
     } catch (...) { loaded_ = 0; throw; }
   }
 
+  // Explicit union snapshot alternative. Map/extent validation completes before
+  // upload, and the same Taylor kernel only changes the Count target words.
+  // Map travels by kernel arguments; no device/host payload allocation is added.
+  void union_taylor(Word *host,size_t words,unsigned level,bool quotient,
+      size_t block,size_t first,size_t count) {
+    if(level>=metadata_.dimension-metadata_.split)
+      throw std::runtime_error("GPU Taylor union level");
+    const auto &terms=metadata_.taylor[level];
+    const auto layout=liftrs::execution::taylor_union(metadata_.dimension,metadata_.split,
+        level,terms.count,[&](size_t t){return terms.degree[t];},quotient,block,first,count);
+    if(words!=layout.words || count>capacity_/(terms.count+1))
+      throw std::runtime_error("GPU Taylor union payload/capacity");
+    static_assert(sizeof(TaylorUnionWindow<Word>)<=1024,"bounded Taylor union kernel arguments");
+    TaylorUnionWindow<Word>view{};
+    view.data=static_cast<Word*>(card().x.data);view.matrix=plan_;
+    view.block=block;view.half=layout.half;view.first=first;view.count=count;
+    view.level=level;view.quotient=quotient;view.spans_count=layout.spans_count;
+    for(unsigned j=0;j<layout.spans_count;j++) {
+      const auto &span=layout.spans[j];view.spans[j]={span.first,span.end,span.packed};
+    }
+    upload(host,words);
+    try {engine_.taylor_launch(card(),view,domain_);download_prefix(host,count);}
+    catch(...){loaded_=0;throw;}
+  }
+
   // Pointwise spectrum multiplication reuses the maintained kernel. Allocate
   // only the second bounded tile on demand, preserving FFT-only memory usage.
   void product(Word *left, const Word *right, size_t words) {

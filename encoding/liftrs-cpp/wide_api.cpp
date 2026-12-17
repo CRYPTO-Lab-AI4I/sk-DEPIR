@@ -1,6 +1,7 @@
 //go:build liftrs_cpp && cgo
 
 #include "wide_api.h"
+#include "taylor_union.hpp"
 #include "online.hpp"
 #include "prepare_plan.hpp"
 #include <cstdio>
@@ -262,6 +263,42 @@ extern "C" int liftrs_wide_matrix_taylor_window(const liftrs_wide_matrix *m,
     else matrix_taylor_window(m,static_cast<uint64_t*>(data),words,workers,level,quotient,block,first,count);
     *ns=elapsed(begin);return 0;
   } catch(const std::exception &e) {fail(error,capacity,e.what());return 1;}
+}
+
+namespace {
+template<class Word>
+void matrix_taylor_union(const liftrs_wide_matrix *m,Word *data,size_t words,
+    unsigned workers,unsigned level,bool quotient,uint64_t block,uint64_t first,uint64_t count) {
+  const auto &terms=m->rows->taylor_terms[level];
+  const auto layout=liftrs::execution::taylor_union(m->dim,m->split,level,terms.size(),
+      [&](size_t t){return terms[t].degree;},quotient,block,first,count);
+  const auto &field=m->rows->transform.f;
+  if(words!=layout.words || words>SIZE_MAX/sizeof(Word) ||
+      (sizeof(Word)==4 && field.q>(uint64_t(1)<<32)))
+    throw std::runtime_error("CPU Taylor union payload/width");
+  for(size_t j=0;j<words;j++)
+    if(uint64_t(data[j])>=field.q)throw std::runtime_error("CPU Taylor union field value");
+  const size_t chunk=8192;
+  liftrs::execution::parallel_jobs((count+chunk-1)/chunk,workers,[&](size_t job){
+    const size_t stop=std::min<uint64_t>(count,(job+1)*chunk);
+    for(size_t j=job*chunk;j<stop;j++)
+      data[j]=liftrs::execution::taylor_gather(data[j],terms,field,first+j,quotient,
+          [&](size_t slot,size_t){return data[layout.offsets[slot]+j-layout.skips[slot]];});
+  });
+}
+}
+extern "C" int liftrs_wide_matrix_taylor_union(const liftrs_wide_matrix *m,
+    void *data,size_t words,unsigned width,unsigned workers,unsigned level,int quotient,
+    uint64_t block,uint64_t first,uint64_t count,uint64_t *ns,char *error,size_t capacity) {
+  try {
+    if(!m || !data || !ns || !workers || workers>64 || level>=m->dim-m->split ||
+        (width!=4 && width!=8) || (quotient!=0 && quotient!=1))
+      throw std::runtime_error("CPU Taylor union owner/level/workers");
+    const auto begin=std::chrono::steady_clock::now();
+    if(width==4)matrix_taylor_union(m,static_cast<uint32_t*>(data),words,workers,level,quotient,block,first,count);
+    else matrix_taylor_union(m,static_cast<uint64_t*>(data),words,workers,level,quotient,block,first,count);
+    *ns=elapsed(begin);return 0;
+  }catch(const std::exception&e){fail(error,capacity,e.what());return 1;}
 }
 
 namespace {

@@ -1221,3 +1221,12 @@ StreamingCPUArithmeticAvailable before supplying a fast runtime-model variant.
 Planning alone does not establish hardware availability. Model cases must match
 the arithmetic option;unknown policies remain uncalibrated. No global mutable
 switch or output-format change. [Evidence/integration status](../experiments/streaming-runtime-arithmetic/report.md).
+
+
+The [Taylor union-source prototype](../experiments/streaming-taylor-union/report.md)
+is an explicit native CPU/GPU operation, not yet a streaming-client flag or a new
+configuration default. It reuses coalesced source geometry and arithmetic, with
+small bounded map metadata instead of padded per-term source expansion. Existing
+packed client paths/options remain unchanged. Actual CPU/GPU runtime measurements
+must justify integration; [traffic counts96906](../experiments/streaming-taylor-transfer/report.md#verified-result96906)
+only establish payload potential, not encoding acceleration or private-disk savings.

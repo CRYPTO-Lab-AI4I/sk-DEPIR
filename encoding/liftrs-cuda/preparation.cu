@@ -2,6 +2,7 @@
 // no host-backed arithmetic arrays. All mathematical recurrences are shared.
 #include "../liftrs-cpp/cyclic_schedule.hpp"
 #include "../liftrs-cpp/progress.hpp"
+#include "../liftrs-cpp/taylor_union.hpp"
 #include "code_encoding_kernels.cuh"
 #include "preparation_api.h"
 #include "preparation_kernels.cuh"
@@ -1186,6 +1187,19 @@ extern "C" int pg_taylor_stage(void *handle, void *values, size_t words,
       stage.upload(static_cast<Word *>(values), words);
       stage.taylor(level, quotient != 0, block, first, count);
       stage.download_prefix(static_cast<Word *>(values), count);
+    });
+  });
+}
+
+extern "C" int pg_taylor_union(void *handle,void *values,size_t words,
+    unsigned width,size_t domain,size_t local_capacity,unsigned level,
+    int quotient,size_t block,size_t first,size_t count,char *error,size_t capacity) {
+  return api(error,capacity,[&]{
+    if(!values || !words || (quotient!=0 && quotient!=1))
+      throw std::runtime_error("GPU Taylor union arguments");
+    visit_stage(handle,width,domain,local_capacity,[&](auto &stage){
+      using Word=typename std::decay_t<decltype(stage)>::word_type;
+      stage.union_taylor(static_cast<Word*>(values),words,level,quotient!=0,block,first,count);
     });
   });
 }

@@ -3386,6 +3386,23 @@ Next: [metadata-only Taylor transfer audit](../experiments/streaming-taylor-tran
 at real s17/s18 schedules, plus CPU/GPU snapshot correctness. No full-size encoding
 or material memory/time trade-off is being adopted.
 
-Taylor transfer audit **96906 submitted** within unchanged bounded admission;
-[receipt, resources and expected output](../experiments/streaming-taylor-transfer/report.md#submitted96906).
-No traffic/runtime result yet; previous measured results and forecast values remain unchanged.
+Taylor transfer audit **96906 passed** under unchanged bounded admission;
+[verified counts/resources](../experiments/streaming-taylor-transfer/report.md#verified-result96906).
+Potential input-payload reduction40.31%/40.42% at s17/s18 is not a measured runtime
+gain. Previous full-size measurements and forecast values remain unchanged.
+
+
+**Taylor transfer audit96906 verified:** [exact counts and evidence](../experiments/streaming-taylor-transfer/report.md#verified-result96906).
+CPU/GPU metadata and numerical correctness passed. Retaining the source union
+could reduce Taylor input payload40.31%(s17)/40.42%(s18); these are aggregate
+traffic counts, not disk capacity or measured runtime gains. CPU avoids potential
+source-slot expansion; it has no H2D. Existing private coalesced reads already
+remove duplicate disk reads, so no additional disk/output saving is inferred.
+No full-size encoding was run. Controller1 min26.262 s, metadata2.547 s;
+metadata RSS152.516 MiB, GPU owned at most134.138 MiB,context extra.
+
+Next is the [explicit union-window prototype](../experiments/streaming-taylor-union/report.md)
+on both CPU/GPU, separating prefix/full schedules and timing assembly, validation,
+copies,transfers and shared arithmetic. It reuses bounded buffers with at most
+1 KiB transient map/kernel metadata, but indexed lookup/setup cost is unmeasured.
+No automatic API default or forecast runtime change. Packed paths remain available.

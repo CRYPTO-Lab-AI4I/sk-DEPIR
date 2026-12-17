@@ -1389,3 +1389,12 @@ keep portable/clmul distinct. Matrix/tagger policy is immutable per owner,shared
 numerical/source/output contracts unchanged. Ordinary planning needs no C++/CUDA;
 CPU execution still uses the optional native build. CLI:-cpu-arithmetic portable
 or-clmul. [Study and validation status](../../experiments/streaming-runtime-arithmetic/report.md).
+
+
+The experimental [Taylor union snapshot](../../experiments/streaming-taylor-union/report.md)
+retains the existing coalesced source representation through native CPU/GPU work,
+using shared read/interval geometry and the existing arithmetic recurrence. Only
+explicit backend APIs and benchmark fixtures select it; public streaming-client
+options/defaults are unchanged. Metadata/CPU reference checks precede GPU/runtime
+validation. Counts from the [true-domain audit](../../experiments/streaming-taylor-transfer/report.md#verified-result96906)
+are payload estimates, not measured encoding gains.

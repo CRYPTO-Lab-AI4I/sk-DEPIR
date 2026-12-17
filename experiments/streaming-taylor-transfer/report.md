@@ -1,6 +1,6 @@
 # Taylor source duplication at true streaming-client dimensions
 
-STREAM-111, December17,2026. **Prepared; no traffic result yet.**
+STREAM-111, December17,2026. **Completed: passed96906.** See [verified counts](#verified-result96906).
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py), [local preflight](local_preflight.py),
 [grouped/exhaustive counter](../../encoding/liftrs-shared/streaming_taylor_transfer_test.go),
@@ -105,3 +105,43 @@ without loading CUDA. No allocation was spent on that correction. Completion
 notifier registered in ignored local paths; registration valid, delivery/wakeup
 not tested. No agent monitoring. After completion, verify the saved counts and
 correctness before deciding whether the indexed-source prototype is worthwhile.
+
+
+## Verified result96906
+
+[Analyzer](analyze.py), [analysis](runs/transfer-01/analysis.json),
+[raw per-pass counts](runs/transfer-01/cases.json),
+[selected plans](runs/transfer-01/input-plans.json),
+[controller](runs/transfer-01/results.json), [Slurm log](slurm-96906.log).
+Source9b9a57e4b69f8393741b45ccab219c4fcbea3c4f:1505 frozen inputs, source-plan
+and selected-manifest seals,plugin,profile and all eight controller commands
+verified. No guard fired. Grouped/exhaustive ticket counts,CPU/GPU degree metadata,
+coalesced/poisoned padding,direct-Go tiny convolution and canonical-output tests
+passed. Four true-domain plans completed; no database/domain data was allocated.
+
+| Field | Packed Taylor input | Potential union input | Payload reduction | Unchanged target return |
+|---|---|---|---|---|
+|s17 |27.094 TiB |16.172 TiB |40.31% |3.219 TiB |
+|s18 |136.249 TiB |81.172 TiB |40.42% |15.000 TiB |
+
+These are exact aggregate native-word payload counts for the selected coefficient
+schedule, not disk capacity, downloaded preprocessing data or measured transfers.
+The two backends have identical geometry; CPU has no H2D and only avoids source
+expansion potential. Full/fused payload is included without claiming a union
+saving there. Existing coalesced private reads already avoid these duplicates:
+**no private-disk I/O or output reduction follows**. Per-pass/source-slot counts
+and forward/inverse multiplicities are retained. Profile setup/metadata is not
+numerical FFT profiling. No full-size encoding/runtime claim.
+
+Controller86.262 seconds, metadata2.547 seconds. Maximum sampled command RSS
+626.770 MiB during build; metadata process152.516 MiB includes owners/setup/heap.
+Owned GPU131.138 MiB(s17)/134.138 MiB(s18),context extra; CPU owned device0.
+Host metadata approximately1.106/1.246 MiB CPU and2.606/4.246 MiB GPU; this excludes
+runtime/file/digest caches,which were not allocated by this audit. No numerical
+payload files retained because input was metadata only; plugin/profile/source
+and plans remain reproducible. HPC Xeon6710E,four cores,one H200.
+
+The40% payload potential justifies a [bounded union-window prototype](../streaming-taylor-union/report.md),
+not default promotion. Compare assembly+map validation+native/GPU arithmetic and
+transfers on both backends, separate prefix/full patterns and preserve packed
+fallback. Extra indexing/map costs remain unknown. Forecast values stay unchanged.

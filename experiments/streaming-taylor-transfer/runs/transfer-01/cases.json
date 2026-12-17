@@ -1,0 +1,4942 @@
+[
+  {
+    "Taylor_target_return_bytes": 3539037323264,
+    "backend": "cpu",
+    "counts": {
+      "Tickets": 3501051,
+      "PackedWords": 3663573680128,
+      "UnionWords": 2162542136224,
+      "TargetWords": 382250123264,
+      "ActiveSourceWords": 2250562863104,
+      "FusedWords": 60129542144
+    },
+    "input_payload_reduction_percent": 40.31018194269931,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 1159360,
+    "packed_Taylor_input_bytes": 29789625778176,
+    "plan": {
+      "ResidentPoolBytes": 19135400204,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 19135400204
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 20336740621,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 8388608,
+      "InputStagingBytes": 17825793,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 85899345920,
+      "ArtifactBytes": 152945218341,
+      "PackedInputBytes": 8237703182,
+      "PackedOutputBytes": 36507222016,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 283589882675
+    },
+    "s": 17,
+    "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only.",
+    "transforms": [
+      {
+        "counts": {
+          "Tickets": 1045503,
+          "PackedWords": 1095205519360,
+          "UnionWords": 594861671392,
+          "TargetWords": 64423854080,
+          "ActiveSourceWords": 687194767360,
+          "FusedWords": 8589934592
+        },
+        "multiplicity": 3,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 34817,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442385408,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 68719476736,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34818,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442327584,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 66706276352,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34820,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442204224,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 63552290816,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34824,
+              "PackedWords": 36507222016,
+              "UnionWords": 6441957504,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 59828011008,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34832,
+              "PackedWords": 36507222016,
+              "UnionWords": 6441464064,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 55818780672,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34848,
+              "PackedWords": 36507222016,
+              "UnionWords": 6440477184,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 51667410432,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34880,
+              "PackedWords": 36507222016,
+              "UnionWords": 6438503424,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 47445720064,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34944,
+              "PackedWords": 36507222016,
+              "UnionWords": 6434555904,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 43190351872,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 35072,
+              "PackedWords": 36507222016,
+              "UnionWords": 6426660864,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 38921105408,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 35328,
+              "PackedWords": 36507222016,
+              "UnionWords": 6410870784,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 34650841088,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 7,
+            "quotient": false
+          }
+        ],
+        "phase": "prefix",
+        "plan": {
+          "Options": {
+            "FieldBits": 34,
+            "Elements": 8589934592,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 131072,
+          "Columns": 65536,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 344064000,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 131072,
+            "Columns": 65536,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 68719476736,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 4194304,
+            "WriteCalls": 4194304
+          },
+          "Backward": {
+            "Rows": 65536,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 68719476736,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 4194304,
+            "WriteCalls": 4194304
+          }
+        }
+      },
+      {
+        "counts": {
+          "Tickets": 182271,
+          "PackedWords": 188978561024,
+          "UnionWords": 188978561024,
+          "TargetWords": 94489280512,
+          "ActiveSourceWords": 94489280512,
+          "FusedWords": 17179869184
+        },
+        "multiplicity": 2,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 1,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 8,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 16,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 32,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 64,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 128,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 256,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 512,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 1024,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": false
+          }
+        ],
+        "phase": "full",
+        "plan": {
+          "Options": {
+            "FieldBits": 34,
+            "Elements": 17179869184,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 131072,
+          "Columns": 131072,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 343932928,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 131072,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 137438953472,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 8388608,
+            "WriteCalls": 8388608
+          },
+          "Backward": {
+            "Rows": 131072,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 137438953472,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 8388608,
+            "WriteCalls": 8388608
+          }
+        }
+      }
+    ],
+    "union_Taylor_input_bytes": 17781373426944
+  },
+  {
+    "Taylor_target_return_bytes": 3539037323264,
+    "backend": "cuda",
+    "counts": {
+      "Tickets": 3501051,
+      "PackedWords": 3663573680128,
+      "UnionWords": 2162542136224,
+      "TargetWords": 382250123264,
+      "ActiveSourceWords": 2250562863104,
+      "FusedWords": 60129542144
+    },
+    "input_payload_reduction_percent": 40.31018194269931,
+    "owned_device_bytes": 137508376,
+    "owned_host_metadata_bytes": 2732216,
+    "packed_Taylor_input_bytes": 29789625778176,
+    "plan": {
+      "ResidentPoolBytes": 19135400204,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 17,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 3876566203,
+        "N": 17179869184,
+        "Polynomial": 131081,
+        "Delta": 1,
+        "Omega": 131074,
+        "POffset": 53,
+        "SpectrumOffset": 15506264869,
+        "Bytes": 152945218341
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 19135400204
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-taylor-transfer/transfer-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 20336740621,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 8388608,
+      "InputStagingBytes": 17825793,
+      "DeviceBytes": 335544320,
+      "WorkspaceBytes": 85899345920,
+      "ArtifactBytes": 152945218341,
+      "PackedInputBytes": 8237703182,
+      "PackedOutputBytes": 36507222016,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 283589882675
+    },
+    "s": 17,
+    "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only.",
+    "transforms": [
+      {
+        "counts": {
+          "Tickets": 1045503,
+          "PackedWords": 1095205519360,
+          "UnionWords": 594861671392,
+          "TargetWords": 64423854080,
+          "ActiveSourceWords": 687194767360,
+          "FusedWords": 8589934592
+        },
+        "multiplicity": 3,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 34817,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442385408,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 68719476736,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34818,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442327584,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 66706276352,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34820,
+              "PackedWords": 36507222016,
+              "UnionWords": 6442204224,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 63552290816,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34824,
+              "PackedWords": 36507222016,
+              "UnionWords": 6441957504,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 59828011008,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34832,
+              "PackedWords": 36507222016,
+              "UnionWords": 6441464064,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 55818780672,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34848,
+              "PackedWords": 36507222016,
+              "UnionWords": 6440477184,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 51667410432,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34880,
+              "PackedWords": 36507222016,
+              "UnionWords": 6438503424,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 47445720064,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 34944,
+              "PackedWords": 36507222016,
+              "UnionWords": 6434555904,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 43190351872,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 35072,
+              "PackedWords": 36507222016,
+              "UnionWords": 6426660864,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 38921105408,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 35328,
+              "PackedWords": 36507222016,
+              "UnionWords": 6410870784,
+              "TargetWords": 2147483648,
+              "ActiveSourceWords": 4294901760,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 69632,
+              "PackedWords": 73013329920,
+              "UnionWords": 34650841088,
+              "TargetWords": 4294901760,
+              "ActiveSourceWords": 64424574976,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 7,
+            "quotient": false
+          }
+        ],
+        "phase": "prefix",
+        "plan": {
+          "Options": {
+            "FieldBits": 34,
+            "Elements": 8589934592,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 7,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 131072,
+          "Columns": 65536,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 344064000,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 131072,
+            "Columns": 65536,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 68719476736,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 4194304,
+            "WriteCalls": 4194304
+          },
+          "Backward": {
+            "Rows": 65536,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 68719476736,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 4194304,
+            "WriteCalls": 4194304
+          }
+        }
+      },
+      {
+        "counts": {
+          "Tickets": 182271,
+          "PackedWords": 188978561024,
+          "UnionWords": 188978561024,
+          "TargetWords": 94489280512,
+          "ActiveSourceWords": 94489280512,
+          "FusedWords": 17179869184
+        },
+        "multiplicity": 2,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 1,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 8,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 16,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 32,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 64,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 128,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 256,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 512,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 1024,
+              "PackedWords": 131072,
+              "UnionWords": 131072,
+              "TargetWords": 65536,
+              "ActiveSourceWords": 65536,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 16384,
+              "PackedWords": 17179738112,
+              "UnionWords": 17179738112,
+              "TargetWords": 8589869056,
+              "ActiveSourceWords": 8589869056,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": false
+          }
+        ],
+        "phase": "full",
+        "plan": {
+          "Options": {
+            "FieldBits": 34,
+            "Elements": 17179869184,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 131072,
+          "Columns": 131072,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 343932928,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 131072,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 137438953472,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 8388608,
+            "WriteCalls": 8388608
+          },
+          "Backward": {
+            "Rows": 131072,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 137438953472,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 8388608,
+            "WriteCalls": 8388608
+          }
+        }
+      }
+    ],
+    "union_Taylor_input_bytes": 17781373426944
+  },
+  {
+    "Taylor_target_return_bytes": 16492636667904,
+    "backend": "cpu",
+    "counts": {
+      "Tickets": 17657848,
+      "PackedWords": 18485454307328,
+      "UnionWords": 10915714651496,
+      "TargetWords": 1821061414912,
+      "ActiveSourceWords": 11407433138176,
+      "FusedWords": 240518168576
+    },
+    "input_payload_reduction_percent": 40.423746566820526,
+    "owned_device_bytes": 0,
+    "owned_host_metadata_bytes": 1306248,
+    "packed_Taylor_input_bytes": 149807779807232,
+    "plan": {
+      "ResidentPoolBytes": 9485613110,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 18,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 16300262095,
+        "N": 68719476736,
+        "Polynomial": 262273,
+        "Delta": 2048,
+        "Omega": 262144,
+        "POffset": 53,
+        "SpectrumOffset": 65201048437,
+        "Bytes": 614956862325
+      },
+      "Options": {
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 9485613110
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 10847385655,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 16777216,
+      "InputStagingBytes": 18874369,
+      "DeviceBytes": 0,
+      "WorkspaceBytes": 412316860416,
+      "ArtifactBytes": 614956862325,
+      "PackedInputBytes": 36675589714,
+      "PackedOutputBytes": 154618822656,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 1218568528327
+    },
+    "s": 18,
+    "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only.",
+    "transforms": [
+      {
+        "counts": {
+          "Tickets": 5312510,
+          "PackedWords": 5566249304064,
+          "UnionWords": 3043002752120,
+          "TargetWords": 309236072448,
+          "ActiveSourceWords": 3504693313536,
+          "FusedWords": 34359738368
+        },
+        "multiplicity": 3,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 147457,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769672704,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296,
+              8589934592
+            ],
+            "level": 17,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294911,
+              "PackedWords": 309235286016,
+              "UnionWords": 292057776128,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296,
+              8589934592
+            ],
+            "level": 17,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147458,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769672704,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 292057776128,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147460,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769570760,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 284541714432,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147464,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769337744,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 272193945600,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147472,
+              "PackedWords": 154618822656,
+              "UnionWords": 25768871712,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 257430519808,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147488,
+              "PackedWords": 154618822656,
+              "UnionWords": 25767939648,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 241459556800,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147520,
+              "PackedWords": 154618822656,
+              "UnionWords": 25766075520,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 224885531520,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147584,
+              "PackedWords": 154618822656,
+              "UnionWords": 25762347264,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 208011380480,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147712,
+              "PackedWords": 154618822656,
+              "UnionWords": 25754890752,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 190989962752,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147968,
+              "PackedWords": 154618822656,
+              "UnionWords": 25739977728,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 173900504064,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 148480,
+              "PackedWords": 154618822656,
+              "UnionWords": 25710151680,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 156788209664,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 149504,
+              "PackedWords": 154618822656,
+              "UnionWords": 25650499584,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 139686866944,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 6,
+            "quotient": false
+          }
+        ],
+        "phase": "prefix",
+        "plan": {
+          "Options": {
+            "FieldBits": 36,
+            "Elements": 34359738368,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 262144,
+          "Columns": 131072,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 344195072,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 262144,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 274877906944,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 16777216,
+            "WriteCalls": 16777216
+          },
+          "Backward": {
+            "Rows": 131072,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 274877906944,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 16777216,
+            "WriteCalls": 16777216
+          }
+        }
+      },
+      {
+        "counts": {
+          "Tickets": 860159,
+          "PackedWords": 893353197568,
+          "UnionWords": 893353197568,
+          "TargetWords": 446676598784,
+          "ActiveSourceWords": 446676598784,
+          "FusedWords": 68719476736
+        },
+        "multiplicity": 2,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 1,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072
+            ],
+            "level": 17,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072
+            ],
+            "level": 17,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 8,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 16,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 32,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 64,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 128,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 256,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 512,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 1024,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2048,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4096,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32
+            ],
+            "level": 5,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32
+            ],
+            "level": 5,
+            "quotient": false
+          }
+        ],
+        "phase": "full",
+        "plan": {
+          "Options": {
+            "FieldBits": 36,
+            "Elements": 68719476736,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 5,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 262144,
+          "Columns": 262144,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 343932928,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 262144,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 549755813888,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 33554432,
+            "WriteCalls": 33554432
+          },
+          "Backward": {
+            "Rows": 262144,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 549755813888,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 33554432,
+            "WriteCalls": 33554432
+          }
+        }
+      }
+    ],
+    "union_Taylor_input_bytes": 89249862560576
+  },
+  {
+    "Taylor_target_return_bytes": 16492636667904,
+    "backend": "cuda",
+    "counts": {
+      "Tickets": 17657848,
+      "PackedWords": 18485454307328,
+      "UnionWords": 10915714651496,
+      "TargetWords": 1821061414912,
+      "ActiveSourceWords": 11407433138176,
+      "FusedWords": 240518168576
+    },
+    "input_payload_reduction_percent": 40.423746566820526,
+    "owned_device_bytes": 140654104,
+    "owned_host_metadata_bytes": 4451968,
+    "packed_Taylor_input_bytes": 149807779807232,
+    "plan": {
+      "ResidentPoolBytes": 18971226220,
+      "Header": {
+        "Spec": {
+          "FieldDegree": 18,
+          "Dimension": 2,
+          "CurveDegree": 5
+        },
+        "Version": 3,
+        "CountBytes": 8,
+        "ExtensionBytes": 8,
+        "K": 16300262095,
+        "N": 68719476736,
+        "Polynomial": 262273,
+        "Delta": 2048,
+        "Omega": 262144,
+        "POffset": 53,
+        "SpectrumOffset": 65201048437,
+        "Bytes": 614956862325
+      },
+      "Options": {
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 18971226220
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-taylor-transfer/transfer-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "EncodingHostBytes": 20332998765,
+      "ManagedHostReserveBytes": 1048576,
+      "CPUVectorScratchBytes": 16777216,
+      "InputStagingBytes": 18874369,
+      "DeviceBytes": 335544320,
+      "WorkspaceBytes": 412316860416,
+      "ArtifactBytes": 614956862325,
+      "PackedInputBytes": 36675589714,
+      "PackedOutputBytes": 154618822656,
+      "MetadataDiskBytes": 393216,
+      "LocalFileBytes": 1218568528327
+    },
+    "s": 18,
+    "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only.",
+    "transforms": [
+      {
+        "counts": {
+          "Tickets": 5312510,
+          "PackedWords": 5566249304064,
+          "UnionWords": 3043002752120,
+          "TargetWords": 309236072448,
+          "ActiveSourceWords": 3504693313536,
+          "FusedWords": 34359738368
+        },
+        "multiplicity": 3,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 147457,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769672704,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296,
+              8589934592
+            ],
+            "level": 17,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294911,
+              "PackedWords": 309235286016,
+              "UnionWords": 292057776128,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296,
+              8589934592
+            ],
+            "level": 17,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147458,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769672704,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 292057776128,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648,
+              4294967296
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147460,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769570760,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 284541714432,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824,
+              2147483648
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147464,
+              "PackedWords": 154618822656,
+              "UnionWords": 25769337744,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 272193945600,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912,
+              1073741824
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147472,
+              "PackedWords": 154618822656,
+              "UnionWords": 25768871712,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 257430519808,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456,
+              536870912
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147488,
+              "PackedWords": 154618822656,
+              "UnionWords": 25767939648,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 241459556800,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728,
+              268435456
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147520,
+              "PackedWords": 154618822656,
+              "UnionWords": 25766075520,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 224885531520,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864,
+              134217728
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147584,
+              "PackedWords": 154618822656,
+              "UnionWords": 25762347264,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 208011380480,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432,
+              67108864
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147712,
+              "PackedWords": 154618822656,
+              "UnionWords": 25754890752,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 190989962752,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216,
+              33554432
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 147968,
+              "PackedWords": 154618822656,
+              "UnionWords": 25739977728,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 173900504064,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608,
+              16777216
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 148480,
+              "PackedWords": 154618822656,
+              "UnionWords": 25710151680,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 156788209664,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304,
+              8388608
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 149504,
+              "PackedWords": 154618822656,
+              "UnionWords": 25650499584,
+              "TargetWords": 8589934592,
+              "ActiveSourceWords": 17179738112,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 294912,
+              "PackedWords": 309235286016,
+              "UnionWords": 139686866944,
+              "TargetWords": 17179738112,
+              "ActiveSourceWords": 274878038016,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64,
+              128,
+              256,
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384,
+              32768,
+              65536,
+              131072,
+              262144,
+              524288,
+              1048576,
+              2097152,
+              4194304
+            ],
+            "level": 6,
+            "quotient": false
+          }
+        ],
+        "phase": "prefix",
+        "plan": {
+          "Options": {
+            "FieldBits": 36,
+            "Elements": 34359738368,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 6,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 262144,
+          "Columns": 131072,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 344195072,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 262144,
+            "Columns": 131072,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 274877906944,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 16777216,
+            "WriteCalls": 16777216
+          },
+          "Backward": {
+            "Rows": 131072,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 274877906944,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 16777216,
+            "WriteCalls": 16777216
+          }
+        }
+      },
+      {
+        "counts": {
+          "Tickets": 860159,
+          "PackedWords": 893353197568,
+          "UnionWords": 893353197568,
+          "TargetWords": 446676598784,
+          "ActiveSourceWords": 446676598784,
+          "FusedWords": 68719476736
+        },
+        "multiplicity": 2,
+        "passes": [
+          {
+            "counts": {
+              "Tickets": 1,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072
+            ],
+            "level": 17,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              131072
+            ],
+            "level": 17,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              65536
+            ],
+            "level": 16,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32768
+            ],
+            "level": 15,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 8,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              16384
+            ],
+            "level": 14,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 16,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              8192
+            ],
+            "level": 13,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 32,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              4096
+            ],
+            "level": 12,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 64,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              2048
+            ],
+            "level": 11,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 128,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              1024
+            ],
+            "level": 10,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 256,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              512
+            ],
+            "level": 9,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 512,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              256
+            ],
+            "level": 8,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 1024,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              128
+            ],
+            "level": 7,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 2048,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              64
+            ],
+            "level": 6,
+            "quotient": false
+          },
+          {
+            "counts": {
+              "Tickets": 4096,
+              "PackedWords": 262144,
+              "UnionWords": 262144,
+              "TargetWords": 131072,
+              "ActiveSourceWords": 131072,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32
+            ],
+            "level": 5,
+            "quotient": true
+          },
+          {
+            "counts": {
+              "Tickets": 65536,
+              "PackedWords": 68719214592,
+              "UnionWords": 68719214592,
+              "TargetWords": 34359607296,
+              "ActiveSourceWords": 34359607296,
+              "FusedWords": 0
+            },
+            "degrees": [
+              32
+            ],
+            "level": 5,
+            "quotient": false
+          }
+        ],
+        "phase": "full",
+        "plan": {
+          "Options": {
+            "FieldBits": 36,
+            "Elements": 68719476736,
+            "Width": 8,
+            "TileBytes": 67108864,
+            "TransposeEdge": 2048,
+            "HostLimit": 20347407565,
+            "InPlace": true,
+            "FuseLevels": 5,
+            "TaylorReads": "coalesced"
+          },
+          "Rows": 262144,
+          "Columns": 262144,
+          "TileWords": 8388608,
+          "HostPayloadBytes": 343932928,
+          "TaylorScratchBytes": 8388608,
+          "ResidentBytes": 0,
+          "Forward": {
+            "Rows": 262144,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 549755813888,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 33554432,
+            "WriteCalls": 33554432
+          },
+          "Backward": {
+            "Rows": 262144,
+            "Columns": 262144,
+            "Width": 8,
+            "TileRows": 2048,
+            "TileColumns": 2048,
+            "Bytes": 549755813888,
+            "TileBytes": 33554432,
+            "BufferBytes": 67108864,
+            "ReadCalls": 33554432,
+            "WriteCalls": 33554432
+          }
+        }
+      }
+    ],
+    "union_Taylor_input_bytes": 89249862560576
+  }
+]

@@ -1,0 +1,38 @@
+File: Taylor-transfer.test
+Build ID: c0b3596b5a3796dc3c124e6c63f23aa63c041e58
+Type: cpu
+Time: 2026-12-17 22:19:33 CET
+Duration: 1.51s, Total samples = 360ms (23.78%)
+Showing nodes accounting for 360ms, 100% of 360ms total
+Showing top 30 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+     330ms 91.67% 91.67%      330ms 91.67%  runtime.cgocall
+      10ms  2.78% 94.44%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.taylorSource
+      10ms  2.78% 97.22%       10ms  2.78%  runtime.(*spanSet).pop
+      10ms  2.78%   100%       10ms  2.78%  runtime.madvise
+         0     0%   100%       60ms 16.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.NewWideMatrix
+         0     0%   100%       60ms 16.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.NewWideMatrix.func1 (inline)
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.NewWideMatrixWithArithmetic
+         0     0%   100%       60ms 16.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_create
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*Preparation).Close
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*Preparation).Close.func1 (inline)
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).Close (inline)
+         0     0%   100%       20ms  5.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).TaylorDegrees
+         0     0%   100%       20ms  5.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.(*VectorPreparation).TaylorDegrees.func1 (inline)
+         0     0%   100%      240ms 66.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.NewPreparation
+         0     0%   100%      240ms 66.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda.NewVectorPreparation
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_close
+         0     0%   100%      240ms 66.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_open
+         0     0%   100%       20ms  5.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda._Cfunc_pg_bridge_taylor_degrees
+         0     0%   100%      340ms 94.44%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingTaylorTransferAudit
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingTaylorTransferAudit.func1
+         0     0%   100%      290ms 80.56%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.makeStreamingBackend[go.shape.uint64]
+         0     0%   100%       30ms  8.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newCPUStreamingBackend[go.shape.uint64]
+         0     0%   100%       30ms  8.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newCPUStreamingBackend[go.shape.uint64].func1
+         0     0%   100%      260ms 72.22%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newCUDAStreamingBackend[go.shape.uint64]
+         0     0%   100%      240ms 66.67%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newCUDAStreamingBackend[go.shape.uint64].func2 (inline)
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.newCUDAStreamingBackend[go.shape.uint64].func3
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.rankTaylorConversion
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.taylorPassTransfer
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.taylorPassTransfer.func1 (inline)
+         0     0%   100%       10ms  2.78%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.taylorTicketTransfer

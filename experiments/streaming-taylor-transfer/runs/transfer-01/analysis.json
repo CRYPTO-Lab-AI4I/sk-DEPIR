@@ -1,0 +1,87 @@
+{
+  "status": "verified",
+  "job_id": "96906",
+  "revision": "9b9a57e4b69f8393741b45ccab219c4fcbea3c4f",
+  "source_files": 1505,
+  "payloads": 0,
+  "controller_seconds": 86.2616257200134,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "counts": {
+        "Tickets": 3501051,
+        "PackedWords": 3663573680128,
+        "UnionWords": 2162542136224,
+        "TargetWords": 382250123264,
+        "ActiveSourceWords": 2250562863104,
+        "FusedWords": 60129542144
+      },
+      "packed_Taylor_input_bytes": 29789625778176,
+      "union_Taylor_input_bytes": 17781373426944,
+      "Taylor_target_return_bytes": 3539037323264,
+      "input_payload_reduction_percent": 40.31018194269931,
+      "owned_device_bytes": 0,
+      "owned_host_metadata_bytes": 1159360,
+      "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "counts": {
+        "Tickets": 3501051,
+        "PackedWords": 3663573680128,
+        "UnionWords": 2162542136224,
+        "TargetWords": 382250123264,
+        "ActiveSourceWords": 2250562863104,
+        "FusedWords": 60129542144
+      },
+      "packed_Taylor_input_bytes": 29789625778176,
+      "union_Taylor_input_bytes": 17781373426944,
+      "Taylor_target_return_bytes": 3539037323264,
+      "input_payload_reduction_percent": 40.31018194269931,
+      "owned_device_bytes": 137508376,
+      "owned_host_metadata_bytes": 2732216,
+      "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "counts": {
+        "Tickets": 17657848,
+        "PackedWords": 18485454307328,
+        "UnionWords": 10915714651496,
+        "TargetWords": 1821061414912,
+        "ActiveSourceWords": 11407433138176,
+        "FusedWords": 240518168576
+      },
+      "packed_Taylor_input_bytes": 149807779807232,
+      "union_Taylor_input_bytes": 89249862560576,
+      "Taylor_target_return_bytes": 16492636667904,
+      "input_payload_reduction_percent": 40.423746566820526,
+      "owned_device_bytes": 0,
+      "owned_host_metadata_bytes": 1306248,
+      "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "counts": {
+        "Tickets": 17657848,
+        "PackedWords": 18485454307328,
+        "UnionWords": 10915714651496,
+        "TargetWords": 1821061414912,
+        "ActiveSourceWords": 11407433138176,
+        "FusedWords": 240518168576
+      },
+      "packed_Taylor_input_bytes": 149807779807232,
+      "union_Taylor_input_bytes": 89249862560576,
+      "Taylor_target_return_bytes": 16492636667904,
+      "input_payload_reduction_percent": 40.423746566820526,
+      "owned_device_bytes": 140654104,
+      "owned_host_metadata_bytes": 4451968,
+      "scope": "Exact metadata traffic for an unimplemented indexed-source interface;not runtime,private-disk saving or executed full encoding. CPU has no H2D;counts describe avoided source-slot expansion potential only."
+    }
+  ],
+  "limitations": "Exact current scheduling payload counts for an unimplemented indexed-source interface. No throughput/latency claim, future map/copy/kernel costs unknown; CPU has no H2D. Quick CPU/GPU numerical correctness independent of metadata timing."
+}

@@ -1,0 +1,7 @@
+=== RUN   TestStreamingTaylorTransferAudit
+{"completed":1,"event":"verified","phase":"Taylor-transfer-s17-cpu","total":4,"unit":"metadata-plans","utc":"2026-12-17T21:19:33.665070298Z"}
+{"completed":2,"event":"verified","phase":"Taylor-transfer-s17-cuda","total":4,"unit":"metadata-plans","utc":"2026-12-17T21:19:35.082918927Z"}
+{"completed":3,"event":"verified","phase":"Taylor-transfer-s18-cpu","total":4,"unit":"metadata-plans","utc":"2026-12-17T21:19:35.10986713Z"}
+{"completed":4,"event":"verified","phase":"Taylor-transfer-s18-cuda","total":4,"unit":"metadata-plans","utc":"2026-12-17T21:19:35.154046094Z"}
+--- PASS: TestStreamingTaylorTransferAudit (1.51s)
+PASS

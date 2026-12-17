@@ -64,6 +64,9 @@ int liftrs_wide_online_create(unsigned,uint32_t,uint32_t,uint64_t,uint64_t,liftr
 int liftrs_wide_online_encode(const liftrs_wide_online*,unsigned,const uint32_t*,const uint32_t*,const uint32_t*,const uint64_t*,uint64_t*,size_t,uint32_t*,size_t,uint64_t*,size_t,uint64_t*,char*,size_t);
 size_t liftrs_wide_online_bytes(const liftrs_wide_online*);
 void liftrs_wide_online_destroy(liftrs_wide_online*);
+/* Explicit compact source snapshot: targets then sorted merged live sources.
+ * Owner derives the map; only Count targets mutate. No allocation or old ABI change. */
+int liftrs_wide_matrix_taylor_union(const liftrs_wide_matrix*,void*,size_t,unsigned,unsigned,unsigned,int,uint64_t,uint64_t,uint64_t,uint64_t*,char*,size_t);
 #ifdef __cplusplus
 }
 #endif

@@ -1649,3 +1649,19 @@ transfer calls and kernel indexing have unknown runtime cost. Counts alone do
 not justify implementation/default promotion or changing complete forecasts.
 If the saving is substantial, prototype that interface as an explicit option and
 measure both backends before integrating it; otherwise target another Taylor cost.
+
+
+**Taylor transfer audit96906 verified:** [exact counts and evidence](../experiments/streaming-taylor-transfer/report.md#verified-result96906).
+CPU/GPU metadata and numerical correctness passed. Retaining the source union
+could reduce Taylor input payload40.31%(s17)/40.42%(s18); these are aggregate
+traffic counts, not disk capacity or measured runtime gains. CPU avoids potential
+source-slot expansion; it has no H2D. Existing private coalesced reads already
+remove duplicate disk reads, so no additional disk/output saving is inferred.
+No full-size encoding was run. Controller1 min26.262 s, metadata2.547 s;
+metadata RSS152.516 MiB, GPU owned at most134.138 MiB,context extra.
+
+Next is the [explicit union-window prototype](../experiments/streaming-taylor-union/report.md)
+on both CPU/GPU, separating prefix/full schedules and timing assembly, validation,
+copies,transfers and shared arithmetic. It reuses bounded buffers with at most
+1 KiB transient map/kernel metadata, but indexed lookup/setup cost is unmeasured.
+No automatic API default or forecast runtime change. Packed paths remain available.

@@ -623,3 +623,31 @@ CPU parity,global36 metadata,memcheck and complete bounded transform comparisons
 [Explicit client GPUBlocks integration](../../experiments/streaming-client-blocks/report.md)
 retains CPU blocks by default;full-size benefit remains unmeasured.
 Ordinary Go builds retain no CUDA requirement.
+
+
+### Optional compact Taylor snapshots
+
+`VectorPreparation.TaylorUnion32/64` accepts `Count` target words followed by the
+sorted merged union of active source intervals instead of one padded window per
+term. Use the same `TaylorTile` coordinates as `Taylor32/64`. The plugin derives
+and validates the map from immutable degrees before upload; only the targets are
+downloaded. Source words remain unchanged and no host pointer survives the call.
+The existing bounded device tile is reused, with at most1 KiB additional kernel
+argument metadata and no new persistent device allocation. Sparse coefficients
+and the update recurrence remain shared with packed/resident windows.
+
+This optional `pg_taylor_union` symbol is checked only when the explicit operation
+is requested. Older plugins retain packed behavior and report an unsupported-ABI
+error for union; no silent layout fallback occurs. CUDA remains optional for
+ordinary client builds. Example after assembling a compact snapshot:
+
+```go
+err := vectors.TaylorUnion64(snapshot, liftrscuda.TaylorTile{
+    Level: level, Quotient: quotient, Block: block, First: first, Count: count,
+})
+```
+
+Less source copying/upload competes with map construction and kernel indexing;
+benefit is unmeasured pending the [CPU/GPU window comparison](../../experiments/streaming-taylor-union/report.md).
+No private-disk/output reduction, asynchronous overlap, complete encoding speedup
+or default/streaming-client integration is implied.

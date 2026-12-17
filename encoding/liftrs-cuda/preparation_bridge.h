@@ -31,6 +31,7 @@ typedef struct pg_bridge {
                                 size_t, size_t, char *, size_t);
   int (*taylor_degrees)(void *, unsigned, size_t, size_t, unsigned, uint64_t *, size_t, size_t *, char *, size_t);
   int (*taylor_stage)(void *, void *, size_t, unsigned, size_t, size_t, unsigned, int, size_t, size_t, size_t, char *, size_t);
+  int (*taylor_union)(void *,void *,size_t,unsigned,size_t,size_t,unsigned,int,size_t,size_t,size_t,char *,size_t);
   int (*taylor_blocks)(void *, void *, size_t, unsigned, size_t, size_t, unsigned, unsigned, int, char *, size_t);
   int (*stage_pointwise)(void *, void *, const void *, size_t, unsigned, size_t, size_t, char *, size_t);
   int (*rank_create)(void *, size_t, size_t, unsigned, unsigned, size_t, void **, char *, size_t);
@@ -87,6 +88,7 @@ static pg_bridge *pg_bridge_open(const char *path, unsigned s, uint32_t poly,
   b->vector_stage_parallel = dlsym(b->library, "pg_vector_stage_parallel");
   b->taylor_degrees = dlsym(b->library, "pg_taylor_degrees");
   b->taylor_stage = dlsym(b->library, "pg_taylor_stage");
+  b->taylor_union = dlsym(b->library, "pg_taylor_union");
   b->taylor_blocks = dlsym(b->library, "pg_taylor_blocks");
   b->stage_pointwise = dlsym(b->library, "pg_stage_pointwise");
   b->rank_create=dlsym(b->library,"pg_rank_create");
@@ -187,6 +189,12 @@ static int pg_bridge_taylor_degrees(pg_bridge *b, unsigned width, size_t domain,
     snprintf(error, cap, "GPU Taylor stage ABI unavailable"); return 1;
   }
   return b->taylor_degrees(b->engine,width,domain,local_capacity,level,out,limit,count,error,cap);
+}
+static int pg_bridge_taylor_union(pg_bridge*b,void*data,size_t words,unsigned width,
+    size_t domain,size_t local_capacity,unsigned level,int quotient,size_t block,
+    size_t first,size_t count,char*error,size_t cap) {
+  if(!b || !b->taylor_union){snprintf(error,cap,"GPU Taylor union ABI unavailable");return 1;}
+  return b->taylor_union(b->engine,data,words,width,domain,local_capacity,level,quotient,block,first,count,error,cap);
 }
 static int pg_bridge_taylor_stage(pg_bridge *b, void *data, size_t words, unsigned width,
     size_t domain, size_t local_capacity, unsigned level, int quotient, size_t block,

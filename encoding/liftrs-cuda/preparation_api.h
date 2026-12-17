@@ -46,6 +46,10 @@ int pg_taylor_degrees(void *, unsigned, size_t, size_t, unsigned, uint64_t *,
                       size_t, size_t *, char *, size_t);
 int pg_taylor_stage(void *, void *, size_t, unsigned, size_t, size_t, unsigned,
                     int, size_t, size_t, size_t, char *, size_t);
+// Optional compact target+source union snapshot. Missing symbol is an error;
+// old plugins and packed operations retain their existing behavior.
+int pg_taylor_union(void *,void *,size_t,unsigned,size_t,size_t,unsigned,
+                   int,size_t,size_t,size_t,char *,size_t);
 // Optional complete row-major blocks, levels[first,end); reuses the bounded tile.
 int pg_taylor_blocks(void *, void *, size_t, unsigned, size_t, size_t, unsigned,
                      unsigned, int, char *, size_t);

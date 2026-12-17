@@ -19,8 +19,11 @@ passed both backends; callback gains are distinguished from projected complete
 encoding times. These optional choices do not change library defaults. The
 [coefficient/cache check96893](experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
 also passed both backends; CPU component timings improve14–17% with/without cache.
-Next is a [Taylor transfer audit](experiments/streaming-taylor-transfer/report.md)
-before a further layout change.
+The [Taylor audit96906](experiments/streaming-taylor-transfer/report.md#verified-result96906)
+passed, finding40% potential input-payload reduction. A bounded
+[CPU/GPU union-snapshot prototype](experiments/streaming-taylor-union/report.md)
+will measure the runtime trade-off; no new encoder default or full-size speedup
+is claimed.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

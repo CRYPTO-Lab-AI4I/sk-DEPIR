@@ -114,11 +114,19 @@ full-size phase share unknown. Forecast06 values and zero/full-share sensitiviti
 remain unchanged. GPU's one large total difference came from transpose variation;
 no GPU arithmetic gain is assigned. [Reproducible interaction audit](../experiments/streaming-complete-forecast/runs/arithmetic-audit-01/results.json).
 
-Next: [true-domain Taylor transfer audit](../experiments/streaming-taylor-transfer/report.md)
+Completed: [true-domain Taylor transfer audit](../experiments/streaming-taylor-transfer/report.md)
 before committing to a compact indexed-source interface. It counts existing
 source duplication without a full database allocation; no throughput gain or
 implemented new layout is claimed.
 
-Taylor transfer audit **96906 submitted** within unchanged bounded admission;
-[receipt, resources and expected output](../experiments/streaming-taylor-transfer/report.md#submitted96906).
-No traffic/runtime result yet; previous measured results and forecast values remain unchanged.
+Taylor transfer audit **96906 passed** under unchanged bounded admission;
+[verified counts/resources](../experiments/streaming-taylor-transfer/report.md#verified-result96906).
+Potential input-payload reduction40.31%/40.42% at s17/s18 is not a measured runtime
+gain. Previous full-size measurements and forecast values remain unchanged.
+
+
+[Union-source prototype](../experiments/streaming-taylor-union/report.md) now
+compares the explicit compact representation with packed snapshots on CPU/GPU.
+No numerical prices change before those measurements. New local map/indexing
+cost and absent private-I/O timing remain explicit; do not turn40% input-payload
+saving into40% Taylor or complete encoding acceleration.
