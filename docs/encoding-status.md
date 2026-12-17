@@ -3432,3 +3432,7 @@ At most 1 KiB transient map/kernel metadata is covered by backend reserves.
 Next: [complete coupled coefficient I/O/cache comparison](../experiments/streaming-union-client/report.md)
 on CPU/GPU, plus tiny independent canonical outputs. Do not change full-size
 forecasts or automatic selection prices before applicable measurements.
+
+Configurable-client union/packed CPU/GPU I/O comparison **96922 submitted**;
+[receipt, admission and expected results](../experiments/streaming-union-client/report.md#submitted96922).
+No new full-size result, runtime price or default promotion until saved evidence is verified.

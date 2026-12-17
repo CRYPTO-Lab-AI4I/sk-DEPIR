@@ -137,3 +137,7 @@ These omit private I/O/decode and cannot price complete encoding. The client now
 has an [explicit snapshot option](streaming-client.md#explicit-taylor-snapshot-selection),
 with packed defaults and separate runtime-model keys. Existing forecast values
 stay unchanged pending the [coupled I/O/cache check](../experiments/streaming-union-client/report.md).
+
+Configurable-client union/packed CPU/GPU I/O comparison **96922 submitted**;
+[receipt, admission and expected results](../experiments/streaming-union-client/report.md#submitted96922).
+No new full-size result, runtime price or default promotion until saved evidence is verified.

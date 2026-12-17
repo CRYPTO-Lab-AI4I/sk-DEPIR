@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-17T22:40:04.981930+00:00",
+  "revision": "7a5f1bc135e04d38a3af666eefdf7b20f3e2c471",
+  "source_preflight_inputs": 1522,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11699178438656,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "ordinary_tests": "CUDA-free shared/CLI0.045/0.014s;native CPU union canonical mixed-prefix/full choices,wide byte-field private I/O with forced unfused windows/partial caches,scalar Go targets,model keys/state/error guards0.120s. Go CUDA bindings compile. Two controller regressions passed. GPU correctness and timed coupled operators run in allocation.",
+  "resource_preflight": "Same16-case paired fields17/18 dimension22 coefficient fixture as96893;identical CPU arithmetic/options/resources except explicit packed/union snapshot. All coalesced staging reservations/arrays retained,1KiB transient map/kernel args covered.512MiB owned device/2GiB retained cap,project<1GiB payloads plus binaries.450s per-mode numerical/1200s controller/1800s Slurm;prior397.73s controller gives headroom.",
+  "decision": "Verify actual byte I/O/cache/fsync benefit before changing complete forecasts or defaults. Both backends/tiny canonical mixed snapshot modes and exact model separation included. No full-size benchmark or additional budget.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-union-client/slurm-%j.log",
+      "experiments/streaming-union-client/run.sbatch",
+      "client-01",
+      "--revision",
+      "7a5f1bc135e04d38a3af666eefdf7b20f3e2c471"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 96921 to start at 2026-12-17T23:59:04 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

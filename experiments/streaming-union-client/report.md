@@ -114,3 +114,22 @@ serialized/native cache views at fields17/18. The usual dimension8 fixture is
 all-fused and would miss that path; numerical timed schedules stay unchanged.
 Both CPU/GPU quick checks include this regression. Local plan fixture sizing
 was corrected before any allocation; no experiment budget was spent on it.
+
+
+## Submitted96922
+
+[Receipt](submission.json), [submission preflight](submission-preflight.json),
+[local checks/source hashes](local-preflight.json). Frozen source
+7a5f1bc135e04d38a3af666eefdf7b20f3e2c471;1522 build inputs.
+Results runs/client-01/;log slurm-96922.log;cache as specified above. Source
+snapshot/shared paths/tools/fresh namespaces/free space/scheduler preflight passed.
+CUDA-free shared/CLI 0.045/0.014 seconds; native CPU/Go-CUDA binding checks including
+forced-unfused wide byte-I/O/partial-cache union and tiny canonical mixed choices
+passed 0.120 seconds. Model-key/missing-backend/state/padding tests and two
+controller regressions pass. Device correctness and paired clocks run in allocation.
+
+Completion notifier registered locally/excluded from Git; registration valid,
+delivery/wakeup not tested. No agent monitoring or result claim yet. On completion,
+verify both binaries/plugins/profiles, all payloads and 16 coefficient cases;
+separate Taylor from storage/transpose variation. Retain the prior fitting paths
+and report any backend-specific difference before pricing union configurations.
