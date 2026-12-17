@@ -1,6 +1,6 @@
 # Configurable union snapshots with coupled client I/O
 
-STREAM-113, December 17, 2026. **Prepared; measurement pending.**
+STREAM-113, December 17, 2026. **Completed: passed96922.** See [verified results](#verified-result96922).
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared coupled operator/oracle](../../encoding/liftrs-shared/streaming_coupled_profile_test.go),
@@ -133,3 +133,46 @@ delivery/wakeup not tested. No agent monitoring or result claim yet. On completi
 verify both binaries/plugins/profiles, all payloads and 16 coefficient cases;
 separate Taylor from storage/transpose variation. Retain the prior fitting paths
 and report any backend-specific difference before pricing union configurations.
+
+
+## Verified result96922
+
+[Analyzer](analyze.py), [analysis](runs/client-01/analysis.json),
+[raw cases](runs/client-01/cases.json), [controller](runs/client-01/results.json),
+[Slurm log](slurm-96922.log). Frozen source
+7a5f1bc135e04d38a3af666eefdf7b20f3e2c471: 1522 build inputs, both binaries/plugins,
+profiles and 48 payloads (601.600 MiB) verified. All 22 controller commands exited
+zero; no guard fired. All 16 coefficient/oracle/paired-hash/cache/device/logical-I/O
+checks passed. Tiny independent canonical CPU/GPU output for mixed Prefix/Full
+choices, forced-unfused wide byte-I/O/cache cases, source/padding/input errors,
+exact model keys and ordinary builds passed before numerical work.
+
+| Field / cache | CPU packed → union total | CPU total change | CPU Taylor change | GPU packed → union total | GPU total change | GPU Taylor change |
+|---|---|---|---|---|---|---|
+|s17 / 0% |14.582 → 13.385 s |−8.2% |−14.7% |11.091 → 9.956 s |−10.2% |−38.5% |
+|s17 / 30% |11.870 → 11.882 s |+0.1% |−16.4% |8.031 → 6.866 s |−14.5% |−38.6% |
+|s18 / 0% |13.922 → 14.091 s |+1.2% |−17.2% |10.638 → 9.498 s |−10.7% |−36.4% |
+|s18 / 16% |12.948 → 11.974 s |−7.5% |−15.7% |9.343 → 9.184 s |−1.7% |−36.2% |
+
+Taylor improves consistently, including byte-field private I/O, on both backends.
+Complete totals include unrelated transpose variation: CPU s18/no-cache transpose
+6.836→7.622 s exceeds the 0.694-second Taylor saving, and CPU s17/cached transpose
+4.830→5.402 s offsets most of the 0.660-second saving. GPU s18/cached transpose
+6.744→7.264 s similarly masks Taylor benefit. Do not select fastest totals, claim
+universal full-client acceleration, or assign transpose gains to union arithmetic.
+Keep both modes explicit; fitting packed paths and library defaults remain intact.
+
+Controller 358.702 seconds (5 min 58.702 s); numerical fixtures 102.297/97.072
+seconds include reference/profile work excluded from listed component clocks.
+Sampled numerical RSS 480.055/483.754 MiB; maximum command RSS 634.211 MiB during
+build. These are fixture/process values, not isolated client memory. Owned GPU
+14.138 MiB in both modes, context extra. Cache, logical I/O, private storage and
+staging allocation are unchanged. HPC Xeon 6710E, four workers, one H200; hardware
+records retained. Profiles/references/caches remain reusable.
+
+The [complete forecast update](../streaming-complete-forecast/report.md#union-phase-selection-stream-114)
+uses only matched Taylor-phase response, leaving row/column arithmetic, transpose,
+pointwise, setup, output and transport separate. Explicit geometry transfer and
+zero/full sensitivities remain necessary; this smaller synthetic sparse-generator
+geometry does not determine full-size speedup. No additional full-size benchmark
+per RAM point is proposed.

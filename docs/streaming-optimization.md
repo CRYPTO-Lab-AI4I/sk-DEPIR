@@ -1686,3 +1686,25 @@ At most 1 KiB transient map/kernel metadata is covered by backend reserves.
 Next: [complete coupled coefficient I/O/cache comparison](../experiments/streaming-union-client/report.md)
 on CPU/GPU, plus tiny independent canonical outputs. Do not change full-size
 forecasts or automatic selection prices before applicable measurements.
+
+
+### Taylor-only complete model and selection (STREAM-114)
+
+[96922 passed](../experiments/streaming-union-client/report.md#verified-result96922).
+Use matched Taylor clocks, not complete ratios contaminated by transpose variation.
+The [offline complete model](../experiments/streaming-complete-forecast/report.md#union-phase-selection-stream-114)
+now offers explicit compact union choices under the measured clmul host policy,
+retaining packed alternatives and exact keys. Default half-transfer of the small
+Taylor gain, plus zero/full sensitivities, makes geometry assumptions visible.
+No gains are assigned to transpose, output, setup, network or GPU arithmetic.
+The existing row/column native-share assumption remains separate. Current
+[RAM table](encoding-budget-forecasts.md) targets 16/24/32/48/64 GiB total on HPC;
+resource admission and opt-in config load/rerank are exact, runtime is projected.
+
+Next target residual byte-field conversion/host work identified in the retained
+full-size CPU/GPU profiles. Existing native codec kernels already passed error/
+representation and directional transform checks; repeat neither a kernel sweep
+nor a full database benchmark. A matched coupled operator under the newly selected
+union/clmul schedule can determine whether conversion is worth exposing to clients.
+Measure both backends and keep source/layout/private-I/O/setup boundaries explicit.
+No principal-buffer/disk trade-off or default change is authorized by a projection.

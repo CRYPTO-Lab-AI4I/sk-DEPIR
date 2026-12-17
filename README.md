@@ -24,8 +24,10 @@ passed, finding40% potential input-payload reduction. A bounded
 [CPU/GPU union-snapshot prototype](experiments/streaming-taylor-union/report.md)
 passed [window validation96918](experiments/streaming-taylor-union/report.md#verified-result96918).
 The [explicit client snapshot option](docs/streaming-client.md#explicit-taylor-snapshot-selection)
-now retains both modes; [coupled CPU/GPU I/O validation](experiments/streaming-union-client/report.md)
-is next. No new encoder default or full-size speedup is claimed.
+now retains both modes; [coupled I/O validation96922](experiments/streaming-union-client/report.md#verified-result96922)
+passed both backends, reducing Taylor-phase time 15–17% CPU / 36–39% GPU.
+The RAM table now includes conditional Taylor-only projections and packed
+alternatives. No new encoder default or measured full-size speedup is claimed.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

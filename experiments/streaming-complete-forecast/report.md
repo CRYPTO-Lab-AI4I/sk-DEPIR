@@ -347,3 +347,52 @@ Six model/audit tests pass, including absolute savings rather than a whole-stage
 ratio. No new forecast grid/configuration duplication is needed because prices
 are unchanged. The next measured optimization question is Taylor transfer layout,
 with [metadata audit and CPU/GPU correctness](../streaming-taylor-transfer/report.md).
+
+
+## Union phase selection (STREAM-114)
+
+[96922](../streaming-union-client/report.md#verified-result96922) verifies explicit
+client union snapshots on both backends with real byte I/O/cache/fsync. Taylor
+improves consistently, while unrelated transpose variation makes two CPU totals
+slightly slower. Import only Taylor response, pooling both cached/uncached samples
+per matched field/backend before taking the ratio. Preserve individual phase and
+complete-total observations in the input evidence. Native-file, s16 and portable
+CPU-union complete prices remain unknown, not filled from another layout/policy.
+
+Scale the corresponding measured complete s17 Taylor clock with the established
+NlogN rule. Multiply its observed relative component gain by an explicit geometry
+transfer fraction, default `--taylor-gain-transfer .5`; accept 0..1. This is a
+scenario assumption, not fitted calibration or confidence. Real prefix/full
+geometry differs from the synthetic component (including sparse source degrees,
+per-ticket calls and source reuse), so do not simply transfer all of the small
+component gain. Keep zero/full-transfer sensitivity and the best fitting packed
+alternative in every row. Do not credit other phases or change resource ledgers.
+Subtract arithmetic and Taylor savings from their disjoint eligible phases after
+portable cache response, capped by remaining phase/total time. Cache/phase-gain
+independence and future hardware/storage/network remain uncertain.
+
+Add explicit union variants only for compact s17/s18 CPU/GPU, with the same clmul
+host policy used by the paired evidence. No extra GPU arithmetic or canonical-tag
+speedup is inferred. CPU/GPU native builders keep packed behavior by default.
+Opt-in exported configurations retain portable, clmul-packed, union and supported
+storage alternatives, exact per-mode cost keys and all resource headroom. Check
+hardware availability before offering clmul on another architecture. At most 16
+combined variants remain within the existing public config contract; no bound
+or reader limit is widened. Ordinary model generation initializes no native/CUDA
+backend. Mixed Prefix/Full union choices are usable but have no complete prices
+in this model, and therefore are not offered as calibrated choices.
+
+```sh
+python3 -B -m unittest discover -s experiments/streaming-complete-forecast -p test_model.py
+python3 -B experiments/streaming-complete-forecast/run.py forecast-08 --allow-projection-configs
+python3 -B experiments/streaming-complete-forecast/run.py packed-control-01 --taylor-snapshot packed --ram-gib 24 --allow-projection-configs
+```
+
+[forecast-07 development replay](runs/forecast-07/results.json) passed 135 scenarios,
+45 per-family and 30 combined strict public-client load/rerank checks. Its source
+hashes identify the development tree; retain it as evidence, not the current
+frozen-source reference. The maintained forecast08 will freeze the final helper/
+source-verification changes. Seven Python tests check unit conversion, matched
+field/backend evidence, exclusion of transpose/total gains and missing coverage.
+Go tests check disjoint phase accounting, clipping and unmeasured mixed modes.
+No numerical full-size work or new Slurm resource admission is needed.

@@ -6,7 +6,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-14; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-17; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -39,6 +39,12 @@ preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
+Latest component evidence: [union client96922 passed](../experiments/streaming-union-client/report.md#verified-result96922)
+on CPU/GPU, with Taylor-phase reductions of 15–17% / 36–39%. Two complete CPU
+component totals regress slightly due to transpose variation. These are bounded
+components, not new full-size rows. [Current conditional RAM forecasts](encoding-budget-forecasts.md)
+include only qualified phase gains and retain fitting packed alternatives.
+
 Current complete local-client measurements, **HPC4 CPU cores/16 GiB requested RAM**,
 with **1 H200 for CUDA**. Runtime includes profile flush/setup unless labelled
 encoding; RSS is sampled process-group memory, separate from principal buffers.
@@ -59,7 +65,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |16 CPU blocks,CUDA backend |CPU-only full s16 streaming not run |Passed94839/audit94855:encoding3990.755 seconds (1 h6 min31 s),CLI4013.472 seconds,sampled host RSS1446.766 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Same-source reference arm](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);historical94755 old native I/O encoded4710.514 seconds,retained below |
 |17 |CPU compact/coalesced94945 passed independent audit95009: encoding20 h38 min1 s,sampled RSS2.205 GiB,zero GPUs (see candidate row) |Passed94900/audit94938: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Independently verified evidence](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938);reference SHA,ordinary recovery and252.113-GiB post-run readback passed. Native-field/scalar-layout baseline;full compact/coalesced GPU94946 passed independent audit94972 (separate row). |
 |17 compact/coalesced candidate |Passed94945/audit95009: encoding74281.285 seconds (20 h38 min1 s),CLI74505.792 seconds (20 h41 min46 s),sampled RSS2.205 GiB,zero GPUs,peak work/output80 GiB,final output34 GiB; independent checksum audit95009 passed |Passed94946/audit94972:encoding25207.179 seconds (7 h0 min7 s),CLI25426.272 seconds (7 h3 min46 s),sampled RSS2.320 GiB,owned GPU259.138 MiB,peak work/output80 GiB,final output34 GiB |[Independently verified evidence](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972);reference hash,ordinary recovery and252.113-GiB independent readback passed. Versus native/packed baseline37.5% less disk,15.55% longer observed encoding;not an isolated factor or final default promotion |
-|18 |Not run; projected encoding ~87.4 hours (3.6 days) from CPU94945;not a bound |Not run;GPU-block models~26 hours native/packed or~30 hours compact/coalesced,coarse24–80 hours |HPC model: 4 CPU workers/one H200 for GPU. Target 16 GiB host RAM; 512 MiB owned GPU cap plus context, full peaks unmeasured. Work 512 GiB native /384 GiB optional packed, output 144 GiB included. [Optimization goals and assumptions](streaming-optimization.md) |
+|18 |Full encoding not run. Conditional complete-cost projection **69.94–73.50 hours** with 16–64 GiB RAM, explicit clmul/union and stated phase-transfer assumptions |Full encoding not run. Conditional compact projection **24.61–27.86 hours**, native-file reference **28.02 hours**, including hypothetical transport |HPC: four CPU workers, one H200 for GPU (512 MiB owned cap plus context). Compact work/output **384 GiB**, native **512 GiB**, including **144 GiB** tight output. Exact principal plans, full-size RSS/runtime unmeasured. [Current RAM table, packed alternatives and sensitivities](encoding-budget-forecasts.md) |
 
 [Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)
 passed94940: s18 arithmetic on2^22 values,GPU blocks plus CPU controls.
@@ -3433,6 +3439,23 @@ Next: [complete coupled coefficient I/O/cache comparison](../experiments/streami
 on CPU/GPU, plus tiny independent canonical outputs. Do not change full-size
 forecasts or automatic selection prices before applicable measurements.
 
-Configurable-client union/packed CPU/GPU I/O comparison **96922 submitted**;
-[receipt, admission and expected results](../experiments/streaming-union-client/report.md#submitted96922).
-No new full-size result, runtime price or default promotion until saved evidence is verified.
+Configurable-client union/packed CPU/GPU I/O comparison **96922 passed**;
+[verified correctness, phases and resources](../experiments/streaming-union-client/report.md#verified-result96922).
+[Conditional Taylor-only prices](encoding-budget-forecasts.md) now preserve geometry
+transfer sensitivities and packed alternatives. No full-size result/default promotion.
+
+
+### Phase-aware union forecasts (STREAM-114)
+
+[96922 verified evidence](../experiments/streaming-union-client/report.md#verified-result96922)
+passes 16 CPU/GPU coefficient cases, tiny independent mixed Prefix/Full canonical
+outputs, wide private-field/cache paths and exact configuration/resource checks.
+Controller 5 min 58.702 s; numerical RSS at most 483.754 MiB, owned GPU 14.138 MiB,
+context extra. Taylor improves consistently; unrelated transpose variation is not
+priced as a union effect. The [maintained RAM table](encoding-budget-forecasts.md)
+now compares supported explicit union and packed options, using field/backend-
+matched Taylor response, stated transfer fraction and zero/full sensitivities.
+Current s18 complete-cost scenarios are 69.94–73.50 hours CPU / 24.61–27.86 hours
+compact GPU across 16–64 GiB RAM. These remain conditional hypotheses; native-file
+union, portable CPU-union and s16 union complete prices are unknown. No extra
+principal buffers, disk capacity, device cap or new full-size validation is claimed.

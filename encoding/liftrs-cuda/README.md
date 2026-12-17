@@ -656,5 +656,5 @@ or default promotion is implied; explicit client integration is described below.
 The shared streaming client now exposes these operations through explicit
 `Prefix.TaylorSnapshot` / `Full.TaylorSnapshot` options and `-taylor-snapshot`;
 [usage and retained defaults](../../docs/streaming-client.md#explicit-taylor-snapshot-selection).
-Window checks passed96918, but [coupled file-I/O/cache validation](../../experiments/streaming-union-client/report.md)
-is still pending. No new complete encoding/runtime or memory-saving claim.
+Window checks passed96918 and [coupled file-I/O/cache validation96922](../../experiments/streaming-union-client/report.md#verified-result96922)
+also passed both backends. No new complete encoding/runtime or memory-saving claim.

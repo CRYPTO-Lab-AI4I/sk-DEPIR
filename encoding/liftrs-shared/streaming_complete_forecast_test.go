@@ -33,8 +33,21 @@ func completeForecastCoefficient(base, response, share float64, arithmetic compl
 	return seconds
 }
 
+type completeForecastUnion struct{ EligibleSeconds, SavingsSeconds float64 }
+
+// Keep Taylor savings separate from row/column arithmetic and cache response.
+// This conditional transfer is not a measured complete-geometry gain. The cap
+// prevents subtracting more than the remaining eligible phase or total time.
+func completeForecastUnionCoefficient(seconds, response, transfer float64, u completeForecastUnion, o StreamingClientOptions) float64 {
+	if o.Prefix.TaylorSnapshot == "union" && o.Full.TaylorSnapshot == "union" {
+		seconds -= math.Min(seconds, math.Min(u.SavingsSeconds*transfer, u.EligibleSeconds*response))
+	}
+	return seconds
+}
+
 type completeForecastInput struct {
 	Items []struct {
+		Union                       completeForecastUnion
 		Arithmetic                  completeForecastArithmetic
 		S                           int
 		Backend, Family, HeaderPath string
@@ -45,6 +58,7 @@ type completeForecastInput struct {
 		Baseline                    completeForecastBaseline
 		Curves                      map[string][]completeForecastPoint
 	}
+	TaylorGainTransfer     float64
 	NativePhaseShare       float64
 	RAMGiB                 []uint64
 	CombinedFileBytes      uint64
@@ -110,7 +124,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 			t.Fatal("forecast RAM outside16..128GiB")
 		}
 	}
-	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 {
+	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 || input.TaylorGainTransfer < 0 || input.TaylorGainTransfer > 1 {
 		t.Fatal("native phase share outside0..1")
 	}
 	combined := make(map[string][]StreamingRangeClientConfig)
@@ -168,9 +182,23 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						variants = append(variants, v)
 					}
 				}
+				if item.Union.SavingsSeconds > 0 {
+					packed := append([]StreamingClientOptions(nil), variants...)
+					for _, v := range packed {
+						if item.Backend == "cpu" && v.CPUArithmetic != "clmul" {
+							continue
+						}
+						v.CPUArithmetic = "clmul" // Coupled evidence used this same immutable host policy.
+						v.Prefix.TaylorSnapshot = "union"
+						v.Full.TaylorSnapshot = "union"
+						variants = append(variants, v)
+					}
+				}
 				key := func(o StreamingClientOptions) StreamingClientOptions {
 					o.HostBufferLimit = 0
 					o.CPUArithmetic = ""
+					o.Prefix.TaylorSnapshot = ""
+					o.Full.TaylorSnapshot = ""
 					o.ResidentScope = ""
 					o.ResidentFormat = ""
 					o.Prefix.ResidentBytes = 0
@@ -179,7 +207,8 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				}
 				original := key(o)
 				coefficient := func(p StreamingRangePlan, response, share float64) float64 {
-					return completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, share, item.Arithmetic, p.Numerical.Options.CPUArithmetic)
+					seconds := completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, share, item.Arithmetic, p.Numerical.Options.CPUArithmetic)
+					return completeForecastUnionCoefficient(seconds, response, input.TaylorGainTransfer, item.Union, p.Numerical.Options)
 				}
 				ratio := func(p StreamingRangePlan) (float64, error) {
 					options := p.Numerical.Options
@@ -218,13 +247,20 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
 					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
 					seconds := item.Baseline.SetupSeconds + coefficient(p, response, input.NativePhaseShare) + item.Baseline.OutputSeconds + transport
-					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891,assumed native phase share and independent cache response", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured cache/arithmetic interaction and native phase share;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922,explicit phase-share/gain-transfer assumptions", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured full-geometry native phase share,Taylor gain transfer and cache interaction;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
 					t.Fatal("forecast admission", item.S, item.Backend, item.Family, ram, e, ranked.Rejected, ranked.Uncalibrated)
 				}
 				chosen := ranked.Choices[0]
+				packedAlternative := chosen
+				for _, v := range ranked.Choices {
+					if v.Plan.Numerical.Options.Prefix.TaylorSnapshot != "union" && v.Plan.Numerical.Options.Full.TaylorSnapshot != "union" {
+						packedAlternative = v
+						break
+					}
+				}
 				base, e := PlanStreamingRangeClient(code, message, ranked.Choices[0].Plan.Numerical.Options)
 				if e != nil {
 					t.Fatal(e)
@@ -251,6 +287,14 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					t.Fatal("budget escaped")
 				}
 				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "arithmetic_native_phase_share": input.NativePhaseShare, "arithmetic_savings_seconds": coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "zero_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "full_phase_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 1) - coefficient(chosen.Plan, response, input.NativePhaseShare), "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				// Preserve both the known packed alternative and transfer sensitivities.
+				// They change only Taylor savings,not row arithmetic or transport.
+				packedCoefficient := completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, input.NativePhaseShare, item.Arithmetic, chosen.Plan.Numerical.Options.CPUArithmetic)
+				selectedCoefficient := coefficient(chosen.Plan, response, input.NativePhaseShare)
+				record["packed_alternative"] = packedAlternative
+				record["taylor_gain_transfer"] = input.TaylorGainTransfer
+				record["union_zero_gain_seconds"] = chosen.Estimate.Seconds + packedCoefficient - selectedCoefficient
+				record["union_full_gain_seconds"] = chosen.Estimate.Seconds + completeForecastUnionCoefficient(packedCoefficient, response, 1, item.Union, chosen.Plan.Numerical.Options) - selectedCoefficient
 				if reservePercent == 20 && input.AllowProjectionConfigs {
 					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", item.CurveSourceS), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
@@ -442,5 +486,21 @@ func TestStreamingCompleteForecastArithmetic(t *testing.T) {
 		if got := completeForecastCoefficient(100, c.response, c.share, a, c.mode); math.Abs(got-c.want) > 1e-10 {
 			t.Fatalf("%+v: %g", c, got)
 		}
+	}
+}
+
+func TestStreamingCompleteForecastUnion(t *testing.T) {
+	u := completeForecastUnion{EligibleSeconds: 40, SavingsSeconds: 20}
+	o := StreamingClientOptions{}
+	o.Prefix.TaylorSnapshot = "union"
+	o.Full.TaylorSnapshot = "union"
+	for _, c := range []struct{ seconds, response, transfer, want float64 }{{100, 1, .5, 90}, {100, 1, 0, 100}, {100, 1, 1, 80}, {5, .1, 1, 1}, {2, .1, 1, 0}} {
+		if got := completeForecastUnionCoefficient(c.seconds, c.response, c.transfer, u, o); math.Abs(got-c.want) > 1e-10 {
+			t.Fatalf("%+v: %g", c, got)
+		}
+	}
+	o.Full.TaylorSnapshot = ""
+	if got := completeForecastUnionCoefficient(100, 1, 1, u, o); got != 100 {
+		t.Fatal("unmeasured mixed mode priced", got)
 	}
 }

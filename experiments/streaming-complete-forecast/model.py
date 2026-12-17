@@ -102,3 +102,22 @@ def arithmetic_phase_evidence(anchor, target_s, verified):
         evidence.append(dict(phase=name,phase_seconds=seconds,callback_ratio=ratio,calls=len(rows)))
     if not 0<=savings<=eligible:raise ValueError('arithmetic evidence requires nonnegative savings')
     return dict(EligibleSeconds=eligible,ArithmeticSavingsSeconds=savings,Evidence=evidence)
+
+
+def union_phase_evidence(anchor,target_s,backend,verified):
+    """Taylor-only response; retain all cache samples,never choose best totals.
+
+    This is field/backend matched but synthetic geometry differs from complete
+    encoding. A separate explicit transfer fraction bounds the modeled use; it
+    is an assumption,not fitted confidence. Transpose variation earns no credit.
+    """
+    rows=[r for r in verified['rows']if r['s']==target_s and r['backend']==backend]
+    if len(rows)!=2:raise ValueError('missing matched union/cache evidence')
+    old=sum(r['phase_seconds']['Taylor']['packed']for r in rows)
+    new=sum(r['phase_seconds']['Taylor']['union']for r in rows)
+    ratio=new/old
+    if not 0<ratio<1:raise ValueError('union projection needs positive Taylor-only evidence')
+    source_s=anchor['result']['Plan']['Header']['Spec']['FieldDegree']
+    seconds=anchor['result']['Encoding']['Coefficients']['Taylor']/1e9*stage_scale(source_s,target_s,'coefficient')
+    return dict(EligibleSeconds=seconds,SavingsSeconds=seconds*(1-ratio),Ratio=ratio,
+                Evidence=[dict(coverage_percent=r['coverage_percent'],packed_taylor_seconds=r['phase_seconds']['Taylor']['packed'],union_taylor_seconds=r['phase_seconds']['Taylor']['union'],complete_change_percent=r['change_percent'])for r in rows])

@@ -21,6 +21,13 @@ class ModelTests(unittest.TestCase):
   self.assertEqual(len(result),2)
   self.assertTrue(all(r['absolute_savings_change_percent']==0 for r in result))
   with self.assertRaises(AssertionError):audit_arithmetic.checks(rows[:-1])
+ def test_union_prices_only_matched_taylor_response(self):
+  anchor={'result':{'Plan':{'Header':{'Spec':{'FieldDegree':17}}},'Encoding':{'Coefficients':{'Taylor':100e9,'Transpose':900e9}}}}
+  verified={'rows':[dict(s=18,backend='cpu',coverage_percent=c,change_percent=99,phase_seconds={'Taylor':dict(packed=10,union=v)})for c,v in ((0,6),(16,8))]}
+  result=model.union_phase_evidence(anchor,18,'cpu',verified)
+  self.assertAlmostEqual(result['Ratio'],.7)
+  self.assertAlmostEqual(result['SavingsSeconds'],30*4*18/17)
+  with self.assertRaises(ValueError):model.union_phase_evidence(anchor,18,'cuda',verified)
  def test_stage_scale(self):
   self.assertEqual(model.stage_scale(17,17,'coefficient'),1)
   self.assertAlmostEqual(model.stage_scale(17,18,'coefficient'),4*18/17)

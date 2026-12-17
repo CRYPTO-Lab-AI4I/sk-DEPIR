@@ -1258,9 +1258,10 @@ remain packed until supported complete component costs are imported.
 [Window validation96918](../experiments/streaming-taylor-union/report.md#verified-result96918)
 passed both backends and found lower aggregate assembly/update time, with small
 absolute clocks and one GPU case regression. This is not a full encoding speedup.
-[Coupled client validation](../experiments/streaming-union-client/report.md) next
-includes byte-field I/O, cache handling and final flushes on both backends, plus
-tiny canonical output. Packed paths/defaults remain available.
+[Coupled client validation96922](../experiments/streaming-union-client/report.md#verified-result96922)
+passed byte-field I/O, cache handling, final flushes and tiny independent canonical
+output on both backends. Taylor improves consistently; total timings include
+transpose variation. Packed paths/defaults remain available.
 
 Initially retain existing coalesced staging allocation/admission and batch limits
 in both modes. Union adds at most 1 KiB transient map/kernel metadata within backend
@@ -1268,3 +1269,12 @@ reserves and reduces source copies/uploads; map validation/indexing adds work.
 No host/device capacity saving, private-disk/output reduction or extra transforms
 are claimed. Faster fitting validated alternatives and explicit memory constraints
 remain required; this integration does not make union a library default.
+
+
+The [conditional complete-cost configurations](encoding-budget-forecasts.md) now
+include matched compact clmul/union choices and packed alternatives. They apply
+an explicit fraction of measured Taylor gain to projected large geometry and
+preserve zero/full sensitivities. Native-file union, portable CPU-union and s16
+union complete costs remain unknown. Do not copy these HPC-specific prices to
+unmeasured hardware or silently use packed cases for union. Library defaults and
+explicit source/backend availability checks remain unchanged.
