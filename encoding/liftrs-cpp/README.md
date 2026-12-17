@@ -532,7 +532,8 @@ LIFTRS_FIELD_CLMUL=1 optionally enables x86 PCLMUL base products and polynomial
 reduction through [binary_clmul.hpp](binary_clmul.hpp),prepared once per immutable
 field by set_field. Runtime feature detection preserves portable fallback;direct
 legacy fields without preparation or changed degree/polynomial signatures also
-fall back. Default0 preserves the original field layout and bit loop. No global
+fall back. Default0 preserves portable arithmetic. Runtime policy metadata is now accounted
+in every owner;the field/data representation remains unchanged. No global
 instruction-set flag is needed. The [paired CPU/GPU study](../../experiments/streaming-field-clmul/report.md)
 retains exhaustive/sampled/fallback proofs,metadata inventory and complete
 coefficient/setup clocks. This is a prototype build option,not an enabled client
@@ -543,3 +544,13 @@ with8–17% lower CPU coefficient time and80 bytes extra metadata. Default0 rema
 [actual s17/s18 vector lengths/origins](../../experiments/streaming-vector-geometry/report.md)
 are the next bounded check before adoption. GPU arithmetic was effectively
 unchanged;the CPU gain is not a GPU or full-client speedup.
+
+## Per-owner arithmetic
+
+NewWideMatrixWithArithmetic and NewCanonicalTaggerWithArithmetic accept portable
+or clmul in the ordinary native build. CPUArithmeticAvailable probes support
+without owner/GPU allocation. Explicit clmul fails on unsupported hardware;
+portable remains available. Policy is set on a private new owner before sharing,
+so portable/fast plans can coexist. Legacy constructors retain build-policy
+semantics. No global mutable arithmetic switch or runtime table-format change.
+[Integration evidence and pending CPU/GPU validation](../../experiments/streaming-runtime-arithmetic/report.md).

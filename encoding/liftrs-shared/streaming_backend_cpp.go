@@ -99,6 +99,9 @@ func newCPUStreamingBackend[Word transposeWord](p fileClientPlan) (out streaming
 	h := p.Header
 	build := func(plan fileFFTPlan) (*cpp.WideMatrix, error) {
 		dim := bits.Len64(plan.Options.Elements) - 1
+		if p.Options.CPUArithmetic != "" {
+			return cpp.NewWideMatrixWithArithmetic(h.Spec.FieldDegree, h.Polynomial, dim, dim/2, p.Options.CPUArithmetic)
+		}
 		return cpp.NewWideMatrix(h.Spec.FieldDegree, h.Polynomial, dim, dim/2)
 	}
 	pre, err := build(p.Prefix)
@@ -110,7 +113,12 @@ func newCPUStreamingBackend[Word transposeWord](p fileClientPlan) (out streaming
 		pre.Close()
 		return out, err
 	}
-	tags, err := cpp.NewCanonicalTagger(h.Spec.FieldDegree, h.Polynomial, h.Omega)
+	var tags *cpp.CanonicalTagger
+	if p.Options.CPUArithmetic == "" {
+		tags, err = cpp.NewCanonicalTagger(h.Spec.FieldDegree, h.Polynomial, h.Omega)
+	} else {
+		tags, err = cpp.NewCanonicalTaggerWithArithmetic(h.Spec.FieldDegree, h.Polynomial, h.Omega, p.Options.CPUArithmetic)
+	}
 	if err != nil {
 		pre.Close()
 		full.Close()
@@ -129,3 +137,7 @@ func newCPUStreamingBackend[Word transposeWord](p fileClientPlan) (out streaming
 	}
 	return out, nil
 }
+
+// CPU feature probing is separate from allocation-free planning. Callers must
+// include only available variants in a deployment's trusted runtime model.
+func nativeCPUArithmeticAvailable(mode string) bool { return cpp.CPUArithmeticAvailable(mode) }

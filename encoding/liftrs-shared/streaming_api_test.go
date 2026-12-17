@@ -340,3 +340,27 @@ func TestStreamingPublicResident(t *testing.T) {
 		}
 	}
 }
+
+func TestStreamingCPUArithmeticPlan(t *testing.T) {
+	h := streamingFixture(17)
+	h.Version = 3
+	scalingCodeLayout(&h)
+	for _, backend := range []string{"cpu", "cuda"} {
+		o := smallPublicClientOptions(backend, "/trusted/plugin.so")
+		o.Prefix.TileBytes = 64 << 20
+		o.Full.TileBytes = 64 << 20
+		o.HostBufferLimit = 4 << 30
+		o.Output = StreamingOutputOptions{Mode: "bucket", BucketBits: 8, TagBytes: 64 << 20, BucketBytes: 64 << 10, ChunkBytes: 64 << 10}
+		for _, mode := range []string{"portable", "clmul"} {
+			o.CPUArithmetic = mode
+			p, e := PlanStreamingClient(h, o)
+			if e != nil || p.Options.CPUArithmetic != mode || p.internal.Options.CPUArithmetic != mode {
+				t.Fatal("arithmetic plan", backend, mode, e)
+			}
+		}
+		o.CPUArithmetic = "invalid"
+		if _, e := PlanStreamingClient(h, o); e == nil {
+			t.Fatal("unknown CPU arithmetic")
+		}
+	}
+}

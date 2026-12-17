@@ -3344,7 +3344,13 @@ portable defaults/full-size forecasts unchanged pending
 [bounded actual-vector geometry](../experiments/streaming-vector-geometry/report.md),
 not another full encoding.
 
-Bounded actual-vector CPU/GPU check **96887 submitted**;
-[resources,receipt and limits](../experiments/streaming-vector-geometry/report.md#submitted96887).
-This checks fulls17/s18 vector lengths/origins,not a full FFT/database.
-Results pending;defaults/full-size forecasts unchanged.
+Bounded actual-vector CPU/GPU check **96887 verified**:
+[32 cases/128 calls and evidence](../experiments/streaming-vector-geometry/report.md#verified-result96887).
+CPU row aggregates41.1–41.7% lower,column aggregates32.2–35.1% lower;GPU aggregates
+within0.5%. Independent Go Horner/full inverse/CPU/GPU/paired hashes and hardware
+dispatch passed at true s17/s18 lengths/high origins. Controller4 min57.343 s;
+numerical fixture RSS≤774.602 MiB,not isolated client memory;64 MiB references
+retained. This is not a full FFT/database. Leading CPU candidate now has an
+[explicit per-client runtime option](../experiments/streaming-runtime-arithmetic/report.md);
+ordinary native build,portable/clmul owners coexist,availability/model keys explicit.
+Runtime integration validation pending;defaults/full-size forecasts unchanged.

@@ -104,3 +104,15 @@ func TestStreamingRangeModelValidation(t *testing.T) {
 		t.Fatal("overflow accepted")
 	}
 }
+
+func TestStreamingRangeArithmeticCostKey(t *testing.T) {
+	m, p := rangeRuntimeFixture(t, "cpu")
+	m.Cases[0].Options.CPUArithmetic = "clmul"
+	estimate, e := m.Estimator(m.Environment)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e = estimate(p); !errors.Is(e, ErrStreamingRuntimeUncalibrated) {
+		t.Fatal("portable cost reused for a different CPU policy", e)
+	}
+}

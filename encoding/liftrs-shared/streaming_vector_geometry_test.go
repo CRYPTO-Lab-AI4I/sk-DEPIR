@@ -68,7 +68,7 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 		}
 		return p
 	}
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: os.Getenv("PIR_VECTOR_CPU_ARITHMETIC"), Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
 	plan.Options.Backend = "cpu"
 	started := time.Now()
 	cpu, err := makeStreamingBackend[uint64](plan)
@@ -135,7 +135,7 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			if !slices.Equal(reference, input) || !slices.Equal(data, input) {
 				t.Fatal("full-geometry inverse", s, words, columns, first)
 			}
-			*rows = append(*rows, map[string]any{"s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"})
+			*rows = append(*rows, map[string]any{"cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"})
 			raw, e := json.MarshalIndent(*rows, "", "  ")
 			if e != nil {
 				t.Fatal(e)

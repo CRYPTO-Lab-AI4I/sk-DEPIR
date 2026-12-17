@@ -89,3 +89,10 @@ passed96884 and reduced CPU coefficient time8–17% in the bounded component.
 Actual full-size vector geometry remains the decision-changing gap;do not apply
 a uniform component ratio to client totals. Existing forecasts/selection models
 still use their original measured anchors and do not silently assume that gain.
+
+[Actual vector geometry96887](../experiments/streaming-vector-geometry/report.md#verified-result96887)
+passed with substantial CPU gains and unchanged GPU arithmetic. Runtime policy
+integration now gives portable/clmul distinct option/cost keys;ordinary model
+cases do not silently acquire a speedup. Pending integration checks,these tables
+retain original anchors. Next refit CPU row/column/pointwise phase costs while
+keeping private I/O,Taylor/output and transport boundaries explicit.

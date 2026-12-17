@@ -1208,3 +1208,16 @@ packing allocations versus zero with a supplied tile. That is an allocation coun
 not a runtime claim. [CPU/GPU integration scope and resources](../experiments/streaming-vector-scratch/report.md).
 No new user flag, retained domain data, numerical variant or larger-memory mode is
 needed for this lifetime change. Storage and runtime/GC headroom remain required.
+
+
+## CPU arithmetic policy
+
+Use -cpu-arithmetic portable or -cpu-arithmetic clmul to override the recipe's
+Options.CPUArithmetic. The ordinary native build supports per-owner selection;
+no special CXX flags or CUDA are required for CPU-only execution. clmul requires
+local CPU support and includes scalar shortcuts;portable retains the reference.
+Empty preserves existing constructor/build policy. Query
+StreamingCPUArithmeticAvailable before supplying a fast runtime-model variant.
+Planning alone does not establish hardware availability. Model cases must match
+the arithmetic option;unknown policies remain uncalibrated. No global mutable
+switch or output-format change. [Evidence/integration status](../experiments/streaming-runtime-arithmetic/report.md).

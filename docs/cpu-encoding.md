@@ -129,3 +129,14 @@ passes regression, race and sanitizer checks. Matched s10 encoding medians are
 1–3% slower, while resident loading and file opening are 44% and 27% slower
 (about 2–3 ms each). These setup flags need profiling before claiming equivalent
 performance; small-code results do not establish full-size latency.
+
+
+## Per-owner CPU arithmetic
+
+The streaming API's CPUArithmetic choice is passed to private matrix/tagger
+constructors,which configure FieldT before publishing an owner to workers.
+portable clears runtime acceleration;clmul enables guarded base-field carryless
+products and scalar shortcuts when locally supported. No process-global mutable
+mode exists. Source/field coordinates,table width and canonical records are
+independent of this policy. The mode is part of runtime-model option keys.
+[API and validation](../experiments/streaming-runtime-arithmetic/report.md).

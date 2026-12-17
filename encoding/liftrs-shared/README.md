@@ -1367,3 +1367,25 @@ examples for explicit16–128-GiB planning allowances and a private-disk cap. Us
 not measured deployment calibration. They use the existing Rank/Encode API and
 generic source/upload interfaces;planning requires no CUDA. Treat a model's
 hardware/storage/transport assumptions as application inputs,not detected facts.
+
+## Native CPU arithmetic selection
+
+StreamingClientOptions.CPUArithmetic accepts portable or clmul for both CPU
+execution and CUDA's remaining host work. Empty preserves existing build policy.
+In an ordinary -tags liftrs_cpp build no special compiler flag is needed:
+
+```go
+if liftrs.StreamingCPUArithmeticAvailable("clmul") {
+    options.CPUArithmetic = "clmul"
+} else {
+    options.CPUArithmetic = "portable"
+}
+```
+
+Record the selected options and use matching cost cases. Planning does not probe
+hardware;availability is separate and explicit clmul errors when unsupported.
+Trusted model variants should include only locally available policies;cost keys
+keep portable/clmul distinct. Matrix/tagger policy is immutable per owner,shared
+numerical/source/output contracts unchanged. Ordinary planning needs no C++/CUDA;
+CPU execution still uses the optional native build. CLI:-cpu-arithmetic portable
+or-clmul. [Study and validation status](../../experiments/streaming-runtime-arithmetic/report.md).

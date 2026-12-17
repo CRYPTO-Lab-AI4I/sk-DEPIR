@@ -19,6 +19,11 @@ void liftrs_wide_plan_destroy(liftrs_wide_plan*);
  * native_ns includes canonical-input validation; stages[3] are Taylor/columns/
  * rows only. Apply is in-place and errors may leave private buffers partial. */
 int liftrs_wide_matrix_create(unsigned,uint32_t,uint32_t,unsigned,unsigned,liftrs_wide_matrix**,char*,size_t);
+/* Construction-only policy configuration:0=portable,1=CLMUL+shortcuts.
+ * Call only on a private new handle,before sharing with workers. Unavailable
+ * requested hardware is an error;external field/data representation is unchanged. */
+int liftrs_wide_matrix_arithmetic(liftrs_wide_matrix*,unsigned,char*,size_t);
+int liftrs_cpu_clmul_available(void);
 int liftrs_wide_matrix_apply(const liftrs_wide_matrix*,uint64_t*,uint64_t*,size_t,unsigned,int,uint64_t*,uint64_t*,char*,size_t);
 /* Bounded complete row/column vectors in coefficient-major local layout.
  * words=count*vector_length, first/count are global vector indices. width4

@@ -351,3 +351,19 @@ func TestCommandNativeWorkspace(t *testing.T) {
 		t.Fatal("native per-transform cache")
 	}
 }
+
+func TestCommandCPUArithmeticOverride(t *testing.T) {
+	path, _ := commandFixture(t)
+	var out, logs bytes.Buffer
+	if e := run([]string{"-config", path, "-dry-run", "-cpu-arithmetic", "clmul"}, &out, &logs); e != nil {
+		t.Fatal(e)
+	}
+	var got report
+	if e := json.Unmarshal(out.Bytes(), &got); e != nil || got.Plan.Options.CPUArithmetic != "clmul" {
+		t.Fatal("arithmetic flag", e)
+	}
+	out.Reset()
+	if e := run([]string{"-config", path, "-dry-run", "-cpu-arithmetic", "invalid"}, &out, &logs); e == nil {
+		t.Fatal("invalid arithmetic")
+	}
+}

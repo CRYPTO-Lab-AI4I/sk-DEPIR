@@ -293,3 +293,15 @@ extern "C" int liftrs_wide_matrix_pointwise(const liftrs_wide_matrix *m,
     *ns=elapsed(begin);return 0;
   }catch(const std::exception &e){fail(error,capacity,e.what());return 1;}
 }
+
+extern "C" int liftrs_cpu_clmul_available() {
+  return liftrs::binary_cpu::Reduction::supported()?1:0;
+}
+extern "C" int liftrs_wide_matrix_arithmetic(liftrs_wide_matrix *m,unsigned mode,char *error,size_t cap) {
+  try {
+    if(!m)throw std::runtime_error("missing CPU matrix owner");
+    m->rows->transform.f.configure_arithmetic(mode);
+    m->columns->transform.f.configure_arithmetic(mode);
+    return 0;
+  }catch(const std::exception &e){fail(error,cap,e.what());return 1;}
+}

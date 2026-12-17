@@ -1,0 +1,112 @@
+{
+  "utc": "2026-12-17T20:24:07.395685+00:00",
+  "revision": "5ab82bd0d776fa75c736e886eabbd783215dc689",
+  "source_sha256": {
+    "encoding/liftrs-cpp/binary_clmul.hpp": "5a3c1e1cb420cd9b78900a306ee0d80c46129d2d22125ee03789031f6db53fe5",
+    "encoding/liftrs-cpp/transform.hpp": "4148bdcf9a754855b99b0ad500f8b17b126a549e1d7876b812aeb1db2e471607",
+    "encoding/liftrs-cpp/wide_api.cpp": "5cbc10c97e2abe3f93dda39d2e16b7293b231c50a64d24896210c09507713451",
+    "encoding/liftrs-cpp/wide_api.h": "a73d0e8ad8a8164228116923bb3f9fa74bb236d183971954d24f9b29eddbb731",
+    "encoding/liftrs-cpp/canonical_api.cpp": "68c3d1aad12ba1062cdf1d3fdf0a5462f34e62cf87cb79c16aa2056663777cd5",
+    "encoding/liftrs-cpp/canonical_api.h": "f35cc09938403f76f5ab4ba415c5d6685187588a2b2c9e4e1a032481cabf25a8",
+    "experiments/streaming-runtime-arithmetic/check_api.cpp": "7d0b9b843b70f72ccf245b79646e765a39c6beeefeb15ec1701f709a0fbc75fd",
+    "experiments/streaming-arithmetic/check.cpp": "735e423fddcb0191559c813bb3a211f1acb4048a8f7193e10778b2f0425da02f",
+    "experiments/streaming-arithmetic/oracle.hpp": "fe4891ba5f99fa19cef8e99c982b2fefe8f3e17e2306911486fad79250b17477",
+    "experiments/streaming-field-clmul/check.cpp": "25a4a1da512030364f71acb3c39953d8800609f0e3339bb627e377a1a0272010"
+  },
+  "compiler": "g++ (GCC) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "commands": [
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "experiments/streaming-runtime-arithmetic/check_api.cpp",
+        "encoding/liftrs-cpp/wide_api.cpp",
+        "encoding/liftrs-cpp/canonical_api.cpp",
+        "-o",
+        "/tmp/depir-runtime-proof-mm9b90rr/api"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-runtime-proof-mm9b90rr/api"
+      ],
+      "exit_code": 0,
+      "stdout": "mixed portable/clmul matrices and high-origin canonical tags passed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "experiments/streaming-field-clmul/check.cpp",
+        "-o",
+        "/tmp/depir-runtime-proof-mm9b90rr/small"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-runtime-proof-mm9b90rr/small",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"exhaustive_cases\":87376,\"active_fields\":0,\"requested\":0,\"fallback_checks\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-runtime-proof-mm9b90rr/small",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"exhaustive_cases\":87376,\"active_fields\":7,\"requested\":1,\"fallback_checks\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "experiments/streaming-arithmetic/check.cpp",
+        "-o",
+        "/tmp/depir-runtime-proof-mm9b90rr/wide"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-runtime-proof-mm9b90rr/wide",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": "32768 wide arithmetic oracle cases passed;mode=0;runtime_mode=0;product_bits=4;native/imported constant tables checked\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-runtime-proof-mm9b90rr/wide",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "32768 wide arithmetic oracle cases passed;mode=0;runtime_mode=1;product_bits=4;native/imported constant tables checked\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Ordinary C++ build,per-owner runtime policy ABI/mixed lifetime and exhaustive/wide/table proofs;no encoding/GPU allocation/performance claim."
+}

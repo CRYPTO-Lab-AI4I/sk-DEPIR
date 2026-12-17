@@ -3,12 +3,14 @@
 #include <iostream>
 #include <random>
 #include "oracle.hpp"
-int main() {
+int main(int argc,char **argv) {
+  const int runtime_mode=argc==2?std::stoi(argv[1]):-1;
+  if(runtime_mode < -1 || runtime_mode > 1)return 3;
   std::mt19937_64 random(104);
   const uint32_t polynomials[]={0x1002d,0x20009,0x40081,0x100009};
   unsigned index=0;
   for(unsigned s:{16u,17u,18u,20u}) {
-    liftrs::Field64 f;f.s=s;f.polynomial=polynomials[index++];f.q=uint64_t(1)<<(2*s);f.prepare_fast();
+    liftrs::Field64 f;f.s=s;f.polynomial=polynomials[index++];f.q=uint64_t(1)<<(2*s);f.prepare_fast();if(runtime_mode>=0)f.configure_arithmetic(runtime_mode);
     uint32_t mask=(1u<<s)-1;
     // Algebraic formula identity holds for any canonical delta;the Go matrix
     // tests separately validate the actual irreducible-tower choice.
@@ -43,5 +45,5 @@ int main() {
       }
     }
   }
-  std::cout<<"32768 wide arithmetic oracle cases passed;mode="<<LIFTRS_FIELD_SHORTCUTS<<";product_bits="<<LIFTRS_PRODUCT_BITS<<";native/imported constant tables checked\n";
+  std::cout<<"32768 wide arithmetic oracle cases passed;mode="<<LIFTRS_FIELD_SHORTCUTS<<";runtime_mode="<<runtime_mode<<";product_bits="<<LIFTRS_PRODUCT_BITS<<";native/imported constant tables checked\n";
 }

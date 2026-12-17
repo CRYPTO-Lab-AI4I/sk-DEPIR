@@ -11,6 +11,8 @@ import (
 // unchanged. Reserves admit backend metadata; runtime/allocator/OS cache/context
 // overhead still needs process/job headroom. Neither plan establishes availability.
 type fileClientOptions struct {
+	CPUArithmetic string
+
 	ResidentBorrow bool `json:",omitempty"`
 
 	ResidentFormat                                            string `json:",omitempty"` // Empty/serialized or explicit native arithmetic words.

@@ -1,6 +1,8 @@
 #pragma once
 // Optional polynomial-basis base-field acceleration. No change of coordinates,
 // instruction-set requirement on ordinary builds,or constant-time claim.
+// CUDA host metadata keeps the portable builder;CPU dispatch lives in the
+// native C++ library and is never compiled into a device kernel.
 #include <cstdint>
 #ifndef LIFTRS_FIELD_CLMUL
 #define LIFTRS_FIELD_CLMUL 0
@@ -8,20 +10,28 @@
 #if LIFTRS_FIELD_CLMUL != 0 && LIFTRS_FIELD_CLMUL != 1
 #error "LIFTRS_FIELD_CLMUL must be0 or1"
 #endif
-#if LIFTRS_FIELD_CLMUL && defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+#if !defined(__CUDACC__) && defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 #define LIFTRS_HAS_FIELD_CLMUL 1
 #include <wmmintrin.h>
+#else
+#define LIFTRS_HAS_FIELD_CLMUL 0
+#endif
 namespace liftrs::binary_cpu {
 struct Reduction {
   uint32_t degree=0, polynomial=0, reciprocal=0;
+  bool shortcuts=false;
   static bool supported() {
     // Explicit initialization also covers non-C++ hosts such as Go/cgo.
     // A function-local static serializes the first feature check across owners.
+#if LIFTRS_HAS_FIELD_CLMUL
     static const bool value=[] {
       __builtin_cpu_init();
       return bool(__builtin_cpu_supports("pclmul"));
     }();
     return value;
+#else
+    return false;
+#endif
   }
   void prepare(unsigned s,uint32_t p) {
     degree=polynomial=reciprocal=0;
@@ -38,6 +48,7 @@ struct Reduction {
   bool matches(unsigned s,uint32_t p)const {
     return reciprocal && degree==s && polynomial==p;
   }
+#if LIFTRS_HAS_FIELD_CLMUL
   __attribute__((target("pclmul,sse2"),always_inline))
   static inline uint64_t product(uint64_t x,uint64_t y) {
     return uint64_t(_mm_cvtsi128_si64(_mm_clmulepi64_si128(
@@ -55,8 +66,6 @@ struct Reduction {
     if(remainder&(uint64_t(1)<<degree))remainder^=polynomial;
     return uint32_t(remainder);
   }
+#endif
 };
 } // namespace liftrs::binary_cpu
-#else
-#define LIFTRS_HAS_FIELD_CLMUL 0
-#endif

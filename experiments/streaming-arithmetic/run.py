@@ -12,6 +12,8 @@ COMMON,BASE=OLD['COMMON'],OLD['BASE']
 NUMERICAL='TestStreamingArithmeticProfile'
 VARIANTS=(('baseline','-DLIFTRS_FIELD_SHORTCUTS=0'),('candidate','-DLIFTRS_FIELD_SHORTCUTS=1'))
 MODE_PREFLIGHT=None
+MODE_ENV=None
+NATIVE_CHECKS="^(TestBoundedCPUPointwise|TestWidePlan)$"
 
 
 def verify_one(rows):
@@ -47,6 +49,7 @@ def workload(run,source,cache,out,record,env,go):
     for mode,defines in VARIANTS:
         subcache,subout=cache/mode,out/mode
         subcache.mkdir();subout.mkdir()
+        if MODE_ENV is not None:env.update(MODE_ENV(mode))
         env.update(CGO_ENABLED='1',CGO_CXXFLAGS='-O2 -g '+defines)
         subrecord={}
         def prefixed(label,*args):return run(mode+'-'+label,*args)
@@ -55,9 +58,10 @@ def workload(run,source,cache,out,record,env,go):
         prefixed('oracle',[oracle],source,15)
         if MODE_PREFLIGHT is not None:
             MODE_PREFLIGHT(prefixed,source,subcache,subout,subrecord,defines)
-        prefixed('arithmetic-checks',[go,'test','-tags','liftrs_cpp','./encoding/liftrs-cpp','-run','^(TestBoundedCPUPointwise|TestWidePlan)$','-count=1','-timeout=30s'],source,180)
+        prefixed('arithmetic-checks',[go,'test','-tags','liftrs_cpp','./encoding/liftrs-cpp','-run',NATIVE_CHECKS,'-count=1','-timeout=30s'],source,180)
         COMMON['workload'](prefixed,source,subcache,subout,subrecord,env,go)
         subrecord['CGO_CXXFLAGS']=env['CGO_CXXFLAGS']
+        subrecord['runtime_cpu_arithmetic']=env.get('PIR_VECTOR_CPU_ARITHMETIC','')
         subrecord['scope']='Paired mode '+mode+',fixture '+COMMON['workload'].__globals__['NUMERICAL']+';see top-level scope/report for timing boundaries.'
         binary=subcache/(COMMON['workload'].__globals__['LABEL']+'.test')
         subrecord['binary_path']=str(binary)

@@ -86,8 +86,11 @@ complete timings were mixed. Optional [wider constant-product tables96882](exper
 passed correctness but gave mixed complete timings,so four-bit tables remain default.
 The [CPU carryless-product comparison96884](experiments/streaming-field-clmul/report.md#verified-result96884)
 passed and improved CPU coefficient time8–17%;it is the leading CPU candidate.
-A [bounded full-geometry vector check](experiments/streaming-vector-geometry/report.md)
-compares both backends before adoption or forecast changes.
+The [full-geometry check96887](experiments/streaming-vector-geometry/report.md#verified-result96887)
+passed:CPU rows~41% and columns32–35% faster;GPU arithmetic unchanged.
+[Per-client CPU arithmetic](experiments/streaming-runtime-arithmetic/report.md)
+now exposes portable/clmul choices without special builds;integration validation
+is pending. These kernel gains are not full encoding speedups.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.

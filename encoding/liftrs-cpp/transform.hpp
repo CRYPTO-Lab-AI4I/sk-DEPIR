@@ -32,35 +32,35 @@ template <class Word> struct FieldT {
   uint64_t q =
       uint64_t(1)
       << 26; // Cardinality needs64 bits even for the32-bit value specialization.
-#if LIFTRS_HAS_FIELD_CLMUL
-  binary_cpu::Reduction base_reduction;
-#endif
-  // Called during validated native field construction,before worker sharing.
-  // Direct legacy field users may omit it and retain the portable reference.
+  // Per-owner policy is prepared before publication,never changed by workers.
+  binary_cpu::Reduction base_reduction{0,0,0,LIFTRS_FIELD_SHORTCUTS != 0};
   void prepare_fast() {
-#if LIFTRS_HAS_FIELD_CLMUL
+    base_reduction={};
+    base_reduction.shortcuts=LIFTRS_FIELD_SHORTCUTS != 0;
+#if LIFTRS_FIELD_CLMUL
     base_reduction.prepare(s,polynomial);
 #endif
   }
+  void configure_arithmetic(unsigned mode) {
+    if(mode>1 || (mode==1 && !binary_cpu::Reduction::supported()))
+      throw std::runtime_error("CPU carryless arithmetic unavailable or invalid mode");
+    base_reduction={};
+    if(mode==1) {
+      base_reduction.shortcuts=true;
+      base_reduction.prepare(s,polynomial);
+      if(!base_reduction.matches(s,polynomial))throw std::runtime_error("invalid CPU reduction field");
+    }
+  }
   bool accelerated_base_product() const {
-#if LIFTRS_HAS_FIELD_CLMUL
     return base_reduction.matches(s,polynomial);
-#else
-    return false;
-#endif
   }
   uint32_t base_mul(uint32_t a, uint32_t b) const {
-#if LIFTRS_FIELD_SHORTCUTS
-    // Inputs already satisfy the same validated polynomial-basis field range.
-    // Zero/one appear in affine offsets and extension constants. These branches
-    // allocate nothing and preserve the original reduction for all other inputs.
-    if (!a || !b) return 0;
-    if (a == 1) return b;
-    if (b == 1) return a;
-#endif
+    if(base_reduction.shortcuts) {
+      if (!a || !b) return 0;
+      if (a == 1) return b;
+      if (b == 1) return a;
+    }
 #if LIFTRS_HAS_FIELD_CLMUL
-    // Immutable cached signature prevents a stale reduction when a trusted
-    // legacy fixture mutates public field metadata after construction.
     if(base_reduction.matches(s,polynomial))return base_reduction.multiply(a,b);
 #endif
     uint32_t r = 0;
@@ -80,13 +80,8 @@ template <class Word> struct FieldT {
     const uint32_t mask = (1u << s) - 1, aa = a & mask, ab = a >> s, ba = b & mask,
                    bb = b >> s;
     const uint32_t ac = base_mul(aa, ba), bd = base_mul(ab, bb);
-#if LIFTRS_FIELD_SHORTCUTS
-    // Multiplication is commutative. Iterating over the public fixed delta,
-    // usually small,avoids iterating over every bit of the variable product bd.
-    const uint32_t scaled = base_mul(bd, delta);
-#else
-    const uint32_t scaled = base_mul(delta, bd);
-#endif
+    // Iterate the fixed delta in the fast policy;portable preserves old order.
+    const uint32_t scaled = base_reduction.shortcuts ? base_mul(bd, delta) : base_mul(delta, bd);
     return Word(ac ^ scaled) |
            (Word(base_mul(aa ^ ab, ba ^ bb) ^ ac) << s);
   }
