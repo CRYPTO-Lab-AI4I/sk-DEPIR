@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-17T19:35:39.601590+00:00",
+  "revision": "0101cd64a3ed7fa79c9eaea7c6867f6611763907",
+  "scope": "Independent dispatch/reduction proof with default scalar shortcuts0 and explicit CLMUL1;no encoding timing.",
+  "source_sha256": {
+    "encoding/liftrs-cpp/binary_clmul.hpp": "c0193b5b8cba24c0c41969adf8ca396ea0d49a8220f2a4e7481182b4eba5bf33",
+    "encoding/liftrs-cpp/transform.hpp": "a56b83234c722fd411e4a06ba1f7586c775df80edb33e87797ce629525262436",
+    "encoding/liftrs-cpp/arithmetic.hpp": "2cd18c8744337870e7204059dc057d4202f9d913dfe23b4edeb713af91d9720b",
+    "experiments/streaming-arithmetic/check.cpp": "b82fe3fe3f542ec18127fb14bc8531e147e3018c4e729f6392e1f9d470b82637",
+    "experiments/streaming-arithmetic/oracle.hpp": "fe4891ba5f99fa19cef8e99c982b2fefe8f3e17e2306911486fad79250b17477",
+    "experiments/streaming-field-clmul/check.cpp": "e3588128055cc95292731fb64a3a950d2adb7b2de0687fb7e403deae8564cb38"
+  },
+  "commands": [
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        ".",
+        "-DLIFTRS_FIELD_SHORTCUTS=0",
+        "-DLIFTRS_FIELD_CLMUL=1",
+        "experiments/streaming-field-clmul/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-default-wveg6j9i/small"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-default-wveg6j9i/small"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"exhaustive_cases\":87376,\"active_fields\":7,\"requested\":1,\"fallback_checks\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        ".",
+        "-DLIFTRS_FIELD_SHORTCUTS=0",
+        "-DLIFTRS_FIELD_CLMUL=1",
+        "experiments/streaming-arithmetic/check.cpp",
+        "-o",
+        "/tmp/depir-clmul-default-wveg6j9i/wide"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/depir-clmul-default-wveg6j9i/wide"
+      ],
+      "exit_code": 0,
+      "stdout": "32768 wide arithmetic oracle cases passed;mode=0;product_bits=4;native/imported constant tables checked\n",
+      "stderr": ""
+    }
+  ]
+}

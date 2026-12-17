@@ -1583,3 +1583,7 @@ ownedGPU14.138 MiB(context extra),not isolated client memory. No full-size resul
 or changed full-size forecast. Next:[optional CPU carryless products](../experiments/streaming-field-clmul/report.md),
 with portable fallback,identical canonical representation,local exhaustive/wide/
 fallback proofs passed,and both backend component/setup validation pending.
+
+Optional CPU carryless-product comparison **96884 submitted**;
+[resources,receipt and limitations](../experiments/streaming-field-clmul/report.md#submitted96884).
+CPU/GPU correctness/setup/coefficient timing pending;portable defaults and full-size forecasts unchanged.

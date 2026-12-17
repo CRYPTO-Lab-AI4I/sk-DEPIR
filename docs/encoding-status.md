@@ -3332,3 +3332,7 @@ Four-bit/scalar0 defaults and full-size forecasts unchanged. Next optional CPU
 87376 exhaustive small-field and32768 sampled wide-field proofs plus fallback/
 table checks passed locally;CPU/GPU coefficient/setup validation pending. Runtime
 CPU dispatch keeps portable fallback;no new workfiles/device buffers/representation.
+
+Optional CPU carryless-product comparison **96884 submitted**;
+[resources,receipt and limitations](../experiments/streaming-field-clmul/report.md#submitted96884).
+CPU/GPU correctness/setup/coefficient timing pending;portable defaults and full-size forecasts unchanged.

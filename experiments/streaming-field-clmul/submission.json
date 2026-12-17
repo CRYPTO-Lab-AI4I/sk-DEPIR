@@ -1,0 +1,56 @@
+{
+  "job_id": "96884",
+  "name": "clmul-01",
+  "recorded_utc": "2026-12-17T19:36:02.705361+00:00",
+  "revision": "0101cd64a3ed7fa79c9eaea7c6867f6611763907",
+  "source_preflight_inputs": 1478,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-field-clmul/slurm-%j.log",
+    "experiments/streaming-field-clmul/run.sbatch",
+    "clmul-01",
+    "--revision",
+    "0101cd64a3ed7fa79c9eaea7c6867f6611763907"
+  ],
+  "results": "experiments/streaming-field-clmul/runs/clmul-01",
+  "log": "experiments/streaming-field-clmul/slurm-96884.log",
+  "cache": ".cache/liftrs/streaming-field-clmul/clmul-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/450s numerical per mode within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged admitted bounded budget;user authorized obvious continuation. Optional CPU carryless/reduction comparison including dispatch/portable fallback and metadata/setup on both backends. No full-size job or default adoption.",
+  "scope": "16 total CPU/GPU coefficient samples acrossCPU CLMUL0/1 with scalar shortcuts1/four-bit tables fixed,fields17/18 and uncached/serialized30% or16% coverage. Full-geometry metadata,87376 exhaustive small-field pairs,32768 sampled wide cases,native/imported tables and Go/fallback proofs,setup/profiles/I/O/device controls retained.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "0101cd64a3ed7fa79c9eaea7c6867f6611763907",
+    "source_preflight_inputs": 1478,
+    "recorded_utc": "2026-12-17T19:34:58.849809+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11700812120064,
+    "ordinary_tests": "CUDA-free library/CLI0.099s/0.015s;both modes passed87376 exhaustive small-field pairs,32768 sampled wide cases,native/imported tables,stale-signature/forced-fallback proofs. Hardware active for7 local candidate fields. Go/native and GPU checks precede timed components in allocation.",
+    "controller_tests": "Three controller/selector regressions,resource/shell/diff checks passed;historical and opt-in profiles excluded",
+    "metadata_preflight": "Fulls17/s18 matrix-only admission below existing64MiB reserve,with conservative64KiB tagger allowance. Candidate adds32bytes per matrix,no new tables/grid/device buffers. Explicit thread-safe CPU-detection initialization included in final local proof.",
+    "planned_cache_payload": "Approximately602MiB payload plus binaries,under1.3GiB projected retained within2GiB guard. Same workfile/device/cache/I/O extents.",
+    "decision": "Compare optional CPU carryless base-field products plus binary-polynomial reduction,runtime dispatch/portable fallback,scalar shortcuts1/four-bit tables fixed. Both CPU/GPU coefficient/setup validation,no full-size run/default promotion.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-field-clmul/slurm-%j.log",
+        "experiments/streaming-field-clmul/run.sbatch",
+        "clmul-01",
+        "--revision",
+        "0101cd64a3ed7fa79c9eaea7c6867f6611763907"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96883 to start at 2026-12-17T20:34:58 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

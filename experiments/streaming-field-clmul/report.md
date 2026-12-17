@@ -1,6 +1,6 @@
 # Optional CPU carryless base-field products
 
-STREAM-106,December17,2026. **Prepared;paired allocated validation pending.**
+STREAM-106,December17,2026. **Submitted96884;paired allocated validation pending.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[exhaustive/fallback proof](check.cpp),
 [local preflight](local_preflight.py),[saved local results](local-preflight-init.json),
@@ -100,3 +100,19 @@ explicit CPU-detection initialization is retained in local-preflight.json;the
 local-preflight-init.json replay covers the final helper. Previous verified sources/profiles/preprocessing caches retained.
 Adoption depends on both backend correctness,complete coefficient/setup costs and
 remaining extrapolation uncertainty;portable reference stays available.
+
+
+## Submitted96884
+
+[Receipt](submission.json),frozen source0101cd64a3ed7fa79c9eaea7c6867f6611763907,
+1478 source inputs. Results:runs/clmul-01/;log:slurm-96884.log;retained cache:
+.cache/liftrs/streaming-field-clmul/clmul-01/. Source/tools/paths/free space/fresh
+namespaces/scheduler preflight passed. CUDA-free library/CLI0.099s/0.015s,three
+controller regressions,independent exhaustive/wide/fallback/table proofs and
+full-geometry metadata admission passed. Additional [default-shortcut proof](local-default-shortcuts.json)
+checks explicit CLMUL1 with scalar shortcuts0,including zero/one through the
+hardware reduction itself;87376 small and32768 wide cases passed. Exact commands
+and source hashes are retained(use fresh temporary binary paths to reproduce).
+Mode-specific Go/native/GPU checks precede timed components inside allocation.
+Completion notifier registered locally(excluded from Git);registration valid,
+delivery/wakeup not tested. No agent monitoring or default promotion.
