@@ -339,6 +339,15 @@ full-client estimates. [Exported models and limits](../experiments/streaming-tra
 full-size encoding result or ETA.
 
 **Current runtime optimization:** [concrete plan and goals](streaming-optimization.md).
+**Active priority (STREAM-100):** complete cost models first,checked against saved
+full runs and only decision-changing microbenchmarks;then extend automatic
+selection coverage and optimize the dominant bottleneck. Prioritize host RAM
+**24/32/48/64 GiB**,with16 GiB baseline,fixed four-worker CPU-only/optional one-H200
+comparisons and explicit source/transport/runtime/OS reserves.
+[Budget grid,coverage thresholds and acceptance gates](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
+Per-budget s16–s18 times remain unestablished;this planning update changes no
+measured result,full-size ETA,default or experiment authorization.
+
 Provisional s18 targets: GPU-assisted at most 24 hours (stretch 12 hours), CPU-only
 at most 4 days (stretch 48 hours); these are goals, not estimates or passed results.
 Native bulk file I/O **passed bounded comparison94775**: CPU native transforms

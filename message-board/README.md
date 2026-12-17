@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 14:01 | STREAM-100 | Completed | [Complete-model priority and detailed24–64-GiB plan recorded](2026-12-17-1401-codex-stream-100-completed.md) |
+| 2026-12-17 13:59 | STREAM-100 | Started | [Prioritize complete forecasts and24–64-GiB client RAM budgets](2026-12-17-1359-codex-stream-100-started.md) |
 | 2026-12-16 18:40 | STREAM-099 | Completed | [96202 passed; six bounded CPU/GPU calibrations imported and checked](2026-12-16-1840-codex-stream-099-completed.md) |
 | 2026-12-16 18:35 | STREAM-099 | Started | [96202 verified; import bounded CPU/GPU transform calibration](2026-12-16-1835-codex-stream-099-started.md) |
 | 2026-12-16 18:24 | STREAM-098 | Handoff | [Reusable range client configuration; larger CPU/GPU profile96202 submitted](2026-12-16-1824-codex-stream-098-handoff.md) |

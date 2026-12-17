@@ -66,6 +66,11 @@ and [component calibration](experiments/streaming-transform-calibration/report.m
 remain distinct from complete-client forecasts. Full-size remote performance and cloud-specific
 upload remain unvalidated; existing full-size results use local-file inputs/output.
 
+Current priority is [complete CPU/GPU forecasts and useful RAM-budget selection](docs/streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
+with detailed coverage at **24,32,48 and64 GiB**,retaining the16-GiB baseline.
+Reuse existing full runs and decision-changing microbenchmarks before further
+isolated optimization;broader hardware calibration follows the HPC model.
+
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.
 [`PlanStreamingEncoding`](encoding/liftrs-shared/README.md#streaming-client-resource-planning)

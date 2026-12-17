@@ -1,12 +1,152 @@
 # Streaming encoding optimization plan
 
-Current plan: STREAM-082, December 14, 2026. Scope: fast mathematical encoding
+Current plan: STREAM-100, December 17, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),
 [client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
 This plan supersedes batch-size-only tuning as the immediate runtime priority.
-**Current next step:** the shared RAM/runtime spectrum below, before arithmetic
-changes. [Implementation and exact first validation](../experiments/streaming-memory-client/report.md).
+**Current priority:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100),
+before further isolated optimization or another full encoding run. Existing
+selection/configuration is implemented;broader useful cost coverage is the missing
+step. Historical execution/calibration milestones follow below.
+
+## Complete-client models and modest RAM budgets (STREAM-100)
+
+The goal is the fastest supported mathematical encoding for a client's available
+RAM and compute, with verified streamed inputs and generic streamed output. Start
+with the HPC reference environment; broader hardware calibration follows once
+complete predictions and choices are useful there. Prioritize clients with more
+than 16 GiB but far less than a fully resident database. A 32- or 64-GiB client is a
+first-class target, not an unspecified interval between the low-memory endpoint
+and a multi-hundred-GiB server. This ordering supersedes earlier next-step language
+that would put another isolated optimization ahead of complete cost coverage.
+
+### RAM and compute grid
+
+Use total client RAM allowances, not just numerical cache sizes. Preserve 8/12/16-GiB
+baselines where the planner admits them; the immediate detailed grid is
+**16, 24, 32, 48 and 64 GiB**, with 24–64 GiB the priority. Add 20/40-GiB points or the
+nearest fitting boundary when a tile/cache/output choice changes there. Add
+80/96/128 GiB as a secondary bridge; 256/512 GiB and fully resident cases provide
+context rather than displacing the modest-client work. An enumerated allowance
+is not demonstrated feasibility or an experiment allocation.
+
+| Total host RAM allowance | Investigation and expected deliverable |
+|---|---|
+|8/12/16 GiB | Keep admitted low-memory alternatives; separate measured s17 process RSS from unmeasured s18 total memory. Establish each model's baseline/headroom. |
+|24 GiB | Find whether remaining RAM after reserves crosses a full s16 native-workspace threshold; compare the faster fitting mode with the 16-GiB baseline. |
+|32 GiB | Model extra private caching versus larger tiles/batches/output buffers; do not assume that assigning all extra RAM to one cache is fastest. |
+|48 GiB | Compare independent prefix/full allocation and persistent serialized/native workspaces; test only missing components that could change the winner. |
+|64 GiB | Evaluate larger partial s17/s18 workspace coverage and s16 full coverage; report where arithmetic, packing, transfers or output limit further gains. |
+|80/96/128 GiB | Secondary threshold analysis, especially serialized s17 coverage.128 GiB total cannot automatically hold a 128-GiB native cache plus other costs. |
+|256/512 GiB and resident endpoints | Context and threshold checks; label unvalidated modes and retain worker-count/layout differences.512 GiB total does not automatically admit a 512-GiB cache. |
+
+Fix **four CPU workers** for the primary CPU-only and GPU-assisted comparisons;
+GPU reference is one HPC H200 with owned allocations and context reported
+separately. Host RAM and VRAM are independent limits. Compare8/16/32 workers only
+as a separate compute axis with calibrated or explicitly projected costs. The
+32-core resident s17 result must not masquerade as a memory-only speedup over a
+four-worker streaming result. Consumer GPUs remain projection targets until
+measured; no CUDA requirement is introduced for CPU-only clients.
+
+For each candidate, derive usable cache from the existing complete resource plan:
+`total RAM - runtime/GC/OS reserve - source caches/digests - transport/upload buffers
+- simultaneous numerical/output buffers and backend metadata`. Use phase lifetimes
+and the maximum simultaneous footprint; do not sum nonoverlapping allocations or
+charge a shared pool twice. Distinguish application-controlled cache from OS file
+cache; old low-RSS HPC runs do not demonstrate the same performance with little
+physical memory on a laptop. Make headroom assumptions explicit scenario inputs,
+with sensitivity checks, rather than silently converting total RAM into cache.
+
+For orientation, the shared full-array coverage thresholds alone are:
+
+| Code size | Serialized byte-field workspace | Native arithmetic-word workspace |
+|---|---|---|
+|s16 |16 GiB |16 GiB |
+|s17 |80 GiB |128 GiB |
+|s18 |320 GiB |512 GiB |
+
+These are one-workspace payloads, not complete-client RSS, admission thresholds or
+traditional resident-encoder memory. They explain why24–64 GiB may enable full
+s16 coverage yet only partial s17/s18 coverage. At s18, native RAM uses8 bytes/value
+versus5 serialized bytes; equal-RAM and equal-coverage comparisons answer different
+questions. Crossing a full-workspace threshold can matter more than a smooth
+cache-percentage extrapolation. Even if all 64 GiB were cache, it would cover at
+most 12.5% of the s18 native workspace or 20% of its serialized workspace; real
+coverage is smaller after reserves and other live buffers. Pipeline/native lifetime measurements must stay
+separate from independent per-transform serialized curves.
+
+### Ordered work and acceptance gates
+
+1. **Build complete CPU/GPU forecasts from existing evidence.** Assemble s16–s18
+   candidates across the primary RAM grid, holding compute fixed. Compare field/
+   record packing, private disk reuse, tile/vector/fusion limits, independent caches,
+   persistent serialized/native workspaces and output buffering where implemented.
+   Use coupled-coefficient profiles for pipeline lifetimes and independent FFT
+   curves only for matching lifetimes/geometries. Include backend/setup, source
+   checks, all numerical stages, private read/write/flush, output ordering/packing,
+   upload and commit. Count nested clocks once. Separate reusable preparation from
+   per-database encoding and expose download/upload/verification assumptions.
+   The model output must name measured components, interpolations, projections and
+   unknowns. Keep unimplemented designs separate from selectable modes.
+
+2. **Check forecasts against existing complete runs.** Reuse independent s16/s17
+   CPU/GPU endpoints and small complete-client cases. Compare timing boundaries,
+   workers, field width, geometry, storage/cache state and implementation revision
+   before comparing totals. Use held-out configurations where compatible; an exact
+   anchor matching itself is not independent prediction validation. Report phase
+   residuals and sensitivity to storage throughput, transport latency and headroom.
+   No full encoding is required at every RAM point. Run a targeted microbenchmark
+   only when its missing cost or uncertainty could change a candidate's admission,
+   recommended mode, or achievable-latency conclusion. Before any such job, write
+   which decision it resolves and reuse current resource admission; larger budgets
+   still require agreement. Validate shared changes on both backends as applicable.
+
+3. **Extend useful automatic selection coverage.** Feed supported forecasts into
+   the existing RAM ranker and reusable client configuration. No new encoder or
+   selector architecture is needed. Derive plans from caller RAM/headroom/compute/
+   device/disk/transport constraints and retain explicit mode flags. Report the
+   chosen path, resource ledger, predicted complete latency, provenance/uncertainty
+   and unranked alternatives. Unknown cost is not zero, and optimistic scenarios
+   are not calibration. Where plausible cost intervals overlap, report that the
+   ordering is uncertain and retain the known fitting alternative; request another
+   measurement only if resolving it affects the practical decision. Use offline
+   selection/replay tests instead of repeating numerical encoding at every point.
+
+4. **Optimize the bottleneck of the recommended paths.** Rank the remaining
+   complete-time contributors for CPU-only and GPU-assisted clients separately,
+   especially at24/32/48/64 GiB. Decide among arithmetic/packing, larger useful
+   batches, private layout/cache lifetime, CPU parallelism, transfers and output I/O
+   using their complete-time opportunity and resource cost. Reuse component
+   measurements and prototypes before adding complete runs. Introduce a new full
+   encoding benchmark only when it removes substantial uncertainty that kernels
+   or existing endpoints cannot address. A slower memory-saving mode stays
+   explicit and optional whenever the faster validated mode fits.
+
+Broad local hardware auto-calibration is subsequent work. First produce useful
+HPC recommendations with known assumptions; do not claim a universal optimum or
+consumer runtime from these reference curves. Storage-specific upload and secret
+permutation/masking remain deferred under the existing scope.
+
+### Required results and maintenance
+
+Publish a readable CPU/GPU comparison for **s16, s17, s18 ×16/24/32/48/64 GiB**;
+include other admitted baseline/threshold rows where informative. Each row gives
+workers/GPU, mode, total RAM allowance, principal buffers/cache, headroom, owned VRAM
+and context assumption, peak private disk, tight output extent, source-transfer
+volume, setup/encoding/transport/complete time and evidence/uncertainty. State units
+and label planned versus measured memory. Include the native-versus-packed disk
+choice and its latency cost; streamed output does not remove random-access scratch
+or allow subtracting final output twice from an already combined peak.
+
+Use the [primary scaling reference](encoding-status.md) for maintained recommendations
+and link the exact models/evidence. Retain s19–s20 as exploratory rows. Keep
+s18 preprocessing completion separate from encoding status. Current ~87-hour CPU
+and ~26–30-hour GPU low-memory encoding figures remain rough HPC projections;
+16–64-GiB per-budget runtimes are not yet established. Earlier conversational
+full-cache/resident scenarios are illustrative assumptions, not measured large-RAM
+calibration or suitable job deadlines. No numerical claim/default/resource cap is
+changed by adopting this plan.
 
 ## Baseline and measurable goals
 
@@ -40,7 +180,7 @@ callback/CPU profile times into wall-time shares.
 |---|---|---|---|
 | s18 GPU-assisted encoding, four CPU workers +one commodity GPU | At most24 hours | At most12 hours | Complete verified run; H200 is the available HPC reference, consumer speed unknown |
 | s18 CPU-only encoding, four workers | At most4 days | At most48 hours | Complete verified run, no CUDA dependency |
-| Client RAM | Fit16 GiB total client RAM | Reduce measured minimum after runtime work | Measure process/cgroup memory and file cache; a16-GiB job request alone is insufficient |
+| Client RAM | Preserve admitted low-memory paths and model16/24/32/48/64-GiB clients,prioritizing24–64 GiB | Extend useful calibrated selection across larger allowances | Measure process/cgroup memory and file cache;allowances/planned cache are not measured peaks |
 | GPU memory | Stay within512 MiB owned allocations plus separately reported driver/context | Preserve a practical small-VRAM backend | Measure allocations, context and transfer staging, not just kernel arrays |
 | Working disk | Do not exceed native512 GiB or explicit packed384 GiB at s18 | Remove a material file/pass without recomputation | Complete lifetime inventory; do not count final144-GiB output twice |
 
@@ -65,6 +205,8 @@ No extra full s17 comparison or full s18 launch is admitted by this result.
 
 ## Concrete work packages and decision gates
 
+The table below retains earlier implementation packages. The [active ordering](#complete-client-models-and-modest-ram-budgets-stream-100)
+puts complete-model coverage and checks before additional isolated optimization.
 Implement one change at a time in shared scheduling/storage or the appropriate
 backend, keeping independent references. Reuse existing profiles before adding
 new measurements. Bounded experiments use the already admitted small envelope;

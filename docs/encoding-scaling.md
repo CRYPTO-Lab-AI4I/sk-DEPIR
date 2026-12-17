@@ -16,30 +16,32 @@ latency targets and larger experiment budgets still require agreement.
 All s18 database encoding modes remain unrun. **Current next step:** the
 [low-memory streaming client](#low-memory-streaming-client-plan-scaling-205),
 prioritizing CPU/local SSD under a laptop memory budget; GPU remains optional.
-**Current focus (2026-12-14):** implement the
-[RAM-budget-driven executor and calibration plan](streaming-optimization.md#ram-budget-driven-execution-stream-083).
-Complete low-memory s17 CPU94945/audit95009 and GPU94946/audit94972 are verified;
-full s18 encoding remains unrun. Explicit bounded intermediate RAM retention is
-implemented in the shared CPU/GPU executor; first component curve95050 passed.
-Shared planning now offers feasible retention sizes;larger two-width95052 calibration
-passed,with full-size results unchanged. Runtime ranking under explicit RAM/headroom
-is implemented with a supplied complete-cost estimator;calibrated full-size
-models remain future work. Optional versioned model-based CLI selection is now
-implemented;small CPU/GPU composition validation95580 passed. Independent phase
-retention and exact historical full-run anchors extend candidate coverage without
-new full-size runs;larger-memory curves remain uncalibrated.
-Use microbenchmarks to choose across the memory/runtime spectrum rather than full
-encoding at every point. The proposed full s16 schedule comparison is deferred.
-Automatic fastest selection under a total client RAM limit remains future work.
-Provisional s18 goals remain GPU-assisted at most24 hours (stretch12),CPU-only at
-most4 days (stretch48 hours),with16 GiB client RAM and optional bounded GPU memory.
-These are goals,not measurements or resource admission. Preserve native arithmetic
-optimization and explicit tile/vector/fusion controls as independent cost choices.
+**Current focus (2026-12-17,STREAM-100):** [complete-client cost models and
+modest RAM budgets](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
+Prioritize16/24/32/48/64 GiB,especially24–64 GiB,on both CPU-only and GPU-assisted
+paths. Combine existing evidence into complete predictions,check against saved
+full runs and decision-changing microbenchmarks,extend useful automatic selection,
+then optimize the dominant remaining cost. Broader hardware calibration follows
+a useful HPC model. Keep worker counts,VRAM,private disk and source/OS/runtime
+reserves explicit;total RAM is not the same as private cache capacity.
 
-**Execution priority (STREAM-088):** shared persistent coefficient RAM is now
-implemented,with focused CPU/GPU component validation pending. Native RAM values
-and streamed source/sink integration follow;selector calibration must support this
-execution work rather than replace it. [Active execution plan](streaming-optimization.md#execution-priority-persistent-workspace-and-native-ram-stream-088).
+Complete low-memory s17 CPU94945/audit95009 and GPU94946/audit94972 are verified;
+full s18 encoding remains unrun. Persistent serialized/native workspace options,
+range input/generic upload,model-based ranking and reusable client configuration
+are implemented. Selected small CPU/GPU range execution95805 passed. Independent
+transform curves95052/96202 and offline calibration imports are verified;their
+clocks do not provide full-client or pipeline/native lifetime forecasts by themselves.
+Broader complete-model coverage for intermediate RAM allowances remains the gap.
+Use existing complete endpoints and microbenchmarks rather than full encoding at
+every point. The proposed full s16 schedule comparison remains deferred.
+
+Provisional s18 goals remain GPU-assisted at most24 hours (stretch12),CPU-only at
+most4 days (stretch48 hours),with the16-GiB reference and an explicit24–64-GiB
+RAM/runtime spectrum. These are goals,not measurements or resource admission.
+Keep CPU/GPU choices and field/layout/tile/vector/fusion/cache options configurable;
+retain faster validated fitting paths and label slower memory-saving alternatives.
+The chronological execution milestones below remain historical context;the linked
+STREAM-100 ordered gates define the current priority.
 
 Retain CPU and optional GPU client encoding paths and independent correctness
 references. Delegated preprocessing targets the fastest measured server execution;
