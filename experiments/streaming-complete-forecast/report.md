@@ -396,3 +396,29 @@ source-verification changes. Seven Python tests check unit conversion, matched
 field/backend evidence, exclusion of transpose/total gains and missing coverage.
 Go tests check disjoint phase accounting, clipping and unmeasured mixed modes.
 No numerical full-size work or new Slurm resource admission is needed.
+
+
+### Frozen forecast08 and packed control
+
+[forecast08 results](runs/forecast-08/results.json), [summary](runs/forecast-08/summary.md),
+[full grid/sensitivities/alternatives](runs/forecast-08/grid.json),
+[combined choices](runs/forecast-08/selection.json). Frozen source 8be346dd,
+135 scenarios / 45 per-family configs / 30 combined public config replays passed.
+At most16 combined variants and46 exact cost cases stay inside the unchanged
+16/128 contract limits. No native/CUDA initialization or numerical encoding ran.
+
+[Packed control](runs/packed-control-01/results.json) passed27 rows/9 per-family/
+6 combined configs at24 GiB. [Control checker](check_controls.py) verifies all27
+costs reproduce forecast06 within1e-8 seconds and checks public variant/case limits;
+[source-sealed comparison](runs/packed-control-01/comparison.json).
+
+```sh
+python3 -B experiments/streaming-complete-forecast/check_controls.py
+```
+
+The [primary scaling table](../../docs/encoding-status.md#low-memory-streaming-client-target)
+and [RAM reference](../../docs/encoding-budget-forecasts.md) now link current
+qualified prices rather than only appending a later status message. Default
+half-share/half-transfer s18 CPU69.94–73.50 hours / compact GPU24.61–27.86 hours at
+16–64 GiB remain hypotheses, not full-size ETAs or confidence bounds. The known
+fitting packed alternatives and native-file reference remain available.

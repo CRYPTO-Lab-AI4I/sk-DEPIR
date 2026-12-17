@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "packed_control_matches_prior_rows": 27,
+  "combined_configs": 30,
+  "max_variants": 16,
+  "max_cost_cases": 46,
+  "source_sha256": {
+    "forecast-06": "8fa1693bfaab5d52cfcf91e257a8a008d7d9a16bf29b9d53a91905395c043a22",
+    "forecast-08": "2da91a57a0683a8a90f833e032de8fc7215265f085d8c6c5b0325d32796d66ea",
+    "packed-control-01": "1dfda079d741f83dde602eb5d2b6a67d6bde8af03b54af1edbdcef034b516380"
+  },
+  "scope": "Offline hypothesis reproduction and public bounds,not runtime validation."
+}

@@ -1,0 +1,283 @@
+{
+  "status": "verified",
+  "job_id": "96922",
+  "revision": "7a5f1bc135e04d38a3af666eefdf7b20f3e2c471",
+  "source_files": 1522,
+  "payloads": 48,
+  "controller_seconds": 358.7024735099985,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 14.581798476,
+      "candidate_seconds": 13.3848992,
+      "change_percent": -8.208173209703595,
+      "baseline_setup_seconds": 0.004583563,
+      "candidate_setup_seconds": 0.004839182,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 3.990182596,
+          "union": 3.405270446
+        },
+        "Rows": {
+          "packed": 1.47078986,
+          "union": 1.383137478
+        },
+        "Columns": {
+          "packed": 1.457078314,
+          "union": 1.390137505
+        },
+        "Transpose": {
+          "packed": 7.387835364,
+          "union": 6.933845732
+        },
+        "Pointwise": {
+          "packed": 0.098568189,
+          "union": 0.092684222
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.09097984,
+      "candidate_seconds": 9.955645053,
+      "change_percent": -10.236559829505554,
+      "baseline_setup_seconds": 0.638374313,
+      "candidate_setup_seconds": 0.652365771,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 2.029587061,
+          "union": 1.248352317
+        },
+        "Rows": {
+          "packed": 0.194611493,
+          "union": 0.193425593
+        },
+        "Columns": {
+          "packed": 0.189652991,
+          "union": 0.196614696
+        },
+        "Transpose": {
+          "packed": 8.426127182,
+          "union": 8.071795262
+        },
+        "Pointwise": {
+          "packed": 0.06555463,
+          "union": 0.064000323
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 11.870332429,
+      "candidate_seconds": 11.88210765,
+      "change_percent": 0.09919874671102669,
+      "baseline_setup_seconds": 0.004764309,
+      "candidate_setup_seconds": 0.004449075,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 4.017975488,
+          "union": 3.358104033
+        },
+        "Rows": {
+          "packed": 1.370106176,
+          "union": 1.424879071
+        },
+        "Columns": {
+          "packed": 1.40775212,
+          "union": 1.451829676
+        },
+        "Transpose": {
+          "packed": 4.830423536,
+          "union": 5.40187691
+        },
+        "Pointwise": {
+          "packed": 0.09063755,
+          "union": 0.089438784
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 8.030823819,
+      "candidate_seconds": 6.866241953,
+      "change_percent": -14.501399759819577,
+      "baseline_setup_seconds": 0.013052859,
+      "candidate_setup_seconds": 0.012960568,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 1.974862425,
+          "union": 1.212354127
+        },
+        "Rows": {
+          "packed": 0.187527933,
+          "union": 0.188431219
+        },
+        "Columns": {
+          "packed": 0.184468755,
+          "union": 0.182593989
+        },
+        "Transpose": {
+          "packed": 5.46205206,
+          "union": 5.067348353
+        },
+        "Pointwise": {
+          "packed": 0.063987495,
+          "union": 0.064520498
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 13.922478886,
+      "candidate_seconds": 14.090640815,
+      "change_percent": 1.207844740702746,
+      "baseline_setup_seconds": 0.005130847,
+      "candidate_setup_seconds": 0.005083743,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 4.033494935,
+          "union": 3.339446416
+        },
+        "Rows": {
+          "packed": 1.377673828,
+          "union": 1.406435089
+        },
+        "Columns": {
+          "packed": 1.385603676,
+          "union": 1.443785283
+        },
+        "Transpose": {
+          "packed": 6.836193007,
+          "union": 7.622277162
+        },
+        "Pointwise": {
+          "packed": 0.101566047,
+          "union": 0.100668146
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 10.63765692,
+      "candidate_seconds": 9.498312226,
+      "change_percent": -10.71048542520584,
+      "baseline_setup_seconds": 0.015953598,
+      "candidate_setup_seconds": 0.015652848,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 2.006940883,
+          "union": 1.277140844
+        },
+        "Rows": {
+          "packed": 0.19367185,
+          "union": 0.194924927
+        },
+        "Columns": {
+          "packed": 0.19163424,
+          "union": 0.200710619
+        },
+        "Transpose": {
+          "packed": 8.008272062,
+          "union": 7.580419166
+        },
+        "Pointwise": {
+          "packed": 0.065429404,
+          "union": 0.066432448
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 12.948151492000001,
+      "candidate_seconds": 11.974215745,
+      "change_percent": -7.521813037187163,
+      "baseline_setup_seconds": 0.004788282,
+      "candidate_setup_seconds": 0.004767289,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 3.939090601,
+          "union": 3.321716119
+        },
+        "Rows": {
+          "packed": 1.496129472,
+          "union": 1.385496041
+        },
+        "Columns": {
+          "packed": 1.452551844,
+          "union": 1.389942059
+        },
+        "Transpose": {
+          "packed": 5.787705499,
+          "union": 5.609042783
+        },
+        "Pointwise": {
+          "packed": 0.108266587,
+          "union": 0.099909105
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 9.343288076,
+      "candidate_seconds": 9.183990026,
+      "change_percent": -1.7049463604701165,
+      "baseline_setup_seconds": 0.015583002,
+      "candidate_setup_seconds": 0.015216133,
+      "extra_cache_bytes": 0,
+      "phase_seconds": {
+        "Taylor": {
+          "packed": 1.98242338,
+          "union": 1.264856086
+        },
+        "Rows": {
+          "packed": 0.191712491,
+          "union": 0.187612859
+        },
+        "Columns": {
+          "packed": 0.196046331,
+          "union": 0.188038734
+        },
+        "Transpose": {
+          "packed": 6.74426667,
+          "union": 7.263576145
+        },
+        "Pointwise": {
+          "packed": 0.063211965,
+          "union": 0.063050301
+        }
+      },
+      "scope": "Complete five-transform coefficient operator including byte I/O/cache flush/fsync;fixed-order small geometry,not full database encoding."
+    }
+  ],
+  "limitations": "Matched small five-transform coefficient components with byte I/O/cache;not true-domain/full encoding or consumer performance. Fixed order/profiled warm HPC storage,not a statistical bound. Explicit client options/defaults and staging reservations retained."
+}
