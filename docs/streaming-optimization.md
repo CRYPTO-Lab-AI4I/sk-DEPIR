@@ -148,6 +148,15 @@ full-cache/resident scenarios are illustrative assumptions, not measured large-R
 calibration or suitable job deadlines. No numerical claim/default/resource cap is
 changed by adopting this plan.
 
+### Implementation evidence (STREAM-101)
+
+[Complete forecast study](../experiments/streaming-complete-forecast/report.md)
+is prepared:exact shared resource/traffic plans plus explicit coupled-coefficient
+coverage hypotheses,stage scaling and transport scenarios. It holds four workers
+fixed,includes24–64 GiB with headroom sensitivity,and keeps independent-transform
+and pipeline lifetimes separate. No target-RAM speedup or new full-size result
+is claimed by exporting a model;projected configurations require explicit opt-in.
+
 ## Baseline and measurable goals
 
 Latest independently verified compact/coalesced s17 baseline: CPU94945/audit95009

@@ -1,0 +1,236 @@
+package liftrs
+
+import (
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+type completeForecastPoint struct{ Fraction, Ratio float64 }
+type completeForecastBaseline struct {
+	CoefficientSeconds, OutputSeconds, SetupSeconds float64
+	Provenance                                      string
+	SourceS                                         int
+	MeasuredAtTarget                                bool
+}
+type completeForecastInput struct {
+	Items []struct {
+		S                           int
+		Backend, Family, HeaderPath string
+		Header                      ScalingCodeHeader
+		Options                     StreamingClientOptions
+		Baseline                    completeForecastBaseline
+		Curves                      map[string][]completeForecastPoint
+	}
+	AllowProjectionConfigs bool
+	Revision               string
+}
+
+// Offline hypothesis,not a measured large-RAM speedup: transfer normalized
+// coupled coefficient response from s10 with exact resource admission at target.
+func completeForecastRatio(points []completeForecastPoint, coverage float64) float64 {
+	for i, p := range points {
+		if coverage == p.Fraction {
+			return p.Ratio
+		}
+		if coverage < p.Fraction && i > 0 {
+			a := points[i-1]
+			fraction := (coverage - a.Fraction) / (p.Fraction - a.Fraction)
+			return (1-fraction)*a.Ratio + fraction*p.Ratio
+		}
+	}
+	return math.NaN()
+}
+
+func TestStreamingCompleteForecastGrid(t *testing.T) {
+	manifest, out := os.Getenv("PIR_COMPLETE_FORECAST_INPUT"), os.Getenv("PIR_COMPLETE_FORECAST_OUT")
+	if manifest == "" || out == "" {
+		t.Skip("explicit complete forecast,never executes numerical encoding")
+	}
+	raw, err := os.ReadFile(manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var input completeForecastInput
+	if err = json.Unmarshal(raw, &input); err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	for _, item := range input.Items {
+		h := item.Header
+		if item.HeaderPath != "" {
+			f, e := os.Open(item.HeaderPath)
+			if e != nil {
+				t.Fatal(e)
+			}
+			h, e = ReadScalingCodeHeader(f)
+			info, statErr := f.Stat()
+			f.Close()
+			if e != nil || statErr != nil || uint64(info.Size()) != h.Bytes {
+				t.Fatal("header-only cached artifact", e, statErr)
+			}
+		}
+		if h.Spec.FieldDegree != item.S {
+			t.Fatal("source header degree")
+		}
+		// Metadata-only reader ledgers. Deliberately allocate no digest/domain arrays,
+		// perform no data reads and never pass these planning stubs to an encoder.
+		reader := func(size uint64) *StreamingRangeReader {
+			const chunk = 4 << 20
+			bytes, e := rangeShape(size, chunk, int((size-1)/chunk+1), math.MaxUint64)
+			if e != nil {
+				t.Fatal(e)
+			}
+			return &StreamingRangeReader{size: size, chunkBytes: chunk, hostBytes: bytes}
+		}
+		code := &StreamingCodeRanges{header: h, source: reader(h.Bytes)}
+		message := reader((h.K*uint64(item.S) + 7) / 8)
+		for _, ram := range []uint64{16, 24, 32, 48, 64} {
+			for _, reservePercent := range []uint64{10, 20, 30} {
+				total := ram << 30
+				budget := StreamingRangeMemoryBudget{Memory: StreamingMemoryBudget{TotalBytes: total, HeadroomBytes: max(2<<30, total*reservePercent/100)}, TransportBytes: 256 << 20}
+				o := item.Options
+				o.HostBufferLimit = 0
+				variants := []StreamingClientOptions{o}
+				if item.Family == "compact" {
+					for _, format := range []string{"serialized", "native"} {
+						v := o
+						v.ResidentScope = "pipeline"
+						v.ResidentFormat = format
+						variants = append(variants, v)
+					}
+				}
+				key := func(o StreamingClientOptions) StreamingClientOptions {
+					o.HostBufferLimit = 0
+					o.ResidentScope = ""
+					o.ResidentFormat = ""
+					o.Prefix.ResidentBytes = 0
+					o.Full.ResidentBytes = 0
+					return o
+				}
+				original := key(o)
+				ratio := func(p StreamingRangePlan) (float64, error) {
+					options := p.Numerical.Options
+					if key(options) != original {
+						return 0, ErrStreamingRuntimeUncalibrated
+					}
+					if p.Numerical.ResidentPoolBytes == 0 {
+						if options.Prefix.ResidentBytes != 0 || options.Full.ResidentBytes != 0 {
+							return 0, ErrStreamingRuntimeUncalibrated
+						}
+						return 1, nil
+					}
+					if item.Family != "compact" || options.ResidentScope != "pipeline" {
+						return 0, ErrStreamingRuntimeUncalibrated
+					}
+					width := uint64((2*item.S + 7) / 8)
+					if options.ResidentFormat == "native" {
+						width = uint64(h.ExtensionBytes)
+					}
+					value := completeForecastRatio(item.Curves[options.ResidentFormat], float64(p.Numerical.ResidentPoolBytes)/float64(h.N*width))
+					if !finiteRuntime(value, false) {
+						return 0, fmt.Errorf("invalid projected response")
+					}
+					return value, nil
+				}
+				estimator := func(p StreamingRangePlan) (StreamingRuntimeEstimate, error) {
+					response, e := ratio(p)
+					if e != nil {
+						return StreamingRuntimeEstimate{}, e
+					}
+					traffic, e := PlanStreamingRangeInputTraffic(p)
+					if e != nil {
+						return StreamingRuntimeEstimate{}, e
+					}
+					// Hypothetical effective100-MiB/s fetch+verification and upload,5-ms fetch
+					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
+					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
+					seconds := item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*response + item.Baseline.OutputSeconds + transport
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; projected s10 coupled coverage response; hypothetical transport", Uncertainty: "NlogN/width and normalized coverage hypotheses,not measured target RAM speedup;warm HPC storage;unisolated warm input read service may be overcounted;no confidence bound or consumer/RSS guarantee"}, nil
+				}
+				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
+				if e != nil || len(ranked.Choices) == 0 {
+					t.Fatal("forecast admission", item.S, item.Backend, item.Family, ram, e)
+				}
+				chosen := ranked.Choices[0]
+				base, e := PlanStreamingRangeClient(code, message, ranked.Choices[0].Plan.Numerical.Options)
+				if e != nil {
+					t.Fatal(e)
+				}
+				for _, v := range ranked.Choices {
+					if v.Plan.Numerical.ResidentPoolBytes == 0 {
+						base = v.Plan
+						break
+					}
+				}
+				baseEstimate, e := estimator(base)
+				if e != nil {
+					t.Fatal(e)
+				}
+				response, e := ratio(chosen.Plan)
+				if e != nil {
+					t.Fatal(e)
+				}
+				traffic, e := PlanStreamingRangeInputTraffic(chosen.Plan)
+				if e != nil {
+					t.Fatal(e)
+				}
+				if chosen.Plan.HostBytes+budget.Memory.HeadroomBytes+budget.TransportBytes > total {
+					t.Fatal("budget escaped")
+				}
+				record := map[string]any{"s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				if reservePercent == 20 && input.AllowProjectionConfigs {
+					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: "projected-HPC-four-workers-warmNFS", Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
+					for _, choice := range ranked.Choices {
+						p := choice.Plan
+						factor, e := ratio(p)
+						if e != nil {
+							t.Fatal(e)
+						}
+						d, e := PlanStreamingRangeInputTraffic(p)
+						if e != nil {
+							t.Fatal(e)
+						}
+						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + item.Baseline.CoefficientSeconds*factor + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
+					}
+					config := StreamingRangeClientConfig{Version: 1, Environment: model.Environment, Revision: input.Revision, Budget: budget, Variants: variants, Model: model}
+					client, e := NewStreamingRangeClient(config)
+					if e != nil {
+						t.Fatal(e)
+					}
+					replay, e := client.Rank(code, message)
+					if e != nil || math.Abs(replay.Choices[0].Estimate.Seconds-chosen.Estimate.Seconds) > 1e-8 {
+						t.Fatal("exported config forecast differs", e)
+					}
+					name := fmt.Sprintf("projection-s%d-%s-%s-%dGiB.json", item.S, item.Backend, item.Family, ram)
+					bytes, e := json.MarshalIndent(config, "", "  ")
+					if e != nil {
+						t.Fatal(e)
+					}
+					if e = os.WriteFile(filepath.Join(out, name), append(bytes, '\n'), 0600); e != nil {
+						t.Fatal(e)
+					}
+					record["explicit_projection_config"] = name
+				}
+				rows = append(rows, record)
+			}
+		}
+	}
+	bytes, err := json.MarshalIndent(rows, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(out, "grid.json"), append(bytes, '\n'), 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestStreamingCompleteForecastResponse(t *testing.T) {
+	curve := []completeForecastPoint{{0, 1}, {.25, .9}, {1, .5}}
+	if completeForecastRatio(curve, .125) != .95 || completeForecastRatio(curve, 1) != .5 || !math.IsNaN(completeForecastRatio(curve, 1.1)) {
+		t.Fatal("normalized coupled interpolation")
+	}
+}
