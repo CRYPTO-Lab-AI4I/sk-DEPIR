@@ -85,5 +85,7 @@ in [their study](../experiments/streaming-product-tables/report.md).
 [Wider tables96882](../experiments/streaming-product-tables/report.md#verified-result96882)
 also passed both backends,but mixed component totals and extra metadata/setup do
 not justify changing these projections. The optional [carryless CPU path](../experiments/streaming-field-clmul/report.md)
-has independent local proofs;its complete component/setup costs remain unmeasured.
-No unknown benefit is inserted into automatic selection or forecast tables.
+passed96884 and reduced CPU coefficient time8–17% in the bounded component.
+Actual full-size vector geometry remains the decision-changing gap;do not apply
+a uniform component ratio to client totals. Existing forecasts/selection models
+still use their original measured anchors and do not silently assume that gain.

@@ -58,7 +58,8 @@ def workload(run,source,cache,out,record,env,go):
         prefixed('arithmetic-checks',[go,'test','-tags','liftrs_cpp','./encoding/liftrs-cpp','-run','^(TestBoundedCPUPointwise|TestWidePlan)$','-count=1','-timeout=30s'],source,180)
         COMMON['workload'](prefixed,source,subcache,subout,subrecord,env,go)
         subrecord['CGO_CXXFLAGS']=env['CGO_CXXFLAGS']
-        binary=subcache/'coupled-arithmetic.test'
+        subrecord['scope']='Paired mode '+mode+',fixture '+COMMON['workload'].__globals__['NUMERICAL']+';see top-level scope/report for timing boundaries.'
+        binary=subcache/(COMMON['workload'].__globals__['LABEL']+'.test')
         subrecord['binary_path']=str(binary)
         subrecord['binary_sha256']=hashlib.sha256(binary.read_bytes()).hexdigest()
         record['versions'][mode]=subrecord

@@ -537,3 +537,9 @@ instruction-set flag is needed. The [paired CPU/GPU study](../../experiments/str
 retains exhaustive/sampled/fallback proofs,metadata inventory and complete
 coefficient/setup clocks. This is a prototype build option,not an enabled client
 default or a new constant-time primitive;CUDA device kernels do not change.
+
+The carryless prototype [passed96884](../../experiments/streaming-field-clmul/report.md#verified-result96884)
+with8–17% lower CPU coefficient time and80 bytes extra metadata. Default0 remains;
+[actual s17/s18 vector lengths/origins](../../experiments/streaming-vector-geometry/report.md)
+are the next bounded check before adoption. GPU arithmetic was effectively
+unchanged;the CPU gain is not a GPU or full-client speedup.

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 19:47 | STREAM-107 | Started | [Verify96884 and validate full-geometry bounded vector batches](2026-12-17-1947-codex-stream-107-started.md) |
 | 2026-12-17 19:36 | STREAM-106 | Handoff | [96882 verified;optional CPU carryless comparison96884 submitted](2026-12-17-1936-codex-stream-106-handoff.md) |
 | 2026-12-17 19:26 | STREAM-106 | Started | [Verify96882 and investigate optional CPU carryless multiplication](2026-12-17-1926-codex-stream-106-started.md) |
 | 2026-12-17 19:18 | STREAM-105 | Handoff | [96880 verified;wider-table CPU/GPU comparison96882 submitted](2026-12-17-1918-codex-stream-105-handoff.md) |

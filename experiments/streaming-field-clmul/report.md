@@ -1,6 +1,6 @@
 # Optional CPU carryless base-field products
 
-STREAM-106,December17,2026. **Submitted96884;paired allocated validation pending.**
+STREAM-106,December17,2026. **96884 verified;leading CPU candidate,default unchanged.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[exhaustive/fallback proof](check.cpp),
 [local preflight](local_preflight.py),[saved local results](local-preflight-init.json),
@@ -116,3 +116,44 @@ and source hashes are retained(use fresh temporary binary paths to reproduce).
 Mode-specific Go/native/GPU checks precede timed components inside allocation.
 Completion notifier registered locally(excluded from Git);registration valid,
 delivery/wakeup not tested. No agent monitoring or default promotion.
+
+
+## Verified result96884
+
+[Analyzer](analyze.py),[analysis/actual dispatch](runs/clmul-01/analysis.json),
+[raw/controller](runs/clmul-01/results.json),[cases](runs/clmul-01/cases.json),
+[Slurm log](slurm-96884.log). Frozen0101cd64:1478 source inputs,48 payloads,both
+binaries/libraries and16 coefficient cases verified. All32 commands exit0,no
+guards. Exhaustive87376 small-field pairs,32768 wide cases,native/imported tables,
+forced fallback/Go affine/pointwise and tiny CPU/GPU coefficient proofs passed.
+Candidate hardware active in all7 small proof fields and full-geometry inventory;
+baseline portable. Controller417.562 seconds;baseline numerical112.438 s,candidate
+102.650 s include fixtures/reference/profiling. Peak sampled numerical RSS379.574/
+378.332 MiB;maximum command RSS632.465 MiB during build. Retained payload601.600
+MiB plus binaries. Not isolated client memory. HPC four Xeon6710E workers/one H200.
+
+| Field / backend / cache | Portable coefficient time | Carryless candidate | Change |
+|---|---|---|---|
+|s17 CPU,uncached |16.048 s |14.394 s |−10.3% |
+|s17 CPU,serialized30% |15.236 s |12.696 s |−16.7% |
+|s18 CPU,uncached |16.390 s |14.671 s |−10.5% |
+|s18 CPU,serialized16% |15.372 s |14.118 s |−8.2% |
+|s17 GPU,uncached |11.274 s |10.338 s |−8.3% |
+|s17 GPU,serialized30% |7.379 s |7.343 s |−0.5% |
+|s18 GPU,uncached |11.391 s |11.452 s |+0.5% |
+|s18 GPU,serialized16% |8.619 s |8.722 s |+1.2% |
+
+CPU rows improve44–49%,columns30–39%,pointwise54–57%;Taylor changes−1%..+2.5%.
+Transpose variations partially mask those gains. GPU arithmetic phases are nearly
+unchanged;its s17 uncached gain follows transpose,not accelerated GPU kernels.
+Backend setup CPU~0.0039–0.0040→0.0015–0.0020 s;noninitial GPU~0.0146–0.0185→
+0.0126–0.0155 s(first context separately1.35/1.12 s). Owned host metadata adds
+80 bytes;GPU ownership(max14.138 MiB,context extra),cache/workfile/logical I/O
+remain identical. No material RAM/runtime sacrifice is introduced by this probe.
+
+Decision:leading CPU candidate;keep portable/default reference and explicit
+configuration until an actual-vector-geometry check. The component uses2048-point
+vectors,whereas fulls17/s18 use131072/262144-point vectors and larger affine
+origins. A bounded callback comparison at those lengths/offsets can settle that
+gap without full encoding. Do not multiply complete-client forecasts by the
+component ratio or infer a GPU speedup. Wider tables remain optional and separate.

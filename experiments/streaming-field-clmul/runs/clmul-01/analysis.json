@@ -1,0 +1,138 @@
+{
+  "status": "verified",
+  "job_id": "96884",
+  "revision": "0101cd64a3ed7fa79c9eaea7c6867f6611763907",
+  "source_files": 1478,
+  "payloads": 48,
+  "controller_seconds": 417.5619509679964,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 16.047732945,
+      "candidate_seconds": 14.39425812,
+      "change_percent": -10.303479193397058,
+      "baseline_setup_seconds": 0.003932044,
+      "candidate_setup_seconds": 0.001688298,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 674712,
+      "candidate_owned_host_metadata_bytes": 674792,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.273595869,
+      "candidate_seconds": 10.338217936,
+      "change_percent": -8.297068157038435,
+      "baseline_setup_seconds": 1.351225514,
+      "candidate_setup_seconds": 1.121877153,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 2247568,
+      "candidate_owned_host_metadata_bytes": 2247648,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 15.236492072,
+      "candidate_seconds": 12.695973633,
+      "change_percent": -16.673906480538882,
+      "baseline_setup_seconds": 0.00385488,
+      "candidate_setup_seconds": 0.001961065,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 674712,
+      "candidate_owned_host_metadata_bytes": 674792,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 7.37855165,
+      "candidate_seconds": 7.3434156250000004,
+      "change_percent": -0.47619135389531664,
+      "baseline_setup_seconds": 0.014621515,
+      "candidate_setup_seconds": 0.012577707,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 2247568,
+      "candidate_owned_host_metadata_bytes": 2247648,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 16.390167743,
+      "candidate_seconds": 14.671229074,
+      "change_percent": -10.487620968578149,
+      "baseline_setup_seconds": 0.004015375,
+      "candidate_setup_seconds": 0.001559601,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 675432,
+      "candidate_owned_host_metadata_bytes": 675512,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 11.39071642,
+      "candidate_seconds": 11.451569092,
+      "change_percent": 0.5342304184937197,
+      "baseline_setup_seconds": 0.018520802,
+      "candidate_setup_seconds": 0.015544453,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 3821152,
+      "candidate_owned_host_metadata_bytes": 3821232,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 15.372209215,
+      "candidate_seconds": 14.117787266,
+      "change_percent": -8.160323161461724,
+      "baseline_setup_seconds": 0.003951157,
+      "candidate_setup_seconds": 0.001479763,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 675432,
+      "candidate_owned_host_metadata_bytes": 675512,
+      "extra_owned_host_metadata_bytes": 80
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 8.618573719,
+      "candidate_seconds": 8.721631462,
+      "change_percent": 1.1957633172273496,
+      "baseline_setup_seconds": 0.018028934,
+      "candidate_setup_seconds": 0.01503926,
+      "extra_cache_bytes": 0,
+      "baseline_owned_host_metadata_bytes": 3821152,
+      "candidate_owned_host_metadata_bytes": 3821232,
+      "extra_owned_host_metadata_bytes": 80
+    }
+  ],
+  "limitations": "Fixed-order profiled CPU carryless-product comparison,scalar shortcuts1/four-bit tables held fixed;exhaustive/sampled/fallback proofs and runtime feature dispatch. Setup/metadata measured;no default,consumer hardware or full-size speed claim.independent tiny Go proofs,large resident-matrix oracle shares native FFT arithmetic. Geometry/storage/generator extrapolation and consumer calibration remain unknown. No default,full-size speedup or constant-time claim.",
+  "hardware_dispatch": {
+    "baseline": {
+      "exhaustive_cases": 87376,
+      "active_fields": 0,
+      "requested": 0,
+      "fallback_checks": true
+    },
+    "candidate": {
+      "exhaustive_cases": 87376,
+      "active_fields": 7,
+      "requested": 1,
+      "fallback_checks": true
+    }
+  },
+  "candidate_acceleration_active": true
+}

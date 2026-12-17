@@ -3333,6 +3333,13 @@ Four-bit/scalar0 defaults and full-size forecasts unchanged. Next optional CPU
 table checks passed locally;CPU/GPU coefficient/setup validation pending. Runtime
 CPU dispatch keeps portable fallback;no new workfiles/device buffers/representation.
 
-Optional CPU carryless-product comparison **96884 submitted**;
-[resources,receipt and limitations](../experiments/streaming-field-clmul/report.md#submitted96884).
-CPU/GPU correctness/setup/coefficient timing pending;portable defaults and full-size forecasts unchanged.
+Optional CPU carryless-product comparison **96884 verified**:
+[16 samples,dispatch and proofs](../experiments/streaming-field-clmul/report.md#verified-result96884).
+Hardware active;CPU coefficient time8.2–16.7% lower,rows44–49%,columns30–39%,
+pointwise54–57% lower. GPU arithmetic effectively unchanged;total GPU differences
+largely transpose variation. Extra owned metadata80 bytes,no cache/I/O/device
+increase. Controller6 min57.562 s;numerical RSS≤379.574 MiB/ownedGPU14.138 MiB,
+context extra,not an isolated client-memory measurement. Leading CPU candidate;
+portable defaults/full-size forecasts unchanged pending
+[bounded actual-vector geometry](../experiments/streaming-vector-geometry/report.md),
+not another full encoding.

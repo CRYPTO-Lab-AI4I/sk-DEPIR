@@ -84,8 +84,10 @@ The [scalar arithmetic comparison96880](experiments/streaming-arithmetic/report.
 passed correctness on both backends;CPU arithmetic phases improved,while GPU
 complete timings were mixed. Optional [wider constant-product tables96882](experiments/streaming-product-tables/report.md#verified-result96882)
 passed correctness but gave mixed complete timings,so four-bit tables remain default.
-The next [CPU carryless-product comparison](experiments/streaming-field-clmul/report.md)
-retains a portable fallback and measures both backends.
+The [CPU carryless-product comparison96884](experiments/streaming-field-clmul/report.md#verified-result96884)
+passed and improved CPU coefficient time8–17%;it is the leading CPU candidate.
+A [bounded full-geometry vector check](experiments/streaming-vector-geometry/report.md)
+compares both backends before adoption or forecast changes.
 
 The [first bottleneck audit](experiments/streaming-bottleneck-audit/report.md)
 found one-vector batches limiting old disk-transform parallelism.
