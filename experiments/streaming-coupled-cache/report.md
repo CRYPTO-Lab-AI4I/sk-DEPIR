@@ -1,6 +1,6 @@
 # Coupled coefficient cache fractions at client field widths
 
-STREAM-101,December17,2026. **Prepared bounded profile; GPU validation pending.**
+STREAM-101,December17,2026. **Submitted96875; paired CPU/GPU validation pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller check](test_controller.py),
 [fixture and direct-Go checks](../../encoding/liftrs-shared/streaming_coupled_profile_test.go),
@@ -91,3 +91,23 @@ Expected results runs/coupled-01/;cache
 update response projections only within stated scope,recompute24–64-GiB choices,
 and retain the known fitting alternative if geometry/storage uncertainty still
 changes the winner. No slower default or full-size encoding is authorized here.
+
+
+## Submitted96875
+
+[Receipt](submission.json) pins source
+`289cca7caf2c2ade0e227a2bd27461b046674ce3`;1455 frozen build inputs checked.
+Native CPU tiny s16/s18 zero/partial/full proofs passed0.047 s;GPU tiny proof is
+first inside allocation. CUDA-free library/CLI0.096/0.015 s,two forecast arithmetic
+checks,controller/syntax/shell/resource checks passed. Source/tool paths(including
+lscpu),fresh namespaces/free storage and exact scheduler request preflighted.
+No increase to existing one-H200/4-core/16-GiB-host/2-GiB-retained resources.
+
+Results runs/coupled-01/;log slurm-96875.log;cache
+.cache/liftrs/streaming-coupled-cache/coupled-01/. Notifier registered outside Git;
+no scheduler polling or post-submission result inspection. After terminal notice,
+verify receipt/source/library/input/oracle/work/profile seals,all32 timed results,
+small GPU preflights,logical-I/O and owned-device invariants. Update coupled
+response projections and the visible budget table within their stated limits.
+Do not treat synthetic generator/geometry as full Lift-RS encoding or promote a
+slower/unvalidated default from nominal forecasts.

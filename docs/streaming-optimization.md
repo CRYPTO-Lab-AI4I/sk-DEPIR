@@ -1484,3 +1484,11 @@ so the next [bounded coupled profile](../experiments/streaming-coupled-cache/rep
 measures real s16/s18 field arithmetic at the relevant cache fractions,on both
 backends. Uses a synthetic five-FFT coefficient operator with independent checks,
 not full preprocessing/encoding. Existing resource caps remain unchanged.
+
+
+Targeted coupled measurement **96875 submitted** within unchanged admitted limits;
+[receipt/source/preflight/resources](../experiments/streaming-coupled-cache/report.md#submitted96875).
+Tiny CPU proofs passed,both backend tiny preflights precede the32 timed cases.
+1455 source inputs and tools/fresh namespaces/free space/scheduler request checked.
+Notifier registered outside Git;no monitoring. Dependent forecast updates await
+terminal evidence. No critical non-obvious design decision required user input.

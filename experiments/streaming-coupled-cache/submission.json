@@ -1,0 +1,56 @@
+{
+  "job_id": "96875",
+  "name": "coupled-01",
+  "recorded_utc": "2026-12-17T17:37:04.216928+00:00",
+  "revision": "289cca7caf2c2ade0e227a2bd27461b046674ce3",
+  "source_preflight_inputs": 1455,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-coupled-cache/slurm-%j.log",
+    "experiments/streaming-coupled-cache/run.sbatch",
+    "coupled-01",
+    "--revision",
+    "289cca7caf2c2ade0e227a2bd27461b046674ce3"
+  ],
+  "results": "experiments/streaming-coupled-cache/runs/coupled-01",
+  "log": "experiments/streaming-coupled-cache/slurm-96875.log",
+  "cache": ".cache/liftrs/streaming-coupled-cache/coupled-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16 GiB requested RAM/12 GiB process RSS guard/8 GiB Go soft cap/512 MiB owned GPU,context extra/2 GiB new retained/4 GiB scratch/900s numerical/1200s controller/1800s scheduler,no requeue",
+  "admission": "User authorized obvious continuation under current plan;unchanged one-GPU host/device/storage/controller limits. Targeted field-width/cache decision-changing component profile,not full encoding or canonical preprocessing.",
+  "scope": "Real s16/s18 arithmetic,synthetic dense P/message and sparse degree-one extension G,2^22 full/2^21 prefix elements,CPU/GPU cache fractions0/3/10/16/100%. CPU/GPU tiny references precede32 larger coefficient samples. No full-size/runtime-default claim.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "289cca7caf2c2ade0e227a2bd27461b046674ce3",
+    "source_preflight_inputs": 1455,
+    "recorded_utc": "2026-12-17T17:36:32.581202+00:00",
+    "source_paths_checked": true,
+    "fresh_namespaces": true,
+    "free_bytes": 11704040685568,
+    "ordinary_tests": "CUDA-free library/CLI0.096s/0.015s;native CPU s16/s18 tiny zero/partial/full coefficient reference0.047s;GPU tiny reference deferred to admitted allocation",
+    "controller_tests": "Two forecast arithmetic checks,one controller allowlist check,syntax/resource and shell checks passed;historical/opt-in saved-data suites excluded",
+    "reference": "Synthetic dense P/message,degree-one extension G;small direct Go convolution,large resident-matrix FFT plus Go products;not a canonical Lift-RS artifact",
+    "planned_cache_payload": "Under1GiB retained source/oracle/work files,max32MiB native workspace plus bounded phase buffers;not measured RSS",
+    "decision": "Test whether s10 normalized cache response reverses partial native/serialized choice or compact/native-file winner at24\u201364GiB;no full-size encoding.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-coupled-cache/slurm-%j.log",
+        "experiments/streaming-coupled-cache/run.sbatch",
+        "coupled-01",
+        "--revision",
+        "289cca7caf2c2ade0e227a2bd27461b046674ce3"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96874 to start at 2026-12-17T18:37:04 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

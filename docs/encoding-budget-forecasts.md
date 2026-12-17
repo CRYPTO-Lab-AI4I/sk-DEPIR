@@ -36,7 +36,7 @@ currently the s18 nominal winner,but the underlying s10 partial-cache evidence
 includes regressions. Independent FFT retention curves cannot settle pipeline
 behavior. The GPU compact/native-file difference near48–64 GiB is small enough
 that an incorrect response curve could reverse the winner. Keep the known fitting
-path until evidence resolves that decision. [Targeted component measurement](../experiments/streaming-coupled-cache/report.md).
+path until evidence resolves that decision. [Targeted component measurement96875 submitted](../experiments/streaming-coupled-cache/report.md#submitted96875).
 
 At s16,the exact planner crosses full16-GiB native coverage between16 and24 GiB
 total RAM. That yields a much larger optimistic modeled gain;it is not a measured
