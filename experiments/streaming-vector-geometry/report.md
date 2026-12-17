@@ -1,6 +1,6 @@
 # Bounded full-geometry CPU/GPU vector comparison
 
-STREAM-107,December17,2026. **Submitted96887;allocated validation pending.**
+STREAM-107,December17,2026. **96887 verified on both backends;leading CPU candidate.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared fixture](../../encoding/liftrs-shared/streaming_vector_geometry_test.go),
@@ -109,3 +109,40 @@ now name the actual fixture. Mode-specific native/Go/CUDA compilation/proofs and
 full-geometry Horner/CPU/GPU checks await allocation. Small batches on both fields
 precede64-MiB growth. Completion notifier registered locally(excluded from Git);
 registration valid,delivery/wakeup not tested. No agent monitoring or default claim.
+
+
+## Verified result96887
+
+[Analyzer](analyze.py),[analysis/dispatch](runs/geometry-01/analysis.json),
+[raw/controller](runs/geometry-01/results.json),[cases](runs/geometry-01/cases.json),
+[Slurm log](slurm-96887.log). Frozen1cfff5c5:1483 build inputs,8 retained payloads,
+both binaries/libraries and32 paired shape cases/128 timed vector calls verified.
+Every Go Horner spot,whole CPU/GPU forward,whole inverse/input and cross-build
+hash check passed. All32 controller commands exited0,no guard events. Hardware
+active in candidate dispatch proofs/inventory;portable baseline retained.
+
+| Actual full geometry | Portable CPU aggregate callback time | Carryless CPU aggregate time | Change |
+|---|---|---|---|
+|s17 rows |13.143 s |7.665 s |−41.7% |
+|s17 columns |10.840 s |7.353 s |−32.2% |
+|s18 rows |15.485 s |9.122 s |−41.1% |
+|s18 columns |12.464 s |8.095 s |−35.1% |
+
+Each aggregate sums matching8/64-MiB batches,first/end origins and both directions;
+these are conditional callback totals,not an encoding time or statistical bound.
+Every individual CPU call improved7.3–55.0%. GPU aggregates changed−0.06%..+0.45%,
+with individual variation−4.3%..+6.3%;no GPU arithmetic benefit is established.
+Controller297.343 seconds;baseline numerical58.803 s,candidate39.393 s include
+fixtures/Go oracle/hashing/profiling. Peak sampled numerical RSS659.969/774.602
+MiB;this is complete fixture memory,not isolated client RAM or a demonstrated
+algorithmic regression.64 MiB retained input/forward references plus binaries and
+profiles. HPC four Xeon6710E workers/one H200;exact ownership/setup per sample in
+raw cases. High row origins exercise34/36-bit coordinates.
+
+Decision:the geometry gap is closed for these CPU/H200 shapes,without a full FFT
+or database. Integrate the leading arithmetic route as an explicit per-client
+runtime choice rather than require a special compiled binary. Keep portable
+owners/defaults and availability checks,then validate coexistence and both
+backends in the ordinary build. Phase-based estimates must keep Taylor/private
+I/O/output clocks unchanged unless separately measured;do not multiply total
+encoding time by this vector ratio. Consumer-hardware calibration remains unknown.
