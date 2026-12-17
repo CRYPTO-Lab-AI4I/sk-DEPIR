@@ -8,7 +8,7 @@ import (
 )
 
 func TestBoundedCPUPointwise(t *testing.T) {
-	for _, s := range []int{4, 16, 18} {
+	for _, s := range []int{4, 16, 17, 18, 20} {
 		poly, f := wideTestField(t, s)
 		m, err := NewWideMatrix(s, poly, 8, 4)
 		if err != nil {
@@ -19,6 +19,22 @@ func TestBoundedCPUPointwise(t *testing.T) {
 		for j := range left {
 			left[j] = uint64(j+1) * 0x9e3779b97f4a7c15 & mask
 			right[j] = uint64(j+3) * 0x517cc1b727220a95 & mask
+			// Force zero/one and pure-base/pure-extension operands as well as
+			// dense values,checking shortcuts against independent Go arithmetic.
+			switch j % 8 {
+			case 0:
+				left[j] = 0
+			case 1:
+				left[j] = 1
+			case 2:
+				right[j] = 0
+			case 3:
+				right[j] = 1
+			case 4:
+				left[j] &= (uint64(1) << uint(s)) - 1
+			case 5:
+				left[j] = uint64(1) << uint(s)
+			}
 			want[j] = wideTestMul(f, left[j], right[j])
 		}
 		saved := append([]uint64(nil), right...)

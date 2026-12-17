@@ -330,3 +330,21 @@ func TestStreamingCoupledS17Profile(t *testing.T) {
 		profileCoupledChoices(t, pass, out, &rows, choices, "s18-order", repeat)
 	}
 }
+
+// Paired native-arithmetic probe:identical workload under explicit build modes.
+// Real field widths,synthetic bounded geometry;not full Lift-RS encoding.
+func TestStreamingArithmeticProfile(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit bounded arithmetic comparison")
+	}
+	var rows []map[string]any
+	for _, s := range []int{17, 18} {
+		f := makeCoupledComponentFixture[uint64](t, s, 22, filepath.Join(cache, fmt.Sprintf("s%d", s)))
+		percent := 30
+		if s == 18 {
+			percent = 16
+		}
+		profileCoupledChoices(t, f, out, &rows, []coupledCacheChoice{{"serialized", 0}, {"serialized", percent}}, "arithmetic", 0)
+	}
+}

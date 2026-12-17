@@ -1551,3 +1551,10 @@ benefit is unmeasured;validate CPU-only and GPU-assisted behavior separately. GP
 according to separate clocks;do not infer CPU benefit from CUDA speedups. Keep
 known fitting alternatives,profiles and configurations. Additional RAM/cache
 alone is not evidence that the remaining CPU arithmetic cost disappears.
+
+
+STREAM-104 begins the [optional arithmetic shortcut comparison](../experiments/streaming-arithmetic/report.md):
+zero/one base products and commutative fixed-delta ordering,no new buffers/tables.
+Both modes retain the same canonical representation and public APIs. Independent
+wide oracle passed locally;CPU/GPU setup/component timing and mode-specific Go
+proofs await the admitted bounded allocation. Default remains portable mode0.

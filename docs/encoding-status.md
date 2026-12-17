@@ -3301,3 +3301,9 @@ use all retained normalized observations. Forecast-05 passed135 planning scenari
 45 per-family and30 combined CPU/GPU-availability configuration replays;40-GiB
 planning with384-GiB private disk also passed. All are projection opt-ins;no
 full-size timing/default claim. CPU-only planning still builds without CUDA.
+
+
+[Optional scalar arithmetic prototype](../experiments/streaming-arithmetic/report.md)
+adds no RAM/disk payload. Both build modes passed independent local wide arithmetic
+checks;paired CPU/GPU coefficient/setup validation is pending. No new encoding
+measurement or default change is implied.

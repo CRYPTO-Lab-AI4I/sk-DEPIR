@@ -509,3 +509,14 @@ extension-field slots. This does not change arithmetic or the final17-bit databa
 layout. [Boundary/error/alias tests](field_codec_test.go),[profile-guided CPU/GPU
 benchmark](../../experiments/streaming-native-field-codec/report.md). Selection is
 currently private to the experiment;Go conversion remains the client default.
+
+## Experimental scalar arithmetic option
+
+LIFTRS_FIELD_SHORTCUTS=1 is an explicit C++ build option(default0) for zero/one
+base-field shortcuts and fixed-delta operand ordering. It preserves canonical
+field representation and adds no tables or buffers. The [paired CPU/GPU study](../../experiments/streaming-arithmetic/report.md)
+records independent proofs,complete coefficient/setup costs and deployment flags.
+Until measured it is a prototype,not a validated faster default. Both modes are
+variable-time arithmetic;CUDA device code and ordinary CPU build dependencies
+are unchanged. Select through CGO_CXXFLAGS when building an experiment;no runtime
+client flag is claimed for this compiled comparison.

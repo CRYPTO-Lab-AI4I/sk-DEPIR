@@ -7,6 +7,15 @@
 #include <stdexcept>
 #include <type_traits>
 #include <vector>
+// Experimental build switch,off unless explicitly requested through CXX flags.
+// Compare complete CPU/GPU workflows before promoting a new default. The portable
+// bit loop remains the reference;neither path is claimed constant-time.
+#ifndef LIFTRS_FIELD_SHORTCUTS
+#define LIFTRS_FIELD_SHORTCUTS 0
+#endif
+#if LIFTRS_FIELD_SHORTCUTS != 0 && LIFTRS_FIELD_SHORTCUTS != 1
+#error "LIFTRS_FIELD_SHORTCUTS must be0 or1"
+#endif
 namespace liftrs {
 template <class Word> struct FieldT {
   static_assert(std::is_same_v<Word, uint32_t> || std::is_same_v<Word, uint64_t>);
@@ -15,6 +24,14 @@ template <class Word> struct FieldT {
       uint64_t(1)
       << 26; // Cardinality needs64 bits even for the32-bit value specialization.
   uint32_t base_mul(uint32_t a, uint32_t b) const {
+#if LIFTRS_FIELD_SHORTCUTS
+    // Inputs already satisfy the same validated polynomial-basis field range.
+    // Zero/one appear in affine offsets and extension constants. These branches
+    // allocate nothing and preserve the original reduction for all other inputs.
+    if (!a || !b) return 0;
+    if (a == 1) return b;
+    if (b == 1) return a;
+#endif
     uint32_t r = 0;
     while (b) {
       if (b & 1)
@@ -32,7 +49,14 @@ template <class Word> struct FieldT {
     const uint32_t mask = (1u << s) - 1, aa = a & mask, ab = a >> s, ba = b & mask,
                    bb = b >> s;
     const uint32_t ac = base_mul(aa, ba), bd = base_mul(ab, bb);
-    return Word(ac ^ base_mul(delta, bd)) |
+    #if LIFTRS_FIELD_SHORTCUTS
+    // Multiplication is commutative. Iterating over the public fixed delta,
+    // usually small,avoids iterating over every bit of the variable product bd.
+    const uint32_t scaled = base_mul(bd, delta);
+#else
+    const uint32_t scaled = base_mul(delta, bd);
+#endif
+    return Word(ac ^ scaled) |
            (Word(base_mul(aa ^ ab, ba ^ bb) ^ ac) << s);
   }
 };
