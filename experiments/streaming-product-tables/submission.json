@@ -1,0 +1,56 @@
+{
+  "job_id": "96882",
+  "name": "tables-01",
+  "recorded_utc": "2026-12-17T19:17:32.103043+00:00",
+  "revision": "5e627e9ca1cffa74409651707f60814bf54b22c4",
+  "source_preflight_inputs": 1470,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-product-tables/slurm-%j.log",
+    "experiments/streaming-product-tables/run.sbatch",
+    "tables-01",
+    "--revision",
+    "5e627e9ca1cffa74409651707f60814bf54b22c4"
+  ],
+  "results": "experiments/streaming-product-tables/runs/tables-01",
+  "log": "experiments/streaming-product-tables/slurm-96882.log",
+  "cache": ".cache/liftrs/streaming-product-tables/tables-01",
+  "resources": "HPC one node/one H200/4 CPU cores/16GiB requested RAM/12GiB RSS guard/8GiB Go soft cap/512MiB owned GPU,context extra/2GiB new retained/4GiB scratch/450s numerical per mode within1200s controller/1800s scheduler,no requeue",
+  "admission": "Unchanged admitted bounded budget;user authorized obvious continuation. Optional wider native table comparison,including extra setup/metadata,on both client backends. No full-size job or adoption.",
+  "scope": "16 total CPU/GPU coefficient samples across4/8-bit native tables,scalar shortcuts1 fixed,fields17/18 and uncached/serialized30% or16% coverage. Full-geometry metadata admission,independent scalar/native/imported-table and Go proofs,setup/profiles/I/O/device controls retained.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "revision": "5e627e9ca1cffa74409651707f60814bf54b22c4",
+    "source_preflight_inputs": 1470,
+    "recorded_utc": "2026-12-17T19:17:10.946606+00:00",
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11701492645888,
+    "ordinary_tests": "CUDA-free library/CLI0.096s/0.016s;both table widths passed32768 independent scalar cases plus native/imported constant tables. Mode-specific Go/native and GPU checks run before numerical samples in allocation.",
+    "controller_tests": "Two controller/selector regressions,resource/shell/diff checks passed;historical and opt-in profiles excluded",
+    "metadata_preflight": "Fulls17 matrix pair1.104->9.260MiB;s18pair1.244->10.354MiB,tagger/runtime extra. Probe adds64KiB tagger allowance and enforces64MiB backend reserve. No field grid allocated.",
+    "planned_cache_payload": "Approximately602MiB payload plus binaries,under1.3GiB projected retained within2GiB guard. More host metadata and table preparation,not more private I/O/device buffers.",
+    "decision": "Compare4/8-bit native constant-product tables,scalar shortcuts1 fixed,on CPU/GPU coefficient operators. No full-size encoding,table-format change or default adoption.",
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-product-tables/slurm-%j.log",
+        "experiments/streaming-product-tables/run.sbatch",
+        "tables-01",
+        "--revision",
+        "5e627e9ca1cffa74409651707f60814bf54b22c4"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 96881 to start at 2026-12-17T20:17:10 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Optional wider native constant-product tables
 
-STREAM-105,December17,2026. **Prepared;paired allocated validation pending.**
+STREAM-105,December17,2026. **Submitted96882;paired allocated validation pending.**
 [Runner](run.py),[scheduler script](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),[local admission/oracle runner](local_inventory.py),
 [local results](local-inventory.json),[full-geometry metadata construction](inventory.cpp),
@@ -94,3 +94,15 @@ checkout/output when reproducing. Compare saved raw commands and hashes. All
 preprocessing and earlier profiles remain intact. Allocation proofs/timings are
 pending;retain four-bit defaults and the scalar mode0 reference until evidence
 supports a deployment choice with metadata/setup costs accounted for.
+
+
+## Submitted96882
+
+[Receipt](submission.json),frozen source5e627e9ca1cffa74409651707f60814bf54b22c4,
+1470 source inputs. Results:runs/tables-01/;log:slurm-96882.log;retained cache:
+.cache/liftrs/streaming-product-tables/tables-01/. Source/tools/paths/free space/
+fresh namespace/scheduler preflight passed. CUDA-free library/CLI0.096s/0.016s,
+two controller regressions,independent scalar/table proofs and metadata admission
+passed. Mode-specific Go/native and GPU checks precede numerical work inside the
+allocation. Completion notifier registered locally(excluded from Git);registration
+valid,delivery/wakeup not tested. No agent monitoring or default promotion.

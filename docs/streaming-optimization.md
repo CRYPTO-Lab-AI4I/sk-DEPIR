@@ -1570,3 +1570,7 @@ Next:[optional wider fixed-product tables](../experiments/streaming-product-tabl
 including setup/metadata cost on both backends. Full-geometry matrix-only metadata
 1.1–1.2→9.3–10.4 MiB projects no change to the64-MiB backend reserve;other buffers
 remain extra. Local independent table proofs passed;allocated timings pending.
+
+Wider-table CPU/GPU comparison **96882 submitted**;
+[resources,receipt and limits](../experiments/streaming-product-tables/report.md#submitted96882).
+Results pending;four-bit table/scalar-mode0 defaults and full-size forecasts unchanged.
