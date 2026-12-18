@@ -38,6 +38,16 @@ def verify(rows):
     return rows
 
 
+def private_data_directory(cache, env):
+    value = env.get('PIR_STREAM_PRIVATE_DATA', '')
+    if not value:
+        return cache / 'data'
+    data, scratch = Path(value).resolve(), Path(env['TMPDIR']).resolve()
+    if data == scratch or not data.is_relative_to(scratch):
+        raise ValueError('private payload override must be below guarded node scratch')
+    return data
+
+
 def workload(run, source, cache, out, record, env, go):
     CHECK(QUICK, ORDINARY, NUMERICAL)
     assert shutil.which('nvcc')
@@ -51,7 +61,11 @@ def workload(run, source, cache, out, record, env, go):
     run('filesystem', ['df','-T',cache], source, 15)
     if BEFORE_NUMERICAL is not None:
         BEFORE_NUMERICAL(run,source,cache,out,record,env,go,binary)
-    data = cache/'data'; data.mkdir()
+    # An admitted filesystem comparison may place private payloads on node-local
+    # scratch. Keep the override inside the controller's guarded scratch tree;
+    # ordinary experiments retain their historical shared-cache location.
+    data = private_data_directory(cache, env)
+    data.mkdir()
     env.update(PIR_STREAM_FFT_OUT=str(out),PIR_STREAM_FFT_CACHE=str(data),PIR_GPU_PREPARATION_LIBRARY=str(library),LIFTRS_CPU_PROGRESS='1',LIFTRS_GPU_TAYLOR_PROGRESS='bounded')
     run(LABEL, [binary,'-test.run=^'+NUMERICAL+'$','-test.v','-test.timeout='+str(NUMERICAL_SECONDS)+'s','-test.cpuprofile='+str(out/'cpu.pprof')], source, NUMERICAL_SECONDS+15)
     record['cases'] = verify(json.loads((out/'cases.json').read_text()))

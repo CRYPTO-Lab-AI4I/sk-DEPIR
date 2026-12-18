@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-18T11:43:23.120098+00:00",
+  "source_sha256": {
+    "experiments/streaming-taylor-sources/run.py": "1928c5a3ae8b43f3ed916914d34dfed21b40b6382e30173882d5e8fab3badb81",
+    "experiments/streaming-workspace-filesystem/run.py": "747f1a762dd95e6756bff79a6206458e309adce9c1a4c4a8942ca0e4a400e3db",
+    "experiments/streaming-workspace-filesystem/analyze.py": "ab23fbf5a369cfbb4920b2bd8188ef7029c1a7166fd507e235b643cc6afe06b3",
+    "experiments/streaming-workspace-filesystem/test_controller.py": "32abe57831cb02fc1a28095f7a573639cd75c2606700a63f817451681542f79b"
+  },
+  "controller_tests": "Two tests pass:guarded scratch/default placement and durable copy/hash after original removal. Wrapper NUMERICAL/LABEL bindings match reused controller;source patch hook disabled in both modes.",
+  "resources": "--check and shell syntax pass:4 cores,oneGPU,16GiB requested RAM,12GiB RSS,8GiB Go soft cap,2GiB retained/4GiB scratch,1200s controller/1800s Slurm.",
+  "login_filesystems": "df -T /tmp .cache/liftrs:login /tmp is XFS on /dev/nvme0n1p3;shared repository is NFS. Allocation will record actual node mounts before numerical work.",
+  "scope": "Experiment placement/persistence only;no production Go/kernel/API changes. CPU/GPU numerical comparison deferred to admitted allocation."
+}
