@@ -3503,3 +3503,7 @@ Next: [explicit codec forecast cohorts](../experiments/streaming-codec-forecast/
 compare the existing CPU/GPU evidence across16–64 GiB RAM budgets. This is offline
 planning with zero GPUs, not another database encoding run. Published capacity
 and runtime table values remain forecast08 pending verified controls.
+
+The offline codec comparison **97028 is submitted**, not yet verified:
+[receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
+Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; published forecasts/defaults remain unchanged.

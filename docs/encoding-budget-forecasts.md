@@ -130,3 +130,7 @@ is prepared for the same16–64 GiB grid. It prices only residual Taylor time, w
 separate transfer assumptions and Go controls; the displayed forecast08 table is
 unchanged until saved comparison evidence passes. No new complete runtime has
 been measured.
+
+The offline codec comparison **97028 is submitted**, not yet verified:
+[receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
+Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; published forecasts/defaults remain unchanged.

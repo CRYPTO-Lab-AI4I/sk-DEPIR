@@ -1763,3 +1763,7 @@ verified canonical integration96928; no new numerical performance run. Publish
 conditional choices only after Go135-row and zero-transfer27-row controls pass.
 Host/device/principal-buffer/storage costs remain unchanged. Current forecast08
 prices and API defaults remain the reference while this comparison is pending.
+
+The offline codec comparison **97028 is submitted**, not yet verified:
+[receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
+Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; published forecasts/defaults remain unchanged.

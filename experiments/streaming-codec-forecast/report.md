@@ -1,6 +1,6 @@
 # Codec choices in complete RAM/runtime forecasts
 
-STREAM-117, December 17, 2026 UTC. **Prepared; full cohort comparison pending.**
+STREAM-117, December 17, 2026 UTC. **Submitted97028; full cohort comparison pending.**
 [Runner](run.py), [frozen-source invocation](invoke.py), [Slurm wrapper](run.sbatch),
 [analyzer](analyze.py), [controller checks](test_controller.py),
 [shared model](../streaming-complete-forecast/model.py),
@@ -104,3 +104,17 @@ and mixed-snapshot exclusion. A24-GiB metadata-only preflight passed27 scenarios
 and six combined exported-config strict replays. Controller checks and wrapper
 syntax pass. Full Go/zero-transfer controls and three-cohort comparisons await
 job evidence. These checks do not claim numerical or full-size speedups.
+
+## Submission97028
+
+[Receipt](submission.json), [source/scheduler preflight](submission-preflight.json),
+expected [results](runs/cohorts-01/), [Slurm log](slurm-97028.log).
+Frozen source24da3e6a8d52c7ac45d446f75552a24e896ea8f6 includes1539 executable inputs.
+Before submission the actual frozen Python/Go invocation against separate shared
+input evidence reproduced all27 forecast08 Go controls at24 GiB within1e-8 seconds.
+Eight model checks, two controller checks, phase arithmetic, CLI/wrapper checks
+and local27-row native-policy replay also passed. Submitted within existing
+admission with zero GPUs; requested RAM16 GiB, four CPU cores. Retained metadata
+is distinct from allocating16–64 GiB client caches. Notifier registered locally
+outside Git; no post-submission scheduler/log monitoring. Full cohort/configuration
+controls and any updated recommendation remain unverified until completion.

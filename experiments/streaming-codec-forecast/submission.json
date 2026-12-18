@@ -1,0 +1,75 @@
+{
+  "job_id": "97028",
+  "name": "cohorts-01",
+  "recorded_utc": "2026-12-18T09:01:40.445030+00:00",
+  "revision": "24da3e6a8d52c7ac45d446f75552a24e896ea8f6",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-codec-forecast/slurm-%j.log",
+    "experiments/streaming-codec-forecast/run.sbatch",
+    "cohorts-01",
+    "--revision",
+    "24da3e6a8d52c7ac45d446f75552a24e896ea8f6"
+  ],
+  "results": "experiments/streaming-codec-forecast/runs/cohorts-01",
+  "log": "experiments/streaming-codec-forecast/slurm-97028.log",
+  "cache": ".cache/liftrs/streaming-codec-forecast/cohorts-01",
+  "resources": "Four CPU cores,zero GPUs,16GiB requested RAM,12GiB RSS/8GiB Go soft cap,2GiB new retained/4GiB scratch,180s build/cohort deadlines within1200s controller/1800s Slurm,no requeue. Four cohorts432 metadata scenarios,96 combined config replays;no cache/domain allocation. Prebuild cold ordinary Go before short metadata test deadlines.",
+  "admission": "Within existing bounded budget,reduced tozero GPUs;user authorized obvious continuation. RAM16-64GiB figures are metadata allowances,not job allocations.",
+  "scope": "Compare Go/native/native-decode residual Taylor-only complete projections and exact fixed-budget config replay with135-row Go and27-row zero-gain controls. No numerical encoding/default promotion;forecast08 published values unchanged pending evidence.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "recorded_utc": "2026-12-18T09:01:40.420822+00:00",
+    "revision": "24da3e6a8d52c7ac45d446f75552a24e896ea8f6",
+    "source_inputs": 1539,
+    "fresh_namespaces": true,
+    "free_bytes": 11695718137856,
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+    },
+    "frozen_invocation": {
+      "command": [
+        "python3",
+        "-B",
+        "/tmp/codec-forecast-source-02eem5li/source/experiments/streaming-codec-forecast/invoke.py",
+        "--source",
+        "/tmp/codec-forecast-source-02eem5li/source",
+        "--data",
+        "/hpc/home/crypto/tmour/sk-DEPIR",
+        "--output",
+        "/tmp/codec-forecast-source-02eem5li/out",
+        "--revision",
+        "24da3e6a8d52c7ac45d446f75552a24e896ea8f6",
+        "--cohort",
+        "freeze-control",
+        "--codec",
+        "go",
+        "--ram-gib",
+        "24"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"passed\", \"rows\": 27, \"projection_configs\": 9, \"results\": \"/tmp/codec-forecast-source-02eem5li/out/runs/freeze-control\"}\n",
+      "stderr": "",
+      "metadata_rows": 27,
+      "go_control_rows_matched": 27,
+      "scope": "Actual frozen Python/Go source against separate shared evidence,24GiB metadata only,no numerical/GPU work."
+    },
+    "resource_preflight": "Four CPU cores,zero GPUs,16GiB requested RAM,12GiB RSS/8GiB Go soft cap,2GiB new retained/4GiB scratch,180s build/cohort deadlines within1200s controller/1800s Slurm,no requeue. Four cohorts432 metadata scenarios,96 combined config replays;no cache/domain allocation. Prebuild cold ordinary Go before short metadata test deadlines.",
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-codec-forecast/slurm-%j.log",
+        "experiments/streaming-codec-forecast/run.sbatch",
+        "cohorts-01",
+        "--revision",
+        "24da3e6a8d52c7ac45d446f75552a24e896ea8f6"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 97027 to start at 2026-12-18T13:01:40 a using 4 processors on nodes gnode17 in partition gpuq\n"
+    }
+  }
+}
