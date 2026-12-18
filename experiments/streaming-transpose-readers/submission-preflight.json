@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-18T17:13:23.000084+00:00",
+  "revision": "c27bed1280eea58a773112d73ff9bab9495cc160",
+  "source_inputs": 1602,
+  "frozen_budget": {
+    "GPUs": 1,
+    "cache_GiB": 2,
+    "controller_seconds": 1200,
+    "cpus": 4,
+    "go_soft_GiB": 8,
+    "host_GiB": 16,
+    "rss_GiB": 12,
+    "scheduler_seconds": 1800,
+    "scratch_GiB": 4,
+    "worker_seconds": 600
+  },
+  "frozen_cpu_check": {
+    "command": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+      "test",
+      "./encoding/liftrs-shared",
+      "./cmd/pir-encode",
+      "-run",
+      "^Test(StreamingTransposeReader.*|CommandTransposeReaders)$",
+      "-count=1",
+      "-timeout=20s"
+    ],
+    "exit_code": 0,
+    "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.014s\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/cmd/pir-encode\t0.003s\n",
+    "stderr": ""
+  },
+  "free_bytes": 11687261372416,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc"
+  },
+  "scheduler_preflight": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97171 to start at 2026-12-18T19:51:23 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

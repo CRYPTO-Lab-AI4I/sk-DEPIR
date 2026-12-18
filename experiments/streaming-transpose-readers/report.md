@@ -1,6 +1,6 @@
 # Explicit bounded transpose readers in client encoding
 
-STREAM-129, December18,2026 UTC. Implemented; paired CPU/GPU validation pending.
+STREAM-129, December18,2026 UTC. Implemented; paired CPU/GPU job **97172 submitted**.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller proof checks](test_controller.py),
 [shared reader pool](../../encoding/liftrs-shared/streaming_transpose_readers.go),
@@ -94,3 +94,14 @@ Metadata:`runs/readers-01/`;durable data/binaries:
 `.cache/liftrs/streaming-transpose-readers/readers-01/`.
 [Local preflight](local-preflight.json) records exact CPU/CLI/native checks and source
 hashes. Submit then yield with ignored notifier;no job monitoring.
+
+## Submission97172
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `c27bed1280eea58a773112d73ff9bab9495cc160`.
+Results:`runs/readers-01/`;log:`slurm-97172.log`.
+Frozen ordinary Go/API/CLI/admission/error checks passed before submission.
+Four cores,one H200,16 GiB requested RAM and all declared guards remain active.
+Ignored completion notifier registered;no scheduler/log monitoring or result claim.
+An earlier submission attempt was not executed because automatic approval review
+hit a usage limit;the same approval path succeeded after the user's resume request.

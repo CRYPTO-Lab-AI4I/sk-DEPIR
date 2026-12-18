@@ -2031,3 +2031,5 @@ complete plans and bind the option in runtime-model identity. Current source-onl
 unit/CLI/native-cache tests pass;next compare0/4/16 in actual CPU/GPU coefficient
 execution on local files,retain payloads/profiles,and run focused race checks in
 the allocation. Do not select defaults or price whole gains before that evidence.
+
+Shared production-reader validation **97172 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-readers/report.md#submission97172). Serial defaults and full-cost forecasts remain unchanged pending applicable evidence.

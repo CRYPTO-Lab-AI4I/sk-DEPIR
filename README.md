@@ -1353,3 +1353,5 @@ At s18,four readers reduce warm40-MiB reads32â†’9 ms;16 reduce advised reads425â
 [Explicit production transpose readers](experiments/streaming-transpose-readers/report.md)
 now admit extra host storage and retain serial defaults;paired CPU/GPU validation
 is pending. No new full-encoding forecast gain is priced from these I/O ratios.
+
+Paired CPU/GPU transpose-reader validation **97172 submitted**; [resources and result paths](experiments/streaming-transpose-readers/report.md#submission97172).

@@ -1,0 +1,23 @@
+{
+  "job_id": "97172",
+  "name": "readers-01",
+  "recorded_utc": "2026-12-18T17:13:23.073046+00:00",
+  "revision": "c27bed1280eea58a773112d73ff9bab9495cc160",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-transpose-readers/slurm-%j.log",
+    "experiments/streaming-transpose-readers/run.sbatch",
+    "readers-01",
+    "--revision",
+    "c27bed1280eea58a773112d73ff9bab9495cc160"
+  ],
+  "results": "experiments/streaming-transpose-readers/runs/readers-01",
+  "log": "experiments/streaming-transpose-readers/slurm-97172.log",
+  "cache": ".cache/liftrs/streaming-transpose-readers/readers-01",
+  "resources": "4 CPU cores,one H200,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned GPU cap plus context,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded one-GPU/four-core budget. User authorized obvious continuation and paired CPU/GPU optimization validation. Explicit0/4/16 reader settings admit added host storage within existing caps;all modes use local files and retain durable payloads.",
+  "scope": "24 bounded CPU/GPU coefficient cases with explicit0/4/16 production transpose readers,fields17/18,zero/partial serialized cache. Exact byte/hash/option/reserve proofs,native-cache smoke,focused race check,profiles and durable local payloads. Serial defaults unchanged;no full-size runtime/default promotion claim",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}
