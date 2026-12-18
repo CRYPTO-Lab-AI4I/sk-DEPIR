@@ -827,6 +827,12 @@ took20 h38 min1 s,2.205 GiB sampled RSS,zero GPUs and80 GiB work;independent CPU
 audit95009 passed. Candidate remains provisional pending a configuration decision;
 checksum verification is not automatic default promotion.
 
+[Actual-width vector phase97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
+now shows host rearrangement dominates aggregate selected GPU vector-phase time.
+The [new matched native-layout probe](../experiments/streaming-vector-layout/report.md)
+holds arithmetic/codec fixed at real s17/s18 lengths;this closes a geometry gap
+in earlier shorter-vector screens. Scalar remains default pending that evidence.
+
 ## Memory-budget schedules
 
 `HostBufferLimit` is a principal-buffer admission limit, not a total-RAM limit and

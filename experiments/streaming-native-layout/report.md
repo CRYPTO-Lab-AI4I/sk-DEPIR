@@ -159,3 +159,9 @@ Complete client gate94954 now [passed independent CPU/GPU output and ordinary re
 Small complete encoding showed no gain (CPU9.343→10.239 seconds,GPU8.067→8.088);
 scalar remains default. Native layout stays explicit experimental;wide screen94948
 is not superseded by different small geometry and is not full-size evidence.
+
+
+Later actual-width phase evidence97032 motivates a separate
+[s17/s18 vector-length comparison](../streaming-vector-layout/report.md),holding
+clmul/native codec fixed. This does not revise the historical shorter-vector
+results or promote the native-layout option before new complete-phase evidence.

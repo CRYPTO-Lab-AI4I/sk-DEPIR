@@ -11,9 +11,10 @@ Broader hardware/schedule coverage remains incomplete. Explicit carryless, union
 Taylor and codec options now pass shared CPU/GPU integration. Codec
 cohort comparison97028 now passes with matched Taylor-only prices, Go controls
 and zero/full transfer sensitivities. The shared selector now retains faster fitting smaller-RAM
-configurations;97030 passes CPU/GPU execution and30 metadata cases. Next measure
-true-width row/column I/O,layout and native callbacks to check the50% native-share
-assumption in the CPU model. No full-size run or default
+configurations;97030 passes CPU/GPU execution and30 metadata cases. The actual-width phase probe97032 passes:CPU baseline callbacks take93–94% of
+these warm phases. Next compare the existing native host layout at actual vector
+lengths,where it is material on GPU,and compose a qualified CPU native-share
+scenario with the50% full-workload control retained. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1806,7 +1807,21 @@ CPU assumption by material hours or identify the next bottleneck. Warm HPC priva
 file timings do not establish consumer/cold-I/O or arbitrary-cache behavior.
 Keep current projections until evidence is verified; resource budgets are unchanged.
 
-Actual-vector phase comparison **97032 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-phase/report.md#submission97032).
-It uses existing CPU/GPU kernels and bounded private files;no new full encoding
-or forecast gain is claimed before saved phase evidence is checked.
+Actual-vector phase comparison **97032 passed**:
+[exact CPU/GPU phase shares and evidence](../experiments/streaming-vector-phase/report.md#verified-result97032).
+CPU phases improve44–47%;GPU host layout accounts62–66% of aggregate selected
+vector-phase time. These are components,not full encoder gains.50% full-workload
+native share remains a scenario until a component-informed forecast is composed.
+
+
+### Native layout at actual vector lengths (STREAM-120)
+
+[Existing native layout probe](../experiments/streaming-vector-layout/report.md)
+holds clmul/native codec fixed and compares scalar/native host rearrangement using
+the same source buffers,callbacks,private I/O and GPU payload at actual s17/s18
+vector lengths. Prior94948/94954 evidence covered shorter vectors. Reuse shared
+phase/oracle/validation helpers;prove two actual native layout calls per batch,
+paired output/inverse/Go Horner/readback and unchanged traffic/owned GPU. No new
+kernel or production default. Record each backend separately,including small-batch
+regressions;gain must survive surrounding phase work. Then compose measured-share
+CPU and any supported layout scenario with the50% native-share reference retained.

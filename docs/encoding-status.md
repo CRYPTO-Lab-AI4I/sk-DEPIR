@@ -3519,11 +3519,12 @@ Both actual CPU/GPU outputs and30 retained selections pass; the main table uses
 that selection envelope,with raw97028 prices retained separately. No full-size run added.
 
 
-Next [bounded true-width row/column phase costs](../experiments/streaming-vector-phase/report.md)
-will separate private I/O/layout from native callbacks on CPU/GPU to check the
-current50% CPU native-share hypothesis. No full-size encoding is submitted by that probe.
+[Bounded actual-width row/column phase costs97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
+now separate private I/O/layout and callbacks. Next compare the existing native
+layout at these lengths;no full-size encoding is submitted by either probe.
 
-Actual-vector phase comparison **97032 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-phase/report.md#submission97032).
-It uses existing CPU/GPU kernels and bounded private files;no new full encoding
-or forecast gain is claimed before saved phase evidence is checked.
+Actual-vector phase comparison **97032 passed** all32 cases/128 phases:
+[phase costs and evidence](../experiments/streaming-vector-phase/report.md#verified-result97032).
+CPU warm-phase callback share93–94%,selected CPU phase44–47% lower;GPU host layout
+62–66% of aggregate selected phase. No full-size result;the current table retains
+the50% full-workload native-share scenario pending qualified repricing.

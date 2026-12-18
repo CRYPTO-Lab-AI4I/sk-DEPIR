@@ -64,7 +64,10 @@ model does not select fastest samples or call their spread a confidence bound.
 [96891](../experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
 measures CPU row/column callback gains at true s17/s18 vector lengths. They apply
 to an **assumed 50% native share of complete row/column phase time**. The complete
-phase also includes I/O/packing, and the share remains unmeasured. Existing
+phase also includes I/O/packing. [97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
+now measures93–94% callback share in warm actual-width reference batches;its
+transfer to whole workloads/cache coverages remains conditional. The table still
+uses50% until a separate component-informed scenario is composed. Existing
 transpose, pointwise, setup, output and transport receive no arithmetic gain.
 [96893](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
 supports additive row/column savings at representative cache fractions; it does
@@ -163,12 +166,12 @@ The current table uses its retained-configuration envelope. Next measure true-wi
 row/column file/layout/callback costs to check the unmeasured50% native-share assumption.
 
 
-Next [true-width vector-phase probe](../experiments/streaming-vector-phase/report.md)
-checks the CPU row/column native-share assumption using existing code and bounded
-private files,with both backends verified. It adds no new full encoding or automatic
-projection gain; current prices remain unchanged pending phase evidence.
+[Actual-width vector-phase evidence97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
+now verifies both backends. Next compare existing native layout at these shapes,
+then compose a component-informed CPU scenario while retaining50% reference share,
+cache/storage-transfer uncertainty and raw controls. No new full encoding is planned.
 
-Actual-vector phase comparison **97032 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-phase/report.md#submission97032).
-It uses existing CPU/GPU kernels and bounded private files;no new full encoding
-or forecast gain is claimed before saved phase evidence is checked.
+Actual-vector phase comparison **97032 passed**:
+[CPU callback shares93–94%,GPU host-layout shares62–66%,and exact limitations](../experiments/streaming-vector-phase/report.md#verified-result97032).
+These support the next conditional CPU scenario and actual-width layout comparison.
+Current table values retain50% full-workload native share;no full-size runtime was measured.

@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-18T09:55:13.730292+00:00",
+  "command": [
+    "timeout",
+    "29s",
+    ".cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "-tags",
+    "liftrs_cpp,liftrs_cuda",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingVectorPhaseCPU$",
+    "-count=1",
+    "-timeout=15s"
+  ],
+  "environment": {
+    "GOCACHE": "/tmp/sk-depir-go-cache",
+    "GOTOOLCHAIN": "local",
+    "CGO_ENABLED": "1",
+    "GOMAXPROCS": "2",
+    "GOPROXY": "off",
+    "GOSUMDB": "off"
+  },
+  "exit_code": 0,
+  "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t2.036s\n",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_vector_geometry_test.go": "1f8b92bdb583e292b7aecad9edac25ea3a045de9c84a517a094af4adc79721ff",
+    "encoding/liftrs-shared/streaming_vector_phase_test.go": "51bbe0c14d88a0b5d8dbadb88ad573b2e22c7c380f52087f443dc189e3f58d59",
+    "experiments/streaming-vector-phase/run.py": "cf71bbbb1add3b969594a6feb0d834582eb320b0180ac22498ccfebe2ae2831b",
+    "experiments/streaming-vector-layout/analyze.py": "95feb7f02d431341114094c8f300990dfae3fef494d75d18d0d3723207a48b9b",
+    "experiments/streaming-vector-layout/run.py": "cd4e31fd25b0c32ee704e085f7a4ec05b97859916c352ffbc34b1e6107655b38",
+    "experiments/streaming-vector-layout/test_controller.py": "9611c9f06f02a5b5359b4d69612cfa6832978d436b897dabb9ec4d6c6ce4306b"
+  },
+  "checks": "Two new and two legacy controller tests pass;97032 source/plugin/payload/profile/phase reanalysis passes unchanged;runner --check,bash -n,git diff --check pass.",
+  "scope": "CPU native/scalar layout correctness and actual call proofs at true vector lengths. Actual GPU/complete matched phase benefit unmeasured pending allocation."
+}

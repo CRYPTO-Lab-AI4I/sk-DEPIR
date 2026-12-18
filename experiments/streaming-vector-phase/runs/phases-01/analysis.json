@@ -1,0 +1,211 @@
+{
+  "status": "verified",
+  "job_id": "97032",
+  "revision": "2e56b17f06b600191ac151b97454e8ff48fc5707",
+  "source_files": 1553,
+  "payloads": 72,
+  "controller_seconds": 241.77402144900407,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "columns": false,
+      "portable": {
+        "phase_seconds": 16.239299328,
+        "callback_seconds": 15.150891066,
+        "read_decode_seconds": 0.12220236,
+        "layout_seconds": 0.8532960329999999,
+        "encode_write_seconds": 0.112909869,
+        "flush_seconds": 0.16074903100000001,
+        "callback_fraction": 0.9329768951223558
+      },
+      "clmul": {
+        "phase_seconds": 8.585086805,
+        "callback_seconds": 7.605408562,
+        "read_decode_seconds": 0.103309689,
+        "layout_seconds": 0.7635904950000002,
+        "encode_write_seconds": 0.112778059,
+        "flush_seconds": 0.133117661,
+        "callback_fraction": 0.8858860410788824
+      },
+      "phase_change_percent": -47.13388409438647,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "columns": true,
+      "portable": {
+        "phase_seconds": 14.51881384,
+        "callback_seconds": 13.457366117,
+        "read_decode_seconds": 0.121416442,
+        "layout_seconds": 0.8286827360000009,
+        "encode_write_seconds": 0.111348545,
+        "flush_seconds": 0.182214846,
+        "callback_fraction": 0.9268915674036908
+      },
+      "clmul": {
+        "phase_seconds": 8.12450186,
+        "callback_seconds": 7.123356589,
+        "read_decode_seconds": 0.101768503,
+        "layout_seconds": 0.78692724,
+        "encode_write_seconds": 0.11244952799999999,
+        "flush_seconds": 0.144226415,
+        "callback_fraction": 0.8767745655977978
+      },
+      "phase_change_percent": -44.04155911403297,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "columns": false,
+      "portable": {
+        "phase_seconds": 1.211358166,
+        "callback_seconds": 0.199728869,
+        "read_decode_seconds": 0.123464809,
+        "layout_seconds": 0.776181114,
+        "encode_write_seconds": 0.111983374,
+        "flush_seconds": 0.136634525,
+        "callback_fraction": 0.1648801111066271
+      },
+      "clmul": {
+        "phase_seconds": 1.164471954,
+        "callback_seconds": 0.198327386,
+        "read_decode_seconds": 0.103253457,
+        "layout_seconds": 0.752083791,
+        "encode_write_seconds": 0.11080732,
+        "flush_seconds": 0.123114506,
+        "callback_fraction": 0.17031529640429624
+      },
+      "phase_change_percent": -3.870549051138361,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "columns": true,
+      "portable": {
+        "phase_seconds": 1.2576218989999999,
+        "callback_seconds": 0.188737672,
+        "read_decode_seconds": 0.122253248,
+        "layout_seconds": 0.836510008,
+        "encode_write_seconds": 0.110120971,
+        "flush_seconds": 0.232787146,
+        "callback_fraction": 0.15007505208844968
+      },
+      "clmul": {
+        "phase_seconds": 1.099800683,
+        "callback_seconds": 0.187014446,
+        "read_decode_seconds": 0.100392511,
+        "layout_seconds": 0.713562799,
+        "encode_write_seconds": 0.098830927,
+        "flush_seconds": 0.146459046,
+        "callback_fraction": 0.1700439442262103
+      },
+      "phase_change_percent": -12.549178423617757,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "columns": false,
+      "portable": {
+        "phase_seconds": 17.941682218,
+        "callback_seconds": 16.856986251,
+        "read_decode_seconds": 0.119648692,
+        "layout_seconds": 0.8525875970000003,
+        "encode_write_seconds": 0.112459678,
+        "flush_seconds": 0.185848024,
+        "callback_fraction": 0.9395432404932588
+      },
+      "clmul": {
+        "phase_seconds": 9.711695151,
+        "callback_seconds": 8.789301561,
+        "read_decode_seconds": 0.101517227,
+        "layout_seconds": 0.7060284380000005,
+        "encode_write_seconds": 0.114847925,
+        "flush_seconds": 0.171913071,
+        "callback_fraction": 0.9050223904623877
+      },
+      "phase_change_percent": -45.870766001770235,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "columns": true,
+      "portable": {
+        "phase_seconds": 15.931676103000001,
+        "callback_seconds": 15.046688033,
+        "read_decode_seconds": 0.119872962,
+        "layout_seconds": 0.6521130270000002,
+        "encode_write_seconds": 0.113002081,
+        "flush_seconds": 0.13844043,
+        "callback_fraction": 0.9444510380277343
+      },
+      "clmul": {
+        "phase_seconds": 8.910959027999999,
+        "callback_seconds": 7.87850623,
+        "read_decode_seconds": 0.10133258099999999,
+        "layout_seconds": 0.8248338459999994,
+        "encode_write_seconds": 0.106286371,
+        "flush_seconds": 0.137505471,
+        "callback_fraction": 0.8841367360397655
+      },
+      "phase_change_percent": -44.06766136601266,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "columns": false,
+      "portable": {
+        "phase_seconds": 1.211952373,
+        "callback_seconds": 0.205353777,
+        "read_decode_seconds": 0.119875839,
+        "layout_seconds": 0.7776133679999999,
+        "encode_write_seconds": 0.109109389,
+        "flush_seconds": 0.22121591499999999,
+        "callback_fraction": 0.1694404677732332
+      },
+      "clmul": {
+        "phase_seconds": 1.185905128,
+        "callback_seconds": 0.205258396,
+        "read_decode_seconds": 0.097981868,
+        "layout_seconds": 0.781320404,
+        "encode_write_seconds": 0.10134446,
+        "flush_seconds": 0.138223314,
+        "callback_fraction": 0.17308163288421166
+      },
+      "phase_change_percent": -2.149197079050569,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "columns": true,
+      "portable": {
+        "phase_seconds": 1.12534414,
+        "callback_seconds": 0.194303996,
+        "read_decode_seconds": 0.118758731,
+        "layout_seconds": 0.703089279,
+        "encode_write_seconds": 0.109192134,
+        "flush_seconds": 0.15873201,
+        "callback_fraction": 0.1726618454688892
+      },
+      "clmul": {
+        "phase_seconds": 1.046313848,
+        "callback_seconds": 0.195093778,
+        "read_decode_seconds": 0.10145306800000001,
+        "layout_seconds": 0.64886787,
+        "encode_write_seconds": 0.100899132,
+        "flush_seconds": 0.152734977,
+        "callback_fraction": 0.18645818209604734
+      },
+      "phase_change_percent": -7.02276656454619,
+      "scope": "Matched true-width warm file/layout/vector batches;flush separate,no full-size or cache-response claim."
+    }
+  ],
+  "limitations": "True vector lengths with bounded uncached-code-path warm HPC private-file batches. CPU callback includes native validation/cgo;GPU callback includes transfers/device waits. Fixture creation,oracle/hash/readback outside phase;flush separate. Not full encoding,cold/commodity storage,cache interaction,consumer speedup or a confidence bound."
+}

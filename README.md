@@ -38,8 +38,11 @@ conditional codec prices; Go controls and implementation defaults remain.
 The [shared configuration selector](docs/streaming-transport.md#retaining-known-fitting-configurations)
 now preserves faster fitting plans as RAM grows; [97030 passed](experiments/streaming-config-selection/report.md#verified-result97030)
 both actual CPU/GPU output checks and all30 retained-forecast selections.
-Next measure [true-width private-file/vector phase costs](experiments/streaming-vector-phase/report.md)
-to check the remaining CPU phase-share assumption.
+[Actual-width file/vector phases97032 passed](experiments/streaming-vector-phase/report.md#verified-result97032):
+CPU callbacks take93–94% of warm phase time;the selected CPU policy reduces those
+phases44–47%. Full-workload transfer remains conditional. Next compare
+[existing native host layout](experiments/streaming-vector-layout/report.md) at
+these vector lengths,where host rearrangement dominates the GPU phase.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-type vectorPhaseMode struct{ Arithmetic, Codec string }
+type vectorPhaseMode struct{ Arithmetic, Codec, Layout string }
 
 // Measure an actual row-major private-file vector batch around the existing
 // production reader/layout/callback/writer. Fixture serialization and conversion
@@ -63,7 +63,12 @@ func measureVectorFilePhase(t *testing.T, owner streamingBackendOwner[uint64], v
 		}
 	}
 	var callback time.Duration
-	var calls uint64
+	var calls, layoutCalls uint64
+	layout := owner.backend.Full.Layout
+	if layout != nil {
+		original := layout
+		layout = func(a, b []uint64, rows, columns uint64) error { layoutCalls++; return original(a, b, rows, columns) }
+	}
 	apply := func(tile []uint64, columns, inverse bool, first, count uint64) error {
 		began := time.Now()
 		err := owner.backend.Full.Vectors(tile, columns, inverse, first, count)
@@ -77,7 +82,7 @@ func measureVectorFilePhase(t *testing.T, owner streamingBackendOwner[uint64], v
 	}
 	read := time.Since(began).Seconds()
 	began = time.Now()
-	if err = rankVectorRowsLayoutScratch(data, first, count, length, words, columns, inverse, apply, nil, scratch, nil); err != nil {
+	if err = rankVectorRowsLayoutScratch(data, first, count, length, words, columns, inverse, apply, layout, scratch, nil); err != nil {
 		t.Fatal(err)
 	}
 	layoutKernel := time.Since(began).Seconds()
@@ -107,15 +112,16 @@ func measureVectorFilePhase(t *testing.T, owner streamingBackendOwner[uint64], v
 		"callback_seconds": callback.Seconds(), "layout_seconds": max(0, layoutKernel-callback.Seconds()),
 		"encode_write_seconds": write, "flush_seconds": flush,
 		"phase_seconds": read + layoutKernel + write, "phase_with_flush_seconds": read + layoutKernel + write + flush,
-		"callback_calls": calls, "native_decode_calls": decodeCalls, "native_encode_calls": encodeCalls, "read_calls": 1, "write_calls": 1,
+		"callback_calls": calls, "native_layout_calls": layoutCalls, "native_decode_calls": decodeCalls, "native_encode_calls": encodeCalls, "read_calls": 1, "write_calls": 1,
 		"read_bytes": words * 5, "write_bytes": words * 5, "go_readback_matches": true}
 }
 
 func TestStreamingVectorPhaseCPU(t *testing.T) {
 	t.Setenv("PIR_STREAM_FFT_CACHE", t.TempDir())
-	for _, mode := range []vectorPhaseMode{{"portable", "go"}, {"clmul", "native"}} {
+	for _, mode := range []vectorPhaseMode{{Arithmetic: "portable", Codec: "go"}, {Arithmetic: "clmul", Codec: "native"}, {Arithmetic: "clmul", Codec: "native", Layout: "native"}} {
 		plan, _, _ := geometryPlan(t, 17, 1<<18, mode.Arithmetic, mode.Codec)
 		plan.Options.Backend = "cpu"
+		plan.Options.VectorLayout = mode.Layout
 		owner, err := makeStreamingBackend[uint64](plan)
 		if err != nil {
 			t.Fatal(err)
@@ -138,6 +144,13 @@ func TestStreamingVectorPhaseCPU(t *testing.T) {
 			if stats["native_decode_calls"].(uint64) != wantCodecCalls || stats["native_encode_calls"].(uint64) != wantCodecCalls {
 				t.Fatal("codec policy ignored", mode)
 			}
+			wantLayoutCalls := uint64(0)
+			if mode.Layout == "native" {
+				wantLayoutCalls = 2
+			}
+			if stats["native_layout_calls"].(uint64) != wantLayoutCalls {
+				t.Fatal("layout policy ignored", mode)
+			}
 			if !slices.Equal(data, reference) || stats["callback_calls"].(uint64) != 1 {
 				t.Fatal("file vector wrapper/layout", mode, columns)
 			}
@@ -157,13 +170,35 @@ func TestStreamingVectorPhaseProfile(t *testing.T) {
 	var rows []map[string]any
 	for _, words := range []uint64{1 << 20, 1 << 23} {
 		for _, s := range []int{17, 18} {
-			for _, mode := range []vectorPhaseMode{{"portable", "go"}, {"clmul", "native"}} {
+			for _, mode := range []vectorPhaseMode{{Arithmetic: "portable", Codec: "go"}, {Arithmetic: "clmul", Codec: "native"}} {
 				dir := filepath.Join(cache, mode.Arithmetic)
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)
 				}
 				t.Setenv("PIR_STREAM_FFT_CACHE", dir)
 				profileVectorGeometry(t, s, words, out, &rows, mode)
+			}
+		}
+	}
+}
+
+// Compare the already implemented native layout only where actual-width phase
+// evidence identified host rearrangement as material. Scalar remains the default.
+func TestStreamingVectorLayoutPhaseProfile(t *testing.T) {
+	out, cache := os.Getenv("PIR_STREAM_FFT_OUT"), os.Getenv("PIR_STREAM_FFT_CACHE")
+	if out == "" || cache == "" {
+		t.Skip("explicit actual-width scalar/native layout comparison")
+	}
+	var rows []map[string]any
+	for _, words := range []uint64{1 << 20, 1 << 23} {
+		for _, s := range []int{17, 18} {
+			for _, layout := range []string{"scalar", "native"} {
+				dir := filepath.Join(cache, layout)
+				if err := os.MkdirAll(dir, 0700); err != nil {
+					t.Fatal(err)
+				}
+				t.Setenv("PIR_STREAM_FFT_CACHE", dir)
+				profileVectorGeometry(t, s, words, out, &rows, vectorPhaseMode{Arithmetic: "clmul", Codec: "native", Layout: layout})
 			}
 		}
 	}

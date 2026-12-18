@@ -89,6 +89,9 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 	}
 	plan, field, fieldSetup := geometryPlan(t, s, words, arithmetic, codec)
 	n := plan.Header.N
+	if len(phaseMode) > 0 {
+		plan.Options.VectorLayout = phaseMode[0].Layout
+	}
 	plan.Options.Backend = "cpu"
 	started := time.Now()
 	cpu, err := makeStreamingBackend[uint64](plan)
@@ -123,7 +126,7 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			apply := func(owner streamingBackendOwner[uint64], values []uint64, inverse bool) {
 				label := fmt.Sprintf("geometry-s%d-%d-%t-%d-%s-%t", s, words, columns, first, owner.backend.Name, inverse)
 				if len(phaseMode) > 0 {
-					label = phaseMode[0].Arithmetic + "-" + phaseMode[0].Codec + "-" + label
+					label = phaseMode[0].Arithmetic + "-" + phaseMode[0].Codec + "-" + phaseMode[0].Layout + "-" + label
 				}
 				streamTileEvent(label, "started", 0, words, "elements", nil)
 				start := time.Now()
@@ -173,6 +176,10 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			row := map[string]any{"cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"}
 			if len(phaseMode) > 0 {
 				row["field_codec"] = codec
+				row["vector_layout"] = plan.Options.VectorLayout
+				if row["vector_layout"] == "" {
+					row["vector_layout"] = "scalar"
+				}
 				row["file_phase"] = true
 				row["phase_staging_bytes"] = words * 21
 				row["scope"] = "Actual full-domain vector geometry with private byte-file I/O/layout/callback/write;bounded batch,not complete FFT/database"

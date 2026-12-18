@@ -1,6 +1,6 @@
 # True-width vector phase costs
 
-STREAM-119, December18,2026 UTC. **Submitted97032; GPU/complete phase comparison pending.**
+STREAM-119, December18,2026 UTC. **Verified97032; all CPU/GPU phase/reference/resource checks passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared geometry/oracles](../../encoding/liftrs-shared/streaming_vector_geometry_test.go),
@@ -135,3 +135,46 @@ phase timing/source/profile evidence remain pending. One H200/four CPU cores/
 16 GiB requested RAM and all bounds above are unchanged. No post-submission job
 monitoring;ignored local completion notifier registered. No table gain is assigned
 before inspecting saved evidence after completion notice.
+
+## Verified result97032
+
+[Analysis](runs/phases-01/analysis.json), [raw cases](runs/phases-01/cases.json),
+[controller](runs/phases-01/results.json), [hardware](runs/phases-01/cpu-hardware.log).
+All1553 source inputs,72 retained payloads,plugin/profile seals and all32 cases/
+128 phases pass. Independent Go Horner,full CPU/GPU/policy hashes,inverse identity,
+persisted Go readback,native codec-call and physical-traffic proofs pass. All nine
+commands exit0,no guards. Exactly1504 MiB payloads retained; no old caches removed.
+
+Controller241.774 seconds,numerical144.503 seconds. Sampled numerical RSS962.035 MiB
+includes fixtures/references/staging/runtime;maximum owned GPU198.138 MiB,context
+extra. HPC four Xeon6710E workers,one H200,16 GiB requested RAM. CPU-only keeps
+zero device ownership. Setup/profiles/flush and excluded fixture costs remain saved.
+
+| Field / phase | Baseline CPU callback share | Selected CPU callback share | Complete file/vector phase change |
+|---|---|---|---|
+|s17 rows |93.30% |88.59% |47.13% lower |
+|s17 columns |92.69% |87.68% |44.04% lower |
+|s18 rows |93.95% |90.50% |45.87% lower |
+|s18 columns |94.45% |88.41% |44.07% lower |
+
+Shares use summed phase wall clocks across both batch sizes/origins/directions;
+they are not whole-encoding shares. Native callback gain agrees with earlier96891
+measurements. The current model's50% full-workload native-share transfer remains
+an explicit lower scenario; these warm uncached-code-path batches now support a
+separate component-informed scenario near93%,not a measured full-size fraction.
+Keep cache/storage-transfer uncertainty and the old50% control when composing it.
+Do not apply44–47% to the complete encoder or add unrelated codec/layout changes.
+
+Selected GPU callbacks account for17–19% of aggregate phase time;host layout is
+62–66%. Individual layout shares range21–70%,so the aggregate is not every batch.
+Total GPU phase changes2–13% mix codec benefit with layout variation;device callback
+clocks are nearly unchanged. No GPU arithmetic speedup is inferred.
+
+Next [existing native-layout comparison](../streaming-vector-layout/report.md)
+holds clmul/native codec fixed at these actual vector lengths. Earlier94948/94954
+screens had much shorter vectors;this closes a geometry gap,not a repeated full
+benchmark. Scalar remains default;both backend outcomes and complete phase costs
+must be considered before pricing/adoption. Shared validation/aggregation helpers
+retain historical97032 behavior;layout-call proofs are required only by the new
+layout study. After it completes,compose qualified CPU native-share and any
+supported layout scenarios together,retaining old assumptions/controls.
