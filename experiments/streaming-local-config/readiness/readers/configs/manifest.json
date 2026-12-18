@@ -1,0 +1,136 @@
+{
+  "scope": "Explicit local transpose-only projections,not fastest arbitrary-hardware calibration.",
+  "revision": "fb98bc6b3085cc51ca78ff12bbbff0c4b32ab36b",
+  "environment": "projected-HPC-four-workers-local-xfs-s18-advised-eviction;no-extra-cache;reader-transfer=0.5",
+  "configurations": [
+    {
+      "path": "s18-cpu.json",
+      "backend": "cpu",
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 238287.89938290263,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 27941.480706048,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 39134.421602304006,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.41853633,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 230134.96131620245,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 19788.542639347834,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 30981.483535603835,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.2763603732006807,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 228300.78626734402,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 17954.367590489408,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 29147.30848674541,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.2443748987158449,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cuda.json",
+      "backend": "cuda",
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 110951.10173749646,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 27941.480706048,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 39134.421602304006,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.41853633,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 102798.16367079629,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 19788.542639347834,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 30981.483535603835,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.2763603732006807,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 100963.98862193787,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 17954.367590489408,
+            "shuffle_proxy_seconds": 11192.940896256001,
+            "seconds": 29147.30848674541,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.2443748987158449,
+            "serial_read_seconds_per_pair": 0.41853633,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "experiments/streaming-local-stride/runs/stride-01/analysis.json": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+    "experiments/streaming-local-config/build.py": "a0cc862a3fe12741e19187a05f86c86b1528831883ee7048e78497822b9a59b9",
+    "experiments/streaming-local-reads/sensitivity.py": "ed575781b237b245adc1fab9424fb64564086854cc218219599049ddcbdd93f8",
+    "experiments/streaming-local-reads/runs/reads-01/analysis.json": "169538c5fe9252fb8b5367f0a24348ffe6d23216c89f153dcc71c77255fae424",
+    "experiments/streaming-transpose-readers/runs/readers-01/analysis.json": "d6d72814c844e397d0efb384c0ecb9ae77701a0c47d831e3d4ef0d430ea95167",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd"
+  },
+  "limitations": [
+    "Reference4 HPC CPU workers/one H200,not consumer hardware.",
+    "No extra application cache;more RAM does not invent local cache speedup.",
+    "Serial remains offered;only tile reads get partial concurrency credit.",
+    "Streamed final output retains internal random-access private work files."
+  ]
+}

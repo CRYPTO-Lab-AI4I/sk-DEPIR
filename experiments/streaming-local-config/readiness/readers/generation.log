@@ -1,0 +1,8 @@
+{
+  "output": "experiments/streaming-local-config/readiness/readers/configs",
+  "environment": "projected-HPC-four-workers-local-xfs-s18-advised-eviction;no-extra-cache;reader-transfer=0.5",
+  "configurations": [
+    "s18-cpu.json",
+    "s18-cuda.json"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-18T17:27:14.923959+00:00",
+  "revision": "fb98bc6b",
+  "status": "passed",
+  "commands": [
+    "python3 -B -m unittest discover -s experiments/streaming-local-config -p test_build.py",
+    "python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 --backend both --cuda-path /trusted/plugin.so --disk-gib 384 --output experiments/streaming-local-config/readiness/readers/configs",
+    "CGO_ENABLED=0 PIR_LOCAL_CONFIG_TEST_DIR=$PWD/experiments/streaming-local-config/readiness/readers/configs PIR_LOCAL_CONFIG_SELECTION_OUT=$PWD/experiments/streaming-local-config/readiness/readers/selection.json go test ./encoding/liftrs-shared -run ^TestStreamingLocalConfig$ -count=1 -timeout=20s"
+  ],
+  "results": "Focused Python policy check passes:exact serial control,zero-transfer equality,serial shuffle invariance,option/case binding,scenario separation and unchanged unpriced cache response. Public strict loader/resource/backend/selection/replay passes0.045 seconds;CPU-only and GPU-offered select16 readers under advised-rate model.",
+  "scope": "Metadata generation/admission/selection only;no numerical encoding or scheduler job.97172 supplies existing CPU/GPU/race correctness evidence.",
+  "limitations": "Reference4 HPC CPU workers/one H200;half tile-read transfer assumption,no-extra-cache,serial large-row shuffle proxy;all nontranspose costs historical NFS. Dummy trusted plugin path is planning-only,not loaded.",
+  "source_sha256": {
+    "experiments/streaming-local-config/build.py": "a0cc862a3fe12741e19187a05f86c86b1528831883ee7048e78497822b9a59b9",
+    "experiments/streaming-local-config/test_build.py": "15b449ea6a46c0975ac68e9b0b866c4b013b3cb2672aec0da603db1e31ed29c5",
+    "encoding/liftrs-shared/streaming_local_config_test.go": "3a6e7404e9e6f49d6acf41fae73cd6b8e7b338a796a525bb564fbc875e937bec",
+    "experiments/streaming-local-reads/sensitivity.py": "ed575781b237b245adc1fab9424fb64564086854cc218219599049ddcbdd93f8"
+  }
+}

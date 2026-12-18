@@ -1,0 +1,201 @@
+[
+  {
+    "choice": {
+      "Configuration": 0,
+      "Budget": {
+        "Memory": {
+          "TotalBytes": 34359738368,
+          "HeadroomBytes": 6871947673
+        },
+        "TransportBytes": 268435456,
+        "LocalFileBytes": 412316860416
+      },
+      "Plan": {
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "Numerical": {
+          "TransposeReadBytes": 557056,
+          "Header": {
+            "Spec": {
+              "FieldDegree": 18,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 3,
+            "CountBytes": 8,
+            "ExtensionBytes": 8,
+            "K": 16300262095,
+            "N": 68719476736,
+            "Polynomial": 262273,
+            "Delta": 2048,
+            "Omega": 262144,
+            "POffset": 53,
+            "SpectrumOffset": 65201048437,
+            "Bytes": 614956862325
+          },
+          "Options": {
+            "FieldCodec": "native",
+            "CPUArithmetic": "clmul",
+            "VectorLayout": "native",
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cpu",
+            "Workers": 4,
+            "Prefix": {
+              "TransposeReaders": 16,
+              "TileBytes": 67108864,
+              "TransposeEdge": 2048,
+              "FuseLevels": 6,
+              "TaylorReads": "coalesced",
+              "TaylorSnapshot": "union"
+            },
+            "Full": {
+              "TransposeReaders": 16,
+              "TileBytes": 67108864,
+              "TransposeEdge": 2048,
+              "FuseLevels": 5,
+              "TaylorReads": "coalesced",
+              "TaylorSnapshot": "union"
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 12,
+              "TagBytes": 4194304,
+              "BucketBytes": 262144,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 27219355239,
+            "BackendHostReserve": 33554432,
+            "DeviceMemoryLimit": 0,
+            "DeviceReserve": 0,
+            "CUDAPath": "",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 1361772545,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 16777216,
+          "InputStagingBytes": 18874369,
+          "DeviceBytes": 0,
+          "WorkspaceBytes": 412316860416,
+          "ArtifactBytes": 614956862325,
+          "PackedInputBytes": 36675589714,
+          "PackedOutputBytes": 154618822656,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 1218568528327
+        },
+        "HostBytes": 1376181345,
+        "CodeRangeBytes": 8886080,
+        "MessageRangeBytes": 4474144,
+        "LocalFileBytes": 412316860416
+      },
+      "Estimate": {
+        "Seconds": 236766.67327930118,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; local transpose97103;reader probe97113/integration97172;tile-read-only gain; transport: Caller-assumed input100MiB/s,output100MiB/s;5ms fetch,50ms commit;no overlap",
+        "Uncertainty": "Projection only:nontranspose costs remain historical NFS anchors;local full-domain tile/prefix/shuffle transfer unmeasured;no-extra-cache policy,no local cache curve or consumer calibration. Eviction advice is not a cold-device guarantee. Reader tile-read transfer=0.5;write/layout/shuffle unchanged.; transport: Assumed transport;not measured provider/network;historical warm source service may remain inside anchor."
+      }
+    },
+    "offered_backends": 1,
+    "uncalibrated": 621
+  },
+  {
+    "choice": {
+      "Configuration": 1,
+      "Budget": {
+        "Memory": {
+          "TotalBytes": 34359738368,
+          "HeadroomBytes": 6871947673
+        },
+        "TransportBytes": 268435456,
+        "LocalFileBytes": 412316860416
+      },
+      "Plan": {
+        "CodeChunkBytes": 4194304,
+        "MessageChunkBytes": 4194304,
+        "Numerical": {
+          "TransposeReadBytes": 557056,
+          "Header": {
+            "Spec": {
+              "FieldDegree": 18,
+              "Dimension": 2,
+              "CurveDegree": 5
+            },
+            "Version": 3,
+            "CountBytes": 8,
+            "ExtensionBytes": 8,
+            "K": 16300262095,
+            "N": 68719476736,
+            "Polynomial": 262273,
+            "Delta": 2048,
+            "Omega": 262144,
+            "POffset": 53,
+            "SpectrumOffset": 65201048437,
+            "Bytes": 614956862325
+          },
+          "Options": {
+            "FieldCodec": "native",
+            "CPUArithmetic": "clmul",
+            "VectorLayout": "native",
+            "GPUBlocks": true,
+            "FieldPacking": "byte",
+            "DiskMode": "reuse",
+            "Backend": "cuda",
+            "Workers": 4,
+            "Prefix": {
+              "TransposeReaders": 16,
+              "TileBytes": 67108864,
+              "TransposeEdge": 2048,
+              "FuseLevels": 6,
+              "TaylorReads": "coalesced",
+              "TaylorSnapshot": "union"
+            },
+            "Full": {
+              "TransposeReaders": 16,
+              "TileBytes": 67108864,
+              "TransposeEdge": 2048,
+              "FuseLevels": 5,
+              "TaylorReads": "coalesced",
+              "TaylorSnapshot": "union"
+            },
+            "Output": {
+              "RecordPacking": "byte",
+              "Mode": "bucket",
+              "BucketBits": 12,
+              "TagBytes": 4194304,
+              "BucketBytes": 262144,
+              "ChunkBytes": 65536
+            },
+            "HostBufferLimit": 27219355239,
+            "BackendHostReserve": 33554432,
+            "DeviceMemoryLimit": 536870912,
+            "DeviceReserve": 67108864,
+            "CUDAPath": "/trusted/plugin.so",
+            "CUDADevice": 0
+          },
+          "EncodingHostBytes": 1361772545,
+          "ManagedHostReserveBytes": 1048576,
+          "CPUVectorScratchBytes": 16777216,
+          "InputStagingBytes": 18874369,
+          "DeviceBytes": 335544320,
+          "WorkspaceBytes": 412316860416,
+          "ArtifactBytes": 614956862325,
+          "PackedInputBytes": 36675589714,
+          "PackedOutputBytes": 154618822656,
+          "MetadataDiskBytes": 393216,
+          "LocalFileBytes": 1218568528327
+        },
+        "HostBytes": 1376181345,
+        "CodeRangeBytes": 8886080,
+        "MessageRangeBytes": 4474144,
+        "LocalFileBytes": 412316860416
+      },
+      "Estimate": {
+        "Seconds": 109429.87563389503,
+        "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; local transpose97103;reader probe97113/integration97172;tile-read-only gain; transport: Caller-assumed input100MiB/s,output100MiB/s;5ms fetch,50ms commit;no overlap",
+        "Uncertainty": "Projection only:nontranspose costs remain historical NFS anchors;local full-domain tile/prefix/shuffle transfer unmeasured;no-extra-cache policy,no local cache curve or consumer calibration. Eviction advice is not a cold-device guarantee. Reader tile-read transfer=0.5;write/layout/shuffle unchanged.; transport: Assumed transport;not measured provider/network;historical warm source service may remain inside anchor."
+      }
+    },
+    "offered_backends": 2,
+    "uncalibrated": 858
+  }
+]

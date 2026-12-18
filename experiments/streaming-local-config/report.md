@@ -159,3 +159,12 @@ main NFS forecast table are not replaced with these predictions.
 Historical readiness/configs retains the serial-only STREAM-130 sample. Updated
 paired configurations,manifest and selection evidence are under
 [readiness/readers](readiness/readers/). No additional scheduler job was submitted.
+
+
+Updated selection evidence: source`fb98bc6b`,[commands/checks](readiness/readers/checks.json),
+[paired options/model configs](readiness/readers/configs/),
+[actual selected plans](readiness/readers/selection.json). Focused public metadata
+replay passes0.045 seconds;CPU-only and GPU-offered advised-rate cases select16
+readers with544 KiB dedicated reserve included in complete host admission.
+The sample plugin path is planning-only and not loaded. This closes the bundled
+configuration delivery without additional numerical jobs.
