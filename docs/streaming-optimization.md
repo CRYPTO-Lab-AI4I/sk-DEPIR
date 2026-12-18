@@ -1,8 +1,9 @@
 # Streaming encoding optimization plan
 
-Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
-It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
-current projection tables remain the verified legacy scenario until its checks pass.
+Phase-informed forecast replay **97080 passed**:[controls and evidence](../experiments/streaming-phase-forecast/report.md#verified-result97080).
+Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
+The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separately.
 
 
 Current plan: STREAM-100, December 17, 2026. Scope: fast mathematical encoding
@@ -18,9 +19,9 @@ cohort comparison97028 now passes with matched Taylor-only prices, Go controls
 and zero/full transfer sensitivities. The shared selector now retains faster fitting smaller-RAM
 configurations;97030 passes CPU/GPU execution and30 metadata cases. The actual-width phase probe97032 passes:CPU baseline callbacks take93–94% of
 these warm phases. Native-layout comparison97034 now passes:64-MiB cases
-improve on both backends,but8-MiB often regresses. Next compose a qualified CPU
-native-share/layout scenario while reserving callback work outside cache response
-and retaining the50%/legacy control. No full-size run or default
+improve on both backends,but8-MiB often regresses. The qualified CPU native-share/layout scenario97080 now passes all metadata controls,
+reserving callback work outside cache response and retaining50%/legacy controls.
+Next measure1/2/4 native-worker response before extending compute coverage. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1834,9 +1835,8 @@ CPU and any supported layout scenario with the50% native-share reference retaine
 
 Actual-width native-layout comparison **97034 passed**:
 [64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
-Only matched64-MiB layout savings support the next conditional scenario;scalar
-defaults and the current legacy complete-cost table remain unchanged until
-[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
+Only matched64-MiB layout savings enter the now-verified conditional scenario97080.
+Scalar defaults and legacy controls remain;see[forecast evidence](../experiments/streaming-phase-forecast/report.md#verified-result97080).
 
 
 ### Phase-informed cost composition (STREAM-121)
@@ -1856,3 +1856,19 @@ Require modeled resource/cost dominance before excluding native scalar from the
 assumptions get different model environment identities. Reuse shared metadata
 planner and retained-config selector;verify legacy/zero-gain controls and source/
 config replays with zero GPUs. Do not run full encodings at each RAM point.
+
+
+### Compute response of recommended coefficients (STREAM-122)
+
+**97080 passed**621 scenarios and30 retained selections;the main RAM and scaling
+reference tables now show the separate component-informed scenario,with legacy
+prices retained. Exact configuration controls do not establish predicted runtimes.
+
+Next[bounded worker comparison](../experiments/streaming-coefficient-workers/report.md):
+keep the four-core allocation/Go scheduler and compare1/4/2 native workers on the
+same selected union/clmul/native-codec coefficient operation,CPU-only and GPU-assisted,
+fields17/18,zero and partial cache. Report phase/setup/I/O/scratch/resources,not just
+kernel speedup. Reuse independent oracle,profiles,hash proofs and launch guards.
+This resolves whether the next effort should target existing parallel computation
+or work insensitive to native workers. No full-size run,resource increase,default
+change or8/16-worker price is inferred. Keep actual-width geometry limits visible.

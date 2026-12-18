@@ -1,0 +1,34 @@
+=== RUN   TestStreamingRangeConfigSelectionForecast
+{"completed":1,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.154433658Z"}
+{"completed":2,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.236758647Z"}
+{"completed":3,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.325217443Z"}
+{"completed":4,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.412900779Z"}
+{"completed":5,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.503559759Z"}
+{"completed":6,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.658569213Z"}
+{"completed":7,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.806442195Z"}
+{"completed":8,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:33.961790994Z"}
+{"completed":9,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:34.116019037Z"}
+{"completed":10,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:34.275312836Z"}
+{"completed":11,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:34.526790874Z"}
+{"completed":12,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:34.768161855Z"}
+{"completed":13,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:35.040526643Z"}
+{"completed":14,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:35.319045507Z"}
+{"completed":15,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:35.60575546Z"}
+{"completed":16,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:35.97160064Z"}
+{"completed":17,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:36.322746094Z"}
+{"completed":18,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:36.700226337Z"}
+{"completed":19,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:37.077654485Z"}
+{"completed":20,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:37.466210115Z"}
+{"completed":21,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:37.729710637Z"}
+{"completed":22,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:37.979891072Z"}
+{"completed":23,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:38.253576809Z"}
+{"completed":24,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:38.53485025Z"}
+{"completed":25,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:38.82611813Z"}
+{"completed":26,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:39.204162802Z"}
+{"completed":27,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:39.558688342Z"}
+{"completed":28,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:39.941609188Z"}
+{"completed":29,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:40.324809513Z"}
+{"completed":30,"event":"verified","phase":"forecast-config-selection","total":30,"unit":"budget-availability-cases","utc":"2026-12-18T10:34:40.722264912Z"}
+--- PASS: TestStreamingRangeConfigSelectionForecast (7.66s)
+PASS
+ok  	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	7.664s

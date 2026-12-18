@@ -1,8 +1,9 @@
 # Encoding scaling reference
 
-Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
-It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
-current projection tables remain the verified legacy scenario until its checks pass.
+Phase-informed forecast replay **97080 passed**:[controls and evidence](../experiments/streaming-phase-forecast/report.md#verified-result97080).
+Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
+The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separately.
 
 
 The performance goal is **reasonable encoding performance through s=18 inclusive**
@@ -11,7 +12,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-17; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-18; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -44,10 +45,12 @@ preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
-Latest component evidence: codec96926 and client integration96928 passed both
-backends; offline comparison97028 passed432 scenarios and all controls/config
-replays. [Current conditional RAM forecasts](encoding-budget-forecasts.md) include
-Taylor-only codec prices, retained Go controls and separate uncertainty. These
+Latest forecast evidence:97080 passed621 scenarios and30 retained selections,
+including legacy/zero-layout/resource controls. CPU/GPU numerical integration
+remains established by the linked component and complete-run evidence below.
+[Current conditional RAM forecasts](encoding-budget-forecasts.md) include
+explicit CPU arithmetic,phase-informed cache composition and64-MiB layout costs,
+with retained legacy/Go/scalar controls and separate uncertainty. These
 are bounded components/projections, not new full-size measurements. Shared
 selection now retains faster fitting earlier configurations; [97030 passed
 CPU/GPU execution and all30 retained selections](../experiments/streaming-config-selection/report.md#verified-result97030).
@@ -72,7 +75,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |16 CPU blocks,CUDA backend |CPU-only full s16 streaming not run |Passed94839/audit94855:encoding3990.755 seconds (1 h6 min31 s),CLI4013.472 seconds,sampled host RSS1446.766 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Same-source reference arm](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);historical94755 old native I/O encoded4710.514 seconds,retained below |
 |17 |CPU compact/coalesced94945 passed independent audit95009: encoding20 h38 min1 s,sampled RSS2.205 GiB,zero GPUs (see candidate row) |Passed94900/audit94938: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Independently verified evidence](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938);reference SHA,ordinary recovery and252.113-GiB post-run readback passed. Native-field/scalar-layout baseline;full compact/coalesced GPU94946 passed independent audit94972 (separate row). |
 |17 compact/coalesced candidate |Passed94945/audit95009: encoding74281.285 seconds (20 h38 min1 s),CLI74505.792 seconds (20 h41 min46 s),sampled RSS2.205 GiB,zero GPUs,peak work/output80 GiB,final output34 GiB; independent checksum audit95009 passed |Passed94946/audit94972:encoding25207.179 seconds (7 h0 min7 s),CLI25426.272 seconds (7 h3 min46 s),sampled RSS2.320 GiB,owned GPU259.138 MiB,peak work/output80 GiB,final output34 GiB |[Independently verified evidence](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972);reference hash,ordinary recovery and252.113-GiB independent readback passed. Versus native/packed baseline37.5% less disk,15.55% longer observed encoding;not an isolated factor or final default promotion |
-|18 |Full encoding not run. Conditional complete-cost projection **69.14–72.59 hours** with 16–64 GiB RAM, explicit clmul/union/native codec and stated phase-transfer assumptions |Full encoding not run. Conditional compact projection **23.56–26.62 hours**, native-file reference **28.02 hours**, including hypothetical transport |HPC: four CPU workers, one H200 for GPU (512 MiB owned cap plus context). Compact work/output **384 GiB**, native **512 GiB**, including **144 GiB** tight output. Exact principal plans, full-size RSS/runtime unmeasured. [Current RAM table, packed alternatives and sensitivities](encoding-budget-forecasts.md) |
+|18 |Full encoding not run. Conditional complete-cost projection **61.03–62.49 hours** with 16–64 GiB RAM, explicit clmul/union/native codec/native layout and stated phase/cache-transfer assumptions |Full encoding not run. Conditional compact projection **22.77–25.71 hours**, native-file reference **28.02 hours**, including hypothetical transport |HPC: four CPU workers, one H200 for GPU (512 MiB owned cap plus context). Compact work/output **384 GiB**, native **512 GiB**, including **144 GiB** tight output. Exact principal plans, full-size RSS/runtime unmeasured. [Current RAM table, packed alternatives and sensitivities](encoding-budget-forecasts.md) |
 
 [Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)
 passed94940: s18 arithmetic on2^22 values,GPU blocks plus CPU controls.
@@ -3536,9 +3539,8 @@ the50% full-workload native-share scenario pending qualified repricing.
 
 Actual-width native-layout comparison **97034 passed**:
 [64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
-Only matched64-MiB layout savings support the next conditional scenario;scalar
-defaults and the current legacy complete-cost table remain unchanged until
-[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
+Matched64-MiB layout savings now enter the separate verified97080 forecast scenario;
+scalar defaults and legacy controls remain. [Current RAM table](encoding-budget-forecasts.md).
 
 
 Next [phase-informed cost/selection replay](../experiments/streaming-phase-forecast/report.md)

@@ -1,8 +1,9 @@
 # sk-DEPIR: Lifted Reed-Solomon Secret-Key PIR
 
-Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](experiments/streaming-phase-forecast/report.md#submission97080).
-It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
-current projection tables remain the verified legacy scenario until its checks pass.
+Phase-informed forecast replay **97080 passed**:[controls and evidence](experiments/streaming-phase-forecast/report.md#verified-result97080).
+Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
+The[RAM table](docs/encoding-budget-forecasts.md) retains the legacy scenario separately.
 
 
 This repository implements the **Lift-RS online construction** from the accompanying [paper](paper.pdf), *Doubly-Efficient Secret-Key PIR with Low Storage Overhead*. It is being prepared as a readable, documented, and auditable open-source library. The paper also describes a Reed-Muller construction decoded along concatenated curves; that protocol is outside this repository's scope.
@@ -48,8 +49,10 @@ CPU callbacks take93–94% of warm phase time;the selected CPU policy reduces th
 phases44–47%. Full-workload transfer remains conditional.
 [Native host layout97034 passed](experiments/streaming-vector-layout/report.md#verified-result97034):
 64-MiB phases improve on both backends;8-MiB batches often regress,so scalar remains
-default. Next compose [qualified phase-informed forecasts](experiments/streaming-phase-forecast/report.md),
+default. The [qualified phase-informed forecasts](experiments/streaming-phase-forecast/report.md#verified-result97080) now pass all controls,
 retaining legacy controls and separating cache response from native computation.
+Next: [CPU/GPU native-worker response](experiments/streaming-coefficient-workers/report.md),
+using bounded coefficient operations rather than another full database.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
@@ -1283,3 +1286,4 @@ The [Taylor-complete distributed FFT gate](experiments/distributed-gpu-fft/repor
 independent CPU/scalar and CUDA checks; **78307 passed** all small forward/inverse
 results and transfer checks. Distributed polynomial products **passed bounded validation78321**. Next is GPU-resident working storage;
 large-product scaling, s18 arithmetic and preprocessing integration remain pending.
+

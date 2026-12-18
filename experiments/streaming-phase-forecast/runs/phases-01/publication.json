@@ -1,0 +1,1742 @@
+{
+  "job_id": "97080",
+  "revision": "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+  "rows": [
+    {
+      "s": 16,
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "seconds": 12830.80983961218,
+      "source_config": "runs/go/selection-s16-16GiB-cpu-only.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 12290723504
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.446628257632256,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12830.80983961218,
+        "union_zero_gain_seconds": 12830.80983961218,
+        "union_full_gain_seconds": 12830.80983961218,
+        "codec_zero_gain_seconds": 12830.80983961218,
+        "codec_full_gain_seconds": 12830.80983961218,
+        "layout_zero_gain_seconds": 12830.80983961218,
+        "layout_full_gain_seconds": 12830.80983961218
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "seconds": 12525.694995048105,
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12525.694995048105,
+        "union_zero_gain_seconds": 12525.694995048105,
+        "union_full_gain_seconds": 12525.694995048105,
+        "codec_zero_gain_seconds": 12525.694995048105,
+        "codec_full_gain_seconds": 12525.694995048105,
+        "layout_zero_gain_seconds": 12525.694995048105,
+        "layout_full_gain_seconds": 12525.694995048105
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "seconds": 12525.694995048105,
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12525.694995048105,
+        "union_zero_gain_seconds": 12525.694995048105,
+        "union_full_gain_seconds": 12525.694995048105,
+        "codec_zero_gain_seconds": 12525.694995048105,
+        "codec_full_gain_seconds": 12525.694995048105,
+        "layout_zero_gain_seconds": 12525.694995048105,
+        "layout_full_gain_seconds": 12525.694995048105
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "seconds": 12525.694995048105,
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12525.694995048105,
+        "union_zero_gain_seconds": 12525.694995048105,
+        "union_full_gain_seconds": 12525.694995048105,
+        "codec_zero_gain_seconds": 12525.694995048105,
+        "codec_full_gain_seconds": 12525.694995048105,
+        "layout_zero_gain_seconds": 12525.694995048105,
+        "layout_full_gain_seconds": 12525.694995048105
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "seconds": 12525.694995048105,
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12525.694995048105,
+        "union_zero_gain_seconds": 12525.694995048105,
+        "union_full_gain_seconds": 12525.694995048105,
+        "codec_zero_gain_seconds": 12525.694995048105,
+        "codec_full_gain_seconds": 12525.694995048105,
+        "layout_zero_gain_seconds": 12525.694995048105,
+        "layout_full_gain_seconds": 12525.694995048105
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "seconds": 2779.8432425405413,
+      "source_config": "runs/go/selection-s16-16GiB-gpu-available.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 12290723504
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.446628257632256,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 2779.8432425405413,
+        "union_zero_gain_seconds": 2779.8432425405413,
+        "union_full_gain_seconds": 2779.8432425405413,
+        "codec_zero_gain_seconds": 2779.8432425405413,
+        "codec_full_gain_seconds": 2779.8432425405413,
+        "layout_zero_gain_seconds": 2779.8432425405413,
+        "layout_full_gain_seconds": 2779.8432425405413
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "seconds": 2559.37370683279,
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 2559.37370683279,
+        "union_zero_gain_seconds": 2559.37370683279,
+        "union_full_gain_seconds": 2559.37370683279,
+        "codec_zero_gain_seconds": 2559.37370683279,
+        "codec_full_gain_seconds": 2559.37370683279,
+        "layout_zero_gain_seconds": 2559.37370683279,
+        "layout_full_gain_seconds": 2559.37370683279
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "seconds": 2559.37370683279,
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 2559.37370683279,
+        "union_zero_gain_seconds": 2559.37370683279,
+        "union_full_gain_seconds": 2559.37370683279,
+        "codec_zero_gain_seconds": 2559.37370683279,
+        "codec_full_gain_seconds": 2559.37370683279,
+        "layout_zero_gain_seconds": 2559.37370683279,
+        "layout_full_gain_seconds": 2559.37370683279
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "seconds": 2559.37370683279,
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 2559.37370683279,
+        "union_zero_gain_seconds": 2559.37370683279,
+        "union_full_gain_seconds": 2559.37370683279,
+        "codec_zero_gain_seconds": 2559.37370683279,
+        "codec_full_gain_seconds": 2559.37370683279,
+        "layout_zero_gain_seconds": 2559.37370683279,
+        "layout_full_gain_seconds": 2559.37370683279
+      }
+    },
+    {
+      "s": 16,
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "seconds": 2559.37370683279,
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "ResidentBytes": 17179869184
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 16.0,
+      "work_output_GiB": 20.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 2559.37370683279,
+        "union_zero_gain_seconds": 2559.37370683279,
+        "union_full_gain_seconds": 2559.37370683279,
+        "codec_zero_gain_seconds": 2559.37370683279,
+        "codec_full_gain_seconds": 2559.37370683279,
+        "layout_zero_gain_seconds": 2559.37370683279,
+        "layout_full_gain_seconds": 2559.37370683279
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "seconds": 51008.013305627785,
+      "source_config": "runs/native/selection-s17-16GiB-cpu-only.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "native",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12263452528
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.421230182051659,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 69657.83276122752,
+        "union_zero_gain_seconds": 52623.4124233302,
+        "union_full_gain_seconds": 49392.614187925356,
+        "codec_zero_gain_seconds": 51507.90133187534,
+        "codec_full_gain_seconds": 50508.12527938021,
+        "layout_zero_gain_seconds": 51921.864509673294,
+        "layout_full_gain_seconds": 50094.16210158226
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "seconds": 49196.23537395549,
+      "source_config": "runs/native/selection-s17-24GiB-cpu-only.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 19135400204
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 17.821230184286833,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 67846.05482955521,
+        "union_zero_gain_seconds": 50811.634491657904,
+        "union_full_gain_seconds": 47580.836256253075,
+        "codec_zero_gain_seconds": 49659.70582093302,
+        "codec_full_gain_seconds": 48732.76492697794,
+        "layout_zero_gain_seconds": 50103.041423109746,
+        "layout_full_gain_seconds": 48289.42932480123
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "seconds": 48829.83705097618,
+      "source_config": "runs/native/selection-s17-32GiB-cpu-only.json",
+      "retained_cap_GiB": 32,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 26007347878
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 27219355239,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 24.221230184659362,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 67479.6565065759,
+        "union_zero_gain_seconds": 50445.236168678595,
+        "union_full_gain_seconds": 47214.437933273766,
+        "codec_zero_gain_seconds": 49285.942721212465,
+        "codec_full_gain_seconds": 48373.7313807399,
+        "layout_zero_gain_seconds": 49735.21834884487,
+        "layout_full_gain_seconds": 47924.455753107475
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "seconds": 48829.83705097618,
+      "source_config": "runs/native/selection-s17-32GiB-cpu-only.json",
+      "retained_cap_GiB": 32,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 26007347878
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 27219355239,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 24.221230184659362,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 67479.6565065759,
+        "union_zero_gain_seconds": 50445.236168678595,
+        "union_full_gain_seconds": 47214.437933273766,
+        "codec_zero_gain_seconds": 49285.942721212465,
+        "codec_full_gain_seconds": 48373.7313807399,
+        "layout_zero_gain_seconds": 49735.21834884487,
+        "layout_full_gain_seconds": 47924.455753107475
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "seconds": 47181.657689822016,
+      "source_config": "runs/native/selection-s17-64GiB-cpu-only.json",
+      "retained_cap_GiB": 64,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 53495138572
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 54707145933,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 49.82123018428683,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 65831.47714542173,
+        "union_zero_gain_seconds": 48797.05680752443,
+        "union_full_gain_seconds": 45566.2585721196,
+        "codec_zero_gain_seconds": 47604.63418816213,
+        "codec_full_gain_seconds": 46758.68119148189,
+        "layout_zero_gain_seconds": 48080.62999093402,
+        "layout_full_gain_seconds": 46282.68538870999
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "seconds": 19404.187687325702,
+      "source_config": "runs/native/selection-s17-16GiB-gpu-available.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12263452531
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.421230184845626,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 19404.1876873257,
+        "union_zero_gain_seconds": 21818.306505806955,
+        "union_full_gain_seconds": 16990.068868844442,
+        "codec_zero_gain_seconds": 20255.564921421268,
+        "codec_full_gain_seconds": 18552.81045323013,
+        "layout_zero_gain_seconds": 20186.959813092188,
+        "layout_full_gain_seconds": 18621.41556155921
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "seconds": 17373.4393726694,
+      "source_config": "runs/native/selection-s17-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 19135400204
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 17.821230184286833,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 17373.4393726694,
+        "union_zero_gain_seconds": 19787.55819115066,
+        "union_full_gain_seconds": 14959.32055418814,
+        "codec_zero_gain_seconds": 18090.758765740746,
+        "codec_full_gain_seconds": 16656.119979598054,
+        "layout_zero_gain_seconds": 18061.27818740903,
+        "layout_full_gain_seconds": 16685.60055792977
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "seconds": 16763.50857190786,
+      "source_config": "runs/native/selection-s17-32GiB-gpu-available.json",
+      "retained_cap_GiB": 32,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 26007347878
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 27219355239,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 24.221230184659362,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 16763.50857190786,
+        "union_zero_gain_seconds": 19177.62739038912,
+        "union_full_gain_seconds": 14349.389753426603,
+        "codec_zero_gain_seconds": 17440.563986556008,
+        "codec_full_gain_seconds": 16086.453157259712,
+        "layout_zero_gain_seconds": 17422.834374968174,
+        "layout_full_gain_seconds": 16104.18276884755
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "seconds": 14209.147529218313,
+      "source_config": "runs/native/selection-s17-48GiB-gpu-available.json",
+      "retained_cap_GiB": 48,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 39751243225
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 40963250586,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 37.0212301844731,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 14209.147529218313,
+        "union_zero_gain_seconds": 16623.266347699573,
+        "union_full_gain_seconds": 11795.028710737057,
+        "codec_zero_gain_seconds": 14717.57932659792,
+        "codec_full_gain_seconds": 13700.71573183871,
+        "layout_zero_gain_seconds": 14749.062202110297,
+        "layout_full_gain_seconds": 13669.232856326329
+      }
+    },
+    {
+      "s": 17,
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "seconds": 12703.279478347162,
+      "source_config": "runs/native/selection-s17-64GiB-gpu-available.json",
+      "retained_cap_GiB": 64,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 7,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 53495138572
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 54707145933,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 49.82123018428683,
+      "work_output_GiB": 80.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 12703.279478347162,
+        "union_zero_gain_seconds": 15117.398296828414,
+        "union_full_gain_seconds": 10289.160659865902,
+        "codec_zero_gain_seconds": 13112.302886065583,
+        "codec_full_gain_seconds": 12294.256070628737,
+        "layout_zero_gain_seconds": 13172.797914045692,
+        "layout_full_gain_seconds": 12233.761042648632
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "seconds": 224975.86901828964,
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12099278547
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.268331247381866,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 305088.8616476008,
+        "union_zero_gain_seconds": 232146.24353295678,
+        "union_full_gain_seconds": 217805.4945036226,
+        "codec_zero_gain_seconds": 228019.00356717172,
+        "codec_full_gain_seconds": 221932.73446940767,
+        "layout_zero_gain_seconds": 227418.61899835753,
+        "layout_full_gain_seconds": 222533.11903822186
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "seconds": 224975.86901828964,
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12099278547
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.268331247381866,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 305088.8616476008,
+        "union_zero_gain_seconds": 232146.24353295678,
+        "union_full_gain_seconds": 217805.4945036226,
+        "codec_zero_gain_seconds": 228019.00356717172,
+        "codec_full_gain_seconds": 221932.73446940767,
+        "layout_zero_gain_seconds": 227418.61899835753,
+        "layout_full_gain_seconds": 222533.11903822186
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "seconds": 224975.86901828964,
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12099278547
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.268331247381866,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 305088.8616476008,
+        "union_zero_gain_seconds": 232146.24353295678,
+        "union_full_gain_seconds": 217805.4945036226,
+        "codec_zero_gain_seconds": 228019.00356717172,
+        "codec_full_gain_seconds": 221932.73446940767,
+        "layout_zero_gain_seconds": 227418.61899835753,
+        "layout_full_gain_seconds": 222533.11903822186
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "seconds": 224880.19093292675,
+      "source_config": "runs/native/selection-s18-48GiB-cpu-only.json",
+      "retained_cap_GiB": 48,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 9896767310
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 40963250586,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 9.217082811519504,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 304993.1835622379,
+        "union_zero_gain_seconds": 232050.5654475939,
+        "union_full_gain_seconds": 217709.81641825972,
+        "codec_zero_gain_seconds": 227920.7506805509,
+        "codec_full_gain_seconds": 221839.63118530266,
+        "layout_zero_gain_seconds": 227322.70692057486,
+        "layout_full_gain_seconds": 222437.6749452787
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "seconds": 219703.30811339308,
+      "source_config": "runs/native/selection-s18-64GiB-cpu-only.json",
+      "retained_cap_GiB": 64,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cpu",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 53330964588
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 54707145933,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 0,
+        "DeviceReserve": 0,
+        "CUDAPath": "",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 49.66833124682307,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 299816.30074270425,
+        "union_zero_gain_seconds": 226873.68262806017,
+        "union_full_gain_seconds": 212532.933598726,
+        "codec_zero_gain_seconds": 222604.55231822497,
+        "codec_full_gain_seconds": 216802.06390856125,
+        "layout_zero_gain_seconds": 222133.16340310714,
+        "layout_full_gain_seconds": 217273.45282367902
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "seconds": 92557.06823211741,
+      "source_config": "runs/native/selection-s18-16GiB-gpu-available.json",
+      "retained_cap_GiB": 16,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 12099278547
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 13475459892,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 11.268331247381866,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 92557.06823211741,
+        "union_zero_gain_seconds": 102136.62564350032,
+        "union_full_gain_seconds": 82977.5108207345,
+        "codec_zero_gain_seconds": 97054.46681515982,
+        "codec_full_gain_seconds": 88059.669649075,
+        "layout_zero_gain_seconds": 95814.91464363741,
+        "layout_full_gain_seconds": 89299.2218205974
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "seconds": 90396.27272030462,
+      "source_config": "runs/native/selection-s18-24GiB-gpu-available.json",
+      "retained_cap_GiB": 24,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 18971226220
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 20347407565,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 17.668331246823072,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 90396.27272030462,
+        "union_zero_gain_seconds": 99975.83013168753,
+        "union_full_gain_seconds": 80816.71530892172,
+        "codec_zero_gain_seconds": 94745.51732352086,
+        "codec_full_gain_seconds": 86047.02811708841,
+        "layout_zero_gain_seconds": 93567.19483782943,
+        "layout_full_gain_seconds": 87225.35060277981
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "seconds": 88235.4772081774,
+      "source_config": "runs/native/selection-s18-32GiB-gpu-available.json",
+      "retained_cap_GiB": 32,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 25843173894
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 27219355239,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 24.0683312471956,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 88235.4772081774,
+        "union_zero_gain_seconds": 97815.0346195603,
+        "union_full_gain_seconds": 78655.9197967945,
+        "codec_zero_gain_seconds": 92436.56783154588,
+        "codec_full_gain_seconds": 84034.38658480892,
+        "layout_zero_gain_seconds": 91319.47503169435,
+        "layout_full_gain_seconds": 85151.47938466044
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "seconds": 84573.00308980091,
+      "source_config": "runs/native/selection-s18-48GiB-gpu-available.json",
+      "retained_cap_GiB": 48,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 39587069241
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 40963250586,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 36.86833124700934,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 84573.00308980091,
+        "union_zero_gain_seconds": 94152.56050118379,
+        "union_full_gain_seconds": 74993.44567841798,
+        "codec_zero_gain_seconds": 88522.97780993767,
+        "codec_full_gain_seconds": 80623.02836966413,
+        "layout_zero_gain_seconds": 87509.6672228899,
+        "layout_full_gain_seconds": 81636.33895671193
+      }
+    },
+    {
+      "s": 18,
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "seconds": 81984.37621253928,
+      "source_config": "runs/native/selection-s18-64GiB-gpu-available.json",
+      "retained_cap_GiB": 64,
+      "options": {
+        "FieldCodec": "native",
+        "CPUArithmetic": "clmul",
+        "ResidentFormat": "serialized",
+        "ResidentScope": "pipeline",
+        "VectorLayout": "native",
+        "GPUBlocks": true,
+        "FieldPacking": "byte",
+        "DiskMode": "reuse",
+        "Backend": "cuda",
+        "Workers": 4,
+        "Prefix": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 6,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union"
+        },
+        "Full": {
+          "TileBytes": 67108864,
+          "TransposeEdge": 2048,
+          "FuseLevels": 5,
+          "TaylorReads": "coalesced",
+          "TaylorSnapshot": "union",
+          "ResidentBytes": 53330964588
+        },
+        "Output": {
+          "RecordPacking": "byte",
+          "Mode": "bucket",
+          "BucketBits": 12,
+          "TagBytes": 4194304,
+          "BucketBytes": 262144,
+          "ChunkBytes": 65536
+        },
+        "HostBufferLimit": 54707145933,
+        "BackendHostReserve": 33554432,
+        "DeviceMemoryLimit": 536870912,
+        "DeviceReserve": 67108864,
+        "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+        "CUDADevice": 0
+      },
+      "cache_GiB": 49.66833124682307,
+      "work_output_GiB": 384.0,
+      "sensitivity_seconds": {
+        "zero_arithmetic_gain_seconds": 81984.37621253927,
+        "union_zero_gain_seconds": 91563.93362392217,
+        "union_full_gain_seconds": 72404.81880115636,
+        "codec_zero_gain_seconds": 85756.86288623448,
+        "codec_full_gain_seconds": 78211.88953884406,
+        "layout_zero_gain_seconds": 84816.90528865837,
+        "layout_full_gain_seconds": 79151.8471364202
+      }
+    }
+  ],
+  "scope": "Verified metadata selection and conditional complete-cost predictions,not measured encoding."
+}

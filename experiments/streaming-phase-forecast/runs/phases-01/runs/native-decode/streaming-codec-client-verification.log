@@ -1,0 +1,71 @@
+{
+  "status": "verified",
+  "job_id": "96928",
+  "revision": "49abf6936f1905b125befc0cc4ffa7414a681c9f",
+  "source_files": 1534,
+  "payloads": 300,
+  "controller_seconds": 92.06162994200713,
+  "rows": [
+    {
+      "backend": "cpu",
+      "codec": "go",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.2661440050000001,
+      "max_owned_device_bytes": 0,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    },
+    {
+      "backend": "cpu",
+      "codec": "native",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.226480765,
+      "max_owned_device_bytes": 0,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    },
+    {
+      "backend": "cpu",
+      "codec": "native-decode",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.230746145,
+      "max_owned_device_bytes": 0,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    },
+    {
+      "backend": "cuda",
+      "codec": "go",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.971816761,
+      "max_owned_device_bytes": 6442520,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    },
+    {
+      "backend": "cuda",
+      "codec": "native",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.378105705,
+      "max_owned_device_bytes": 6442520,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    },
+    {
+      "backend": "cuda",
+      "codec": "native-decode",
+      "canonical_checks": 4,
+      "recoveries": 4,
+      "wide_coefficient_checks": 6,
+      "validation_seconds": 1.389659044,
+      "max_owned_device_bytes": 6442520,
+      "scope": "Focused integration checks,not full-size runtime/default promotion."
+    }
+  ],
+  "limitations": "Focused option/factory/source-binding/recovery and independent CPU/GPU output/wide private-I/O checks. Tiny API times are validation costs,not evidence of full-size codec benefit. Existing performance evidence96926 remains separate;Go defaults/forecast08 unchanged."
+}

@@ -1,40 +1,119 @@
 # Conditional encoding forecasts by RAM allowance
 
-Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
-It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
-current projection tables remain the verified legacy scenario until its checks pass.
+Updated December 18, 2026, STREAM-122. **Phase-informed scenario97080 passed**
+[all controls and configuration replays](../experiments/streaming-phase-forecast/report.md#verified-result97080).
+[Selected costs and explicit options](../experiments/streaming-phase-forecast/runs/phases-01/publication.json),
+[all30 retained selections](../experiments/streaming-phase-forecast/runs/phases-01/forecast-selection.json),
+[raw621 scenarios](../experiments/streaming-phase-forecast/runs/phases-01/),
+[active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100).
+These are complete-cost hypotheses with exact principal-resource admission,
+**not measured encoding times at these RAM budgets**. Full s18 encoding remains
+unrun. Keep [complete measurements](encoding-status.md) separate;API defaults
+remain unchanged. Explicit projection configurations are available to applications.
 
+## Reference environment and accounting
 
-December 18, 2026, STREAM-119. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
-[verified codec forecasts97028](../experiments/streaming-codec-forecast/report.md#verified-result97028),
-[all s16–s18 phase comparisons](../experiments/streaming-codec-forecast/runs/cohorts-01/comparison.json),
-[original cohort choices](../experiments/streaming-codec-forecast/runs/cohorts-01/codec-selection.json),
-[current retained-configuration selections97030](../experiments/streaming-config-selection/runs/selection-01/forecast-selection.json).
-These are complete-cost hypotheses with exact resource admission, **not measured
-encoding times at these RAM budgets**. Full s18 encoding remains unrun. Library
-defaults are unchanged; exported configurations are explicit projection opt-ins.
-Measured complete runs remain in [the primary scaling reference](encoding-status.md).
+The reference is **HPC Xeon6710E,four CPU workers**,with **one H200** for GPU
+assistance (512 MiB owned-device cap,context extra). Other CPUs/GPUs/worker counts
+remain uncalibrated. RAM is the total planning allowance:20% headroom(minimum2 GiB),
+256 MiB transport reserve and4 MiB verified source chunks included. Principal
+buffers do not establish total RSS/OS file-cache requirements on commodity clients.
+Transport assumes effective100 MiB/s input/output,5 ms/fetch and50 ms/commit,
+without overlap;at s18 this adds about2.35 hours. Existing warm input service may
+also remain inside the measured baseline;this is not measured network latency.
 
-The reference hardware is **HPC Xeon 6710E, four CPU workers**, with one **H200**
-for GPU-assisted choices (512 MiB owned device cap, driver/context extra). No
-consumer CPU/GPU prediction or other worker count is established. RAM is the total
-planning allowance: 20% headroom (minimum 2 GiB), a 256 MiB transport reserve and
-4 MiB verified source chunks are included. Actual RSS/file-cache behavior is not
-proved by the principal-buffer ledger. Transport assumes effective 100 MiB/s input
-and output, 5 ms per fetch and 50 ms commit, without overlap. At s18 it adds about
-2.35 hours; these complete times differ from encoding-only measurements.
+## Current component-informed scenario
 
-## Current scenarios
+The separate97080 scenario reserves modeled CPU callback computation outside the
+cache response. Its93% reference native-work share is informed by aggregate warm
+row/column phases97032,**not a measured whole-workload/cache/prefix fraction**.
+Arithmetic savings apply only to that native portion. This avoids counting cache
+and arithmetic savings against the same work;it remains a composition hypothesis.
 
-Compact s17/s18 uses explicit clmul CPU arithmetic and union Taylor snapshots in
-the conditional nominal model, plus explicit native private-field conversion.
-CPU s17/s18 and GPU s18 select decode+encode; GPU s17 selects decode-only.
-The latter difference is small and not proof of a universal winner. GPU clmul refers to the same host policy used by
-the evidence, **not a new device arithmetic speedup**. Native-file reference
-retains its original packed policy. All entries below are projected hours.
-The table uses97030's verified shared selection among known fitting configs,
-retaining their earlier caps; raw97028 per-budget projections remain linked.
-This changes which calibrated configuration is chosen,not the measured cache curve.
+Compact s17/s18 uses explicit clmul arithmetic,union Taylor sources and native
+private-field conversion. Native layout receives only matched64-MiB layout-clock
+savings97034,with half transfer;callback/I/O/fsync variation earns no layout gain.
+CPU callback work remains excluded from layout credit. Small batches retain scalar
+layout because most8-MiB samples regressed. Taylor and codec receive independent
+half-transferred phase-only gains. The chosen CPU/GPU native-layout cohorts both
+use decode+encode at s17/s18;this does not promote a library default. Clmul on the
+GPU path describes its host policy,not faster device arithmetic.
+
+| Total host RAM | s17 CPU compact | s17 GPU compact | s18 CPU compact | s18 GPU compact |
+|---|---|---|---|---|
+| 16 GiB | 14.17 hours | 5.39 hours | 62.49 hours | 25.71 hours |
+| 24 GiB | 13.67 hours | 4.83 hours | 62.49 hours | 25.11 hours |
+| 32 GiB | 13.56 hours | 4.66 hours | 62.49 hours | 24.51 hours |
+| 48 GiB | 13.56 hours | 3.95 hours | 62.47 hours | 23.49 hours |
+| 64 GiB | 13.11 hours | 3.53 hours | 61.03 hours | 22.77 hours |
+
+Native-file GPU reference remains **28.02 hours at s18** across these allowances;
+its scalar/packed policy receives no union/codec/layout gain. CPU-only excludes
+CUDA;GPU-available compares admitted CPU/GPU alternatives. At s16,prior forecasts
+remain3.56 hours CPU/0.77 hours GPU at16 GiB and3.48/0.71 hours at24–64 GiB.
+CPU s16 is a weak projection from an older CPU s15 anchor,not a full CPU s16 run.
+No s16 union/layout gain is invented.
+
+The shared selector retains known faster fitting configurations:CPU s17 retains
+its32-GiB cap at48 GiB;CPU s18 retains its16-GiB cap at24/32 GiB. Additional RAM
+is not forced into cache when noisy measured cache curves predict a slower result.
+This is selection among explicit configurations,not smoothed measurements.
+
+## Memory and disk trade-offs
+
+Compact private work plus growing output requires **80 GiB at s17/384 GiB at s18**;
+native-file requires128/512 GiB. Tight output34/144 GiB is already included in
+these combined peaks. More RAM does not automatically remove file extents. A
+streamed final output does not replace internal random-access work files. Allow
+filesystem margin and remote output storage;full-size RSS remains unmeasured.
+
+Maximum offered serialized cache at16/24/32/48/64 GiB total RAM is11.42/17.82/
+24.22/37.02/49.82 GiB at s17 and11.27/17.67/24.07/36.87/49.67 GiB at s18.
+The selector can choose less. Native arithmetic-word and serialized byte caches
+have different coverage per GiB;private-file representation is a separate choice.
+Layout adds no principal host/device/disk payload;union metadata is at most1 KiB
+within existing reserves. Native codecs retain existing conversion staging.
+
+## Independent sensitivities and limitations
+
+Each value below varies one gain while keeping the selected configuration and
+all other assumptions fixed. Values span16–64 GiB target allowances;they are
+**neither confidence intervals nor conservative bounds**,and are not re-ranked
+under the changed assumption. See the selected raw sensitivities above.
+
+| Separate s18 sensitivity | CPU-only | GPU-assisted |
+|---|---|---|
+| Zero arithmetic gain,unchanged native-work floor |83.28–84.75 hours |22.77–25.71 hours |
+| Zero union gain |63.02–64.49 hours |25.43–28.37 hours |
+| Full union transfer |59.04–60.50 hours |20.11–23.05 hours |
+| Zero codec gain |61.83–63.34 hours |23.82–26.96 hours |
+| Full codec transfer |60.22–61.65 hours |21.73–24.46 hours |
+| Zero layout gain |61.70–63.17 hours |23.56–26.62 hours |
+| Full layout transfer |60.35–61.81 hours |21.99–24.81 hours |
+
+Cache curves preserve every normalized observation,including regressions:
+[96875/96878](../experiments/streaming-coupled-s17/report.md#verified-result96878).
+[96891](../experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
+prices field-matched CPU callbacks;[96893](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
+supports additive savings only at bounded geometry. [97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
+and[97034](../experiments/streaming-vector-layout/report.md#verified-result97034)
+measure true-width vector phases,not whole-database behavior.
+[96922](../experiments/streaming-union-client/report.md#verified-result96922) and
+[96926](../experiments/streaming-union-codec/report.md#verified-result96926) supply
+Taylor-only union/codec ratios;complete timings were mixed,so transpose noise
+receives no gain. [96928](../experiments/streaming-codec-client/report.md#verified-result96928)
+checks all codec CPU/GPU outputs. Combined prefix/full geometry,cache/storage
+interaction,cold I/O and transfer of all these component gains remain uncertain.
+No consumer prediction,other worker-count speedup,CPU native-file result or full
+s18 runtime is established. Metadata control success proves cost/configuration
+composition,not a universal fastest implementation or TRL5 acceptance.
+
+## Legacy reference retained separately
+
+The prior97028/97030 scenario assumes50% native share and applies cache response
+to the complete coefficient cost before arithmetic savings. It is retained for
+historical reproduction;its different composition must not be ranked against the
+new scenario as though they were distinct implementation choices.
 
 | Total host RAM allowance | s17 CPU compact | s17 GPU compact | s18 CPU compact | s18 GPU compact | s18 GPU native-file reference |
 |---|---|---|---|---|---|
@@ -44,153 +123,34 @@ This changes which calibrated configuration is chosen,not the measured cache cur
 |48 GiB |14.44 hours |4.09 hours |72.53 hours |24.31 hours |28.02 hours |
 |64 GiB |13.36 hours |3.65 hours |69.14 hours |23.56 hours |28.02 hours |
 
-Compact peak private work/output disk is **80 GiB at s17** and **384 GiB at s18**;
-native-file is 128 GiB / 512 GiB. Tight encoded output (34 GiB / 144 GiB) is already
-included in those combined peaks. More RAM does not automatically remove file
-extents. Allow separate filesystem margin and remote output storage. Union reuses
-the same staging admission/device cap/disk layout; no additional RAM saving is
-priced. Its map/kernel metadata is at most 1 KiB within backend/runtime reserves.
-
-Small reversals as RAM grows reflect noisy cache curves and a bounded search,
-not a claim that extra RAM must slow encoding. Preserve a previously fitting
-configuration instead of chasing tiny differences. The maximum offered serialized
-cache at s18 is 11.27 / 17.67 / 24.07 / 36.87 / 49.67 GiB across the five allowances;
-the CPU model sometimes chooses less. At s17 it is 11.42 / 17.82 / 24.22 / 37.02 /
-49.82 GiB. Cache representation and private-file representation are separate.
-
-## Evidence and uncertainty
-
-Verified [96875/96878 cache curves](../experiments/streaming-coupled-s17/report.md#verified-result96878)
-cover fields 16/17/18. Field18 retains all three observations, normalized against
-each run/repeat baseline; [samples and ranges](../experiments/streaming-complete-forecast/runs/forecast-08/response-evidence.json)
-are preserved. The earlier small GPU partial-cache gain did not repeat, so the
-model does not select fastest samples or call their spread a confidence bound.
-
-[96891](../experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
-measures CPU row/column callback gains at true s17/s18 vector lengths. They apply
-to an **assumed 50% native share of complete row/column phase time**. The complete
-phase also includes I/O/packing. [97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
-now measures93–94% callback share in warm actual-width reference batches;its
-transfer to whole workloads/cache coverages remains conditional. The table still
-uses50% until a separate component-informed scenario is composed. Existing
-transpose, pointwise, setup, output and transport receive no arithmetic gain.
-[96893](../experiments/streaming-coupled-arithmetic/report.md#verified-result96893)
-supports additive row/column savings at representative cache fractions; it does
-not determine full-size compute share.
-
-[96922](../experiments/streaming-union-client/report.md#verified-result96922)
-passes CPU/GPU coefficient, byte-I/O/cache, independent output and resource checks.
-Taylor improves 15–17% CPU and 36–39% GPU, but two complete CPU components regress
-slightly because transpose timing varies. Only the Taylor-phase response is used.
-The model assumes **50% of that relative gain transfers to full-size geometry**;
-this is an explicit scenario, not fitted calibration. Sparse degrees, ticket sizes,
-source reuse, storage and cache interaction differ. No other phase receives a
-union gain. Private I/O calls/bytes and output storage remain unchanged.
-
-With CPU arithmetic fixed at the nominal assumption, **zero union gain** leaves
-s18 CPU at 72.01–75.57 hours and GPU compact at 27.56–30.82 hours; **full Taylor-gain
-transfer** gives 67.87–71.43 hours CPU / 21.65–24.91 hours GPU. The table uses the
-middle scenario. Zero CPU arithmetic gain remains a separate sensitivity in the
-grid. These are not confidence intervals or conservative runtime bounds. The
-best fitting packed alternative and zero/full transfer values accompany every row.
-No portable CPU-union, native-file union or s16 union complete cost is invented.
-
-At low s18 RAM, compact-union and native-file nominal times are close; uncertain
-phase transfer can reverse their ordering. Preserve both when disk permits.
-A storage cap can exclude native-file explicitly. At larger modest-server RAM,
-compact benefits more from partial caching, still with unmeasured complete-geometry
-response. No full-size benchmark is required at every point to use these qualified
-hypotheses; neither do they establish a universal fastest configuration.
+[Legacy codec grids](../experiments/streaming-codec-forecast/runs/cohorts-01/),
+[legacy retained selections97030](../experiments/streaming-config-selection/runs/selection-01/forecast-selection.json).
+Historical forecast02–08 and Go/native-scalar/decode-only controls remain intact.
+The97080 study reproduces54 legacy rows,27 zero-layout rows and135 matched
+layout/scalar resource-dominance rows. Dominance is conditional on the model;
+scalar is still available when the layout transfer does not hold.
 
 ## Configuration and reproduction
 
-The tool accepts explicit 16–128 GiB RAM allowances and a private-disk cap. Current
-coverage is HPC-specific; callers must check `StreamingCPUArithmeticAvailable("clmul")`
-before offering clmul variants on another architecture, and provide only available
-GPU variants. Ordinary planning initializes neither native code nor CUDA. CPU-only
-selection excludes CUDA, GPU-available compares admitted CPU/GPU alternatives.
-Unknown hardware, worker counts, schedules and layouts remain uncalibrated.
+The shared planner accepts total RAM/headroom,device/private-disk/transport limits
+and explicit CPU/GPU options. See[client selection](streaming-client.md) and
+[generic transport API](streaming-transport.md);`pir-encode` remains a local-file CLI.
+Check`StreamingCPUArithmeticAvailable("clmul")` before offering that policy.
+Only include GPU variants when the client has a supported GPU. Unknown costs are
+uncalibrated,not zero. A fully resident32-core CPU measurement is not a memory-only
+comparison against these four-worker forecasts.
 
-`--native-phase-share` and `--taylor-gain-transfer` expose the two assumptions.
-`--taylor-snapshot packed` excludes union and reproduces the earlier arithmetic-only
-policy; `--cpu-arithmetic portable` also excludes union prices measured under clmul.
-`--allow-projection-configs` explicitly exports exact option/cost cases for the
-public client. Per-transform `TaylorSnapshot` / CLI `-taylor-snapshot` retain both
-implementation modes; [usage and limits](streaming-client.md#explicit-taylor-snapshot-selection).
-API defaults remain packed. Generic input/output adapters are unchanged.
+The[forecast generator](../experiments/streaming-complete-forecast/run.py) retains
+`--native-phase-share`,`--cache-composition`,`--vector-layout`,
+`--layout-gain-transfer`,`--taylor-gain-transfer`,`--codec-gain-transfer`,
+`--field-codec`,`--cpu-arithmetic`,`--taylor-snapshot` and
+`--allow-projection-configs`. Default generator arguments reproduce legacy prices;
+changed assumptions carry distinct model environment identities. API defaults
+remain portable/Go/scalar/packed unless explicitly selected. Faster fitting known
+alternatives stay available;unknown runtime cost is not free improvement.
 
-At s16, prior conditional full-cache forecasts remain about 3.48 hours CPU /
-0.71 hours GPU at 24 GiB total RAM, with a 16 GiB native cache and 20 GiB work/output
-disk. CPU s16 is a weak projection from an older CPU s15 anchor, not a measured
-full CPU s16 streaming run. No union response is applied at that field.
-
-Historical forecasts02–08 remain retained with source hashes and assumptions.
-The current codec projections are the verified97028 cohorts. Their Go control
-reproduces all135 forecast08 rows within1e-8 seconds; the27-row zero-codec control
-also matches. This verifies model composition/configuration, not target runtimes.
-
-## Codec evidence and retained controls
-
-[96926](../experiments/streaming-union-codec/report.md#verified-result96926)
-measures Go/native/native-decode on both backends. Native conversion improves
-Taylor5–8% CPU /18–20% GPU; complete-policy rankings are mixed. The new forecasts
-apply **50% of the matched Taylor-only codec gain to the phase remaining after
-cache/union adjustments**, avoiding double counting. No other phase gains.
-Separate `--codec-gain-transfer` zero/full scenarios retain the uncertainty;
-these are not confidence bounds. Full-size codec benefit remains unmeasured.
-[96928](../experiments/streaming-codec-client/report.md#verified-result96928)
-passes all policies' CPU/GPU output, wide conversion, binding and ordinary recovery.
-API defaults remain Go; codecs are explicit flags/configuration options.
-
-With other assumptions fixed, zero codec gain retains s18 CPU69.94–73.50 hours /
-GPU24.61–27.86 hours; full codec transfer gives CPU68.33–71.81 hours /
-GPU22.51–25.37 hours. The main table uses half transfer. These are separate from
-the union and row/column sensitivities above. Private disk and principal host/
-device budgets are unchanged; no new memory saving is claimed.
-
-The known Go-codec control is preserved for every RAM allowance:
-
-| Total host RAM | s17 CPU compact, Go codec | s17 GPU compact, Go codec | s18 CPU compact, Go codec | s18 GPU compact, Go codec |
-|---|---|---|---|---|
-|16 GiB |16.00 hours |5.84 hours |73.43 hours |27.86 hours |
-|24 GiB |14.80 hours |5.22 hours |73.46 hours |27.20 hours |
-|32 GiB |14.56 hours |5.03 hours |73.50 hours |26.53 hours |
-|48 GiB |14.61 hours |4.24 hours |73.37 hours |25.41 hours |
-|64 GiB |13.48 hours |3.77 hours |69.94 hours |24.61 hours |
-
-[97030 passed](../experiments/streaming-config-selection/report.md#verified-result97030)
-the shared selector on all30 CPU-only/GPU-available target budgets and tiny actual
-CPU/GPU streamed outputs. It retains the faster32-GiB s17 CPU configuration at
-48 GiB and the16-GiB s18 CPU configuration at24/32 GiB. These are real admitted
-configuration choices,not smoothed measurements. Raw per-budget97028 values and
-all Go controls remain saved; API defaults and full encoding measurements stay unchanged.
-
-Shared configuration-selection gate **97030 passed**:
-[exact source/input/output/resource evidence](../experiments/streaming-config-selection/report.md#verified-result97030).
-The current table uses its retained-configuration envelope. Next measure true-width
-row/column file/layout/callback costs to check the unmeasured50% native-share assumption.
-
-
-[Actual-width vector-phase evidence97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
-now verifies both backends. Next compare existing native layout at these shapes,
-then compose a component-informed CPU scenario while retaining50% reference share,
-cache/storage-transfer uncertainty and raw controls. No new full encoding is planned.
-
-Actual-vector phase comparison **97032 passed**:
-[CPU callback shares93–94%,GPU host-layout shares62–66%,and exact limitations](../experiments/streaming-vector-phase/report.md#verified-result97032).
-These support the next conditional CPU scenario and actual-width layout comparison.
-Current table values retain50% full-workload native share;no full-size runtime was measured.
-
-Actual-width native-layout comparison **97034 passed**:
-[64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
-Only matched64-MiB layout savings support the next conditional scenario;scalar
-defaults and the current legacy complete-cost table remain unchanged until
-[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
-
-
-The next [phase-informed scenario study](../experiments/streaming-phase-forecast/report.md)
-retains this legacy table as a control. It reserves modeled CPU callback work
-outside cache response and composes only64-MiB layout-only gains after arithmetic.
-The93% component-informed share,half layout transfer and whole-workload/cache/
-prefix uncertainty will be reported separately once metadata controls pass.
-No new full encoding or automatic default change is implied.
+Reproduce the verified study with its frozen revision and[runner](../experiments/streaming-phase-forecast/run.py).
+Verify saved evidence with`python3 -B experiments/streaming-phase-forecast/analyze.py`,
+then render this table using`python3 -B experiments/streaming-phase-forecast/publish.py`.
+Next inspect native worker response of the selected coefficient operation on both
+backends;[bounded plan](../experiments/streaming-coefficient-workers/report.md).

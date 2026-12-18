@@ -1,6 +1,6 @@
 # Phase-informed streaming forecasts
 
-STREAM-121, December18,2026 UTC. **Submitted97080; complete scenario controls pending.**
+STREAM-121, December18,2026 UTC. **Verified97080; all scenario controls passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py), [local preflight](local-preflight.json),
 [shared model](../streaming-complete-forecast/model.py),
@@ -123,3 +123,33 @@ Results: `runs/phases-01/`; log: `slurm-97080.log`. Four CPU cores,16 GiB
 requested RAM,zero GPUs;guards and deadlines above remain active. Actual frozen
 invocation passed27 metadata rows before submission;no numerical encoding.
 Ignored completion notifier registered;no job monitoring or result claim.
+
+## Verified result97080
+
+[Receipt](submission.json),[results](runs/phases-01/results.json),
+[analysis](runs/phases-01/analysis.json),[all30 retained selections](runs/phases-01/forecast-selection.json),
+[selected options and sensitivities](runs/phases-01/publication.json),
+[table](runs/phases-01/table.md),[table renderer](publish.py),[Slurm log](slurm-97080.log).
+Source `ddb1617da2d67f29aa978f2e730257e9fb6dc44c`. All621 scenarios,54 legacy,
+27 zero-layout and135 matched scalar/layout controls pass;all30 retained budget
+choices and strict resource/configuration replays pass. Source1561 inputs and441
+payload seals verified;12 commands exit0,no resource guard triggered.
+
+Controller131.469 seconds,maximum sampled command RSS339.66 MiB(cold build),
+zero GPUs. HPC4 CPU cores/16 GiB requested RAM. Metadata/results take about30 MiB;
+no target16–64-GiB caches or numerical domain arrays were allocated. Cold build21.07
+seconds;model/selection timings do not measure numerical encoding. Profiles are
+not applicable to this metadata-only job;all earlier numerical profiles retained.
+
+The current component-informed table is now published in both the[RAM reference](../../docs/encoding-budget-forecasts.md)
+and[main scaling reference](../../docs/encoding-status.md). Legacy50%/whole-response
+prices remain separately labeled. At16–64 GiB total client RAM,s18 projects
+61.03–62.49 hours CPU-only and22.77–25.71 hours GPU-assisted. Native-file GPU stays
+28.02 hours,with512 GiB work/output versus384 GiB compact. Scalar small-batch and
+all implementation flags/defaults remain unchanged. CPU s18 retains the16-GiB
+configuration at24/32 GiB;no extra RAM is forced into a slower modeled cache.
+
+These are conditional complete costs,not measured full s18 encoding or confidence
+bounds. Native callback share,prefix/cache response and phase-transfer hypotheses
+remain explicit. Next:[native worker comparison](../streaming-coefficient-workers/report.md)
+on both backends,to identify compute sensitivity without another full database run.

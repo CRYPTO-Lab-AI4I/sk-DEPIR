@@ -1,0 +1,3132 @@
+{
+  "status": "verified",
+  "job_id": "97080",
+  "revision": "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+  "source_files": 1561,
+  "sealed_payloads": 441,
+  "controller_seconds": 131.46883134701056,
+  "controls": {
+    "legacy_rows": 54,
+    "zero_layout_rows": 27,
+    "dominance_rows": 135,
+    "scope": "Exact model/resource controls,not measured full encoding or unconditional layout dominance."
+  },
+  "rows": [
+    {
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 0,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12290723504,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 12290723504
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13465849521,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 13475459889,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 12830.80983961218,
+          "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-16GiB-cpu-only.json",
+      "uncalibrated": 3897
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 12525.694995048105,
+          "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "uncalibrated": 3825
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 12525.694995048105,
+          "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "uncalibrated": 4257
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 12525.694995048105,
+          "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "uncalibrated": 4257
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 12525.694995048105,
+          "Provenance": "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-cpu-only.json",
+      "uncalibrated": 4401
+    },
+    {
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 0,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12290723504,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 12290723504
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13465849521,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 13475459889,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 2779.8432425405413,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-16GiB-gpu-available.json",
+      "uncalibrated": 6819
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 2559.37370683279,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "uncalibrated": 6675
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 2559.37370683279,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "uncalibrated": 7107
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 2559.37370683279,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "uncalibrated": 7107
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 1,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 17179869184,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 16,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 2,
+              "CountBytes": 8,
+              "ExtensionBytes": 4,
+              "K": 918672421,
+              "N": 4294967296,
+              "Polynomial": 65581,
+              "Delta": 2048,
+              "Omega": 65536,
+              "POffset": 33,
+              "SpectrumOffset": 3674689721,
+              "Bytes": 20854558905
+            },
+            "Options": {
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "ResidentBytes": 17179869184
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 18354995201,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 4194304,
+            "InputStagingBytes": 33554433,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 21474836480,
+            "ArtifactBytes": 20854558905,
+            "PackedInputBytes": 1837344842,
+            "PackedOutputBytes": 8589934592,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 52757068035
+          },
+          "HostBytes": 18364605569,
+          "CodeRangeBytes": 4353440,
+          "MessageRangeBytes": 4208352,
+          "LocalFileBytes": 21474836480
+        },
+        "Estimate": {
+          "Seconds": 2559.37370683279,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=16,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s16 applied to target s16;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 16,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/go/selection-s16-24GiB-gpu-available.json",
+      "uncalibrated": 7251
+    },
+    {
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12263452528,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "native",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12263452528
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13464792945,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 13475459889,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 51008.013305627785,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-16GiB-cpu-only.json",
+      "uncalibrated": 11691
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 6,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 19135400204,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 19135400204
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 20336740621,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 20347407565,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 49196.23537395549,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-24GiB-cpu-only.json",
+      "uncalibrated": 11637
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 7,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 26007347878,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 26007347878
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 27219355239,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 27208688295,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 27219355239,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 48829.83705097618,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-32GiB-cpu-only.json",
+      "uncalibrated": 12879
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 7,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 26007347878,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 26007347878
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 27219355239,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 27208688295,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 27219355239,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 48829.83705097618,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-32GiB-cpu-only.json",
+      "uncalibrated": 12825
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 9,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 53495138572,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 53495138572
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 54707145933,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 54696478989,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 54707145933,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 47181.657689822016,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-64GiB-cpu-only.json",
+      "uncalibrated": 13203
+    },
+    {
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12263452531,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12263452531
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13464792948,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 13475459892,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 19404.187687325702,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-16GiB-gpu-available.json",
+      "uncalibrated": 16350
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 6,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 19135400204,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 19135400204
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 20336740621,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 20347407565,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 17373.4393726694,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-24GiB-gpu-available.json",
+      "uncalibrated": 16260
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 7,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 26007347878,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 26007347878
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 27219355239,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 27208688295,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 27219355239,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 16763.50857190786,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-32GiB-gpu-available.json",
+      "uncalibrated": 17466
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 8,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 39751243225,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 39751243225
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 40963250586,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 40952583642,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 40963250586,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 14209.147529218313,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-48GiB-gpu-available.json",
+      "uncalibrated": 17376
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 9,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 53495138572,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 17,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 3876566203,
+              "N": 17179869184,
+              "Polynomial": 131081,
+              "Delta": 1,
+              "Omega": 131074,
+              "POffset": 53,
+              "SpectrumOffset": 15506264869,
+              "Bytes": 152945218341
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 7,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 53495138572
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 54707145933,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 54696478989,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 8388608,
+            "InputStagingBytes": 17825793,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 85899345920,
+            "ArtifactBytes": 152945218341,
+            "PackedInputBytes": 8237703182,
+            "PackedOutputBytes": 36507222016,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 283589882675
+          },
+          "HostBytes": 54707145933,
+          "CodeRangeBytes": 5361184,
+          "MessageRangeBytes": 4257184,
+          "LocalFileBytes": 85899345920
+        },
+        "Estimate": {
+          "Seconds": 12703.279478347162,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=17,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s17 applied to target s17;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 17,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s17-64GiB-gpu-available.json",
+      "uncalibrated": 17718
+    },
+    {
+      "RAM_GiB": 16,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12099278547,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12099278547
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13461051092,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 13475459892,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 224975.86901828964,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "uncalibrated": 11691
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12099278547,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12099278547
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13461051092,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 13475459892,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 224975.86901828964,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "uncalibrated": 11637
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12099278547,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12099278547
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13461051092,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 13475459892,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 224975.86901828964,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-16GiB-cpu-only.json",
+      "uncalibrated": 12879
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 8,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 9896767310,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 9896767310
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 40963250586,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 11258539855,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 11272948655,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 224880.19093292675,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-48GiB-cpu-only.json",
+      "uncalibrated": 12825
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "cpu-only",
+      "choice": {
+        "Configuration": 9,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 53330964588,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cpu",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 53330964588
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 54707145933,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 0,
+              "DeviceReserve": 0,
+              "CUDAPath": "",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 54692737133,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 0,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 54707145933,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 219703.30811339308,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-64GiB-cpu-only.json",
+      "uncalibrated": 13203
+    },
+    {
+      "RAM_GiB": 16,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 5,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 17179869184,
+            "HeadroomBytes": 3435973836
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 12099278547,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 12099278547
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 13475459892,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 13461051092,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 13475459892,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 92557.06823211741,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-16GiB-gpu-available.json",
+      "uncalibrated": 16350
+    },
+    {
+      "RAM_GiB": 24,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 6,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 25769803776,
+            "HeadroomBytes": 5153960755
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 18971226220,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 18971226220
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 20347407565,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 20332998765,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 20347407565,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 90396.27272030462,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-24GiB-gpu-available.json",
+      "uncalibrated": 16260
+    },
+    {
+      "RAM_GiB": 32,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 7,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 34359738368,
+            "HeadroomBytes": 6871947673
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 25843173894,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 25843173894
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 27219355239,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 27204946439,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 27219355239,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 88235.4772081774,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-32GiB-gpu-available.json",
+      "uncalibrated": 17466
+    },
+    {
+      "RAM_GiB": 48,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 8,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 51539607552,
+            "HeadroomBytes": 10307921510
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 39587069241,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 39587069241
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 40963250586,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 40948841786,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 40963250586,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 84573.00308980091,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-48GiB-gpu-available.json",
+      "uncalibrated": 17376
+    },
+    {
+      "RAM_GiB": 64,
+      "available": "gpu-available",
+      "choice": {
+        "Configuration": 9,
+        "Budget": {
+          "Memory": {
+            "TotalBytes": 68719476736,
+            "HeadroomBytes": 13743895347
+          },
+          "TransportBytes": 268435456,
+          "LocalFileBytes": 0
+        },
+        "Plan": {
+          "CodeChunkBytes": 4194304,
+          "MessageChunkBytes": 4194304,
+          "Numerical": {
+            "ResidentPoolBytes": 53330964588,
+            "Header": {
+              "Spec": {
+                "FieldDegree": 18,
+                "Dimension": 2,
+                "CurveDegree": 5
+              },
+              "Version": 3,
+              "CountBytes": 8,
+              "ExtensionBytes": 8,
+              "K": 16300262095,
+              "N": 68719476736,
+              "Polynomial": 262273,
+              "Delta": 2048,
+              "Omega": 262144,
+              "POffset": 53,
+              "SpectrumOffset": 65201048437,
+              "Bytes": 614956862325
+            },
+            "Options": {
+              "FieldCodec": "native",
+              "CPUArithmetic": "clmul",
+              "ResidentFormat": "serialized",
+              "ResidentScope": "pipeline",
+              "VectorLayout": "native",
+              "GPUBlocks": true,
+              "FieldPacking": "byte",
+              "DiskMode": "reuse",
+              "Backend": "cuda",
+              "Workers": 4,
+              "Prefix": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 6,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union"
+              },
+              "Full": {
+                "TileBytes": 67108864,
+                "TransposeEdge": 2048,
+                "FuseLevels": 5,
+                "TaylorReads": "coalesced",
+                "TaylorSnapshot": "union",
+                "ResidentBytes": 53330964588
+              },
+              "Output": {
+                "RecordPacking": "byte",
+                "Mode": "bucket",
+                "BucketBits": 12,
+                "TagBytes": 4194304,
+                "BucketBytes": 262144,
+                "ChunkBytes": 65536
+              },
+              "HostBufferLimit": 54707145933,
+              "BackendHostReserve": 33554432,
+              "DeviceMemoryLimit": 536870912,
+              "DeviceReserve": 67108864,
+              "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s17-candidate/cuda-01/libliftrs-cuda.so",
+              "CUDADevice": 0
+            },
+            "EncodingHostBytes": 54692737133,
+            "ManagedHostReserveBytes": 1048576,
+            "CPUVectorScratchBytes": 16777216,
+            "InputStagingBytes": 18874369,
+            "DeviceBytes": 335544320,
+            "WorkspaceBytes": 412316860416,
+            "ArtifactBytes": 614956862325,
+            "PackedInputBytes": 36675589714,
+            "PackedOutputBytes": 154618822656,
+            "MetadataDiskBytes": 393216,
+            "LocalFileBytes": 1218568528327
+          },
+          "HostBytes": 54707145933,
+          "CodeRangeBytes": 8886080,
+          "MessageRangeBytes": 4474144,
+          "LocalFileBytes": 412316860416
+        },
+        "Estimate": {
+          "Seconds": 81984.37621253928,
+          "Provenance": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json; experiments/streaming-coupled-cache/runs/coupled-01/cases.json and experiments/streaming-coupled-s17/runs/s17-01/cases.json;field s=18,synthetic coupled profile; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions; transport: hypothetical100MiB/s service,5ms/fetch,50ms commit",
+          "Uncertainty": "Source field s18 applied to target s18;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound; transport: Not measured network;baseline retains unseparated warm source service"
+        }
+      },
+      "configurations": 15,
+      "s": 18,
+      "scope": "Exact config admission and projected ranking;no numerical encoding.",
+      "source_config": "runs/native/selection-s18-64GiB-gpu-available.json",
+      "uncalibrated": 17718
+    }
+  ],
+  "scope": "Component-informed explicit scenarios/exact configuration replay;not full encoding measurements or confidence bounds."
+}

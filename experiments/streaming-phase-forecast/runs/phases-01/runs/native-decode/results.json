@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "revision": "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+  "source_sha256": {
+    "experiments/streaming-complete-forecast/run.py": "d895fc0611241814a44ea9c64a85b60b1027c55abc0dfe72b00f7cf664c98a81",
+    "experiments/streaming-complete-forecast/model.py": "e55e3662655e84bf44a9adc0c106e3d5246e0a239bb527d29eb089447680f547",
+    "experiments/streaming-complete-forecast/test_model.py": "68ad4d36b1443cae954807192b68f883a4643b32c329791156ad217c1eb90dca",
+    "encoding/liftrs-shared/streaming_complete_forecast_test.go": "eeff5e90c2d60bd19e61f2032f1845a36e10523f95b43eb1bebf9417b9dd34d4"
+  },
+  "working_tree_changes": [],
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingCompleteForecast(Grid|Response)$",
+    "-count=1",
+    "-timeout=20s",
+    "-v"
+  ],
+  "sources": {
+    "experiments/streaming-s15-cpu/runs/cpu-01/disk-cpu-fresh.json": {
+      "bytes": 5601,
+      "sha256": "3756a3457dd6efbe05c202dc2a50a55713486225598d812c9e40d0b446bfa492"
+    },
+    "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json": {
+      "bytes": 5719,
+      "sha256": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536"
+    },
+    "experiments/streaming-s16-blocks/runs/paired-01/gpu-blocks-cuda-fresh.json": {
+      "bytes": 6112,
+      "sha256": "c29944545df7a511a1b2673abd9ae0928e0bb1559e1f42d9220c6ded6d850ab9"
+    },
+    "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json": {
+      "bytes": 6022,
+      "sha256": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de"
+    },
+    "experiments/streaming-s17-gpu/runs/native-gpu-blocks-01/native-gpu-blocks-cuda-fresh.json": {
+      "bytes": 6092,
+      "sha256": "3be229b6fd0772b034ca13aa4c2e21de2d97bca38abdaff3de885430c8d38697"
+    },
+    "experiments/streaming-workspace/runs/workspace-01/cases.json": {
+      "bytes": 32051,
+      "sha256": "2ad6e585a461ca078ec1d6d40739a733e883b444867e4ec9bcb1cae5fad537f3"
+    },
+    "experiments/streaming-native-workspace/runs/native-01/cases.json": {
+      "bytes": 40483,
+      "sha256": "691387373f289da8f0e77afecec7ba0afa86ee131029829e57d9556e3064b068"
+    },
+    "experiments/streaming-runtime-arithmetic/runs/runtime-01/analysis.json": {
+      "bytes": 19878,
+      "sha256": "8acca3cada6a44edede9db3bf15dd59ae49419c7eedd4aa334cc73f270bd9c86"
+    },
+    "experiments/streaming-union-client/runs/client-01/analysis.json": {
+      "bytes": 8433,
+      "sha256": "0778d04dcc385dc54e0421fc3112c9fd10d80238773e2126652ec6b069d2e0e0"
+    },
+    "experiments/streaming-union-codec/runs/codec-01/analysis.json": {
+      "bytes": 17340,
+      "sha256": "6ecccf07fa0e18bba0d2e02edc936d7a5518c5502d63fe4c5399f550657f52c1"
+    },
+    "experiments/streaming-codec-client/runs/client-01/analysis.json": {
+      "bytes": 2394,
+      "sha256": "fc696e0bc769e431b9d794bcdb0b285a46b363438b925e88181e87cf27a52343"
+    },
+    "experiments/streaming-coupled-cache/runs/coupled-01/cases.json": {
+      "bytes": 52151,
+      "sha256": "fd4578acab2c340e6432a2b29dbdc16a4abcd4426582995ab1dcce77438e6671"
+    },
+    "experiments/streaming-coupled-s17/runs/s17-01/cases.json": {
+      "bytes": 73782,
+      "sha256": "49847c6a86612cdaef12f396c6d35e9f800af59b38320c8d370dcd6a7815514c"
+    }
+  },
+  "source_s18_header": {
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/s18-code.bin",
+    "bytes": 614956862325,
+    "scope": "Read canonical53-byte header/extent only;whole artifact verification remains published85695 evidence,not repeated here."
+  },
+  "historical_checks": [
+    {
+      "source": "gpu16",
+      "target": "gpu17native",
+      "predicted_encoding_seconds": 23324.847987705747,
+      "measured_encoding_seconds": 21814.999243825,
+      "error_percent": 6.9211496503174486,
+      "scope": "Historical cross-schedule/field/implementation check;not isolated RAM validation or an uncertainty bound."
+    },
+    {
+      "source": "cpu15",
+      "target": "cpu17",
+      "predicted_encoding_seconds": 114041.06636721813,
+      "measured_encoding_seconds": 74281.285195673,
+      "error_percent": 53.52597369150149,
+      "scope": "Historical cross-schedule/field/implementation check;not isolated RAM validation or an uncertainty bound."
+    }
+  ],
+  "curve_source": "verified",
+  "cpu_arithmetic": "compare",
+  "native_phase_share": 0.93,
+  "taylor_snapshot": "compare",
+  "taylor_gain_transfer": 0.5,
+  "vector_layout": "scalar",
+  "layout_gain_transfer": 0.5,
+  "cache_composition": "residual-native",
+  "field_codec": "native-decode",
+  "codec_gain_transfer": 0.5,
+  "rows": 135,
+  "projection_configs": true,
+  "scope": "Exact resource/traffic plans plus explicit coupled coverage/NlogN hypotheses and hypothetical serial transport. Not measured target RAM speedups,consumer predictions,default promotion or a conservative runtime bound.",
+  "selection_configs": 30,
+  "combined_private_disk_cap_bytes": 0
+}
