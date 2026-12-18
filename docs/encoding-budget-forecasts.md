@@ -1,9 +1,10 @@
 # Conditional encoding forecasts by RAM allowance
 
-December 18, 2026, STREAM-118. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
+December 18, 2026, STREAM-119. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
 [verified codec forecasts97028](../experiments/streaming-codec-forecast/report.md#verified-result97028),
 [all s16–s18 phase comparisons](../experiments/streaming-codec-forecast/runs/cohorts-01/comparison.json),
-[explicit cohort choices](../experiments/streaming-codec-forecast/runs/cohorts-01/codec-selection.json).
+[original cohort choices](../experiments/streaming-codec-forecast/runs/cohorts-01/codec-selection.json),
+[current retained-configuration selections97030](../experiments/streaming-config-selection/runs/selection-01/forecast-selection.json).
 These are complete-cost hypotheses with exact resource admission, **not measured
 encoding times at these RAM budgets**. Full s18 encoding remains unrun. Library
 defaults are unchanged; exported configurations are explicit projection opt-ins.
@@ -26,13 +27,16 @@ CPU s17/s18 and GPU s18 select decode+encode; GPU s17 selects decode-only.
 The latter difference is small and not proof of a universal winner. GPU clmul refers to the same host policy used by
 the evidence, **not a new device arithmetic speedup**. Native-file reference
 retains its original packed policy. All entries below are projected hours.
+The table uses97030's verified shared selection among known fitting configs,
+retaining their earlier caps; raw97028 per-budget projections remain linked.
+This changes which calibrated configuration is chosen,not the measured cache curve.
 
 | Total host RAM allowance | s17 CPU compact | s17 GPU compact | s18 CPU compact | s18 GPU compact | s18 GPU native-file reference |
 |---|---|---|---|---|---|
 |16 GiB |15.86 hours |5.60 hours |72.59 hours |26.62 hours |28.02 hours |
-|24 GiB |14.67 hours |5.01 hours |72.61 hours |25.99 hours |28.02 hours |
-|32 GiB |14.44 hours |4.83 hours |72.66 hours |25.37 hours |28.02 hours |
-|48 GiB |14.49 hours |4.09 hours |72.53 hours |24.31 hours |28.02 hours |
+|24 GiB |14.67 hours |5.01 hours |72.59 hours |25.99 hours |28.02 hours |
+|32 GiB |14.44 hours |4.83 hours |72.59 hours |25.37 hours |28.02 hours |
+|48 GiB |14.44 hours |4.09 hours |72.53 hours |24.31 hours |28.02 hours |
 |64 GiB |13.36 hours |3.65 hours |69.14 hours |23.56 hours |28.02 hours |
 
 Compact peak private work/output disk is **80 GiB at s17** and **384 GiB at s18**;
@@ -146,12 +150,20 @@ The known Go-codec control is preserved for every RAM allowance:
 |48 GiB |14.61 hours |4.24 hours |73.37 hours |25.41 hours |
 |64 GiB |13.48 hours |3.77 hours |69.94 hours |24.61 hours |
 
-Next retain faster fitting smaller-RAM configurations in shared selection. The
-current table records the verified per-budget forecasts, including small reversals;
-it is not yet a running minimum across allowances. Do not silently smooth data.
-No new full database benchmark is needed to validate this selection improvement.
+[97030 passed](../experiments/streaming-config-selection/report.md#verified-result97030)
+the shared selector on all30 CPU-only/GPU-available target budgets and tiny actual
+CPU/GPU streamed outputs. It retains the faster32-GiB s17 CPU configuration at
+48 GiB and the16-GiB s18 CPU configuration at24/32 GiB. These are real admitted
+configuration choices,not smoothed measurements. Raw per-budget97028 values and
+all Go controls remain saved; API defaults and full encoding measurements stay unchanged.
 
-Shared configuration-selection gate **97030 is submitted**, not yet verified:
-[scope and receipt](../experiments/streaming-config-selection/report.md#submission97030).
-It checks CPU/GPU selected execution and retention of fitting prior calibrations;
-current displayed codec projections remain the verified per-budget97028 values.
+Shared configuration-selection gate **97030 passed**:
+[exact source/input/output/resource evidence](../experiments/streaming-config-selection/report.md#verified-result97030).
+The current table uses its retained-configuration envelope. Next measure true-width
+row/column file/layout/callback costs to check the unmeasured50% native-share assumption.
+
+
+Next [true-width vector-phase probe](../experiments/streaming-vector-phase/report.md)
+checks the CPU row/column native-share assumption using existing code and bounded
+private files,with both backends verified. It adds no new full encoding or automatic
+projection gain; current prices remain unchanged pending phase evidence.

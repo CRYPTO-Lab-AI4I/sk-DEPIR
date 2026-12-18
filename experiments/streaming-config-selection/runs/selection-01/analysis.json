@@ -1,0 +1,37 @@
+{
+  "status": "verified",
+  "job_id": "97030",
+  "revision": "a81015a139d4af381dc78550962fa15d19d000b4",
+  "source_files": 1548,
+  "payloads": 4,
+  "controller_seconds": 94.67244321401813,
+  "rows": [
+    {
+      "api_seconds": 0.088344428,
+      "backend": "cpu",
+      "canonical_matches": true,
+      "committed": true,
+      "encoding_seconds": 0.061044085,
+      "owned_device_bytes": 0,
+      "owned_host_bytes": 12072,
+      "selected_configuration": 1,
+      "selected_pool_bytes": 384,
+      "selection_seconds": 0.00019519,
+      "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+    },
+    {
+      "api_seconds": 1.187963899,
+      "backend": "cuda",
+      "canonical_matches": true,
+      "committed": true,
+      "encoding_seconds": 0.066016825,
+      "owned_device_bytes": 75752,
+      "owned_host_bytes": 12256,
+      "selected_configuration": 1,
+      "selected_pool_bytes": 384,
+      "selection_seconds": 0.000220994,
+      "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+    }
+  ],
+  "limitations": "Shared selection,30 existing forecast metadata replays and tiny independent CPU/GPU streamed output. Encoding arithmetic unchanged;synthetic cache fixture timings are validation costs,not full-size runtime/RSS evidence."
+}

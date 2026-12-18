@@ -1,6 +1,6 @@
 # Retaining calibrated configurations as RAM grows
 
-STREAM-118, December18,2026 UTC. **Submitted97030; GPU execution gate pending.**
+STREAM-118, December18,2026 UTC. **Verified97030; CPU/GPU selected execution and forecast replays passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py), [local metadata preflight](local-preflight.json),
 [shared selector](../../encoding/liftrs-shared/streaming_range_selection.go),
@@ -94,8 +94,8 @@ Local checks: ordinary shared selection/config/phase regressions passed0.019 s;
 native CPU integration plus CPU/GPU metadata/error checks passed0.015 s. All30
 real retained forecast selections passed5.584 s,without device initialization.
 GPU execution and full immutable job evidence remain pending. README and primary
-RAM/scaling references updated for97028; selection-envelope prices remain separate
-until the admitted gate passes. No full-size latency/RSS claim.
+RAM/scaling references now include the97030 selection envelope,with raw97028
+prices retained separately. No full-size latency/RSS claim.
 
 ## Submission97030
 
@@ -107,3 +107,34 @@ pass. Resources remain one H200/four CPU cores/16 GiB requested RAM with the gua
 above. Local metadata and CPU execution pass; actual GPU execution and full saved
 source/profile/output evidence remain unverified. Ignored notifier registered;
 no post-submission scheduler/log monitoring. No full-size benchmark or default change.
+
+## Verified result97030
+
+[Analysis](runs/selection-01/analysis.json), [controller](runs/selection-01/results.json),
+[tiny actual outputs](runs/selection-01/cases.json),
+[30 retained selections](runs/selection-01/forecast-selection.json).
+All1548 source inputs,plugin/test/profile seals,four retained workfiles and98
+forecast input hashes pass. All nine controller commands exit0 with no guard.
+CPU/GPU selected the independently calibrated384-byte cache, matched independent
+canonical SHA256,committed once,and retained exact preview/execution plans/prices.
+All30 metadata choices preserve admission and do not lose faster fitting prior
+configurations. These are selection checks,not measured full encoding gains.
+
+Controller94.672 seconds on HPC,four CPU cores/one H200/16 GiB requested RAM.
+Sampled numerical RSS149.762 MiB;maximum compilation RSS663.008 MiB. Owned GPU
+75,752 bytes(73.977 KiB),context extra;CPU zero. Tiny CPU API0.088344 seconds,
+GPU API1.187964 seconds include setup;encoding0.061044/0.066017 seconds. Do not use
+those fixture clocks to rank large CPU/GPU encoders. Forecast replay command12.020
+seconds includes ordinary compilation;its test-only metadata time remains separate.
+No API default,numerical algorithm,storage layout or full-size measurement changed.
+
+The retained-config envelope keeps s17 CPU's faster32-GiB recipe at48 GiB and
+s18 CPU's16-GiB recipe at24/32 GiB. Published original per-budget projections
+remain in97028; the main RAM reference now shows this verified selection envelope
+and links both. s18 complete costs remain conditional69.14–72.59 hours CPU and
+23.56–26.62 hours GPU with the documented transfer/transport assumptions.
+
+Next target the remaining CPU row/column phase-cost uncertainty at true vector
+lengths: the current model uses50% native share,while the original s17 phase clocks
+spend43517 seconds in rows+columns. Measure actual private byte I/O,layout,native
+callbacks and flush separately in bounded8/64-MiB batches,not full database runs.

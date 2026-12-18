@@ -368,8 +368,9 @@ limits. Calibration/model/ranking metadata needs runtime headroom. The helper
 selects the best forecast among supplied admitted calibrated families, not a
 universal fastest hardware configuration. A smaller previous configuration must
 still fit current reserves/source readers. Extra RAM is not automatically used
-or assumed to help. This is an application API; the existing CLI still accepts a
-single prepared range-client configuration. No new automatic API/CLI default.
+or assumed to help. This is an application API. The existing `pir-encode` CLI handles local-file
+recipes; range transport/configuration selection is not wired to that CLI.
+No new automatic API/CLI default.
 
 [Implementation and CPU/GPU validation](../experiments/streaming-config-selection/report.md).
 The [current RAM forecasts](encoding-budget-forecasts.md) distinguish per-budget

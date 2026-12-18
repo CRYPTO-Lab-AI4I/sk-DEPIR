@@ -36,7 +36,10 @@ The [offline codec/RAM comparison](experiments/streaming-codec-forecast/report.m
 passed all432 planning scenarios and controls. The RAM table now includes
 conditional codec prices; Go controls and implementation defaults remain.
 The [shared configuration selector](docs/streaming-transport.md#retaining-known-fitting-configurations)
-now preserves faster fitting plans as RAM grows; its GPU execution gate is pending.
+now preserves faster fitting plans as RAM grows; [97030 passed](experiments/streaming-config-selection/report.md#verified-result97030)
+both actual CPU/GPU output checks and all30 retained-forecast selections.
+Next measure [true-width private-file/vector phase costs](experiments/streaming-vector-phase/report.md)
+to check the remaining CPU phase-share assumption.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

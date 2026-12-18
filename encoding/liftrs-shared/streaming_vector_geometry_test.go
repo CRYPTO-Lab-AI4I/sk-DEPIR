@@ -52,7 +52,9 @@ func checkGeometryHorner(t *testing.T, field wideOrbitField, input, output []uin
 	}
 }
 
-func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *[]map[string]any) {
+// Geometry metadata is shared by callback-only and private-file phase probes.
+// The domain is virtual; only bounded caller batches are allocated.
+func geometryPlan(t *testing.T, s int, words uint64, arithmetic, codec string) (fileClientPlan, wideOrbitField, float64) {
 	t.Helper()
 	n := uint64(1) << uint(2*s)
 	headerStart := time.Now()
@@ -68,7 +70,25 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 		}
 		return p
 	}
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: os.Getenv("PIR_VECTOR_CPU_ARITHMETIC"), Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: arithmetic, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
+	if codec != "" {
+		plan.Options.FieldPacking = "byte"
+		plan.Options.FieldCodec = codec
+	}
+	return plan, field, fieldSetup
+}
+
+func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *[]map[string]any, phaseMode ...vectorPhaseMode) {
+	t.Helper()
+	if len(phaseMode) > 1 {
+		t.Fatal("one optional file-phase policy")
+	}
+	arithmetic, codec := os.Getenv("PIR_VECTOR_CPU_ARITHMETIC"), ""
+	if len(phaseMode) > 0 {
+		arithmetic, codec = phaseMode[0].Arithmetic, phaseMode[0].Codec
+	}
+	plan, field, fieldSetup := geometryPlan(t, s, words, arithmetic, codec)
+	n := plan.Header.N
 	plan.Options.Backend = "cpu"
 	started := time.Now()
 	cpu, err := makeStreamingBackend[uint64](plan)
@@ -102,15 +122,30 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			var samples []map[string]any
 			apply := func(owner streamingBackendOwner[uint64], values []uint64, inverse bool) {
 				label := fmt.Sprintf("geometry-s%d-%d-%t-%d-%s-%t", s, words, columns, first, owner.backend.Name, inverse)
+				if len(phaseMode) > 0 {
+					label = phaseMode[0].Arithmetic + "-" + phaseMode[0].Codec + "-" + label
+				}
 				streamTileEvent(label, "started", 0, words, "elements", nil)
 				start := time.Now()
-				e := owner.backend.Full.Vectors(values, columns, inverse, first, count)
-				elapsed := time.Since(start).Seconds()
+				var e error
+				var phase map[string]any
+				elapsed := 0.0
+				if len(phaseMode) > 0 {
+					phase = measureVectorFilePhase(t, owner, values, s, columns, inverse, first, count)
+					elapsed = phase["phase_seconds"].(float64)
+				} else {
+					e = owner.backend.Full.Vectors(values, columns, inverse, first, count)
+					elapsed = time.Since(start).Seconds()
+				}
 				if e != nil {
 					t.Fatal(e)
 				}
 				streamTileEvent(label, "completed", words, words, "elements", nil)
-				samples = append(samples, map[string]any{"backend": owner.backend.Name, "inverse": inverse, "seconds": elapsed, "sha256": geometryHash(values), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes})
+				sample := map[string]any{"backend": owner.backend.Name, "inverse": inverse, "seconds": elapsed, "sha256": geometryHash(values), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes}
+				if phase != nil {
+					sample["file_phase"] = phase
+				}
+				samples = append(samples, sample)
 			}
 			apply(cpu, reference, false)
 			apply(gpu, data, false)
@@ -135,13 +170,23 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			if !slices.Equal(reference, input) || !slices.Equal(data, input) {
 				t.Fatal("full-geometry inverse", s, words, columns, first)
 			}
-			*rows = append(*rows, map[string]any{"cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"})
+			row := map[string]any{"cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"}
+			if len(phaseMode) > 0 {
+				row["field_codec"] = codec
+				row["file_phase"] = true
+				row["phase_staging_bytes"] = words * 21
+				row["scope"] = "Actual full-domain vector geometry with private byte-file I/O/layout/callback/write;bounded batch,not complete FFT/database"
+			}
+			*rows = append(*rows, row)
 			raw, e := json.MarshalIndent(*rows, "", "  ")
 			if e != nil {
 				t.Fatal(e)
 			}
 			if e = os.WriteFile(filepath.Join(out, "cases.json"), append(raw, '\n'), 0600); e != nil {
 				t.Fatal(e)
+			}
+			if len(phaseMode) > 0 {
+				streamTileEvent("vector-file-phase", "verified", uint64(len(*rows)), 32, "cases", nil)
 			}
 		}
 	}

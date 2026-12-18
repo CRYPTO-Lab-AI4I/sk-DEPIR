@@ -10,8 +10,10 @@ now have direct field-response evidence and opt-in combined CPU/GPU selection.
 Broader hardware/schedule coverage remains incomplete. Explicit carryless, union
 Taylor and codec options now pass shared CPU/GPU integration. Codec
 cohort comparison97028 now passes with matched Taylor-only prices, Go controls
-and zero/full transfer sensitivities. Next retain faster fitting smaller-RAM
-configurations when ranking for a larger current budget. No full-size run or default
+and zero/full transfer sensitivities. The shared selector now retains faster fitting smaller-RAM
+configurations;97030 passes CPU/GPU execution and30 metadata cases. Next measure
+true-width row/column I/O,layout and native callbacks to check the50% native-share
+assumption in the CPU model. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1784,7 +1786,22 @@ A selected client must use the same capped options for encoding. Validate CPU/GP
 metadata, actual tiny streamed output, and replay the existing forecast configs;
 reuse existing phase data rather than launching full databases.
 
-Shared configuration-selection gate **97030 is submitted**, not yet verified:
-[scope and receipt](../experiments/streaming-config-selection/report.md#submission97030).
-It checks CPU/GPU selected execution and retention of fitting prior calibrations;
-current displayed codec projections remain the verified per-budget97028 values.
+Shared configuration-selection gate **97030 passed**:
+[evidence](../experiments/streaming-config-selection/report.md#verified-result97030).
+The main RAM/scaling tables now use its actual retained choices; raw97028 per-budget
+prices remain linked. No new full-size encoding was run.
+
+
+### True-width row/column phase costs (STREAM-119)
+
+[Prepared bounded phase probe](../experiments/streaming-vector-phase/report.md)
+compares the existing portable+Go and clmul+native policies around actual private
+byte reads,vector layout/callbacks and writes at s17/s18 vector lengths. Include
+CPU/GPU,8/64-MiB batches and first/end affine origins; measure setup,callback,
+layout,read/decode,encode/write and fsync separately. Preserve direct Go Horner,
+full paired/inverse hashes,actual native codec calls and persisted Go readback.
+No new kernel or full database run. Old CPU rows+columns are58.6% of measured
+encoding,while current prices assume50% native work. This probe can change that
+CPU assumption by material hours or identify the next bottleneck. Warm HPC private
+file timings do not establish consumer/cold-I/O or arbitrary-cache behavior.
+Keep current projections until evidence is verified; resource budgets are unchanged.
