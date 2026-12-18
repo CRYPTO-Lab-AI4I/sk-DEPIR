@@ -1417,9 +1417,12 @@ trusted JSON with the existing range-config API and compare offered backends usi
 readers and the upload adapter remain caller-owned. This is a range-client config,
 not a `pir-encode` local-file recipe. Ordinary CPU use needs no CUDA.
 
-Local export currently offers serial transpose/no extra application cache,with
-exact RAM/disk admission and a qualified transpose-only runtime hypothesis. Larger
-RAM is permitted but receives no invented local cache benefit. The pending reader
-integration gate will be folded into this same flow after its completion notice.
+Local export offers serial/4/16 transpose readers with no extra application cache,
+exact RAM/disk admission and a qualified transpose-only runtime hypothesis.97172
+passes both numerical backends,native cache and the race check. Larger RAM is
+permitted but receives no invented local cache benefit. Use `--transpose-readers 0`
+to pin serial or `4`/`16` to pin concurrency;`auto` offers all three to the existing
+selector. `--reader-gain-transfer` exposes the explicit0..1 tile-read transfer
+assumption(default0.5). Writes/layout and serial row shuffle get no concurrency gain.
 Caller storage-state assumptions stay separate;no warmer scenario can win a ranking
 against an advised-rate scenario merely by having more optimistic prices.

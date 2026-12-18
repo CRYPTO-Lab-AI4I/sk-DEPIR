@@ -3612,3 +3612,12 @@ At s18,four readers reduce warm40-MiB reads32â†’9 ms;16 reduce advised reads425â
 [Explicit production transpose readers](../experiments/streaming-transpose-readers/report.md)
 now admit extra host storage and retain serial defaults;paired CPU/GPU validation
 is pending. No new full-encoding forecast gain is priced from these I/O ratios.
+
+
+**97172 reader integration passed**,including CPU/GPU full bounded coefficients,
+native cache and race checks. The local config generator now compares admitted
+serial/4/16 policies. Qualified32-GiB local s18 estimates are CPU59.57/GPU24.20 hours
+with warm rates or CPU65.77/GPU30.40 hours with advised-read rates;no extra application
+cache and hypothetical transport. These are **not full-run results or universal
+RAM-optimal predictions**. [Current local table,resources and model limits](encoding-budget-forecasts.md#local-generator-with-validated-reader-choices).
+Main NFS prices and measured s17 outputs remain unchanged;full s18 encoding is unrun.

@@ -1,0 +1,3 @@
+Filesystem           Type   1K-blocks       Used   Available Use% Mounted on
+10.0.23.31:/hpc/home nfs  19531250688 8117909504 11413341184  42% /hpc/home
+/dev/nvme0n1p3       xfs   1857581880   58839912  1798741968   4% /

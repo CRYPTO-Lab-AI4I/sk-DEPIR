@@ -22,8 +22,9 @@ Current delivery follows a [bundled implementation plan](docs/streaming-optimiza
 using existing evidence rather than a new job per tuning choice. The
 [local projection-config generator](experiments/streaming-local-config/report.md)
 accepts RAM,disk and transport inputs and exports CPU/optional GPU configurations
-for the shared range-client selector. Current local exports retain serial/no-extra-cache
-policies pending97172;they are not arbitrary-hardware optimality claims.
+for the shared range-client selector. Current local exports offer serial/4/16 reader policies without extra application
+cache;97172 validates both backends and the race check. These are qualified
+projections,not arbitrary-hardware optimality claims.
 
 
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
@@ -1362,4 +1363,5 @@ At s18,four readers reduce warm40-MiB reads32â†’9 ms;16 reduce advised reads425â
 now admit extra host storage and retain serial defaults;paired CPU/GPU validation
 is pending. No new full-encoding forecast gain is priced from these I/O ratios.
 
-Paired CPU/GPU transpose-reader validation **97172 submitted**; [resources and result paths](experiments/streaming-transpose-readers/report.md#submission97172).
+Paired CPU/GPU transpose-reader validation **97172 passed**,including the race check;
+[verified results](experiments/streaming-transpose-readers/report.md#verified-result97172).

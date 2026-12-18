@@ -20,12 +20,11 @@ The historical work below remains provenance,not a queue of new prerequisites.
    never rank a warmer assumption as a faster implementation. Preserve explicit
    flags and uncertainty. Do not invent local cache curves or arbitrary-hardware
    speedups;extra RAM may remain unused when its benefit is unknown.
-2. **Close the existing integration gate.** Job97172 was already submitted for
-   shared production readers and the race check. Wait for its completion notice
-   or explicit user check request;do not poll. On success,fold useful reader choices
-   and their admitted memory into the same flow in one change. Preserve serial and
-   faster fitting alternatives. Resolve actual correctness failures if any;do not
-   automatically add another tuning job for small/noisy timing differences.
+2. **Existing integration gate closed.** Job97172 passed CPU/GPU coefficient,
+   native-cache and race checks. Serial/4/16 choices are now bundled into the same
+   local config generator with exact admission and partial tile-read cost transfer.
+   No new tuning/forecast job is required. Resolve future actual correctness
+   failures,but do not add runs automatically for small/noisy timing differences.
 3. **Deliver and report coverage.** Publish usage,selected options/resources,
    projections and unknowns in the main references. Use focused local metadata/
    configuration checks and existing CPU/GPU output evidence. A new measurement
@@ -40,9 +39,9 @@ remain deferred. No claim of universal fastest selection or completed s18 encodi
 
 **Current delivery:** [local configuration generator](../experiments/streaming-local-config/report.md)
 exports trusted projection configs for the existing shared selector. CPU and optional
-GPU are comparable within one explicit local-storage scenario. Current export is
-serial/no-extra-cache;local cache pricing remains unknown and reader integration
-is pending97172. No new scheduler job is required for this generator.
+GPU are comparable within one explicit local-storage scenario. Current export offers
+serial/4/16 reader policies with no extra application cache;local cache pricing
+remains unknown.97172 closes reader integration and the race check. No new scheduler job is required for this generator.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 
@@ -2053,3 +2052,21 @@ execution on local files,retain payloads/profiles,and run focused race checks in
 the allocation. Do not select defaults or price whole gains before that evidence.
 
 Shared production-reader validation **97172 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-readers/report.md#submission97172). Serial defaults and full-cost forecasts remain unchanged pending applicable evidence.
+
+
+### Bundled reader selection delivered (STREAM-131)
+
+97172 passes all24 CPU/GPU coefficient cases,native cached-view and race checks.
+The existing local generator now offers serial/4/16 readers,retains exact serial
+prices,and allows explicit reader/gain-transfer overrides. The public selector
+admits/ranks these variants under current RAM/disk/transport limits. Only tile reads
+receive half of field/state-matched97113 gain by default;serial rectangular shuffle,
+write/layout remain unchanged. Models separate incompatible assumptions. One focused
+local metadata replay covers strict config/selection binding;no new job submitted.
+
+This completes the immediate STREAM-130 bundled delivery:usable local projection
+configs and reader selection with disclosed uncertainty. Local cache/other CPU/GPU
+hardware costs remain unpriced rather than prerequisites for another benchmark
+chain. Existing NFS tables and measured s17 outputs remain distinct;full s18 is
+still unrun. Further work should address a concrete deployment/correctness gap or
+material uncertainty,not repeat isolated tuning by default.

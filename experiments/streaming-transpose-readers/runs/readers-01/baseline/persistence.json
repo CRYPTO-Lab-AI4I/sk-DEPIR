@@ -1,0 +1,103 @@
+{
+  "measured_path": "/tmp/sk-depir-stream-batch-97172/reader-data-baseline",
+  "durable_payloads": {
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/P.bin": {
+      "bytes": 3355444,
+      "sha256": "cf080ea6a2c0690477b87477c452525c579666f8012bd40e12afdf23926b41df"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/message.bin": {
+      "bytes": 3355440,
+      "sha256": "5e0ec0012214bc73baa4b89d0d70c023108b35767341876de5c53f23f63c7046"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/spectrum.bin": {
+      "bytes": 33554432,
+      "sha256": "79feabaef1d19f388b9a5a9669bad1d75dbc30cd07a6c6a0de34f59de9a7f77c"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/expected.bin": {
+      "bytes": 33554432,
+      "sha256": "a38bccfa3e941961794287bfb622d7d83ca1137dd8a1052b24eddd97694f8d56"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/P.bin": {
+      "bytes": 3355444,
+      "sha256": "77404059c611b09387efd644308926640e710e2fd96b65b659bb256f6e4f97bf"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/message.bin": {
+      "bytes": 3355440,
+      "sha256": "af8b54fd0293302247944df716b4ae607400b924e4e96fcce855d1871bee93a2"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/spectrum.bin": {
+      "bytes": 33554432,
+      "sha256": "d0ac0f970d0f4148e682da1ff6031dfc2f401823dad01089f0afa61c74db956b"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/expected.bin": {
+      "bytes": 33554432,
+      "sha256": "d243000954ca7e48cf9ec78e2523bca881dbe4adb716e17b427e8d57fc4474d0"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cpu-serialized-0/first.bin": {
+      "bytes": 20971520,
+      "sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cpu-serialized-0/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cuda-serialized-0/first.bin": {
+      "bytes": 20971520,
+      "sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cuda-serialized-0/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cpu-serialized-30/first.bin": {
+      "bytes": 20971520,
+      "sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cpu-serialized-30/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cuda-serialized-30/first.bin": {
+      "bytes": 20971520,
+      "sha256": "922cc673b027cbe9ceb50c0bb3541e049b7535063d08716f8b8208f04e689042"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s17/cuda-serialized-30/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cpu-serialized-0/first.bin": {
+      "bytes": 20971520,
+      "sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cpu-serialized-0/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cuda-serialized-0/first.bin": {
+      "bytes": 20971520,
+      "sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cuda-serialized-0/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cpu-serialized-16/first.bin": {
+      "bytes": 20971520,
+      "sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cpu-serialized-16/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cuda-serialized-16/first.bin": {
+      "bytes": 20971520,
+      "sha256": "e72943f28427254e7701a8d8eb80fad92def8663e1cc9a5d32fc4f1e7e5afc84"
+    },
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-readers/readers-01/baseline/retained-data/s18/cuda-serialized-16/second.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "seconds": 1.7519129379943479,
+  "scope": "Post-measurement copy/hash;not coefficient latency."
+}

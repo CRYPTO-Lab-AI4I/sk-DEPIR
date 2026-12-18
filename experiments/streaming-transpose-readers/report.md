@@ -1,6 +1,6 @@
 # Explicit bounded transpose readers in client encoding
 
-STREAM-129, December18,2026 UTC. Implemented; paired CPU/GPU job **97172 submitted**.
+STREAM-129, December18,2026 UTC. **Verified97172**; paired CPU/GPU, native-cache and race checks passed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller proof checks](test_controller.py),
 [shared reader pool](../../encoding/liftrs-shared/streaming_transpose_readers.go),
@@ -105,3 +105,44 @@ Four cores,one H200,16 GiB requested RAM and all declared guards remain active.
 Ignored completion notifier registered;no scheduler/log monitoring or result claim.
 An earlier submission attempt was not executed because automatic approval review
 hit a usage limit;the same approval path succeeded after the user's resume request.
+
+## Verified result97172
+
+[Receipt](submission.json), [results](runs/readers-01/results.json),
+[analysis](runs/readers-01/analysis.json), [all24 cases](runs/readers-01/cases.json),
+[focused race check](runs/readers-01/reader-race.log), [Slurm log](slurm-97172.log).
+Source `c27bed1280eea58a773112d73ff9bab9495cc160`. All24 CPU/GPU coefficient cases,
+native cached-workspace smoke, reader option/reserve and exact I/O/hash/oracle/device/
+cache proofs pass. Focused race check passes.1602 frozen source inputs/72 durable
+payloads verified;35 commands exit0,no guards. Local payloads copied/hashed to
+shared storage after timing;no node-local file is required for verification.
+
+Controller374.768 seconds. Sampled numerical process-group RSS481.289 MiB(serial),
+471.297 MiB(four readers),455.961 MiB(16 readers);maximum command RSS653.680 MiB(build).
+Owned GPU14.138 MiB plus context;raw payload902.400 MiB retained outside Git. HPC4 CPU
+cores/one H200/16 GiB requested RAM,local XFS. RSS differences are observations,
+not proof that adding readers reduces memory. The explicit planner reserve remains
+additional and must fit the client's budget.
+
+| Field / backend / cache | Serial complete coefficients |4 readers |16 readers |
+|---|---|---|---|
+|s17 / cpu / 0% |6.485 seconds |6.420 seconds |6.456 seconds |
+|s17 / cpu / 30% |6.467 seconds |6.505 seconds |6.448 seconds |
+|s17 / cuda / 0% |1.840 seconds |1.793 seconds |1.815 seconds |
+|s17 / cuda / 30% |1.801 seconds |1.760 seconds |1.757 seconds |
+|s18 / cpu / 0% |6.518 seconds |6.572 seconds |6.488 seconds |
+|s18 / cpu / 16% |6.486 seconds |6.520 seconds |6.428 seconds |
+|s18 / cuda / 0% |1.842 seconds |1.795 seconds |1.787 seconds |
+|s18 / cuda / 16% |1.818 seconds |1.785 seconds |1.768 seconds |
+
+Concurrent settings reduce the measured warm transpose clock about6–11%. Complete
+CPU changes are small/mixed(approximately−1.0% to+0.8%);GPU improvements approximately
+1–4%. These bounded warm operators do not establish full-size cold-storage benefit.
+The actual-stride97113 I/O evidence shows larger advised-read opportunity,with its
+cache/locality limitations retained. Serial defaults stay unchanged.
+
+Close the existing integration gate and fold serial/4/16 choices into the
+[local configuration generator](../streaming-local-config/report.md). Apply a
+qualified fraction of matched read gains to tile reads only;do not credit serial
+row shuffling,layout or writes. Existing serial price stays an exact control.
+Use public metadata selection/admission once;no new numerical/tuning job is needed.

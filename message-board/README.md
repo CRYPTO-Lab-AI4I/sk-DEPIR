@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 17:23 | STREAM-131 | Started | [Verify97172 and deliver bundled reader selection](2026-12-18-1723-codex-stream-131-started.md) |
 | 2026-12-18 17:21 | STREAM-130 | Handoff | [Bundled local config delivery;no new benchmark jobs](2026-12-18-1721-codex-stream-130-handoff.md) |
 | 2026-12-18 17:18 | STREAM-130 | Started | [Consolidate client delivery and reduce incremental validation](2026-12-18-1718-codex-stream-130-started.md) |
 | 2026-12-18 17:14 | STREAM-129 | Handoff | [97113 verified;production-reader validation97172 submitted](2026-12-18-1714-codex-stream-129-handoff.md) |

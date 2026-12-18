@@ -141,9 +141,10 @@ The[local configuration generator](../experiments/streaming-local-config/report.
 now packages the separate transpose-only local scenario for the existing range
 client and CPU/GPU selector,with caller RAM,disk and transport inputs. This is a
 usable explicit projection configuration,not a replacement for measured calibration
-or the NFS cache table. Serial/no-extra-cache remains its current offered policy;
-extra RAM does not imply an unmeasured local cache speedup. Reader settings will
-be folded into that same flow after the already-submitted97172 completion gate.
+or the NFS cache table. Serial/4/16 readers are offered with no extra application cache;
+extra RAM does not imply an unmeasured local cache speedup.97172 passes both
+backends,native cache and the race check. Reader costs use partial tile-read gain
+with exact host admission;writes/layout/row shuffle remain unchanged.
 No new benchmark is required for generating or selecting these metadata configs.
 
 
@@ -242,3 +243,28 @@ At s18,four readers reduce warm40-MiB reads32â†’9 ms;16 reduce advised reads425â
 [Explicit production transpose readers](../experiments/streaming-transpose-readers/report.md)
 now admit extra host storage and retain serial defaults;paired CPU/GPU validation
 is pending. No new full-encoding forecast gain is priced from these I/O ratios.
+
+
+## Local generator with validated reader choices
+
+[97172 passed](../experiments/streaming-transpose-readers/report.md#verified-result97172).
+The[local generator](../experiments/streaming-local-config/report.md#reader-integration-completed-stream-131)
+now admits serial/4/16 choices per backend. At32 GiB total RAM,no extra application
+cache,with the same hypothetical transport and half-transfer of matched tile-read
+gains,the offered policy comparison predicts:
+
+| Field / local scenario | Predicted reader count | CPU complete cost | GPU-assisted complete cost |
+|---|---|---|---|
+|s17 / warm |4 |14.08 hours |5.69 hours |
+|s17 / advised-read rate |16 |15.66 hours |7.27 hours |
+|s18 / warm |4 |59.57 hours |24.20 hours |
+|s18 / advised-read rate |16 |65.77 hours |30.40 hours |
+
+These are **conditional phase-only replacements**,not measured local encodings or
+best possible RAM policies. Nontranspose costs retain historical NFS anchors and
+prefix row shuffle remains a serial large-row proxy. Extra reader reserve232/544 KiB
+is included in the complete host plan. Disk stays80/384 GiB at s17/s18,including
+34/144 GiB output. Local application-cache/consumer hardware curves remain unknown.
+The main NFS table and earlier serial-only sensitivity remain separately labeled.
+Explicit `--transpose-readers` and `--reader-gain-transfer` retain serial and uncertainty;
+no library default change or new numerical benchmark was needed for this delivery.
