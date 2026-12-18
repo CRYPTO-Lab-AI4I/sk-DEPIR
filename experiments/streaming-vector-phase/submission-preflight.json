@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-18T09:40:14.642351+00:00",
+  "revision": "2e56b17f06b600191ac151b97454e8ff48fc5707",
+  "source_inputs": 1553,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11695646834688,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "lscpu": "/usr/bin/lscpu"
+  },
+  "local_checks": "See local-preflight.json:CPU actual-width file/layout/callback/write and Go readback/paired forward/inverse/call-counter checks both policies1.504s;ordinary metadata/codec0.011s;two schema/traffic/selector/storage regressions pass.",
+  "resource_preflight": "Unchanged4 CPUs/one H200/16GiB requested RAM/12GiB RSS/8GiB Go soft cap/512MiB owned device,context extra/2GiB new retained/4GiB scratch/1200s controller/1800s Slurm,no requeue.32 cases/128 phases,one build,600s numerical,projected3-7min afterallocation. Largest validation arrays192MiB+168MiB staging+backend/runtime.1504MiB payload plus binary/profile/source below2GiB;GPU payload geometry unchanged from96891(198.138MiB maximum).",
+  "projected_retained_payload_bytes": 1577058304,
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-vector-phase/slurm-%j.log",
+      "experiments/streaming-vector-phase/run.sbatch",
+      "phases-01",
+      "--revision",
+      "2e56b17f06b600191ac151b97454e8ff48fc5707"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 97031 to start at 2026-12-18T13:33:14 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

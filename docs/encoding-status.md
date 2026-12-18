@@ -3522,3 +3522,8 @@ that selection envelope,with raw97028 prices retained separately. No full-size r
 Next [bounded true-width row/column phase costs](../experiments/streaming-vector-phase/report.md)
 will separate private I/O/layout from native callbacks on CPU/GPU to check the
 current50% CPU native-share hypothesis. No full-size encoding is submitted by that probe.
+
+Actual-vector phase comparison **97032 is submitted**,not yet verified:
+[scope/receipt](../experiments/streaming-vector-phase/report.md#submission97032).
+It uses existing CPU/GPU kernels and bounded private files;no new full encoding
+or forecast gain is claimed before saved phase evidence is checked.

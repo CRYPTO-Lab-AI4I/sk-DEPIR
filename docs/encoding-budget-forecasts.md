@@ -167,3 +167,8 @@ Next [true-width vector-phase probe](../experiments/streaming-vector-phase/repor
 checks the CPU row/column native-share assumption using existing code and bounded
 private files,with both backends verified. It adds no new full encoding or automatic
 projection gain; current prices remain unchanged pending phase evidence.
+
+Actual-vector phase comparison **97032 is submitted**,not yet verified:
+[scope/receipt](../experiments/streaming-vector-phase/report.md#submission97032).
+It uses existing CPU/GPU kernels and bounded private files;no new full encoding
+or forecast gain is claimed before saved phase evidence is checked.

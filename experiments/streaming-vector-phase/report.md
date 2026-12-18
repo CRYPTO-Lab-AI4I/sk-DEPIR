@@ -1,6 +1,6 @@
 # True-width vector phase costs
 
-STREAM-119, December18,2026 UTC. **Prepared; GPU/complete phase comparison pending.**
+STREAM-119, December18,2026 UTC. **Submitted97032; GPU/complete phase comparison pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared geometry/oracles](../../encoding/liftrs-shared/streaming_vector_geometry_test.go),
@@ -123,3 +123,15 @@ and inverse identity in1.504 seconds. No GPU initialization was needed; CUDA-tag
 bindings compiled. Two controller regressions verify clock boundaries/physical
 traffic/case schema and1504-MiB retention headroom. GPU and full32-case clocks
 await the admitted allocation. These checks do not establish full-size speedup.
+
+## Submission97032
+
+[Receipt](submission.json), [preflight](submission-preflight.json), expected
+[results](runs/phases-01/) and [Slurm log](slurm-97032.log).
+Source2e56b17f06b600191ac151b97454e8ff48fc5707 freezes1553 inputs.
+Source/tool/namespace/free-space and scheduler admission checks passed. CPU preflight
+and controller/schema/physical-traffic/storage proofs pass; actual GPU and full
+phase timing/source/profile evidence remain pending. One H200/four CPU cores/
+16 GiB requested RAM and all bounds above are unchanged. No post-submission job
+monitoring;ignored local completion notifier registered. No table gain is assigned
+before inspecting saved evidence after completion notice.
