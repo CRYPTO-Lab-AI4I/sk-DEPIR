@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-18T11:07:28.126771+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_inplace.go": "6f9a401cab52991ec5b3fc2395cc39ced1f568c559dcc7719c165a33ffb6055b",
+    "encoding/liftrs-shared/streaming_square_slots_test.go": "73feeae3814a6c7b7121f65dd5bba7ed7ab69a353acb9c72473cc0402ffb448a",
+    "experiments/streaming-square-transpose/run.py": "3c028227c42429e27e9b710e246508bd98158642f3e49d2e0250687f52d4e88a",
+    "experiments/streaming-square-transpose/analyze.py": "ed2254c958e5292f8e3d766d46735f4cd32edc7f580ea38609981197ab64483a",
+    "experiments/streaming-square-transpose/test_controller.py": "80657d2673e37aa877a314ba560732f2d9188e978b86d03baf8de039d9800150"
+  },
+  "kernel_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreaming(SquareSlots|DiskTranspose.*)$ -bench ^BenchmarkStreamingSquareSlots$ -benchtime=50ms -count=1 -timeout=20s",
+    "output": "goos: linux\ngoarch: amd64\npkg: github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\ncpu: INTEL(R) XEON(R) SILVER 4516Y+\nBenchmarkStreamingSquareSlots/reference/width4/edge256-2         \t     348\t    171843 ns/op\t1525.49 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/blocked/width4/edge256-2           \t     982\t     62648 ns/op\t4184.36 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/reference/width4/edge2048-2        \t       3\t  21563178 ns/op\t 778.05 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/blocked/width4/edge2048-2          \t       4\t  15348823 ns/op\t1093.06 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/reference/width8/edge256-2         \t     201\t    298603 ns/op\t1755.80 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/blocked/width8/edge256-2           \t     360\t    166233 ns/op\t3153.93 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/reference/width8/edge2048-2        \t       2\t  46562624 ns/op\t 720.63 MB/s\t       0 B/op\t       0 allocs/op\nBenchmarkStreamingSquareSlots/blocked/width8/edge2048-2          \t       3\t  17422249 ns/op\t1925.95 MB/s\t       0 B/op\t       0 allocs/op\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.855s\n",
+    "scope": "SquareSlots matched;initial DiskTranspose pattern matched no file tests. Corrected file tests run separately below."
+  },
+  "file_checks": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreaming(SquareSlots|DiskReuseTranspose|FileTranspose.*)$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.011s\n"
+  },
+  "controller": "Two proof-control tests passed;run.py --check and bash syntax verified.",
+  "scope": "HPC login node short screening/ordinary correctness,noGPU/full encoding. Paired compute-node CPU/GPU job remains pending."
+}

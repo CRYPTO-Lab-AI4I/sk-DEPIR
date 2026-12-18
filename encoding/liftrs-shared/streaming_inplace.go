@@ -1,6 +1,7 @@
 package liftrs
 
 import (
+	"encoding/binary"
 	"fmt"
 	"io"
 )
@@ -126,16 +127,8 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 			}
 			return nil
 		}
-		local := func(raw []byte) {
-			for r := uint64(0); r < edge; r++ {
-				for col := r + 1; col < edge; col++ {
-					x, y := (r*edge+col)*p.Width, (col*edge+r)*p.Width
-					for j := uint64(0); j < p.Width; j++ {
-						raw[x+j], raw[y+j] = raw[y+j], raw[x+j]
-					}
-				}
-			}
-		}
+		local := func(raw []byte) { transposeSquareSlots(raw, edge, p.Width) }
+
 		squares := uint64(1)
 		if p.Rows != p.Columns {
 			squares = 2
@@ -178,4 +171,31 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 		err = shuffle(false)
 	}
 	return stats, err
+}
+
+// transposeSquareSlots moves the already admitted tile in place. Small blocks
+// keep both sides of each swap in cache; whole-slot loads/stores avoid an inner
+// byte loop. Width is the logical four/eight-byte slot, even when fileRegion
+// serializes a narrower field. Bytes are preserved, not reinterpreted as fields.
+// The caller validates edge/width/extent; no extra tile, allocation or I/O occurs.
+func transposeSquareSlots(raw []byte, edge, width uint64) {
+	const block = uint64(32)
+	for r0 := uint64(0); r0 < edge; r0 += block {
+		for c0 := r0; c0 < edge; c0 += block {
+			for r := r0; r < min(edge, r0+block); r++ {
+				for c := max(c0, r+1); c < min(edge, c0+block); c++ {
+					x, y := (r*edge+c)*width, (c*edge+r)*width
+					if width == 4 {
+						a, b := binary.LittleEndian.Uint32(raw[x:x+4]), binary.LittleEndian.Uint32(raw[y:y+4])
+						binary.LittleEndian.PutUint32(raw[x:x+4], b)
+						binary.LittleEndian.PutUint32(raw[y:y+4], a)
+					} else {
+						a, b := binary.LittleEndian.Uint64(raw[x:x+8]), binary.LittleEndian.Uint64(raw[y:y+8])
+						binary.LittleEndian.PutUint64(raw[x:x+8], b)
+						binary.LittleEndian.PutUint64(raw[y:y+8], a)
+					}
+				}
+			}
+		}
+	}
 }
