@@ -53,8 +53,29 @@ def reader_cost(header, s, state, readers, transfer):
     return cost
 
 
+def cache_hypothesis(header, s, state, readers, reader_transfer, gain_transfer, prepare_mib, flush_mib):
+    serial = json.loads(SENSITIVITY['STRIDE'].read_text())
+    warm = next(r for r in serial['rows'] if r['s'] == s and r['mode'] == 'warm')
+    active_values = warm['active_bytes'] / 5
+    warm_read = sum(v['read_seconds'] for v in warm['samples']) / 2
+    warm_write_flush = sum(v['write_seconds'] + v['flush_seconds'] for v in warm['samples']) / 2
+    # Warm file service is an explicit proxy for in-RAM copy/lock/conversion,
+    # cache allocation/zeroing and sequential final flush;not a measurement of them.
+    prepare_rate = warm['active_bytes'] / warm_read if prepare_mib is None else prepare_mib * (1 << 20)
+    flush_rate = warm['active_bytes'] / warm_write_flush if flush_mib is None else flush_mib * (1 << 20)
+    costs = reader_cost(header, s, state, readers, reader_transfer)
+    return dict(TileFileReadSecondsPerValue=costs['read_seconds_per_pair']/active_values,
+        ShuffleFileReadSecondsPerValue=costs['serial_read_seconds_per_pair']/active_values,
+        CachedReadSecondsPerValue=warm_read/active_values,
+        PrepareBytesPerSecond=prepare_rate, FlushBytesPerSecond=flush_rate,
+        GainTransfer=gain_transfer,
+        Provenance='97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis',
+        Uncertainty='Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.')
+
+
 def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
-                input_mib=100., output_mib=100., readers='auto', reader_transfer=.5):
+                input_mib=100., output_mib=100., readers='auto', reader_transfer=.5, cache_policy='auto', cache_transfer=.5,
+                cache_prepare_mib=None, cache_flush_mib=None):
     if s not in (17, 18) or backend not in ('cpu', 'cuda') or state not in ('warm', 'advised-eviction'):
         raise ValueError('explicit s17/s18,cpu/cuda and measured storage state required')
     if (not 16 <= ram_gib <= 128 or disk_gib < 0 or
@@ -62,6 +83,11 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
         raise ValueError('RAM16..128GiB,nonnegative disk cap and positive byte/s rates required')
     if readers not in ('auto', 0, 4, 16) or not math.isfinite(reader_transfer) or not 0 <= reader_transfer <= 1:
         raise ValueError('readers auto/0/4/16 and gain transfer0..1 required')
+    if cache_policy not in ('auto', 'off') or not math.isfinite(cache_transfer) or not 0 <= cache_transfer <= 1:
+        raise ValueError('cache policy auto/off and gain transfer0..1 required')
+    for rate in (cache_prepare_mib, cache_flush_mib):
+        if rate is not None and (not math.isfinite(rate) or rate <= 0):
+            raise ValueError('positive finite cache preparation/flush rates required')
     if backend == 'cuda' and not cuda_path:
         raise ValueError('GPU configuration requires an explicit trusted CUDA plugin path')
     source = SENSITIVITY['SOURCE'] / f'projection-s{s}-{backend}-compact-16GiB.json'
@@ -94,14 +120,27 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
         case['Provenance'] += '; local transpose97103;reader probe97113/integration97172;tile-read-only gain'
         case['Uncertainty'] = (
             'Projection only:nontranspose costs remain historical NFS anchors;local full-domain '
-            'tile/prefix/shuffle transfer unmeasured;no-extra-cache policy,no local cache curve '
+            'tile/prefix/shuffle transfer unmeasured;no measured local cache curve '
             'or consumer calibration. Eviction advice is not a cold-device guarantee. '
             f'Reader tile-read transfer={reader_transfer:g};write/layout/shuffle unchanged.')
+        cache = cache_hypothesis(case['Header'], s, state, count, reader_transfer, cache_transfer,
+                                 cache_prepare_mib, cache_flush_mib)
+        if cache_policy == 'auto':
+            case['SerializedCache'] = cache
+            case['Provenance'] += '; ' + cache['Provenance']
+            case['Uncertainty'] += '; ' + cache['Uncertainty']
         variants.append(copy.deepcopy(options))
         cases.append(case)
         ledgers.append(cost)
-    environment = (f'projected-HPC-four-workers-local-xfs-s{s}-{state};no-extra-cache;'
-                   f'reader-transfer={reader_transfer:g}')
+        if cache_policy == 'auto':
+            cached = copy.deepcopy(options)
+            cached['ResidentScope'], cached['ResidentFormat'] = 'pipeline', 'serialized'
+            cached['Full']['ResidentBytes'] = (2*s + 7)//8
+            variants.append(cached)
+
+    environment = (f'projected-HPC-four-workers-local-xfs-s{s}-{state};cache-policy={cache_policy};'
+                   f'reader-transfer={reader_transfer:g};cache-transfer={cache_transfer:g};'
+                   f'prepare={cache["PrepareBytesPerSecond"]!r};flush={cache["FlushBytesPerSecond"]!r}')
     model = config['Model']
     model.update(Environment=environment, Cases=cases)
     for name in ('Code', 'Message'):
@@ -126,6 +165,14 @@ def main():
     p.add_argument('--transpose-readers', choices=('auto', '0', '4', '16'), default='auto',
                    help='Offer serial/4/16 to projection selector,or pin a count;library defaults stay serial')
     p.add_argument('--reader-gain-transfer', type=float, default=.5, help='Explicit tile-read gain hypothesis0..1')
+    p.add_argument('--cache-policy', choices=('auto', 'off'), default='auto',
+                   help='Offer serialized pipeline cache as well as no-cache;off retains earlier policy')
+    p.add_argument('--cache-gain-transfer', type=float, default=.5,
+                   help='Explicit cached transpose-read gain hypothesis0..1;preparation/flush always charged')
+    p.add_argument('--cache-prepare-mib-per-second', type=float,
+                   help='Override assumed allocation/zeroing rate;default warm-file read proxy')
+    p.add_argument('--cache-flush-mib-per-second', type=float,
+                   help='Override assumed final flush rate;default warm-file write+fsync proxy')
     p.add_argument('--input-mib-per-second', type=float, default=100.)
     p.add_argument('--output-mib-per-second', type=float, default=100.)
     p.add_argument('--output', type=Path, required=True, help='Fresh directory for trusted range configs')
@@ -134,16 +181,21 @@ def main():
     backends = ('cpu', 'cuda') if a.backend == 'both' else (a.backend,)
     readers = 'auto' if a.transpose_readers == 'auto' else int(a.transpose_readers)
     prepared = [make_config(a.s, b, a.ram_gib, a.storage_state, revision, a.cuda_path, a.disk_gib,
-                            a.input_mib_per_second, a.output_mib_per_second, readers, a.reader_gain_transfer)
+                            a.input_mib_per_second, a.output_mib_per_second, readers, a.reader_gain_transfer,
+                            a.cache_policy, a.cache_gain_transfer, a.cache_prepare_mib_per_second,
+                            a.cache_flush_mib_per_second)
                 for b in backends]
     a.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(scope='Explicit local transpose-only projections,not fastest arbitrary-hardware calibration.',
                     revision=revision, environment=prepared[0][0]['Environment'], configurations=[], sources={},
                     limitations=['Reference4 HPC CPU workers/one H200,not consumer hardware.',
-                                 'No extra application cache;more RAM does not invent local cache speedup.',
+                                 'Serialized cache prices only explicit transpose-read savings plus preparation/flush;other benefits unknown.',
                                  'Serial remains offered;only tile reads get partial concurrency credit.',
                                  'Streamed final output retains internal random-access private work files.'])
-    evidence = [SENSITIVITY['STRIDE'], Path(__file__), ROOT / 'experiments/streaming-local-reads/sensitivity.py']
+    evidence = [SENSITIVITY['STRIDE'], Path(__file__), ROOT / 'experiments/streaming-local-reads/sensitivity.py',
+                ROOT / 'encoding/liftrs-shared/streaming_range_cache_cost.go',
+                ROOT / 'encoding/liftrs-shared/streaming_range_model.go',
+                ROOT / 'encoding/liftrs-shared/streaming_local_config_test.go']
     if readers != 0:
         evidence += [READS, INTEGRATION]
     for config, row, source in prepared:
@@ -152,7 +204,7 @@ def main():
         (a.output / name).write_text(json.dumps(config, indent=2) + '\n')
         manifest['configurations'].append(dict(path=name, backend=backend,
             choices=[dict(readers=c['Options']['Full']['TransposeReaders'], local_seconds=c['LocalSeconds'],
-                          transpose_ledger=ledger) for c, ledger in zip(config['Model']['Cases'], row['reader_ledgers'])]))
+                          transpose_ledger=ledger, cache_hypothesis=c.get('SerializedCache')) for c, ledger in zip(config['Model']['Cases'], row['reader_ledgers'])]))
         evidence.append(source)
     for source in evidence:
         manifest['sources'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()

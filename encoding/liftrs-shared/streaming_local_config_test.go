@@ -51,25 +51,30 @@ func TestStreamingLocalConfig(t *testing.T) {
 	}
 	code, message := completeForecastReaders(t, configs[0].Model.Cases[0].Header)
 	var selections []map[string]any
-	for _, offered := range [][]StreamingRangeClientConfig{configs[:1], configs} {
-		client, ranked, err := SelectStreamingRangeClient(code, message, offered, configs[0].Budget, manifest.Environment)
-		if err != nil || len(ranked.Choices) == 0 {
-			t.Fatal("selection", err)
-		}
-		best := ranked.Choices[0]
-		if len(offered) == 1 && best.Plan.Numerical.Options.Backend != "cpu" {
-			t.Fatal("CPU requires GPU")
-		}
-		if best.Plan.HostBytes+ranked.Budget.Memory.HeadroomBytes+ranked.Budget.TransportBytes > ranked.Budget.Memory.TotalBytes {
-			t.Fatal("RAM cap")
-		}
-		if best.Plan.LocalFileBytes > ranked.Budget.LocalFileBytes {
-			t.Fatal("disk cap")
-		}
-		selections = append(selections, map[string]any{"offered_backends": len(offered), "choice": best, "uncalibrated": ranked.Uncalibrated})
-		replay, err := client.Rank(code, message)
-		if err != nil || replay.Choices[0].Plan != best.Plan || replay.Choices[0].Estimate != best.Estimate {
-			t.Fatal("replay differs", err)
+	for _, ramGiB := range []uint64{16, 24, 32, 48, 64, 96, 128} {
+		budget := configs[0].Budget
+		budget.Memory.TotalBytes = ramGiB << 30
+		budget.Memory.HeadroomBytes = max(2<<30, budget.Memory.TotalBytes/5)
+		for _, offered := range [][]StreamingRangeClientConfig{configs[:1], configs} {
+			client, ranked, err := SelectStreamingRangeClient(code, message, offered, budget, manifest.Environment)
+			if err != nil || len(ranked.Choices) == 0 {
+				t.Fatal("selection", err)
+			}
+			best := ranked.Choices[0]
+			if len(offered) == 1 && best.Plan.Numerical.Options.Backend != "cpu" {
+				t.Fatal("CPU requires GPU")
+			}
+			if best.Plan.HostBytes+ranked.Budget.Memory.HeadroomBytes+ranked.Budget.TransportBytes > ranked.Budget.Memory.TotalBytes {
+				t.Fatal("RAM cap")
+			}
+			if best.Plan.LocalFileBytes > ranked.Budget.LocalFileBytes {
+				t.Fatal("disk cap")
+			}
+			selections = append(selections, map[string]any{"ram_gib": ramGiB, "offered_backends": len(offered), "choice": best, "uncalibrated": ranked.Uncalibrated})
+			replay, err := client.Rank(code, message)
+			if err != nil || replay.Choices[0].Plan != best.Plan || replay.Choices[0].Estimate != best.Estimate {
+				t.Fatal("replay differs", err)
+			}
 		}
 	}
 	if out := os.Getenv("PIR_LOCAL_CONFIG_SELECTION_OUT"); out != "" {

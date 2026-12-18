@@ -40,8 +40,23 @@ remain deferred. No claim of universal fastest selection or completed s18 encodi
 **Current delivery:** [local configuration generator](../experiments/streaming-local-config/report.md)
 exports trusted projection configs for the existing shared selector. CPU and optional
 GPU are comparable within one explicit local-storage scenario. Current export offers
-serial/4/16 reader policies with no extra application cache;local cache pricing
-remains unknown.97172 closes reader integration and the race check. No new scheduler job is required for this generator.
+serial/4/16 readers and existing serialized pipeline caches,with no-cache retained.
+STREAM-133 adds an explicit read-only cache-cost hypothesis: preparation and final
+flush are charged; arithmetic and cached-write gains remain unknown. Both CPU/GPU
+configurations pass focused planning checks at16–128 GiB. Warm local scenarios
+retain no-cache because this model predicts a regression;advised-read scenarios
+select bounded cache with modest benefit. [Tables and uncertainty](encoding-budget-forecasts.md#local-ram-selection-with-explicit-cache-costs).
+No new scheduler job was needed.
+
+**Remaining toward the broader goal:** improve computation and I/O scheduling beyond
+this read-cache model,and cover additional worker counts/native RAM representations
+before pricing them. Do not equate four-worker streaming forecasts with the32-worker
+resident endpoint or require a benchmark at every RAM point. Existing numeric cache
+and transport implementations are reused;only changed numerical behavior needs new
+paired correctness validation. Measure a missing component only when its result
+could change the selected implementation or feasibility. Consumer calibration and
+full s18 execution remain unmeasured,not automatic prerequisites for further code
+improvement. There is no pending job or resource approval for STREAM-133.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

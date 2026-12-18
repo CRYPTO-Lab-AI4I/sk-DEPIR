@@ -1419,8 +1419,9 @@ not a `pir-encode` local-file recipe. Ordinary CPU use needs no CUDA.
 
 Local export offers serial/4/16 transpose readers with no extra application cache,
 exact RAM/disk admission and a qualified transpose-only runtime hypothesis.97172
-passes both numerical backends,native cache and the race check. Larger RAM is
-permitted but receives no invented local cache benefit. Use `--transpose-readers 0`
+passes both numerical backends,native cache and the race check. Local configs now
+optionally price serialized caches using explicit read/preparation/flush assumptions;
+[RAM choices and limits](encoding-budget-forecasts.md#local-ram-selection-with-explicit-cache-costs). Use `--transpose-readers 0`
 to pin serial or `4`/`16` to pin concurrency;`auto` offers all three to the existing
 selector. `--reader-gain-transfer` exposes the explicit0..1 tile-read transfer
 assumption(default0.5). Writes/layout and serial row shuffle get no concurrency gain.
@@ -1492,5 +1493,10 @@ include orchestration separately from the nested numerical/upload timings.
 covers compute filtering,preview side effects,workspace ownership and publication.
 It reuses the established CPU/GPU numerical kernels and generic transport contract;
 no new full-size benchmark or additional GPU job is needed for this composition.
-The local-config estimates still have the documented HPC/phase-transfer/no-extra-cache
-limits. `pir-encode` remains a local-file CLI;this entry is the streamed Go API.
+The local-config estimates retain HPC/phase-transfer limits. The generator offers
+no-cache and serialized pipeline cache policies under an explicit cost hypothesis;
+`--cache-policy off` retains no-cache only. With `auto`,the same memory planner
+prices fitting extents and retains no-cache if caching is slower. Preparation and
+final flush cost extra time;file extents remain allocated. This does not price
+native caches,other workers or arbitrary client hardware. Read-cost transfer and
+preparation/flush rates remain configurable;selected provenance names the hypothesis. `pir-encode` remains a local-file CLI;this entry is the streamed Go API.

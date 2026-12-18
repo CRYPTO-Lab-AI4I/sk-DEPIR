@@ -22,8 +22,10 @@ type StreamingRangeServiceCost struct{ BytesPerSecond, CallSeconds float64 }
 // cap. LocalSeconds includes backend setup, arithmetic, private I/O and packing,
 // but excludes fetch/chunk verification, synchronous upload Writes and Commit.
 // Both measured components and microbenchmark projections require provenance and
-// explicit uncertainty. This model does not interpolate shared-cache capacities.
+// explicit uncertainty. Exact cases take priority; an optional SerializedCache
+// hypothesis prices only supported pipeline extents against a matching base case.
 type StreamingRangeRuntimeCase struct {
+	SerializedCache                   *StreamingSerializedCacheCost `json:",omitempty"` // Optional explicit serialized-pipeline read-cost hypothesis;nil keeps exact-case-only pricing.
 	Header                            ScalingCodeHeader
 	Options                           StreamingClientOptions
 	CodeChunkBytes, MessageChunkBytes uint64
@@ -76,7 +78,7 @@ func rangeServiceSeconds(d StreamingRangeTraffic, service StreamingRangeServiceC
 
 // Estimator validates and snapshots cases and transport assumptions. Unknown
 // shape/options/chunk or required zero-rate service returns the uncalibrated
-// sentinel. It recomputes numerical admission and checks the supplied range-plan
+// sentinel unless an explicit cache hypothesis supports that extent. It recomputes numerical admission and checks the supplied range-plan
 // ledger; selection still independently enforces source/transport RAM and disk.
 func (m StreamingRangeRuntimeModel) Estimator(environment string) (StreamingRangeRuntimeEstimator, error) {
 	if m.Version != 1 || m.Boundary != "range-encode" || strings.TrimSpace(environment) == "" || m.Environment != environment || len(m.Cases) == 0 || len(m.Cases) > 128 || strings.TrimSpace(m.Provenance) == "" || strings.TrimSpace(m.Uncertainty) == "" || !finiteRuntime(m.CommitSeconds, true) {
@@ -108,14 +110,21 @@ func (m StreamingRangeRuntimeModel) Estimator(environment string) (StreamingRang
 				return nil, fmt.Errorf("range traffic exceeds chunk capacity")
 			}
 		}
+		if c.SerializedCache != nil {
+			owned := *c.SerializedCache
+			if err = owned.validate(c.Options); err != nil {
+				return nil, err
+			}
+			c.SerializedCache = &owned
+		}
 		k := rangeModelKey(c.Header, c.Options, c.CodeChunkBytes, c.MessageChunkBytes)
 		if _, ok := cases[k]; ok {
 			return nil, fmt.Errorf("duplicate range runtime case")
 		}
 		cases[k] = c
 	}
-	// All retained fields are values/immutable strings; copy the map, not the caller
-	// slice. Editing a decoded model after compilation cannot alter its estimator.
+	// Retain value cases plus owned optional cache-cost snapshots. Editing decoded
+	// models after compilation cannot alter their estimator.
 	return func(plan StreamingRangePlan) (StreamingRuntimeEstimate, error) {
 		p, err := PlanStreamingClient(plan.Numerical.Header, plan.Numerical.Options)
 		if err != nil {
@@ -134,10 +143,21 @@ func (m StreamingRangeRuntimeModel) Estimator(environment string) (StreamingRang
 			return StreamingRuntimeEstimate{}, fmt.Errorf("range model plan ledger")
 		}
 		c, ok := cases[rangeModelKey(p.Header, p.Options, plan.CodeChunkBytes, plan.MessageChunkBytes)]
+		adjustment := 0.
 		if !ok {
-			return StreamingRuntimeEstimate{}, ErrStreamingRuntimeUncalibrated
+			base, supported := serializedCacheBase(p)
+			if !supported {
+				return StreamingRuntimeEstimate{}, ErrStreamingRuntimeUncalibrated
+			}
+			c, ok = cases[rangeModelKey(p.Header, base, plan.CodeChunkBytes, plan.MessageChunkBytes)]
+			if !ok || c.SerializedCache == nil {
+				return StreamingRuntimeEstimate{}, ErrStreamingRuntimeUncalibrated
+			}
+			adjustment = c.SerializedCache.adjustment(p)
+			c.Provenance += "; cache: " + c.SerializedCache.Provenance
+			c.Uncertainty += "; cache: " + c.SerializedCache.Uncertainty
 		}
-		seconds := c.LocalSeconds + m.CommitSeconds
+		seconds := c.LocalSeconds + adjustment + m.CommitSeconds
 		for _, x := range []struct {
 			d StreamingRangeTraffic
 			s StreamingRangeServiceCost

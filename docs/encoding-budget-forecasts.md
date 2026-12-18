@@ -141,10 +141,11 @@ The[local configuration generator](../experiments/streaming-local-config/report.
 now packages the separate transpose-only local scenario for the existing range
 client and CPU/GPU selector,with caller RAM,disk and transport inputs. This is a
 usable explicit projection configuration,not a replacement for measured calibration
-or the NFS cache table. Serial/4/16 readers are offered with no extra application cache;
-extra RAM does not imply an unmeasured local cache speedup.97172 passes both
-backends,native cache and the race check. Reader costs use partial tile-read gain
-with exact host admission;writes/layout/row shuffle remain unchanged.
+or the NFS cache table. Serial/4/16 readers and serialized pipeline caches now
+compete against no-cache under the explicit [local cache hypothesis](#local-ram-selection-with-explicit-cache-costs).
+97172 passes both backends,native cache and the race check. Reader concurrency
+prices only partial tile-read gain;cache pricing is separate and charges allocation
+and final flush. No arithmetic or cached-write gain is assumed.
 No new benchmark is required for generating or selecting these metadata configs.
 
 
@@ -214,6 +215,72 @@ At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted privat
 cache advice. Next: [experimental1/4/16 in-flight row reads](../experiments/streaming-local-reads/report.md).
 No production concurrency/default change;NFS-based budget forecasts stay separate.
 
+
+## Local RAM selection with explicit cache costs
+
+STREAM-133,December18,2026. **Conditional predictions,not new full encodings.**
+The generator now offers existing serialized pipeline caching as well as no-cache
+for each reader policy. Exact RAM admission includes numerical/source/transport
+buffers and20% headroom;principal cache size below is not total RSS. CPU remains
+four HPC Xeon6710E workers;GPU adds one H200 with the prior512-MiB owned-device
+budget and context extra. Input/output service remains hypothetical100 MiB/s.
+Private work/output is still80 GiB at s17/384 GiB at s18;RAM does not remove file
+extents. Other phase costs remain the historical anchors,so these are still only
+partial local-storage models,not complete local-device calibration.
+
+These tables use **advised-eviction read rates**,half transfer of matched reader
+and cached-read savings,and warm serialized file service as a proxy for cache
+copy/conversion and allocation. Final flush uses warm write+fsync rate. These are
+explicit editable assumptions,not measured cache-kernel rates,cold-device bounds
+or confidence intervals. Only transpose/read-shuffle savings are credited;
+no arithmetic,cached-write or source-read gain is invented.
+
+### s=17: advised-read scenario
+
+| Total RAM | CPU-only predicted runtime | GPU-assisted predicted runtime | Selected serialized cache |
+|---|---|---|---|
+| 16 GiB | 15.53 hours | 7.14 hours | 11.42 GiB |
+| 24 GiB | 15.46 hours | 7.07 hours | 17.82 GiB |
+| 32 GiB | 15.39 hours | 7.00 hours | 24.22 GiB |
+| 48 GiB | 15.25 hours | 6.86 hours | 37.02 GiB |
+| 64 GiB | 15.15 hours | 6.76 hours | 49.82 GiB |
+| 96 GiB | 14.98 hours | 6.58 hours | 75.42 GiB |
+| 128 GiB | 14.94 hours | 6.55 hours | 80.00 GiB |
+
+### s=18: advised-read scenario
+
+| Total RAM | CPU-only predicted runtime | GPU-assisted predicted runtime | Selected serialized cache |
+|---|---|---|---|
+| 16 GiB | 65.65 hours | 30.27 hours | 11.27 GiB |
+| 24 GiB | 65.58 hours | 30.20 hours | 17.67 GiB |
+| 32 GiB | 65.51 hours | 30.14 hours | 24.07 GiB |
+| 48 GiB | 65.37 hours | 30.00 hours | 36.87 GiB |
+| 64 GiB | 65.23 hours | 29.86 hours | 49.67 GiB |
+| 96 GiB | 64.95 hours | 29.58 hours | 75.27 GiB |
+| 128 GiB | 64.67 hours | 29.30 hours | 100.87 GiB |
+
+For **warm local reads**,this hypothesis chooses **no extra application cache**
+at every listed RAM point: s17 predicts14.08 hours CPU/5.69 hours GPU;
+s18 predicts59.57 hours CPU/24.20 hours GPU. Cached-copy/conversion overhead plus
+preparation/flush can outweigh read savings. Larger RAM does not force that slower
+mode. The advised scenario selects16 readers;warm selects4.
+
+The modest difference here is only the modeled transpose-read saving. It does not
+establish that extra RAM cannot substantially help other algorithms,fully resident
+computation or CPU parallelism. Those alternatives need their own costs;the faster
+32-worker resident endpoint is not a four-worker memory-only comparison. Native
+word caches and other lifetimes remain unpriced by this model rather than borrowing
+serialized rates. Existing exact runtime cases still take priority.
+
+Use `--cache-policy off` to reproduce no-cache choices,or set
+`--cache-gain-transfer`, `--cache-prepare-mib-per-second` and
+`--cache-flush-mib-per-second` to declare another assumption. Assumption scenarios
+never compete as implementation alternatives. Library defaults do not change.
+[Method and runnable check](../experiments/streaming-local-config/report.md#ram-selection-stream-133),
+[saved CPU/GPU selections](../experiments/streaming-local-config/readiness/ram/)
+cover56 metadata selections,plus focused cost and existing tiny CPU output checks.
+No numerical GPU job was needed because no encoder/cache kernel changed;existing
+CPU/GPU cache correctness97172 is retained. Full s18 encoding remains unrun.
 
 ## Local transpose-only sensitivity without extra cache
 

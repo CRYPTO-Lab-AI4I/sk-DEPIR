@@ -49,7 +49,11 @@ Current delivery:[bundled configuration/selection plan](streaming-optimization.m
 The[local config generator](../experiments/streaming-local-config/report.md) exposes
 existing qualified CPU/GPU local estimates with exact RAM/disk admission. It does
 not change measured results,full s18 support or the main NFS-based forecast prices.
-Broader client hardware calibration is deferred rather than blocking delivery.
+The [local RAM selection table](encoding-budget-forecasts.md#local-ram-selection-with-explicit-cache-costs)
+now covers16–128 GiB with explicit serialized-cache preparation/flush costs and
+read-only savings hypotheses. Both CPU-only/GPU-offered metadata selections pass;
+no full encoding measurement is added. Private work/output remains80 GiB at s17,
+384 GiB at s18. Broader client hardware calibration is deferred rather than blocking delivery.
 
 
 Latest forecast evidence:97080 passed621 scenarios and30 retained selections,

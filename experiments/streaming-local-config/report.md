@@ -40,10 +40,10 @@ config format. Input/output adapters and generic provisional upload remain uncha
 
 Use a local random-access workspace. Streaming remote input/output does not remove
 internal work files. Current exported policies use explicit clmul/union/native-codec/native-layout64-MiB
-options from the retained forecast,with serial/4/16 transpose readers and **no extra
-application cache**. More supplied RAM does not manufacture a cache speedup. These
-configurations provide exact admission and a qualified comparison among offered
-backend/reader options,not proof that no better local RAM policy exists.
+options from the retained forecast,with serial/4/16 transpose readers. STREAM-133
+now adds optional serialized pipeline caches alongside no-cache;the explicit
+read/preparation/flush hypothesis is documented below. Admission is exact;latency
+and cache savings are projections,not proof of the fastest local RAM policy.
 
 ## Evidence and assumptions
 
@@ -88,7 +88,7 @@ PIR_LOCAL_CONFIG_TEST_DIR=/tmp/my-paired-config CGO_ENABLED=0 \
 [Saved readiness files](readiness/) retain the paired s18/32-GiB/384-GiB-cap generation,
 manifest,commands and checks. Hardware assumptions are projections;the local metadata
 check is not another encoding timing. Full pipeline validation remains the existing
-s17 endpoints and pending97172,not an exhaustive new benchmark matrix.
+s17 endpoints;97172 also passed. This is not an exhaustive new benchmark matrix.
 
 ## Saved configuration verification
 
@@ -152,8 +152,8 @@ hypothetical100-MiB/s input/output service,not a measured internet/storage provi
 These are **conditional phase replacements**,not measured full encoding,confidence
 bounds or universally fastest RAM policies. Nontranspose full-anchor costs remain
 historical NFS timings;large-row shuffle/prefix/locality transfer stays a proxy.
-Automatic selection works among the offered known policies;local cache,other worker
-counts and consumer hardware remain unpriced. Existing measured s17 outputs and
+This historical no-cache export left local caches unpriced;STREAM-133 below adds
+an explicit hypothesis. Other worker counts and consumer hardware remain unpriced. Existing measured s17 outputs and
 main NFS forecast table are not replaced with these predictions.
 
 Historical readiness/configs retains the serial-only STREAM-130 sample. Updated
@@ -168,3 +168,76 @@ replay passes0.045 seconds;CPU-only and GPU-offered advised-rate cases select16
 readers with544 KiB dedicated reserve included in complete host admission.
 The sample plugin path is planning-only and not loaded. This closes the bundled
 configuration delivery without additional numerical jobs.
+
+
+## RAM selection (STREAM-133)
+
+[Model implementation](../../encoding/liftrs-shared/streaming_range_cache_cost.go),
+[range-model composition](../../encoding/liftrs-shared/streaming_range_model.go),
+[focused cost checks](../../encoding/liftrs-shared/streaming_range_cache_cost_test.go),
+[runnable metadata check](check.sh),[saved evidence](readiness/ram/).
+The wider goal continues beyond entry-point delivery. This change uses the already
+validated serialized pipeline cache;it changes pricing/configuration,not numerical
+kernels,cache implementation,canonical output or transport behavior.
+
+Each no-cache reader case can carry `SerializedCache`,an explicit cost hypothesis.
+The generator offers that base and a serialized pipeline variant. The existing
+memory planner proposes quarter/half/maximum fitting extents and retains no-cache;
+RAM admission includes the same numerical/source buffers,transport and headroom.
+Exact measured runtime cases take priority over derived cache prices. Unsupported
+native/borrowed/separate-prefix caches or changed schedules remain uncalibrated.
+Model compilation copies optional costs so caller edits cannot change selection.
+
+Let C be cached values, N full-domain values and L=next-power-of-two(2K-1).
+The left prefix covers min(C,L) values and the right covers min(max(C-L,0),L).
+Three prefix transforms read the left twice and the right once;two full transforms
+read C values. Each transform transposes twice. Thus cached tile reads are
+`4*left + 2*right + 4*C`;odd-log2(L) rectangular prefix shuffle adds
+`4*left + 2*right` reads. Byte representation is five bytes/value at s17/18.
+Only these reads receive a fractional file-minus-cache saving. Negative savings
+are retained. Allocation/zeroing and one final flush of retained bytes are always
+charged;the write-before-read invariant needs no initial file preload. Other
+arithmetic,write and source-read benefits receive zero credit. No NFS cache curve
+is transferred. This limited model intentionally cannot explain every possible
+benefit of more RAM or the32-worker resident endpoint.
+
+Default rate assumptions use field/state-matched97103 and97113/97172 reader costs,
+with0.5 gain transfer. Warm serialized read is only a proxy for cached copy/lock/
+conversion and allocation;warm write+fsync is only a final-flush proxy. Those rates
+are **not cache-kernel measurements or runtime bounds**. Override using
+`--cache-gain-transfer`, `--cache-prepare-mib-per-second` and
+`--cache-flush-mib-per-second`. `--cache-policy off` retains prior no-cache behavior;
+`auto` offers both. Library numerical defaults are unchanged. Cache assumptions
+are bound into environment identity;optimistic scenarios never win as alternative
+algorithms within a pessimistic scenario.
+
+Predicted admitted choices at16/24/32/48/64/96/128 GiB are in the
+[maintained RAM tables](../../docs/encoding-budget-forecasts.md#local-ram-selection-with-explicit-cache-costs).
+Advised-read scenarios select cache and16 readers;warm scenarios select no-cache
+and4 readers. Private work/output extents remain80 GiB at s17/384 GiB at s18.
+Cache consumes extra host RAM and adds preparation/flush latency;it is retained
+only when the explicit hypothesis predicts a faster fitting plan.
+
+### Focused verification and reproduction
+
+```sh
+experiments/streaming-local-config/check.sh /tmp/local-ram-check
+```
+
+This performs ordinary Go metadata selection only (no domain data allocations,
+GPU plugin loads,Slurm allocations or numerical encoding). Four paired config
+scenarios,s17/s18 with warm/advised rates,cover56 CPU-only/GPU-offered selections
+at seven RAM points. Strict decode,option/cost binding,cache-model immutability,
+unknown-schedule refusal,RAM/disk admission and selected-client replay pass.
+Each Go group takes0.316–0.354 seconds on HPC;these times are **test duration,not
+encoding latency**. The unchanged native tiny CPU output/publication check also
+passes in0.016 seconds with `gcc/14.2.0` and `-tags liftrs_cpp` (command in checks).
+No new numerical GPU run: existing97172 and full s17 CPU/GPU output evidence are
+applicable because this change touches only pricing/config generation.
+
+[checks.json](readiness/ram/checks.json) records commands,base revision and source
+seals. Each generated manifest records exact source hashes. The base revision is
+27c27956;the sealed source includes this work item,not just that parent commit.
+Saved selections are estimates with the above assumptions,not a full local encoding
+or arbitrary-client calibration. No source data,profiles or preprocessing caches
+were deleted or replaced. README and main scaling/RAM references are updated.

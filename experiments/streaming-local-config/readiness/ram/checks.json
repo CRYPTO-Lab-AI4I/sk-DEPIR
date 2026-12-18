@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-18T18:00:29.576979+00:00",
+  "base_revision": "27c27956ee437d12fbf8d8ed071c4ac34a6af8b6",
+  "source_state": "Base revision plus sealed working sources;documentation and board changes are in the resulting commit.",
+  "commands": [
+    "experiments/streaming-local-config/check.sh experiments/streaming-local-config/readiness/ram",
+    "module load gcc/14.2.0; GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2 GOCACHE=/tmp/sk-depir-go-cache GOFLAGS=-p=2 timeout 29 .cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go test -tags liftrs_cpp ./encoding/liftrs-shared -run '^TestStreaming(EncodingCPU|RangeSerializedCacheModel|SerializedCacheReadLedger)$' -count=1 -timeout 20s",
+    "bash -n experiments/streaming-local-config/check.sh",
+    "git diff --check"
+  ],
+  "status": "passed",
+  "selection_count": 56,
+  "numerical_gpu_validation": "No changed kernel;retained97172 CPU/GPU cache evidence;no new GPU job.",
+  "resources": "Metadata-only HPC execution,GOMAXPROCS2,CGO_ENABLED0 except tiny native CPU check;no Slurm/domain arrays.",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_range_cache_cost.go": "b7e18f65a36baa1fbba2a9465e60efc6a01dd0d13ef7964ddbbe74f21c829df3",
+    "encoding/liftrs-shared/streaming_range_cache_cost_test.go": "d23e7af04b9508960dbe8efe24f641a5db6140134f165c41b9d9c5569078ea14",
+    "encoding/liftrs-shared/streaming_range_model.go": "e1b3ca9f32b6377cc991360ae0a16c63001ce9f99e1fb530983a2a15b50411fd",
+    "encoding/liftrs-shared/streaming_local_config_test.go": "b849cabbf178d9007f5c789212e249d02e111916615741bc213f19107bdd9ade",
+    "experiments/streaming-local-config/build.py": "e15ddd300213323f0d2951f636f28c8d9df910078440eeac3a689ce3e528dcb2",
+    "experiments/streaming-local-config/test_build.py": "54ba21cace176183c1f27e6f448f7c16675659f7c7810f76a1951d355be9e2ec",
+    "experiments/streaming-local-config/check.sh": "cf7918cffbd43d77306965b00ef2f213354c1174192a9176d26a375386be3c4c"
+  }
+}

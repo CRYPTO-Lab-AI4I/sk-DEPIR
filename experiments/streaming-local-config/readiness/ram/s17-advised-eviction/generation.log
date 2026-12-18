@@ -1,0 +1,8 @@
+{
+  "output": "experiments/streaming-local-config/readiness/ram/s17-advised-eviction/configs",
+  "environment": "projected-HPC-four-workers-local-xfs-s17-advised-eviction;cache-policy=auto;reader-transfer=0.5;cache-transfer=0.5;prepare=1280345093.013351;flush=897800044.1546901",
+  "configurations": [
+    "s17-cpu.json",
+    "s17-cuda.json"
+  ]
+}

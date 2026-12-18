@@ -29,9 +29,13 @@ Current delivery follows a [bundled implementation plan](docs/streaming-optimiza
 using existing evidence rather than a new job per tuning choice. The
 [local projection-config generator](experiments/streaming-local-config/report.md)
 accepts RAM,disk and transport inputs and exports CPU/optional GPU configurations
-for the shared range-client selector. Current local exports offer serial/4/16 reader policies without extra application
-cache;97172 validates both backends and the race check. These are qualified
-projections,not arbitrary-hardware optimality claims.
+for the shared range-client selector. Local exports now compare serial/4/16 readers
+and existing serialized RAM caches against no-cache alternatives. The optional
+cache model charges preparation/final flush and labels read savings as hypotheses;
+[local RAM tables and limits](docs/encoding-budget-forecasts.md#local-ram-selection-with-explicit-cache-costs)
+remain separate from NFS forecasts. Focused CPU/GPU planning checks pass;97172
+provides existing numerical/cache evidence. These are qualified projections,not
+arbitrary-hardware optimality claims.
 
 
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
