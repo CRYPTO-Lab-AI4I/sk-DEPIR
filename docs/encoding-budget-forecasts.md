@@ -176,7 +176,16 @@ Actual-vector phase comparison **97032 passed**:
 These support the next conditional CPU scenario and actual-width layout comparison.
 Current table values retain50% full-workload native share;no full-size runtime was measured.
 
-Actual-width native-layout comparison **97034 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-layout/report.md#submission97034).
-It holds clmul/native codec fixed on CPU/GPU;scalar defaults and current complete
-forecast values remain unchanged pending matched phase evidence.
+Actual-width native-layout comparison **97034 passed**:
+[64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
+Only matched64-MiB layout savings support the next conditional scenario;scalar
+defaults and the current legacy complete-cost table remain unchanged until
+[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
+
+
+The next [phase-informed scenario study](../experiments/streaming-phase-forecast/report.md)
+retains this legacy table as a control. It reserves modeled CPU callback work
+outside cache response and composes only64-MiB layout-only gains after arithmetic.
+The93% component-informed share,half layout transfer and whole-workload/cache/
+prefix uncertainty will be reported separately once metadata controls pass.
+No new full encoding or automatic default change is implied.

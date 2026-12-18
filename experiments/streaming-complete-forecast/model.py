@@ -1,5 +1,6 @@
 """Explicit projection assumptions over saved complete and coupled-stage evidence."""
 import copy
+import math
 from collections import defaultdict
 
 GIB=1<<30
@@ -147,3 +148,39 @@ def codec_phase_evidence(target_s, backend, codec, verified):
         go_taylor_seconds=r['phase_seconds']['Taylor']['go'],
         native_taylor_seconds=r['phase_seconds']['Taylor']['native'],
         complete_change_percent=r['change_percent']) for r in rows])
+
+
+def layout_phase_evidence(anchor, target_s, backend, arithmetic, rows):
+    """Only measured64-MiB layout savings, normalized by selected scalar phase.
+
+    Callback/I/O/flush variation earns no gain. Prefix geometry/cache transfer
+    remains an explicit caller assumption. Keep negative layout responses too.
+    """
+    phases = anchor['result']['Encoding']['Coefficients']
+    source_s = anchor['result']['Plan']['Header']['Spec']['FieldDegree']
+    scale = stage_scale(source_s, target_s, 'coefficient')
+    result = []
+    for columns, name in ((False, 'Rows'), (True, 'Columns')):
+        groups = [[r for r in rows if r['s'] == target_s and r['words'] == 1 << 23
+                   and r['columns'] == columns and r['vector_layout'] == layout]
+                  for layout in ('scalar', 'native')]
+        if any(len(g) != 2 or len({r['first'] for r in g}) != 2 for g in groups):
+            raise ValueError('missing matched64-MiB layout/origin evidence')
+        samples = [[v['file_phase'] for r in g for v in r['samples'] if v['backend'] == backend]
+                   for g in groups]
+        if any(len(g) != 4 for g in samples):
+            raise ValueError('missing layout backend/direction evidence')
+        old = sum(v['layout_seconds'] for v in samples[0])
+        new = sum(v['layout_seconds'] for v in samples[1])
+        total = sum(v['phase_seconds'] for v in samples[0])
+        if not all(math.isfinite(x) for x in (old,new,total)) or not total > 0 or not 0 <= old <= total or new < 0:
+            raise ValueError('invalid layout clocks')
+        phase = phases[name] / 1e9 * scale
+        arith = next((e for e in arithmetic['Evidence'] if e['phase'] == name), None)
+        result.append(dict(PhaseSeconds=phase,
+            EligibleSeconds=phase if backend == 'cpu' else 0,
+            ArithmeticSavingsSeconds=phase*(1-arith['callback_ratio']) if arith else 0,
+            Fraction=(old-new)/total,
+            Evidence=dict(phase=name,scalar_layout_seconds=old,native_layout_seconds=new,
+                          scalar_phase_seconds=total,samples=4,word_batch_bytes=64<<20)))
+    return result

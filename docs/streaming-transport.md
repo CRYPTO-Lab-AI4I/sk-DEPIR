@@ -375,3 +375,11 @@ No new automatic API/CLI default.
 [Implementation and CPU/GPU validation](../experiments/streaming-config-selection/report.md).
 The [current RAM forecasts](encoding-budget-forecasts.md) distinguish per-budget
 projections from retained-configuration selection and measured complete runs.
+
+
+Configuration environments must also identify compatible calibration assumptions.
+Do not rank a legacy50% native-share model beside a93% component-informed model
+as if the lower price were a different implementation. The forecast generator
+preserves legacy names for default assumptions and adds explicit scenario values
+for changed native-share/cache/transfer assumptions. Compare modes within one
+consistent scenario;retain alternative scenarios separately for uncertainty.

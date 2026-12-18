@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -15,12 +16,29 @@ func TestStreamingRangeConfigSelectionForecast(t *testing.T) {
 	if input == "" || out == "" {
 		t.Skip("explicit retained forecast configuration replay")
 	}
+	cohorts := []string{"go", "native", "native-decode"}
+	if names := os.Getenv("PIR_SELECTION_FORECAST_COHORTS"); names != "" {
+		cohorts = strings.Split(names, ",")
+		if len(cohorts) != 3 {
+			t.Fatal("three explicit forecast cohorts")
+		}
+		for _, name := range cohorts {
+			for _, c := range name {
+				if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-') {
+					t.Fatal("cohort identifier")
+				}
+			}
+			if name == "" {
+				t.Fatal("empty cohort")
+			}
+		}
+	}
 	var rows []map[string]any
 	for _, s := range []int{16, 17, 18} {
 		for _, available := range []string{"cpu-only", "gpu-available"} {
 			var configs []StreamingRangeClientConfig
 			var names []string
-			for _, codec := range []string{"go", "native", "native-decode"} {
+			for _, codec := range cohorts {
 				for _, ram := range []int{16, 24, 32, 48, 64} {
 					name := filepath.Join("runs", codec, fmt.Sprintf("selection-s%d-%dGiB-%s.json", s, ram, available))
 					raw, err := os.ReadFile(filepath.Join(input, name))

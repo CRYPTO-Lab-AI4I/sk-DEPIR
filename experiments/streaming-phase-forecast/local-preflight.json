@@ -1,0 +1,99 @@
+{
+  "recorded_utc": "2026-12-18T10:26:13.565682+00:00",
+  "source_sha256": {
+    "experiments/streaming-phase-forecast/analyze.py": "4690ac2d02abb4b793ef2e81ffd2b47c4b06bd739004422b14fd6007ab87596b",
+    "experiments/streaming-phase-forecast/run.py": "fa46c3fd5f177759e430f8d4385ab055d03ba9bf5fa35b83d9b153b6b2444563",
+    "experiments/streaming-phase-forecast/test_controller.py": "0cdccf0aff6b9c9727b63ce15c81f863403905bcef4a1b79c2dc9d32d4ddc0b1",
+    "experiments/streaming-complete-forecast/audit_arithmetic.py": "da3c9538632f92fda4159ffbc3ad291f016bfb3c729397f921b47b76d4a3aaa5",
+    "experiments/streaming-complete-forecast/check_controls.py": "009090b50f927501d321f1d472ccef6ce7e34236fe5b86e23be9bd5450bad950",
+    "experiments/streaming-complete-forecast/model.py": "e55e3662655e84bf44a9adc0c106e3d5246e0a239bb527d29eb089447680f547",
+    "experiments/streaming-complete-forecast/run.py": "d895fc0611241814a44ea9c64a85b60b1027c55abc0dfe72b00f7cf664c98a81",
+    "experiments/streaming-complete-forecast/test_model.py": "68ad4d36b1443cae954807192b68f883a4643b32c329791156ad217c1eb90dca",
+    "experiments/streaming-codec-forecast/invoke.py": "c34ed6831f777ec169d35ac63517442c250d725aee5c79d60eccc2666d61d898",
+    "experiments/streaming-codec-forecast/run.py": "d76a2b71b37a94a6ba227cdb764d1990faaefc541f5708afcdbf2433e1e809c1",
+    "encoding/liftrs-shared/streaming_complete_forecast_test.go": "eeff5e90c2d60bd19e61f2032f1845a36e10523f95b43eb1bebf9417b9dd34d4",
+    "encoding/liftrs-shared/streaming_range_selection_forecast_test.go": "19306642dbee10abbeff4d49d5d1f40ed1ed42c704b883fa30ac1b512f90486e"
+  },
+  "checks": [
+    {
+      "case": "legacy",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCompleteForecast(Grid|Response)$",
+        "-count=1",
+        "-timeout=15s",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "=== RUN   TestStreamingCompleteForecastGrid\n--- PASS: TestStreamingCompleteForecastGrid (0.29s)\n=== RUN   TestStreamingCompleteForecastResponse\n--- PASS: TestStreamingCompleteForecastResponse (0.00s)\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.291s\n",
+      "stderr": "",
+      "input_sha256": "4ca41dd67c85fb7e614ec1a9c83d0b43bd2616f3a2fe7adf700cd10af649d204"
+    },
+    {
+      "case": "scalar",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCompleteForecast(Grid|Response)$",
+        "-count=1",
+        "-timeout=15s",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "=== RUN   TestStreamingCompleteForecastGrid\n--- PASS: TestStreamingCompleteForecastGrid (0.30s)\n=== RUN   TestStreamingCompleteForecastResponse\n--- PASS: TestStreamingCompleteForecastResponse (0.00s)\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.306s\n",
+      "stderr": "",
+      "input_sha256": "4e5c6ae859d5e9d9b71fac52c35f4c683650a2056ec67bfbc977aa167d52cd4f"
+    },
+    {
+      "case": "layout",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCompleteForecast(Grid|Response)$",
+        "-count=1",
+        "-timeout=15s",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "=== RUN   TestStreamingCompleteForecastGrid\n--- PASS: TestStreamingCompleteForecastGrid (0.29s)\n=== RUN   TestStreamingCompleteForecastResponse\n--- PASS: TestStreamingCompleteForecastResponse (0.00s)\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.293s\n",
+      "stderr": "",
+      "input_sha256": "207d61e7d23699648d83fba4801015dc046d65e75b53b192d087ec310b54744d"
+    },
+    {
+      "case": "zero",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "./encoding/liftrs-shared",
+        "-run",
+        "^TestStreamingCompleteForecast(Grid|Response)$",
+        "-count=1",
+        "-timeout=15s",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "=== RUN   TestStreamingCompleteForecastGrid\n--- PASS: TestStreamingCompleteForecastGrid (0.29s)\n=== RUN   TestStreamingCompleteForecastResponse\n--- PASS: TestStreamingCompleteForecastResponse (0.00s)\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.292s\n",
+      "stderr": "",
+      "input_sha256": "0d86c703e01815615302476a3705e52c456798e3250b7f242961afe40f17c87e"
+    }
+  ],
+  "metadata_rows": 108,
+  "legacy_control_rows": 27,
+  "zero_gain_rows": 27,
+  "dominance_rows": 27,
+  "strict_native_gain_rows": 12,
+  "scope": "Final four24GiB metadata-only scenario/control grids and strict public config replays;independent arithmetic sensitivity preserves native floor. No numerical encoding/GPU initialization. Full621 rows and retained selection await admitted job.",
+  "final_checks_utc": "2026-12-18T10:29:02.949560+00:00",
+  "additional_checks": [
+    "Nine model tests pass;two driver declaration/control tests and two legacy codec-controller tests pass.",
+    "Go phase composition/cache floor/layout/sensitivity/environment checks0.002s.",
+    "CLI help,runner --check,bash -n,git diff --check pass."
+  ]
+}

@@ -830,8 +830,10 @@ checksum verification is not automatic default promotion.
 [Actual-width vector phase97032](../experiments/streaming-vector-phase/report.md#verified-result97032)
 now shows host rearrangement dominates aggregate selected GPU vector-phase time.
 The [new matched native-layout probe](../experiments/streaming-vector-layout/report.md)
-holds arithmetic/codec fixed at real s17/s18 lengths;this closes a geometry gap
-in earlier shorter-vector screens. Scalar remains default pending that evidence.
+passed97034 with arithmetic/codec fixed at real s17/s18 lengths:all64-MiB
+phase cases improve,but most8-MiB cases regress. This closes a geometry gap in
+earlier shorter-vector screens. Keep scalar for small batches;native remains an
+explicit option,with no global default promotion. [Evidence and batch limits](../experiments/streaming-vector-layout/report.md#verified-result97034).
 
 ## Memory-budget schedules
 

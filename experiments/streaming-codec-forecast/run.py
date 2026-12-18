@@ -56,7 +56,7 @@ def compare(grids, earlier):
     return output
 
 
-def select_cohorts(out):
+def select_cohorts(out, cohorts=('go', 'native', 'native-decode')):
     """Compare fixed-budget public configs without enlarging runtime search caps.
 
     Each cohort already used the same public planner/ranker. Choosing among its
@@ -64,7 +64,7 @@ def select_cohorts(out):
     16-variant/128-case limits. This remains an opt-in projected recommendation.
     """
     groups = {}
-    for mode in ('go', 'native', 'native-decode'):
+    for mode in cohorts:
         rows = json.loads((out / 'runs' / mode / 'selection.json').read_text())
         assert len(rows) == 30
         for row in rows:

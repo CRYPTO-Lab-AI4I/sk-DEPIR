@@ -1,0 +1,13 @@
+=== RUN   TestStreamingCodecPlan
+{"utc":"2026-12-18T09:58:52.636805367Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000010583}
+{"utc":"2026-12-18T09:58:52.645282105Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.008487326}
+{"utc":"2026-12-18T09:58:52.650550838Z","phase":"support-order-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":4.32e-7}
+{"utc":"2026-12-18T09:58:52.650560062Z","phase":"support-Frobenius-validation","event":"progress","completed":29,"total":29,"unit":"exponents","elapsed_seconds":0.000009657}
+--- PASS: TestStreamingCodecPlan (0.03s)
+=== RUN   TestStreamingFieldCodecFiveBytes
+--- PASS: TestStreamingFieldCodecFiveBytes (0.00s)
+=== RUN   TestStreamingFieldCodecCallbacks
+--- PASS: TestStreamingFieldCodecCallbacks (0.00s)
+=== RUN   TestStreamingVectorPhaseCPU
+--- PASS: TestStreamingVectorPhaseCPU (2.23s)
+PASS

@@ -36,6 +36,20 @@ class ModelTests(unittest.TestCase):
    with self.assertRaises(ValueError):model.codec_phase_evidence(s,b,c,{'rows':rows})
   rows[1]['coverage_percent']=0
   with self.assertRaises(ValueError):model.codec_phase_evidence(18,'cpu','native',{'rows':rows})
+ def test_layout_uses_only64m_layout_clocks(self):
+  anchor={'result':{'Plan':{'Header':{'Spec':{'FieldDegree':17}}},'Encoding':{'Coefficients':{'Rows':100e9,'Columns':80e9}}}}
+  arithmetic={'Evidence':[dict(phase=p,callback_ratio=.5)for p in ('Rows','Columns')]}
+  rows=[]
+  for layout,value in (('scalar',4),('native',2)):
+   for columns in (False,True):
+    for first in (0,99):
+     rows.append(dict(s=18,words=1<<23,columns=columns,first=first,vector_layout=layout,
+       samples=[dict(backend=b,file_phase=dict(layout_seconds=value,phase_seconds=10))for b in ('cpu','cuda')for _ in range(2)]))
+  result=model.layout_phase_evidence(anchor,18,'cpu',arithmetic,rows)
+  self.assertAlmostEqual(result[0]['Fraction'],.2)
+  self.assertAlmostEqual(result[0]['ArithmeticSavingsSeconds'],50*4*18/17)
+  for row in rows:row['words']=1<<20
+  with self.assertRaises(ValueError):model.layout_phase_evidence(anchor,18,'cpu',arithmetic,rows)
  def test_stage_scale(self):
   self.assertEqual(model.stage_scale(17,17,'coefficient'),1)
   self.assertAlmostEqual(model.stage_scale(17,18,'coefficient'),4*18/17)

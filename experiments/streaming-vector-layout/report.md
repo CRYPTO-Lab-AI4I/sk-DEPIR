@@ -1,6 +1,6 @@
 # Existing native layout at actual vector lengths
 
-STREAM-120, December18,2026 UTC. **Submitted97034; actual CPU/GPU comparison pending.**
+STREAM-120, December18,2026 UTC. **Verified97034; CPU/GPU correctness,matched phase and resource checks passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared file-phase/CPU checks](../../encoding/liftrs-shared/streaming_vector_phase_test.go),
@@ -113,3 +113,39 @@ pass. CPU native-layout phase and actual layout/codec-call proofs pass;complete
 GPU/paired phase/source/profile evidence remains pending. Resources unchanged
 above. Ignored local notifier registered;no post-submission scheduler/log monitoring.
 No native layout default or full-size forecast gain is assigned before verification.
+
+## Verified result97034
+
+[Analysis](runs/layout-01/analysis.json), [raw cases](runs/layout-01/cases.json),
+[controller](runs/layout-01/results.json), [hardware](runs/layout-01/cpu-hardware.log).
+All1557 source inputs,72 payloads,plugin/profile seals and32 cases/128 phases pass
+Go Horner/inverse/persisted readback,full CPU/GPU/layout hashes,actual layout/codec
+calls and matched traffic/staging/device controls. All nine commands exit0,no guards.
+
+Controller215.746 seconds,numerical116.002 seconds. Sampled numerical RSS961.059 MiB,
+owned GPU198.138 MiB,context extra. Exactly1504 MiB payloads retained. HPC four
+Xeon6710E workers,one H200,16 GiB requested RAM. No principal buffers,private/GPU
+traffic or output representation changed;worker/runtime costs remain included.
+
+| Field / phase | CPU aggregate phase reduction | GPU aggregate phase reduction |
+|---|---|---|
+|s17 rows |6.75% |43.57% |
+|s17 columns |7.24% |46.75% |
+|s18 rows |4.99% |34.33% |
+|s18 columns |3.38% |42.22% |
+
+Aggregates combine both batch sizes/origins/directions and are not full-encoding
+gains. Batch size matters:all64-MiB comparisons improve(CPU2.81–14.94%,GPU25.85–
+58.04%),whereas8-MiB phases regress in11/16 CPU and15/16 GPU cases(up to42.93%/
+38.32%). Retain scalar for small batches;do not promote a global native default.
+The current model recipes use64-MiB vector batches,so only that matched evidence
+supports a native-layout forecast option. Scalar and all raw small-batch evidence
+remain available. No additional full-size comparison is justified at this stage.
+
+Next [phase-informed forecast composition](../streaming-phase-forecast/report.md)
+combines the97032 reference CPU share with layout-only64-MiB savings. Keep legacy
+50% controls and full-workload/cache/prefix uncertainty. Cache response must not
+remove native callback work that still runs;new residual accounting applies it
+outside modeled CPU callbacks. No callback/I/O/flush variation is priced as layout
+gain. Separate incompatible assumptions in model environment identities,retain
+scalar controls and explicit flags,then replay admitted CPU/GPU budget selection.

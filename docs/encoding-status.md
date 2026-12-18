@@ -3529,7 +3529,14 @@ CPU warm-phase callback share93–94%,selected CPU phase44–47% lower;GPU host 
 62–66% of aggregate selected phase. No full-size result;the current table retains
 the50% full-workload native-share scenario pending qualified repricing.
 
-Actual-width native-layout comparison **97034 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-layout/report.md#submission97034).
-It holds clmul/native codec fixed on CPU/GPU;scalar defaults and current complete
-forecast values remain unchanged pending matched phase evidence.
+Actual-width native-layout comparison **97034 passed**:
+[64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
+Only matched64-MiB layout savings support the next conditional scenario;scalar
+defaults and the current legacy complete-cost table remain unchanged until
+[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
+
+
+Next [phase-informed cost/selection replay](../experiments/streaming-phase-forecast/report.md)
+uses zero GPUs and existing measurements. It preserves legacy controls,prevents
+cache/arithmetic double counting,and prices only matching64-MiB layout. Main
+complete-cost table values remain the stated legacy scenario pending verification.

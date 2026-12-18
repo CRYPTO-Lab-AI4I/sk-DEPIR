@@ -33,6 +33,52 @@ func completeForecastCoefficient(base, response, share float64, arithmetic compl
 	return seconds
 }
 
+// A cache cannot remove native callback computation. Legacy composition is
+// retained for exact historical controls; residual mode scales only other work.
+func completeForecastCacheCoefficient(base, response, share float64, a completeForecastArithmetic, mode string, residual bool) float64 {
+	if !residual {
+		return completeForecastCoefficient(base, response, share, a, mode)
+	}
+	native := math.Min(base, a.EligibleSeconds*share)
+	seconds := native + (base-native)*response
+	if mode == "clmul" {
+		seconds -= math.Min(a.ArithmeticSavingsSeconds*share, native)
+	}
+	return seconds
+}
+
+type completeForecastLayoutStage struct {
+	PhaseSeconds, EligibleSeconds, ArithmeticSavingsSeconds, Fraction float64
+}
+
+func completeForecastLayoutEligible(o StreamingClientOptions) bool {
+	return o.CPUArithmetic == "clmul" && o.FieldCodec == "native" && o.FieldPacking == "byte" &&
+		o.Prefix.TileBytes == 64<<20 && o.Full.TileBytes == 64<<20 &&
+		(o.Prefix.VectorWords == 0 || o.Prefix.VectorWords == 8<<20) &&
+		(o.Full.VectorWords == 0 || o.Full.VectorWords == 8<<20)
+}
+
+// Layout savings use only the residual row/column phase, never Taylor/output.
+// Cap them outside remaining CPU callback work, avoiding arithmetic/cache double
+// counting. Negative measured responses remain penalties, not filtered samples.
+func completeForecastLayoutCoefficient(seconds, response, share, transfer float64, stages []completeForecastLayoutStage, o StreamingClientOptions, residual bool) float64 {
+	if o.VectorLayout != "native" || !completeForecastLayoutEligible(o) {
+		return seconds
+	}
+	savings := 0.0
+	for _, stage := range stages {
+		a := completeForecastArithmetic{stage.EligibleSeconds, stage.ArithmeticSavingsSeconds}
+		phase := completeForecastCacheCoefficient(stage.PhaseSeconds, response, share, a, o.CPUArithmetic, residual)
+		native := share * math.Max(0, stage.EligibleSeconds-stage.ArithmeticSavingsSeconds)
+		delta := phase * stage.Fraction * transfer
+		if delta > 0 {
+			delta = math.Min(delta, math.Max(0, phase-native))
+		}
+		savings += delta
+	}
+	return seconds - math.Min(seconds, savings)
+}
+
 type completeForecastUnion struct{ EligibleSeconds, SavingsSeconds float64 }
 
 // Keep Taylor savings separate from row/column arithmetic and cache response.
@@ -59,8 +105,33 @@ func completeForecastCodecCoefficient(seconds, response, unionTransfer, codecTra
 	return seconds - math.Min(seconds, phase*(1-c.Ratio)*codecTransfer)
 }
 
+// Keep independent hypotheses named: changing arithmetic transfer must not also
+// change how much callback work is reserved outside the cache response.
+type completeForecastTransfers struct{ NativeShare, Arithmetic, Union, Codec, Layout float64 }
+type completeForecastCosts struct {
+	Base       float64
+	Arithmetic completeForecastArithmetic
+	Union      completeForecastUnion
+	Codec      completeForecastCodec
+	Layout     []completeForecastLayoutStage
+}
+
+func (c completeForecastCosts) coefficient(o StreamingClientOptions, response float64, t completeForecastTransfers, residual bool) float64 {
+	a := c.Arithmetic
+	a.ArithmeticSavingsSeconds *= t.Arithmetic
+	seconds := completeForecastCacheCoefficient(c.Base, response, t.NativeShare, a, o.CPUArithmetic, residual)
+	seconds = completeForecastUnionCoefficient(seconds, response, t.Union, c.Union, o)
+	seconds = completeForecastCodecCoefficient(seconds, response, t.Union, t.Codec, c.Union, c.Codec, o)
+	stages := append([]completeForecastLayoutStage(nil), c.Layout...)
+	for i := range stages {
+		stages[i].ArithmeticSavingsSeconds *= t.Arithmetic
+	}
+	return completeForecastLayoutCoefficient(seconds, response, t.NativeShare, t.Layout, stages, o, residual)
+}
+
 type completeForecastInput struct {
 	Items []struct {
+		Layout                      []completeForecastLayoutStage
 		Codec                       completeForecastCodec
 		Union                       completeForecastUnion
 		Arithmetic                  completeForecastArithmetic
@@ -73,6 +144,9 @@ type completeForecastInput struct {
 		Baseline                    completeForecastBaseline
 		Curves                      map[string][]completeForecastPoint
 	}
+	CacheComposition       string
+	VectorLayout           string
+	LayoutGainTransfer     float64
 	FieldCodec             string
 	CodecGainTransfer      float64
 	TaylorGainTransfer     float64
@@ -141,12 +215,19 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 			t.Fatal("forecast RAM outside16..128GiB")
 		}
 	}
-	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 || input.TaylorGainTransfer < 0 || input.TaylorGainTransfer > 1 || input.CodecGainTransfer < 0 || input.CodecGainTransfer > 1 {
+	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 || input.TaylorGainTransfer < 0 || input.TaylorGainTransfer > 1 || input.CodecGainTransfer < 0 || input.CodecGainTransfer > 1 || input.LayoutGainTransfer < 0 || input.LayoutGainTransfer > 1 {
 		t.Fatal("native phase share outside0..1")
 	}
 	if input.FieldCodec != "" && input.FieldCodec != "go" && input.FieldCodec != "native" && input.FieldCodec != "native-decode" {
 		t.Fatal("unsupported forecast codec cohort")
 	}
+	if input.CacheComposition != "" && input.CacheComposition != "legacy" && input.CacheComposition != "residual-native" {
+		t.Fatal("cache composition")
+	}
+	if input.VectorLayout != "" && input.VectorLayout != "scalar" && input.VectorLayout != "native" {
+		t.Fatal("layout cohort")
+	}
+	residualCache := input.CacheComposition == "residual-native"
 	combined := make(map[string][]StreamingRangeClientConfig)
 	var rows []map[string]any
 	for _, item := range input.Items {
@@ -202,6 +283,9 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						v.Full.TaylorSnapshot = "union"
 						if item.Codec.Ratio > 0 {
 							v.FieldCodec = input.FieldCodec
+							if input.VectorLayout == "native" && len(item.Layout) > 0 && completeForecastLayoutEligible(v) {
+								v.VectorLayout = "native"
+							}
 						}
 						variants = append(variants, v)
 					}
@@ -210,6 +294,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					o.HostBufferLimit = 0
 					o.CPUArithmetic = ""
 					o.FieldCodec = ""
+					o.VectorLayout = ""
 					o.Prefix.TaylorSnapshot = ""
 					o.Full.TaylorSnapshot = ""
 					o.ResidentScope = ""
@@ -219,16 +304,17 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					return o
 				}
 				original := key(o)
-				coefficientWithTransfer := func(p StreamingRangePlan, response, share, unionTransfer, codecTransfer float64) float64 {
-					seconds := completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, share, item.Arithmetic, p.Numerical.Options.CPUArithmetic)
-					seconds = completeForecastUnionCoefficient(seconds, response, unionTransfer, item.Union, p.Numerical.Options)
-					return completeForecastCodecCoefficient(seconds, response, unionTransfer, codecTransfer, item.Union, item.Codec, p.Numerical.Options)
+				costs := completeForecastCosts{item.Baseline.CoefficientSeconds, item.Arithmetic, item.Union, item.Codec, item.Layout}
+				transfers := completeForecastTransfers{NativeShare: input.NativePhaseShare, Arithmetic: 1, Union: input.TaylorGainTransfer, Codec: input.CodecGainTransfer, Layout: input.LayoutGainTransfer}
+				coefficient := func(p StreamingRangePlan, response float64) float64 {
+					return costs.coefficient(p.Numerical.Options, response, transfers, residualCache)
 				}
-				coefficient := func(p StreamingRangePlan, response, share float64) float64 {
-					return coefficientWithTransfer(p, response, share, input.TaylorGainTransfer, input.CodecGainTransfer)
-				}
+
 				ratio := func(p StreamingRangePlan) (float64, error) {
 					options := p.Numerical.Options
+					if options.VectorLayout != "" && options.VectorLayout != "scalar" && (options.VectorLayout != "native" || len(item.Layout) == 0 || !completeForecastLayoutEligible(options)) {
+						return 0, ErrStreamingRuntimeUncalibrated
+					}
 					if options.FieldCodec != "" && options.FieldCodec != "go" && (item.Codec.Ratio <= 0 || options.FieldCodec != input.FieldCodec || options.CPUArithmetic != "clmul" || options.Prefix.TaylorSnapshot != "union" || options.Full.TaylorSnapshot != "union") {
 						return 0, ErrStreamingRuntimeUncalibrated
 					}
@@ -266,8 +352,8 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					// Hypothetical effective100-MiB/s fetch+verification and upload,5-ms fetch
 					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
 					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
-					seconds := item.Baseline.SetupSeconds + coefficient(p, response, input.NativePhaseShare) + item.Baseline.OutputSeconds + transport
-					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928,explicit phase-share/gain-transfer assumptions", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured full-geometry native phase share,Taylor/codec gain transfer and cache interaction;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
+					seconds := item.Baseline.SetupSeconds + coefficient(p, response) + item.Baseline.OutputSeconds + transport
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928/layout97034;explicit native-share/cache-composition/gain-transfer assumptions", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;component-informed native share remains a whole-workload hypothesis;Taylor/codec/layout transfer,prefix geometry and cache interaction uncertain;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
@@ -306,22 +392,47 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				if chosen.Plan.HostBytes+budget.Memory.HeadroomBytes+budget.TransportBytes > total {
 					t.Fatal("budget escaped")
 				}
-				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "arithmetic_native_phase_share": input.NativePhaseShare, "arithmetic_savings_seconds": coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "zero_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 0) - coefficient(chosen.Plan, response, input.NativePhaseShare), "full_phase_arithmetic_gain_seconds": chosen.Estimate.Seconds + coefficient(chosen.Plan, response, 1) - coefficient(chosen.Plan, response, input.NativePhaseShare), "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
-				// Preserve both the known packed alternative and transfer sensitivities.
-				// They change only Taylor savings,not row arithmetic or transport.
-				packedCoefficient := completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, input.NativePhaseShare, item.Arithmetic, chosen.Plan.Numerical.Options.CPUArithmetic)
-				selectedCoefficient := coefficient(chosen.Plan, response, input.NativePhaseShare)
+				record := map[string]any{"curve_source_s": item.CurveSourceS, "curve_provenance": item.CurveProvenance, "target_schedule_adjusted": adjusted, "s": item.S, "backend": item.Backend, "family": item.Family, "RAM_GiB": ram, "reserve_percent": reservePercent, "budget": budget, "nominal_choice": chosen, "baseline_choice": base, "baseline_complete_seconds": baseEstimate.Seconds, "no_cache_response_seconds": baseEstimate.Seconds, "half_response_seconds": (baseEstimate.Seconds + chosen.Estimate.Seconds) / 2, "projected_coefficient_response": response, "traffic": traffic, "calibrated_hypothesis_choices": len(ranked.Choices), "uncalibrated": ranked.Uncalibrated, "rejected": ranked.Rejected, "baseline": item.Baseline, "arithmetic_native_phase_share": input.NativePhaseShare, "recommendation": "Retain the known fitting path;nominal projected winner is exploratory until decision-changing uncertainty is resolved."}
+				selectedCoefficient := coefficient(chosen.Plan, response)
+				sensitivity := func(t completeForecastTransfers) float64 {
+					return chosen.Estimate.Seconds + costs.coefficient(chosen.Plan.Numerical.Options, response, t, residualCache) - selectedCoefficient
+				}
+				zeroArith := transfers
+				zeroArith.Arithmetic = 0
+				record["zero_arithmetic_gain_seconds"] = sensitivity(zeroArith)
+				record["arithmetic_savings_seconds"] = sensitivity(zeroArith) - chosen.Estimate.Seconds
+				zeroNative := transfers
+				zeroNative.NativeShare = 0
+				fullNative := transfers
+				fullNative.NativeShare = 1
+				record["zero_native_share_seconds"] = sensitivity(zeroNative)
+				record["full_native_share_seconds"] = sensitivity(fullNative)
+				record["full_phase_arithmetic_gain_seconds"] = sensitivity(fullNative) // Historical alias;native-share endpoint.
 				record["packed_alternative"] = packedAlternative
 				record["taylor_gain_transfer"] = input.TaylorGainTransfer
-				record["union_zero_gain_seconds"] = chosen.Estimate.Seconds + packedCoefficient - selectedCoefficient
-				record["union_full_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, 1, input.CodecGainTransfer) - selectedCoefficient
+				zeroUnion, fullUnion := transfers, transfers
+				zeroUnion.Union = 0
+				fullUnion.Union = 1
+				record["union_zero_gain_seconds"] = sensitivity(zeroUnion)
+				record["union_full_gain_seconds"] = sensitivity(fullUnion)
 				record["field_codec_cohort"] = input.FieldCodec
 				record["codec_gain_transfer"] = input.CodecGainTransfer
 				record["codec_phase_ratio"] = item.Codec.Ratio
-				record["codec_zero_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, input.TaylorGainTransfer, 0) - selectedCoefficient
-				record["codec_full_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, input.TaylorGainTransfer, 1) - selectedCoefficient
+				zeroCodec, fullCodec := transfers, transfers
+				zeroCodec.Codec = 0
+				fullCodec.Codec = 1
+				record["codec_zero_gain_seconds"] = sensitivity(zeroCodec)
+				record["codec_full_gain_seconds"] = sensitivity(fullCodec)
+				record["cache_composition"] = input.CacheComposition
+				record["layout_gain_transfer"] = input.LayoutGainTransfer
+				zeroLayout, fullLayout := transfers, transfers
+				zeroLayout.Layout = 0
+				fullLayout.Layout = 1
+				record["layout_zero_gain_seconds"] = sensitivity(zeroLayout)
+				record["layout_full_gain_seconds"] = sensitivity(fullLayout)
+
 				if reservePercent == 20 && input.AllowProjectionConfigs {
-					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", item.CurveSourceS), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
+					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: completeForecastEnvironment(item.CurveSourceS, input.NativePhaseShare, input.TaylorGainTransfer, input.CodecGainTransfer, input.LayoutGainTransfer, input.CacheComposition), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
 						p := choice.Plan
 						factor, e := ratio(p)
@@ -332,7 +443,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						if e != nil {
 							t.Fatal(e)
 						}
-						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + coefficient(p, factor, input.NativePhaseShare) + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
+						model.Cases = append(model.Cases, StreamingRangeRuntimeCase{Header: h, Options: p.Numerical.Options, CodeChunkBytes: p.CodeChunkBytes, MessageChunkBytes: p.MessageChunkBytes, LocalSeconds: item.Baseline.SetupSeconds + coefficient(p, factor) + item.Baseline.OutputSeconds, Code: d.Code, Message: d.Message, Upload: StreamingRangeTraffic{1, p.Numerical.PackedOutputBytes}, Provenance: choice.Estimate.Provenance, Uncertainty: choice.Estimate.Uncertainty})
 					}
 					config := StreamingRangeClientConfig{Version: 1, Environment: model.Environment, Revision: input.Revision, Budget: budget, Variants: variants, Model: model}
 					group := fmt.Sprintf("s%d-%dGiB", item.S, ram)
@@ -578,4 +689,43 @@ func completeForecastReaders(t *testing.T, h ScalingCodeHeader) (*StreamingCodeR
 		return &StreamingRangeReader{size: size, chunkBytes: chunk, hostBytes: bytes}
 	}
 	return &StreamingCodeRanges{header: h, source: reader(h.Bytes)}, reader((h.K*uint64(h.Spec.FieldDegree) + 7) / 8)
+}
+
+// Separate incompatible scenario assumptions while preserving old default names.
+func completeForecastEnvironment(source int, native, union, codec, layout float64, cache string) string {
+	base := fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", source)
+	if native == .5 && union == .5 && codec == .5 && layout == .5 && (cache == "" || cache == "legacy") {
+		return base
+	}
+	return fmt.Sprintf("%s;native=%g;union=%g;codec=%g;layout=%g;cache=%s", base, native, union, codec, layout, cache)
+}
+
+func TestStreamingCompleteForecastPhaseComposition(t *testing.T) {
+	a := completeForecastArithmetic{EligibleSeconds: 80, ArithmeticSavingsSeconds: 40}
+	// Cache removes other work,not the64 seconds of native callbacks.
+	if got := completeForecastCacheCoefficient(100, .5, .8, a, "clmul", true); got != 50 {
+		t.Fatal("cached native work twice", got)
+	}
+	if got := completeForecastCacheCoefficient(100, 0, .8, a, "clmul", true); got != 32 {
+		t.Fatal("lost callback floor", got)
+	}
+	o := StreamingClientOptions{CPUArithmetic: "clmul", FieldCodec: "native", FieldPacking: "byte", VectorLayout: "native"}
+	o.Prefix.TileBytes = 64 << 20
+	o.Full.TileBytes = 64 << 20
+	stages := []completeForecastLayoutStage{{100, 80, 40, .5}}
+	if got := completeForecastLayoutCoefficient(50, .5, .8, 1, stages, o, true); got != 32 {
+		t.Fatal("layout removed callback work", got)
+	}
+	o.Full.VectorWords = 1 << 20
+	if got := completeForecastLayoutCoefficient(50, .5, .8, 1, stages, o, true); got != 50 {
+		t.Fatal("unmeasured small batch priced", got)
+	}
+	costs := completeForecastCosts{Base: 100, Arithmetic: a}
+	t0 := completeForecastTransfers{NativeShare: .8, Arithmetic: 0}
+	if got := costs.coefficient(StreamingClientOptions{CPUArithmetic: "clmul"}, .5, t0, true); got != 82 {
+		t.Fatal("arithmetic sensitivity changed native floor", got)
+	}
+	if completeForecastEnvironment(17, .5, .5, .5, .5, "legacy") == completeForecastEnvironment(17, .93, .5, .5, .5, "residual-native") {
+		t.Fatal("conflicting scenarios mixed")
+	}
 }

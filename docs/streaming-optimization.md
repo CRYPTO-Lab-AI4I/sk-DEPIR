@@ -12,9 +12,10 @@ Taylor and codec options now pass shared CPU/GPU integration. Codec
 cohort comparison97028 now passes with matched Taylor-only prices, Go controls
 and zero/full transfer sensitivities. The shared selector now retains faster fitting smaller-RAM
 configurations;97030 passes CPU/GPU execution and30 metadata cases. The actual-width phase probe97032 passes:CPU baseline callbacks take93–94% of
-these warm phases. Next compare the existing native host layout at actual vector
-lengths,where it is material on GPU,and compose a qualified CPU native-share
-scenario with the50% full-workload control retained. No full-size run or default
+these warm phases. Native-layout comparison97034 now passes:64-MiB cases
+improve on both backends,but8-MiB often regresses. Next compose a qualified CPU
+native-share/layout scenario while reserving callback work outside cache response
+and retaining the50%/legacy control. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1826,7 +1827,27 @@ kernel or production default. Record each backend separately,including small-bat
 regressions;gain must survive surrounding phase work. Then compose measured-share
 CPU and any supported layout scenario with the50% native-share reference retained.
 
-Actual-width native-layout comparison **97034 is submitted**,not yet verified:
-[scope/receipt](../experiments/streaming-vector-layout/report.md#submission97034).
-It holds clmul/native codec fixed on CPU/GPU;scalar defaults and current complete
-forecast values remain unchanged pending matched phase evidence.
+Actual-width native-layout comparison **97034 passed**:
+[64-MiB benefit,8-MiB regressions and full evidence](../experiments/streaming-vector-layout/report.md#verified-result97034).
+Only matched64-MiB layout savings support the next conditional scenario;scalar
+defaults and the current legacy complete-cost table remain unchanged until
+[phase-informed forecast controls](../experiments/streaming-phase-forecast/report.md) pass.
+
+
+### Phase-informed cost composition (STREAM-121)
+
+[Offline forecast plan](../experiments/streaming-phase-forecast/report.md) combines
+97032's reference CPU callback share with97034's64-MiB layout-only gain. Preserve
+legacy50%/whole-response controls and explicitly select93%/residual-native as a
+separate scenario. Caching cannot eliminate callback computation:apply response
+outside modeled CPU native work,then arithmetic savings,then layout savings on
+remaining Rows/Columns only. Cap layout credit outside remaining CPU callbacks;
+retain zero/full transfer sensitivities and give no output/transpose/network gain.
+Prefix geometry/cache/storage transfer stays conditional.8-MiB layout is unpriced.
+
+Keep scalar/native-layout codec cohorts separate to preserve public search bounds.
+Require modeled resource/cost dominance before excluding native scalar from the
+15-config portfolio;keep its control files and flags. Incompatible scenario
+assumptions get different model environment identities. Reuse shared metadata
+planner and retained-config selector;verify legacy/zero-gain controls and source/
+config replays with zero GPUs. Do not run full encodings at each RAM point.

@@ -435,3 +435,15 @@ ordinary default invocation remains Go. Source execution can use a frozen tree
 separately from retained evidence. [97028 passed](../streaming-codec-forecast/report.md#verified-result97028) all
 controls/source/configuration checks; the current RAM table includes conditional
 codec prices. This is not a measured full-size speedup.
+
+
+## Phase-informed composition (STREAM-121)
+
+[New offline scenario study](../streaming-phase-forecast/report.md) adds explicit
+`--cache-composition legacy|residual-native`, `--vector-layout scalar|native` and
+`--layout-gain-transfer` options. Component-informed93% native share remains an
+opt-in scenario,with legacy50% controls. Residual mode reserves modeled CPU
+callbacks before applying cache response;layout credit comes only from97034's
+matched64-MiB layout clocks after arithmetic,with callback floors and sensitivities.
+No API default or numerical implementation changes. Different assumptions get
+separate model environments. Full scenario/selection controls remain pending.

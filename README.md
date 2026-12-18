@@ -40,9 +40,11 @@ now preserves faster fitting plans as RAM grows; [97030 passed](experiments/stre
 both actual CPU/GPU output checks and all30 retained-forecast selections.
 [Actual-width file/vector phases97032 passed](experiments/streaming-vector-phase/report.md#verified-result97032):
 CPU callbacks take93–94% of warm phase time;the selected CPU policy reduces those
-phases44–47%. Full-workload transfer remains conditional. Next compare
-[existing native host layout](experiments/streaming-vector-layout/report.md) at
-these vector lengths,where host rearrangement dominates the GPU phase.
+phases44–47%. Full-workload transfer remains conditional.
+[Native host layout97034 passed](experiments/streaming-vector-layout/report.md#verified-result97034):
+64-MiB phases improve on both backends;8-MiB batches often regress,so scalar remains
+default. Next compose [qualified phase-informed forecasts](experiments/streaming-phase-forecast/report.md),
+retaining legacy controls and separating cache response from native computation.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
