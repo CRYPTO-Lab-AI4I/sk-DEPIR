@@ -1990,4 +1990,23 @@ with CPU/GPU current integration already verified97101. No production code chang
 Use applicable transfer/phase estimates to build a separate local scenario later;
 do not carry NFS cache response over or multiply whole encoding by a warm ratio.
 
-Local true-stride diagnostic **97103 submitted**: [receipt, resources and result paths](../experiments/streaming-local-stride/report.md#submission97103). NFS-based complete forecasts remain unchanged;no cold-device or full-encoding claim.
+Local true-stride diagnostic **97103 passed**: [warm/advised-rate evidence](../experiments/streaming-local-stride/report.md#verified-result97103). NFS-based complete forecasts remain unchanged;no cold-device or full-encoding claim.
+
+
+Actual-stride local probe **97103 passed**: [phase timings and cache caveats](../experiments/streaming-local-stride/report.md#verified-result97103).
+At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted private-file
+cache advice. Next: [experimental1/4/16 in-flight row reads](../experiments/streaming-local-reads/report.md).
+No production concurrency/default change;NFS-based budget forecasts stay separate.
+
+
+### In-flight strided row reads (STREAM-128)
+
+97103 confirms a material warm/advised read-rate gap at actual s17/s18 spacing.
+Compare1/4/16 I/O readers with disjoint row destinations,per-reader staging and a
+join before layout/write. Keep four allocated cores,zero GPUs;I/O concurrency is
+not CPU worker count. Runtime includes queue/thread setup. Record added staging/
+queue/runtime memory,all coordinate/inverse/error-join checks,unchanged bytes/calls
+and durable payloads. This is an experimental helper,not a public client route or
+default change. Promote only after useful timing evidence and paired CPU/GPU
+integration/admission work. A separate transpose-only no-cache storage sensitivity
+is published now without NFS cache response or multiplying whole bounded ratios.

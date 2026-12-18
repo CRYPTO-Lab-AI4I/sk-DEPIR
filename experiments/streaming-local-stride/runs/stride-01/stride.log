@@ -1,0 +1,9 @@
+{"completed":1,"event":"progress","phase":"strided-s17-warm","total":2,"unit":"passes","utc":"2026-12-18T11:58:02.28311605Z"}
+{"completed":2,"event":"progress","phase":"strided-s17-warm","total":2,"unit":"passes","utc":"2026-12-18T11:58:02.480179293Z"}
+{"completed":1,"event":"progress","phase":"strided-s17-advised-eviction","total":2,"unit":"passes","utc":"2026-12-18T11:58:03.3175391Z"}
+{"completed":2,"event":"progress","phase":"strided-s17-advised-eviction","total":2,"unit":"passes","utc":"2026-12-18T11:58:03.884417201Z"}
+{"completed":1,"event":"progress","phase":"strided-s18-warm","total":2,"unit":"passes","utc":"2026-12-18T11:58:04.374654198Z"}
+{"completed":2,"event":"progress","phase":"strided-s18-warm","total":2,"unit":"passes","utc":"2026-12-18T11:58:04.575792784Z"}
+{"completed":1,"event":"progress","phase":"strided-s18-advised-eviction","total":2,"unit":"passes","utc":"2026-12-18T11:58:05.418568386Z"}
+{"completed":2,"event":"progress","phase":"strided-s18-advised-eviction","total":2,"unit":"passes","utc":"2026-12-18T11:58:05.984809879Z"}
+PASS

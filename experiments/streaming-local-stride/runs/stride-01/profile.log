@@ -1,0 +1,39 @@
+File: local-stride.test
+Build ID: 611d336583fdf45123c023204465504eed0b32f0
+Type: cpu
+Time: 2026-12-18 12:58:01 CET
+Duration: 4.16s, Total samples = 2.31s (55.55%)
+Showing nodes accounting for 2.29s, 99.13% of 2.31s total
+Dropped 11 nodes (cum <= 0.01s)
+Showing top 30 nodes out of 57
+      flat  flat%   sum%        cum   cum%
+     0.89s 38.53% 38.53%      0.89s 38.53%  internal/runtime/syscall/linux.Syscall6
+     0.37s 16.02% 54.55%      0.56s 24.24%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     0.22s  9.52% 64.07%      0.26s 11.26%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeSquareSlots
+     0.16s  6.93% 71.00%      2.30s 99.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.stridedLocalIO
+     0.15s  6.49% 77.49%      0.17s  7.36%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.putFieldUint40LE (inline)
+     0.14s  6.06% 83.55%      0.31s 13.42%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.13s  5.63% 89.18%      0.13s  5.63%  encoding/binary.littleEndian.PutUint64 (inline)
+     0.12s  5.19% 94.37%      0.13s  5.63%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldUint40LE (inline)
+     0.03s  1.30% 95.67%      0.03s  1.30%  encoding/binary.littleEndian.Uint64 (inline)
+     0.03s  1.30% 96.97%      0.03s  1.30%  runtime.memclrNoHeapPointers
+     0.02s  0.87% 97.84%      0.02s  0.87%  encoding/binary.littleEndian.PutUint32 (inline)
+     0.02s  0.87% 98.70%      0.02s  0.87%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.stridedSlot (inline)
+     0.01s  0.43% 99.13%      1.01s 43.72%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.readFieldsBuffer
+         0     0% 99.13%      2.30s 99.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.TestStreamingStridedLocalProfile
+         0     0% 99.13%      0.53s 22.94%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.ReadAt
+         0     0% 99.13%      0.53s 22.94%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.readFields (inline)
+         0     0% 99.13%      0.43s 18.61%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.readPhysical
+         0     0% 99.13%      0.44s 19.05%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.writeFieldsBuffer
+         0     0% 99.13%      0.18s  7.79%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.writePhysical
+         0     0% 99.13%      0.14s  6.06%  internal/poll.(*FD).Fsync
+         0     0% 99.13%      0.14s  6.06%  internal/poll.(*FD).Fsync.func1 (inline)
+         0     0% 99.13%      0.43s 18.61%  internal/poll.(*FD).Pread
+         0     0% 99.13%      0.43s 18.61%  internal/poll.(*FD).Pread.func1 (inline)
+         0     0% 99.13%      0.18s  7.79%  internal/poll.(*FD).Pwrite
+         0     0% 99.13%      0.08s  3.46%  internal/poll.(*FD).Write
+         0     0% 99.13%      0.14s  6.06%  internal/poll.ignoringEINTR (inline)
+         0     0% 99.13%      0.43s 18.61%  internal/poll.ignoringEINTR2[go.shape.int] (inline)
+         0     0% 99.13%      0.08s  3.46%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 99.13%      0.43s 18.61%  os.(*File).ReadAt
+         0     0% 99.13%      0.14s  6.06%  os.(*File).Sync

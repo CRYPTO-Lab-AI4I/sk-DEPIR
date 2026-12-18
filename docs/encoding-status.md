@@ -3584,3 +3584,17 @@ transpose I/O. **These ratios are not full s18 speedups.** Current complete-cost
 tables retain their shared-NFS workspace basis;local cache curves are not calibrated.
 Next: [actual-stride local tile I/O](../experiments/streaming-local-stride/report.md)
 with warm and private-file eviction advice within existing resource limits.
+
+
+Actual-stride local probe **97103 passed**: [phase timings and cache caveats](../experiments/streaming-local-stride/report.md#verified-result97103).
+At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted private-file
+cache advice. Next: [experimental1/4/16 in-flight row reads](../experiments/streaming-local-reads/report.md).
+No production concurrency/default change;NFS-based budget forecasts stay separate.
+
+
+Local-workspace transpose-only sensitivities(no extra cache;all other historical
+costs held fixed) are s17 CPU14.13/16.35 hours and GPU5.74/7.96 hours,warm/advised-rate;
+s18 CPU59.77/68.54 hours and GPU24.40/33.17 hours. These are **not full-run results,
+bounds or best-RAM predictions**. Prefix shuffle and locality transfer remain
+assumptions;[separate table,ledger and limits](encoding-budget-forecasts.md#local-transpose-only-sensitivity-without-extra-cache).
+No full s18 encoding has been run.

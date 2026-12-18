@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 12:02 | STREAM-128 | Started | [Verify97103 and test concurrent strided reads](2026-12-18-1202-codex-stream-128-started.md) |
 | 2026-12-18 11:58 | STREAM-127 | Handoff | [97101 verified;local true-stride97103 submitted](2026-12-18-1158-codex-stream-127-handoff.md) |
 | 2026-12-18 11:53 | STREAM-127 | Started | [Verify97101 and measure actual-stride local tile I/O](2026-12-18-1153-codex-stream-127-started.md) |
 | 2026-12-18 11:45 | STREAM-126 | Handoff | [97098 verified;shared/local filesystem comparison97101 submitted](2026-12-18-1145-codex-stream-126-handoff.md) |

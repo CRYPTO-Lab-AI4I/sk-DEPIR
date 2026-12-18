@@ -1,6 +1,6 @@
 # Local tile I/O at actual s17/s18 row spacing
 
-STREAM-127, December18,2026 UTC. Submitted **97103**; results pending.
+STREAM-127, December18,2026 UTC. **Verified97103**; all stride/coordinate/payload/source controls passed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [bounded transfer/coordinate probe](../../encoding/liftrs-shared/streaming_strided_io_test.go).
@@ -94,3 +94,39 @@ Results: `runs/stride-01/`; log: `slurm-97103.log`.
 Frozen tiny Go warm/advised coordinate/inverse checks passed before submission.
 Four cores,zero GPUs,16 GiB requested RAM and all declared guards remain active.
 Ignored completion notifier registered; no scheduler/log monitoring or result claim.
+
+## Verified result97103
+
+[Receipt](submission.json), [results](runs/stride-01/results.json),
+[analysis](runs/stride-01/analysis.json), [all4 cases](runs/stride-01/cases.json),
+[mounts](runs/stride-01/mounts.log), [Slurm log](slurm-97103.log).
+Source `c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a`. Four cases/eight passes verify all
+active coordinates and inverse recovery. Frozen source,binary/profile and four
+40-MiB active payloads match the independent full expected pattern. All six commands
+exit0,no guards. Controller36.135 seconds;numerical4.845 seconds;maximum numerical
+RSS118.117 MiB,maximum command RSS330.605 MiB(build). HPC4 CPU cores,zero GPUs,
+16 GiB requested RAM;local XFS on `/dev/nvme0n1p3`. Durable active payload160 MiB
+outside Git;maximum regenerable sparse scratch extent2.5 GiB.
+
+All eviction requests returned errno0;this proves accepted advice,not cold OS/
+device caches. Times below average forward/inverse measurements for one pair.
+
+| Field / mode | Read40 MiB | Local layout | Write40 MiB | fsync |
+|---|---|---|---|---|
+|s17 / warm |32.76 ms |32.42 ms |34.39 ms |12.33 ms |
+|s17 / advised-eviction |420.50 ms |32.27 ms |36.73 ms |12.25 ms |
+|s18 / warm |33.71 ms |32.53 ms |35.66 ms |12.26 ms |
+|s18 / advised-eviction |418.54 ms |31.82 ms |36.91 ms |12.27 ms |
+
+Advised-read cost is roughly12x warm,about95 MiB/s requested payload rather than
+about1.2 GiB/s warm. This is serialized strided-request behavior on a synthetic
+sparse band,not full-device bandwidth. Prefix shuffle,other request sizes and
+whole-domain locality remain unmeasured. Do not transfer a warm coefficient ratio
+to the full s18 database or carry NFS cache curves over to local storage.
+
+Next [1/4/16 concurrent row-read diagnostic](../streaming-local-reads/report.md)
+tests whether queue depth reduces that read bottleneck without changing tiles or
+arithmetic. An explicit [transpose-only full-cost sensitivity](../streaming-local-reads/sensitivity.py)
+keeps other full-anchor costs fixed and labels large-row shuffle as a proxy;it is
+not a calibrated/selected local RAM model or a conservative bound. No production
+change or full database run is introduced by this probe.

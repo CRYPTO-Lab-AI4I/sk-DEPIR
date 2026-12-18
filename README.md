@@ -1333,4 +1333,10 @@ tables retain their shared-NFS workspace basis;local cache curves are not calibr
 Next: [actual-stride local tile I/O](experiments/streaming-local-stride/report.md)
 with warm and private-file eviction advice within existing resource limits.
 
-Local true-stride diagnostic **97103 submitted**; [resources and result paths](experiments/streaming-local-stride/report.md#submission97103).
+Local true-stride diagnostic **97103 passed**; [warm/advised-read evidence](experiments/streaming-local-stride/report.md#verified-result97103).
+
+
+Actual-stride local probe **97103 passed**: [phase timings and cache caveats](experiments/streaming-local-stride/report.md#verified-result97103).
+At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted private-file
+cache advice. Next: [experimental1/4/16 in-flight row reads](experiments/streaming-local-reads/report.md).
+No production concurrency/default change;NFS-based budget forecasts stay separate.

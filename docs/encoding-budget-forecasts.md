@@ -195,3 +195,32 @@ transpose I/O. **These ratios are not full s18 speedups.** Current complete-cost
 tables retain their shared-NFS workspace basis;local cache curves are not calibrated.
 Next: [actual-stride local tile I/O](../experiments/streaming-local-stride/report.md)
 with warm and private-file eviction advice within existing resource limits.
+
+
+Actual-stride local probe **97103 passed**: [phase timings and cache caveats](../experiments/streaming-local-stride/report.md#verified-result97103).
+At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted private-file
+cache advice. Next: [experimental1/4/16 in-flight row reads](../experiments/streaming-local-reads/report.md).
+No production concurrency/default change;NFS-based budget forecasts stay separate.
+
+
+## Local transpose-only sensitivity without extra cache
+
+The[reproducible phase replacement](../experiments/streaming-local-reads/sensitivity.py)
+uses verified97103 read/layout/write rates at actual row spacing. It replaces only
+historical transpose time;all nontranspose compute/setup/private I/O/output and
+hypothetical transport costs remain fixed. No NFS cache curve or whole97101 ratio
+is applied. Rectangular prefix shuffle uses an **unmeasured large-row proxy**.
+These are not RAM-optimized local configurations,confidence intervals,bounds or
+measured full encodings. Existing16–64-GiB NFS selections remain the main table.
+
+| Field | CPU warm | CPU advised-read rate | GPU warm | GPU advised-read rate |
+|---|---|---|---|---|
+|s17 |14.13 hours |16.35 hours |5.74 hours |7.96 hours |
+|s18 |59.77 hours |68.54 hours |24.40 hours |33.17 hours |
+
+HPC reference compute stays4 CPU workers/one H200 for GPU;extra application cache
+is disabled,not secretly priced with NFS response. Disk layouts stay compact
+80/384 GiB at s17/s18,including34/144 GiB output. The gap motivates bounded read
+concurrency before another full-cost model is offered as selector calibration.
+[Exact ledger and limitations](../experiments/streaming-local-reads/report.md#existing-transpose-only-storage-sensitivity),
+[raw scenario output](../experiments/streaming-local-reads/storage-sensitivity.json).
