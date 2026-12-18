@@ -1,6 +1,6 @@
 # Reuse of compact transpose conversion buffers
 
-STREAM-125, December18,2026 UTC. Implemented; paired CPU/GPU validation pending.
+STREAM-125, December18,2026 UTC. Implemented; paired CPU/GPU job **97098 submitted**.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared field transfers](../../encoding/liftrs-shared/streaming_fields.go),
@@ -93,3 +93,12 @@ Expected results: `runs/buffer-01/`; reusable binary/payload cache:
 `.cache/liftrs/streaming-transpose-buffer/buffer-01/`.
 [Local preflight](local-preflight.json) records exact CPU/ordinary commands and
 source hashes. Submit then yield with ignored notifier; no job monitoring.
+
+## Submission97098
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `96c71cb9a81315297dba3cd55f9f6e57deb56b53`.
+Results: `runs/buffer-01/`; log: `slurm-97098.log`.
+Frozen ordinary Go field/padding/buffer/inverse/file tests passed before submission.
+Resources remain the admitted four cores/one H200/16 GiB host and guards above.
+Ignored completion notifier registered; no scheduler/log monitoring or result claim.

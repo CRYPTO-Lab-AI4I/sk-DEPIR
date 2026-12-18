@@ -1313,3 +1313,5 @@ forward/inverse pair than native files. This is cumulative allocation, **not RAM
 required by the client**. Next: [phase-owned conversion buffer reuse](experiments/streaming-transpose-buffer/report.md),
 with the existing maximum-transfer footprint and paired CPU/GPU validation.
 Complete s18 runtime projections remain unchanged pending applicable evidence.
+
+Paired CPU/GPU conversion-buffer validation **97098 submitted**; [resources and result paths](experiments/streaming-transpose-buffer/report.md#submission97098).

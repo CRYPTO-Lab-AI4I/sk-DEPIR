@@ -1941,3 +1941,5 @@ slower mode. Validate helper/error/whole-square/rectangular cases, then compare 
 same CPU/GPU coefficient operation with an exact factory-policy control. Record
 cumulative Go allocation and complete phase/runtime/resource effects separately.
 No larger tile, budget increase, full database run or forecast gain is assumed.
+
+Paired conversion-buffer job **97098 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-buffer/report.md#submission97098). Allocated-byte savings and runtime will be reported separately;no new complete forecast gain is priced.

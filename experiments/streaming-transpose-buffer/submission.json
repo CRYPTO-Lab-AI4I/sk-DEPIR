@@ -1,0 +1,23 @@
+{
+  "job_id": "97098",
+  "name": "buffer-01",
+  "recorded_utc": "2026-12-18T11:31:21.709555+00:00",
+  "revision": "96c71cb9a81315297dba3cd55f9f6e57deb56b53",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-transpose-buffer/slurm-%j.log",
+    "experiments/streaming-transpose-buffer/run.sbatch",
+    "buffer-01",
+    "--revision",
+    "96c71cb9a81315297dba3cd55f9f6e57deb56b53"
+  ],
+  "results": "experiments/streaming-transpose-buffer/runs/buffer-01",
+  "log": "experiments/streaming-transpose-buffer/slurm-97098.log",
+  "cache": ".cache/liftrs/streaming-transpose-buffer/buffer-01",
+  "resources": "4 CPU cores,one H200,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned GPU cap plus context,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded one-GPU/four-core budget. User authorized obvious continuation and paired CPU/GPU optimization validation. Reused and allocating compact conversions use identical largest-transfer footprint and I/O.",
+  "scope": "16 bounded five-FFT coefficient cases at fields17/18,CPU/GPU,zero/partial serialized cache. Same4-worker clmul/union/native-codec scalar path and blocked slot helper;only compact conversion scratch reuse differs. Source factory substitution sealed;allocation totals/runtime/I/O/device/profile proofs. No full encoding/forecast gain claim",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}
