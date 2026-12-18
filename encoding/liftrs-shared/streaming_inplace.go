@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"io"
+	"time"
 )
 
 // transposeFileInPlace only moves slot bytes. The private region must already
@@ -12,6 +13,15 @@ import (
 // for a 1:2 rectangle). This adds one full read/write, never another FFT.
 // Failure leaves private work partial and must not be used as a checkpoint.
 func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(uint64, uint64)) (fileTransposeStats, error) {
+	return transposeFileInPlaceObserved(p, region, notice, false)
+}
+
+// Observation is opt-in for bounded diagnostics. Read/write clocks include the
+// region's conversion, allocation and backing I/O; layout clocks include only
+// local tile swaps. These clocks are disjoint, excluding setup/shuffle indexing
+// and final fsync. Ordinary CPU/GPU encoding calls the untimed wrapper above.
+func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice func(uint64, uint64), observed bool) (fileTransposeStats, error) {
+
 	var stats fileTransposeStats
 	checked, err := newFileTransposePlan(p.Rows, p.Columns, p.Width, p.TileRows, p.TileColumns, p.BufferBytes)
 	if err != nil || checked != p || region.bytes != p.Bytes {
@@ -26,7 +36,14 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 		return stats, fmt.Errorf("in-place square/2:1 tiled shape")
 	}
 	read := func(raw []byte, offset uint64) error {
+		var began time.Time
+		if observed {
+			began = time.Now()
+		}
 		n, e := region.ReadAt(raw, int64(offset))
+		if observed {
+			stats.Read += time.Since(began)
+		}
 		stats.ReadCalls++
 		stats.ReadBytes += storedTransferBytes(region, n)
 		if n != len(raw) || (e != nil && e != io.EOF) {
@@ -38,7 +55,14 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 		return nil
 	}
 	write := func(raw []byte, offset uint64) error {
+		var began time.Time
+		if observed {
+			began = time.Now()
+		}
 		n, e := region.WriteAt(raw, int64(offset))
+		if observed {
+			stats.Write += time.Since(began)
+		}
 		stats.WriteCalls++
 		stats.WriteBytes += storedTransferBytes(region, n)
 		if n != len(raw) && e == nil {
@@ -127,7 +151,16 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 			}
 			return nil
 		}
-		local := func(raw []byte) { transposeSquareSlots(raw, edge, p.Width) }
+		local := func(raw []byte) {
+			var began time.Time
+			if observed {
+				began = time.Now()
+			}
+			transposeSquareSlots(raw, edge, p.Width)
+			if observed {
+				stats.Layout += time.Since(began)
+			}
+		}
 
 		squares := uint64(1)
 		if p.Rows != p.Columns {

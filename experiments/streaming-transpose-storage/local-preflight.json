@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-18T11:21:23.785279+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_inplace.go": "a12f9f263174af48166984ba9f04e48d7802f5906a66d59e3c1104f49526f647",
+    "encoding/liftrs-shared/streaming_transpose_storage_test.go": "ed6b0d17f5ba932ad2971e9819337c06ec2286db71f42af4661921b8bdc29f7e",
+    "experiments/streaming-transpose-storage/run.py": "a276b9782cddc009d1bc66f3d17073dc7345478dd781a7bff36b3336a09afaea",
+    "experiments/streaming-transpose-storage/analyze.py": "4ac2c63fefa84c79fe944133788b7ddabbe6497fc60b61b65644252a0cd12122",
+    "experiments/streaming-transpose-storage/test_controller.py": "7e4e18d87c6822452bb4338fe1cb0dd82e69bc3958e04f958b4d5a229e6e722b"
+  },
+  "ordinary_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreaming(TransposeStorageCPU|SquareSlots|DiskReuseTranspose|FileTranspose.*)$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.017s\n"
+  },
+  "controller": "Exact shape/I/O/clock/prefix-size controls and altered-byte/disabled-clock rejection pass.",
+  "resources": "4 CPU,0 GPU,16GiB requested RAM,12GiB RSS,8GiB Go soft cap,2GiB retained/4GiB scratch,1200s controller/1800s Slurm.",
+  "scope": "Tiny CPU-only shared-host coordinate/clock/cache proof;GPU arithmetic unchanged and both integration paths already verified97090. Full16-shape probe remains pending."
+}
