@@ -154,3 +154,10 @@ Verify saved evidence with`python3 -B experiments/streaming-phase-forecast/analy
 then render this table using`python3 -B experiments/streaming-phase-forecast/publish.py`.
 Next inspect native worker response of the selected coefficient operation on both
 backends;[bounded plan](../experiments/streaming-coefficient-workers/report.md).
+
+
+Worker response **97087 passed**: [CPU/GPU phase results](../experiments/streaming-coefficient-workers/report.md#verified-result97087).
+CPU coefficient work benefits from four native workers; shared host transpose is
+less responsive. Existing four-worker full-cost projections stay unchanged.
+Next: [blocked local transpose, with no added buffers or I/O](../experiments/streaming-square-transpose/report.md),
+validated against the earlier loop on both backends before claiming a complete gain.

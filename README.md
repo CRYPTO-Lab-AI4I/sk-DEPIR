@@ -53,7 +53,7 @@ default. The [qualified phase-informed forecasts](experiments/streaming-phase-fo
 retaining legacy controls and separating cache response from native computation.
 Next: [CPU/GPU native-worker response](experiments/streaming-coefficient-workers/report.md),
 using bounded coefficient operations rather than another full database.
-Job **97087 submitted**;[resources and result location](experiments/streaming-coefficient-workers/report.md#submission97087).
+Job **97087 passed**;[results and resource evidence](experiments/streaming-coefficient-workers/report.md#verified-result97087).
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
@@ -1287,3 +1287,10 @@ The [Taylor-complete distributed FFT gate](experiments/distributed-gpu-fft/repor
 independent CPU/scalar and CUDA checks; **78307 passed** all small forward/inverse
 results and transfer checks. Distributed polynomial products **passed bounded validation78321**. Next is GPU-resident working storage;
 large-product scaling, s18 arithmetic and preprocessing integration remain pending.
+
+
+Worker response **97087 passed**: [CPU/GPU phase results](experiments/streaming-coefficient-workers/report.md#verified-result97087).
+CPU coefficient work benefits from four native workers; shared host transpose is
+less responsive. Existing four-worker full-cost projections stay unchanged.
+Next: [blocked local transpose, with no added buffers or I/O](experiments/streaming-square-transpose/report.md),
+validated against the earlier loop on both backends before claiming a complete gain.

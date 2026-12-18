@@ -3547,3 +3547,10 @@ Next [phase-informed cost/selection replay](../experiments/streaming-phase-forec
 uses zero GPUs and existing measurements. It preserves legacy controls,prevents
 cache/arithmetic double counting,and prices only matching64-MiB layout. Main
 complete-cost table values remain the stated legacy scenario pending verification.
+
+
+Worker response **97087 passed**: [CPU/GPU phase results](../experiments/streaming-coefficient-workers/report.md#verified-result97087).
+CPU coefficient work benefits from four native workers; shared host transpose is
+less responsive. Existing four-worker full-cost projections stay unchanged.
+Next: [blocked local transpose, with no added buffers or I/O](../experiments/streaming-square-transpose/report.md),
+validated against the earlier loop on both backends before claiming a complete gain.

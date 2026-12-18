@@ -1873,4 +1873,25 @@ This resolves whether the next effort should target existing parallel computatio
 or work insensitive to native workers. No full-size run,resource increase,default
 change or8/16-worker price is inferred. Keep actual-width geometry limits visible.
 
-Worker comparison **97087 submitted**:[resources,receipt and evidence location](../experiments/streaming-coefficient-workers/report.md#submission97087). No results inspected;forecast worker coverage stays four until verified.
+Worker comparison **97087 passed**:[phase/resource evidence](../experiments/streaming-coefficient-workers/report.md#verified-result97087). The existing complete-cost forecast stays four-worker;bounded worker response is not a full-geometry calibration.
+
+
+Worker response **97087 passed**: [CPU/GPU phase results](../experiments/streaming-coefficient-workers/report.md#verified-result97087).
+CPU coefficient work benefits from four native workers; shared host transpose is
+less responsive. Existing four-worker full-cost projections stay unchanged.
+Next: [blocked local transpose, with no added buffers or I/O](../experiments/streaming-square-transpose/report.md),
+validated against the earlier loop on both backends before claiming a complete gain.
+
+
+### Shared local transpose (STREAM-123)
+
+Use97087's worker responsiveness and source inspection to target the shared host
+transpose. Change only local square-tile traversal and whole-slot swaps;retain
+allocation,private I/O,2:1 shuffle,field representation and all arithmetic. No
+memory–time trade-off or new production flag is introduced. Independent opaque-byte
+and file/inverse/error tests plus a short local kernel screen pass. Next compare
+the exact earlier loop and blocked helper in matched CPU/GPU coefficient operators,
+with zero/partial cache,profiles/source seals/logs and unchanged resources. Include
+256/2048-edge local kernels to expose geometry dependence. No complete database
+run is needed. Update selected cost forecasts only after applicable evidence;
+component shares alone are insufficient to claim full s18 speedup.

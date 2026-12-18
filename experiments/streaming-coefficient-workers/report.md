@@ -1,6 +1,6 @@
 # Native worker response of streaming coefficients
 
-STREAM-122,December18,2026 UTC. Submitted **97087**;numerical results pending.
+STREAM-122,December18,2026 UTC. **Verified97087**; all numerical and source/resource controls passed.
 [Runner](run.py),[scheduler wrapper](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared coefficient fixture](../../encoding/liftrs-shared/streaming_coupled_profile_test.go).
@@ -102,3 +102,41 @@ is deferred to this admitted allocation. Two controller regressions pass. The lo
 preflight caught and fixed reused fixture directories before submission;each tiny
 worker case now owns its own deterministic fixture. No production kernel changes.
 Ignored completion notifier registered;no scheduler/log polling or result claim.
+
+## Verified result97087
+
+[Receipt](submission.json), [results](runs/workers-01/results.json),
+[analysis](runs/workers-01/analysis.json), [all24 cases](runs/workers-01/cases.json),
+[Slurm log](slurm-97087.log). Source `237e7781e5d8aac32cd47a86694d4ac52f863782`.
+All24 independent oracle/hash/codec/I/O/device/cache cases pass;1566 frozen source
+inputs and72 payloads verified. All33 commands exit0, no guards triggered.
+Controller543.728 seconds; maximum sampled numerical process RSS481.074 MiB,
+maximum command RSS647.434 MiB(build). Owned GPU memory is14.138 MiB, unchanged across
+worker counts; context is extra. Retained raw payload902.400 MiB outside Git.
+HPC4 CPU cores/one H200/16 GiB requested RAM. Full database encoding was not run.
+
+| Field / backend / serialized cache coverage |1 native worker |2 native workers |4 native workers |
+|---|---|---|---|
+|s17 / cpu / 0% |25.064 seconds |16.865 seconds |12.686 seconds |
+|s17 / cpu / 30% |22.845 seconds |13.977 seconds |11.026 seconds |
+|s17 / cuda / 0% |9.996 seconds |9.765 seconds |10.025 seconds |
+|s17 / cuda / 30% |7.162 seconds |6.462 seconds |5.895 seconds |
+|s18 / cpu / 0% |24.735 seconds |16.643 seconds |12.217 seconds |
+|s18 / cpu / 16% |23.276 seconds |15.293 seconds |12.256 seconds |
+|s18 / cuda / 0% |9.826 seconds |9.514 seconds |9.769 seconds |
+|s18 / cuda / 16% |8.567 seconds |7.962 seconds |8.367 seconds |
+
+CPU complete coefficient time falls47–52% with four workers versus one. Taylor
+takes about2.4x less time; rows/columns about3.3x. Transpose improves weakly and
+varies with cache/storage. GPU callback phases barely change with host worker
+count; complete GPU timings vary mainly with transpose. Four-worker transpose
+is about5.0–6.6 seconds for CPU and4.3–8.4 seconds for GPU in these cases.
+These synthetic-geometry responses do not establish true-domain vector scaling,
+a universal worker optimum or8/16-worker prices. GOMAXPROCS/allocation stayed4,
+so one native worker is not a one-core complete-client measurement.
+
+Keep current four-worker complete forecasts unchanged. Next optimize the shared
+local private-tile transpose without new payload or I/O;[implementation/paired
+validation plan](../streaming-square-transpose/report.md). Reuse both backends and
+current memory/device/storage guards;do not derive a full encoding gain from the
+component shares alone.

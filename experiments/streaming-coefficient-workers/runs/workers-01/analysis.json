@@ -1,0 +1,443 @@
+{
+  "status": "verified",
+  "job_id": "97087",
+  "revision": "237e7781e5d8aac32cd47a86694d4ac52f863782",
+  "source_files": 1566,
+  "payloads": 72,
+  "controller_seconds": 543.7278934030037,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 1,
+      "coverage_percent": 0,
+      "seconds": 25.06434888,
+      "setup_seconds": 0.004552191,
+      "phases_seconds": {
+        "Taylor": 7.270643546,
+        "Rows": 4.594133225,
+        "Columns": 4.712602537,
+        "Transpose": 8.134423699,
+        "Pointwise": 0.185221278
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 1,
+      "coverage_percent": 0,
+      "seconds": 9.996398674,
+      "setup_seconds": 1.022042395,
+      "phases_seconds": {
+        "Taylor": 1.065375639,
+        "Rows": 0.17494485,
+        "Columns": 0.175188198,
+        "Transpose": 8.308854456,
+        "Pointwise": 0.064607191
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 1,
+      "coverage_percent": 30,
+      "seconds": 22.845417004,
+      "setup_seconds": 0.00434623,
+      "phases_seconds": {
+        "Taylor": 7.208722031,
+        "Rows": 4.591762367,
+        "Columns": 4.675137643,
+        "Transpose": 6.038169709,
+        "Pointwise": 0.177633711
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 1,
+      "coverage_percent": 30,
+      "seconds": 7.161804081,
+      "setup_seconds": 0.01278196,
+      "phases_seconds": {
+        "Taylor": 1.018431791,
+        "Rows": 0.176760744,
+        "Columns": 0.196888297,
+        "Transpose": 5.552823459,
+        "Pointwise": 0.067076241
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 1,
+      "coverage_percent": 0,
+      "seconds": 24.734951712,
+      "setup_seconds": 0.004790782,
+      "phases_seconds": {
+        "Taylor": 7.195704384,
+        "Rows": 4.730172457,
+        "Columns": 4.674440661,
+        "Transpose": 7.753166201,
+        "Pointwise": 0.221614572
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 1,
+      "coverage_percent": 0,
+      "seconds": 9.826064601,
+      "setup_seconds": 0.015939189,
+      "phases_seconds": {
+        "Taylor": 1.026232826,
+        "Rows": 0.181604046,
+        "Columns": 0.177778975,
+        "Transpose": 8.197731893,
+        "Pointwise": 0.067248686
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 1,
+      "coverage_percent": 16,
+      "seconds": 23.276131494,
+      "setup_seconds": 0.004725955,
+      "phases_seconds": {
+        "Taylor": 7.193122231,
+        "Rows": 4.694203384,
+        "Columns": 4.676549105,
+        "Transpose": 6.338842983,
+        "Pointwise": 0.222488075
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 1,
+      "coverage_percent": 16,
+      "seconds": 8.566554326,
+      "setup_seconds": 0.014610357,
+      "phases_seconds": {
+        "Taylor": 1.034882889,
+        "Rows": 0.174979475,
+        "Columns": 0.172493447,
+        "Transpose": 6.93169042,
+        "Pointwise": 0.066178349
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 12.686492198,
+      "setup_seconds": 0.004633625,
+      "phases_seconds": {
+        "Taylor": 3.000576508,
+        "Rows": 1.407475943,
+        "Columns": 1.406313653,
+        "Transpose": 6.596302727,
+        "Pointwise": 0.090184491
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 10.024907034,
+      "setup_seconds": 1.017844432,
+      "phases_seconds": {
+        "Taylor": 1.014559636,
+        "Rows": 0.176393761,
+        "Columns": 0.175860132,
+        "Transpose": 8.417803265,
+        "Pointwise": 0.065914203
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 30,
+      "seconds": 11.025523533,
+      "setup_seconds": 0.004738655,
+      "phases_seconds": {
+        "Taylor": 2.970922997,
+        "Rows": 1.416432421,
+        "Columns": 1.412503231,
+        "Transpose": 4.9967972,
+        "Pointwise": 0.087082122
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 30,
+      "seconds": 5.895087658,
+      "setup_seconds": 0.012981298,
+      "phases_seconds": {
+        "Taylor": 1.012200485,
+        "Rows": 0.169376187,
+        "Columns": 0.171449473,
+        "Transpose": 4.337013627,
+        "Pointwise": 0.063165574
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 12.217059272,
+      "setup_seconds": 0.004758328,
+      "phases_seconds": {
+        "Taylor": 3.007270167,
+        "Rows": 1.42852521,
+        "Columns": 1.373506303,
+        "Transpose": 6.128709831,
+        "Pointwise": 0.09764595
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 9.76885282,
+      "setup_seconds": 0.014704759,
+      "phases_seconds": {
+        "Taylor": 1.004857761,
+        "Rows": 0.174676878,
+        "Columns": 0.176633791,
+        "Transpose": 8.174514919,
+        "Pointwise": 0.064897693
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 16,
+      "seconds": 12.256213314,
+      "setup_seconds": 0.004735037,
+      "phases_seconds": {
+        "Taylor": 3.006721084,
+        "Rows": 1.424276664,
+        "Columns": 1.417977522,
+        "Transpose": 6.15930189,
+        "Pointwise": 0.093390526
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 16,
+      "seconds": 8.367484676,
+      "setup_seconds": 0.014518319,
+      "phases_seconds": {
+        "Taylor": 1.022233015,
+        "Rows": 0.172493441,
+        "Columns": 0.173033295,
+        "Transpose": 6.744836778,
+        "Pointwise": 0.064785187
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 2,
+      "coverage_percent": 0,
+      "seconds": 16.865375578,
+      "setup_seconds": 0.004566311,
+      "phases_seconds": {
+        "Taylor": 4.414564906,
+        "Rows": 2.396794085,
+        "Columns": 2.408089136,
+        "Transpose": 7.374350746,
+        "Pointwise": 0.11819614
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 2,
+      "coverage_percent": 0,
+      "seconds": 9.765056464,
+      "setup_seconds": 1.047830303,
+      "phases_seconds": {
+        "Taylor": 1.020894609,
+        "Rows": 0.174553333,
+        "Columns": 0.177607021,
+        "Transpose": 8.157054112,
+        "Pointwise": 0.064230789
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 2,
+      "coverage_percent": 30,
+      "seconds": 13.977461382,
+      "setup_seconds": 0.004853024,
+      "phases_seconds": {
+        "Taylor": 4.423165913,
+        "Rows": 2.377697946,
+        "Columns": 2.407965003,
+        "Transpose": 4.509844504,
+        "Pointwise": 0.114748238
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 2,
+      "coverage_percent": 30,
+      "seconds": 6.462435221,
+      "setup_seconds": 0.012581236,
+      "phases_seconds": {
+        "Taylor": 1.001098986,
+        "Rows": 0.171375866,
+        "Columns": 0.171566101,
+        "Transpose": 4.929195655,
+        "Pointwise": 0.065475077
+      },
+      "cache_bytes": 6291455,
+      "owned_device_bytes": 11679256,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 2,
+      "coverage_percent": 0,
+      "seconds": 16.64323239,
+      "setup_seconds": 0.004790615,
+      "phases_seconds": {
+        "Taylor": 4.457375326,
+        "Rows": 2.451470034,
+        "Columns": 2.413768345,
+        "Transpose": 7.021399233,
+        "Pointwise": 0.142097519
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 2,
+      "coverage_percent": 0,
+      "seconds": 9.513994226,
+      "setup_seconds": 0.014860389,
+      "phases_seconds": {
+        "Taylor": 1.015954981,
+        "Rows": 0.182701306,
+        "Columns": 0.17650968,
+        "Transpose": 7.899459077,
+        "Pointwise": 0.069218219
+      },
+      "cache_bytes": 0,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 2,
+      "coverage_percent": 16,
+      "seconds": 15.293343013,
+      "setup_seconds": 0.00475146,
+      "phases_seconds": {
+        "Taylor": 4.439039759,
+        "Rows": 2.454278746,
+        "Columns": 2.428455707,
+        "Transpose": 5.690160965,
+        "Pointwise": 0.13716515
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 0,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 2,
+      "coverage_percent": 16,
+      "seconds": 7.96203487,
+      "setup_seconds": 0.014698448,
+      "phases_seconds": {
+        "Taylor": 1.010766492,
+        "Rows": 0.172014564,
+        "Columns": 0.175876536,
+        "Transpose": 6.399597312,
+        "Pointwise": 0.062608048
+      },
+      "cache_bytes": 3355440,
+      "owned_device_bytes": 14824984,
+      "scope": "Fixed4-core allocation/GOMAXPROCS,1/4/2 native workers;bounded coefficient geometry,not complete encoding."
+    }
+  ],
+  "limitations": "Matched1/4/2-worker union/clmul coefficient operators with actual byte I/O/cache/fsync;fixed-order warm HPC storage,not full encoding/statistical bounds. Existing native codec extra validation/cgo/call-counter cost included. No public/default/forecast promotion."
+}

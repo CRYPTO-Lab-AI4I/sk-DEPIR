@@ -1323,3 +1323,18 @@ ordinary Go-only recovery after the native/GPU process exited.
 [97028](../experiments/streaming-codec-forecast/report.md#verified-result97028)
 now supplies conditional codec forecasts with Go controls and zero/full transfer
 sensitivities. Full-size codec benefit remains unmeasured; library defaults stay Go.
+
+
+### Shared in-place private-tile transpose
+
+The shared file stage transposes admitted square tiles, and shuffles complete rows
+for2:1 rectangles. Its local opaque4/8-byte slot swaps now traverse32-by-32 blocks
+instead of a strided byte loop. Both CPU-only and GPU-assisted paths use this
+portable Go helper; no CUDA requirement,additional buffer/file extent,I/O call or
+field transform is introduced. Slot bytes and canonical output remain identical.
+File-region conversion still handles compact private fields;this does not pad the
+encoded output. Failure still leaves private work partial and unsuitable as a
+checkpoint. Existing memory admission and configurable backend/layout/cache options
+remain unchanged. [Independent tests and paired validation](../experiments/streaming-square-transpose/report.md)
+document current evidence;complete runtime benefit remains under validation and
+receives no forecast credit yet.
