@@ -1,0 +1,23 @@
+{
+  "job_id": "97094",
+  "name": "storage-01",
+  "recorded_utc": "2026-12-18T11:22:17.693971+00:00",
+  "revision": "ef855dadb8444652dc9cadf41968b835649a2654",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-transpose-storage/slurm-%j.log",
+    "experiments/streaming-transpose-storage/run.sbatch",
+    "storage-01",
+    "--revision",
+    "ef855dadb8444652dc9cadf41968b835649a2654"
+  ],
+  "results": "experiments/streaming-transpose-storage/runs/storage-01",
+  "log": "experiments/streaming-transpose-storage/slurm-97094.log",
+  "cache": ".cache/liftrs/streaming-transpose-storage/storage-01",
+  "resources": "4 CPU cores,zero GPUs,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded budget,reduced tozero GPUs. Shared host-stage diagnostic;both numerical backend integrations verified97090. Larger existing tiles are compared,not selected as client defaults.",
+  "scope": "16 storage/tile/cache shapes,64 forward/inverse and clock-on/off shared-host transpose passes. Native/five-byte files,zero/16% serialized cache,noncontiguous tile shapes. All persisted-coordinate and I/O controls;read/conversion,layout,write/conversion clocks,allocation and flush. NoGPU arithmetic/full encoding/forecast gain",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

@@ -1,6 +1,6 @@
 # Shared transpose storage and conversion costs
 
-STREAM-124, December 18, 2026 UTC. Prepared; no job submitted yet.
+STREAM-124, December 18, 2026 UTC. Submitted **97094**; results pending.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared optional observation](../../encoding/liftrs-shared/streaming_inplace.go),
@@ -97,3 +97,12 @@ Expected results: `runs/storage-01/`; reusable binary/payload cache:
 `.cache/liftrs/streaming-transpose-storage/storage-01/`.
 [Local preflight](local-preflight.json) records ordinary clock/coordinate/I/O/file
 checks, enabled/disabled controls, controller rejection tests and declared budget.
+
+## Submission97094
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `ef855dadb8444652dc9cadf41968b835649a2654`.
+Results: `runs/storage-01/`; log: `slurm-97094.log`.
+Frozen ordinary Go coordinate/inverse/clock/I/O/file/offset/error checks passed.
+Four CPU cores, zero GPUs,16 GiB requested RAM; all declared guards remain active.
+Ignored completion notifier registered; no scheduler/log monitoring or result claim.

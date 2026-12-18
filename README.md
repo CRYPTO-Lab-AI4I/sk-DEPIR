@@ -1303,3 +1303,5 @@ Local loops improve with zero allocations, but complete coefficient timings are
 mixed, including CPU regressions. **No complete-cost forecast gain is credited.**
 Next: [shared host storage/conversion clocks](experiments/streaming-transpose-storage/report.md),
 with production clocks disabled and larger-tile RAM costs explicit.
+
+Shared host transpose diagnostic **97094 submitted**; [resources and result paths](experiments/streaming-transpose-storage/report.md#submission97094).

@@ -1919,3 +1919,5 @@ within current CPU resources;both numerical backend integrations already pass970
 This is a storage-stage diagnostic,not another GPU optimization benchmark or a
 full encoding run. Use the result to choose I/O coalescing versus conversion/buffer
 work;retain mixed outcomes and do not price a whole-workload gain prematurely.
+
+Shared host diagnostic **97094 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-storage/report.md#submission97094). No full-encoding forecast gain is credited.
