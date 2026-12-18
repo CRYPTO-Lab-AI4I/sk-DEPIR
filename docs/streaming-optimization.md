@@ -6,23 +6,43 @@ and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurement
 The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separately.
 
 
-Current plan: STREAM-100, December 17, 2026. Scope: fast mathematical encoding
-on a modest client, retaining CPU and optional GPU execution. Permutation/masking
-remain deferred. [Primary results and capacity reference](encoding-status.md),
-[client API and command](streaming-client.md), [scaling history](encoding-scaling.md).
-This plan supersedes batch-size-only tuning as the immediate runtime priority.
-**Current progress:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100)
-now have direct field-response evidence and opt-in combined CPU/GPU selection.
-Broader hardware/schedule coverage remains incomplete. Explicit carryless, union
-Taylor and codec options now pass shared CPU/GPU integration. Codec
-cohort comparison97028 now passes with matched Taylor-only prices, Go controls
-and zero/full transfer sensitivities. The shared selector now retains faster fitting smaller-RAM
-configurations;97030 passes CPU/GPU execution and30 metadata cases. The actual-width phase probe97032 passes:CPU baseline callbacks take93–94% of
-these warm phases. Native-layout comparison97034 now passes:64-MiB cases
-improve on both backends,but8-MiB often regresses. The qualified CPU native-share/layout scenario97080 now passes all metadata controls,
-reserving callback work outside cache response and retaining50%/legacy controls.
-Next measure1/2/4 native-worker response before extending compute coverage. No full-size run or default
-promotion is implied. Historical execution/calibration milestones follow below.
+## Active delivery plan (STREAM-130)
+
+User decision, December18,2026: **bundle implementation and validation; stop the
+chain of isolated tuning/forecast jobs**. The immediate deliverable is a coherent
+local-storage streaming configuration and selection flow using existing evidence.
+The historical work below remains provenance,not a queue of new prerequisites.
+
+1. **Finish one configuration flow.** Reuse the current range-client API,resource
+   planner and selector. Generate explicit CPU-only/optional GPU local-storage
+   projection configurations from existing anchors and phase evidence,with caller
+   RAM,private-disk and transport limits. Keep storage-state assumptions separate;
+   never rank a warmer assumption as a faster implementation. Preserve explicit
+   flags and uncertainty. Do not invent local cache curves or arbitrary-hardware
+   speedups;extra RAM may remain unused when its benefit is unknown.
+2. **Close the existing integration gate.** Job97172 was already submitted for
+   shared production readers and the race check. Wait for its completion notice
+   or explicit user check request;do not poll. On success,fold useful reader choices
+   and their admitted memory into the same flow in one change. Preserve serial and
+   faster fitting alternatives. Resolve actual correctness failures if any;do not
+   automatically add another tuning job for small/noisy timing differences.
+3. **Deliver and report coverage.** Publish usage,selected options/resources,
+   projections and unknowns in the main references. Use focused local metadata/
+   configuration checks and existing CPU/GPU output evidence. A new measurement
+   needs a named decision that existing evidence cannot resolve and a result that
+   could materially change implementation,resource choice or feasibility. Bundle
+   related numerical changes into one paired validation when needed. Full encoding
+   is justified only by substantial integration uncertainty,not every RAM point.
+
+Broader laptop/consumer-GPU calibration is later work,not a prerequisite for this
+HPC-based deliverable. Secret permutation/masking and provider-specific upload
+remain deferred. No claim of universal fastest selection or completed s18 encoding.
+
+**Current delivery:** [local configuration generator](../experiments/streaming-local-config/report.md)
+exports trusted projection configs for the existing shared selector. CPU and optional
+GPU are comparable within one explicit local-storage scenario. Current export is
+serial/no-extra-cache;local cache pricing remains unknown and reader integration
+is pending97172. No new scheduler job is required for this generator.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

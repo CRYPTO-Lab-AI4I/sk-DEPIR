@@ -1399,3 +1399,27 @@ the reported peak is already in host admission. Actual RSS still needs runtime/
 GC/OS headroom. [Implementation,evidence and paired validation](../experiments/streaming-transpose-readers/report.md)
 distinguish measured I/O gains from pending complete CPU/GPU results. No universal
 reader count or full-size runtime improvement is claimed.
+
+
+### Generate a local-storage projection configuration
+
+The[configuration generator](../experiments/streaming-local-config/report.md)
+packages existing phase evidence for the range-client API,without a new benchmark:
+
+```sh
+python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 \
+  --disk-gib 384 --backend cpu --output /tmp/my-local-config
+```
+
+Use `--backend both --cuda-path /trusted/plugin.so` to offer GPU as well. Load the
+trusted JSON with the existing range-config API and compare offered backends using
+`SelectStreamingRangeClient` and the manifest's environment. Code/message range
+readers and the upload adapter remain caller-owned. This is a range-client config,
+not a `pir-encode` local-file recipe. Ordinary CPU use needs no CUDA.
+
+Local export currently offers serial transpose/no extra application cache,with
+exact RAM/disk admission and a qualified transpose-only runtime hypothesis. Larger
+RAM is permitted but receives no invented local cache benefit. The pending reader
+integration gate will be folded into this same flow after its completion notice.
+Caller storage-state assumptions stay separate;no warmer scenario can win a ranking
+against an advised-rate scenario merely by having more optimistic prices.

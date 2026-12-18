@@ -18,6 +18,14 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+Current delivery follows a [bundled implementation plan](docs/streaming-optimization.md#active-delivery-plan-stream-130),
+using existing evidence rather than a new job per tuning choice. The
+[local projection-config generator](experiments/streaming-local-config/report.md)
+accepts RAM,disk and transport inputs and exports CPU/optional GPU configurations
+for the shared range-client selector. Current local exports retain serial/no-extra-cache
+policies pending97172;they are not arbitrary-hardware optimality claims.
+
+
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
 concurrent host reads for CPU/GPU reuse encoding;serial remains default.
 [Usage,admission and current validation limits](docs/streaming-client.md#explicit-in-place-transpose-readers).

@@ -45,6 +45,13 @@ preprocessing result does not establish full s18 encoding or TRL 5 acceptance.
 
 ## Low-memory streaming-client target
 
+Current delivery:[bundled configuration/selection plan](streaming-optimization.md#active-delivery-plan-stream-130).
+The[local config generator](../experiments/streaming-local-config/report.md) exposes
+existing qualified CPU/GPU local estimates with exact RAM/disk admission. It does
+not change measured results,full s18 support or the main NFS-based forecast prices.
+Broader client hardware calibration is deferred rather than blocking delivery.
+
+
 Latest forecast evidence:97080 passed621 scenarios and30 retained selections,
 including legacy/zero-layout/resource controls. CPU/GPU numerical integration
 remains established by the linked component and complete-run evidence below.

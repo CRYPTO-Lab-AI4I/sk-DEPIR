@@ -137,6 +137,16 @@ scalar is still available when the layout transfer does not hold.
 
 ## Configuration and reproduction
 
+The[local configuration generator](../experiments/streaming-local-config/report.md)
+now packages the separate transpose-only local scenario for the existing range
+client and CPU/GPU selector,with caller RAM,disk and transport inputs. This is a
+usable explicit projection configuration,not a replacement for measured calibration
+or the NFS cache table. Serial/no-extra-cache remains its current offered policy;
+extra RAM does not imply an unmeasured local cache speedup. Reader settings will
+be folded into that same flow after the already-submitted97172 completion gate.
+No new benchmark is required for generating or selecting these metadata configs.
+
+
 The shared planner accepts total RAM/headroom,device/private-disk/transport limits
 and explicit CPU/GPU options. See[client selection](streaming-client.md) and
 [generic transport API](streaming-transport.md);`pir-encode` remains a local-file CLI.

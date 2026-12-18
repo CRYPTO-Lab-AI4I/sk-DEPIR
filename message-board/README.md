@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 17:18 | STREAM-130 | Started | [Consolidate client delivery and reduce incremental validation](2026-12-18-1718-codex-stream-130-started.md) |
 | 2026-12-18 17:14 | STREAM-129 | Handoff | [97113 verified;production-reader validation97172 submitted](2026-12-18-1714-codex-stream-129-handoff.md) |
 | 2026-12-18 12:12 | STREAM-129 | Started | [Verify97113 and integrate explicit bounded transpose readers](2026-12-18-1212-codex-stream-129-started.md) |
 | 2026-12-18 12:09 | STREAM-128 | Handoff | [97103 verified;concurrent reads97113 submitted](2026-12-18-1209-codex-stream-128-handoff.md) |
