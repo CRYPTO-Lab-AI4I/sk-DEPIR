@@ -1,6 +1,6 @@
 # Blocked local transpose of private encoding tiles
 
-STREAM-123, December 18, 2026 UTC. Implemented; paired CPU/GPU validation pending.
+STREAM-123, December 18, 2026 UTC. Implemented; paired CPU/GPU job **97090 submitted**.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared implementation](../../encoding/liftrs-shared/streaming_inplace.go),
@@ -99,3 +99,12 @@ python3 -B experiments/streaming-square-transpose/analyze.py
 
 Expected results: `runs/transpose-01/`; reusable binary/data cache:
 `.cache/liftrs/streaming-square-transpose/transpose-01/`.
+
+## Submission97090
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `72f21e566724491e2c4947c4ae802d9a5cb1234b`.
+Results: `runs/transpose-01/`; log: `slurm-97090.log`.
+Frozen ordinary Go square/inverse/file/offset/error checks passed before submission.
+Resources remain the admitted four cores/one H200/16 GiB host and guards above.
+Ignored completion notifier registered; no scheduler/log monitoring or result claim.

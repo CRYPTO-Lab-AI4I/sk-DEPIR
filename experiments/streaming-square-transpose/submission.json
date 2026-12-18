@@ -1,0 +1,23 @@
+{
+  "job_id": "97090",
+  "name": "transpose-01",
+  "recorded_utc": "2026-12-18T11:08:17.631165+00:00",
+  "revision": "72f21e566724491e2c4947c4ae802d9a5cb1234b",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-square-transpose/slurm-%j.log",
+    "experiments/streaming-square-transpose/run.sbatch",
+    "transpose-01",
+    "--revision",
+    "72f21e566724491e2c4947c4ae802d9a5cb1234b"
+  ],
+  "results": "experiments/streaming-square-transpose/runs/transpose-01",
+  "log": "experiments/streaming-square-transpose/slurm-97090.log",
+  "cache": ".cache/liftrs/streaming-square-transpose/transpose-01",
+  "resources": "4 CPU cores,one H200,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned GPU cap plus context,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded one-GPU/four-core budget. User authorized obvious continuation and paired CPU/GPU optimization validation. Blocked and earlier local loops use identical allocation/payload/I/O.",
+  "scope": "16 bounded five-FFT coefficient cases at real fields17/18,CPU/GPU,zero/partial serialized cache. Same4-worker clmul/union/native-codec path;only local tile transpose differs. Reference source call substitution explicitly sealed. Kernel edge256/2048 controls. No full database or forecast gain claim.",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

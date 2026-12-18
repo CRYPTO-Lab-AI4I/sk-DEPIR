@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 11:08 | STREAM-123 | Handoff | [97087 verified;shared transpose97090 submitted](2026-12-18-1108-codex-stream-123-handoff.md) |
 | 2026-12-18 11:03 | STREAM-123 | Started | [Verify97087 and optimize shared private transpose](2026-12-18-1103-codex-stream-123-started.md) |
 | 2026-12-18 10:53 | STREAM-122 | Handoff | [97080 verified;paired worker comparison97087 submitted](2026-12-18-1053-codex-stream-122-handoff.md) |
 | 2026-12-18 10:35 | STREAM-122 | Started | [Verify97080 and identify the next client bottleneck](2026-12-18-1035-codex-stream-122-started.md) |

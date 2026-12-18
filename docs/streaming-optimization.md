@@ -1895,3 +1895,5 @@ with zero/partial cache,profiles/source seals/logs and unchanged resources. Incl
 256/2048-edge local kernels to expose geometry dependence. No complete database
 run is needed. Update selected cost forecasts only after applicable evidence;
 component shares alone are insufficient to claim full s18 speedup.
+
+Paired shared-transpose job **97090 submitted**: [receipt, resources and result paths](../experiments/streaming-square-transpose/report.md#submission97090). No forecast gain is priced pending applicable evidence.
