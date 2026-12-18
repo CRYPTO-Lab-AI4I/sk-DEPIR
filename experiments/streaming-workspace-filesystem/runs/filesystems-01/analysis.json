@@ -1,0 +1,275 @@
+{
+  "status": "verified",
+  "job_id": "97101",
+  "revision": "bb5405ce41e01fc2705cc1158149a50bab6f869b",
+  "source_files": 1585,
+  "payloads": 48,
+  "controller_seconds": 311.2885333010927,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "shared_seconds": 13.074937894,
+      "local_seconds": 6.547355122,
+      "change_percent": -49.924388359775406,
+      "shared_allocation_bytes": 94951496,
+      "local_allocation_bytes": 94951480,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 3.086705165,
+          "local": 2.972079902
+        },
+        "Rows": {
+          "shared": 1.406755326,
+          "local": 1.330642383
+        },
+        "Columns": {
+          "shared": 1.432116986,
+          "local": 1.601582999
+        },
+        "Transpose": {
+          "shared": 6.874404029,
+          "local": 0.512732659
+        },
+        "Pointwise": {
+          "shared": 0.09909942,
+          "local": 0.089177879
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "shared_seconds": 10.283421734,
+      "local_seconds": 1.895392395,
+      "change_percent": -81.56846578864622,
+      "shared_allocation_bytes": 94922760,
+      "local_allocation_bytes": 94920936,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 1.07925507,
+          "local": 0.969509504
+        },
+        "Rows": {
+          "shared": 0.188425531,
+          "local": 0.164869804
+        },
+        "Columns": {
+          "shared": 0.188039638,
+          "local": 0.162574772
+        },
+        "Transpose": {
+          "shared": 8.570132769,
+          "local": 0.500762769
+        },
+        "Pointwise": {
+          "shared": 0.075844858,
+          "local": 0.059837374
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "shared_seconds": 11.291700722,
+      "local_seconds": 6.565353185,
+      "change_percent": -41.85682611824362,
+      "shared_allocation_bytes": 101417544,
+      "local_allocation_bytes": 101223096,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 3.055101447,
+          "local": 3.040522584
+        },
+        "Rows": {
+          "shared": 1.440853432,
+          "local": 1.485795416
+        },
+        "Columns": {
+          "shared": 1.411769558,
+          "local": 1.437284764
+        },
+        "Transpose": {
+          "shared": 5.120892311,
+          "local": 0.465852637
+        },
+        "Pointwise": {
+          "shared": 0.101312444,
+          "local": 0.092297925
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "shared_seconds": 6.047516236,
+      "local_seconds": 1.865048646,
+      "change_percent": -69.16008865097984,
+      "shared_allocation_bytes": 101194544,
+      "local_allocation_bytes": 101378544,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 1.044571675,
+          "local": 0.978000975
+        },
+        "Rows": {
+          "shared": 0.180733371,
+          "local": 0.162534306
+        },
+        "Columns": {
+          "shared": 0.176288765,
+          "local": 0.160442943
+        },
+        "Transpose": {
+          "shared": 4.422084848,
+          "local": 0.461579087
+        },
+        "Pointwise": {
+          "shared": 0.072467571,
+          "local": 0.060147726
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "shared_seconds": 13.832885751,
+      "local_seconds": 6.5956593,
+      "change_percent": -52.31899244506381,
+      "shared_allocation_bytes": 94950344,
+      "local_allocation_bytes": 94950640,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 3.1465811,
+          "local": 3.002201066
+        },
+        "Rows": {
+          "shared": 1.513891799,
+          "local": 1.367978845
+        },
+        "Columns": {
+          "shared": 1.464223154,
+          "local": 1.573102541
+        },
+        "Transpose": {
+          "shared": 7.418187969,
+          "local": 0.510680296
+        },
+        "Pointwise": {
+          "shared": 0.112108632,
+          "local": 0.100524965
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "shared_seconds": 10.133982362,
+      "local_seconds": 1.912942869,
+      "change_percent": -81.12348333885919,
+      "shared_allocation_bytes": 94923032,
+      "local_allocation_bytes": 94922120,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 1.041887708,
+          "local": 0.978944767
+        },
+        "Rows": {
+          "shared": 0.190013989,
+          "local": 0.164399752
+        },
+        "Columns": {
+          "shared": 0.190556814,
+          "local": 0.163209603
+        },
+        "Transpose": {
+          "shared": 8.452212566,
+          "local": 0.505098432
+        },
+        "Pointwise": {
+          "shared": 0.074017704,
+          "local": 0.061240025
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "shared_seconds": 12.662593718,
+      "local_seconds": 6.635262981,
+      "change_percent": -47.599495579109444,
+      "shared_allocation_bytes": 98409416,
+      "local_allocation_bytes": 98401688,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 3.077129483,
+          "local": 3.041190813
+        },
+        "Rows": {
+          "shared": 1.493857005,
+          "local": 1.521724875
+        },
+        "Columns": {
+          "shared": 1.454543239,
+          "local": 1.434245492
+        },
+        "Transpose": {
+          "shared": 6.370993993,
+          "local": 0.491683788
+        },
+        "Pointwise": {
+          "shared": 0.103485034,
+          "local": 0.101569287
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "shared_seconds": 8.567118855,
+      "local_seconds": 1.882985053,
+      "change_percent": -78.02078989599823,
+      "shared_allocation_bytes": 98266864,
+      "local_allocation_bytes": 98261176,
+      "phases_seconds": {
+        "Taylor": {
+          "shared": 1.042924771,
+          "local": 0.967744506
+        },
+        "Rows": {
+          "shared": 0.201418448,
+          "local": 0.165709761
+        },
+        "Columns": {
+          "shared": 0.202619729,
+          "local": 0.162287402
+        },
+        "Transpose": {
+          "shared": 6.909149861,
+          "local": 0.483915177
+        },
+        "Pointwise": {
+          "shared": 0.0682988,
+          "local": 0.061410212
+        }
+      },
+      "scope": "Same implementation,CPU/GPU,profiled warm shared/local storage. Not consumer/cold-I/O or full encoding calibration."
+    }
+  ],
+  "limitations": "Same code/options,shared/local warm private files,fixed order. Local mount type does not establish consumer SSD/cold-I/O or full encoding latency. Node-local files independently copied/hashed to durable shared storage after timing."
+}

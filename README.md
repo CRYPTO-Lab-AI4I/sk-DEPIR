@@ -1323,4 +1323,12 @@ and sampled peak RSS rises455→477 MiB. No full-size speedup or RAM saving is c
 Next: [same-code shared/local workspace comparison](experiments/streaming-workspace-filesystem/report.md)
 before further loop tuning. Current complete-cost projections remain unchanged.
 
-CPU/GPU shared/local workspace comparison **97101 submitted**; [resources and result paths](experiments/streaming-workspace-filesystem/report.md#submission97101).
+CPU/GPU shared/local workspace comparison **97101 passed**; [timings and durable evidence](experiments/streaming-workspace-filesystem/report.md#verified-result97101).
+
+
+Workspace comparison **97101 passed**: [same-code CPU/GPU shared/local results](experiments/streaming-workspace-filesystem/report.md#verified-result97101).
+Warm local XFS reduces bounded coefficient time42–52% CPU and69–82% GPU,mainly in
+transpose I/O. **These ratios are not full s18 speedups.** Current complete-cost
+tables retain their shared-NFS workspace basis;local cache curves are not calibrated.
+Next: [actual-stride local tile I/O](experiments/streaming-local-stride/report.md)
+with warm and private-file eviction advice within existing resource limits.

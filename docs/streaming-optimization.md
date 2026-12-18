@@ -1966,4 +1966,26 @@ full database benchmark. Warm local files do not establish cold SSD/consumer or
 physical low-RAM costs. Existing admission covers4 cores/oneH200/16GiB host;
 combined retained payload about602MiB and transient local copy about301MiB.
 
-Shared/local workspace comparison **97101 submitted**: [receipt, resources and result paths](../experiments/streaming-workspace-filesystem/report.md#submission97101). No new full-cost forecast credit or consumer-storage claim.
+Shared/local workspace comparison **97101 passed**: [same-code phase evidence](../experiments/streaming-workspace-filesystem/report.md#verified-result97101). No new full-cost forecast credit or consumer-storage claim.
+
+
+Workspace comparison **97101 passed**: [same-code CPU/GPU shared/local results](../experiments/streaming-workspace-filesystem/report.md#verified-result97101).
+Warm local XFS reduces bounded coefficient time42–52% CPU and69–82% GPU,mainly in
+transpose I/O. **These ratios are not full s18 speedups.** Current complete-cost
+tables retain their shared-NFS workspace basis;local cache curves are not calibrated.
+Next: [actual-stride local tile I/O](../experiments/streaming-local-stride/report.md)
+with warm and private-file eviction advice within existing resource limits.
+
+
+### Actual-stride local I/O (STREAM-127)
+
+97101 shows storage location dominates much of the bounded GPU coefficient cost.
+Before selecting a local-storage cost scenario,measure2048-square compact tile
+pairs with actual s17/s18 row spacing,read/layout/write/fsync separately,under warm
+and own-file DONTNEED advice. Use one2.5-GiB maximum sparse row band and capture only
+its active rows plus recipes,within existing4-GiB scratch/2-GiB retained admission.
+This deliberately preserves stride rather than two full-domain row bands;keep
+that locality and cache limitation visible. Zero GPUs:shared host diagnostic only,
+with CPU/GPU current integration already verified97101. No production code change.
+Use applicable transfer/phase estimates to build a separate local scenario later;
+do not carry NFS cache response over or multiply whole encoding by a warm ratio.

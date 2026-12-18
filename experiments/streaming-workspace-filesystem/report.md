@@ -1,6 +1,6 @@
 # Shared versus node-local encoding workspace
 
-STREAM-126, December18,2026 UTC. Submitted **97101**; results pending.
+STREAM-126, December18,2026 UTC. **Verified97101**; all numerical,filesystem and persistence controls passed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared experiment payload placement](../streaming-taylor-sources/run.py).
@@ -100,3 +100,48 @@ Frozen controller tests pass for guarded/default placement, durable copy/hash an
 wrapper metadata bindings. Allocation checks its actual mounts before numerical
 work. Four cores/one H200/16 GiB requested RAM and all declared guards remain active.
 Ignored completion notifier registered; no scheduler/log monitoring or result claim.
+
+## Verified result97101
+
+[Receipt](submission.json), [results](runs/filesystems-01/results.json),
+[analysis](runs/filesystems-01/analysis.json), [all16 cases](runs/filesystems-01/cases.json),
+[actual mounts](runs/filesystems-01/mounts.log), [local persistence](runs/filesystems-01/candidate/persistence.json),
+[Slurm log](slurm-97101.log). Source `bb5405ce41e01fc2705cc1158149a50bab6f869b`.
+All coefficient/oracle/hash/I/O/device/cache controls pass.1585 frozen source inputs,
+48 durable payloads,all23 command exits and resource guards verify. Local data was
+copied/hashed to shared storage after timing, taking1.557 seconds; no surviving
+node-local path is required by the analyzer. Payload601.600 MiB retained outside Git.
+
+Actual allocated-node storage is shared NFS versus local XFS on `/dev/nvme0n1p3`.
+HPC4 CPU cores/one H200/16 GiB requested RAM. Controller311.289 seconds; maximum
+sampled numerical process-group RSS483.461 MiB(shared) and475.828 MiB(local),
+maximum command RSS647.375 MiB(build). Owned GPU14.138 MiB plus context. Profiles,
+plugins,binaries and exact metadata remain retained.
+
+| Field / backend / serialized cache | Shared NFS coefficient time | Local XFS coefficient time | Local transpose time |
+|---|---|---|---|
+|s17 / cpu / 0% |13.075 seconds |6.547 seconds |0.513 seconds |
+|s17 / cuda / 0% |10.283 seconds |1.895 seconds |0.501 seconds |
+|s17 / cpu / 30% |11.292 seconds |6.565 seconds |0.466 seconds |
+|s17 / cuda / 30% |6.048 seconds |1.865 seconds |0.462 seconds |
+|s18 / cpu / 0% |13.833 seconds |6.596 seconds |0.511 seconds |
+|s18 / cuda / 0% |10.134 seconds |1.913 seconds |0.505 seconds |
+|s18 / cpu / 16% |12.663 seconds |6.635 seconds |0.492 seconds |
+|s18 / cuda / 16% |8.567 seconds |1.883 seconds |0.484 seconds |
+
+Local files reduce complete bounded coefficient time42–52% CPU and69–82% GPU.
+Transpose drops from4.4–8.6 seconds to0.46–0.51 seconds; arithmetic phase changes
+are much smaller/mixed. Partial-cache benefit is small on the warm local fixture,
+so the **NFS cache-response curve must not be blindly applied to local storage**.
+No code optimization or larger RAM/device allocation caused this difference.
+
+This explains why another local-loop improvement may have little visible effect
+on the shared-file total. It does not establish cold consumer SSD performance or
+full s18 speedup:the active files fit in memory,vector geometry is bounded,and
+OS/device caches are not controlled. Keep the existing NFS-based complete forecasts
+as a labeled reference;do not multiply their totals by these ratios.
+
+Next [actual-stride local tile I/O](../streaming-local-stride/report.md) constrains
+a separate warm/advised-eviction storage scenario using existing tile size and
+s17/s18 row spacing. It fits current scratch/storage admission and needs no GPU
+or full database. Use that result before calibrating local workspace/cache costs.
