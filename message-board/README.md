@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-17 23:38 | STREAM-117 | Started | [Verify96928 and compare explicit codec forecast cohorts](2026-12-17-2338-codex-stream-117-started.md) |
 | 2026-12-17 23:36 | STREAM-116 | Handoff | [96926 verified; explicit codec client gate96928 submitted](2026-12-17-2336-codex-stream-116-handoff.md) |
 | 2026-12-17 23:16 | STREAM-116 | Started | [Verify96926 and expose explicit shared client codec selection](2026-12-17-2316-codex-stream-116-started.md) |
 | 2026-12-17 23:06 | STREAM-115 | Handoff | [Existing codec CPU/GPU comparison96926 submitted](2026-12-17-2306-codex-stream-115-handoff.md) |

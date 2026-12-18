@@ -1,0 +1,3878 @@
+[
+  {
+    "backend": "cpu",
+    "canonical": [
+      {
+        "api_seconds": 0.13205778,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.08347942,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go--/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.006743363,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.109186873,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.07898087,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go-union-/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007196461,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.10701428,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.07650746,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go--union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007635874,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.107790261,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.076609261,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-go/canonical/cpu-go-union-union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007213795,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "go",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.2661440050000001,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.171115978,
+        "setup_seconds": 0.000937474,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.048816772
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.059614073
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.018603449
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.032496263
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004026782
+            }
+          ],
+          "Taylor": 89874984,
+          "Rows": 603470,
+          "Columns": 677830,
+          "Transpose": 67277758,
+          "Pointwise": 75804
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.092767358,
+        "setup_seconds": 0.000928195,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 12043
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006712159
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046377048
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006381464
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.022724758
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003540942
+            }
+          ],
+          "Taylor": 51134736,
+          "Rows": 581357,
+          "Columns": 591623,
+          "Transpose": 29275421,
+          "Pointwise": 67468
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.093703429,
+        "setup_seconds": 0.000918487,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11779
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006940025
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.045796745
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006437477
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023911955
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003560045
+            }
+          ],
+          "Taylor": 51296012,
+          "Rows": 531226,
+          "Columns": 591179,
+          "Transpose": 30119684,
+          "Pointwise": 64557
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.150268867,
+        "setup_seconds": 0.000781531,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.048048032
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.043282986
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.01673527
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.030532203
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004254042
+            }
+          ],
+          "Taylor": 86290770,
+          "Rows": 633821,
+          "Columns": 563440,
+          "Transpose": 50129999,
+          "Pointwise": 73477
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.095020568,
+        "setup_seconds": 0.000809984,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11455
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.00723481
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046987258
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006566096
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023700155
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.00366716
+            }
+          ],
+          "Taylor": 51857106,
+          "Rows": 545355,
+          "Columns": 558760,
+          "Transpose": 30913772,
+          "Pointwise": 67165
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.095762068,
+        "setup_seconds": 0.000800211,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11539
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007278218
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047948745
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006195979
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023702995
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003620438
+            }
+          ],
+          "Taylor": 52413140,
+          "Rows": 617698,
+          "Columns": 657564,
+          "Transpose": 30681268,
+          "Pointwise": 81322
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  },
+  {
+    "backend": "cpu",
+    "canonical": [
+      {
+        "api_seconds": 0.110256632,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.079781243,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native--/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007196007,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.108374663,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.076706734,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native-union-/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007177416,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.111813079,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.07998042,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native--union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007413641,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.106937617,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.077340826,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native/canonical/cpu-native-union-union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007262528,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "native",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.226480765,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.150800202,
+        "setup_seconds": 0.00090842,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.047867203
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.044253042
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.016914352
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.030343238
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004463538
+            }
+          ],
+          "Taylor": 86477232,
+          "Rows": 556096,
+          "Columns": 611346,
+          "Transpose": 50856971,
+          "Pointwise": 68819
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.092409836,
+        "setup_seconds": 0.000945605,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11526
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006115876
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046541687
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006061455
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023055764
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003688498
+            }
+          ],
+          "Taylor": 51424580,
+          "Rows": 567844,
+          "Columns": 530085,
+          "Transpose": 28939077,
+          "Pointwise": 70338
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.094935277,
+        "setup_seconds": 0.000923621,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11714
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007153068
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047160883
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006373521
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023587222
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003838298
+            }
+          ],
+          "Taylor": 51808667,
+          "Rows": 620365,
+          "Columns": 614760,
+          "Transpose": 30538164,
+          "Pointwise": 93022
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.151234671,
+        "setup_seconds": 0.000777989,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.048493929
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.04434432
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.016951095
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.030343894
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004059015
+            }
+          ],
+          "Taylor": 86667958,
+          "Rows": 525764,
+          "Columns": 539213,
+          "Transpose": 50594826,
+          "Pointwise": 64765
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.092248527,
+        "setup_seconds": 0.000810285,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11677
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006130121
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.045317318
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006647588
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023499334
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003775856
+            }
+          ],
+          "Taylor": 50042692,
+          "Rows": 549695,
+          "Columns": 555776,
+          "Transpose": 30158053,
+          "Pointwise": 69649
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.098583635,
+        "setup_seconds": 0.000798264,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11996
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007517027
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048803693
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006858008
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024120651
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003694438
+            }
+          ],
+          "Taylor": 54038366,
+          "Rows": 693723,
+          "Columns": 640035,
+          "Transpose": 31289460,
+          "Pointwise": 80527
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  },
+  {
+    "backend": "cpu",
+    "canonical": [
+      {
+        "api_seconds": 0.108795815,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.077589562,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode--/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007245129,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.108169535,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.07823173,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode-union-/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007368569,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.107767187,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.078050379,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode--union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007095838,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.10583095,
+        "backend": "cpu",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.076683731,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cpu",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 0,
+          "DeviceReserve": 0,
+          "CUDAPath": "",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cpu-native-decode/canonical/cpu-native-decode-union-union/encoded.bin",
+        "owned_device_bytes": 0,
+        "owned_host_bytes": 12072,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.00702849,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "native-decode",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.230746145,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.155420096,
+        "setup_seconds": 0.000902583,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.051760718
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.043855805
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.017360871
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.031253023
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004005618
+            }
+          ],
+          "Taylor": 91017479,
+          "Rows": 549928,
+          "Columns": 609757,
+          "Transpose": 50845482,
+          "Pointwise": 68348
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.093083876,
+        "setup_seconds": 0.000933696,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11157
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006890584
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.0464634
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006394129
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.022694469
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003469379
+            }
+          ],
+          "Taylor": 50871063,
+          "Rows": 618301,
+          "Columns": 628484,
+          "Transpose": 29767064,
+          "Pointwise": 72975
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109496,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.0935322,
+        "setup_seconds": 0.000962115,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 12086
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006726638
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046313694
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006471076
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023539419
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003451272
+            }
+          ],
+          "Taylor": 50994388,
+          "Rows": 568184,
+          "Columns": 632253,
+          "Transpose": 29927528,
+          "Pointwise": 69531
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.159571622,
+        "setup_seconds": 0.000793556,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.051019736
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046006315
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.016981462
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.034448998
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003951356
+            }
+          ],
+          "Taylor": 93058756,
+          "Rows": 549275,
+          "Columns": 578195,
+          "Transpose": 52982457,
+          "Pointwise": 64837
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.09460371,
+        "setup_seconds": 0.000813193,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 14970
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006627841
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047763581
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006350139
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.022799898
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003930269
+            }
+          ],
+          "Taylor": 52114096,
+          "Rows": 596572,
+          "Columns": 597660,
+          "Transpose": 29668822,
+          "Pointwise": 65655
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cpu",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 109768,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.094755977,
+        "setup_seconds": 0.000854227,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11895
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.006617447
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047420625
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.006661525
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023109372
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.003770714
+            }
+          ],
+          "Taylor": 51827367,
+          "Rows": 595295,
+          "Columns": 618825,
+          "Transpose": 30356054,
+          "Pointwise": 86261
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  },
+  {
+    "backend": "cuda",
+    "canonical": [
+      {
+        "api_seconds": 0.749950066,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.083439491,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go--/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007575061,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.110926148,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.078231746,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go-union-/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007275694,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.109927303,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.078188139,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go--union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007561227,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.107271296,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "go",
+        "encoding_seconds": 0.076565144,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "go",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-go/canonical/cuda-go-union-union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007242954,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "go",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.971816761,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.155819561,
+        "setup_seconds": 0.011906531,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.047495804
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047256327
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.016802633
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.031901908
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005306078
+            }
+          ],
+          "Taylor": 93150305,
+          "Rows": 619531,
+          "Columns": 716906,
+          "Transpose": 49399357,
+          "Pointwise": 166760
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.100629097,
+        "setup_seconds": 0.005846678,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11516
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.008140588
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048771819
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007441844
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024211778
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004662742
+            }
+          ],
+          "Taylor": 57571802,
+          "Rows": 540983,
+          "Columns": 573883,
+          "Transpose": 30170769,
+          "Pointwise": 137732
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.103383968,
+        "setup_seconds": 0.005680435,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11979
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.00797155
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.052352177
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.00725224
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024051849
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004705159
+            }
+          ],
+          "Taylor": 60591852,
+          "Rows": 547655,
+          "Columns": 574806,
+          "Transpose": 30221797,
+          "Pointwise": 167945
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.156293475,
+        "setup_seconds": 0.006969234,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.04862455
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.045333942
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.017527554
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.032445168
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005181283
+            }
+          ],
+          "Taylor": 91806919,
+          "Rows": 564296,
+          "Columns": 669364,
+          "Transpose": 50794531,
+          "Pointwise": 143275
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.10080001,
+        "setup_seconds": 0.008130959,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11649
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007699788
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.04915123
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007627481
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024681666
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004728641
+            }
+          ],
+          "Taylor": 58242471,
+          "Rows": 542954,
+          "Columns": 585379,
+          "Transpose": 30109445,
+          "Pointwise": 132172
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 0,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "go",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.106985732,
+        "setup_seconds": 0.007222712,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 17781
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007978943
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048717117
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007518148
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.030005136
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005296673
+            }
+          ],
+          "Taylor": 62143697,
+          "Rows": 556711,
+          "Columns": 666306,
+          "Transpose": 31870536,
+          "Pointwise": 133495
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  },
+  {
+    "backend": "cuda",
+    "canonical": [
+      {
+        "api_seconds": 0.111205038,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.079108391,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native--/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.009717908,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.108199367,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.077757736,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native-union-/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.009897379,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.109990921,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.079981674,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native--union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.00721508,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.111160369,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native",
+        "encoding_seconds": 0.080315345,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native/canonical/cuda-native-union-union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.00710543,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "native",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.378105705,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.158708395,
+        "setup_seconds": 0.005926515,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.049726169
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.046786831
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.018259523
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.031689734
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005282411
+            }
+          ],
+          "Taylor": 91673838,
+          "Rows": 583262,
+          "Columns": 629408,
+          "Transpose": 53780358,
+          "Pointwise": 143448
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.100916922,
+        "setup_seconds": 0.0052978,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 12883
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.008079058
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048959329
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007535568
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024034375
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005043098
+            }
+          ],
+          "Taylor": 57665400,
+          "Rows": 614932,
+          "Columns": 576770,
+          "Transpose": 30556123,
+          "Pointwise": 144521
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.09911131,
+        "setup_seconds": 0.004983693,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 12135
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007804419
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.047646
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007341155
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024482046
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.00466139
+            }
+          ],
+          "Taylor": 56563192,
+          "Rows": 565884,
+          "Columns": 583725,
+          "Transpose": 30003221,
+          "Pointwise": 140087
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.156138692,
+        "setup_seconds": 0.007791703,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.048888049
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.045319061
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.017806556
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.031550773
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.00522522
+            }
+          ],
+          "Taylor": 90741973,
+          "Rows": 549814,
+          "Columns": 591641,
+          "Transpose": 51920132,
+          "Pointwise": 141291
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.100930199,
+        "setup_seconds": 0.006599011,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 12010
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007937819
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.049180153
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007321657
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024590788
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004736203
+            }
+          ],
+          "Taylor": 58693987,
+          "Rows": 558054,
+          "Columns": 582797,
+          "Transpose": 29469597,
+          "Pointwise": 187383
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 173,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.108453916,
+        "setup_seconds": 0.007072332,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11803
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.008735349
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.053306835
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.008201349
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.025736061
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004791071
+            }
+          ],
+          "Taylor": 61758120,
+          "Rows": 562316,
+          "Columns": 576446,
+          "Transpose": 33059193,
+          "Pointwise": 161820
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  },
+  {
+    "backend": "cuda",
+    "canonical": [
+      {
+        "api_seconds": 0.138090437,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.07987812,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode--",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode--/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007189792,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.158025362,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.079764513,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode-union-",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode-union-/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.006785997,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.113857613,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.080205679,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode--union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode--union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "",
+        "recovered": true,
+        "recovery_seconds": 0.007231242,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      },
+      {
+        "api_seconds": 0.110532894,
+        "backend": "cuda",
+        "canonical_matches": true,
+        "codec": "native-decode",
+        "encoding_seconds": 0.078962585,
+        "files": {
+          "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/code",
+          "CodeSHA256": "704e199657d874db51c9ab529778c1e468cb70bc70b22de6ffbe6c6696974fad",
+          "MessagePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/message",
+          "Directory": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode-union-union",
+          "Revision": "0000000000000000000000000000000000000000",
+          "CodeLimits": {
+            "MaxElements": 256,
+            "MaxPayloadBytes": 1048576
+          },
+          "Resume": true
+        },
+        "full_snapshot": "union",
+        "options": {
+          "FieldCodec": "native-decode",
+          "FieldPacking": "byte",
+          "DiskMode": "reuse",
+          "Backend": "cuda",
+          "Workers": 4,
+          "Prefix": {
+            "TileBytes": 1024,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Full": {
+            "TileBytes": 2048,
+            "TransposeEdge": 16,
+            "FuseLevels": 1,
+            "TaylorReads": "coalesced",
+            "TaylorSnapshot": "union"
+          },
+          "Output": {
+            "RecordPacking": "byte",
+            "Mode": "bucket",
+            "BucketBits": 4,
+            "TagBytes": 4096,
+            "BucketBytes": 256,
+            "ChunkBytes": 257
+          },
+          "HostBufferLimit": 33554432,
+          "BackendHostReserve": 8388608,
+          "DeviceMemoryLimit": 536870912,
+          "DeviceReserve": 67108864,
+          "CUDAPath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/libliftrs-cuda.so",
+          "CUDADevice": 0
+        },
+        "output_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-codec-client/client-01/data/cuda-native-decode/canonical/cuda-native-decode-union-union/encoded.bin",
+        "owned_device_bytes": 75752,
+        "owned_host_bytes": 12256,
+        "prefix_snapshot": "union",
+        "recovered": true,
+        "recovery_seconds": 0.007696356,
+        "scope": "Tiny s4 byte fields use generic conversion;option/binding/recovery correctness only. Wide native execution is checked separately.",
+        "sha256": "d403c8718820adb9ae417fce4c57c0785fe25136c1884a67a4d5a68fb1f77ddd"
+      }
+    ],
+    "codec": "native-decode",
+    "scope": "Tiny client output/recovery plus wide private-I/O/callback proofs;not a full-size latency benchmark.",
+    "seconds": 1.389659044,
+    "wide": [
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.157964952,
+        "setup_seconds": 0.005093754,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.049321762
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.045370681
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.01785456
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.032441959
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005342866
+            }
+          ],
+          "Taylor": 92709974,
+          "Rows": 548286,
+          "Columns": 569971,
+          "Transpose": 51061710,
+          "Pointwise": 146561
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.100349872,
+        "setup_seconds": 0.00509082,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11531
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.008310756
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048981388
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007468629
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.023668311
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004681193
+            }
+          ],
+          "Taylor": 57115326,
+          "Rows": 554583,
+          "Columns": 579415,
+          "Transpose": 30646502,
+          "Pointwise": 136376
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "e45fb0bea7943512301e53d39b10d58eb552d0960d7e0ebcfce7fc4a4420507b",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 3296792,
+        "owned_host_metadata_bytes": 1682352,
+        "s": 17,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.104603443,
+        "setup_seconds": 0.005198385,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11735
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.012587266
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048511645
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007306619
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024373418
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.00467481
+            }
+          ],
+          "Taylor": 57092603,
+          "Rows": 587011,
+          "Columns": 562610,
+          "Transpose": 34661942,
+          "Pointwise": 134967
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 0,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 0,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.156347098,
+        "setup_seconds": 0.007565672,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.049800612
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.044585953
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.018179957
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.031279101
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.005332293
+            }
+          ],
+          "Taylor": 91306834,
+          "Rows": 545591,
+          "Columns": 633460,
+          "Transpose": 51343681,
+          "Pointwise": 157284
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 380,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "serialized",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.100048891,
+        "setup_seconds": 0.007869884,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 380,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11830
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.007763868
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.048727171
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007429523
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.0239384
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004920467
+            }
+          ],
+          "Taylor": 57260833,
+          "Rows": 574261,
+          "Columns": 581619,
+          "Transpose": 29981716,
+          "Pointwise": 144782
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      },
+      {
+        "K": 51,
+        "backend": "cuda",
+        "cache_bytes": 608,
+        "codec_decode_calls": 342,
+        "codec_encode_calls": 0,
+        "coefficient_sha256": "b7f4f0a39f2a8fb9438b290a8ed5fd5d5e38851571bdaa018bc03931333f506f",
+        "coverage_percent": 30,
+        "cpu_arithmetic": "",
+        "dimension": 8,
+        "elements": 256,
+        "field_codec": "native-decode",
+        "format": "native",
+        "native_width": 8,
+        "owned_device_bytes": 6442520,
+        "owned_host_metadata_bytes": 3255488,
+        "s": 18,
+        "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding",
+        "seconds": 0.102079682,
+        "setup_seconds": 0.00770833,
+        "stats": {
+          "ReadCalls": 461,
+          "WriteCalls": 291,
+          "ReadBytes": 54151,
+          "WriteBytes": 38880,
+          "Resident": {
+            "ResidentBytes": 608,
+            "ReadCalls": 323,
+            "ReadBytes": 35700,
+            "WriteCalls": 198,
+            "WriteBytes": 25320,
+            "CachedReadBytes": 15995,
+            "CachedWriteBytes": 13940,
+            "LoadBytes": 0,
+            "FlushBytes": 380,
+            "Load": 0,
+            "Flush": 11371
+          },
+          "Transforms": [
+            {
+              "Phase": "prefix-P-forward",
+              "Seconds": 0.008136676
+            },
+            {
+              "Phase": "prefix-message-forward",
+              "Seconds": 0.049746013
+            },
+            {
+              "Phase": "prefix-inverse",
+              "Seconds": 0.007359494
+            },
+            {
+              "Phase": "full-forward",
+              "Seconds": 0.024665215
+            },
+            {
+              "Phase": "full-inverse",
+              "Seconds": 0.004611298
+            }
+          ],
+          "Taylor": 58008980,
+          "Rows": 556883,
+          "Columns": 601148,
+          "Transpose": 30920161,
+          "Pointwise": 140945
+        },
+        "stored_width": 5,
+        "taylor_snapshot": "union"
+      }
+    ]
+  }
+]

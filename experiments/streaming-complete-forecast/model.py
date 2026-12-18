@@ -121,3 +121,29 @@ def union_phase_evidence(anchor,target_s,backend,verified):
     seconds=anchor['result']['Encoding']['Coefficients']['Taylor']/1e9*stage_scale(source_s,target_s,'coefficient')
     return dict(EligibleSeconds=seconds,SavingsSeconds=seconds*(1-ratio),Ratio=ratio,
                 Evidence=[dict(coverage_percent=r['coverage_percent'],packed_taylor_seconds=r['phase_seconds']['Taylor']['packed'],union_taylor_seconds=r['phase_seconds']['Taylor']['union'],complete_change_percent=r['change_percent'])for r in rows])
+
+
+def codec_phase_evidence(target_s, backend, codec, verified):
+    """Union/clmul Taylor response only; no credit for noisy complete ratios.
+
+    Equal-weight phase sums retain both zero/partial-cache observations. The
+    caller applies this ratio to the remaining Taylor time after union savings,
+    never to the original packed phase a second time. Geometry/cache transfer is
+    still an explicit assumption. Missing coverage cannot borrow another field.
+    """
+    if codec not in ('native', 'native-decode'):
+        raise ValueError('explicit native codec required')
+    rows = [r for r in verified['rows'] if r['s'] == target_s and
+            r['backend'] == backend and r['codec'] == codec]
+    coverage = {0, 30 if target_s == 17 else 16}
+    if len(rows) != 2 or {r['coverage_percent'] for r in rows} != coverage:
+        raise ValueError('missing matched codec/cache evidence')
+    old = sum(r['phase_seconds']['Taylor']['go'] for r in rows)
+    new = sum(r['phase_seconds']['Taylor']['native'] for r in rows)
+    if not old > 0 or not new > 0:
+        raise ValueError('positive Taylor clocks required')
+    return dict(Ratio=new/old, Evidence=[dict(
+        coverage_percent=r['coverage_percent'],
+        go_taylor_seconds=r['phase_seconds']['Taylor']['go'],
+        native_taylor_seconds=r['phase_seconds']['Taylor']['native'],
+        complete_change_percent=r['change_percent']) for r in rows])

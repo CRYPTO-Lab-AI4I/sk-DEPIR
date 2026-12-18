@@ -122,3 +122,11 @@ Complete-policy rankings are mixed; Go remains default. The new
 [explicit client codec option](streaming-client.md#explicit-private-field-codec-selection)
 has distinct model keys and a focused integration gate. Forecast08 does not price
 native codecs or inherit unrelated transpose changes.
+
+
+Explicit codec integration96928 now passes both backends and ordinary recovery.
+A [CPU-only offline codec comparison](../experiments/streaming-codec-forecast/report.md)
+is prepared for the same16–64 GiB grid. It prices only residual Taylor time, with
+separate transfer assumptions and Go controls; the displayed forecast08 table is
+unchanged until saved comparison evidence passes. No new complete runtime has
+been measured.

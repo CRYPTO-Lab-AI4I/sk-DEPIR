@@ -1,0 +1,38 @@
+File: codec-client.test
+Build ID: 29c618950156e8c2b9aea8670612b7705dbea2be
+Type: cpu
+Time: 2026-12-18 00:36:20 CET
+Duration: 8.49s, Total samples = 960ms (11.31%)
+Showing nodes accounting for 960ms, 100% of 960ms total
+Showing top 30 nodes out of 260
+      flat  flat%   sum%        cum   cum%
+     600ms 62.50% 62.50%      600ms 62.50%  runtime.cgocall
+     220ms 22.92% 85.42%      220ms 22.92%  internal/runtime/syscall/linux.Syscall6
+      10ms  1.04% 86.46%       10ms  1.04%  [libc.so.6]
+      10ms  1.04% 87.50%       10ms  1.04%  encoding/json/jsontext.(*objectNamespaceStack).reset (inline)
+      10ms  1.04% 88.54%       10ms  1.04%  encoding/json/v2.makeUintArshaler.func1
+      10ms  1.04% 89.58%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*OrbitBasis).PrepareCyclic
+      10ms  1.04% 90.62%       20ms  2.08%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*nativeWorkspace).writeBacking
+      10ms  1.04% 91.67%       80ms  8.33%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileCyclicCoefficientsWorkspace[go.shape.uint32].func1
+      10ms  1.04% 92.71%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.wideOrbitField.generator
+      10ms  1.04% 93.75%       10ms  1.04%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+      10ms  1.04% 94.79%       10ms  1.04%  runtime.gcStart
+      10ms  1.04% 95.83%       10ms  1.04%  runtime.mallocgcSmallNoScanSC5
+      10ms  1.04% 96.88%       10ms  1.04%  runtime.popDefer
+      10ms  1.04% 97.92%       10ms  1.04%  runtime.scanObject
+      10ms  1.04% 98.96%       10ms  1.04%  runtime.scanObjectsSmall
+      10ms  1.04%   100%       10ms  1.04%  runtime.step
+         0     0%   100%       30ms  3.12%  encoding/json.(*Encoder).Encode
+         0     0%   100%       10ms  1.04%  encoding/json.Marshal
+         0     0%   100%       10ms  1.04%  encoding/json/jsontext.(*encoderState).reset
+         0     0%   100%       10ms  1.04%  encoding/json/jsontext.(*state).reset
+         0     0%   100%       10ms  1.04%  encoding/json/jsontext.export.GetBufferedEncoder (inline)
+         0     0%   100%       10ms  1.04%  encoding/json/jsontext.getBufferedEncoder
+         0     0%   100%       10ms  1.04%  encoding/json/v2.Marshal
+         0     0%   100%       10ms  1.04%  encoding/json/v2.MarshalEncode
+         0     0%   100%       10ms  1.04%  encoding/json/v2.makeMapArshaler.func2
+         0     0%   100%       10ms  1.04%  encoding/json/v2.makeStructArshaler.func2
+         0     0%   100%       20ms  2.08%  encoding/json/v2.marshalEncode
+         0     0%   100%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).Apply
+         0     0%   100%       10ms  1.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).Apply.func1 (inline)
+         0     0%   100%       30ms  3.12%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors64

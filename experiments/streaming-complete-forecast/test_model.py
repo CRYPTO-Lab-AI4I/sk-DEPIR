@@ -28,6 +28,14 @@ class ModelTests(unittest.TestCase):
   self.assertAlmostEqual(result['Ratio'],.7)
   self.assertAlmostEqual(result['SavingsSeconds'],30*4*18/17)
   with self.assertRaises(ValueError):model.union_phase_evidence(anchor,18,'cuda',verified)
+ def test_codec_matches_field_backend_policy_and_cache(self):
+  rows=[dict(s=18,backend='cpu',codec='native',coverage_percent=c,change_percent=99,
+        phase_seconds={'Taylor':dict(go=10,native=n)})for c,n in ((0,6),(16,8))]
+  self.assertAlmostEqual(model.codec_phase_evidence(18,'cpu','native',{'rows':rows})['Ratio'],.7)
+  for s,b,c in ((17,'cpu','native'),(18,'cuda','native'),(18,'cpu','native-decode'),(18,'cpu','go')):
+   with self.assertRaises(ValueError):model.codec_phase_evidence(s,b,c,{'rows':rows})
+  rows[1]['coverage_percent']=0
+  with self.assertRaises(ValueError):model.codec_phase_evidence(18,'cpu','native',{'rows':rows})
  def test_stage_scale(self):
   self.assertEqual(model.stage_scale(17,17,'coefficient'),1)
   self.assertAlmostEqual(model.stage_scale(17,18,'coefficient'),4*18/17)

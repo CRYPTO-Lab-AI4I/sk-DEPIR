@@ -45,8 +45,23 @@ func completeForecastUnionCoefficient(seconds, response, transfer float64, u com
 	return seconds
 }
 
+// Codec evidence measures the already-unioned Taylor phase. Apply it only to
+// the residual eligible phase after union/cache assumptions, preventing double
+// counting. Regressions remain penalties; other phases earn no conversion gain.
+type completeForecastCodec struct{ Ratio float64 }
+
+func completeForecastCodecCoefficient(seconds, response, unionTransfer, codecTransfer float64, u completeForecastUnion, c completeForecastCodec, o StreamingClientOptions) float64 {
+	if (o.FieldCodec != "native" && o.FieldCodec != "native-decode") || c.Ratio <= 0 || o.CPUArithmetic != "clmul" || o.Prefix.TaylorSnapshot != "union" || o.Full.TaylorSnapshot != "union" {
+		return seconds
+	}
+	phase := u.EligibleSeconds * response
+	phase -= math.Min(phase, u.SavingsSeconds*unionTransfer)
+	return seconds - math.Min(seconds, phase*(1-c.Ratio)*codecTransfer)
+}
+
 type completeForecastInput struct {
 	Items []struct {
+		Codec                       completeForecastCodec
 		Union                       completeForecastUnion
 		Arithmetic                  completeForecastArithmetic
 		S                           int
@@ -58,6 +73,8 @@ type completeForecastInput struct {
 		Baseline                    completeForecastBaseline
 		Curves                      map[string][]completeForecastPoint
 	}
+	FieldCodec             string
+	CodecGainTransfer      float64
 	TaylorGainTransfer     float64
 	NativePhaseShare       float64
 	RAMGiB                 []uint64
@@ -124,8 +141,11 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 			t.Fatal("forecast RAM outside16..128GiB")
 		}
 	}
-	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 || input.TaylorGainTransfer < 0 || input.TaylorGainTransfer > 1 {
+	if input.NativePhaseShare < 0 || input.NativePhaseShare > 1 || input.TaylorGainTransfer < 0 || input.TaylorGainTransfer > 1 || input.CodecGainTransfer < 0 || input.CodecGainTransfer > 1 {
 		t.Fatal("native phase share outside0..1")
+	}
+	if input.FieldCodec != "" && input.FieldCodec != "go" && input.FieldCodec != "native" && input.FieldCodec != "native-decode" {
+		t.Fatal("unsupported forecast codec cohort")
 	}
 	combined := make(map[string][]StreamingRangeClientConfig)
 	var rows []map[string]any
@@ -191,12 +211,16 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 						v.CPUArithmetic = "clmul" // Coupled evidence used this same immutable host policy.
 						v.Prefix.TaylorSnapshot = "union"
 						v.Full.TaylorSnapshot = "union"
+						if item.Codec.Ratio > 0 {
+							v.FieldCodec = input.FieldCodec
+						}
 						variants = append(variants, v)
 					}
 				}
 				key := func(o StreamingClientOptions) StreamingClientOptions {
 					o.HostBufferLimit = 0
 					o.CPUArithmetic = ""
+					o.FieldCodec = ""
 					o.Prefix.TaylorSnapshot = ""
 					o.Full.TaylorSnapshot = ""
 					o.ResidentScope = ""
@@ -206,12 +230,19 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					return o
 				}
 				original := key(o)
-				coefficient := func(p StreamingRangePlan, response, share float64) float64 {
+				coefficientWithTransfer := func(p StreamingRangePlan, response, share, unionTransfer, codecTransfer float64) float64 {
 					seconds := completeForecastCoefficient(item.Baseline.CoefficientSeconds, response, share, item.Arithmetic, p.Numerical.Options.CPUArithmetic)
-					return completeForecastUnionCoefficient(seconds, response, input.TaylorGainTransfer, item.Union, p.Numerical.Options)
+					seconds = completeForecastUnionCoefficient(seconds, response, unionTransfer, item.Union, p.Numerical.Options)
+					return completeForecastCodecCoefficient(seconds, response, unionTransfer, codecTransfer, item.Union, item.Codec, p.Numerical.Options)
+				}
+				coefficient := func(p StreamingRangePlan, response, share float64) float64 {
+					return coefficientWithTransfer(p, response, share, input.TaylorGainTransfer, input.CodecGainTransfer)
 				}
 				ratio := func(p StreamingRangePlan) (float64, error) {
 					options := p.Numerical.Options
+					if options.FieldCodec != "" && options.FieldCodec != "go" && (item.Codec.Ratio <= 0 || options.FieldCodec != input.FieldCodec || options.CPUArithmetic != "clmul" || options.Prefix.TaylorSnapshot != "union" || options.Full.TaylorSnapshot != "union") {
+						return 0, ErrStreamingRuntimeUncalibrated
+					}
 					if key(options) != original {
 						return 0, ErrStreamingRuntimeUncalibrated
 					}
@@ -247,7 +278,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 					// call overhead and50-ms commit. No overlap or consumer bandwidth claim.
 					transport := (float64(traffic.Code.Bytes)+float64(traffic.Message.Bytes)+float64(p.Numerical.PackedOutputBytes))/(100<<20) + float64(traffic.Code.Calls+traffic.Message.Calls)*.005 + .05
 					seconds := item.Baseline.SetupSeconds + coefficient(p, response, input.NativePhaseShare) + item.Baseline.OutputSeconds + transport
-					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922,explicit phase-share/gain-transfer assumptions", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured full-geometry native phase share,Taylor gain transfer and cache interaction;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
+					return StreamingRuntimeEstimate{Seconds: seconds, Provenance: item.Baseline.Provenance + "; " + item.CurveProvenance + "; coverage/geometry transfer and hypothetical transport;runtime callback evidence96891 and Taylor-only96922 and optional codec96926/96928,explicit phase-share/gain-transfer assumptions", Uncertainty: fmt.Sprintf("Source field s%d applied to target s%d;NlogN/coverage transfer,not measured target RAM speedup;synthetic generator/geometry and warm HPC storage;unisolated input service may be overcounted;unmeasured full-geometry native phase share,Taylor/codec gain transfer and cache interaction;HPC PCLMUL required for clmul;not a confidence/RSS bound", item.CurveSourceS, item.S)}, nil
 				}
 				ranked, e := RankStreamingRangeClientMemory(code, message, variants, budget, estimator)
 				if e != nil || len(ranked.Choices) == 0 {
@@ -294,7 +325,12 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 				record["packed_alternative"] = packedAlternative
 				record["taylor_gain_transfer"] = input.TaylorGainTransfer
 				record["union_zero_gain_seconds"] = chosen.Estimate.Seconds + packedCoefficient - selectedCoefficient
-				record["union_full_gain_seconds"] = chosen.Estimate.Seconds + completeForecastUnionCoefficient(packedCoefficient, response, 1, item.Union, chosen.Plan.Numerical.Options) - selectedCoefficient
+				record["union_full_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, 1, input.CodecGainTransfer) - selectedCoefficient
+				record["field_codec_cohort"] = input.FieldCodec
+				record["codec_gain_transfer"] = input.CodecGainTransfer
+				record["codec_phase_ratio"] = item.Codec.Ratio
+				record["codec_zero_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, input.TaylorGainTransfer, 0) - selectedCoefficient
+				record["codec_full_gain_seconds"] = chosen.Estimate.Seconds + coefficientWithTransfer(chosen.Plan, response, input.NativePhaseShare, input.TaylorGainTransfer, 1) - selectedCoefficient
 				if reservePercent == 20 && input.AllowProjectionConfigs {
 					model := StreamingRangeRuntimeModel{Version: 1, Boundary: "range-encode", Environment: fmt.Sprintf("projected-HPC-four-workers-warmNFS-source-s%d", item.CurveSourceS), Code: StreamingRangeServiceCost{100 << 20, .005}, Message: StreamingRangeServiceCost{100 << 20, .005}, Upload: StreamingRangeServiceCost{100 << 20, 0}, CommitSeconds: .05, Provenance: "hypothetical100MiB/s service,5ms/fetch,50ms commit", Uncertainty: "Not measured network;baseline retains unseparated warm source service"}
 					for _, choice := range ranked.Choices {
@@ -502,5 +538,40 @@ func TestStreamingCompleteForecastUnion(t *testing.T) {
 	o.Full.TaylorSnapshot = ""
 	if got := completeForecastUnionCoefficient(100, 1, 1, u, o); got != 100 {
 		t.Fatal("unmeasured mixed mode priced", got)
+	}
+}
+
+func TestStreamingCompleteForecastCodec(t *testing.T) {
+	u := completeForecastUnion{EligibleSeconds: 40, SavingsSeconds: 20}
+	c := completeForecastCodec{Ratio: .8}
+	o := StreamingClientOptions{FieldCodec: "native", CPUArithmetic: "clmul"}
+	o.Prefix.TaylorSnapshot = "union"
+	o.Full.TaylorSnapshot = "union"
+	// 40 eligible - 10 union saving leaves 30; half of20% is3 seconds.
+	if got := completeForecastCodecCoefficient(90, 1, .5, .5, u, c, o); math.Abs(got-87) > 1e-10 {
+		t.Fatal("double-counted union", got)
+	}
+	// Cache and union may exhaust the eligible phase; do not touch other work.
+	if got := completeForecastCodecCoefficient(5, .1, 1, 1, u, c, o); got != 5 {
+		t.Fatal("exhausted phase", got)
+	}
+	c.Ratio = 1.2
+	if got := completeForecastCodecCoefficient(90, 1, .5, .5, u, c, o); math.Abs(got-93) > 1e-10 {
+		t.Fatal("lost regression", got)
+	}
+	c.Ratio = .8
+	for _, mode := range []string{"", "go", "native-decode"} {
+		o.FieldCodec = mode
+		want := 90.0
+		if mode == "native-decode" {
+			want = 87
+		}
+		if got := completeForecastCodecCoefficient(90, 1, .5, .5, u, c, o); math.Abs(got-want) > 1e-10 {
+			t.Fatal(mode, got)
+		}
+	}
+	o.Full.TaylorSnapshot = ""
+	if got := completeForecastCodecCoefficient(90, 1, .5, .5, u, c, o); got != 90 {
+		t.Fatal("unmeasured mixed snapshot", got)
 	}
 }

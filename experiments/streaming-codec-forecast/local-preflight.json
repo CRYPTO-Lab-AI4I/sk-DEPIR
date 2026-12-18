@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-17T23:44:05.369153+00:00",
+  "command": [
+    "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+    "test",
+    "./encoding/liftrs-shared",
+    "-run",
+    "^TestStreamingCompleteForecast(Grid|Response)$",
+    "-count=1",
+    "-timeout=15s",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "=== RUN   TestStreamingCompleteForecastGrid\n--- PASS: TestStreamingCompleteForecastGrid (0.29s)\n=== RUN   TestStreamingCompleteForecastResponse\n--- PASS: TestStreamingCompleteForecastResponse (0.00s)\nPASS\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.293s\n",
+  "stderr": "",
+  "rows": 27,
+  "selection_configs": 6,
+  "input_sha256": "981f8f8adf8266bb7c500ca4f9a7cf786eaccf8746ba6ca695e6c2544d0d09c0",
+  "scope": "One24GiB metadata-only native-policy replay from existing forecast inputs;no numerical encoding/device allocation. Full cohorts and zero/Go controls await admitted planning job.",
+  "additional_checks": [
+    "Eight Python model arithmetic/matched-evidence checks passed.",
+    "Two controller freeze/budget checks passed.",
+    "Go phase arithmetic/union/codec checks passed in0.002s.",
+    "CLI help,runner --check,bash -n andgit diff --check passed."
+  ],
+  "source_sha256": {
+    "experiments/streaming-codec-forecast/analyze.py": "95b4f727f97cc92a40cf49a054377477737c8d76fadda521fbc7bed164332e3b",
+    "experiments/streaming-codec-forecast/invoke.py": "40a15c87da98d5eba5d82048ecc4a66d15c1b07c0a09d1c4742ee04d551484b2",
+    "experiments/streaming-codec-forecast/run.py": "ddf58cef8ad6b78b32d64c3eef6fdc2b4a38ca49306b3cec3f0326a1e2161896",
+    "experiments/streaming-codec-forecast/test_controller.py": "8408055e9bef484fb5c3900bb75e24846812a544f439f5d8c62d9d1c0c09b2ae",
+    "encoding/liftrs-shared/streaming_complete_forecast_test.go": "f306939372460ec72d9342bffb28a6109a72b8c00f876091e8e25d643159a2f7",
+    "experiments/streaming-complete-forecast/audit_arithmetic.py": "da3c9538632f92fda4159ffbc3ad291f016bfb3c729397f921b47b76d4a3aaa5",
+    "experiments/streaming-complete-forecast/check_controls.py": "009090b50f927501d321f1d472ccef6ce7e34236fe5b86e23be9bd5450bad950",
+    "experiments/streaming-complete-forecast/model.py": "e3acd8649d1f6a7eb8a086582a437a0cb516d6e1da354669752dc08b4ffb0ad1",
+    "experiments/streaming-complete-forecast/run.py": "ed66c282c3692533f20904ad3a2b3191c55a9a21fc2fd539c7524cc0ece60a52",
+    "experiments/streaming-complete-forecast/test_model.py": "54bd315049e87dfc434bf5cc765d2b868b869c5cabdcbd6aba437f638d2b9a51"
+  }
+}

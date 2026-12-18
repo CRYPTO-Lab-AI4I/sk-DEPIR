@@ -1,6 +1,6 @@
 # Explicit client codec integration
 
-STREAM-116, December 17, 2026 (UTC). **Submitted96928; GPU integration pending.**
+STREAM-116, December 17, 2026 (UTC). **Verified96928; CPU/GPU integration and ordinary recovery passed.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller regression](test_controller.py),
 [CPU integration](../../encoding/liftrs-shared/streaming_codec_client_cpp_test.go),
@@ -111,3 +111,30 @@ required paths/tools/free storage/scheduler admission checked before submission.
 Resources and timing boundaries are unchanged above. Ignored local notifier
 registered; no scheduler or log monitoring after submission. Completion remains
 unverified; ordinary replay of actual GPU outputs awaits saved job evidence.
+
+## Verified result96928
+
+[Analyzer](analyze.py) passes [saved evidence](runs/client-01/analysis.json),
+[controller record](runs/client-01/results.json), [six groups](runs/client-01/cases.json),
+[native/GPU checks](runs/client-01/codec-client.log) and
+[ordinary Go replay](runs/client-01/ordinary-checks.log).
+The receipt matches job96928 and frozen revision49abf693. All1534 source inputs,
+300 retained payload files, binary/plugin and profile seals pass. All nine
+controller commands exited0 and no guard fired.
+
+| Check | Result |
+|---|---|
+| CPU/GPU × Go/native/native-decode | All six groups passed |
+| Canonical output and in-process recovery | All24 passed independent Go reference |
+| Real-field17/18 private coefficient/cache checks | All36 passed; native callback and Go-writer proofs passed |
+| Subsequent ordinary Go-only replay | All24 actual retained commits passed without backend setup/device allocation |
+| HPC allocation controller wall time |92.062 seconds |
+| Numerical validation process sampled peak RSS |156.410 MiB |
+| Largest command sampled peak RSS (build) |635.969 MiB |
+| Maximum owned GPU allocation |6.144 MiB; CUDA context extra |
+
+HPC resources: four CPU cores, one H200,16 GiB requested RAM; all existing guards
+retained. RSS includes fixture/oracle/runtime work, not an isolated client budget.
+Tiny API clocks include validation/setup and are not large-size speedup evidence.
+The performance comparison remains96926. Explicit codec selection is now verified
+on both backends; Go remains default, full-size codec timings remain unknown.

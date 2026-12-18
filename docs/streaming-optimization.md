@@ -7,9 +7,10 @@ remain deferred. [Primary results and capacity reference](encoding-status.md),
 This plan supersedes batch-size-only tuning as the immediate runtime priority.
 **Current progress:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100)
 now have direct field-response evidence and opt-in combined CPU/GPU selection.
-Broader hardware/schedule coverage remains incomplete. The next bottleneck work
-is [per-client runtime integration of the leading CPU carryless candidate](../experiments/streaming-runtime-arithmetic/report.md),
-after scalar/wider-table and carryless component comparisons. No full-size run or default
+Broader hardware/schedule coverage remains incomplete. Explicit carryless, union
+Taylor and codec options now pass shared CPU/GPU integration. Next compare codec
+cohorts in the complete RAM/runtime model using matched Taylor-only evidence;
+keep Go controls and zero/full transfer sensitivities. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1743,6 +1744,22 @@ wide execution and independent canonical output/recovery without repeating the
 performance benchmark. Existing Go defaults, fitting alternatives and forecast08
 prices remain unchanged pending applicable calibration.
 
-Focused explicit codec client integration **96928 is submitted**, not yet verified:
-CPU/GPU canonical/coefficient checks and ordinary Go replay; [scope and receipt](../experiments/streaming-codec-client/report.md#submission96928).
+Focused explicit codec client integration **96928 passed**: all six CPU/GPU
+policy groups,24 canonical outputs/recoveries,36 wide coefficient/cache checks,
+and subsequent ordinary Go replay of all24 actual commits. Controller92.062 s;
+numerical sampled RSS156.410 MiB, owned GPU6.144 MiB(context extra), four CPU
+cores/one H200/16 GiB requested RAM on HPC. [Evidence](../experiments/streaming-codec-client/report.md#verified-result96928).
 Go remains default; current complete-cost forecasts are unchanged.
+
+
+### Explicit codec forecast cohorts (STREAM-117)
+
+The next [offline comparison](../experiments/streaming-codec-forecast/report.md)
+uses96926 Taylor-only ratios after the union/cache adjustments, with independent
+zero/full codec-transfer sensitivities. Native decode+encode and decode-only are
+separate explicit cohorts; Go controls remain. Compare16/24/32/48/64 GiB budgets
+without enlarging public search limits. Reuse measured CPU/GPU operators and
+verified canonical integration96928; no new numerical performance run. Publish
+conditional choices only after Go135-row and zero-transfer27-row controls pass.
+Host/device/principal-buffer/storage costs remain unchanged. Current forecast08
+prices and API defaults remain the reference while this comparison is pending.

@@ -3491,6 +3491,15 @@ wide execution and independent canonical output/recovery without repeating the
 performance benchmark. Existing Go defaults, fitting alternatives and forecast08
 prices remain unchanged pending applicable calibration.
 
-Focused explicit codec client integration **96928 is submitted**, not yet verified:
-CPU/GPU canonical/coefficient checks and ordinary Go replay; [scope and receipt](../experiments/streaming-codec-client/report.md#submission96928).
+Focused explicit codec client integration **96928 passed**: all six CPU/GPU
+policy groups,24 canonical outputs/recoveries,36 wide coefficient/cache checks,
+and subsequent ordinary Go replay of all24 actual commits. Controller92.062 s;
+numerical sampled RSS156.410 MiB, owned GPU6.144 MiB(context extra), four CPU
+cores/one H200/16 GiB requested RAM on HPC. [Evidence](../experiments/streaming-codec-client/report.md#verified-result96928).
 Go remains default; current complete-cost forecasts are unchanged.
+
+
+Next: [explicit codec forecast cohorts](../experiments/streaming-codec-forecast/report.md)
+compare the existing CPU/GPU evidence across16–64 GiB RAM budgets. This is offline
+planning with zero GPUs, not another database encoding run. Published capacity
+and runtime table values remain forecast08 pending verified controls.

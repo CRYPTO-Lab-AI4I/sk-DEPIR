@@ -1308,7 +1308,8 @@ Native conversion consistently reduced Taylor time, but neither policy won all
 complete component cases and transpose timing varied. **Go remains default.**
 Native options reuse the admitted buffers and add validation/cgo overhead; no new
 principal RAM/device/disk allocation or full-size runtime saving is claimed.
-The [focused integration gate](../experiments/streaming-codec-client/report.md)
-checks the shared factory, wide five-byte execution, independent canonical output,
-recovery, flags and model keys on CPU/GPU without repeating the performance study.
+The [focused integration gate96928 passed](../experiments/streaming-codec-client/report.md#verified-result96928):
+shared factory, wide five-byte execution, independent canonical output, recovery,
+flags and model keys on both CPU/GPU. All24 retained actual outputs also passed
+ordinary Go-only recovery after the native/GPU process exited.
 Forecast08 remains a Go-codec projection until applicable codec costs are imported.

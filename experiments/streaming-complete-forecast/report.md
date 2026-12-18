@@ -422,3 +422,15 @@ qualified prices rather than only appending a later status message. Default
 half-share/half-transfer s18 CPU69.94–73.50 hours / compact GPU24.61–27.86 hours at
 16–64 GiB remain hypotheses, not full-size ETAs or confidence bounds. The known
 fitting packed alternatives and native-file reference remain available.
+
+
+## Explicit codec cohort extension (STREAM-117)
+
+[Codec forecast study](../streaming-codec-forecast/report.md) extends the same
+model with explicit `--field-codec go|native|native-decode` and
+`--codec-gain-transfer` options. Only matched96926 residual union Taylor response
+is priced, after union/cache assumptions, with96928 client integration evidence.
+Separate cohorts retain the existing public configuration caps and Go controls;
+ordinary default invocation remains Go. Source execution can use a frozen tree
+separately from retained evidence. No completed codec forecast is claimed until
+the study's full controls and source/configuration checks pass.

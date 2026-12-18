@@ -30,7 +30,11 @@ The RAM table now includes conditional Taylor-only projections and packed
 alternatives. No new encoder default or measured full-size speedup is claimed. The
 [conversion comparison96926](experiments/streaming-union-codec/report.md#verified-result96926)
 passed both backends; [explicit codec options](docs/streaming-client.md#explicit-private-field-codec-selection)
-retain Go defaults and await a focused client integration check.
+retain Go defaults; [client integration96928](experiments/streaming-codec-client/report.md#verified-result96928)
+passed all six CPU/GPU codec combinations and ordinary Go-only output recovery.
+The [offline codec/RAM comparison](experiments/streaming-codec-forecast/report.md)
+will compare explicit policies using existing Taylor measurements, retaining Go
+controls and separate projections.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at
