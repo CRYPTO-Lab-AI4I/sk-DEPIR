@@ -1,0 +1,603 @@
+{
+  "status": "verified",
+  "job_id": "96926",
+  "revision": "002d1ef08ab69ec03089cc6ef07925f854c0b0a5",
+  "source_files": 1527,
+  "payloads": 72,
+  "controller_seconds": 502.38860954198753,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 13.369555419,
+      "candidate_seconds": 13.393834257,
+      "change_percent": 0.18159794577385924,
+      "baseline_setup_seconds": 0.004588617,
+      "candidate_setup_seconds": 0.004721873,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.330641556,
+          "native": 3.162402873
+        },
+        "Rows": {
+          "go": 1.420528531,
+          "native": 1.359654169
+        },
+        "Columns": {
+          "go": 1.43816975,
+          "native": 1.383277211
+        },
+        "Transpose": {
+          "go": 6.886213179,
+          "native": 7.207456587
+        },
+        "Pointwise": {
+          "go": 0.091403495,
+          "native": 0.091637879
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 9.889295878,
+      "candidate_seconds": 10.06727866,
+      "change_percent": 1.7997518144435842,
+      "baseline_setup_seconds": 0.639199995,
+      "candidate_setup_seconds": 0.640107079,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.261364774,
+          "native": 1.03204325
+        },
+        "Rows": {
+          "go": 0.19500227,
+          "native": 0.171809924
+        },
+        "Columns": {
+          "go": 0.187892221,
+          "native": 0.172407166
+        },
+        "Transpose": {
+          "go": 7.999844647,
+          "native": 8.446643517
+        },
+        "Pointwise": {
+          "go": 0.065169298,
+          "native": 0.0657279
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 11.881499703,
+      "candidate_seconds": 11.8546008,
+      "change_percent": -0.22639316308872282,
+      "baseline_setup_seconds": 0.004849897,
+      "candidate_setup_seconds": 0.004938844,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.316629491,
+          "native": 3.109824879
+        },
+        "Rows": {
+          "go": 1.413197198,
+          "native": 1.415473516
+        },
+        "Columns": {
+          "go": 1.446867725,
+          "native": 1.445252044
+        },
+        "Transpose": {
+          "go": 5.454391441,
+          "native": 5.640164358
+        },
+        "Pointwise": {
+          "go": 0.087543117,
+          "native": 0.088328566
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 6.790402429,
+      "candidate_seconds": 6.933896637,
+      "change_percent": 2.1131915155304215,
+      "baseline_setup_seconds": 0.01280702,
+      "candidate_setup_seconds": 0.012749672,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.239068631,
+          "native": 0.992323621
+        },
+        "Rows": {
+          "go": 0.189307901,
+          "native": 0.171943356
+        },
+        "Columns": {
+          "go": 0.182371585,
+          "native": 0.166244773
+        },
+        "Transpose": {
+          "go": 4.966848784,
+          "native": 5.388424491
+        },
+        "Pointwise": {
+          "go": 0.064006331,
+          "native": 0.064259334
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 13.904392408,
+      "candidate_seconds": 13.000945798,
+      "change_percent": -6.497562665738599,
+      "baseline_setup_seconds": 0.004989974,
+      "candidate_setup_seconds": 0.005510319,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.338658799,
+          "native": 3.084094986
+        },
+        "Rows": {
+          "go": 1.376761773,
+          "native": 1.433766108
+        },
+        "Columns": {
+          "go": 1.438082604,
+          "native": 1.415755788
+        },
+        "Transpose": {
+          "go": 7.461891737,
+          "native": 6.78057586
+        },
+        "Pointwise": {
+          "go": 0.101471859,
+          "native": 0.102616031
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 10.663176,
+      "candidate_seconds": 9.484590882,
+      "change_percent": -11.052852527239542,
+      "baseline_setup_seconds": 0.015894297,
+      "candidate_setup_seconds": 0.015009174,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.267364732,
+          "native": 1.022487008
+        },
+        "Rows": {
+          "go": 0.199052017,
+          "native": 0.177876984
+        },
+        "Columns": {
+          "go": 0.218290044,
+          "native": 0.172662772
+        },
+        "Transpose": {
+          "go": 8.728453929,
+          "native": 7.847955017
+        },
+        "Pointwise": {
+          "go": 0.0675078,
+          "native": 0.067212655
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 11.966048253,
+      "candidate_seconds": 11.997423716,
+      "change_percent": 0.26220404879391257,
+      "baseline_setup_seconds": 0.004809872,
+      "candidate_setup_seconds": 0.004773056,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.322781233,
+          "native": 3.07677984
+        },
+        "Rows": {
+          "go": 1.374874425,
+          "native": 1.368907992
+        },
+        "Columns": {
+          "go": 1.382923061,
+          "native": 1.417715671
+        },
+        "Transpose": {
+          "go": 5.601576423,
+          "native": 5.866524448
+        },
+        "Pointwise": {
+          "go": 0.099434434,
+          "native": 0.098880952
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 10.200731701,
+      "candidate_seconds": 9.47107392,
+      "change_percent": -7.15299453399475,
+      "baseline_setup_seconds": 0.016413484,
+      "candidate_setup_seconds": 0.015547051,
+      "extra_cache_bytes": 0,
+      "codec": "native",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.27377285,
+          "native": 1.01434232
+        },
+        "Rows": {
+          "go": 0.190120212,
+          "native": 0.173925248
+        },
+        "Columns": {
+          "go": 0.189227739,
+          "native": 0.169075419
+        },
+        "Transpose": {
+          "go": 8.312008452,
+          "native": 7.874574814
+        },
+        "Pointwise": {
+          "go": 0.065122449,
+          "native": 0.064461806
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 3343,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 13.369555419,
+      "candidate_seconds": 13.379073252,
+      "change_percent": 0.07119034778428901,
+      "baseline_setup_seconds": 0.004588617,
+      "candidate_setup_seconds": 0.004800378,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.330641556,
+          "native": 3.157210825
+        },
+        "Rows": {
+          "go": 1.420528531,
+          "native": 1.375712846
+        },
+        "Columns": {
+          "go": 1.43816975,
+          "native": 1.38284305
+        },
+        "Transpose": {
+          "go": 6.886213179,
+          "native": 7.164499893
+        },
+        "Pointwise": {
+          "go": 0.091403495,
+          "native": 0.090672979
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 9.889295878,
+      "candidate_seconds": 9.952486319,
+      "change_percent": 0.6389781616361168,
+      "baseline_setup_seconds": 0.639199995,
+      "candidate_setup_seconds": 0.649140811,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.261364774,
+          "native": 1.0192213
+        },
+        "Rows": {
+          "go": 0.19500227,
+          "native": 0.181349722
+        },
+        "Columns": {
+          "go": 0.187892221,
+          "native": 0.177762732
+        },
+        "Transpose": {
+          "go": 7.999844647,
+          "native": 8.336261803
+        },
+        "Pointwise": {
+          "go": 0.065169298,
+          "native": 0.064959512
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "coverage_percent": 30,
+      "baseline_seconds": 11.881499703,
+      "candidate_seconds": 11.841625839,
+      "change_percent": -0.3355962209882546,
+      "baseline_setup_seconds": 0.004849897,
+      "candidate_setup_seconds": 0.004461333,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.316629491,
+          "native": 3.156195736
+        },
+        "Rows": {
+          "go": 1.413197198,
+          "native": 1.404758727
+        },
+        "Columns": {
+          "go": 1.446867725,
+          "native": 1.44436835
+        },
+        "Transpose": {
+          "go": 5.454391441,
+          "native": 5.595828923
+        },
+        "Pointwise": {
+          "go": 0.087543117,
+          "native": 0.089790659
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "coverage_percent": 30,
+      "baseline_seconds": 6.790402429,
+      "candidate_seconds": 6.981454686,
+      "change_percent": 2.8135630987651927,
+      "baseline_setup_seconds": 0.01280702,
+      "candidate_setup_seconds": 0.013168366,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.239068631,
+          "native": 0.986440532
+        },
+        "Rows": {
+          "go": 0.189307901,
+          "native": 0.174828014
+        },
+        "Columns": {
+          "go": 0.182371585,
+          "native": 0.171211399
+        },
+        "Transpose": {
+          "go": 4.966848784,
+          "native": 5.444234568
+        },
+        "Pointwise": {
+          "go": 0.064006331,
+          "native": 0.062705955
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 0,
+      "baseline_seconds": 13.904392408,
+      "candidate_seconds": 13.153460045,
+      "change_percent": -5.400684481315022,
+      "baseline_setup_seconds": 0.004989974,
+      "candidate_setup_seconds": 0.004814236,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.338658799,
+          "native": 3.104014679
+        },
+        "Rows": {
+          "go": 1.376761773,
+          "native": 1.442947458
+        },
+        "Columns": {
+          "go": 1.438082604,
+          "native": 1.417195739
+        },
+        "Transpose": {
+          "go": 7.461891737,
+          "native": 6.899134521
+        },
+        "Pointwise": {
+          "go": 0.101471859,
+          "native": 0.099476993
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 0,
+      "baseline_seconds": 10.663176,
+      "candidate_seconds": 9.571023524,
+      "change_percent": -10.242281249038754,
+      "baseline_setup_seconds": 0.015894297,
+      "candidate_setup_seconds": 0.015471388,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.267364732,
+          "native": 1.043656364
+        },
+        "Rows": {
+          "go": 0.199052017,
+          "native": 0.182334994
+        },
+        "Columns": {
+          "go": 0.218290044,
+          "native": 0.178296726
+        },
+        "Transpose": {
+          "go": 8.728453929,
+          "native": 7.911579643
+        },
+        "Pointwise": {
+          "go": 0.0675078,
+          "native": 0.064847344
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "coverage_percent": 16,
+      "baseline_seconds": 11.966048253,
+      "candidate_seconds": 12.001094711,
+      "change_percent": 0.2928824726343038,
+      "baseline_setup_seconds": 0.004809872,
+      "candidate_setup_seconds": 0.004963046,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 3.322781233,
+          "native": 3.10128213
+        },
+        "Rows": {
+          "go": 1.374874425,
+          "native": 1.36874959
+        },
+        "Columns": {
+          "go": 1.382923061,
+          "native": 1.438706608
+        },
+        "Transpose": {
+          "go": 5.601576423,
+          "native": 5.829287472
+        },
+        "Pointwise": {
+          "go": 0.099434434,
+          "native": 0.099021156
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "coverage_percent": 16,
+      "baseline_seconds": 10.200731701,
+      "candidate_seconds": 9.35299951,
+      "change_percent": -8.31050375451886,
+      "baseline_setup_seconds": 0.016413484,
+      "candidate_setup_seconds": 0.01534856,
+      "extra_cache_bytes": 0,
+      "codec": "native-decode",
+      "phase_seconds": {
+        "Taylor": {
+          "go": 1.27377285,
+          "native": 1.026196428
+        },
+        "Rows": {
+          "go": 0.190120212,
+          "native": 0.177938843
+        },
+        "Columns": {
+          "go": 0.189227739,
+          "native": 0.254872214
+        },
+        "Transpose": {
+          "go": 8.312008452,
+          "native": 7.637326259
+        },
+        "Pointwise": {
+          "go": 0.065122449,
+          "native": 0.063935129
+        }
+      },
+      "native_decode_calls": 10459,
+      "native_encode_calls": 0,
+      "scope": "Matched complete coefficient operator with actual byte I/O/cache;fixed-order component,not full database encoding."
+    }
+  ],
+  "limitations": "Matched small union/clmul coefficient operators with actual byte I/O/cache/fsync;fixed-order warm HPC storage,not full encoding/statistical bounds. Existing native codec extra validation/cgo/call-counter cost included. No public/default/forecast promotion."
+}

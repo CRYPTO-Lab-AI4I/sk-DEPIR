@@ -8,9 +8,10 @@ This plan supersedes batch-size-only tuning as the immediate runtime priority.
 **Current progress:** [complete-client forecasts and the 24–64-GiB RAM range](#complete-client-models-and-modest-ram-budgets-stream-100)
 now have direct field-response evidence and opt-in combined CPU/GPU selection.
 Broader hardware/schedule coverage remains incomplete. Explicit carryless, union
-Taylor and codec options now pass shared CPU/GPU integration. Next compare codec
-cohorts in the complete RAM/runtime model using matched Taylor-only evidence;
-keep Go controls and zero/full transfer sensitivities. No full-size run or default
+Taylor and codec options now pass shared CPU/GPU integration. Codec
+cohort comparison97028 now passes with matched Taylor-only prices, Go controls
+and zero/full transfer sensitivities. Next retain faster fitting smaller-RAM
+configurations when ranking for a larger current budget. No full-size run or default
 promotion is implied. Historical execution/calibration milestones follow below.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
@@ -1764,6 +1765,21 @@ conditional choices only after Go135-row and zero-transfer27-row controls pass.
 Host/device/principal-buffer/storage costs remain unchanged. Current forecast08
 prices and API defaults remain the reference while this comparison is pending.
 
-The offline codec comparison **97028 is submitted**, not yet verified:
+The offline codec comparison **97028 passed**, including432 scenarios,135 Go
+and27 zero-gain controls,96 combined configuration replays:
 [receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
-Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; published forecasts/defaults remain unchanged.
+Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; conditional prices now appear in the primary RAM/scaling tables; API defaults
+and complete-run measurements remain unchanged.
+
+
+### Retaining known fitting configurations (STREAM-118)
+
+Bounded quarter/half/full cache search can miss a known faster smaller-RAM point
+when the available RAM grows. Compare trusted calibrated configurations through
+one shared selector under current RAM/headroom/transport/disk constraints. Preserve
+each configuration's earlier principal cap, all explicit backend/worker/mode flags,
+model provenance and unknown/rejected alternatives. Do not force additional RAM
+into cache, interpolate unknown costs or enlarge per-config search/model limits.
+A selected client must use the same capped options for encoding. Validate CPU/GPU
+metadata, actual tiny streamed output, and replay the existing forecast configs;
+reuse existing phase data rather than launching full databases.

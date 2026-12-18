@@ -44,8 +44,8 @@ func NewStreamingRangeClient(config StreamingRangeClientConfig) (*StreamingRange
 		return nil, fmt.Errorf("range config needs version1,implementation revision and1..16 variants")
 	}
 	b := config.Budget
-	if b.Memory.TotalBytes == 0 || b.Memory.HeadroomBytes >= b.Memory.TotalBytes || b.TransportBytes >= b.Memory.TotalBytes-b.Memory.HeadroomBytes {
-		return nil, fmt.Errorf("range config RAM/headroom/transport reserves")
+	if err := validateStreamingRangeBudget(b); err != nil {
+		return nil, err
 	}
 	for _, o := range config.Variants {
 		if (o.Backend != "cpu" && o.Backend != "cuda") || o.Workers < 1 || o.Workers > 64 {
@@ -57,6 +57,13 @@ func NewStreamingRangeClient(config StreamingRangeClientConfig) (*StreamingRange
 		return nil, err
 	}
 	return &StreamingRangeClient{revision: config.Revision, budget: b, variants: append([]StreamingClientOptions(nil), config.Variants...), estimate: estimate}, nil
+}
+
+func validateStreamingRangeBudget(b StreamingRangeMemoryBudget) error {
+	if b.Memory.TotalBytes == 0 || b.Memory.HeadroomBytes >= b.Memory.TotalBytes || b.TransportBytes >= b.Memory.TotalBytes-b.Memory.HeadroomBytes {
+		return fmt.Errorf("range config RAM/headroom/transport reserves")
+	}
+	return nil
 }
 
 // ReadStreamingRangeClient reads exactly one strict JSON configuration with a

@@ -1,0 +1,662 @@
+[
+  {
+    "group": "s16-16GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-16GiB-cpu-only.json",
+        "seconds": 12830.80983961218
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-16GiB-cpu-only.json",
+        "seconds": 12830.80983961218
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-16GiB-cpu-only.json",
+        "seconds": 12830.80983961218
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-16GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-16GiB-gpu-available.json",
+        "seconds": 2779.8432425405413
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-16GiB-gpu-available.json",
+        "seconds": 2779.8432425405413
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-16GiB-gpu-available.json",
+        "seconds": 2779.8432425405413
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-24GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-24GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-24GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-24GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-24GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-24GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-24GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-24GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-32GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-32GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-32GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-32GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-32GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-32GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-32GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-32GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-48GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-48GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-48GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-48GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-48GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-48GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-48GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-48GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-64GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-64GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-64GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-64GiB-cpu-only.json",
+        "seconds": 12525.694995048105
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s16-64GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s16-64GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s16-64GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s16-64GiB-gpu-available.json",
+        "seconds": 2559.37370683279
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-16GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-16GiB-cpu-only.json",
+        "seconds": 57092.57638531203
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-16GiB-cpu-only.json",
+        "seconds": 57147.46283130018
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-16GiB-cpu-only.json",
+        "seconds": 57592.464411559595
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-16GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-16GiB-gpu-available.json",
+        "seconds": 20153.508513263016
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-16GiB-gpu-available.json",
+        "seconds": 20186.959813092188
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-16GiB-gpu-available.json",
+        "seconds": 21038.337047187757
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-24GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-24GiB-cpu-only.json",
+        "seconds": 52831.03648712889
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-24GiB-cpu-only.json",
+        "seconds": 52881.924374654605
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-24GiB-cpu-only.json",
+        "seconds": 53294.50693410643
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-24GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-24GiB-gpu-available.json",
+        "seconds": 18033.09412853365
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-24GiB-gpu-available.json",
+        "seconds": 18061.278187409032
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-24GiB-gpu-available.json",
+        "seconds": 18778.59758048038
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-32GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-32GiB-cpu-only.json",
+        "seconds": 51969.21945938611
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-32GiB-cpu-only.json",
+        "seconds": 52019.29871297863
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-32GiB-cpu-only.json",
+        "seconds": 52425.3251296224
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-32GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-32GiB-gpu-available.json",
+        "seconds": 17396.232320356718
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-32GiB-gpu-available.json",
+        "seconds": 17422.834374968174
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-32GiB-gpu-available.json",
+        "seconds": 18099.88978961632
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-48GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-48GiB-cpu-only.json",
+        "seconds": 52148.68878453276
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-48GiB-cpu-only.json",
+        "seconds": 52198.936432322196
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-48GiB-cpu-only.json",
+        "seconds": 52606.32813473713
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-48GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-48GiB-gpu-available.json",
+        "seconds": 14729.085505746203
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-48GiB-gpu-available.json",
+        "seconds": 14749.0622021103
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-48GiB-gpu-available.json",
+        "seconds": 15257.493999489907
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-64GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-64GiB-cpu-only.json",
+        "seconds": 48092.484908128274
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-64GiB-cpu-only.json",
+        "seconds": 48138.926662104
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-64GiB-cpu-only.json",
+        "seconds": 48515.46140646839
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s17-64GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s17-64GiB-gpu-available.json",
+        "seconds": 13156.727053678753
+      },
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s17-64GiB-gpu-available.json",
+        "seconds": 13172.797914045692
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s17-64GiB-gpu-available.json",
+        "seconds": 13581.821321764113
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-16GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-16GiB-cpu-only.json",
+        "seconds": 261320.22381553127
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-16GiB-cpu-only.json",
+        "seconds": 261590.2826801443
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-16GiB-cpu-only.json",
+        "seconds": 264363.3583644133
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-16GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-16GiB-gpu-available.json",
+        "seconds": 95814.91464363741
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-16GiB-gpu-available.json",
+        "seconds": 96109.416427066
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-16GiB-gpu-available.json",
+        "seconds": 100312.31322667982
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-24GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-24GiB-cpu-only.json",
+        "seconds": 261396.7170494215
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-24GiB-cpu-only.json",
+        "seconds": 261666.8533945822
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-24GiB-cpu-only.json",
+        "seconds": 264440.72468103596
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-24GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-24GiB-gpu-available.json",
+        "seconds": 93567.19483782943
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-24GiB-gpu-available.json",
+        "seconds": 93851.99509926142
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-24GiB-gpu-available.json",
+        "seconds": 97916.43944104566
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-32GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-32GiB-cpu-only.json",
+        "seconds": 261562.43937343758
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-32GiB-cpu-only.json",
+        "seconds": 261832.7435799341
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-32GiB-cpu-only.json",
+        "seconds": 264608.3385357419
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-32GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-32GiB-gpu-available.json",
+        "seconds": 91319.47503169437
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-32GiB-gpu-available.json",
+        "seconds": 91594.57377112834
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-32GiB-gpu-available.json",
+        "seconds": 95520.56565506285
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-48GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-48GiB-cpu-only.json",
+        "seconds": 261094.63823522849
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-48GiB-cpu-only.json",
+        "seconds": 261364.46860258214
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-48GiB-cpu-only.json",
+        "seconds": 264135.19798285264
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-48GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-48GiB-gpu-available.json",
+        "seconds": 87509.66722288991
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-48GiB-gpu-available.json",
+        "seconds": 87768.3222160151
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-48GiB-gpu-available.json",
+        "seconds": 91459.64194302668
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-64GiB",
+    "available": "cpu-only",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-64GiB-cpu-only.json",
+        "seconds": 248888.81168075665
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-64GiB-cpu-only.json",
+        "seconds": 249146.27867846462
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-64GiB-cpu-only.json",
+        "seconds": 251790.0558855885
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  },
+  {
+    "group": "s18-64GiB",
+    "available": "gpu-available",
+    "choices": [
+      {
+        "cohort": "native",
+        "config": "runs/native/selection-s18-64GiB-gpu-available.json",
+        "seconds": 84816.90528865837
+      },
+      {
+        "cohort": "native-decode",
+        "config": "runs/native-decode/selection-s18-64GiB-gpu-available.json",
+        "seconds": 85063.93788602541
+      },
+      {
+        "cohort": "go",
+        "config": "runs/go/selection-s18-64GiB-gpu-available.json",
+        "seconds": 88589.39196235359
+      }
+    ],
+    "scope": "Opt-in fixed-budget projection,not measured fastest hardware configuration."
+  }
+]

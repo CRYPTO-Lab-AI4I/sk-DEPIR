@@ -335,3 +335,42 @@ forecast;they cannot replace `StreamingRangeRuntimeModel.LocalSeconds` by themse
 Include every other numerical/setup/private-I/O/output term and the separate range
 transport components exactly once. No domain/worker/backend extrapolation is
 silently inferred,and these curves do not apply to a different cache lifetime.
+
+## Retaining known fitting configurations
+
+`SelectStreamingRangeClient` compares trusted calibrated configurations under the
+current total RAM, headroom, transport reserve and private-disk limit. Supply only
+available CPU/GPU, worker and device choices for the same explicit environment.
+An application can retain configurations for several RAM allowances and codecs:
+
+```go
+client, ranking, err := liftrs.SelectStreamingRangeClient(
+    code, message, configs, currentBudget, environment)
+if err != nil {
+    return err // No model-less fallback; inspect rejected/uncalibrated alternatives.
+}
+selected := ranking.Choices[0] // Original configuration index, exact plan and forecast.
+_ = selected
+result, err := client.Encode(code, message, work, upload, progress)
+```
+
+The returned client keeps the selected configuration's prior principal cap and
+stricter old/current disk constraint. Current RAM/headroom/transport limits still
+apply. Thus a faster known smaller-cache plan remains an option when a larger
+allowance moves the bounded family's quarter/half/full cache points. Rank and
+Encode reuse the same immutable settings. There is no source I/O, backend probe,
+CUDA initialization or domain-array allocation during selection. Unknown model
+keys remain unknown; invalid models remain errors. No output/upload contract or
+numerical algorithm changes.
+
+Compare1–16 configurations, each retaining the existing16-variant/128-cost-case
+limits. Calibration/model/ranking metadata needs runtime headroom. The helper
+selects the best forecast among supplied admitted calibrated families, not a
+universal fastest hardware configuration. A smaller previous configuration must
+still fit current reserves/source readers. Extra RAM is not automatically used
+or assumed to help. This is an application API; the existing CLI still accepts a
+single prepared range-client configuration. No new automatic API/CLI default.
+
+[Implementation and CPU/GPU validation](../experiments/streaming-config-selection/report.md).
+The [current RAM forecasts](encoding-budget-forecasts.md) distinguish per-budget
+projections from retained-configuration selection and measured complete runs.

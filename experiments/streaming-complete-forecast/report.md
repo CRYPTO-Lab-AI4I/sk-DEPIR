@@ -432,5 +432,6 @@ model with explicit `--field-codec go|native|native-decode` and
 is priced, after union/cache assumptions, with96928 client integration evidence.
 Separate cohorts retain the existing public configuration caps and Go controls;
 ordinary default invocation remains Go. Source execution can use a frozen tree
-separately from retained evidence. No completed codec forecast is claimed until
-the study's full controls and source/configuration checks pass.
+separately from retained evidence. [97028 passed](../streaming-codec-forecast/report.md#verified-result97028) all
+controls/source/configuration checks; the current RAM table includes conditional
+codec prices. This is not a measured full-size speedup.

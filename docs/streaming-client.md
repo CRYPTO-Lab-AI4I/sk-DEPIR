@@ -1312,4 +1312,6 @@ The [focused integration gate96928 passed](../experiments/streaming-codec-client
 shared factory, wide five-byte execution, independent canonical output, recovery,
 flags and model keys on both CPU/GPU. All24 retained actual outputs also passed
 ordinary Go-only recovery after the native/GPU process exited.
-Forecast08 remains a Go-codec projection until applicable codec costs are imported.
+[97028](../experiments/streaming-codec-forecast/report.md#verified-result97028)
+now supplies conditional codec forecasts with Go controls and zero/full transfer
+sensitivities. Full-size codec benefit remains unmeasured; library defaults stay Go.

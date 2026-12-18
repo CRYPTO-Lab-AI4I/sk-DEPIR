@@ -33,8 +33,10 @@ passed both backends; [explicit codec options](docs/streaming-client.md#explicit
 retain Go defaults; [client integration96928](experiments/streaming-codec-client/report.md#verified-result96928)
 passed all six CPU/GPU codec combinations and ordinary Go-only output recovery.
 The [offline codec/RAM comparison](experiments/streaming-codec-forecast/report.md)
-will compare explicit policies using existing Taylor measurements, retaining Go
-controls and separate projections.
+passed all432 planning scenarios and controls. The RAM table now includes
+conditional codec prices; Go controls and implementation defaults remain.
+The [shared configuration selector](docs/streaming-transport.md#retaining-known-fitting-configurations)
+now preserves faster fitting plans as RAM grows; its GPU execution gate is pending.
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

@@ -1,0 +1,6 @@
+=== RUN   TestStreamingCompleteForecastGrid
+--- PASS: TestStreamingCompleteForecastGrid (0.46s)
+=== RUN   TestStreamingCompleteForecastResponse
+--- PASS: TestStreamingCompleteForecastResponse (0.00s)
+PASS
+ok  	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	0.461s

@@ -1418,3 +1418,13 @@ free, and Go remains the default. Narrower byte fields keep generic conversion.
 Input artifacts and canonical packed output are unchanged. Existing buffer/device/
 disk admission is retained. [Usage and evidence](../../docs/streaming-client.md#explicit-private-field-codec-selection),
 [focused integration validation](../../experiments/streaming-codec-client/report.md).
+
+
+`SelectStreamingRangeClient` compares trusted calibrated configurations under a
+current RAM/headroom/transport/disk budget while retaining their previous principal
+caps and explicit compute/mode flags. The chosen immutable client uses those same
+settings for Rank/Encode. Ordinary planning needs no native backend or CUDA;
+CPU encoding retains its existing native build,optional GPU remains explicit.
+[API example and limits](../../docs/streaming-transport.md#retaining-known-fitting-configurations),
+[selection implementation](streaming_range_selection.go),
+[CPU/GPU validation](../../experiments/streaming-config-selection/report.md).

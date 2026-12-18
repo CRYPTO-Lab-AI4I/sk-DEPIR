@@ -166,18 +166,7 @@ func TestStreamingCompleteForecastGrid(t *testing.T) {
 		if h.Spec.FieldDegree != item.S {
 			t.Fatal("source header degree")
 		}
-		// Metadata-only reader ledgers. Deliberately allocate no digest/domain arrays,
-		// perform no data reads and never pass these planning stubs to an encoder.
-		reader := func(size uint64) *StreamingRangeReader {
-			const chunk = 4 << 20
-			bytes, e := rangeShape(size, chunk, int((size-1)/chunk+1), math.MaxUint64)
-			if e != nil {
-				t.Fatal(e)
-			}
-			return &StreamingRangeReader{size: size, chunkBytes: chunk, hostBytes: bytes}
-		}
-		code := &StreamingCodeRanges{header: h, source: reader(h.Bytes)}
-		message := reader((h.K*uint64(item.S) + 7) / 8)
+		code, message := completeForecastReaders(t, h)
 		for _, ram := range input.RAMGiB {
 			for _, reservePercent := range []uint64{10, 20, 30} {
 				total := ram << 30
@@ -574,4 +563,19 @@ func TestStreamingCompleteForecastCodec(t *testing.T) {
 	if got := completeForecastCodecCoefficient(90, 1, .5, .5, u, c, o); got != 90 {
 		t.Fatal("unmeasured mixed snapshot", got)
 	}
+}
+
+// Metadata-only reader ledgers for offline model replay. They allocate no
+// digest/domain arrays, perform no source reads and must never reach Encode.
+func completeForecastReaders(t *testing.T, h ScalingCodeHeader) (*StreamingCodeRanges, *StreamingRangeReader) {
+	t.Helper()
+	reader := func(size uint64) *StreamingRangeReader {
+		const chunk = 4 << 20
+		bytes, e := rangeShape(size, chunk, int((size-1)/chunk+1), math.MaxUint64)
+		if e != nil {
+			t.Fatal(e)
+		}
+		return &StreamingRangeReader{size: size, chunkBytes: chunk, hostBytes: bytes}
+	}
+	return &StreamingCodeRanges{header: h, source: reader(h.Bytes)}, reader((h.K*uint64(h.Spec.FieldDegree) + 7) / 8)
 }

@@ -1,9 +1,9 @@
 # Conditional encoding forecasts by RAM allowance
 
-December 17, 2026, STREAM-114. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
-[methodology](../experiments/streaming-complete-forecast/report.md#union-phase-selection-stream-114),
-[all s16–s18 CPU/GPU rows](../experiments/streaming-complete-forecast/runs/forecast-08/summary.md),
-[combined choices](../experiments/streaming-complete-forecast/runs/forecast-08/selection.json).
+December 18, 2026, STREAM-118. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
+[verified codec forecasts97028](../experiments/streaming-codec-forecast/report.md#verified-result97028),
+[all s16–s18 phase comparisons](../experiments/streaming-codec-forecast/runs/cohorts-01/comparison.json),
+[explicit cohort choices](../experiments/streaming-codec-forecast/runs/cohorts-01/codec-selection.json).
 These are complete-cost hypotheses with exact resource admission, **not measured
 encoding times at these RAM budgets**. Full s18 encoding remains unrun. Library
 defaults are unchanged; exported configurations are explicit projection opt-ins.
@@ -21,17 +21,19 @@ and output, 5 ms per fetch and 50 ms commit, without overlap. At s18 it adds abo
 ## Current scenarios
 
 Compact s17/s18 uses explicit clmul CPU arithmetic and union Taylor snapshots in
-the conditional nominal model. GPU clmul refers to the same host policy used by
+the conditional nominal model, plus explicit native private-field conversion.
+CPU s17/s18 and GPU s18 select decode+encode; GPU s17 selects decode-only.
+The latter difference is small and not proof of a universal winner. GPU clmul refers to the same host policy used by
 the evidence, **not a new device arithmetic speedup**. Native-file reference
 retains its original packed policy. All entries below are projected hours.
 
 | Total host RAM allowance | s17 CPU compact | s17 GPU compact | s18 CPU compact | s18 GPU compact | s18 GPU native-file reference |
 |---|---|---|---|---|---|
-|16 GiB |16.00 hours |5.84 hours |73.43 hours |27.86 hours |28.02 hours |
-|24 GiB |14.80 hours |5.22 hours |73.46 hours |27.20 hours |28.02 hours |
-|32 GiB |14.56 hours |5.03 hours |73.50 hours |26.53 hours |28.02 hours |
-|48 GiB |14.61 hours |4.24 hours |73.37 hours |25.41 hours |28.02 hours |
-|64 GiB |13.48 hours |3.77 hours |69.94 hours |24.61 hours |28.02 hours |
+|16 GiB |15.86 hours |5.60 hours |72.59 hours |26.62 hours |28.02 hours |
+|24 GiB |14.67 hours |5.01 hours |72.61 hours |25.99 hours |28.02 hours |
+|32 GiB |14.44 hours |4.83 hours |72.66 hours |25.37 hours |28.02 hours |
+|48 GiB |14.49 hours |4.09 hours |72.53 hours |24.31 hours |28.02 hours |
+|64 GiB |13.36 hours |3.65 hours |69.14 hours |23.56 hours |28.02 hours |
 
 Compact peak private work/output disk is **80 GiB at s17** and **384 GiB at s18**;
 native-file is 128 GiB / 512 GiB. Tight encoded output (34 GiB / 144 GiB) is already
@@ -110,27 +112,41 @@ At s16, prior conditional full-cache forecasts remain about 3.48 hours CPU /
 disk. CPU s16 is a weak projection from an older CPU s15 anchor, not a measured
 full CPU s16 streaming run. No union response is applied at that field.
 
-Historical forecasts02–07 are retained with source hashes and assumptions; the
-current reference is forecast08. Additional codec and wider-table gains
-are not silently added. Next optimization work should use residual phase/profile
-costs on the selected paths, with both backends validated and memory/time costs
-explicit, rather than rerun full databases for each RAM point.
+Historical forecasts02–08 remain retained with source hashes and assumptions.
+The current codec projections are the verified97028 cohorts. Their Go control
+reproduces all135 forecast08 rows within1e-8 seconds; the27-row zero-codec control
+also matches. This verifies model composition/configuration, not target runtimes.
 
+## Codec evidence and retained controls
 
-[Codec comparison96926 passed](../experiments/streaming-union-codec/report.md#verified-result96926).
-Complete-policy rankings are mixed; Go remains default. The new
-[explicit client codec option](streaming-client.md#explicit-private-field-codec-selection)
-has distinct model keys and a focused integration gate. Forecast08 does not price
-native codecs or inherit unrelated transpose changes.
+[96926](../experiments/streaming-union-codec/report.md#verified-result96926)
+measures Go/native/native-decode on both backends. Native conversion improves
+Taylor5–8% CPU /18–20% GPU; complete-policy rankings are mixed. The new forecasts
+apply **50% of the matched Taylor-only codec gain to the phase remaining after
+cache/union adjustments**, avoiding double counting. No other phase gains.
+Separate `--codec-gain-transfer` zero/full scenarios retain the uncertainty;
+these are not confidence bounds. Full-size codec benefit remains unmeasured.
+[96928](../experiments/streaming-codec-client/report.md#verified-result96928)
+passes all policies' CPU/GPU output, wide conversion, binding and ordinary recovery.
+API defaults remain Go; codecs are explicit flags/configuration options.
 
+With other assumptions fixed, zero codec gain retains s18 CPU69.94–73.50 hours /
+GPU24.61–27.86 hours; full codec transfer gives CPU68.33–71.81 hours /
+GPU22.51–25.37 hours. The main table uses half transfer. These are separate from
+the union and row/column sensitivities above. Private disk and principal host/
+device budgets are unchanged; no new memory saving is claimed.
 
-Explicit codec integration96928 now passes both backends and ordinary recovery.
-A [CPU-only offline codec comparison](../experiments/streaming-codec-forecast/report.md)
-is prepared for the same16–64 GiB grid. It prices only residual Taylor time, with
-separate transfer assumptions and Go controls; the displayed forecast08 table is
-unchanged until saved comparison evidence passes. No new complete runtime has
-been measured.
+The known Go-codec control is preserved for every RAM allowance:
 
-The offline codec comparison **97028 is submitted**, not yet verified:
-[receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
-Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; published forecasts/defaults remain unchanged.
+| Total host RAM | s17 CPU compact, Go codec | s17 GPU compact, Go codec | s18 CPU compact, Go codec | s18 GPU compact, Go codec |
+|---|---|---|---|---|
+|16 GiB |16.00 hours |5.84 hours |73.43 hours |27.86 hours |
+|24 GiB |14.80 hours |5.22 hours |73.46 hours |27.20 hours |
+|32 GiB |14.56 hours |5.03 hours |73.50 hours |26.53 hours |
+|48 GiB |14.61 hours |4.24 hours |73.37 hours |25.41 hours |
+|64 GiB |13.48 hours |3.77 hours |69.94 hours |24.61 hours |
+
+Next retain faster fitting smaller-RAM configurations in shared selection. The
+current table records the verified per-budget forecasts, including small reversals;
+it is not yet a running minimum across allowances. Do not silently smooth data.
+No new full database benchmark is needed to validate this selection improvement.

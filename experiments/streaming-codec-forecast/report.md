@@ -1,6 +1,6 @@
 # Codec choices in complete RAM/runtime forecasts
 
-STREAM-117, December 17, 2026 UTC. **Submitted97028; full cohort comparison pending.**
+STREAM-117, December 17, 2026 UTC. **Verified97028; all cohort/control/configuration checks passed.**
 [Runner](run.py), [frozen-source invocation](invoke.py), [Slurm wrapper](run.sbatch),
 [analyzer](analyze.py), [controller checks](test_controller.py),
 [shared model](../streaming-complete-forecast/model.py),
@@ -118,3 +118,32 @@ admission with zero GPUs; requested RAM16 GiB, four CPU cores. Retained metadata
 is distinct from allocating16–64 GiB client caches. Notifier registered locally
 outside Git; no post-submission scheduler/log monitoring. Full cohort/configuration
 controls and any updated recommendation remain unverified until completion.
+
+## Verified result97028
+
+[Analysis](runs/cohorts-01/analysis.json), [controller](runs/cohorts-01/results.json),
+[phase comparisons](runs/cohorts-01/comparison.json),
+[30 explicit cohort recommendations](runs/cohorts-01/codec-selection.json),
+[Go controls](runs/cohorts-01/runs/go/summary.md),
+[native codec cohort](runs/cohorts-01/runs/native/summary.md),
+[decode-only cohort](runs/cohorts-01/runs/native-decode/summary.md).
+All1539 frozen source inputs,294 output seals and retained test-binary hash pass.
+All432 scenarios,135 Go controls,27 zero-transfer controls and96 combined public
+config replays pass; no resource guard fired. Controller84.993 seconds, sampled
+peak RSS385.688 MiB during compilation; cohort commands at most83.875 MiB.
+HPC allocation: four CPU cores,16 GiB requested RAM,zero GPUs. No client arrays,
+encoding/GPU execution or new numerical performance measurement.
+
+Under the existing50% native-row,50% union-transfer and50% codec-transfer
+assumptions, the projected codec winner is native decode+encode for CPU s17/s18
+and GPU s18; GPU s17 narrowly favors decode-only. Go controls remain available.
+At s18, CPU compact projects69.14–72.66 hours, GPU compact23.56–26.62 hours,
+GPU native-file28.02 hours across16–64 GiB RAM. Host/device/disk ledgers are
+unchanged. These are conditional scenarios, not measured speedups or bounds.
+
+The small nonmonotone CPU RAM curve exposes bounded-family coverage: a larger
+budget changes its quarter/half/full cache samples and can omit a faster earlier
+point. Next retain and compare known fitting configurations under the current
+budget, preserving their prior principal caps and exact calibrated model keys.
+This changes selection, not arithmetic or the measured cache-response evidence.
+Keep Go defaults and the actual complete-run records unchanged.
