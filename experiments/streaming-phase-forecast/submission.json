@@ -1,0 +1,23 @@
+{
+  "job_id": "97080",
+  "name": "phases-01",
+  "recorded_utc": "2026-12-18T10:32:28.630975+00:00",
+  "revision": "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-phase-forecast/slurm-%j.log",
+    "experiments/streaming-phase-forecast/run.sbatch",
+    "phases-01",
+    "--revision",
+    "ddb1617da2d67f29aa978f2e730257e9fb6dc44c"
+  ],
+  "results": "experiments/streaming-phase-forecast/runs/phases-01",
+  "log": "experiments/streaming-phase-forecast/slurm-97080.log",
+  "cache": ".cache/liftrs/streaming-phase-forecast/phases-01",
+  "resources": "4 CPU cores,zero GPUs,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded budget; obvious continuation authorized. RAM16-64GiB targets are metadata allowances,not allocated arrays.",
+  "scope": "621 explicit forecast scenarios,legacy/zero-layout/dominance controls and30 retained CPU/GPU-available config selections. No numerical encoding or default promotion.",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

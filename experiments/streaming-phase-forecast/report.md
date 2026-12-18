@@ -1,6 +1,6 @@
 # Phase-informed streaming forecasts
 
-STREAM-121, December18,2026 UTC. **Implemented; complete scenario controls pending.**
+STREAM-121, December18,2026 UTC. **Submitted97080; complete scenario controls pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py), [local preflight](local-preflight.json),
 [shared model](../streaming-complete-forecast/model.py),
@@ -114,3 +114,12 @@ and scenario identity separation.108 metadata preflight rows across four24-GiB
 scenarios pass:27 legacy controls,27 zero-layout controls and27 dominance rows,
 plus strict family/combined configuration replay. No numerical encoding or GPU
 initialization. Full621-row controls and30 retained selections await job evidence.
+
+## Submission97080
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Frozen source `ddb1617da2d67f29aa978f2e730257e9fb6dc44c`.
+Results: `runs/phases-01/`; log: `slurm-97080.log`. Four CPU cores,16 GiB
+requested RAM,zero GPUs;guards and deadlines above remain active. Actual frozen
+invocation passed27 metadata rows before submission;no numerical encoding.
+Ignored completion notifier registered;no job monitoring or result claim.

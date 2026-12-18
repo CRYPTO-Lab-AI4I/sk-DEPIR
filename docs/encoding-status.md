@@ -1,5 +1,10 @@
 # Encoding scaling reference
 
+Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
+It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
+current projection tables remain the verified legacy scenario until its checks pass.
+
+
 The performance goal is **reasonable encoding performance through s=18 inclusive**
 on the HPC system, retaining CPU and optional GPU paths. **s=19 and s=20 remain
 exploratory targets**: keep their rows as algorithms, layouts and measurements

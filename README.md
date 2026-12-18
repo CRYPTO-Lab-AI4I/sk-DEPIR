@@ -1,5 +1,10 @@
 # sk-DEPIR: Lifted Reed-Solomon Secret-Key PIR
 
+Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](experiments/streaming-phase-forecast/report.md#submission97080).
+It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
+current projection tables remain the verified legacy scenario until its checks pass.
+
+
 This repository implements the **Lift-RS online construction** from the accompanying [paper](paper.pdf), *Doubly-Efficient Secret-Key PIR with Low Storage Overhead*. It is being prepared as a readable, documented, and auditable open-source library. The paper also describes a Reed-Muller construction decoded along concatenated curves; that protocol is outside this repository's scope.
 
 The client follows the permuted smooth-code blueprint: it queries the other `q-1` points on a degree-`t` curve through the requested location, using a secret permutation and masks. The Go implementation is `pir.LiftedRS`. `pir.NewPIR` remains as a compatibility alias for `pir.NewLiftedRS`.

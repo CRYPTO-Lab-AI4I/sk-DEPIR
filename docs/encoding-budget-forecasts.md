@@ -1,5 +1,10 @@
 # Conditional encoding forecasts by RAM allowance
 
+Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
+It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
+current projection tables remain the verified legacy scenario until its checks pass.
+
+
 December 18, 2026, STREAM-119. [Active plan](streaming-optimization.md#complete-client-models-and-modest-ram-budgets-stream-100),
 [verified codec forecasts97028](../experiments/streaming-codec-forecast/report.md#verified-result97028),
 [all s16–s18 phase comparisons](../experiments/streaming-codec-forecast/runs/cohorts-01/comparison.json),

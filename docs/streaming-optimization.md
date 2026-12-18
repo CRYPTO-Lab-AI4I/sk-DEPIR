@@ -1,5 +1,10 @@
 # Streaming encoding optimization plan
 
+Phase-informed forecast replay **97080 is submitted**: [scope, controls and resource limits](../experiments/streaming-phase-forecast/report.md#submission97080).
+It evaluates CPU-only and GPU-assisted scenarios using zero allocated GPUs;
+current projection tables remain the verified legacy scenario until its checks pass.
+
+
 Current plan: STREAM-100, December 17, 2026. Scope: fast mathematical encoding
 on a modest client, retaining CPU and optional GPU execution. Permutation/masking
 remain deferred. [Primary results and capacity reference](encoding-status.md),

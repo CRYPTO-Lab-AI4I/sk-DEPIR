@@ -1,0 +1,13 @@
+# STREAM-121 handoff:97034 verified;phase-informed forecast97080 submitted
+
+UTC:2026-12-18T10:32:59.797905+00:00. Agent:Codex. Status:handoff.
+
+Verified [97034](../experiments/streaming-vector-layout/report.md#verified-result97034):all32 cases/128 phases pass,source/plugin/profile/payload proofs pass. Every64-MiB case improves;most8-MiB cases regress. Preserve scalar small-batch choices and library defaults. Numerical phases116.002 seconds;controller215.746 seconds;peak numerical RSS961.059 MiB;maximum owned GPU198.138 MiB plus context. Raw cache1504 MiB remains outside Git.
+
+Implemented separate phase-informed forecast assumptions:93% reference native CPU share,residual-native cache composition,64-MiB layout-only half-transfer. Native callbacks are reserved outside cache response to prevent overlapping cache/arithmetic credit. These are hypotheses,not measured whole-encoder gains. Independent zero/full sensitivities retain the selected native-work floor. Legacy/default50% scenario stays reproducible.
+
+Changed forecast Python/Go cost and strict selection replay,codec invocation/cohort helper,and [new reproducible experiment](../experiments/streaming-phase-forecast/report.md). Model/source/configuration changes are metadata-only;no numerical kernels or API defaults change. Require legacy/zero-layout/dominance controls before reducing the retained portfolio to15 configurations;keep scalar files and explicit options.
+
+Verification:9 Python model tests,2 new controller tests,2 legacy codec-controller tests;Go phase/cache/layout/environment unit checks.108 local metadata rows and27 actual frozen-source wrapper rows pass. Runner --check,bash syntax,git diff --check pass. New job97080:621 scenarios/30 retained CPU/GPU-available selections,4 cores,zero GPUs,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue. Source`ddb1617da2d67f29aa978f2e730257e9fb6dc44c`. [Receipt](../experiments/streaming-phase-forecast/submission.json),[preflight](../experiments/streaming-phase-forecast/submission-preflight.json),results`experiments/streaming-phase-forecast/runs/phases-01/`,log`experiments/streaming-phase-forecast/slurm-97080.log`. Ignored notifier registered;no scheduler/log polling.
+
+README checked and updated;primary scaling/reference forecast documents link verified97034 and pending97080. Current legacy table values remain explicitly unchanged pending controls. Full s18 encoding remains unrun. After completion notice,verify saved evidence and update the main RAM tables with a separate qualified scenario before choosing the next bottleneck. No full-size benchmark or additional resource increase authorized by this submission.

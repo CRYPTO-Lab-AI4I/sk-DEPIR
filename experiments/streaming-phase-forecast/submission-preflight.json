@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-18T10:32:28.565408+00:00",
+  "revision": "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+  "source_inputs": 1561,
+  "frozen_invocation": {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/phase-freeze-7and5wrz/source/experiments/streaming-codec-forecast/invoke.py",
+      "--source",
+      "/tmp/phase-freeze-7and5wrz/source",
+      "--data",
+      "/hpc/home/crypto/tmour/sk-DEPIR",
+      "--output",
+      "/tmp/phase-freeze-7and5wrz/out",
+      "--revision",
+      "ddb1617da2d67f29aa978f2e730257e9fb6dc44c",
+      "--cohort",
+      "freeze-control",
+      "--codec",
+      "native",
+      "--native-phase-share",
+      ".93",
+      "--layout",
+      "native",
+      "--cache-composition",
+      "residual-native",
+      "--ram-gib",
+      "24"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"passed\", \"rows\": 27, \"projection_configs\": 9, \"results\": \"/tmp/phase-freeze-7and5wrz/out/runs/freeze-control\"}\n",
+    "stderr": "",
+    "metadata_rows": 27
+  },
+  "free_bytes": 11692431900672,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+  },
+  "scheduler_preflight": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97079 to start at 2026-12-18T17:39:28 a using 4 processors on nodes gnode17 in partition gpuq\n"
+  }
+}
