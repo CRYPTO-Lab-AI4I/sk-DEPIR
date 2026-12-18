@@ -1896,4 +1896,26 @@ with zero/partial cache,profiles/source seals/logs and unchanged resources. Incl
 run is needed. Update selected cost forecasts only after applicable evidence;
 component shares alone are insufficient to claim full s18 speedup.
 
-Paired shared-transpose job **97090 submitted**: [receipt, resources and result paths](../experiments/streaming-square-transpose/report.md#submission97090). No forecast gain is priced pending applicable evidence.
+Paired shared-transpose job **97090 passed correctness**: [mixed complete timings](../experiments/streaming-square-transpose/report.md#verified-result97090). No complete-cost forecast gain is priced.
+
+
+Shared transpose **97090 passed correctness**: [paired CPU/GPU results](../experiments/streaming-square-transpose/report.md#verified-result97090).
+Local loops improve with zero allocations, but complete coefficient timings are
+mixed, including CPU regressions. **No complete-cost forecast gain is credited.**
+Next: [shared host storage/conversion clocks](../experiments/streaming-transpose-storage/report.md),
+with production clocks disabled and larger-tile RAM costs explicit.
+
+
+### Transpose storage and conversion diagnostic (STREAM-124)
+
+97090's faster local kernel did not yield consistent complete coefficient savings.
+Separate read/conversion/allocation,local layout and write/conversion/allocation
+clocks in the shared host stage,keeping production observation disabled. Compare
+noncontiguous4096-square/2048-by-4096 shapes, native/five-byte storage,zero/16%
+serialized cache,and edge256 versus1024/2048. Larger existing tiles use16/64 MiB
+paired buffers versus1 MiB;no client mode is selected yet. Verify every persisted
+coordinate,logical bytes/calls,inverse and clock-on/off behavior. Use zero GPUs
+within current CPU resources;both numerical backend integrations already pass97090.
+This is a storage-stage diagnostic,not another GPU optimization benchmark or a
+full encoding run. Use the result to choose I/O coalescing versus conversion/buffer
+work;retain mixed outcomes and do not price a whole-workload gain prematurely.

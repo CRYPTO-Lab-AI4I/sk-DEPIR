@@ -3554,3 +3554,10 @@ CPU coefficient work benefits from four native workers; shared host transpose is
 less responsive. Existing four-worker full-cost projections stay unchanged.
 Next: [blocked local transpose, with no added buffers or I/O](../experiments/streaming-square-transpose/report.md),
 validated against the earlier loop on both backends before claiming a complete gain.
+
+
+Shared transpose **97090 passed correctness**: [paired CPU/GPU results](../experiments/streaming-square-transpose/report.md#verified-result97090).
+Local loops improve with zero allocations, but complete coefficient timings are
+mixed, including CPU regressions. **No complete-cost forecast gain is credited.**
+Next: [shared host storage/conversion clocks](../experiments/streaming-transpose-storage/report.md),
+with production clocks disabled and larger-tile RAM costs explicit.

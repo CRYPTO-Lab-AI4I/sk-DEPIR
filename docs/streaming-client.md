@@ -1336,5 +1336,8 @@ File-region conversion still handles compact private fields;this does not pad th
 encoded output. Failure still leaves private work partial and unsuitable as a
 checkpoint. Existing memory admission and configurable backend/layout/cache options
 remain unchanged. [Independent tests and paired validation](../experiments/streaming-square-transpose/report.md)
-document current evidence;complete runtime benefit remains under validation and
-receives no forecast credit yet.
+document verified97090 correctness and mixed complete coefficient timings;no
+complete-runtime forecast gain is credited. Internal opt-in read/layout/write
+clocks support a separate storage/conversion diagnostic. Ordinary CPU/GPU
+encoding does not enable these clocks. Read/write observations include region
+conversion/allocation and backing I/O;final fsync is measured separately.

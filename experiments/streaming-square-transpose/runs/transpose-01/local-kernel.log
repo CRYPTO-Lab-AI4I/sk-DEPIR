@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared
+cpu: Intel(R) Xeon(R) 6710E
+BenchmarkStreamingSquareSlots/reference/width4/edge256-4         	     597	    200700 ns/op	1306.15 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width4/edge256-4         	     595	    200461 ns/op	1307.71 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width4/edge256-4           	    1418	     84481 ns/op	3102.99 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width4/edge256-4           	    1425	     84157 ns/op	3114.95 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width4/edge2048-4        	       3	  38382347 ns/op	 437.11 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width4/edge2048-4        	       3	  37285716 ns/op	 449.96 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width4/edge2048-4          	       7	  16152983 ns/op	1038.65 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width4/edge2048-4          	       7	  16424626 ns/op	1021.47 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width8/edge256-4         	     345	    375968 ns/op	1394.50 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width8/edge256-4         	     349	    343051 ns/op	1528.31 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width8/edge256-4           	     555	    215557 ns/op	2432.25 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width8/edge256-4           	     555	    215975 ns/op	2427.55 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width8/edge2048-4        	       2	  64163308 ns/op	 522.95 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/reference/width8/edge2048-4        	       2	  52797144 ns/op	 635.53 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width8/edge2048-4          	       7	  16272838 ns/op	2061.99 MB/s	       0 B/op	       0 allocs/op
+BenchmarkStreamingSquareSlots/blocked/width8/edge2048-4          	       7	  17055575 ns/op	1967.36 MB/s	       0 B/op	       0 allocs/op
+PASS

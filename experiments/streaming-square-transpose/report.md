@@ -1,6 +1,6 @@
 # Blocked local transpose of private encoding tiles
 
-STREAM-123, December 18, 2026 UTC. Implemented; paired CPU/GPU job **97090 submitted**.
+STREAM-123, December 18, 2026 UTC. **Verified97090**: correctness passed; complete timing benefit remains mixed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared implementation](../../encoding/liftrs-shared/streaming_inplace.go),
@@ -108,3 +108,41 @@ Results: `runs/transpose-01/`; log: `slurm-97090.log`.
 Frozen ordinary Go square/inverse/file/offset/error checks passed before submission.
 Resources remain the admitted four cores/one H200/16 GiB host and guards above.
 Ignored completion notifier registered; no scheduler/log monitoring or result claim.
+
+## Verified result97090
+
+[Receipt](submission.json), [results](runs/transpose-01/results.json),
+[analysis](runs/transpose-01/analysis.json), [all16 cases](runs/transpose-01/cases.json),
+[kernel repeats](runs/transpose-01/local-kernel.log), [Slurm log](slurm-97090.log).
+Source `72f21e566724491e2c4947c4ae802d9a5cb1234b`. All oracle/hash/codec/I/O/device/cache
+controls and source-call substitution proofs pass.1571 frozen source inputs and48
+payloads verified;23 commands exit0, no guards. Controller369.216 seconds; maximum
+sampled numerical RSS374.918 MiB, maximum command RSS668.383 MiB(build). Owned GPU
+14.138 MiB plus context; retained payload601.600 MiB. HPC4 CPU cores/one H200/16 GiB
+requested RAM. Profiles, binaries and reusable raw data remain retained outside Git.
+
+| Field / backend / cache | Earlier complete coefficient operation | Blocked complete coefficient operation | Change in runtime |
+|---|---|---|---|
+|s17 / cpu / 0% |12.329 seconds |14.004 seconds |+13.59% |
+|s17 / cuda / 0% |9.665 seconds |9.629 seconds |-0.37% |
+|s17 / cpu / 30% |11.982 seconds |10.960 seconds |-8.53% |
+|s17 / cuda / 30% |6.885 seconds |6.901 seconds |+0.24% |
+|s18 / cpu / 0% |13.327 seconds |13.642 seconds |+2.36% |
+|s18 / cuda / 0% |9.712 seconds |9.655 seconds |-0.59% |
+|s18 / cpu / 16% |12.170 seconds |12.300 seconds |+1.07% |
+|s18 / cuda / 16% |8.378 seconds |8.341 seconds |-0.44% |
+
+All sixteen local-kernel repeats report zero allocations. On the HPC compute-node
+Xeon6710E, blocked loops reduce mean local runtime about40–72% across4/8-byte widths
+and256/2048 edges. **This does not translate into a consistent complete coefficient
+benefit:** CPU ranges from8.53% lower to13.59% higher time; GPU changes remain below1%.
+Fixed-order file/cache timing varies; no full-encoding speedup, causal explanation
+of the CPU regression or confidence bound follows from this sample.
+
+Retain the byte-identical blocked local loop, supported by all matched kernel
+cases and correctness proofs, without pricing a complete gain or selecting any
+larger-memory mode. The shared whole-transpose clock does not isolate local swaps
+from file I/O/conversion/allocation. Next [storage/conversion diagnostic](../streaming-transpose-storage/report.md)
+measures those clocks with production observation disabled and documents larger
+existing tile RAM costs. No full-size database run or unchanged benchmark repetition
+is proposed. Both CPU/GPU full-cost tables stay at the97080 scenario.
