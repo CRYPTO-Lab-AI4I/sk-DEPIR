@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-18T11:56:26.325040+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_strided_io_test.go": "d5584c4cf550f065cbba64dac48c0a8d94a73440ab69d0bc0741ebc42cedcced",
+    "experiments/streaming-local-stride/run.py": "924483f151853f8c94292ae7c6562feff5d14a13d915292ad8dc6d579cb3f49a",
+    "experiments/streaming-local-stride/analyze.py": "7fcc1350e6a9436af583abc4b81f3a34059e23e5aab1ec8e73f7ee1d3a7ade7b",
+    "experiments/streaming-local-stride/test_controller.py": "ca779d3c028e12124aafc98907f89f80c0bedd7f3f0b890eeecb0ace13061da2"
+  },
+  "ordinary_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreamingStridedLocalCPU$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.007s\n"
+  },
+  "controller": "Exact s17/s18 stride/extent/tile/call/byte checks and wrong-stride rejection pass. run.py --check,bash syntax,git diff --check pass.",
+  "cache_advice": "Linux/amd64 POSIX_FADV_DONTNEED value4 checked against local /usr/include/linux/fadvise.h. Advice is scoped to the private fsynced file,not a cold-cache guarantee.",
+  "resource_equation": "Maximum sparse extent2048*2^18*5=2.5GiB;tile64MiB+10KiB staging;4x40MiB=160MiB active durable payload. Fits existing4GiB scratch/2GiB retained caps with source/Go cache headroom.",
+  "scope": "Tiny coordinate/inverse/cache-advice proof only,no true-stride timing locally. Zero-GPU allocated-node diagnostic pending."
+}
