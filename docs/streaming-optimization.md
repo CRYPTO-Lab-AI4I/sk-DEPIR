@@ -1989,3 +1989,5 @@ that locality and cache limitation visible. Zero GPUs:shared host diagnostic onl
 with CPU/GPU current integration already verified97101. No production code change.
 Use applicable transfer/phase estimates to build a separate local scenario later;
 do not carry NFS cache response over or multiply whole encoding by a warm ratio.
+
+Local true-stride diagnostic **97103 submitted**: [receipt, resources and result paths](../experiments/streaming-local-stride/report.md#submission97103). NFS-based complete forecasts remain unchanged;no cold-device or full-encoding claim.

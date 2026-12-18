@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-18T11:57:35.234432+00:00",
+  "revision": "c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a",
+  "source_inputs": 1590,
+  "frozen_budget": {
+    "GPUs": 0,
+    "cache_GiB": 2,
+    "controller_seconds": 1200,
+    "cpus": 4,
+    "go_soft_GiB": 8,
+    "host_GiB": 16,
+    "rss_GiB": 12,
+    "scheduler_seconds": 1800,
+    "scratch_GiB": 4,
+    "worker_seconds": 600
+  },
+  "frozen_cpu_check": {
+    "command": [
+      "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+      "test",
+      "./encoding/liftrs-shared",
+      "-run",
+      "^TestStreamingStridedLocalCPU$",
+      "-count=1",
+      "-timeout=20s"
+    ],
+    "exit_code": 0,
+    "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.007s\n",
+    "stderr": ""
+  },
+  "free_bytes": 11687966015488,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+  },
+  "scheduler_preflight": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97102 to start at 2026-12-18T17:04:35 a using 4 processors on nodes gnode17 in partition gpuq\n"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "job_id": "97103",
+  "name": "stride-01",
+  "recorded_utc": "2026-12-18T11:57:35.309916+00:00",
+  "revision": "c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-local-stride/slurm-%j.log",
+    "experiments/streaming-local-stride/run.sbatch",
+    "stride-01",
+    "--revision",
+    "c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a"
+  ],
+  "results": "experiments/streaming-local-stride/runs/stride-01",
+  "log": "experiments/streaming-local-stride/slurm-97103.log",
+  "cache": ".cache/liftrs/streaming-local-stride/stride-01",
+  "resources": "4 CPU cores,zero GPUs,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded budget,reduced tozero GPUs. Shared host-stage diagnostic;current CPU/GPU integration verified97101. One2.5GiB maximum sparse band fits4GiB scratch;160MiB active durable payload fits2GiB retained cap.",
+  "scope": "Four actual s17/s18 row-stride tile-pair cases with warm/advised private-file eviction. Eight forward/inverse passes,read/layout/write/fsync clocks and full active-coordinate proof. One bounded sparse row band,not full matrix;active payloads captured before reuse. NoGPU arithmetic/cold-device/consumer/full-encoding or forecast gain claim",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

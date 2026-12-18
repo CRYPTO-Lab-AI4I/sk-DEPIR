@@ -1,6 +1,6 @@
 # Local tile I/O at actual s17/s18 row spacing
 
-STREAM-127, December18,2026 UTC. Prepared; no job submitted yet.
+STREAM-127, December18,2026 UTC. Submitted **97103**; results pending.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [bounded transfer/coordinate probe](../../encoding/liftrs-shared/streaming_strided_io_test.go).
@@ -85,3 +85,12 @@ Expected metadata: `runs/stride-01/`; durable active data/binary:
 `.cache/liftrs/streaming-local-stride/stride-01/`. Local scratch path is recorded in
 commands; its final sparse working band is regenerable and is not durable evidence.
 [Local preflight](local-preflight.json) preserves exact checks and source hashes.
+
+## Submission97103
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a`.
+Results: `runs/stride-01/`; log: `slurm-97103.log`.
+Frozen tiny Go warm/advised coordinate/inverse checks passed before submission.
+Four cores,zero GPUs,16 GiB requested RAM and all declared guards remain active.
+Ignored completion notifier registered; no scheduler/log monitoring or result claim.

@@ -1332,3 +1332,5 @@ transpose I/O. **These ratios are not full s18 speedups.** Current complete-cost
 tables retain their shared-NFS workspace basis;local cache curves are not calibrated.
 Next: [actual-stride local tile I/O](experiments/streaming-local-stride/report.md)
 with warm and private-file eviction advice within existing resource limits.
+
+Local true-stride diagnostic **97103 submitted**; [resources and result paths](experiments/streaming-local-stride/report.md#submission97103).
