@@ -1965,3 +1965,5 @@ This addresses storage-model uncertainty relevant to commodity clients,not anoth
 full database benchmark. Warm local files do not establish cold SSD/consumer or
 physical low-RAM costs. Existing admission covers4 cores/oneH200/16GiB host;
 combined retained payload about602MiB and transient local copy about301MiB.
+
+Shared/local workspace comparison **97101 submitted**: [receipt, resources and result paths](../experiments/streaming-workspace-filesystem/report.md#submission97101). No new full-cost forecast credit or consumer-storage claim.

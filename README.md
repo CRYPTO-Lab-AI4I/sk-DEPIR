@@ -1322,3 +1322,5 @@ Cumulative Go allocation falls81–82% on both backends; complete runtime is mix
 and sampled peak RSS rises455→477 MiB. No full-size speedup or RAM saving is claimed.
 Next: [same-code shared/local workspace comparison](experiments/streaming-workspace-filesystem/report.md)
 before further loop tuning. Current complete-cost projections remain unchanged.
+
+CPU/GPU shared/local workspace comparison **97101 submitted**; [resources and result paths](experiments/streaming-workspace-filesystem/report.md#submission97101).

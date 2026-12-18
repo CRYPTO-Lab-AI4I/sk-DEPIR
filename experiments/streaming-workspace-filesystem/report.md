@@ -1,6 +1,6 @@
 # Shared versus node-local encoding workspace
 
-STREAM-126, December18,2026 UTC. Prepared; no job submitted yet.
+STREAM-126, December18,2026 UTC. Submitted **97101**; results pending.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller tests](test_controller.py),
 [shared experiment payload placement](../streaming-taylor-sources/run.py).
@@ -90,3 +90,13 @@ Expected results: `runs/filesystems-01/`; durable binary/payload cache:
 `.cache/liftrs/streaming-workspace-filesystem/filesystems-01/`.
 [Local preflight](local-preflight.json) records path/persistence controls, runner
 source bindings and declared budget. No full-size encoding was run for this plan.
+
+## Submission97101
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `bb5405ce41e01fc2705cc1158149a50bab6f869b`.
+Results: `runs/filesystems-01/`; log: `slurm-97101.log`.
+Frozen controller tests pass for guarded/default placement, durable copy/hash and
+wrapper metadata bindings. Allocation checks its actual mounts before numerical
+work. Four cores/one H200/16 GiB requested RAM and all declared guards remain active.
+Ignored completion notifier registered; no scheduler/log monitoring or result claim.

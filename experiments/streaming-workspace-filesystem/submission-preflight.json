@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-12-18T11:44:33.229489+00:00",
+  "revision": "bb5405ce41e01fc2705cc1158149a50bab6f869b",
+  "source_inputs": 1585,
+  "frozen_budget": {
+    "GPUs": 1,
+    "cache_GiB": 2,
+    "controller_seconds": 1200,
+    "cpus": 4,
+    "go_soft_GiB": 8,
+    "host_GiB": 16,
+    "rss_GiB": 12,
+    "scheduler_seconds": 1800,
+    "scratch_GiB": 4,
+    "worker_seconds": 600
+  },
+  "frozen_cpu_check": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/filesystem-freeze-j_ntlszm/source/experiments/streaming-workspace-filesystem",
+      "-p",
+      "test_controller.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  "free_bytes": 11688652832768,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc"
+  },
+  "scheduler_preflight": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97100 to start at 2026-12-18T18:29:33 a using 4 processors on nodes gnode12 in partition gpuq\n"
+  }
+}

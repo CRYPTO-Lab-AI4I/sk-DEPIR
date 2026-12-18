@@ -1,0 +1,23 @@
+{
+  "job_id": "97101",
+  "name": "filesystems-01",
+  "recorded_utc": "2026-12-18T11:44:33.293696+00:00",
+  "revision": "bb5405ce41e01fc2705cc1158149a50bab6f869b",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-workspace-filesystem/slurm-%j.log",
+    "experiments/streaming-workspace-filesystem/run.sbatch",
+    "filesystems-01",
+    "--revision",
+    "bb5405ce41e01fc2705cc1158149a50bab6f869b"
+  ],
+  "results": "experiments/streaming-workspace-filesystem/runs/filesystems-01",
+  "log": "experiments/streaming-workspace-filesystem/slurm-97101.log",
+  "cache": ".cache/liftrs/streaming-workspace-filesystem/filesystems-01",
+  "resources": "4 CPU cores,one H200,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned GPU cap plus context,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded one-GPU/four-core budget. User authorized obvious continuation and paired CPU/GPU optimization validation. Same implementation/private payload;node-local placement stays inside existing scratch and durable retention caps.",
+  "scope": "16 bounded same-code CPU/GPU coefficient cases on shared versus node-local work files,fields17/18,zero/partial serialized cache. Filesystem/node preflight,oracle/hash/I/O/device/profile proofs. Node-local payloads copied/hashed into durable cache after timing. No consumer/cold-I/O/full encoding or forecast gain claim",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}
