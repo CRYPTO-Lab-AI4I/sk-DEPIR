@@ -11,6 +11,9 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 BASE=runpy.run_path(str(ROOT/'experiments/streaming-batch-cpu/run.py'))
 BASE['main'].__globals__.update(HERE=HERE,BUDGET=dict(BASE['BUDGET'],cpus=4))
+NUMERICAL='TestStreamingStridedLocalProfile'
+CHECKS='^TestStreamingStridedLocalCPU$'
+BINARY='local-stride.test'
 
 
 def verify(rows):
@@ -36,14 +39,14 @@ def workload(run,source,cache,out,record,env,go):
     if record['filesystem']in ('nfs','nfs4'):
         record['skipped']='No local scratch filesystem';record['cases']=[];return
     assert shutil.disk_usage(env['TMPDIR']).free>int(3.5*(1<<30))
-    binary=cache/'local-stride.test'
+    binary=cache/BINARY
     run('build',[go,'test','-c','-o',binary,'./encoding/liftrs-shared'],source,180)
-    run('ordinary-checks',[binary,'-test.run=^TestStreamingStridedLocalCPU$','-test.timeout=20s'],source,30)
+    run('ordinary-checks',[binary,'-test.run='+CHECKS,'-test.timeout=20s'],source,30)
     run('cpu-hardware',['lscpu'],source,15)
     data=Path(env['TMPDIR'])/'strided-data';data.mkdir()
     active=cache/'active';active.mkdir()
     env.update(PIR_STREAM_FFT_OUT=str(out),PIR_STREAM_FFT_CACHE=str(data),PIR_STREAM_ACTIVE_CACHE=str(active))
-    run('stride',[binary,'-test.run=^TestStreamingStridedLocalProfile$','-test.timeout=300s',
+    run('stride',[binary,'-test.run=^'+NUMERICAL+'$','-test.timeout=300s',
         '-test.cpuprofile='+str(out/'cpu.pprof')],source,315)
     record['cases']=verify(json.loads((out/'cases.json').read_text()))
     record['binary']=dict(path=str(binary),sha256=hashlib.sha256(binary.read_bytes()).hexdigest())

@@ -1,0 +1,166 @@
+{
+  "source_job": "97103",
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "mode": "warm",
+      "seconds": 50859.561153880684,
+      "anchor_no_cache_complete_seconds": 53823.323709855686,
+      "removed_nfs_transpose_seconds": 4803.632240711,
+      "local_transpose": {
+        "prefix_elements": 8589934592,
+        "tile_pair_equivalents": 14336.0,
+        "tile_seconds": 1427.329569792,
+        "shuffle_proxy_seconds": 412.54011494400004,
+        "seconds": 1839.8696847360002,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 46942.16548463808,
+      "unchanged_transport_seconds": 2077.5259845066075,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "mode": "advised-eviction",
+      "seconds": 58846.298807640684,
+      "anchor_no_cache_complete_seconds": 53823.323709855686,
+      "removed_nfs_transpose_seconds": 4803.632240711,
+      "local_transpose": {
+        "prefix_elements": 8589934592,
+        "tile_pair_equivalents": 14336.0,
+        "tile_seconds": 7017.4143979519995,
+        "shuffle_proxy_seconds": 2809.192940544,
+        "seconds": 9826.607338496,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 46942.16548463808,
+      "unchanged_transport_seconds": 2077.5259845066075,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "mode": "warm",
+      "seconds": 20651.31793122682,
+      "anchor_no_cache_complete_seconds": 22620.951051757816,
+      "removed_nfs_transpose_seconds": 3809.502805267,
+      "local_transpose": {
+        "prefix_elements": 8589934592,
+        "tile_pair_equivalents": 14336.0,
+        "tile_seconds": 1427.329569792,
+        "shuffle_proxy_seconds": 412.54011494400004,
+        "seconds": 1839.8696847360002,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 16733.92226198421,
+      "unchanged_transport_seconds": 2077.5259845066075,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "mode": "advised-eviction",
+      "seconds": 28638.055584986818,
+      "anchor_no_cache_complete_seconds": 22620.951051757816,
+      "removed_nfs_transpose_seconds": 3809.502805267,
+      "local_transpose": {
+        "prefix_elements": 8589934592,
+        "tile_pair_equivalents": 14336.0,
+        "tile_seconds": 7017.4143979519995,
+        "shuffle_proxy_seconds": 2809.192940544,
+        "seconds": 9826.607338496,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 16733.92226198421,
+      "unchanged_transport_seconds": 2077.5259845066075,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "mode": "warm",
+      "seconds": 215167.2096217398,
+      "anchor_no_cache_complete_seconds": 227964.16016497888,
+      "removed_nfs_transpose_seconds": 20344.79537242306,
+      "local_transpose": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 5843.0969569280005,
+        "shuffle_proxy_seconds": 1704.747872256,
+        "seconds": 7547.844829184,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 199153.47778059862,
+      "unchanged_transport_seconds": 8465.887011957167,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "mode": "advised-eviction",
+      "seconds": 246753.7863948598,
+      "anchor_no_cache_complete_seconds": 227964.16016497888,
+      "removed_nfs_transpose_seconds": 20344.79537242306,
+      "local_transpose": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 27941.480706048,
+        "shuffle_proxy_seconds": 11192.940896256001,
+        "seconds": 39134.421602304006,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 199153.47778059862,
+      "unchanged_transport_seconds": 8465.887011957167,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "mode": "warm",
+      "seconds": 87830.41197633362,
+      "anchor_no_cache_complete_seconds": 96416.93196945691,
+      "removed_nfs_transpose_seconds": 16134.364822307294,
+      "local_transpose": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 5843.0969569280005,
+        "shuffle_proxy_seconds": 1704.747872256,
+        "seconds": 7547.844829184,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 71816.68013519245,
+      "unchanged_transport_seconds": 8465.887011957167,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "mode": "advised-eviction",
+      "seconds": 119416.98874945362,
+      "anchor_no_cache_complete_seconds": 96416.93196945691,
+      "removed_nfs_transpose_seconds": 16134.364822307294,
+      "local_transpose": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 27941.480706048,
+        "shuffle_proxy_seconds": 11192.940896256001,
+        "seconds": 39134.421602304006,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      },
+      "unchanged_nontranspose_local_seconds": 71816.68013519245,
+      "unchanged_transport_seconds": 8465.887011957167,
+      "cache_response": "none;no NFS curve transferred",
+      "scope": "No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound."
+    }
+  ],
+  "scope": "Conditional phase replacement,not application configuration selection or measured full encoding."
+}

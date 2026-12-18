@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-18T12:06:35.121119+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_strided_io_test.go": "fd8c26840cf7b77426f23c86780a18ca98cc573aaba4b7dbbb352ecd17b740d6",
+    "experiments/streaming-local-stride/run.py": "16f4d5337583d97d0361f4ee200a82dc5c942810b87609de8f463c99954b0fbb",
+    "experiments/streaming-local-reads/run.py": "c159dc09e1096eaa60370204ae548b6bc22797fce431aaf332e57e055665d45e",
+    "experiments/streaming-local-reads/analyze.py": "7fcc1350e6a9436af583abc4b81f3a34059e23e5aab1ec8e73f7ee1d3a7ade7b",
+    "experiments/streaming-local-reads/sensitivity.py": "b7b8d96ff8ad8953fc2718d6670f265e060bdbaf56b45fc2906b8d47c53c4730",
+    "experiments/streaming-local-reads/test_controller.py": "985c50dd6c9096c94f629266d1bcf1c7ed52b0bee01d22b630958c78492003c7"
+  },
+  "ordinary_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreamingStrided(Local|Readers)CPU$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.010s\n"
+  },
+  "controller": "Two tests pass:exact1/4/16 coverage and staging/byte/stride controls;transpose6L+4N tile work and rectangular shuffle proxy accounting. --check,bash syntax,git diff --check pass.",
+  "sensitivity": "Eight conditional no-extra-cache CPU/GPU s17/s18 phase replacements rendered from verified97103. NFS cache curves not used;all other costs held fixed.",
+  "resources": "Existing4CPU/0GPU/16GiB requested RAM,12GiB RSS,8GiB Go soft cap,2GiB retained/4GiB scratch,1200s controller/1800s Slurm.2.5GiB sparse band,480MiB durable active bytes,64MiB tiles,at most160KiB read staging+32KiB queue+runtime metadata.",
+  "scope": "Experiment-only I/O concurrency;production encoding unchanged. Tiny coordinate/inverse/error-join checks pass;true-size timing deferred to admitted allocation."
+}
