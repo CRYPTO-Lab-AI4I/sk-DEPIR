@@ -3621,3 +3621,10 @@ with warm rates or CPU65.77/GPU30.40 hours with advised-read rates;no extra appl
 cache and hypothetical transport. These are **not full-run results or universal
 RAM-optimal predictions**. [Current local table,resources and model limits](encoding-budget-forecasts.md#local-generator-with-validated-reader-choices).
 Main NFS prices and measured s17 outputs remain unchanged;full s18 encoding is unrun.
+
+
+The[combined streamed application entry](streaming-client.md#single-selection-and-encoding-entry-point)
+now selects/reports under caller RAM,disk,CPU and GPU-device limits,creates a fresh
+workspace and delegates to the existing encoder/upload contract. It changes no
+measured runtime,model price or storage requirement. Focused orchestration tests
+reuse existing numerical evidence;no new scaling measurement was needed.

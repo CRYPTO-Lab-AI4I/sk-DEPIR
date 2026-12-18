@@ -268,3 +268,10 @@ is included in the complete host plan. Disk stays80/384 GiB at s17/s18,including
 The main NFS table and earlier serial-only sensitivity remain separately labeled.
 Explicit `--transpose-readers` and `--reader-gain-transfer` retain serial and uncertainty;
 no library default change or new numerical benchmark was needed for this delivery.
+
+
+The[combined streamed application entry](streaming-client.md#single-selection-and-encoding-entry-point)
+now selects/reports under caller RAM,disk,CPU and GPU-device limits,creates a fresh
+workspace and delegates to the existing encoder/upload contract. It changes no
+measured runtime,model price or storage requirement. Focused orchestration tests
+reuse existing numerical evidence;no new scaling measurement was needed.

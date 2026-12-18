@@ -383,3 +383,17 @@ as if the lower price were a different implementation. The forecast generator
 preserves legacy names for default assumptions and adds explicit scenario values
 for changed native-share/cache/transfer assumptions. Compare modes within one
 consistent scenario;retain alternative scenarios separately for uncertainty.
+
+
+### Combined application entry point
+
+`RunStreamingEncoding` accepts the already constructed verified code/message range
+adapters,trusted configuration portfolio,current RAM/disk/compute constraints,
+fresh private workspace and provisional upload. It composes existing selection
+and Encode;this does not add a provider protocol or another mathematical pipeline.
+[Usage and resource/ownership contracts](streaming-client.md#single-selection-and-encoding-entry-point).
+Preview performs no payload/workspace/backend/upload I/O. Sources/manifests and
+transport buffers must already be admitted by the caller. Selection-time errors
+abort an unpublished supplied upload once;after delegation,the existing ambiguous
+Commit behavior remains authoritative. No automatic retry or source/sink lifetime
+ownership is introduced.

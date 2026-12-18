@@ -48,6 +48,13 @@ type StreamingRangeConfigRanking struct {
 // contract. No fitting calibrated choice returns ErrStreamingRuntimeUncalibrated;
 // invalid configuration or model errors remain errors, never a heuristic fallback.
 func SelectStreamingRangeClient(code *StreamingCodeRanges, message *StreamingRangeReader, configs []StreamingRangeClientConfig, budget StreamingRangeMemoryBudget, environment string) (*StreamingRangeClient, StreamingRangeConfigRanking, error) {
+	return selectStreamingRangeClient(code, message, configs, budget, environment, nil)
+}
+
+// A plan constraint is composed into each client's estimator before ranking so
+// the returned client's Encode cannot reselect an unavailable plan later.
+func selectStreamingRangeClient(code *StreamingCodeRanges, message *StreamingRangeReader, configs []StreamingRangeClientConfig, budget StreamingRangeMemoryBudget, environment string, available func(StreamingRangePlan) bool) (*StreamingRangeClient, StreamingRangeConfigRanking, error) {
+
 	out := StreamingRangeConfigRanking{Budget: budget}
 	if len(configs) == 0 || len(configs) > 16 || strings.TrimSpace(environment) == "" {
 		return nil, out, fmt.Errorf("range selection needs environment and1..16 configurations")
@@ -70,6 +77,15 @@ func SelectStreamingRangeClient(code *StreamingCodeRanges, message *StreamingRan
 			o := &client.variants[j]
 			if o.HostBufferLimit == 0 || o.HostBufferLimit > cap {
 				o.HostBufferLimit = cap
+			}
+		}
+		if available != nil {
+			estimate := client.estimate
+			client.estimate = func(plan StreamingRangePlan) (StreamingRuntimeEstimate, error) {
+				if !available(plan) {
+					return StreamingRuntimeEstimate{}, ErrStreamingRuntimeUncalibrated
+				}
+				return estimate(plan)
 			}
 		}
 		client.budget = budget

@@ -2070,3 +2070,25 @@ hardware costs remain unpriced rather than prerequisites for another benchmark
 chain. Existing NFS tables and measured s17 outputs remain distinct;full s18 is
 still unrun. Further work should address a concrete deployment/correctness gap or
 material uncertainty,not repeat isolated tuning by default.
+
+
+### Composed application entry delivered (STREAM-132)
+
+Add `RunStreamingEncoding` as one shared Go entry for verified range adapters,
+trusted configs,RAM/disk/CPU/GPU limits,workspace and generic upload. It reuses
+selection and the same numerical encoder. Preview/report exposes the exact choice;
+compute constraints remain in the immutable selected client through execution.
+Fresh private files are owned/closed/retained;upload commit/abort semantics stay
+unchanged. No heuristic hardware scaling or invented local cache curve is added.
+
+Focused ordinary checks cover backend/device/worker filtering,preview side effects,
+callback/workspace failure and one abort. One tiny native CPU output/reference case
+also checks ambiguous Commit error ownership and execution of the reported plan.
+Both backend choices are exercised in metadata;GPU kernels/storage retain97172
+validation. No GPU numerical rerun,new benchmark or scheduler allocation for this
+composition. [Usage/evidence](../experiments/streaming-client-entry/report.md).
+
+The immediate client composition is complete. Further performance work should
+address the known unpriced local-RAM cache benefit or a concrete deployment need;
+unknown hardware/model coverage is documented,not another mandatory validation
+chain. Full s18 and consumer-hardware performance remain unmeasured.

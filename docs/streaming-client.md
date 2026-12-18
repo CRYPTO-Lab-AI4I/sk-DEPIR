@@ -1426,3 +1426,71 @@ selector. `--reader-gain-transfer` exposes the explicit0..1 tile-read transfer
 assumption(default0.5). Writes/layout and serial row shuffle get no concurrency gain.
 Caller storage-state assumptions stay separate;no warmer scenario can win a ranking
 against an advised-rate scenario merely by having more optimistic prices.
+
+### Single selection and encoding entry point
+
+`RunStreamingEncoding` composes the existing selector and streamed encoder into
+one application call. Supply already verified range readers,the trusted configs
+from the local generator(or matching calibration),current budgets,available compute,
+a fresh private directory and the generic upload adapter. It does not choose a
+cloud provider or construct/admit manifests on your behalf.
+
+```go
+result, err := liftrs.RunStreamingEncoding(liftrs.StreamingEncodingRequest{
+    Code: codeRanges, Message: messageRanges,
+    Configurations: configs, Environment: modelEnvironment,
+    Budget: liftrs.StreamingRangeMemoryBudget{
+        Memory: liftrs.StreamingMemoryBudget{
+            TotalBytes: 32 << 30, HeadroomBytes: 7 << 30,
+        },
+        TransportBytes: 256 << 20,
+        LocalFileBytes: 384 << 30, // Combined private work/output cap for s18.
+    },
+    Compute: liftrs.StreamingComputeAvailability{
+        MaxCPUWorkers: 4,
+        CUDA: hasGPU, CUDADeviceBytes: ownedDeviceBudget,
+    },
+    Directory: "/local/work/new-upload-001", // Parent exists;this path must be fresh.
+    Upload: upload,
+    OnSelected: func(s liftrs.StreamingEncodingSelection) error {
+        return json.NewEncoder(logWriter).Encode(s)
+    },
+    Notice: progress,
+})
+```
+
+`configs` are decoded trusted `StreamingRangeClientConfig` values,with matching
+model environment;do not pass the config generator's manifest as a client config.
+CPU-only applications set CUDA=false and need no plugin. If CUDA=true,the owned-device
+budget must be positive and leave driver/context headroom outside it. CPU-worker
+limits also apply to GPU host work. The function filters actual admitted device
+buffers/reserves,not just a plugin path or a promise to allocate less. Compute
+availability does not imply a price for an uncalibrated worker count or device.
+
+Set `Preview: true` to inspect the same selection without creating workspace files,
+reading source payloads or calling numerical backends/upload. Selection reports the
+exact options,RAM/device/disk ledger,predicted seconds,provenance and uncertainty.
+Unranked counts include unavailable-compute and unpriced candidates. The chosen
+client retains compute/resource constraints for execution;it cannot later choose a
+GPU disallowed during selection. This is fastest among the offered admitted priced
+choices,not a universal hardware optimizer. No default encoder settings change.
+
+On execution,the entry owns a fresh0700 directory and two0600 workfiles,closing and
+retaining them on success/failure. It never deletes existing work or overwrites a
+workspace. Readers and upload stay caller-owned. Random-access scratch remains
+necessary despite streamed final output. Caller transport/manifest memory and
+runtime/GC/OS/device-context headroom must be included in budgets separately.
+
+Before execution,a selection/report/workspace error aborts a supplied unpublished
+upload once. After delegation,the existing upload contract applies:Commit failure
+may be ambiguous and must be reconciled by commit identity,not automatically
+aborted or retried. Check `result.Encoding.Result.Committed` even if an error is
+returned after local workfile closing. `SelectionSeconds` and outer `TotalSeconds`
+include orchestration separately from the nested numerical/upload timings.
+
+[Focused orchestration validation](../experiments/streaming-client-entry/report.md)
+covers compute filtering,preview side effects,workspace ownership and publication.
+It reuses the established CPU/GPU numerical kernels and generic transport contract;
+no new full-size benchmark or additional GPU job is needed for this composition.
+The local-config estimates still have the documented HPC/phase-transfer/no-extra-cache
+limits. `pir-encode` remains a local-file CLI;this entry is the streamed Go API.

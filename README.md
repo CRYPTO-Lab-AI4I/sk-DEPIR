@@ -18,6 +18,13 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+Applications can now call `liftrs.RunStreamingEncoding` with verified input readers,
+RAM/disk limits,available CPU/GPU resources,a fresh workspace and a generic upload
+adapter. It selects/reports a configuration and executes the existing encoder;
+preview creates no files. [Usage and ownership/publication contracts](docs/streaming-client.md#single-selection-and-encoding-entry-point),
+[focused validation](experiments/streaming-client-entry/report.md).
+
+
 Current delivery follows a [bundled implementation plan](docs/streaming-optimization.md#active-delivery-plan-stream-130),
 using existing evidence rather than a new job per tuning choice. The
 [local projection-config generator](experiments/streaming-local-config/report.md)
