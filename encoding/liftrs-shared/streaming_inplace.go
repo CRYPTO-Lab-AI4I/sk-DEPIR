@@ -21,6 +21,15 @@ func transposeFileInPlace(p fileTransposePlan, region fileRegion, notice func(ui
 // local tile swaps. These clocks are disjoint, excluding setup/shuffle indexing
 // and final fsync. Ordinary CPU/GPU encoding calls the untimed wrapper above.
 func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice func(uint64, uint64), observed bool) (fileTransposeStats, error) {
+	return transposeFileInPlaceReaders(p, region, notice, observed, 0)
+}
+
+// Readers is explicit and already admitted by the enclosing FFT plan. Serial
+// entry points above preserve their previous allocation and ordering behavior.
+func transposeFileInPlaceReaders(p fileTransposePlan, region fileRegion, notice func(uint64, uint64), observed bool, readers int) (fileTransposeStats, error) {
+	if readers < 0 || readers > 16 {
+		return fileTransposeStats{}, fmt.Errorf("transpose readers count")
+	}
 
 	var stats fileTransposeStats
 	checked, err := newFileTransposePlan(p.Rows, p.Columns, p.Width, p.TileRows, p.TileColumns, p.BufferBytes)
@@ -40,13 +49,7 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 		if observed {
 			began = time.Now()
 		}
-		var n int
-		var e error
-		if conversion != nil {
-			n, e = region.readFieldsBuffer(raw, int64(offset), conversion)
-		} else {
-			n, e = region.ReadAt(raw, int64(offset))
-		}
+		n, e := readTransposeBytes(region, raw, offset, conversion)
 		if observed {
 			stats.Read += time.Since(began)
 		}
@@ -147,10 +150,28 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 			transfer = edge * edge * p.Width
 		}
 		conversion := transposeFieldScratch(region, transfer)
+		var pool *transposeReadPool
+		if readers > 1 && edge < c {
+			pool = newTransposeReadPool(region, edge, p.Width, readers)
+			defer pool.close()
+		}
 		load := func(raw []byte, base, r, col uint64) error {
 			if edge == c {
 				return read(raw, base*p.Width, conversion)
 			} // One contiguous square, not c separate row reads.
+			if pool != nil {
+				var began time.Time
+				if observed {
+					began = time.Now()
+				}
+				got, e := pool.read(raw, (base+r*c+col)*p.Width, c*p.Width, p.Width)
+				if observed {
+					stats.Read += time.Since(began)
+				}
+				stats.ReadCalls += got.ReadCalls
+				stats.ReadBytes += got.ReadBytes
+				return e
+			}
 			for j := uint64(0); j < edge; j++ {
 				if e := read(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width, conversion); e != nil {
 					return e

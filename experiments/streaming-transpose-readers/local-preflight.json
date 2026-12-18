@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-18T12:21:25.057824+00:00",
+  "source_sha256": {
+    "cmd/pir-encode/main.go": "a3e06039ea48fcbdc2bacd27840833c13ac23843b2ef3800d7340b34783642f3",
+    "encoding/liftrs-shared/streaming_api.go": "2ce700e6020083cbfad7b7ee0c56b1d8a3716af456cd95f4bcdcca5174af50d7",
+    "encoding/liftrs-shared/streaming_fft.go": "ef5a856762fb7e1535a410d7844dc434f67eae99f25575c355075db7697faab4",
+    "encoding/liftrs-shared/streaming_inplace.go": "65851d6ee6b5a771f1e529d584df0fb5efa052860d355d87972d1399345e7eaa",
+    "encoding/liftrs-shared/streaming_transpose_readers.go": "ac8ab01f1616667489dee1b00b1a465574d2622f563d5fe0f583f7fdf09bad7c",
+    "encoding/liftrs-shared/streaming_transpose_readers_test.go": "cd7c82bcbef3c763579c6d86b4a111fd5f9c78e3b57649b702d0614cdbeb7a58",
+    "encoding/liftrs-shared/streaming_transpose_readers_cpp_test.go": "22b6ff307e6e34cec303608fa8c56a4dc4f29ea0fc4e8dd904126701f3046423",
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "c21670edad4ead88d5337d7aa9e3e4e26d738fb12f48cc5ae7f8032bbfa33732",
+    "experiments/streaming-transpose-readers/run.py": "da650d85675f80d8463d220b998f29298140e891706db9afae0100162639610f",
+    "experiments/streaming-transpose-readers/analyze.py": "b6c779f8ce6c133b41acbe209f5819c7d673c636a4c07089a4c3f57a6a69e0a2",
+    "experiments/streaming-transpose-readers/test_controller.py": "21828810425fcdc1267a22be607a5b598025c8fc2a1130775aa16e3e5e77a18c"
+  },
+  "ordinary_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared ./cmd/pir-encode -run ^Test(StreamingTransposeReader.*|CommandTransposeReaders|Streaming(DiskReuseTranspose|FileTranspose.*|FieldConversionBuffer|BufferedTranspose))$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.032s\nok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/cmd/pir-encode\t0.003s\n"
+  },
+  "native_cpu_check": {
+    "command": "go test -tags liftrs_cpp ./encoding/liftrs-shared -run ^TestStreamingTransposeReader.*$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.608s\n"
+  },
+  "controller": "Exact0/4/16 option/reserve and coefficient/hash/byte controls,wrapper binary binding,--check,bash syntax,git diff --check pass.",
+  "scope": "Local tiny Go/API/CLI/native CPU/cache checks only;GPU numerical path and focused race check deferred to admitted allocation. Serial default and old model prices unchanged."
+}

@@ -15,6 +15,7 @@ import (
 // storage tiles plus transpose workspace; optional Taylor staging is admitted
 // separately. Byte fields reserve a fifth conversion tile. CPU/device scratch is extra.
 type fileFFTOptions struct {
+	TransposeReaders                                     int  `json:",omitempty"` // Zero/one serial;2..16 explicit bounded concurrent tile-row reads for in-place storage.
 	VectorReadAhead                                      bool `json:",omitempty"` // Experimental two-buffer vector reads; reserves two additional native tiles.
 	FieldBits                                            int  `json:",omitempty"` // Optional byte storage; width/tile capacity remains native.
 	Elements, Width, TileBytes, TransposeEdge, HostLimit uint64
@@ -30,11 +31,15 @@ type fileFFTPlan struct {
 	Options                                    fileFFTOptions
 	Rows, Columns, TileWords, HostPayloadBytes uint64
 	TaylorScratchBytes, ResidentBytes          uint64
+	TransposeReadBytes                         uint64
 	Forward, Backward                          fileTransposePlan
 }
 
 func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	var p fileFFTPlan
+	if o.TransposeReaders < 0 || o.TransposeReaders > 16 || (o.TransposeReaders > 1 && !o.InPlace) {
+		return p, fmt.Errorf("transpose readers require in-place storage and count0..16")
+	}
 	n := o.Elements
 	if n < 4 || n > 1<<40 || n&(n-1) != 0 || (o.Width != 4 && o.Width != 8) || o.TileBytes == 0 || o.TileBytes%o.Width != 0 || o.TransposeEdge == 0 {
 		return p, fmt.Errorf("file FFT shape/width/tile")
@@ -102,7 +107,11 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if resident != 0 && !o.InPlace {
 		return p, fmt.Errorf("resident storage currently requires in-place FFT")
 	}
-	baseHost := 4*tileBytes + scratch + flags + conversion + readAhead
+	readBytes := transposeReaderBytes(rows, columns, edge, o.Width, o.FieldBits, o.TransposeReaders)
+	if readBytes > o.HostLimit-4*tileBytes-scratch-conversion-flags-readAhead {
+		return p, fmt.Errorf("transpose readers exceed host cap")
+	}
+	baseHost := 4*tileBytes + scratch + flags + conversion + readAhead + readBytes
 	if resident > o.HostLimit-baseHost || resident > uint64(^uint(0)>>1) {
 		return p, fmt.Errorf("resident extent exceeds host cap")
 	}
@@ -114,7 +123,7 @@ func newFileFFTPlan(o fileFFTOptions) (fileFFTPlan, error) {
 	if err != nil {
 		return p, err
 	}
-	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: baseHost + resident, TaylorScratchBytes: scratch, ResidentBytes: resident, Forward: forward, Backward: back}, nil
+	return fileFFTPlan{Options: o, Rows: rows, Columns: columns, TileWords: tile, HostPayloadBytes: baseHost + resident, TaylorScratchBytes: scratch, ResidentBytes: resident, TransposeReadBytes: readBytes, Forward: forward, Backward: back}, nil
 }
 
 type fileFFTBackend[Word transposeWord] struct {
@@ -494,7 +503,7 @@ func applyFileFFTRegionsWithRows[Word transposeWord](p fileFFTPlan, first, secon
 		var e error
 		progress := func(done, total uint64) { notify(phase, done, total) }
 		if p.Options.InPlace {
-			current, e = transposeFileInPlace(plan, source, progress)
+			current, e = transposeFileInPlaceReaders(plan, source, progress, false, p.Options.TransposeReaders)
 		} else {
 			current, e = transposeWordFile(plan, source, destination, progress)
 		}

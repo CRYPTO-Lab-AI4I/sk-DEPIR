@@ -409,3 +409,38 @@ func TestCommandFieldCodecOverride(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandTransposeReaders(t *testing.T) {
+	path, r := commandFixture(t)
+	r.Options.DiskMode = "reuse"
+	writeRecipe(t, path, r)
+	for _, value := range []string{"0", "4", "16"} {
+		var out, logs bytes.Buffer
+		if e := run([]string{"-config", path, "-dry-run", "-transpose-readers", value}, &out, &logs); e != nil {
+			t.Fatal(e)
+		}
+		var got report
+		if e := json.Unmarshal(out.Bytes(), &got); e != nil {
+			t.Fatal(e)
+		}
+		want := 0
+		if value == "4" {
+			want = 4
+		}
+		if value == "16" {
+			want = 16
+		}
+		if want > 1 && got.Plan.TransposeReadBytes == 0 {
+			t.Fatal("public reader reserve missing")
+		}
+		if got.Plan.Options.Prefix.TransposeReaders != want || got.Plan.Options.Full.TransposeReaders != want {
+			t.Fatal("reader override lost")
+		}
+	}
+	for _, value := range []string{"-1", "17"} {
+		var out, logs bytes.Buffer
+		if e := run([]string{"-config", path, "-dry-run", "-transpose-readers", value}, &out, &logs); e == nil {
+			t.Fatal("invalid readers")
+		}
+	}
+}

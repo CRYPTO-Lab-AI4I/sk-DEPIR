@@ -179,6 +179,14 @@ func TestStreamingCoupledWorkersCPU(t *testing.T) {
 func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponentFixture[Word], backend, format string, percent int, fusion ...int) map[string]any {
 	t.Helper()
 	h := f.code.header
+	readers := 0
+	if raw := os.Getenv("PIR_COUPLED_TRANSPOSE_READERS"); raw != "" {
+		var e error
+		readers, e = strconv.Atoi(raw)
+		if e != nil || readers < 0 || readers > 16 {
+			t.Fatal("transpose readers", raw)
+		}
+	}
 	width := uint64(h.ExtensionBytes)
 	prefixElements := uint64(1) << uint(bits.Len64(2*h.K-2))
 	phase := func(n uint64) fileFFTPlan {
@@ -187,7 +195,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		if len(fusion) > 0 {
 			fused = fusion[0]
 		}
-		p, err := newFileFFTPlan(fileFFTOptions{Elements: n, Width: width, FieldBits: 2 * h.Spec.FieldDegree, InPlace: true, TileBytes: (1 << 18) * width, TransposeEdge: 256, FuseLevels: fused, TaylorSnapshot: os.Getenv("PIR_COUPLED_TAYLOR_SNAPSHOT"), TaylorReads: "coalesced", VectorWords: min(uint64(1)<<18, n), HostLimit: 256 << 20})
+		p, err := newFileFFTPlan(fileFFTOptions{TransposeReaders: readers, Elements: n, Width: width, FieldBits: 2 * h.Spec.FieldDegree, InPlace: true, TileBytes: (1 << 18) * width, TransposeEdge: 256, FuseLevels: fused, TaylorSnapshot: os.Getenv("PIR_COUPLED_TAYLOR_SNAPSHOT"), TaylorReads: "coalesced", VectorWords: min(uint64(1)<<18, n), HostLimit: 256 << 20})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -292,7 +300,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	streamTileEvent(fmt.Sprintf("coupled-s%d-%s", h.Spec.FieldDegree, name), "verified", h.N, h.N, "coefficients", nil)
-	return map[string]any{"allocation_bytes": allocationAfter.TotalAlloc - allocationBefore.TotalAlloc, "allocation_count": allocationAfter.Mallocs - allocationBefore.Mallocs, "workers": workers, "field_codec": codecMode, "codec_decode_calls": decodeCalls.Load(), "codec_encode_calls": encodeCalls.Load(), "taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
+	return map[string]any{"transpose_readers": readers, "transpose_read_bytes": max(pre.TransposeReadBytes, full.TransposeReadBytes), "allocation_bytes": allocationAfter.TotalAlloc - allocationBefore.TotalAlloc, "allocation_count": allocationAfter.Mallocs - allocationBefore.Mallocs, "workers": workers, "field_codec": codecMode, "codec_decode_calls": decodeCalls.Load(), "codec_encode_calls": encodeCalls.Load(), "taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {

@@ -133,6 +133,7 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 	residentFormat := f.String("resident-format", "", "explicit serialized/native RAM values; native requires pipeline lifetime")
 	residentScope := f.String("resident-scope", "", "explicit transform/pipeline cache lifetime; pipeline retains one workspace across coefficient stages")
 	residentBytes := f.Uint64("resident-bytes", 0, "explicit retained RAM bytes; per transform or shared pipeline according to resident-scope; zero disables")
+	transposeReaders := f.Int("transpose-readers", 0, "explicit0/1 serial or2..16 in-flight in-place transpose row reads; adds admitted staging/queues")
 	vectorWords := f.Uint64("vector-words", 0, "explicit maximum native values per vector compute batch; zero uses the file tile")
 	vectorLayout := f.String("vector-layout", "", "explicit scalar/native vector packing; native uses C++ transpose with existing tiles")
 	fieldCodec := f.String("field-codec", "", "explicit go/native/native-decode private FFT conversion;native choices require byte fields")
@@ -198,6 +199,9 @@ func run(args []string, stdout, stderr io.Writer) (err error) {
 		}
 		if v.Name == "resident-bytes" {
 			r.Options.Prefix.ResidentBytes, r.Options.Full.ResidentBytes = *residentBytes, *residentBytes
+		}
+		if v.Name == "transpose-readers" {
+			r.Options.Prefix.TransposeReaders, r.Options.Full.TransposeReaders = *transposeReaders, *transposeReaders
 		}
 		if v.Name == "vector-words" {
 			r.Options.Prefix.VectorWords, r.Options.Full.VectorWords = *vectorWords, *vectorWords

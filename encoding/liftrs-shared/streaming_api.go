@@ -17,6 +17,7 @@ import (
 // ResidentBytes retains serialized in-place intermediates across transform stages;
 // its RAM, preload and final flush are separately accounted, zero keeps disk I/O.
 type StreamingTileOptions struct {
+	TransposeReaders         int `json:",omitempty"` // Zero/one keeps serial reads;2..16 explicitly adds admitted per-reader staging/queues for in-place transpose.
 	TileBytes, TransposeEdge uint64
 	FuseLevels               int
 	TaylorReads              string
@@ -69,6 +70,7 @@ type StreamingClientOptions struct {
 // metadata, excluding existing unrelated files and storage margin. Planning does
 // not verify code data, load a backend or establish measured large-size support.
 type StreamingClientPlan struct {
+	TransposeReadBytes                                                                                                 uint64 `json:",omitempty"` // Peak dedicated reader storage,reserved within EncodingHostBytes;not extra to that total.
 	ResidentPoolBytes                                                                                                  uint64 `json:",omitempty"` // Shared coefficient workspace capacity, included in host admission.
 	Header                                                                                                             ScalingCodeHeader
 	Options                                                                                                            StreamingClientOptions
@@ -110,7 +112,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 		fieldBits = 2 * h.Spec.FieldDegree
 	}
 	tile := func(t StreamingTileOptions, n uint64) fileFFTOptions {
-		return fileFFTOptions{FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorSnapshot: t.TaylorSnapshot, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, ResidentBytes: t.ResidentBytes, HostLimit: o.HostBufferLimit}
+		return fileFFTOptions{TransposeReaders: t.TransposeReaders, FieldBits: fieldBits, InPlace: o.DiskMode == "reuse", Elements: n, Width: uint64(h.ExtensionBytes), TileBytes: t.TileBytes, TransposeEdge: t.TransposeEdge, FuseLevels: t.FuseLevels, TaylorSnapshot: t.TaylorSnapshot, TaylorReads: t.TaylorReads, TaylorWords: t.TaylorWords, VectorWords: t.VectorWords, ResidentBytes: t.ResidentBytes, HostLimit: o.HostBufferLimit}
 	}
 	p, err := newFileClientPlan(h, fileClientOptions{FieldCodec: o.FieldCodec, CPUArithmetic: o.CPUArithmetic, ResidentBorrow: o.ResidentBorrow, ResidentFormat: o.ResidentFormat, ResidentScope: o.ResidentScope, VectorLayout: o.VectorLayout, GPUBlocks: o.GPUBlocks, FieldPacking: o.FieldPacking, DiskMode: o.DiskMode, Backend: o.Backend, Workers: o.Workers, CUDAPath: o.CUDAPath, CUDADevice: o.CUDADevice, Prefix: tile(o.Prefix, base.PrefixElements), Full: tile(o.Full, h.N), Output: fileOutputOptions{FieldBits: fieldBits, RecordPacking: o.Output.RecordPacking, Consume: o.DiskMode == "reuse", Mode: o.Output.Mode, BucketBits: o.Output.BucketBits, TagBytes: o.Output.TagBytes, BucketBytes: o.Output.BucketBytes, ChunkBytes: o.Output.ChunkBytes, HostLimit: o.HostBufferLimit}, HostLimit: o.HostBufferLimit, BackendHostReserve: o.BackendHostReserve, DeviceLimit: o.DeviceMemoryLimit, DeviceReserve: o.DeviceReserve})
 	if err != nil {
@@ -119,7 +121,7 @@ func PlanStreamingClient(h ScalingCodeHeader, o StreamingClientOptions) (Streami
 	if managedClientHostReserve > o.HostBufferLimit-p.HostPayloadBytes {
 		return out, fmt.Errorf("managed client host reserve exceeds cap")
 	}
-	return StreamingClientPlan{ResidentPoolBytes: p.ResidentPoolBytes, Header: h, Options: o, EncodingHostBytes: p.HostPayloadBytes, ManagedHostReserveBytes: managedClientHostReserve, CPUVectorScratchBytes: p.CPUVectorScratchBytes, InputStagingBytes: p.InputStagingBytes, DeviceBytes: p.DevicePayloadBytes, WorkspaceBytes: p.WorkspaceBytes, ArtifactBytes: p.ArtifactBytes, PackedInputBytes: p.PackedInputBytes, PackedOutputBytes: p.PackedOutputBytes, MetadataDiskBytes: managedClientMetadataBytes, LocalFileBytes: p.LocalFileBytes + managedClientMetadataBytes, internal: p}, nil
+	return StreamingClientPlan{TransposeReadBytes: max(p.Prefix.TransposeReadBytes, p.Full.TransposeReadBytes), ResidentPoolBytes: p.ResidentPoolBytes, Header: h, Options: o, EncodingHostBytes: p.HostPayloadBytes, ManagedHostReserveBytes: managedClientHostReserve, CPUVectorScratchBytes: p.CPUVectorScratchBytes, InputStagingBytes: p.InputStagingBytes, DeviceBytes: p.DevicePayloadBytes, WorkspaceBytes: p.WorkspaceBytes, ArtifactBytes: p.ArtifactBytes, PackedInputBytes: p.PackedInputBytes, PackedOutputBytes: p.PackedOutputBytes, MetadataDiskBytes: managedClientMetadataBytes, LocalFileBytes: p.LocalFileBytes + managedClientMetadataBytes, internal: p}, nil
 }
 
 // StreamingClientFiles identifies immutable local sources and one new private
