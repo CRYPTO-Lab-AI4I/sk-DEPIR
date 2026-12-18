@@ -1,6 +1,6 @@
 # Existing native layout at actual vector lengths
 
-STREAM-120, December18,2026 UTC. **Prepared; actual CPU/GPU comparison pending.**
+STREAM-120, December18,2026 UTC. **Submitted97034; actual CPU/GPU comparison pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared file-phase/CPU checks](../../encoding/liftrs-shared/streaming_vector_phase_test.go),
@@ -102,3 +102,14 @@ actual layout/codec call proofs pass2.036 seconds. GPU device execution pending;
 CUDA bindings compile without initializing a device. Two new controller regressions,
 two legacy phase controller regressions and reanalysis of all97032 saved evidence
 pass. Resource/selector/shell checks pass. No full-size measurement/default change.
+
+## Submission97034
+
+[Receipt](submission.json), [preflight](submission-preflight.json), expected
+[results](runs/layout-01/) and [Slurm log](slurm-97034.log).
+Source8c72930b7aa32da82a9d9679c4208d6f4df011a2 freezes1557 inputs.
+Required source/input/tool paths,fresh namespace,free-space and scheduler admission
+pass. CPU native-layout phase and actual layout/codec-call proofs pass;complete
+GPU/paired phase/source/profile evidence remains pending. Resources unchanged
+above. Ignored local notifier registered;no post-submission scheduler/log monitoring.
+No native layout default or full-size forecast gain is assigned before verification.

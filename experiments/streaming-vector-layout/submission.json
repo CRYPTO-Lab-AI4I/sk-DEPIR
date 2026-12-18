@@ -1,0 +1,53 @@
+{
+  "job_id": "97034",
+  "name": "layout-01",
+  "recorded_utc": "2026-12-18T09:57:46.827384+00:00",
+  "revision": "8c72930b7aa32da82a9d9679c4208d6f4df011a2",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-vector-layout/slurm-%j.log",
+    "experiments/streaming-vector-layout/run.sbatch",
+    "layout-01",
+    "--revision",
+    "8c72930b7aa32da82a9d9679c4208d6f4df011a2"
+  ],
+  "results": "experiments/streaming-vector-layout/runs/layout-01",
+  "log": "experiments/streaming-vector-layout/slurm-97034.log",
+  "cache": ".cache/liftrs/streaming-vector-layout/layout-01",
+  "resources": "Same4 CPUs/one H200/16GiB requested RAM/12GiB RSS/8GiB Go soft cap/512MiB owned device,context extra/2GiB new retained/4GiB scratch/1200s controller/1800s Slurm,no requeue.32 cases/128 phases,one ordinary build,600s numerical,expected3-6min. Existing clmul/native-codec fixed;only scalar/native layout changes.192MiB reference data+168MiB staging+backend/runtime;no added principal array/GPU payload.1504MiB retained payload plus binary/profile/source fits2GiB.",
+  "admission": "Unchanged admitted4-core/one-H200/16GiB bounded envelope;obvious continuation authorized.1504MiB payload below2GiB cap;no resource increase.",
+  "scope": "Compare existing explicit native host layout to scalar on selected clmul/native-codec phase at actual s17/s18 vector lengths. CPU/GPU,8/64MiB,first/end origins,both directions,independent/persisted references and actual layout calls. No new kernel,full encoding,default or forecast gain.",
+  "scheduler_stderr": "",
+  "preflight": {
+    "recorded_utc": "2026-12-18T09:57:46.802361+00:00",
+    "revision": "8c72930b7aa32da82a9d9679c4208d6f4df011a2",
+    "source_inputs": 1557,
+    "fresh_namespaces": true,
+    "source_paths_checked": true,
+    "free_bytes": 11694041464832,
+    "tools": {
+      "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+      "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+      "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+      "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+      "lscpu": "/usr/bin/lscpu"
+    },
+    "local_checks": "See local-preflight.json:CPU actual-width scalar/native layout forward/inverse/Go persisted readback and native layout/codec call proofs2.036s. Two new/two legacy controller checks and complete97032 source/plugin/payload/profile/phase reanalysis pass.",
+    "resource_preflight": "Same4 CPUs/one H200/16GiB requested RAM/12GiB RSS/8GiB Go soft cap/512MiB owned device,context extra/2GiB new retained/4GiB scratch/1200s controller/1800s Slurm,no requeue.32 cases/128 phases,one ordinary build,600s numerical,expected3-6min. Existing clmul/native-codec fixed;only scalar/native layout changes.192MiB reference data+168MiB staging+backend/runtime;no added principal array/GPU payload.1504MiB retained payload plus binary/profile/source fits2GiB.",
+    "projected_retained_payload_bytes": 1577058304,
+    "scheduler_preflight": {
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--output=experiments/streaming-vector-layout/slurm-%j.log",
+        "experiments/streaming-vector-layout/run.sbatch",
+        "layout-01",
+        "--revision",
+        "8c72930b7aa32da82a9d9679c4208d6f4df011a2"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 97033 to start at 2026-12-18T13:50:46 a using 4 processors on nodes gnode11 in partition gpuq\n"
+    }
+  }
+}

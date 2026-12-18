@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 09:58 | STREAM-120 | Handoff | [97032 verified; actual-width native layout97034 submitted](2026-12-18-0958-codex-stream-120-handoff.md) |
 | 2026-12-18 09:48 | STREAM-120 | Started | [Verify97032 and compare native layout at actual vector lengths](2026-12-18-0948-codex-stream-120-started.md) |
 | 2026-12-18 09:41 | STREAM-119 | Handoff | [97030 passed; CPU/GPU vector phase job97032 submitted](2026-12-18-0941-codex-stream-119-handoff.md) |
 | 2026-12-18 09:24 | STREAM-119 | Started | [Verify97030 and measure true-width vector phase costs](2026-12-18-0924-codex-stream-119-started.md) |

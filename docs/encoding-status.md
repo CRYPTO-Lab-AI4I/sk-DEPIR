@@ -3528,3 +3528,8 @@ Actual-vector phase comparison **97032 passed** all32 cases/128 phases:
 CPU warm-phase callback share93–94%,selected CPU phase44–47% lower;GPU host layout
 62–66% of aggregate selected phase. No full-size result;the current table retains
 the50% full-workload native-share scenario pending qualified repricing.
+
+Actual-width native-layout comparison **97034 is submitted**,not yet verified:
+[scope/receipt](../experiments/streaming-vector-layout/report.md#submission97034).
+It holds clmul/native codec fixed on CPU/GPU;scalar defaults and current complete
+forecast values remain unchanged pending matched phase evidence.

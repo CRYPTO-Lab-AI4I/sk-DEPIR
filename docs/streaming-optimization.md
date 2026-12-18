@@ -1825,3 +1825,8 @@ paired output/inverse/Go Horner/readback and unchanged traffic/owned GPU. No new
 kernel or production default. Record each backend separately,including small-batch
 regressions;gain must survive surrounding phase work. Then compose measured-share
 CPU and any supported layout scenario with the50% native-share reference retained.
+
+Actual-width native-layout comparison **97034 is submitted**,not yet verified:
+[scope/receipt](../experiments/streaming-vector-layout/report.md#submission97034).
+It holds clmul/native codec fixed on CPU/GPU;scalar defaults and current complete
+forecast values remain unchanged pending matched phase evidence.
