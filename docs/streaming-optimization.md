@@ -1920,4 +1920,24 @@ This is a storage-stage diagnostic,not another GPU optimization benchmark or a
 full encoding run. Use the result to choose I/O coalescing versus conversion/buffer
 work;retain mixed outcomes and do not price a whole-workload gain prematurely.
 
-Shared host diagnostic **97094 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-storage/report.md#submission97094). No full-encoding forecast gain is credited.
+Shared host diagnostic **97094 passed**: [phase/allocation evidence](../experiments/streaming-transpose-storage/report.md#verified-result97094). No full-encoding forecast gain is credited.
+
+
+Shared storage diagnostic **97094 passed**: [phase/allocation evidence](../experiments/streaming-transpose-storage/report.md#verified-result97094).
+Compact row transfers allocate roughly320 MiB more temporary data per measured
+forward/inverse pair than native files. This is cumulative allocation, **not RAM
+required by the client**. Next: [phase-owned conversion buffer reuse](../experiments/streaming-transpose-buffer/report.md),
+with the existing maximum-transfer footprint and paired CPU/GPU validation.
+Complete s18 runtime projections remain unchanged pending applicable evidence.
+
+
+### Phase-owned compact conversion storage (STREAM-125)
+
+97094 confirms per-row compact conversion allocation, while whole-phase write/I/O
+variation can mask local-loop gains. Reuse staging within the existing largest
+transfer footprint, separately for tiles and row shuffle. Keep all field validation
+and logical I/O unchanged, retain native workspace/storage paths, and expose no new
+slower mode. Validate helper/error/whole-square/rectangular cases, then compare the
+same CPU/GPU coefficient operation with an exact factory-policy control. Record
+cumulative Go allocation and complete phase/runtime/resource effects separately.
+No larger tile, budget increase, full database run or forecast gain is assumed.

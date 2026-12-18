@@ -168,3 +168,11 @@ Local loops improve with zero allocations, but complete coefficient timings are
 mixed, including CPU regressions. **No complete-cost forecast gain is credited.**
 Next: [shared host storage/conversion clocks](../experiments/streaming-transpose-storage/report.md),
 with production clocks disabled and larger-tile RAM costs explicit.
+
+
+Shared storage diagnostic **97094 passed**: [phase/allocation evidence](../experiments/streaming-transpose-storage/report.md#verified-result97094).
+Compact row transfers allocate roughly320 MiB more temporary data per measured
+forward/inverse pair than native files. This is cumulative allocation, **not RAM
+required by the client**. Next: [phase-owned conversion buffer reuse](../experiments/streaming-transpose-buffer/report.md),
+with the existing maximum-transfer footprint and paired CPU/GPU validation.
+Complete s18 runtime projections remain unchanged pending applicable evidence.

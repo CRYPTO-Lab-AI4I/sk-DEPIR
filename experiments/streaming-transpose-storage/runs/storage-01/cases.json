@@ -1,0 +1,1842 @@
+[
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge256-field0-cache0.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 1054840,
+        "allocation_count": 107,
+        "flush_seconds": 0.064665675,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.391025093,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1051944,
+        "allocation_count": 68,
+        "flush_seconds": 0.044415335,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.15949907,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1053264,
+        "allocation_count": 81,
+        "flush_seconds": 0.061049316,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.170481762,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 51138218,
+          "Layout": 55739830,
+          "Write": 56757118
+        }
+      },
+      {
+        "allocation_bytes": 1053264,
+        "allocation_count": 81,
+        "flush_seconds": 0.052416899,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.171354346,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 50980600,
+          "Layout": 55831601,
+          "Write": 57674090
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 134217728,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge256-field0-cache16.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 1054600,
+        "allocation_count": 95,
+        "flush_seconds": 0.080868497,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 55054,
+          "ReadBytes": 134217728,
+          "WriteCalls": 55054,
+          "WriteBytes": 134217728,
+          "CachedReadBytes": 21474836,
+          "CachedWriteBytes": 21474836,
+          "LoadBytes": 21474836,
+          "FlushBytes": 21474836,
+          "Load": 8110663,
+          "Flush": 7004668
+        },
+        "seconds": 0.348240803,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 68161816,
+          "Layout": 57275646,
+          "Write": 215898838
+        }
+      },
+      {
+        "allocation_bytes": 1051944,
+        "allocation_count": 68,
+        "flush_seconds": 0.078314441,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 110105,
+          "ReadBytes": 246960620,
+          "WriteCalls": 110108,
+          "WriteBytes": 268435456,
+          "CachedReadBytes": 42949672,
+          "CachedWriteBytes": 42949672,
+          "LoadBytes": 21474836,
+          "FlushBytes": 42949672,
+          "Load": 8110663,
+          "Flush": 13985896
+        },
+        "seconds": 0.166826131,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 47404268,
+          "Layout": 55877794,
+          "Write": 56701607
+        }
+      },
+      {
+        "allocation_bytes": 1051944,
+        "allocation_count": 68,
+        "flush_seconds": 0.051316303,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 165156,
+          "ReadBytes": 359703512,
+          "WriteCalls": 165162,
+          "WriteBytes": 402653184,
+          "CachedReadBytes": 64424508,
+          "CachedWriteBytes": 64424508,
+          "LoadBytes": 21474836,
+          "FlushBytes": 64424508,
+          "Load": 8110663,
+          "Flush": 20982084
+        },
+        "seconds": 0.157813779,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1051944,
+        "allocation_count": 68,
+        "flush_seconds": 0.061358461,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 220207,
+          "ReadBytes": 472446404,
+          "WriteCalls": 220216,
+          "WriteBytes": 536870912,
+          "CachedReadBytes": 85899344,
+          "CachedWriteBytes": 85899344,
+          "LoadBytes": 21474836,
+          "FlushBytes": 85899344,
+          "Load": 8110663,
+          "Flush": 27852519
+        },
+        "seconds": 0.153922158,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 134217728,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge256-field36-cache0.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 168834104,
+        "allocation_count": 131182,
+        "flush_seconds": 0.066508699,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.370486188,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168828448,
+        "allocation_count": 131173,
+        "flush_seconds": 0.038842169,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.290853304,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168828560,
+        "allocation_count": 131174,
+        "flush_seconds": 0.037768212,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.304636853,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 117727867,
+          "Layout": 57210771,
+          "Write": 122109747
+        }
+      },
+      {
+        "allocation_bytes": 168828560,
+        "allocation_count": 131174,
+        "flush_seconds": 0.037638009,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.293356219,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 112117982,
+          "Layout": 56169220,
+          "Write": 117465332
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 83886080,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge256-field36-cache16.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 168828336,
+        "allocation_count": 131172,
+        "flush_seconds": 0.041591524,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 55053,
+          "ReadBytes": 83886080,
+          "WriteCalls": 55053,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 13421772,
+          "CachedWriteBytes": 13421772,
+          "LoadBytes": 13421772,
+          "FlushBytes": 13421772,
+          "Load": 2611228,
+          "Flush": 3428877
+        },
+        "seconds": 0.272453498,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 104608818,
+          "Layout": 55617355,
+          "Write": 104910821
+        }
+      },
+      {
+        "allocation_bytes": 168828336,
+        "allocation_count": 131172,
+        "flush_seconds": 0.077931753,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 110104,
+          "ReadBytes": 154350388,
+          "WriteCalls": 110106,
+          "WriteBytes": 167772160,
+          "CachedReadBytes": 26843544,
+          "CachedWriteBytes": 26843544,
+          "LoadBytes": 13421772,
+          "FlushBytes": 26843544,
+          "Load": 2611228,
+          "Flush": 7034968
+        },
+        "seconds": 0.42295503,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 109694593,
+          "Layout": 56856800,
+          "Write": 249099213
+        }
+      },
+      {
+        "allocation_bytes": 168828336,
+        "allocation_count": 131172,
+        "flush_seconds": 0.081213385,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 165155,
+          "ReadBytes": 224814696,
+          "WriteCalls": 165159,
+          "WriteBytes": 251658240,
+          "CachedReadBytes": 40265316,
+          "CachedWriteBytes": 40265316,
+          "LoadBytes": 13421772,
+          "FlushBytes": 40265316,
+          "Load": 2611228,
+          "Flush": 10591928
+        },
+        "seconds": 0.258641651,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168828448,
+        "allocation_count": 131173,
+        "flush_seconds": 0.072872995,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 220206,
+          "ReadBytes": 295279004,
+          "WriteCalls": 220212,
+          "WriteBytes": 335544320,
+          "CachedReadBytes": 53687088,
+          "CachedWriteBytes": 53687088,
+          "LoadBytes": 13421772,
+          "FlushBytes": 53687088,
+          "Load": 2611228,
+          "Flush": 14085875
+        },
+        "seconds": 0.262676291,
+        "stats": {
+          "ReadCalls": 65536,
+          "WriteCalls": 65536,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 136,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 83886080,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 2048,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge2048-field0-cache0.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 67116320,
+        "allocation_count": 98,
+        "flush_seconds": 0.081589447,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.139259004,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 67115144,
+        "allocation_count": 87,
+        "flush_seconds": 0.04853815,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.133075087,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 67116440,
+        "allocation_count": 100,
+        "flush_seconds": 0.088426577,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.134385731,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 28142354,
+          "Layout": 63237475,
+          "Write": 38173637
+        }
+      },
+      {
+        "allocation_bytes": 67115024,
+        "allocation_count": 85,
+        "flush_seconds": 0.07356267,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.1338027,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 23476212,
+          "Layout": 63811145,
+          "Write": 38459317
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 134217728,
+    "tile_buffer_bytes": 67108864
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 2048,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge2048-field0-cache16.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 67115144,
+        "allocation_count": 87,
+        "flush_seconds": 0.055537631,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 6885,
+          "ReadBytes": 134217728,
+          "WriteCalls": 6885,
+          "WriteBytes": 134217728,
+          "CachedReadBytes": 21474836,
+          "CachedWriteBytes": 21474836,
+          "LoadBytes": 21474836,
+          "FlushBytes": 21474836,
+          "Load": 3763912,
+          "Flush": 5666925
+        },
+        "seconds": 0.131424707,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 29179605,
+          "Layout": 63072935,
+          "Write": 33539304
+        }
+      },
+      {
+        "allocation_bytes": 67116464,
+        "allocation_count": 100,
+        "flush_seconds": 0.054653287,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 13767,
+          "ReadBytes": 246960620,
+          "WriteCalls": 13770,
+          "WriteBytes": 268435456,
+          "CachedReadBytes": 42949672,
+          "CachedWriteBytes": 42949672,
+          "LoadBytes": 21474836,
+          "FlushBytes": 42949672,
+          "Load": 3763912,
+          "Flush": 11305453
+        },
+        "seconds": 0.127838849,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 23353506,
+          "Layout": 62525696,
+          "Write": 34081900
+        }
+      },
+      {
+        "allocation_bytes": 67113824,
+        "allocation_count": 74,
+        "flush_seconds": 0.051820454,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 20649,
+          "ReadBytes": 359703512,
+          "WriteCalls": 20655,
+          "WriteBytes": 402653184,
+          "CachedReadBytes": 64424508,
+          "CachedWriteBytes": 64424508,
+          "LoadBytes": 21474836,
+          "FlushBytes": 64424508,
+          "Load": 3763912,
+          "Flush": 16987660
+        },
+        "seconds": 0.127383362,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 67113824,
+        "allocation_count": 74,
+        "flush_seconds": 0.1271982,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 21474836,
+          "ReadCalls": 27531,
+          "ReadBytes": 472446404,
+          "WriteCalls": 27540,
+          "WriteBytes": 536870912,
+          "CachedReadBytes": 85899344,
+          "CachedWriteBytes": 85899344,
+          "LoadBytes": 21474836,
+          "FlushBytes": 85899344,
+          "Load": 3763912,
+          "Flush": 22687263
+        },
+        "seconds": 0.1277993,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 134217728,
+    "tile_buffer_bytes": 67108864
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 2048,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge2048-field36-cache0.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.039897976,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.249048973,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.03421687,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.24933948,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.037792532,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.250081977,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 86981416,
+          "Layout": 64516465,
+          "Write": 87129067
+        }
+      },
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.037790206,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.250726115,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 87842401,
+          "Layout": 65975376,
+          "Write": 84752104
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 83886080,
+    "tile_buffer_bytes": 67108864
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 2048,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/4096x4096-edge2048-field36-cache16.bin",
+    "rows": 4096,
+    "samples": [
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.039187411,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 6884,
+          "ReadBytes": 83886080,
+          "WriteCalls": 6884,
+          "WriteBytes": 83886080,
+          "CachedReadBytes": 13421772,
+          "CachedWriteBytes": 13421772,
+          "LoadBytes": 13421772,
+          "FlushBytes": 13421772,
+          "Load": 2625503,
+          "Flush": 3787631
+        },
+        "seconds": 0.246571615,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 95918873,
+          "Layout": 63921575,
+          "Write": 85209284
+        }
+      },
+      {
+        "allocation_bytes": 234888736,
+        "allocation_count": 16485,
+        "flush_seconds": 0.05046437,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 13766,
+          "ReadBytes": 154350388,
+          "WriteCalls": 13768,
+          "WriteBytes": 167772160,
+          "CachedReadBytes": 26843544,
+          "CachedWriteBytes": 26843544,
+          "LoadBytes": 13421772,
+          "FlushBytes": 26843544,
+          "Load": 2625503,
+          "Flush": 7327859
+        },
+        "seconds": 0.355822167,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 117155116,
+          "Layout": 66588221,
+          "Write": 164120212
+        }
+      },
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.041803113,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 20648,
+          "ReadBytes": 224814696,
+          "WriteCalls": 20652,
+          "WriteBytes": 251658240,
+          "CachedReadBytes": 40265316,
+          "CachedWriteBytes": 40265316,
+          "LoadBytes": 13421772,
+          "FlushBytes": 40265316,
+          "Load": 2625503,
+          "Flush": 11100104
+        },
+        "seconds": 0.244945221,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 234888624,
+        "allocation_count": 16484,
+        "flush_seconds": 0.040605212,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 13421772,
+          "ReadCalls": 27530,
+          "ReadBytes": 295279004,
+          "WriteCalls": 27536,
+          "WriteBytes": 335544320,
+          "CachedReadBytes": 53687088,
+          "CachedWriteBytes": 53687088,
+          "LoadBytes": 13421772,
+          "FlushBytes": 53687088,
+          "Load": 2625503,
+          "Flush": 14914918
+        },
+        "seconds": 0.247544923,
+        "stats": {
+          "ReadCalls": 8192,
+          "WriteCalls": 8192,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 3,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 83886080,
+    "tile_buffer_bytes": 67108864
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge256-field0-cache0.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 1090008,
+        "allocation_count": 82,
+        "flush_seconds": 0.035519965,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.105688904,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1088808,
+        "allocation_count": 71,
+        "flush_seconds": 0.03568872,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.193782756,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1090128,
+        "allocation_count": 84,
+        "flush_seconds": 0.044494118,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.100667052,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 30558605,
+          "Layout": 27845722,
+          "Write": 38032688
+        }
+      },
+      {
+        "allocation_bytes": 1090128,
+        "allocation_count": 84,
+        "flush_seconds": 0.065901384,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.098833325,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 29325414,
+          "Layout": 27875225,
+          "Write": 37472325
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 67108864,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge256-field0-cache16.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 1090128,
+        "allocation_count": 84,
+        "flush_seconds": 0.077454687,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 30969,
+          "ReadBytes": 123480310,
+          "WriteCalls": 30969,
+          "WriteBytes": 123480310,
+          "CachedReadBytes": 21474836,
+          "CachedWriteBytes": 21474836,
+          "LoadBytes": 10737418,
+          "FlushBytes": 10737418,
+          "Load": 4697811,
+          "Flush": 3053527
+        },
+        "seconds": 0.103287104,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 33034345,
+          "Layout": 27952070,
+          "Write": 38191797
+        }
+      },
+      {
+        "allocation_bytes": 1090128,
+        "allocation_count": 84,
+        "flush_seconds": 0.063425364,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 61936,
+          "ReadBytes": 236223202,
+          "WriteCalls": 61938,
+          "WriteBytes": 246960620,
+          "CachedReadBytes": 42949672,
+          "CachedWriteBytes": 42949672,
+          "LoadBytes": 10737418,
+          "FlushBytes": 21474836,
+          "Load": 4697811,
+          "Flush": 5970646
+        },
+        "seconds": 0.097708813,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 31489524,
+          "Layout": 27871633,
+          "Write": 34108760
+        }
+      },
+      {
+        "allocation_bytes": 1088808,
+        "allocation_count": 71,
+        "flush_seconds": 0.037938309,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 92903,
+          "ReadBytes": 348966094,
+          "WriteCalls": 92907,
+          "WriteBytes": 370440930,
+          "CachedReadBytes": 64424508,
+          "CachedWriteBytes": 64424508,
+          "LoadBytes": 10737418,
+          "FlushBytes": 32212254,
+          "Load": 4697811,
+          "Flush": 8815312
+        },
+        "seconds": 0.09357618,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 1088808,
+        "allocation_count": 71,
+        "flush_seconds": 0.040885224,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 123870,
+          "ReadBytes": 461708986,
+          "WriteCalls": 123876,
+          "WriteBytes": 493921240,
+          "CachedReadBytes": 85899344,
+          "CachedWriteBytes": 85899344,
+          "LoadBytes": 10737418,
+          "FlushBytes": 42949672,
+          "Load": 4697811,
+          "Flush": 13344846
+        },
+        "seconds": 0.136638234,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 67108864,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge256-field36-cache0.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 168865536,
+        "allocation_count": 73834,
+        "flush_seconds": 0.028804209,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.22646514,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168865200,
+        "allocation_count": 73831,
+        "flush_seconds": 0.023038773,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 2.234367772,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168865424,
+        "allocation_count": 73833,
+        "flush_seconds": 0.036909229,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.229408697,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 97506189,
+          "Layout": 27623074,
+          "Write": 99668767
+        }
+      },
+      {
+        "allocation_bytes": 168865424,
+        "allocation_count": 73833,
+        "flush_seconds": 0.025952317,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 2.165143824,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 108988305,
+          "Layout": 28879776,
+          "Write": 2022557101
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 41943040,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 256,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge256-field36-cache16.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 168865200,
+        "allocation_count": 73831,
+        "flush_seconds": 0.02678438,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 30968,
+          "ReadBytes": 77175194,
+          "WriteCalls": 30968,
+          "WriteBytes": 77175194,
+          "CachedReadBytes": 13421772,
+          "CachedWriteBytes": 13421772,
+          "LoadBytes": 6710886,
+          "FlushBytes": 6710886,
+          "Load": 1476311,
+          "Flush": 1894670
+        },
+        "seconds": 0.206789685,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 87633921,
+          "Layout": 28054922,
+          "Write": 86612835
+        }
+      },
+      {
+        "allocation_bytes": 168865200,
+        "allocation_count": 73831,
+        "flush_seconds": 0.027660118,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 61935,
+          "ReadBytes": 147639502,
+          "WriteCalls": 61936,
+          "WriteBytes": 154350388,
+          "CachedReadBytes": 26843544,
+          "CachedWriteBytes": 26843544,
+          "LoadBytes": 6710886,
+          "FlushBytes": 13421772,
+          "Load": 1476311,
+          "Flush": 3970104
+        },
+        "seconds": 2.054719204,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 103588886,
+          "Layout": 28185937,
+          "Write": 1918320876
+        }
+      },
+      {
+        "allocation_bytes": 168865200,
+        "allocation_count": 73831,
+        "flush_seconds": 0.027151608,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 92902,
+          "ReadBytes": 218103810,
+          "WriteCalls": 92904,
+          "WriteBytes": 231525582,
+          "CachedReadBytes": 40265316,
+          "CachedWriteBytes": 40265316,
+          "LoadBytes": 6710886,
+          "FlushBytes": 20132658,
+          "Load": 1476311,
+          "Flush": 5713088
+        },
+        "seconds": 0.199291142,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 168865312,
+        "allocation_count": 73832,
+        "flush_seconds": 0.022701748,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 123869,
+          "ReadBytes": 288568118,
+          "WriteCalls": 123872,
+          "WriteBytes": 308700776,
+          "CachedReadBytes": 53687088,
+          "CachedWriteBytes": 53687088,
+          "LoadBytes": 6710886,
+          "FlushBytes": 26843544,
+          "Load": 1476311,
+          "Flush": 7554166
+        },
+        "seconds": 2.164557958,
+        "stats": {
+          "ReadCalls": 36864,
+          "WriteCalls": 36864,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 72,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 41943040,
+    "tile_buffer_bytes": 1048576
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 1024,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge1024-field0-cache0.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 16821680,
+        "allocation_count": 103,
+        "flush_seconds": 0.038179465,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.093707375,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 16820360,
+        "allocation_count": 90,
+        "flush_seconds": 0.033482256,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.086253103,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 16820360,
+        "allocation_count": 90,
+        "flush_seconds": 0.035209156,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.091275969,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 24940806,
+          "Layout": 31668942,
+          "Write": 30745856
+        }
+      },
+      {
+        "allocation_bytes": 16820360,
+        "allocation_count": 90,
+        "flush_seconds": 0.036576569,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.087635993,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 21655456,
+          "Layout": 31284727,
+          "Write": 29565889
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 67108864,
+    "tile_buffer_bytes": 16777216
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 1024,
+    "field_bits": 0,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge1024-field0-cache16.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 16819040,
+        "allocation_count": 77,
+        "flush_seconds": 0.050327945,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 10325,
+          "ReadBytes": 123480310,
+          "WriteCalls": 10325,
+          "WriteBytes": 123480310,
+          "CachedReadBytes": 21474836,
+          "CachedWriteBytes": 21474836,
+          "LoadBytes": 10737418,
+          "FlushBytes": 10737418,
+          "Load": 4816636,
+          "Flush": 2764606
+        },
+        "seconds": 0.088026444,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 21919766,
+          "Layout": 31289827,
+          "Write": 31223070
+        }
+      },
+      {
+        "allocation_bytes": 16819040,
+        "allocation_count": 77,
+        "flush_seconds": 0.037157156,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 20648,
+          "ReadBytes": 236223202,
+          "WriteCalls": 20650,
+          "WriteBytes": 246960620,
+          "CachedReadBytes": 42949672,
+          "CachedWriteBytes": 42949672,
+          "LoadBytes": 10737418,
+          "FlushBytes": 21474836,
+          "Load": 4816636,
+          "Flush": 5408473
+        },
+        "seconds": 0.084679668,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 20800594,
+          "Layout": 31282100,
+          "Write": 29549072
+        }
+      },
+      {
+        "allocation_bytes": 16819296,
+        "allocation_count": 78,
+        "flush_seconds": 0.033899859,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 30971,
+          "ReadBytes": 348966094,
+          "WriteCalls": 30975,
+          "WriteBytes": 370440930,
+          "CachedReadBytes": 64424508,
+          "CachedWriteBytes": 64424508,
+          "LoadBytes": 10737418,
+          "FlushBytes": 32212254,
+          "Load": 4816636,
+          "Flush": 8112299
+        },
+        "seconds": 0.08319622,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 16820360,
+        "allocation_count": 90,
+        "flush_seconds": 0.037016392,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 10737418,
+          "ReadCalls": 41294,
+          "ReadBytes": 461708986,
+          "WriteCalls": 41300,
+          "WriteBytes": 493921240,
+          "CachedReadBytes": 85899344,
+          "CachedWriteBytes": 85899344,
+          "LoadBytes": 10737418,
+          "FlushBytes": 42949672,
+          "Load": 4816636,
+          "Flush": 10866962
+        },
+        "seconds": 0.081290345,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 134217728,
+          "WriteBytes": 134217728,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 67108864,
+    "tile_buffer_bytes": 16777216
+  },
+  {
+    "cache_percent": 0,
+    "columns": 4096,
+    "edge": 1024,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge1024-field36-cache0.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 188788368,
+        "allocation_count": 24681,
+        "flush_seconds": 0.021956729,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.210658587,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 188788480,
+        "allocation_count": 24682,
+        "flush_seconds": 0.035768181,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "seconds": 0.206867912,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 188788480,
+        "allocation_count": 24682,
+        "flush_seconds": 0.025550217,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.205041365,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 84731967,
+          "Layout": 31439765,
+          "Write": 83370038
+        }
+      },
+      {
+        "allocation_bytes": 188788480,
+        "allocation_count": 24682,
+        "flush_seconds": 0.025582012,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "seconds": 0.275081232,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 92842802,
+          "Layout": 31989951,
+          "Write": 145267445
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 41943040,
+    "tile_buffer_bytes": 16777216
+  },
+  {
+    "cache_percent": 16,
+    "columns": 4096,
+    "edge": 1024,
+    "field_bits": 36,
+    "path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-transpose-storage/storage-01/data/2048x4096-edge1024-field36-cache16.bin",
+    "rows": 2048,
+    "samples": [
+      {
+        "allocation_bytes": 188788256,
+        "allocation_count": 24680,
+        "flush_seconds": 0.030484733,
+        "inverse": false,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 10324,
+          "ReadBytes": 77175194,
+          "WriteCalls": 10324,
+          "WriteBytes": 77175194,
+          "CachedReadBytes": 13421772,
+          "CachedWriteBytes": 13421772,
+          "LoadBytes": 6710886,
+          "FlushBytes": 6710886,
+          "Load": 3347055,
+          "Flush": 1900291
+        },
+        "seconds": 0.20755185,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 84727500,
+          "Layout": 31178924,
+          "Write": 86223960
+        }
+      },
+      {
+        "allocation_bytes": 188788144,
+        "allocation_count": 24679,
+        "flush_seconds": 0.032082273,
+        "inverse": true,
+        "observed": true,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 20647,
+          "ReadBytes": 147639502,
+          "WriteCalls": 20648,
+          "WriteBytes": 154350388,
+          "CachedReadBytes": 26843544,
+          "CachedWriteBytes": 26843544,
+          "LoadBytes": 6710886,
+          "FlushBytes": 13421772,
+          "Load": 3347055,
+          "Flush": 3786168
+        },
+        "seconds": 0.206818226,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 86998774,
+          "Layout": 31401348,
+          "Write": 83853468
+        }
+      },
+      {
+        "allocation_bytes": 188788144,
+        "allocation_count": 24679,
+        "flush_seconds": 0.027723087,
+        "inverse": false,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 30970,
+          "ReadBytes": 218103810,
+          "WriteCalls": 30972,
+          "WriteBytes": 231525582,
+          "CachedReadBytes": 40265316,
+          "CachedWriteBytes": 40265316,
+          "LoadBytes": 6710886,
+          "FlushBytes": 20132658,
+          "Load": 3347055,
+          "Flush": 5638043
+        },
+        "seconds": 0.202842701,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      },
+      {
+        "allocation_bytes": 188788144,
+        "allocation_count": 24679,
+        "flush_seconds": 0.027720257,
+        "inverse": true,
+        "observed": false,
+        "persisted_coordinates_match": true,
+        "resident": {
+          "ResidentBytes": 6710886,
+          "ReadCalls": 41293,
+          "ReadBytes": 288568118,
+          "WriteCalls": 41296,
+          "WriteBytes": 308700776,
+          "CachedReadBytes": 53687088,
+          "CachedWriteBytes": 53687088,
+          "LoadBytes": 6710886,
+          "FlushBytes": 26843544,
+          "Load": 3347055,
+          "Flush": 7565558
+        },
+        "seconds": 0.274359595,
+        "stats": {
+          "ReadCalls": 12288,
+          "WriteCalls": 12288,
+          "ReadBytes": 83886080,
+          "WriteBytes": 83886080,
+          "Tiles": 6,
+          "Read": 0,
+          "Layout": 0,
+          "Write": 0
+        }
+      }
+    ],
+    "scope": "Shared CPU/GPU host transpose only;profile clocks include conversion/allocation and warm backing I/O,fsync separate;not full encoding or physical disk latency.",
+    "stored_bytes": 41943040,
+    "tile_buffer_bytes": 16777216
+  }
+]

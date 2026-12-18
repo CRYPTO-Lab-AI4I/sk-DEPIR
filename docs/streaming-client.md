@@ -1341,3 +1341,22 @@ complete-runtime forecast gain is credited. Internal opt-in read/layout/write
 clocks support a separate storage/conversion diagnostic. Ordinary CPU/GPU
 encoding does not enable these clocks. Read/write observations include region
 conversion/allocation and backing I/O;final fsync is measured separately.
+
+
+### Reused conversion storage during private transpose
+
+Compact private-field views now accept borrowed internal conversion buffers.
+The shared transpose retains one buffer during its tile phase and a separate one
+during row shuffling. Each is the size of that phase's largest existing transfer;
+its maximum size replaces an earlier per-transfer allocation. Tile staging is not
+held through the shuffle. Existing FFT conversion reserves and host/device/disk
+admission remain unchanged; cumulative Go allocation and actual RSS are measured
+separately. Native storage/workspaces retain their existing byte access.
+
+Buffered and unbuffered field transfers share padding/range/alignment/short-I/O
+checks, physical offsets and conversion. Source validation completes before backing
+writes. Supplied staging is synchronous and disjoint from native data; no pointer
+is retained by the field view. Both CPU/GPU client paths use the shared transpose,
+without a new flag, arithmetic change, extra I/O or encoded-output padding.
+[Paired validation and limitations](../experiments/streaming-transpose-buffer/report.md)
+record actual allocation/runtime costs; complete-runtime benefit remains unmeasured.

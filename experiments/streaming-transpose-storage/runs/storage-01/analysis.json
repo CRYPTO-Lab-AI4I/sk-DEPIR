@@ -1,0 +1,891 @@
+{
+  "status": "verified",
+  "job_id": "97094",
+  "revision": "ef855dadb8444652dc9cadf41968b835649a2654",
+  "controller_seconds": 63.435783947003074,
+  "source_files": 1576,
+  "payloads": 16,
+  "rows": [
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 0,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.391025093,
+          "flush_seconds": 0.064665675,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1054840,
+          "allocation_count": 107
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.15949907,
+          "flush_seconds": 0.044415335,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1051944,
+          "allocation_count": 68
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.170481762,
+          "flush_seconds": 0.061049316,
+          "read_seconds": 0.051138218,
+          "layout_seconds": 0.05573983,
+          "write_seconds": 0.056757118,
+          "allocation_bytes": 1053264,
+          "allocation_count": 81
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.171354346,
+          "flush_seconds": 0.052416899,
+          "read_seconds": 0.0509806,
+          "layout_seconds": 0.055831601,
+          "write_seconds": 0.05767409,
+          "allocation_bytes": 1053264,
+          "allocation_count": 81
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 0,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.348240803,
+          "flush_seconds": 0.080868497,
+          "read_seconds": 0.068161816,
+          "layout_seconds": 0.057275646,
+          "write_seconds": 0.215898838,
+          "allocation_bytes": 1054600,
+          "allocation_count": 95
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.166826131,
+          "flush_seconds": 0.078314441,
+          "read_seconds": 0.047404268,
+          "layout_seconds": 0.055877794,
+          "write_seconds": 0.056701607,
+          "allocation_bytes": 1051944,
+          "allocation_count": 68
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.157813779,
+          "flush_seconds": 0.051316303,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1051944,
+          "allocation_count": 68
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.153922158,
+          "flush_seconds": 0.061358461,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1051944,
+          "allocation_count": 68
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 36,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.370486188,
+          "flush_seconds": 0.066508699,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168834104,
+          "allocation_count": 131182
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.290853304,
+          "flush_seconds": 0.038842169,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168828448,
+          "allocation_count": 131173
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.304636853,
+          "flush_seconds": 0.037768212,
+          "read_seconds": 0.117727867,
+          "layout_seconds": 0.057210771,
+          "write_seconds": 0.122109747,
+          "allocation_bytes": 168828560,
+          "allocation_count": 131174
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.293356219,
+          "flush_seconds": 0.037638009,
+          "read_seconds": 0.112117982,
+          "layout_seconds": 0.05616922,
+          "write_seconds": 0.117465332,
+          "allocation_bytes": 168828560,
+          "allocation_count": 131174
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 36,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.272453498,
+          "flush_seconds": 0.041591524,
+          "read_seconds": 0.104608818,
+          "layout_seconds": 0.055617355,
+          "write_seconds": 0.104910821,
+          "allocation_bytes": 168828336,
+          "allocation_count": 131172
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.42295503,
+          "flush_seconds": 0.077931753,
+          "read_seconds": 0.109694593,
+          "layout_seconds": 0.0568568,
+          "write_seconds": 0.249099213,
+          "allocation_bytes": 168828336,
+          "allocation_count": 131172
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.258641651,
+          "flush_seconds": 0.081213385,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168828336,
+          "allocation_count": 131172
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.262676291,
+          "flush_seconds": 0.072872995,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168828448,
+          "allocation_count": 131173
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 2048,
+      "field_bits": 0,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.139259004,
+          "flush_seconds": 0.081589447,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 67116320,
+          "allocation_count": 98
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.133075087,
+          "flush_seconds": 0.04853815,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 67115144,
+          "allocation_count": 87
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.134385731,
+          "flush_seconds": 0.088426577,
+          "read_seconds": 0.028142354,
+          "layout_seconds": 0.063237475,
+          "write_seconds": 0.038173637,
+          "allocation_bytes": 67116440,
+          "allocation_count": 100
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.1338027,
+          "flush_seconds": 0.07356267,
+          "read_seconds": 0.023476212,
+          "layout_seconds": 0.063811145,
+          "write_seconds": 0.038459317,
+          "allocation_bytes": 67115024,
+          "allocation_count": 85
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 2048,
+      "field_bits": 0,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.131424707,
+          "flush_seconds": 0.055537631,
+          "read_seconds": 0.029179605,
+          "layout_seconds": 0.063072935,
+          "write_seconds": 0.033539304,
+          "allocation_bytes": 67115144,
+          "allocation_count": 87
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.127838849,
+          "flush_seconds": 0.054653287,
+          "read_seconds": 0.023353506,
+          "layout_seconds": 0.062525696,
+          "write_seconds": 0.0340819,
+          "allocation_bytes": 67116464,
+          "allocation_count": 100
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.127383362,
+          "flush_seconds": 0.051820454,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 67113824,
+          "allocation_count": 74
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.1277993,
+          "flush_seconds": 0.1271982,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 67113824,
+          "allocation_count": 74
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 2048,
+      "field_bits": 36,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.249048973,
+          "flush_seconds": 0.039897976,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.24933948,
+          "flush_seconds": 0.03421687,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.250081977,
+          "flush_seconds": 0.037792532,
+          "read_seconds": 0.086981416,
+          "layout_seconds": 0.064516465,
+          "write_seconds": 0.087129067,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.250726115,
+          "flush_seconds": 0.037790206,
+          "read_seconds": 0.087842401,
+          "layout_seconds": 0.065975376,
+          "write_seconds": 0.084752104,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        }
+      ]
+    },
+    {
+      "shape": [
+        4096,
+        4096
+      ],
+      "edge": 2048,
+      "field_bits": 36,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.246571615,
+          "flush_seconds": 0.039187411,
+          "read_seconds": 0.095918873,
+          "layout_seconds": 0.063921575,
+          "write_seconds": 0.085209284,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.355822167,
+          "flush_seconds": 0.05046437,
+          "read_seconds": 0.117155116,
+          "layout_seconds": 0.066588221,
+          "write_seconds": 0.164120212,
+          "allocation_bytes": 234888736,
+          "allocation_count": 16485
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.244945221,
+          "flush_seconds": 0.041803113,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.247544923,
+          "flush_seconds": 0.040605212,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 234888624,
+          "allocation_count": 16484
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 0,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.105688904,
+          "flush_seconds": 0.035519965,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1090008,
+          "allocation_count": 82
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.193782756,
+          "flush_seconds": 0.03568872,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1088808,
+          "allocation_count": 71
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.100667052,
+          "flush_seconds": 0.044494118,
+          "read_seconds": 0.030558605,
+          "layout_seconds": 0.027845722,
+          "write_seconds": 0.038032688,
+          "allocation_bytes": 1090128,
+          "allocation_count": 84
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.098833325,
+          "flush_seconds": 0.065901384,
+          "read_seconds": 0.029325414,
+          "layout_seconds": 0.027875225,
+          "write_seconds": 0.037472325,
+          "allocation_bytes": 1090128,
+          "allocation_count": 84
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 0,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.103287104,
+          "flush_seconds": 0.077454687,
+          "read_seconds": 0.033034345,
+          "layout_seconds": 0.02795207,
+          "write_seconds": 0.038191797,
+          "allocation_bytes": 1090128,
+          "allocation_count": 84
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.097708813,
+          "flush_seconds": 0.063425364,
+          "read_seconds": 0.031489524,
+          "layout_seconds": 0.027871633,
+          "write_seconds": 0.03410876,
+          "allocation_bytes": 1090128,
+          "allocation_count": 84
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.09357618,
+          "flush_seconds": 0.037938309,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1088808,
+          "allocation_count": 71
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.136638234,
+          "flush_seconds": 0.040885224,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 1088808,
+          "allocation_count": 71
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 36,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.22646514,
+          "flush_seconds": 0.028804209,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168865536,
+          "allocation_count": 73834
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 2.234367772,
+          "flush_seconds": 0.023038773,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168865200,
+          "allocation_count": 73831
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.229408697,
+          "flush_seconds": 0.036909229,
+          "read_seconds": 0.097506189,
+          "layout_seconds": 0.027623074,
+          "write_seconds": 0.099668767,
+          "allocation_bytes": 168865424,
+          "allocation_count": 73833
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 2.165143824,
+          "flush_seconds": 0.025952317,
+          "read_seconds": 0.108988305,
+          "layout_seconds": 0.028879776,
+          "write_seconds": 2.022557101,
+          "allocation_bytes": 168865424,
+          "allocation_count": 73833
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 256,
+      "field_bits": 36,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.206789685,
+          "flush_seconds": 0.02678438,
+          "read_seconds": 0.087633921,
+          "layout_seconds": 0.028054922,
+          "write_seconds": 0.086612835,
+          "allocation_bytes": 168865200,
+          "allocation_count": 73831
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 2.054719204,
+          "flush_seconds": 0.027660118,
+          "read_seconds": 0.103588886,
+          "layout_seconds": 0.028185937,
+          "write_seconds": 1.918320876,
+          "allocation_bytes": 168865200,
+          "allocation_count": 73831
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.199291142,
+          "flush_seconds": 0.027151608,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168865200,
+          "allocation_count": 73831
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 2.164557958,
+          "flush_seconds": 0.022701748,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 168865312,
+          "allocation_count": 73832
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 1024,
+      "field_bits": 0,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.093707375,
+          "flush_seconds": 0.038179465,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 16821680,
+          "allocation_count": 103
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.086253103,
+          "flush_seconds": 0.033482256,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 16820360,
+          "allocation_count": 90
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.091275969,
+          "flush_seconds": 0.035209156,
+          "read_seconds": 0.024940806,
+          "layout_seconds": 0.031668942,
+          "write_seconds": 0.030745856,
+          "allocation_bytes": 16820360,
+          "allocation_count": 90
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.087635993,
+          "flush_seconds": 0.036576569,
+          "read_seconds": 0.021655456,
+          "layout_seconds": 0.031284727,
+          "write_seconds": 0.029565889,
+          "allocation_bytes": 16820360,
+          "allocation_count": 90
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 1024,
+      "field_bits": 0,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.088026444,
+          "flush_seconds": 0.050327945,
+          "read_seconds": 0.021919766,
+          "layout_seconds": 0.031289827,
+          "write_seconds": 0.03122307,
+          "allocation_bytes": 16819040,
+          "allocation_count": 77
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.084679668,
+          "flush_seconds": 0.037157156,
+          "read_seconds": 0.020800594,
+          "layout_seconds": 0.0312821,
+          "write_seconds": 0.029549072,
+          "allocation_bytes": 16819040,
+          "allocation_count": 77
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.08319622,
+          "flush_seconds": 0.033899859,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 16819296,
+          "allocation_count": 78
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.081290345,
+          "flush_seconds": 0.037016392,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 16820360,
+          "allocation_count": 90
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 1024,
+      "field_bits": 36,
+      "cache_percent": 0,
+      "samples": [
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.210658587,
+          "flush_seconds": 0.021956729,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 188788368,
+          "allocation_count": 24681
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.206867912,
+          "flush_seconds": 0.035768181,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 188788480,
+          "allocation_count": 24682
+        },
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.205041365,
+          "flush_seconds": 0.025550217,
+          "read_seconds": 0.084731967,
+          "layout_seconds": 0.031439765,
+          "write_seconds": 0.083370038,
+          "allocation_bytes": 188788480,
+          "allocation_count": 24682
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.275081232,
+          "flush_seconds": 0.025582012,
+          "read_seconds": 0.092842802,
+          "layout_seconds": 0.031989951,
+          "write_seconds": 0.145267445,
+          "allocation_bytes": 188788480,
+          "allocation_count": 24682
+        }
+      ]
+    },
+    {
+      "shape": [
+        2048,
+        4096
+      ],
+      "edge": 1024,
+      "field_bits": 36,
+      "cache_percent": 16,
+      "samples": [
+        {
+          "observed": true,
+          "inverse": false,
+          "seconds": 0.20755185,
+          "flush_seconds": 0.030484733,
+          "read_seconds": 0.0847275,
+          "layout_seconds": 0.031178924,
+          "write_seconds": 0.08622396,
+          "allocation_bytes": 188788256,
+          "allocation_count": 24680
+        },
+        {
+          "observed": true,
+          "inverse": true,
+          "seconds": 0.206818226,
+          "flush_seconds": 0.032082273,
+          "read_seconds": 0.086998774,
+          "layout_seconds": 0.031401348,
+          "write_seconds": 0.083853468,
+          "allocation_bytes": 188788144,
+          "allocation_count": 24679
+        },
+        {
+          "observed": false,
+          "inverse": false,
+          "seconds": 0.202842701,
+          "flush_seconds": 0.027723087,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 188788144,
+          "allocation_count": 24679
+        },
+        {
+          "observed": false,
+          "inverse": true,
+          "seconds": 0.274359595,
+          "flush_seconds": 0.027720257,
+          "read_seconds": 0.0,
+          "layout_seconds": 0.0,
+          "write_seconds": 0.0,
+          "allocation_bytes": 188788144,
+          "allocation_count": 24679
+        }
+      ]
+    }
+  ],
+  "scope": "Shared host-only diagnostic;warm HPC storage/file-cache and timing perturbation,not physical disk/consumer/full-encoding calibration."
+}

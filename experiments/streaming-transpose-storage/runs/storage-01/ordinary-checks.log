@@ -1,0 +1,9 @@
+{"completed":0,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedfalse-inversefalse","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.003523558Z"}
+{"completed":16384,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedfalse-inversefalse","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.006283223Z"}
+{"completed":0,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedfalse-inversetrue","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.007085233Z"}
+{"completed":16384,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedfalse-inversetrue","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.007642959Z"}
+{"completed":0,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedtrue-inversefalse","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.008314739Z"}
+{"completed":16384,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedtrue-inversefalse","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.008911901Z"}
+{"completed":0,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedtrue-inversetrue","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.009482875Z"}
+{"completed":16384,"event":"progress","phase":"transpose-64x128-edge32-field36-cache16-observedtrue-inversetrue","total":16384,"unit":"slots","utc":"2026-12-18T11:22:41.01006636Z"}
+PASS

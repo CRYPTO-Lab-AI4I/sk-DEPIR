@@ -1,0 +1,39 @@
+File: transpose-storage.test
+Build ID: b22edb03cf438149abbbb38ea0ca23e73c3520d8
+Type: cpu
+Time: 2026-12-18 12:22:44 CET
+Duration: 28.96s, Total samples = 18.29s (63.15%)
+Showing nodes accounting for 16.79s, 91.80% of 18.29s total
+Dropped 187 nodes (cum <= 0.09s)
+Showing top 30 nodes out of 78
+      flat  flat%   sum%        cum   cum%
+     6.19s 33.84% 33.84%      6.19s 33.84%  internal/runtime/syscall/linux.Syscall6
+     2.35s 12.85% 46.69%      2.86s 15.64%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeSquareSlots
+     1.84s 10.06% 56.75%      2.91s 15.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.decode
+     1.30s  7.11% 63.86%      3.85s 21.05%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.checkTransposeStorage
+     0.88s  4.81% 68.67%      0.88s  4.81%  encoding/binary.littleEndian.PutUint64 (inline)
+     0.78s  4.26% 72.94%         1s  5.47%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.putFieldUint40LE (inline)
+     0.75s  4.10% 77.04%      1.79s  9.79%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldByteLayout.encode
+     0.60s  3.28% 80.32%      0.60s  3.28%  runtime.memclrNoHeapPointers
+     0.54s  2.95% 83.27%      0.61s  3.34%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fieldUint40LE (inline)
+     0.45s  2.46% 85.73%      0.45s  2.46%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeStorageValue (inline)
+     0.19s  1.04% 86.77%      0.20s  1.09%  encoding/binary.littleEndian.PutUint32 (inline)
+     0.16s  0.87% 87.64%      0.16s  0.87%  runtime.memmove
+     0.14s  0.77% 88.41%      0.14s  0.77%  time.runtimeNow
+     0.13s  0.71% 89.12%     17.48s 95.57%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.profileTransposeStorage
+     0.11s   0.6% 89.72%      0.11s   0.6%  encoding/binary.littleEndian.Uint64 (inline)
+     0.07s  0.38% 90.10%      0.22s  1.20%  runtime.scanObject
+     0.07s  0.38% 90.49%      0.10s  0.55%  runtime.typePointers.next
+     0.04s  0.22% 90.71%      3.64s 19.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.fileRegion.writeFields
+     0.04s  0.22% 90.92%      4.58s 25.04%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlaceObserved.func2
+     0.03s  0.16% 91.09%      4.16s 22.74%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlaceObserved.func1
+     0.02s  0.11% 91.20%      1.08s  5.90%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*residentExtent).ReadAt
+     0.02s  0.11% 91.31%      2.78s 15.20%  internal/poll.(*FD).Pread
+     0.02s  0.11% 91.42%      0.19s  1.04%  runtime.(*mcache).refill
+     0.01s 0.055% 91.47%      1.07s  5.85%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.(*residentExtent).WriteAt
+     0.01s 0.055% 91.53%      3.48s 19.03%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.transposeFileInPlaceObserved.func5.func1 (inline)
+     0.01s 0.055% 91.58%      2.79s 15.25%  os.(*File).pread (inline)
+     0.01s 0.055% 91.63%      0.14s  0.77%  runtime.(*mcentral).grow
+     0.01s 0.055% 91.69%      0.14s  0.77%  runtime.(*mheap).allocSpan
+     0.01s 0.055% 91.74%      0.56s  3.06%  runtime.mallocgcSmallNoscan
+     0.01s 0.055% 91.80%      5.66s 30.95%  syscall.Syscall6

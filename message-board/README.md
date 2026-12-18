@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 11:26 | STREAM-125 | Started | [Verify97094 and reuse compact transpose conversion buffers](2026-12-18-1126-codex-stream-125-started.md) |
 | 2026-12-18 11:23 | STREAM-124 | Handoff | [97090 verified;host transpose diagnostic97094 submitted](2026-12-18-1123-codex-stream-124-handoff.md) |
 | 2026-12-18 11:16 | STREAM-124 | Started | [Verify97090 and isolate transpose storage/conversion costs](2026-12-18-1116-codex-stream-124-started.md) |
 | 2026-12-18 11:08 | STREAM-123 | Handoff | [97087 verified;shared transpose97090 submitted](2026-12-18-1108-codex-stream-123-handoff.md) |
