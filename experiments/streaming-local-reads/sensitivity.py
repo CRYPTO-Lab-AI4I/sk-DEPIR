@@ -14,7 +14,7 @@ ANCHORS=dict(cpu='experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-
              cuda='experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json')
 
 
-def transpose_cost(n,k,edge,sample):
+def transpose_cost(n,k,edge,sample,shuffle_sample=None):
     prefix=1<<(2*k-2).bit_length()
     assert prefix<=n and prefix>=4
     # Three prefix FFTs and two full FFTs, each with two square-tile transposes.
@@ -25,7 +25,8 @@ def transpose_cost(n,k,edge,sample):
     # Each rectangular transpose adds a full row-shuffle read/write pass.
     # Reuse strided per-byte cost as a proxy for these much larger row requests;
     # their different request size/cycle locality is explicitly unmeasured.
-    shuffle=6*prefix/(2*edge*edge)*(sample['read_seconds']+sample['write_seconds'])if rectangular else 0.
+    shuffle_sample=sample if shuffle_sample is None else shuffle_sample
+    shuffle=6*prefix/(2*edge*edge)*(shuffle_sample['read_seconds']+shuffle_sample['write_seconds'])if rectangular else 0.
     return dict(prefix_elements=prefix,tile_pair_equivalents=pairs,tile_seconds=tile,
         shuffle_proxy_seconds=shuffle,seconds=tile+shuffle,
         caveat='Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.')

@@ -50,6 +50,7 @@ func TestStreamingLocalConfig(t *testing.T) {
 		t.Fatal("paired CPU/GPU metadata expected")
 	}
 	code, message := completeForecastReaders(t, configs[0].Model.Cases[0].Header)
+	var selections []map[string]any
 	for _, offered := range [][]StreamingRangeClientConfig{configs[:1], configs} {
 		client, ranked, err := SelectStreamingRangeClient(code, message, offered, configs[0].Budget, manifest.Environment)
 		if err != nil || len(ranked.Choices) == 0 {
@@ -65,9 +66,19 @@ func TestStreamingLocalConfig(t *testing.T) {
 		if best.Plan.LocalFileBytes > ranked.Budget.LocalFileBytes {
 			t.Fatal("disk cap")
 		}
+		selections = append(selections, map[string]any{"offered_backends": len(offered), "choice": best, "uncalibrated": ranked.Uncalibrated})
 		replay, err := client.Rank(code, message)
 		if err != nil || replay.Choices[0].Plan != best.Plan || replay.Choices[0].Estimate != best.Estimate {
 			t.Fatal("replay differs", err)
+		}
+	}
+	if out := os.Getenv("PIR_LOCAL_CONFIG_SELECTION_OUT"); out != "" {
+		raw, e := json.MarshalIndent(selections, "", "  ")
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = os.WriteFile(out, append(raw, '\n'), 0600); e != nil {
+			t.Fatal(e)
 		}
 	}
 	// Changed storage assumptions must not be ranked as alternative algorithms.
