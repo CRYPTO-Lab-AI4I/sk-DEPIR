@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-18T09:19:57.100707+00:00",
+  "revision": "a81015a139d4af381dc78550962fa15d19d000b4",
+  "source_inputs": 1548,
+  "fresh_namespaces": true,
+  "source_paths_checked": true,
+  "free_bytes": 11695676194816,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++"
+  },
+  "local_checks": "See local-preflight.json:ordinary selection/config/phase0.016s;native CPU tiny canonical output and CPU/GPU metadata/error0.014s;30 real forecast selections5.584s;two controller/schema/selector checks pass.",
+  "resource_preflight": "Same four cores/one H200/16GiB requested RAM/12GiB RSS/8GiB Go soft cap/512MiB owned device,context extra/2GiB new retained/4GiB scratch/1200s controller/1800s Slurm,no requeue. 30 metadata-only cases across15 configs;two tiny CPU/GPU streamed encodings at384-byte retained pool;45s numerical gate. Existing builds dominate expected2-4min;no principal/disk/algorithm change.",
+  "scheduler_preflight": {
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--output=experiments/streaming-config-selection/slurm-%j.log",
+      "experiments/streaming-config-selection/run.sbatch",
+      "selection-01",
+      "--revision",
+      "a81015a139d4af381dc78550962fa15d19d000b4"
+    ],
+    "stdout": "",
+    "stderr": "sbatch: Job 97029 to start at 2026-12-18T13:19:57 a using 4 processors on nodes gnode11 in partition gpuq\n"
+  }
+}

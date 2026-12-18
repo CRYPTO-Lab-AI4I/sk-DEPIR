@@ -150,3 +150,8 @@ Next retain faster fitting smaller-RAM configurations in shared selection. The
 current table records the verified per-budget forecasts, including small reversals;
 it is not yet a running minimum across allowances. Do not silently smooth data.
 No new full database benchmark is needed to validate this selection improvement.
+
+Shared configuration-selection gate **97030 is submitted**, not yet verified:
+[scope and receipt](../experiments/streaming-config-selection/report.md#submission97030).
+It checks CPU/GPU selected execution and retention of fitting prior calibrations;
+current displayed codec projections remain the verified per-budget97028 values.

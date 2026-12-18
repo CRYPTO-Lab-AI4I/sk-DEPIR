@@ -1783,3 +1783,8 @@ into cache, interpolate unknown costs or enlarge per-config search/model limits.
 A selected client must use the same capped options for encoding. Validate CPU/GPU
 metadata, actual tiny streamed output, and replay the existing forecast configs;
 reuse existing phase data rather than launching full databases.
+
+Shared configuration-selection gate **97030 is submitted**, not yet verified:
+[scope and receipt](../experiments/streaming-config-selection/report.md#submission97030).
+It checks CPU/GPU selected execution and retention of fitting prior calibrations;
+current displayed codec projections remain the verified per-budget97028 values.

@@ -3512,3 +3512,8 @@ peak compilation RSS385.688 MiB:
 [receipt and scope](../experiments/streaming-codec-forecast/report.md#submission97028).
 Four CPU cores,16 GiB requested RAM,zero GPUs on HPC; the main s18 projection row and RAM table now include conditional codec prices;
 API defaults and measured full encoding records remain unchanged.
+
+Shared configuration-selection gate **97030 is submitted**, not yet verified:
+[scope and receipt](../experiments/streaming-config-selection/report.md#submission97030).
+It checks CPU/GPU selected execution and retention of fitting prior calibrations;
+current displayed codec projections remain the verified per-budget97028 values.

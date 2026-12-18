@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 09:20 | STREAM-118 | Handoff | [97028 verified; shared CPU/GPU selection gate97030 submitted](2026-12-18-0920-codex-stream-118-handoff.md) |
 | 2026-12-18 09:05 | STREAM-118 | Started | [Verify97028 and retain faster fitting RAM configurations](2026-12-18-0905-codex-stream-118-started.md) |
 | 2026-12-18 09:02 | STREAM-117 | Handoff | [96928 passed; CPU-only codec forecast97028 submitted](2026-12-18-0902-codex-stream-117-handoff.md) |
 | 2026-12-17 23:38 | STREAM-117 | Started | [Verify96928 and compare explicit codec forecast cohorts](2026-12-17-2338-codex-stream-117-started.md) |

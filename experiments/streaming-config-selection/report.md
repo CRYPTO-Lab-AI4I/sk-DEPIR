@@ -1,6 +1,6 @@
 # Retaining calibrated configurations as RAM grows
 
-STREAM-118, December18,2026 UTC. **Implemented; GPU execution gate pending.**
+STREAM-118, December18,2026 UTC. **Submitted97030; GPU execution gate pending.**
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py), [local metadata preflight](local-preflight.json),
 [shared selector](../../encoding/liftrs-shared/streaming_range_selection.go),
@@ -96,3 +96,14 @@ real retained forecast selections passed5.584 s,without device initialization.
 GPU execution and full immutable job evidence remain pending. README and primary
 RAM/scaling references updated for97028; selection-envelope prices remain separate
 until the admitted gate passes. No full-size latency/RSS claim.
+
+## Submission97030
+
+[Receipt](submission.json), [preflight](submission-preflight.json), expected
+[results](runs/selection-01/) and [Slurm log](slurm-97030.log).
+Frozen sourcea81015a139d4af381dc78550962fa15d19d000b4 includes1548 executable inputs.
+Required source/input/tool paths,fresh namespaces,free space and scheduler admission
+pass. Resources remain one H200/four CPU cores/16 GiB requested RAM with the guards
+above. Local metadata and CPU execution pass; actual GPU execution and full saved
+source/profile/output evidence remain unverified. Ignored notifier registered;
+no post-submission scheduler/log monitoring. No full-size benchmark or default change.
