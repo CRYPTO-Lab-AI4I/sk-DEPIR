@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-18T17:21:48.531695+00:00",
+  "revision": "3eb500e9",
+  "status": "passed",
+  "commands": [
+    "python3 -B -m unittest discover -s experiments/streaming-local-config -p test_build.py",
+    "python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 --backend both --cuda-path /trusted/plugin.so --disk-gib 384 --output experiments/streaming-local-config/readiness/configs",
+    "CGO_ENABLED=0 PIR_LOCAL_CONFIG_TEST_DIR=$PWD/experiments/streaming-local-config/readiness/configs go test ./encoding/liftrs-shared -run ^TestStreamingLocalConfig$ -count=1 -timeout=20s"
+  ],
+  "results": "One focused Python policy check passed;strict paired config/CPU-only and CPU-GPU selection/resource/replay/scenario checks passed0.019 seconds.",
+  "scope": "Metadata-only local configuration delivery;no scheduler job,source/domain I/O,numerical allocation or runtime accuracy validation.",
+  "limitations": "CPU4 HPC workers/one H200 reference;serial/no-extra-cache local projection only. Dummy /trusted/plugin.so is a planning-only example and was not loaded.97172 remains uninspected pending completion notice.",
+  "source_sha256": {
+    "experiments/streaming-local-config/build.py": "43d5ddc642a60b1fca9fad48cd4e06490b867d255e33c77e84561870cc0a5efe",
+    "experiments/streaming-local-config/test_build.py": "2f7ccd51e5567d6e924b8f4503a466e561577655fb4810a7deedc59d4007d66e",
+    "encoding/liftrs-shared/streaming_local_config_test.go": "4bfcfdc15549f8dd541eb12ea17aa4aaff435d304034e54e3831823b0819760a"
+  }
+}

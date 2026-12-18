@@ -91,3 +91,15 @@ PIR_LOCAL_CONFIG_TEST_DIR=/tmp/my-paired-config CGO_ENABLED=0 \
 manifest,commands and checks. Hardware assumptions are projections;the local metadata
 check is not another encoding timing. Full pipeline validation remains the existing
 s17 endpoints and pending97172,not an exhaustive new benchmark matrix.
+
+## Saved configuration verification
+
+Source `3eb500e9`;[command record](readiness/checks.json),[generation log](readiness/generation.log),
+[selection check](readiness/selection.log),[paired configs and manifest](readiness/configs/).
+The single focused public replay passes in0.019 seconds. CPU-only and GPU-offered
+selection both admit/replay their exact plans and reject mixed environments.
+No numerical job launched. `/trusted/plugin.so` is a planning-only example path;
+execution requires the caller's real trusted plugin. Generation initially caught
+an invalid zero model-case host cap;export now carries the positive budget-derived
+cap in both variant and case,verified by strict loading. This is a fixed generator
+bug,not a reason to run another numerical experiment.

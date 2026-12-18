@@ -1,0 +1,46 @@
+{
+  "scope": "Explicit local transpose-only projection configs,not calibrated fastest arbitrary-hardware policies.",
+  "revision": "3eb500e98fb89f19500ff7b533ed0f491e1261ce",
+  "environment": "projected-HPC-four-workers-local-xfs-s18-advised-eviction;no-extra-cache;serial-readers",
+  "configurations": [
+    {
+      "path": "s18-cpu.json",
+      "backend": "cpu",
+      "local_seconds": 238287.89938290263,
+      "transpose_ledger": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 27941.480706048,
+        "shuffle_proxy_seconds": 11192.940896256001,
+        "seconds": 39134.421602304006,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      }
+    },
+    {
+      "path": "s18-cuda.json",
+      "backend": "cuda",
+      "local_seconds": 110951.10173749646,
+      "transpose_ledger": {
+        "prefix_elements": 34359738368,
+        "tile_pair_equivalents": 57344.0,
+        "tile_seconds": 27941.480706048,
+        "shuffle_proxy_seconds": 11192.940896256001,
+        "seconds": 39134.421602304006,
+        "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase."
+      }
+    }
+  ],
+  "sources": {
+    "experiments/streaming-local-stride/runs/stride-01/analysis.json": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+    "experiments/streaming-local-config/build.py": "43d5ddc642a60b1fca9fad48cd4e06490b867d255e33c77e84561870cc0a5efe",
+    "experiments/streaming-local-reads/sensitivity.py": "b7b8d96ff8ad8953fc2718d6670f265e060bdbaf56b45fc2906b8d47c53c4730",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd"
+  },
+  "limitations": [
+    "CPU reference4 HPC workers;GPU reference1H200,not consumer hardware.",
+    "No extra application cache is offered;more RAM does not invent a local cache speedup.",
+    "Serial readers until pending integration evidence is verified;no new default.",
+    "Streamed final output retains internal random-access private work files."
+  ]
+}
