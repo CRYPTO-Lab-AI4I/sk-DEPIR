@@ -225,3 +225,10 @@ is disabled,not secretly priced with NFS response. Disk layouts stay compact
 concurrency before another full-cost model is offered as selector calibration.
 [Exact ledger and limitations](../experiments/streaming-local-reads/report.md#existing-transpose-only-storage-sensitivity),
 [raw scenario output](../experiments/streaming-local-reads/storage-sensitivity.json).
+
+
+Concurrent-read probe **97113 passed**: [actual-stride1/4/16 timings](../experiments/streaming-local-reads/report.md#verified-result97113).
+At s18,four readers reduce warm40-MiB reads32→9 ms;16 reduce advised reads425→71 ms.
+[Explicit production transpose readers](../experiments/streaming-transpose-readers/report.md)
+now admit extra host storage and retain serial defaults;paired CPU/GPU validation
+is pending. No new full-encoding forecast gain is priced from these I/O ratios.

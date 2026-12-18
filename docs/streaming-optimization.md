@@ -2011,4 +2011,23 @@ default change. Promote only after useful timing evidence and paired CPU/GPU
 integration/admission work. A separate transpose-only no-cache storage sensitivity
 is published now without NFS cache response or multiplying whole bounded ratios.
 
-Concurrent local-read diagnostic **97113 submitted**: [receipt, resources and result paths](../experiments/streaming-local-reads/report.md#submission97113). Experimental helper only;production read concurrency and main NFS forecasts remain unchanged.
+Concurrent local-read diagnostic **97113 passed**: [actual-stride evidence](../experiments/streaming-local-reads/report.md#verified-result97113). Production integration now proceeds separately;main NFS forecasts remain unchanged.
+
+
+Concurrent-read probe **97113 passed**: [actual-stride1/4/16 timings](../experiments/streaming-local-reads/report.md#verified-result97113).
+At s18,four readers reduce warm40-MiB reads32→9 ms;16 reduce advised reads425→71 ms.
+[Explicit production transpose readers](../experiments/streaming-transpose-readers/report.md)
+now admit extra host storage and retain serial defaults;paired CPU/GPU validation
+is pending. No new full-encoding forecast gain is priced from these I/O ratios.
+
+
+### Shared configurable transpose reader pool (STREAM-129)
+
+97113 supports explicit bounded read concurrency,but not a universal count. Add
+per-transform2..16 readers,serial0/1 defaults,CLI flag and host admission. Keep
+serial/concurrent conversion shared;aggregate counters on the main caller,join
+errors and preserve paired-tile overwrite ordering. Report dedicated reserve in
+complete plans and bind the option in runtime-model identity. Current source-only
+unit/CLI/native-cache tests pass;next compare0/4/16 in actual CPU/GPU coefficient
+execution on local files,retain payloads/profiles,and run focused race checks in
+the allocation. Do not select defaults or price whole gains before that evidence.

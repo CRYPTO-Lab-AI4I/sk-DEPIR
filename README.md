@@ -18,6 +18,10 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
+concurrent host reads for CPU/GPU reuse encoding;serial remains default.
+[Usage,admission and current validation limits](docs/streaming-client.md#explicit-in-place-transpose-readers).
+
 The [RAM/runtime forecast table](docs/encoding-budget-forecasts.md) compares
 CPU-only and GPU-assisted streaming encoding through s=18, including explicit
 CPU arithmetic choices and their uncertainty. [Runtime arithmetic validation](experiments/streaming-runtime-arithmetic/report.md#verified-result96891)
@@ -1341,4 +1345,11 @@ At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted privat
 cache advice. Next: [experimental1/4/16 in-flight row reads](experiments/streaming-local-reads/report.md).
 No production concurrency/default change;NFS-based budget forecasts stay separate.
 
-Concurrent local-read diagnostic **97113 submitted**; [resources and result paths](experiments/streaming-local-reads/report.md#submission97113).
+Concurrent local-read diagnostic **97113 passed**; [actual-stride timings](experiments/streaming-local-reads/report.md#verified-result97113).
+
+
+Concurrent-read probe **97113 passed**: [actual-stride1/4/16 timings](experiments/streaming-local-reads/report.md#verified-result97113).
+At s18,four readers reduce warm40-MiB reads32→9 ms;16 reduce advised reads425→71 ms.
+[Explicit production transpose readers](experiments/streaming-transpose-readers/report.md)
+now admit extra host storage and retain serial defaults;paired CPU/GPU validation
+is pending. No new full-encoding forecast gain is priced from these I/O ratios.

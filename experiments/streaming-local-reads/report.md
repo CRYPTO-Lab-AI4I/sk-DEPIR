@@ -1,6 +1,6 @@
 # Concurrent row reads for local streaming work files
 
-STREAM-128, December18,2026 UTC. Experimental helper ready; job **97113 submitted**.
+STREAM-128, December18,2026 UTC. **Verified97113**; all concurrency/coordinate/source/payload controls passed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared test helper](../../encoding/liftrs-shared/streaming_strided_io_test.go),
@@ -111,3 +111,36 @@ Results:`runs/reads-01/`;log:`slurm-97113.log`.
 Frozen tiny Go serial/concurrent coordinate/inverse/error-join checks passed.
 Four cores,zero GPUs,16 GiB requested RAM and all declared guards remain active.
 Ignored completion notifier registered;no scheduler/log monitoring or result claim.
+
+## Verified result97113
+
+[Receipt](submission.json), [results](runs/reads-01/results.json),
+[analysis](runs/reads-01/analysis.json), [all12 cases](runs/reads-01/cases.json),
+[Slurm log](slurm-97113.log). Source `ae96da54de4cf4ba66e86135f8551b1cda1b8454`.
+All12 cases/24 passes verify every active coordinate and inverse;1595 frozen source
+inputs,binary/profile and12 captured40-MiB payloads verify against the independent
+full pattern. Six commands exit0,no guards. Controller40.465 seconds;numerical9.701
+seconds;maximum numerical RSS145.039 MiB,maximum command RSS302.285 MiB(build).
+HPC4 CPU cores,zero GPUs,16 GiB requested RAM;local XFS. Active payload480 MiB and
+recipes retained outside Git;one2.5-GiB maximum regenerable sparse scratch band.
+
+Times below average forward/inverse read cost for40 MiB;all advice errno0,not a
+cold-device guarantee. Unchanged layout/write/fsync are retained in the raw rows.
+
+| Field / mode |1 reader |4 readers |16 readers |
+|---|---|---|---|
+|s17 / warm |33.72 ms |8.84 ms |10.46 ms |
+|s17 / advised-eviction |423.22 ms |133.53 ms |75.06 ms |
+|s18 / warm |32.19 ms |8.75 ms |9.49 ms |
+|s18 / advised-eviction |425.44 ms |136.40 ms |71.37 ms |
+
+Four readers give about3.7x warm read throughput versus serial;16 give about6x
+advised-eviction read throughput. Four is slightly faster than16 when warm.
+No universal optimum or full encoding gain follows. Memory/queue/runtime costs
+above are explicit;warm/advised device-cache and same-band locality limitations remain.
+
+Proceed with [explicit production transpose readers](../streaming-transpose-readers/report.md),
+serial defaults,resource admission and exact cost binding. Validate both CPU/GPU
+coefficient paths and native cached views before any automatic policy/default or
+complete-runtime claim. The earlier transpose-only sensitivity remains separate
+and uses serial97103 rates;it has not silently gained the measured reader speedup.

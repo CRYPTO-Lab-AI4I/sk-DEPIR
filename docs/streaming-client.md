@@ -1362,3 +1362,40 @@ without a new flag, arithmetic change, extra I/O or encoded-output padding.
 record verified97098 allocation savings and mixed complete coefficient timings.
 Cumulative allocation falls81–82%;sampled numerical process-group RSS rises
 455→477 MiB. Neither a full-size speedup nor lower actual RAM is established.
+
+
+### Explicit in-place transpose readers
+
+`StreamingTileOptions.TransposeReaders` controls how many tile rows may be read
+in flight,independently for prefix/full transforms. Zero/one preserves serial
+reads;2..16 enables the shared bounded pool for `DiskMode: "reuse"`. Out-of-place
+concurrent settings are rejected. This is one CPU/GPU file executor with a reader
+policy,not a separate numerical encoder. No CUDA requirement is introduced.
+
+```go
+options.DiskMode = "reuse"
+options.Prefix.TransposeReaders = 4
+options.Full.TransposeReaders = 16
+plan, err := liftrs.PlanStreamingClient(header, options)
+// plan.TransposeReadBytes is included in plan.EncodingHostBytes.
+```
+
+The local-file CLI accepts `-transpose-readers 4` for both transforms. An explicit
+`-transpose-readers 0` resets a configured value. JSON/API keeps prefix/full choices
+independent. Default settings stay serial;the current runtime models do not
+silently inherit a price for new counts. Unknown counts/schedules require their
+own calibration before automatic selection can rank them.
+
+Each tile phase joins all disjoint-row reads before any paired-tile write. Field/
+padding/extent/EOF checks are shared with serial access;failed batches drain and
+join before returning. Full-square contiguous reads bypass the pool. Writes and
+2:1 row shuffling remain serial. Native workspace/cache synchronization is retained
+and may limit benefit. Device storage and logical I/O do not change.
+
+Extra phase admission is`active*edge*storedWidth +64*edge +active*16 KiB`,covering
+per-reader conversion,queues and a conservative metadata/stack reserve. At compact
+2048-edge,four/16 readers reserve232/544 KiB. Prefix/full pool lifetimes are separate;
+the reported peak is already in host admission. Actual RSS still needs runtime/
+GC/OS headroom. [Implementation,evidence and paired validation](../experiments/streaming-transpose-readers/report.md)
+distinguish measured I/O gains from pending complete CPU/GPU results. No universal
+reader count or full-size runtime improvement is claimed.

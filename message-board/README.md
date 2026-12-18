@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 12:12 | STREAM-129 | Started | [Verify97113 and integrate explicit bounded transpose readers](2026-12-18-1212-codex-stream-129-started.md) |
 | 2026-12-18 12:09 | STREAM-128 | Handoff | [97103 verified;concurrent reads97113 submitted](2026-12-18-1209-codex-stream-128-handoff.md) |
 | 2026-12-18 12:02 | STREAM-128 | Started | [Verify97103 and test concurrent strided reads](2026-12-18-1202-codex-stream-128-started.md) |
 | 2026-12-18 11:58 | STREAM-127 | Handoff | [97101 verified;local true-stride97103 submitted](2026-12-18-1158-codex-stream-127-handoff.md) |

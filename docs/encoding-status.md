@@ -3598,3 +3598,10 @@ s18 CPU59.77/68.54 hours and GPU24.40/33.17 hours. These are **not full-run resu
 bounds or best-RAM predictions**. Prefix shuffle and locality transfer remain
 assumptions;[separate table,ledger and limits](encoding-budget-forecasts.md#local-transpose-only-sensitivity-without-extra-cache).
 No full s18 encoding has been run.
+
+
+Concurrent-read probe **97113 passed**: [actual-stride1/4/16 timings](../experiments/streaming-local-reads/report.md#verified-result97113).
+At s18,four readers reduce warm40-MiB reads32→9 ms;16 reduce advised reads425→71 ms.
+[Explicit production transpose readers](../experiments/streaming-transpose-readers/report.md)
+now admit extra host storage and retain serial defaults;paired CPU/GPU validation
+is pending. No new full-encoding forecast gain is priced from these I/O ratios.
