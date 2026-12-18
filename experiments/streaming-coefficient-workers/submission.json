@@ -1,0 +1,23 @@
+{
+  "job_id": "97087",
+  "name": "workers-01",
+  "recorded_utc": "2026-12-18T10:52:50.475783+00:00",
+  "revision": "237e7781e5d8aac32cd47a86694d4ac52f863782",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-coefficient-workers/slurm-%j.log",
+    "experiments/streaming-coefficient-workers/run.sbatch",
+    "workers-01",
+    "--revision",
+    "237e7781e5d8aac32cd47a86694d4ac52f863782"
+  ],
+  "results": "experiments/streaming-coefficient-workers/runs/workers-01",
+  "log": "experiments/streaming-coefficient-workers/slurm-97087.log",
+  "cache": ".cache/liftrs/streaming-coefficient-workers/workers-01",
+  "resources": "4 CPU cores,one H200,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned GPU cap plus context,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded one-GPU/four-core budget. User authorized obvious continuation and paired CPU/GPU optimization validation. Native1/2/4 workers use the same allocation.",
+  "scope": "24 bounded five-FFT coefficient cases at real fields17/18,CPU/GPU,zero/partial serialized cache. Same clmul/union/native-codec scalar small-batch path,only native workers differ. Full oracle/hash/I/O/device/profile proofs. No full database or new default.",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

@@ -1,6 +1,6 @@
 # Native worker response of streaming coefficients
 
-STREAM-122,December18,2026 UTC. Prepared;not yet submitted.
+STREAM-122,December18,2026 UTC. Submitted **97087**;numerical results pending.
 [Runner](run.py),[scheduler wrapper](run.sbatch),[analyzer](analyze.py),
 [controller regression](test_controller.py),
 [shared coefficient fixture](../../encoding/liftrs-shared/streaming_coupled_profile_test.go).
@@ -91,3 +91,14 @@ bindings,each payload checksum and all24 cases. Local preflight checks the1/2/4
 selector,invalid worker rejection,tiny CPU oracle and directory independence;
 controller tests ensure worker/hash proofs reject tampering. No unmeasured complete
 runtime or new automatic default is claimed.
+
+## Submission97087
+
+[Receipt](submission.json),[frozen-source preflight](submission-preflight.json),
+[local checks](local-preflight.json). Source `237e7781e5d8aac32cd47a86694d4ac52f863782`.
+Results:`runs/workers-01/`;log:`slurm-97087.log`. All declared guards remain active.
+Frozen-source tiny CPU oracle and1/2/4 selector checks pass;GPU numerical validation
+is deferred to this admitted allocation. Two controller regressions pass. The local
+preflight caught and fixed reused fixture directories before submission;each tiny
+worker case now owns its own deterministic fixture. No production kernel changes.
+Ignored completion notifier registered;no scheduler/log polling or result claim.

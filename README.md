@@ -53,6 +53,7 @@ default. The [qualified phase-informed forecasts](experiments/streaming-phase-fo
 retaining legacy controls and separating cache response from native computation.
 Next: [CPU/GPU native-worker response](experiments/streaming-coefficient-workers/report.md),
 using bounded coefficient operations rather than another full database.
+Job **97087 submitted**;[resources and result location](experiments/streaming-coefficient-workers/report.md#submission97087).
 
 
 **s=18 preprocessing passed job 85695**, completed **December 5, 2026 at

@@ -1872,3 +1872,5 @@ kernel speedup. Reuse independent oracle,profiles,hash proofs and launch guards.
 This resolves whether the next effort should target existing parallel computation
 or work insensitive to native workers. No full-size run,resource increase,default
 change or8/16-worker price is inferred. Keep actual-width geometry limits visible.
+
+Worker comparison **97087 submitted**:[resources,receipt and evidence location](../experiments/streaming-coefficient-workers/report.md#submission97087). No results inspected;forecast worker coverage stays four until verified.
