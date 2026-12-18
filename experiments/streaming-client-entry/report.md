@@ -74,3 +74,11 @@ and[revision/commands/source seals](results/checks.json) make the check reviewab
 [Application usage](../../docs/streaming-client.md#single-selection-and-encoding-entry-point)
 explains the contracts and remaining hardware/model limits. Full s18 remains unrun;
 selection is fastest only among admitted priced offered configurations.
+
+## Saved outcome
+
+Source `acfd5a66`;ordinary focused suite passes0.016 seconds,native suite0.030 seconds.
+These are test execution summaries,not encoding benchmark numbers. Exact commands,
+source seals and skipped GPU-rerun rationale are in[checks.json](results/checks.json).
+No new Slurm job. Existing preprocessing/profiles remain intact. README and client/
+transport/design/reference documents link the composed API and resource contracts.

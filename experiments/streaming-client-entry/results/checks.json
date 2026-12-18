@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-18T17:39:44.155171+00:00",
+  "revision": "acfd5a66f0ce09487df0b90aa69ef3d25f3faf67",
+  "status": "passed",
+  "environment": "HPC;Go1.27.3;GOMAXPROCS2;ordinary CGO disabled/native gcc14.2.0;no GPU allocation.",
+  "commands": [
+    "bash experiments/streaming-client-entry/run.sh ordinary",
+    "module load gcc/14.2.0; bash experiments/streaming-client-entry/run.sh native"
+  ],
+  "outcomes": {
+    "ordinary": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.016s\n",
+    "native": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.030s\n"
+  },
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_encode.go": "6d9267158b2be8643f408147f26cb5aeed9af1a52d15d45a3860e8fd2bdf948e",
+    "encoding/liftrs-shared/streaming_range_selection.go": "888e883d14fef15d9072ead3732133eed4f9866ea322c883ea56fcdd5421c55d",
+    "encoding/liftrs-shared/streaming_encode_test.go": "29aaee869700997c5c04ee7164a7c9963c5a1d2e5ad67baa5015e6ba95c15025",
+    "encoding/liftrs-shared/streaming_encode_cpp_test.go": "89455e71dc8a954e8aaea876d8031c7a6584c7b314dac5ee83b9828738e0ee41",
+    "experiments/streaming-client-entry/run.sh": "1906adf30223c15c916ff0a3dfeb542ea8338ec8de144700fde21148f450b922"
+  },
+  "coverage": "Preview/resource/backend selection,no preview side effects,callback/workspace pre-delegation abort,existing selector compatibility;tiny CPU canonical output,exact reported/executed plan,retained private files,and ambiguous Commit failure with no Abort.",
+  "limits": "GPU numerical execution not rerun:shared orchestration tested by CPU integration and both compute choices by metadata;unchanged GPU kernels/storage already validated97172. No benchmark or full-size run,CPU profile or new scheduler job.",
+  "source_note": "Final comments/error wording normalized after focused tests;orchestration logic unchanged."
+}
