@@ -104,6 +104,9 @@ func profileTransposeStorage(t *testing.T, dir string, rows, columns, edge uint6
 			stats, e := transposeFileInPlaceObserved(plan, region, notice, observed)
 			elapsed := time.Since(began).Seconds()
 			passes, calls := uint64(1), rows*columns/edge
+			if edge == min(rows, columns) {
+				calls = rows * columns / (edge * edge)
+			}
 			if rows != columns {
 				passes = 2
 				calls += 2 * min(rows, columns)

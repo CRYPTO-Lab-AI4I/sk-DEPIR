@@ -35,12 +35,18 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 	if (p.Rows != p.Columns && max(p.Rows, p.Columns) != 2*c) || c%edge != 0 {
 		return stats, fmt.Errorf("in-place square/2:1 tiled shape")
 	}
-	read := func(raw []byte, offset uint64) error {
+	read := func(raw []byte, offset uint64, conversion []byte) error {
 		var began time.Time
 		if observed {
 			began = time.Now()
 		}
-		n, e := region.ReadAt(raw, int64(offset))
+		var n int
+		var e error
+		if conversion != nil {
+			n, e = region.readFieldsBuffer(raw, int64(offset), conversion)
+		} else {
+			n, e = region.ReadAt(raw, int64(offset))
+		}
 		if observed {
 			stats.Read += time.Since(began)
 		}
@@ -54,12 +60,18 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 		}
 		return nil
 	}
-	write := func(raw []byte, offset uint64) error {
+	write := func(raw []byte, offset uint64, conversion []byte) error {
 		var began time.Time
 		if observed {
 			began = time.Now()
 		}
-		n, e := region.WriteAt(raw, int64(offset))
+		var n int
+		var e error
+		if conversion != nil {
+			n, e = region.writeFieldsBuffer(raw, int64(offset), conversion)
+		} else {
+			n, e = region.WriteAt(raw, int64(offset))
+		}
 		if observed {
 			stats.Write += time.Since(began)
 		}
@@ -89,12 +101,13 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 	shuffle := func(inverse bool) error {
 		seen := make([]bool, 2*c)
 		carry, next := make([]byte, c*p.Width), make([]byte, c*p.Width)
+		conversion := transposeFieldScratch(region, c*p.Width)
 		for leader := uint64(0); leader < 2*c; leader++ {
 			if seen[leader] {
 				continue
 			}
 			current := leader
-			if e := read(carry, current*c*p.Width); e != nil {
+			if e := read(carry, current*c*p.Width, conversion); e != nil {
 				return e
 			}
 			for {
@@ -103,11 +116,11 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 					target = (current%2)*c + current/2
 				}
 				if target != leader {
-					if e := read(next, target*c*p.Width); e != nil {
+					if e := read(next, target*c*p.Width, conversion); e != nil {
 						return e
 					}
 				}
-				if e := write(carry, target*c*p.Width); e != nil {
+				if e := write(carry, target*c*p.Width, conversion); e != nil {
 					return e
 				}
 				seen[current] = true
@@ -129,12 +142,17 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 	// Limit lifetime of paired tiles before allocating shuffle row buffers.
 	err = func() error {
 		a, b := make([]byte, edge*edge*p.Width), make([]byte, edge*edge*p.Width)
+		transfer := edge * p.Width
+		if edge == c {
+			transfer = edge * edge * p.Width
+		}
+		conversion := transposeFieldScratch(region, transfer)
 		load := func(raw []byte, base, r, col uint64) error {
 			if edge == c {
-				return read(raw, base*p.Width)
+				return read(raw, base*p.Width, conversion)
 			} // One contiguous square, not c separate row reads.
 			for j := uint64(0); j < edge; j++ {
-				if e := read(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width); e != nil {
+				if e := read(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width, conversion); e != nil {
 					return e
 				}
 			}
@@ -142,10 +160,10 @@ func transposeFileInPlaceObserved(p fileTransposePlan, region fileRegion, notice
 		}
 		save := func(raw []byte, base, r, col uint64) error {
 			if edge == c {
-				return write(raw, base*p.Width)
+				return write(raw, base*p.Width, conversion)
 			}
 			for j := uint64(0); j < edge; j++ {
-				if e := write(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width); e != nil {
+				if e := write(raw[j*edge*p.Width:(j+1)*edge*p.Width], (base+(r+j)*c+col)*p.Width, conversion); e != nil {
 					return e
 				}
 			}
@@ -231,4 +249,15 @@ func transposeSquareSlots(raw []byte, edge, width uint64) {
 			}
 		}
 	}
+}
+
+// Keep conversion storage inside each tile/shuffle lifetime. Its size equals the
+// largest transfer that previously allocated a temporary buffer on every call;
+// it does not add another tile or retain tile staging through the row shuffle.
+// A native workspace already serves native byte views without this conversion.
+func transposeFieldScratch(region fileRegion, nativeBytes uint64) []byte {
+	if region.fieldBits == 0 || region.native != nil {
+		return nil
+	}
+	return make([]byte, region.storedBytes(nativeBytes))
 }

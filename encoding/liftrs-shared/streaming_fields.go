@@ -169,6 +169,17 @@ func (r fileRegion) storedBytes(bytes uint64) uint64 {
 	return bytes / p.native * p.stored
 }
 func (r fileRegion) readFields(native []byte, offset int64) (int, error) {
+	return r.readFieldsBuffer(native, offset, nil)
+}
+
+// A supplied buffer must be disjoint from native and is borrowed synchronously.
+// Nil retains the existing allocation policy. Padding and error checks are
+// shared, so buffer reuse cannot weaken field validation or change file offsets.
+func (r fileRegion) readFieldsBuffer(native []byte, offset int64, buffer []byte) (int, error) {
+	if offset < 0 || uint64(offset) > r.bytes || uint64(len(native)) > r.bytes-uint64(offset) {
+		return 0, io.ErrUnexpectedEOF
+	}
+
 	p, e := newFieldByteLayout(r.fieldBits)
 	if e != nil {
 		return 0, e
@@ -176,7 +187,14 @@ func (r fileRegion) readFields(native []byte, offset int64) (int, error) {
 	if uint64(offset)%p.native != 0 || uint64(len(native))%p.native != 0 {
 		return 0, fmt.Errorf("field read alignment")
 	}
-	raw := make([]byte, r.storedBytes(uint64(len(native))))
+	size := r.storedBytes(uint64(len(native)))
+	if buffer == nil {
+		buffer = make([]byte, size)
+	}
+	if uint64(len(buffer)) < size {
+		return 0, fmt.Errorf("field conversion buffer too small")
+	}
+	raw := buffer[:size]
 	n, e := r.readPhysical(raw, int64(r.offset+r.storedBytes(uint64(offset))))
 	if n != len(raw) || (e != nil && e != io.EOF) {
 		if e == nil {
@@ -190,6 +208,16 @@ func (r fileRegion) readFields(native []byte, offset int64) (int, error) {
 	return len(native), nil
 }
 func (r fileRegion) writeFields(native []byte, offset int64) (int, error) {
+	return r.writeFieldsBuffer(native, offset, nil)
+}
+
+// The full source is encoded and validated before the first backing write,
+// including on a reused buffer. Invalid values never mutate the private file.
+func (r fileRegion) writeFieldsBuffer(native []byte, offset int64, buffer []byte) (int, error) {
+	if offset < 0 || uint64(offset) > r.bytes || uint64(len(native)) > r.bytes-uint64(offset) {
+		return 0, io.ErrShortWrite
+	}
+
 	p, e := newFieldByteLayout(r.fieldBits)
 	if e != nil {
 		return 0, e
@@ -197,7 +225,14 @@ func (r fileRegion) writeFields(native []byte, offset int64) (int, error) {
 	if uint64(offset)%p.native != 0 || uint64(len(native))%p.native != 0 {
 		return 0, fmt.Errorf("field write alignment")
 	}
-	raw := make([]byte, r.storedBytes(uint64(len(native))))
+	size := r.storedBytes(uint64(len(native)))
+	if buffer == nil {
+		buffer = make([]byte, size)
+	}
+	if uint64(len(buffer)) < size {
+		return 0, fmt.Errorf("field conversion buffer too small")
+	}
+	raw := buffer[:size]
 	if e = p.encode(native, raw); e != nil {
 		return 0, e
 	} // Validate entire tile before mutating its private backing.

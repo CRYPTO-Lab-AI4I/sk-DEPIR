@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-18T11:30:49.794313+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_fields.go": "705efea34324c38611817b481a2947e8ea0cec00c60a6c87edcc6440135f84e6",
+    "encoding/liftrs-shared/streaming_inplace.go": "d9daa650bd12235a400293d580ff14b366ed6f0ae9730b8eae168516218e51a9",
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "d796922e8309afc1e773fe34a4569674221ac0db6cc06a0a6e7c53aeee36b7f7",
+    "encoding/liftrs-shared/streaming_fields_buffer_test.go": "57581f075871a3becdf3f94d95652a34e98e38402cc77d02eff214d3af963e9f",
+    "encoding/liftrs-shared/streaming_transpose_storage_test.go": "a0240f25d683169c9a42b3261f60dee20aedb4c0e31e9b426611a8fc6db4780c",
+    "experiments/streaming-transpose-buffer/run.py": "de7a5fed2c7b7f6b9987a8ff0faebb6e003c5abf907319689216dc707f75aaa7",
+    "experiments/streaming-transpose-buffer/analyze.py": "b56207420f0500f5e0188d6961eba50815e432c4203a6073cd7c38e62f88830c",
+    "experiments/streaming-transpose-buffer/test_controller.py": "583c2aa0ca84ef73a2be8c9671b6f43d089af39627dbf930a34032823411aceb"
+  },
+  "ordinary_check": {
+    "command": "CGO_ENABLED=0 go test ./encoding/liftrs-shared -run ^TestStreaming(FieldConversionBuffer|BufferedTranspose|TransposeStorageCPU|SquareSlots|DiskReuseTranspose|ByteFields.*|FileTranspose.*)$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.028s\n"
+  },
+  "native_cpu_check": {
+    "command": "go test -tags liftrs_cpp ./encoding/liftrs-shared -run ^TestStreaming(FieldConversionBuffer|BufferedTranspose|CoupledWorkersCPU)$ -count=1 -timeout=20s",
+    "output": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.032s\n"
+  },
+  "controller": "Two tests pass:exact scratch-factory substitution and coefficient/hash/worker/traffic controls. run.py --check,bash syntax and git diff --check pass.",
+  "scope": "Local tiny Go/native CPU proofs;GPU numerical path deferred to admitted paired allocation. No complete database run or allocation/runtime gain measured here."
+}
