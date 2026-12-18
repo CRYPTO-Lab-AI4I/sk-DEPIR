@@ -1,6 +1,6 @@
 # Reuse of compact transpose conversion buffers
 
-STREAM-125, December18,2026 UTC. Implemented; paired CPU/GPU job **97098 submitted**.
+STREAM-125, December18,2026 UTC. **Verified97098**; correctness and allocation savings pass; runtime remains mixed.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared field transfers](../../encoding/liftrs-shared/streaming_fields.go),
@@ -102,3 +102,44 @@ Results: `runs/buffer-01/`; log: `slurm-97098.log`.
 Frozen ordinary Go field/padding/buffer/inverse/file tests passed before submission.
 Resources remain the admitted four cores/one H200/16 GiB host and guards above.
 Ignored completion notifier registered; no scheduler/log monitoring or result claim.
+
+## Verified result97098
+
+[Receipt](submission.json), [results](runs/buffer-01/results.json),
+[analysis](runs/buffer-01/analysis.json), [all16 cases](runs/buffer-01/cases.json),
+[Slurm log](slurm-97098.log). Source `96c71cb9a81315297dba3cd55f9f6e57deb56b53`.
+All coefficient/oracle/hash/codec/I/O/device/cache controls and exact factory-policy
+substitution proofs pass.1581 frozen source inputs/48 payloads verified;22 commands
+exit0, no guards. Controller363.931 seconds. Owned GPU14.138 MiB plus context;
+retained raw payload601.600 MiB. HPC4 CPU cores/one H200/16 GiB requested RAM.
+
+| Field / backend / cache | Per-transfer allocation: runtime | Reused buffer: runtime | Cumulative Go allocation before→after |
+|---|---|---|---|
+|s17 / cpu / 0% |12.429 seconds |12.611 seconds |496.53→90.55 MiB |
+|s17 / cuda / 0% |9.677 seconds |9.831 seconds |496.49→90.52 MiB |
+|s17 / cpu / 30% |12.011 seconds |12.082 seconds |502.67→96.71 MiB |
+|s17 / cuda / 30% |6.842 seconds |6.837 seconds |502.48→96.50 MiB |
+|s18 / cpu / 0% |13.222 seconds |12.330 seconds |496.53→90.55 MiB |
+|s18 / cuda / 0% |12.153 seconds |9.762 seconds |496.50→90.53 MiB |
+|s18 / cpu / 16% |12.167 seconds |12.292 seconds |499.84→93.85 MiB |
+|s18 / cuda / 16% |8.263 seconds |8.298 seconds |499.68→93.71 MiB |
+
+Go allocated bytes fall81–82% on both backends, about406 MiB per measured coefficient
+operation; allocation counts also fall sharply. **These are cumulative bytes, not
+peak RAM savings.** Sampled numerical process-group RSS rises455.012→477.230 MiB;
+maximum command RSS662.578 MiB(build). The same admitted principal footprint and
+I/O are retained, but this run does not demonstrate lower actual RSS.
+
+CPU complete time changes range6.75% lower to1.46% higher; GPU ranges19.68% lower to
+1.59% higher. The largest apparent GPU gain accompanies an unusually slow baseline
+transpose; fixed-order NFS/cache variation prevents attributing it to buffer reuse.
+Do not price a full-encoding speedup. Retain the source-confirmed allocation reuse
+without a larger buffer/admission cap; native storage/workspace paths and field
+validation remain unchanged. CPU/GPU correctness is established, not a full-size
+runtime or total-memory bound.
+
+Next [same-code shared/local workspace comparison](../streaming-workspace-filesystem/report.md)
+checks the storage environment before further loop work. Client work files are
+intended to be local; current HPC anchors use shared NFS. Keep97080 complete forecasts
+unchanged until applicable phase/geometry/environment evidence supports another
+explicit scenario. Reusable caches and all profiles remain retained.

@@ -1359,4 +1359,6 @@ writes. Supplied staging is synchronous and disjoint from native data; no pointe
 is retained by the field view. Both CPU/GPU client paths use the shared transpose,
 without a new flag, arithmetic change, extra I/O or encoded-output padding.
 [Paired validation and limitations](../experiments/streaming-transpose-buffer/report.md)
-record actual allocation/runtime costs; complete-runtime benefit remains unmeasured.
+record verified97098 allocation savings and mixed complete coefficient timings.
+Cumulative allocation falls81–82%;sampled numerical process-group RSS rises
+455→477 MiB. Neither a full-size speedup nor lower actual RAM is established.

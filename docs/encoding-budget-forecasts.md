@@ -176,3 +176,10 @@ forward/inverse pair than native files. This is cumulative allocation, **not RAM
 required by the client**. Next: [phase-owned conversion buffer reuse](../experiments/streaming-transpose-buffer/report.md),
 with the existing maximum-transfer footprint and paired CPU/GPU validation.
 Complete s18 runtime projections remain unchanged pending applicable evidence.
+
+
+Conversion-buffer validation **97098 passed**: [allocation/runtime/RSS results](../experiments/streaming-transpose-buffer/report.md#verified-result97098).
+Cumulative Go allocation falls81–82% on both backends; complete runtime is mixed
+and sampled peak RSS rises455→477 MiB. No full-size speedup or RAM saving is claimed.
+Next: [same-code shared/local workspace comparison](../experiments/streaming-workspace-filesystem/report.md)
+before further loop tuning. Current complete-cost projections remain unchanged.

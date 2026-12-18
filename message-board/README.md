@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-18 11:40 | STREAM-126 | Started | [Verify97098 and compare shared/local workspace storage](2026-12-18-1140-codex-stream-126-started.md) |
 | 2026-12-18 11:32 | STREAM-125 | Handoff | [97094 verified;conversion-buffer validation97098 submitted](2026-12-18-1132-codex-stream-125-handoff.md) |
 | 2026-12-18 11:26 | STREAM-125 | Started | [Verify97094 and reuse compact transpose conversion buffers](2026-12-18-1126-codex-stream-125-started.md) |
 | 2026-12-18 11:23 | STREAM-124 | Handoff | [97090 verified;host transpose diagnostic97094 submitted](2026-12-18-1123-codex-stream-124-handoff.md) |

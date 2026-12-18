@@ -1942,4 +1942,26 @@ same CPU/GPU coefficient operation with an exact factory-policy control. Record
 cumulative Go allocation and complete phase/runtime/resource effects separately.
 No larger tile, budget increase, full database run or forecast gain is assumed.
 
-Paired conversion-buffer job **97098 submitted**: [receipt, resources and result paths](../experiments/streaming-transpose-buffer/report.md#submission97098). Allocated-byte savings and runtime will be reported separately;no new complete forecast gain is priced.
+Paired conversion-buffer job **97098 passed**: [allocation and mixed timing evidence](../experiments/streaming-transpose-buffer/report.md#verified-result97098). No new complete forecast gain is priced.
+
+
+Conversion-buffer validation **97098 passed**: [allocation/runtime/RSS results](../experiments/streaming-transpose-buffer/report.md#verified-result97098).
+Cumulative Go allocation falls81–82% on both backends; complete runtime is mixed
+and sampled peak RSS rises455→477 MiB. No full-size speedup or RAM saving is claimed.
+Next: [same-code shared/local workspace comparison](../experiments/streaming-workspace-filesystem/report.md)
+before further loop tuning. Current complete-cost projections remain unchanged.
+
+
+### Private workspace filesystem response (STREAM-126)
+
+97098 removes repeated allocation but leaves mixed complete timing. Compare the
+same current implementation on shared NFS and node-local private files,with fixed
+workers/options,CPU/GPU,field17/18 and zero/partial cache. Check the actual node's
+mounts and free scratch first;skip numerical work if no distinct local filesystem
+exists. Keep logs/profiles shared;copy/hash local payloads into admitted durable
+storage after measurement and report persistence separately. The client already
+accepts its workspace directory;no production API or algorithm change is needed.
+This addresses storage-model uncertainty relevant to commodity clients,not another
+full database benchmark. Warm local files do not establish cold SSD/consumer or
+physical low-RAM costs. Existing admission covers4 cores/oneH200/16GiB host;
+combined retained payload about602MiB and transient local copy about301MiB.
