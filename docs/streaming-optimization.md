@@ -2010,3 +2010,5 @@ and durable payloads. This is an experimental helper,not a public client route o
 default change. Promote only after useful timing evidence and paired CPU/GPU
 integration/admission work. A separate transpose-only no-cache storage sensitivity
 is published now without NFS cache response or multiplying whole bounded ratios.
+
+Concurrent local-read diagnostic **97113 submitted**: [receipt, resources and result paths](../experiments/streaming-local-reads/report.md#submission97113). Experimental helper only;production read concurrency and main NFS forecasts remain unchanged.

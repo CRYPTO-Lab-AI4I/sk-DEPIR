@@ -1,6 +1,6 @@
 # Concurrent row reads for local streaming work files
 
-STREAM-128, December18,2026 UTC. Experimental helper ready; results pending.
+STREAM-128, December18,2026 UTC. Experimental helper ready; job **97113 submitted**.
 [Runner](run.py), [Slurm wrapper](run.sbatch), [analyzer](analyze.py),
 [controller checks](test_controller.py),
 [shared test helper](../../encoding/liftrs-shared/streaming_strided_io_test.go),
@@ -102,3 +102,12 @@ python3 -B experiments/streaming-local-reads/analyze.py
 Metadata:`runs/reads-01/`;durable active data/binary:
 `.cache/liftrs/streaming-local-reads/reads-01/`.
 [Local preflight](local-preflight.json) preserves exact checks and source hashes.
+
+## Submission97113
+
+[Receipt](submission.json), [frozen-source preflight](submission-preflight.json).
+Source `ae96da54de4cf4ba66e86135f8551b1cda1b8454`.
+Results:`runs/reads-01/`;log:`slurm-97113.log`.
+Frozen tiny Go serial/concurrent coordinate/inverse/error-join checks passed.
+Four cores,zero GPUs,16 GiB requested RAM and all declared guards remain active.
+Ignored completion notifier registered;no scheduler/log monitoring or result claim.

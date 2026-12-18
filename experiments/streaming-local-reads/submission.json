@@ -1,0 +1,23 @@
+{
+  "job_id": "97113",
+  "name": "reads-01",
+  "recorded_utc": "2026-12-18T12:07:55.867115+00:00",
+  "revision": "ae96da54de4cf4ba66e86135f8551b1cda1b8454",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-local-reads/slurm-%j.log",
+    "experiments/streaming-local-reads/run.sbatch",
+    "reads-01",
+    "--revision",
+    "ae96da54de4cf4ba66e86135f8551b1cda1b8454"
+  ],
+  "results": "experiments/streaming-local-reads/runs/reads-01",
+  "log": "experiments/streaming-local-reads/slurm-97113.log",
+  "cache": ".cache/liftrs/streaming-local-reads/reads-01",
+  "resources": "4 CPU cores,zero GPUs,16 GiB requested RAM,12 GiB RSS guard,8 GiB Go soft cap,2 GiB new retained/4 GiB scratch,1200-second controller/1800-second scheduler,no requeue.",
+  "admission": "Within existing bounded budget,reduced tozero GPUs. Shared host-stage diagnostic;current CPU/GPU integration verified97101. One2.5GiB maximum sparse band fits4GiB scratch;480MiB active durable payload fits2GiB retained cap.",
+  "scope": "Twelve actual s17/s18 row-stride warm/advised tile-pair cases with1/4/16 in-flight row reads. Same4CPU/0GPU budget;I/O concurrency is not core count. Disjoint rows/per-reader staging,joined errors,24 coordinate/inverse passes,read/layout/write/fsync clocks.480MiB active durable data and2.5GiB maximum sparse scratch. Experimental helper only,no production/default/full-encoding claim",
+  "preflight": "submission-preflight.json",
+  "scheduler_stderr": ""
+}

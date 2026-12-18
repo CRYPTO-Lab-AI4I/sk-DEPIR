@@ -1340,3 +1340,5 @@ Actual-stride local probe **97103 passed**: [phase timings and cache caveats](ex
 At s18 spacing,40-MiB reads average34 ms warm versus419 ms after accepted private-file
 cache advice. Next: [experimental1/4/16 in-flight row reads](experiments/streaming-local-reads/report.md).
 No production concurrency/default change;NFS-based budget forecasts stay separate.
+
+Concurrent local-read diagnostic **97113 submitted**; [resources and result paths](experiments/streaming-local-reads/report.md#submission97113).

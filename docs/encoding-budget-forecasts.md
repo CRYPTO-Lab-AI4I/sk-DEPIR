@@ -14,8 +14,9 @@ remain unchanged. Explicit projection configurations are available to applicatio
 ## Reference environment and accounting
 
 **These complete forecasts retain shared-NFS private workspace timings.** Local
-XFS component evidence97101 is faster but warm/bounded;do not transfer its total
-ratio or NFS cache curves to a local full-size client without matching evidence.
+XFS component evidence97101 is faster but warm/bounded. Actual-stride probe97103
+shows a large warm/advised read gap;[local phase-only sensitivities](#local-transpose-only-sensitivity-without-extra-cache)
+are separate. Do not transfer whole ratios or NFS cache curves to a local client.
 
 The reference is **HPC Xeon6710E,four CPU workers**,with **one H200** for GPU
 assistance (512 MiB owned-device cap,context extra). Other CPUs/GPUs/worker counts
