@@ -12,6 +12,7 @@ import (
 	"math/bits"
 	"os"
 	"path/filepath"
+	"strconv"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -132,6 +133,48 @@ func makeCoupledComponentFixture[Word transposeWord](t *testing.T, s, dimension 
 	return coupledComponentFixture[Word]{coupledComponentSource{h, p, rawSpectrum}, message, want, directory}
 }
 
+// The opt-in profile varies native worker count without changing production APIs
+// or Go scheduling. Keep the existing four-worker fixture default; the admitted
+// comparison uses at most four cores and rejects accidental oversubscription.
+func coupledProfileWorkers() (int, error) {
+	raw := os.Getenv("PIR_COUPLED_WORKERS")
+	if raw == "" {
+		return 4, nil
+	}
+	n, err := strconv.Atoi(raw)
+	if err != nil || (n != 1 && n != 2 && n != 4) {
+		return 0, fmt.Errorf("profile workers must be1,2 or4")
+	}
+	return n, nil
+}
+
+func TestStreamingCoupledWorkersPolicy(t *testing.T) {
+	for _, raw := range []string{"", "1", "2", "4", "0", "3", "8", "invalid"} {
+		t.Setenv("PIR_COUPLED_WORKERS", raw)
+		n, err := coupledProfileWorkers()
+		valid := raw == "" || raw == "1" || raw == "2" || raw == "4"
+		if (err == nil) != valid || (valid && n != 1 && n != 2 && n != 4) {
+			t.Fatal(raw, n, err)
+		}
+	}
+}
+
+func TestStreamingCoupledWorkersCPU(t *testing.T) {
+	var hash any
+	for _, workers := range []int{1, 2, 4} {
+		t.Setenv("PIR_COUPLED_WORKERS", strconv.Itoa(workers))
+		f := makeCoupledComponentFixture[uint64](t, 17, 8, filepath.Join(t.TempDir(), "fixture"))
+		r := measureCoupledComponent(t, f, "cpu", "serialized", 0)
+		if r["workers"] != workers {
+			t.Fatal("profile worker option ignored")
+		}
+		if hash != nil && hash != r["coefficient_sha256"] {
+			t.Fatal("worker-dependent coefficients")
+		}
+		hash = r["coefficient_sha256"]
+	}
+}
+
 func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponentFixture[Word], backend, format string, percent int, fusion ...int) map[string]any {
 	t.Helper()
 	h := f.code.header
@@ -154,7 +197,11 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 	// clients pass their immutable per-owner option through the public API.
 	arithmetic := os.Getenv("PIR_COUPLED_CPU_ARITHMETIC")
 	codecMode := os.Getenv("PIR_COUPLED_FIELD_CODEC")
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{FieldPacking: "byte", FieldCodec: codecMode, CPUArithmetic: arithmetic, Backend: backend, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
+	workers, workerErr := coupledProfileWorkers()
+	if workerErr != nil {
+		t.Fatal(workerErr)
+	}
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{FieldPacking: "byte", FieldCodec: codecMode, CPUArithmetic: arithmetic, Backend: backend, Workers: workers, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: backend == "cuda", DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: pre, Full: full}
 	if backend == "cuda" {
 		plan.DevicePayloadBytes = 512 << 20
 	}
@@ -241,7 +288,7 @@ func measureCoupledComponent[Word transposeWord](t *testing.T, f coupledComponen
 		t.Fatal(err)
 	}
 	streamTileEvent(fmt.Sprintf("coupled-s%d-%s", h.Spec.FieldDegree, name), "verified", h.N, h.N, "coefficients", nil)
-	return map[string]any{"field_codec": codecMode, "codec_decode_calls": decodeCalls.Load(), "codec_encode_calls": encodeCalls.Load(), "taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
+	return map[string]any{"workers": workers, "field_codec": codecMode, "codec_decode_calls": decodeCalls.Load(), "codec_encode_calls": encodeCalls.Load(), "taylor_snapshot": pre.Options.TaylorSnapshot, "cpu_arithmetic": arithmetic, "s": h.Spec.FieldDegree, "dimension": bits.Len64(h.N) - 1, "elements": h.N, "K": h.K, "backend": backend, "format": format, "coverage_percent": percent, "cache_bytes": capacity, "native_width": width, "stored_width": stored, "seconds": seconds, "setup_seconds": setupSeconds, "stats": stats, "coefficient_sha256": fmt.Sprintf("%x", digest.Sum(nil)), "owned_device_bytes": owner.backend.OwnedDeviceBytes(), "owned_host_metadata_bytes": owner.hostBytes, "scope": "Synthetic five-FFT sparse convolution component,not verified Lift-RS code or canonical-output encoding"}
 }
 
 func TestStreamingCoupledFixtureReference(t *testing.T) {

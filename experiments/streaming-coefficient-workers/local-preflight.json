@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-12-18T10:51:36.709979+00:00",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "d9c7b6aa4346661815fa2de1bc3c99ddd28fe792b5013692989a7e588d8376d9",
+    "experiments/streaming-coefficient-workers/run.py": "7e22e8127d8b70bcea0075808fd956b31b02518701470d6bf8dc808c133e39f8",
+    "experiments/streaming-coefficient-workers/analyze.py": "de7b5f59256778e6cfcb79c95b8e8d2d7bdd2b6e7a6eca6097757c23aa6f8dde",
+    "experiments/streaming-coefficient-workers/test_controller.py": "1b163bf659725f881ebdcd9a3a7055c66ded13b2ae30a53038d2cdf527e9d190",
+    "experiments/streaming-phase-forecast/publish.py": "e46b52931877c63b08a1712cfef43f730f5b9dfefe99c09c5837f26ce8d92e44"
+  },
+  "go_check": {
+    "command": "go test -tags liftrs_cpp ./encoding/liftrs-shared -run ^TestStreamingCoupledWorkers(Policy|CPU)$ -count=1 -timeout=20s",
+    "exit_code": 0,
+    "stdout": "ok  \tgithub.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared\t0.021s\n"
+  },
+  "controller_tests": "Two tests passed,including explicit1/2/4 binding and hash-tampering rejection.",
+  "launcher": "--check and bash syntax pass;4-core/one-GPU/16-GiB admitted envelope.",
+  "regression": "Tiny oracle gives each worker count its own fixture directory;earlier preflight caught directory reuse before submission.",
+  "publication": "30 selected metadata rows verified,all s18 chosen compact work/output384GiB;main table exactly matches renderer.",
+  "limitations": "CPU-only tiny fixture locally verified;GPU numerical path deferred to admitted allocation. No long numerical run launched locally."
+}

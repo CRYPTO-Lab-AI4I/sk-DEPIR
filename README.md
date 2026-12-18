@@ -1286,4 +1286,3 @@ The [Taylor-complete distributed FFT gate](experiments/distributed-gpu-fft/repor
 independent CPU/scalar and CUDA checks; **78307 passed** all small forward/inverse
 results and transfer checks. Distributed polynomial products **passed bounded validation78321**. Next is GPU-resident working storage;
 large-product scaling, s18 arithmetic and preprocessing integration remain pending.
-
