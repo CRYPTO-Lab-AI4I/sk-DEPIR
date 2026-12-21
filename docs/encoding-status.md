@@ -28,6 +28,8 @@ show18.9–21.8% lower flush time on HPC Xeon Silver4516Y+;this is not a full en
 speedup or a revised capacity estimate. Actual GPU numerical encoding was not rerun;
 the shared host operation and GPU adapter policy were checked. Full result tables
 and the separate forecast environments remain unchanged.
+A [bounded modern native-RAM comparison](../experiments/streaming-native-cache-policy/report.md)
+is the next decision-focused measurement;no result or capacity change is claimed.
 
 ## Current s18 results
 

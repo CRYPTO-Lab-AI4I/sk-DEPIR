@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-21T07:50:00.624936+00:00",
+  "status": "passed",
+  "commands": [
+    "python3 -B -m unittest discover -s experiments/streaming-native-cache-policy -p test_controller.py",
+    "python3 -B experiments/streaming-native-cache-policy/run.py --check",
+    "go test -tags liftrs_cpp ./encoding/liftrs-shared -run '^TestStreaming(WorkspaceFlushCodecCPU|CoupledFixtureReference|NativeCachePolicyProfile)$' -count=1 -timeout20s",
+    "bash -n experiments/streaming-native-cache-policy/run.sbatch",
+    "git diff --check"
+  ],
+  "controller_regressions": 1,
+  "tiny_cpu_seconds": 0.074,
+  "notes": "CPU fixture/reference passed;opt-in profile skips without explicit output/cache. Actual paired numerical GPU validation belongs to admitted allocation. Source freeze/fresh paths/Slurm preflight follow source commit."
+}
