@@ -6,9 +6,9 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 OLD=runpy.run_path(str(ROOT/'experiments/streaming-arithmetic/run.py'))
 BASE=OLD['BASE']
-def verify_one(rows):
-    assert len(rows)==16
-    expected=[(s,words,columns,first)for words in(1<<20,1<<23)for s in(17,18)for columns in(False,True)for first in(0,(1<<s)-words//(1<<s))]
+def verify_one(rows,word_counts=(1<<20,1<<23)):
+    assert len(rows)==8*len(word_counts)
+    expected=[(s,words,columns,first)for words in word_counts for s in(17,18)for columns in(False,True)for first in(0,(1<<s)-words//(1<<s))]
     for r,key in zip(rows,expected):
         assert (r['s'],r['words'],r['columns'],r['first'])==key
         assert r['dimension']==2*r['s']and r['vector_length']==1<<r['s']

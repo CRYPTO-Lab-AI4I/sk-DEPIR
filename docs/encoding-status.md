@@ -32,6 +32,8 @@ A [bounded modern native-RAM comparison](../experiments/streaming-native-cache-p
 passed97538 on both backends. Partial native RAM did not win;full native coverage
 was7.2–7.6% faster CPU/24.3–24.9% faster GPU with60% more cache RAM. These are
 bounded coefficient timings,not new full encoding measurements or capacity changes.
+The [prepared4/8/16-worker comparison](../experiments/streaming-worker-scaling/report.md)
+awaits admission of16 CPU cores. It is not a measured worker curve or a submitted job.
 
 ## Current s18 results
 

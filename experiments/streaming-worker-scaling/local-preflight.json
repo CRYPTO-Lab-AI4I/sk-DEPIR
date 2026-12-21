@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-21T08:07:39.306152+00:00",
+  "status": "passed",
+  "commands": [
+    "python3 -B -m unittest discover -s experiments/streaming-worker-scaling -p test_controller.py",
+    "python3 -B -m unittest discover -s experiments/streaming-vector-phase -p test_controller.py",
+    "python3 -B experiments/streaming-worker-scaling/run.py --check",
+    "go test -tags liftrs_cpp,liftrs_cuda ./encoding/liftrs-shared -run '^TestStreaming(LargerWorkerAdmission|CoupledWorkersPolicy|CoupledWorkersCPU|VectorPhaseCPU)$' -count=1 -timeout20s",
+    "bash -n experiments/streaming-worker-scaling/run.sbatch",
+    "git diff --check"
+  ],
+  "controller_regressions": 1,
+  "backwards_geometry_checks": 2,
+  "tiny_native_seconds": 2.026,
+  "numerical_workers_locally": "Only existing counts<=4;8/16 tested as metadata admission,not computation.",
+  "admission": "Pending user agreement to increase current4 cores to16;no allocation submitted.",
+  "source_sha256": {
+    "encoding/liftrs-shared/streaming_coupled_profile_test.go": "e26d39501e812c78c25ea837b9a147981cfaca7173af1147996504d8a91436c9",
+    "encoding/liftrs-shared/streaming_vector_geometry_test.go": "5310473570d6f4b30e6758f9b1266317d453c728fbedcc2c757afc415362203e",
+    "encoding/liftrs-shared/streaming_worker_scaling_profile_test.go": "ec145575644896bcfc065fa1fb74bae70083d263b4f2a3380168d251c9e84fae",
+    "experiments/streaming-worker-scaling/run.py": "797db8a406b9f79facabddb55aee3bc486456c20d9ba5b14de9cc523fc2a9810",
+    "experiments/streaming-worker-scaling/analyze.py": "991de8b9bf191c451bc77cfb6c112710e9cd25949614f3b69edde3574388cc31",
+    "experiments/streaming-vector-geometry/run.py": "1f8b6a596b03cd518cd6d98cef004c186062ebea03149a5bc67cfb4d7e3557b9"
+  },
+  "final_admission_check": "TestStreamingLargerWorkerAdmission passed after exact worker-bound assertion;no8/16 native computation."
+}

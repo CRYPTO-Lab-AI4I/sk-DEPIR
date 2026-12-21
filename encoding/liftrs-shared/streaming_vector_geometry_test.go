@@ -70,7 +70,11 @@ func geometryPlan(t *testing.T, s int, words uint64, arithmetic, codec string) (
 		}
 		return p
 	}
-	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: arithmetic, Workers: 4, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
+	workers, workerErr := coupledProfileWorkers()
+	if workerErr != nil {
+		t.Fatal(workerErr)
+	}
+	plan := fileClientPlan{Header: h, Options: fileClientOptions{CPUArithmetic: arithmetic, Workers: workers, BackendHostReserve: 64 << 20, CUDAPath: os.Getenv("PIR_GPU_PREPARATION_LIBRARY"), GPUBlocks: true, DeviceLimit: 512 << 20, DeviceReserve: 64 << 20}, Prefix: phase(n / 2), Full: phase(n), DevicePayloadBytes: 512 << 20}
 	if codec != "" {
 		plan.Options.FieldPacking = "byte"
 		plan.Options.FieldCodec = codec
@@ -173,7 +177,7 @@ func profileVectorGeometry(t *testing.T, s int, words uint64, out string, rows *
 			if !slices.Equal(reference, input) || !slices.Equal(data, input) {
 				t.Fatal("full-geometry inverse", s, words, columns, first)
 			}
-			row := map[string]any{"cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"}
+			row := map[string]any{"workers": plan.Options.Workers, "cpu_arithmetic": plan.Options.CPUArithmetic, "s": s, "dimension": 2 * s, "vector_length": length, "count": count, "first": first, "columns": columns, "words": words, "principal_data_bytes": 3 * words * 8, "input_sha256": inputHash, "samples": samples, "cpu_setup_seconds": cpuSetup, "gpu_setup_seconds": gpuSetup, "field_setup_seconds": fieldSetup, "horner_matches": true, "inverse_matches": true, "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O"}
 			if len(phaseMode) > 0 {
 				row["field_codec"] = codec
 				row["vector_layout"] = plan.Options.VectorLayout

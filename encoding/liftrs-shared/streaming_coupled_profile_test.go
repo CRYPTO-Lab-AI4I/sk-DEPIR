@@ -136,20 +136,27 @@ func makeCoupledComponentFixture[Word transposeWord](t *testing.T, s, dimension 
 
 // The opt-in profile varies native worker count without changing production APIs
 // or Go scheduling. Keep the existing four-worker fixture default; the admitted
-// comparison uses at most four cores and rejects accidental oversubscription.
+// larger8/16-worker profiles require an explicit matching Slurm allocation.
 func coupledProfileWorkers() (int, error) {
 	raw := os.Getenv("PIR_COUPLED_WORKERS")
 	if raw == "" {
 		return 4, nil
 	}
 	n, err := strconv.Atoi(raw)
-	if err != nil || (n != 1 && n != 2 && n != 4) {
-		return 0, fmt.Errorf("profile workers must be1,2 or4")
+	if err != nil || (n != 1 && n != 2 && n != 4 && n != 8 && n != 16) {
+		return 0, fmt.Errorf("profile workers must be1,2,4,8 or16")
+	}
+	if n > 4 {
+		admitted, err := strconv.Atoi(os.Getenv("SLURM_CPUS_PER_TASK"))
+		if err != nil || admitted < n {
+			return 0, fmt.Errorf("larger profile workers require an admitted Slurm CPU allocation")
+		}
 	}
 	return n, nil
 }
 
 func TestStreamingCoupledWorkersPolicy(t *testing.T) {
+	t.Setenv("SLURM_CPUS_PER_TASK", "4")
 	for _, raw := range []string{"", "1", "2", "4", "0", "3", "8", "invalid"} {
 		t.Setenv("PIR_COUPLED_WORKERS", raw)
 		n, err := coupledProfileWorkers()

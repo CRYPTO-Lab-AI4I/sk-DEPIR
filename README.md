@@ -44,7 +44,9 @@ bounded host timings](experiments/streaming-workspace-codec/report.md) apply to 
 shared CPU/GPU host path,not a new full-size encoding result. Native RAM remains optional. A [bounded current-codec CPU/GPU comparison](experiments/streaming-native-cache-policy/report.md)
 passed97538:partial native RAM did not win at equal budget or coverage. Full native
 coverage was faster with60% more cache RAM;this is bounded coefficient evidence,not
-a new full encoding time.
+a new full encoding time. The [next worker-scaling proposal](experiments/streaming-worker-scaling/report.md)
+combines bounded coefficient and true-width vector cases;its16-core request is
+prepared but awaits resource admission.
 
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
 concurrent host reads for CPU/GPU reuse encoding;serial remains default.
