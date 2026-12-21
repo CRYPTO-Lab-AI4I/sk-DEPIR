@@ -28,7 +28,9 @@ def main():
     assert (out/'cpu.pprof').stat().st_size>0
     assert len(json.loads((out/'selection.json').read_text()))==14
     result=dict(status='verified',job_id=receipt['job_id'],revision=record['revision'],profile_sha256=profile.digest,
-                seconds=record['elapsed_seconds'],numerical_points=len(profile.data['Points']),
+                seconds=record['elapsed_seconds'],calibration_points=len(profile.data['Points']),
+                kernel_points=sum(p['Backend']!='host' for p in profile.data['Points']),
+                service_points=sum(p['Backend']=='host' for p in profile.data['Points']),
                 commands=record['commands'],limitations=record['scope'])
     (out/'analysis.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

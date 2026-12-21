@@ -20,11 +20,12 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
-Short client calibration is available through `cmd/pir-calibrate`:measure existing
-CPU/optional GPU kernels and workspace service,then feed matching source/target
+**Portable calibration97901 passed** on both backends;the
+[verified HPC reference profile](experiments/streaming-hardware-calibration/runs/calibration-01/profile.json)
+is now available. `cmd/pir-calibrate` measures existing
+CPU/optional GPU kernels and workspace service. Feed matching source/target
 profiles to the local config generator. Worker interpolation stays within measured
-endpoints;component scaling assumptions remain explicit. [Design and HPC validation
-status](experiments/streaming-hardware-calibration/report.md),[laptop task for later](docs/tasks/laptop-calibration.md).
+endpoints;component scaling assumptions remain explicit. [Measured resources and qualified selection costs](experiments/streaming-hardware-calibration/report.md#verified-result97901),[laptop task for later](docs/tasks/laptop-calibration.md).
 This does not require full encoding per RAM point or establish universal fastest
 selection. Full s18 encoding remains unrun.
 

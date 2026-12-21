@@ -46,15 +46,16 @@ Metal/other GPU APIs are not implemented;the CPU task is independently useful.
 
 ## Generate and inspect a selection
 
-Obtain the **verified** HPC `profile.json` linked from the
-[calibration report](../../experiments/streaming-hardware-calibration/report.md).
-Its publication is pending the bounded HPC job;do not invent or relabel a reference.
+The **verified97901 HPC reference** is now included in Git:
+[`profile.json`](../../experiments/streaming-hardware-calibration/runs/calibration-01/profile.json).
+[Measured resources and limits](../../experiments/streaming-hardware-calibration/report.md#verified-result97901)
+are separate from laptop validation;do not relabel this as a laptop measurement.
 
 ```sh
 python3 -B experiments/streaming-local-config/build.py --s 18 \
   --ram-gib 24 --cpu-workers 8 --backend cpu --storage-state warm \
   --hardware-profile .cache/liftrs/laptop-calibration/profile-cpu.json \
-  --reference-profile /path/to/verified-HPC-profile.json \
+  --reference-profile experiments/streaming-hardware-calibration/runs/calibration-01/profile.json \
   --output .cache/liftrs/laptop-calibration/configs
 ```
 
@@ -80,10 +81,14 @@ prevent calibration/preview,but it prevents claiming a feasible full run.
 2. Check one omitted intermediate worker point only if interpolation could change
  the selected configuration materially. Compare component predictions;no full
  end-to-end run is required to establish every point of the spectrum.
-3. Run one existing small,independently checked client case on this build when
- suitable verified inputs are available;CPU-only and GPU-assisted if supported.
- Label absent GPU or skipped numerical validation explicitly. Never substitute
- synthetic component input for verified preprocessing.
+3. Run the existing tiny CPU client/reference case (it builds its own test
+ fixture): `go test -tags liftrs_cpp ./encoding/liftrs-shared -run '^TestStreamingEncodingCPU$' -count=1 -timeout=30s`.
+ It checks streaming selection,workspace/output bytes and publication behavior,
+ rather than timing a database. For optional GPU client validation,follow the
+ existing small CUDA coefficient/reference checks with the local trusted plugin;
+ calibration already checks CPU/GPU kernel hashes. Label absent GPU/skipped
+ checks explicitly. Use actual verified preprocessing for any real database;
+ component fixtures do not establish full encoding feasibility.
 4. Return the small results to the repository,with an experiment report and
  hardware details. Adjust model transfer/coverage if a material mismatch appears;
  then decide whether a larger run removes enough uncertainty to justify its cost.

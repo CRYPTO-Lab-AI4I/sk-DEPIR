@@ -1,0 +1,664 @@
+{
+  "Version": 1,
+  "Signature": "liftrs-hardware-v1",
+  "Label": "HPC Xeon / H200;local workspace and NFS residual",
+  "GOOS": "linux",
+  "GOARCH": "amd64",
+  "GoVersion": "go1.27.3",
+  "CPUArithmetic": "clmul",
+  "Vectors": 16,
+  "Repeats": 3,
+  "GPUHostWorkers": 4,
+  "IOBytes": 16777216,
+  "HostBudgetBytes": 268435456,
+  "DeviceBudgetBytes": 536870912,
+  "StartedUTC": "2026-12-21T20:20:30Z",
+  "Complete": true,
+  "Points": [
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 1,
+      "Units": 2097152,
+      "SecondsPerUnit": 7.157299411296844e-7,
+      "Samples": [
+        7.154055292606354e-7,
+        7.157299411296844e-7,
+        7.2692724776268e-7
+      ],
+      "Digest": "32268096f4a154e100cd51b40ac6f78f64b2079b74273438e4a4dabed0323189"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 1,
+      "Units": 2097152,
+      "SecondsPerUnit": 6.462931802272796e-7,
+      "Samples": [
+        6.463415279388428e-7,
+        6.462931802272796e-7,
+        6.44609515428543e-7
+      ],
+      "Digest": "dc79c17a647ee5b4437bc7bf46e6c5cfc99a46b666ccd47ead3f48c7a05169c0"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 1,
+      "Units": 2097152,
+      "SecondsPerUnit": 9.287022113800049e-9,
+      "Samples": [
+        9.432028532028197e-9,
+        9.278020858764648e-9,
+        9.287022113800049e-9
+      ],
+      "Digest": "9a1054280e29a48b3b16c28a96b8f14e9f201b41aaad405ac843347ef3f291b5"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 1,
+      "Units": 2097152,
+      "SecondsPerUnit": 2.1503667831420897e-8,
+      "Samples": [
+        2.152255439758301e-8,
+        2.1502885341644288e-8,
+        2.1503667831420897e-8
+      ],
+      "Digest": "e1c9025e676ee51571d2e08c3bd8c59034827dc5bb48fdeae1bda082e1bb788c"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 1.8240400767326355e-7,
+      "Samples": [
+        1.8240400767326355e-7,
+        1.8306508684158327e-7,
+        1.8158120322227477e-7
+      ],
+      "Digest": "32268096f4a154e100cd51b40ac6f78f64b2079b74273438e4a4dabed0323189"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 1.649808762073517e-7,
+      "Samples": [
+        1.649808762073517e-7,
+        1.6335680222511292e-7,
+        1.6548936963081362e-7
+      ],
+      "Digest": "dc79c17a647ee5b4437bc7bf46e6c5cfc99a46b666ccd47ead3f48c7a05169c0"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 2.7928199768066405e-9,
+      "Samples": [
+        2.751895189285278e-9,
+        2.7928199768066405e-9,
+        2.828846216201782e-9
+      ],
+      "Digest": "9a1054280e29a48b3b16c28a96b8f14e9f201b41aaad405ac843347ef3f291b5"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 6.237622261047363e-9,
+      "Samples": [
+        6.180799961090088e-9,
+        6.237622261047363e-9,
+        6.243122100830078e-9
+      ],
+      "Digest": "e1c9025e676ee51571d2e08c3bd8c59034827dc5bb48fdeae1bda082e1bb788c"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 16,
+      "Units": 2097152,
+      "SecondsPerUnit": 4.887066578865052e-8,
+      "Samples": [
+        4.887066578865052e-8,
+        4.8472669124603275e-8,
+        5.541964817047119e-8
+      ],
+      "Digest": "32268096f4a154e100cd51b40ac6f78f64b2079b74273438e4a4dabed0323189"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 16,
+      "Units": 2097152,
+      "SecondsPerUnit": 4.5143026590347286e-8,
+      "Samples": [
+        5.5464340209960934e-8,
+        4.5049535274505614e-8,
+        4.5143026590347286e-8
+      ],
+      "Digest": "dc79c17a647ee5b4437bc7bf46e6c5cfc99a46b666ccd47ead3f48c7a05169c0"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 16,
+      "Units": 2097152,
+      "SecondsPerUnit": 1.6459181308746337e-9,
+      "Samples": [
+        1.6459181308746337e-9,
+        1.6513869762420653e-9,
+        1.6235249042510986e-9
+      ],
+      "Digest": "9a1054280e29a48b3b16c28a96b8f14e9f201b41aaad405ac843347ef3f291b5"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 17,
+      "Workers": 16,
+      "Units": 2097152,
+      "SecondsPerUnit": 2.198899269104004e-9,
+      "Samples": [
+        2.208399772644043e-9,
+        2.198033332824707e-9,
+        2.198899269104004e-9
+      ],
+      "Digest": "e1c9025e676ee51571d2e08c3bd8c59034827dc5bb48fdeae1bda082e1bb788c"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 4.311272382736207e-9,
+      "Samples": [
+        1.268480396270752e-8,
+        4.311272382736207e-9,
+        4.230354785919189e-9
+      ],
+      "Digest": "32268096f4a154e100cd51b40ac6f78f64b2079b74273438e4a4dabed0323189",
+      "OwnedDeviceBytes": 36845080
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 3.9554045200347905e-9,
+      "Samples": [
+        3.9554045200347905e-9,
+        3.953676700592041e-9,
+        3.957576274871827e-9
+      ],
+      "Digest": "dc79c17a647ee5b4437bc7bf46e6c5cfc99a46b666ccd47ead3f48c7a05169c0",
+      "OwnedDeviceBytes": 53622296
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 1.6757569313049318e-9,
+      "Samples": [
+        1.679110288619995e-9,
+        1.6757569313049318e-9,
+        1.6700198650360108e-9
+      ],
+      "Digest": "9a1054280e29a48b3b16c28a96b8f14e9f201b41aaad405ac843347ef3f291b5",
+      "OwnedDeviceBytes": 53622296
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 17,
+      "Workers": 4,
+      "Units": 2097152,
+      "SecondsPerUnit": 2.7973871231079103e-9,
+      "Samples": [
+        2.805609226226807e-9,
+        2.7973871231079103e-9,
+        2.793057441711426e-9
+      ],
+      "Digest": "e1c9025e676ee51571d2e08c3bd8c59034827dc5bb48fdeae1bda082e1bb788c",
+      "OwnedDeviceBytes": 53622296
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 4194304,
+      "SecondsPerUnit": 8.890504040718079e-7,
+      "Samples": [
+        8.901346565485001e-7,
+        8.886973377466202e-7,
+        8.890504040718079e-7
+      ],
+      "Digest": "d0ade97b737a6d00ed5cd3655228686c421236def0b2eabc46fb5e9a102018b9"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 4194304,
+      "SecondsPerUnit": 7.211106972694396e-7,
+      "Samples": [
+        7.191020807027817e-7,
+        7.220539321899414e-7,
+        7.211106972694396e-7
+      ],
+      "Digest": "3e105c435b9c6693ac5de0712faf22d7780919ffd2e37c1472abb4c8279d8e8c"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 4194304,
+      "SecondsPerUnit": 9.555079221725464e-9,
+      "Samples": [
+        9.747803449630737e-9,
+        9.555079221725464e-9,
+        9.268166422843933e-9
+      ],
+      "Digest": "a8551b33af3fa3636c8b0e0e8dfa2c20be3bfae6b12959abe1dfb34bdf6e5f33"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 4194304,
+      "SecondsPerUnit": 2.8924461364746095e-8,
+      "Samples": [
+        2.892157769203186e-8,
+        2.8924461364746095e-8,
+        2.8929349660873412e-8
+      ],
+      "Digest": "02e1c7f26d5147ad3a4ec9b0141b353fdfa6a1bbf8d549d6f615b9632b0705ae"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 2.2580381894111634e-7,
+      "Samples": [
+        2.2349662709236145e-7,
+        2.2580381894111634e-7,
+        2.2661173284053803e-7
+      ],
+      "Digest": "d0ade97b737a6d00ed5cd3655228686c421236def0b2eabc46fb5e9a102018b9"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 1.836901204586029e-7,
+      "Samples": [
+        1.8450615191459655e-7,
+        1.8126130759716034e-7,
+        1.836901204586029e-7
+      ],
+      "Digest": "3e105c435b9c6693ac5de0712faf22d7780919ffd2e37c1472abb4c8279d8e8c"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 2.558627247810364e-9,
+      "Samples": [
+        2.565999388694763e-9,
+        2.558627247810364e-9,
+        2.539223074913025e-9
+      ],
+      "Digest": "a8551b33af3fa3636c8b0e0e8dfa2c20be3bfae6b12959abe1dfb34bdf6e5f33"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 8.028769969940185e-9,
+      "Samples": [
+        7.953818559646606e-9,
+        8.028769969940185e-9,
+        8.070491790771485e-9
+      ],
+      "Digest": "02e1c7f26d5147ad3a4ec9b0141b353fdfa6a1bbf8d549d6f615b9632b0705ae"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 16,
+      "Units": 4194304,
+      "SecondsPerUnit": 6.39623168706894e-8,
+      "Samples": [
+        6.39623168706894e-8,
+        5.8953102588653565e-8,
+        7.133970201015473e-8
+      ],
+      "Digest": "d0ade97b737a6d00ed5cd3655228686c421236def0b2eabc46fb5e9a102018b9"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 16,
+      "Units": 4194304,
+      "SecondsPerUnit": 5.023763763904572e-8,
+      "Samples": [
+        5.0111525297164916e-8,
+        5.843518555164337e-8,
+        5.023763763904572e-8
+      ],
+      "Digest": "3e105c435b9c6693ac5de0712faf22d7780919ffd2e37c1472abb4c8279d8e8c"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 16,
+      "Units": 4194304,
+      "SecondsPerUnit": 1.2980941534042358e-9,
+      "Samples": [
+        1.3449853658676147e-9,
+        1.2980941534042358e-9,
+        1.2969254255294801e-9
+      ],
+      "Digest": "a8551b33af3fa3636c8b0e0e8dfa2c20be3bfae6b12959abe1dfb34bdf6e5f33"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 16,
+      "Units": 4194304,
+      "SecondsPerUnit": 2.5637669563293457e-9,
+      "Samples": [
+        2.5588393211364747e-9,
+        2.566446304321289e-9,
+        2.5637669563293457e-9
+      ],
+      "Digest": "02e1c7f26d5147ad3a4ec9b0141b353fdfa6a1bbf8d549d6f615b9632b0705ae"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 4.6308425664901736e-9,
+      "Samples": [
+        4.861790418624878e-9,
+        4.6308425664901736e-9,
+        4.42032527923584e-9
+      ],
+      "Digest": "d0ade97b737a6d00ed5cd3655228686c421236def0b2eabc46fb5e9a102018b9",
+      "OwnedDeviceBytes": 73545240
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 4.340674757957458e-9,
+      "Samples": [
+        4.340674757957458e-9,
+        4.355874180793762e-9,
+        4.215583682060242e-9
+      ],
+      "Digest": "3e105c435b9c6693ac5de0712faf22d7780919ffd2e37c1472abb4c8279d8e8c",
+      "OwnedDeviceBytes": 107099672
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 1.6287540197372437e-9,
+      "Samples": [
+        1.636231780052185e-9,
+        1.6233104467391967e-9,
+        1.6287540197372437e-9
+      ],
+      "Digest": "a8551b33af3fa3636c8b0e0e8dfa2c20be3bfae6b12959abe1dfb34bdf6e5f33",
+      "OwnedDeviceBytes": 107099672
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cuda",
+      "Location": "",
+      "S": 18,
+      "Workers": 4,
+      "Units": 4194304,
+      "SecondsPerUnit": 2.7699296474456787e-9,
+      "Samples": [
+        2.7699296474456787e-9,
+        2.7663543224334718e-9,
+        2.81238317489624e-9
+      ],
+      "Digest": "02e1c7f26d5147ad3a4ec9b0141b353fdfa6a1bbf8d549d6f615b9632b0705ae",
+      "OwnedDeviceBytes": 107099672
+    },
+    {
+      "Kind": "memory-copy",
+      "Backend": "host",
+      "Location": "",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 1.2177276611328124e-10,
+      "Samples": [
+        2.6033681631088257e-10,
+        1.20427668094635e-10,
+        1.2177276611328124e-10
+      ]
+    },
+    {
+      "Kind": "disk-write-sync",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 4.085177183151245e-10,
+      "Samples": [
+        4.864680767059326e-10,
+        4.074410796165466e-10,
+        4.085177183151245e-10
+      ]
+    },
+    {
+      "Kind": "disk-read-warm",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 8.995521068572998e-11,
+      "Samples": [
+        9.096646308898926e-11,
+        8.995521068572998e-11,
+        8.2805335521698e-11
+      ]
+    },
+    {
+      "Kind": "disk-stride-warm",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 1.702260971069336e-10,
+      "Samples": [
+        1.7097759246826172e-10,
+        1.702260971069336e-10,
+        1.6942214965820314e-10
+      ]
+    },
+    {
+      "Kind": "disk-read-advised",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 2.6381796598434447e-10,
+      "Samples": [
+        2.6381796598434447e-10,
+        2.600876688957214e-10,
+        2.6792824268341066e-10
+      ]
+    },
+    {
+      "Kind": "disk-stride-advised",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 2.443826484680176e-8,
+      "Samples": [
+        2.457711601257324e-8,
+        2.443826484680176e-8,
+        2.442564105987549e-8
+      ]
+    },
+    {
+      "Kind": "disk-write-sync",
+      "Backend": "host",
+      "Location": "residual",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 1.1545578837394714e-9,
+      "Samples": [
+        1.1545578837394714e-9,
+        1.1696528196334839e-9,
+        1.0855618715286254e-9
+      ]
+    },
+    {
+      "Kind": "disk-read-warm",
+      "Backend": "host",
+      "Location": "residual",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 1.4292967319488525e-10,
+      "Samples": [
+        1.5799170732498168e-10,
+        1.4292967319488525e-10,
+        1.2191808223724364e-10
+      ]
+    },
+    {
+      "Kind": "disk-stride-warm",
+      "Backend": "host",
+      "Location": "residual",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 1.8160343170166016e-10,
+      "Samples": [
+        1.8331432342529298e-10,
+        1.8160343170166016e-10,
+        1.6800594329833984e-10
+      ]
+    },
+    {
+      "Kind": "disk-read-advised",
+      "Backend": "host",
+      "Location": "residual",
+      "S": 0,
+      "Workers": 1,
+      "Units": 16777216,
+      "SecondsPerUnit": 6.341708540916443e-9,
+      "Samples": [
+        6.341708540916443e-9,
+        6.638793706893921e-9,
+        1.538053572177887e-9
+      ]
+    },
+    {
+      "Kind": "disk-stride-advised",
+      "Backend": "host",
+      "Location": "residual",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 7.884924411773682e-8,
+      "Samples": [
+        9.05022783279419e-8,
+        7.884924411773682e-8,
+        7.742769050598144e-8
+      ]
+    }
+  ],
+  "Skipped": null,
+  "Seconds": 81.853433639,
+  "Revision": "9ae20953ab6a96f32b64fc329d636db55600234c"
+}

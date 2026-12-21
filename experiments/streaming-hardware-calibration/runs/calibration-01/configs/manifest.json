@@ -1,0 +1,1037 @@
+{
+  "scope": "Explicit portable component normalization;not a measured whole-client cost or optimality guarantee.",
+  "revision": "9ae20953ab6a96f32b64fc329d636db55600234c",
+  "environment": "portable-profile-844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d-ref-844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d;state=warm;transfer=0.5;projected-HPC-local-xfs-s18-warm;worker97677-transfer=0.5;cache-policy=auto;reader-transfer=0.5;cache-transfer=0.5;prepare=1244203039.218804;flush=875436419.8130549",
+  "configurations": [
+    {
+      "path": "s18-cpu-w1.json",
+      "backend": "cpu",
+      "workers": 1,
+      "worker_ledger": {
+        "workers": 4,
+        "gain_transfer": 0.5,
+        "phase_budget_seconds": {
+          "Rows": 49445.43103020704,
+          "Columns": 39880.61864719018,
+          "Taylor": 80011.9062593421
+        },
+        "response": {
+          "s": 18,
+          "backend": "cpu",
+          "workers": 4,
+          "TaylorPhaseRatio": 1.0,
+          "RowsCallbackRatio": 1.0,
+          "ColumnsCallbackRatio": 1.0
+        },
+        "phase_delta_seconds": {
+          "Rows": 0.0,
+          "Columns": 0.0,
+          "Taylor": 0.0
+        },
+        "delta_seconds": 0.0,
+        "provenance": "97677 matched worker responses over97080 existing clmul native floors and residual union/codec Taylor.",
+        "uncertainty": "Phase budget/native-share and half transfer remain hypotheses. Taylor ratio includes I/O;prefix/full-domain and fixed16-core-to-client transfer unmeasured. No transpose/layout/setup/output/transport gain;no whole-client worker ratio."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 206701.32260978263,
+            "seconds": 415069.71352044353,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 1.3253252284135622,
+            "kernel_ratios": {
+              "rows": 2.4686345612773906,
+              "columns": 2.462845621389725,
+              "taylor": 2.367227676462557,
+              "pointwise": 2.3013009136542486
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 415069.71352044353,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cpu-w2.json",
+      "backend": "cpu",
+      "workers": 2,
+      "worker_ledger": {
+        "workers": 4,
+        "gain_transfer": 0.5,
+        "phase_budget_seconds": {
+          "Rows": 49445.43103020704,
+          "Columns": 39880.61864719018,
+          "Taylor": 80011.9062593421
+        },
+        "response": {
+          "s": 18,
+          "backend": "cpu",
+          "workers": 4,
+          "TaylorPhaseRatio": 1.0,
+          "RowsCallbackRatio": 1.0,
+          "ColumnsCallbackRatio": 1.0
+        },
+        "phase_delta_seconds": {
+          "Rows": 0.0,
+          "Columns": 0.0,
+          "Taylor": 0.0
+        },
+        "delta_seconds": 0.0,
+        "provenance": "97677 matched worker responses over97080 existing clmul native floors and residual union/codec Taylor.",
+        "uncertainty": "Phase budget/native-share and half transfer remain hypotheses. Taylor ratio includes I/O;prefix/full-domain and fixed16-core-to-client transfer unmeasured. No transpose/layout/setup/output/transport gain;no whole-client worker ratio."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 206701.32260978263,
+            "seconds": 276157.4529133362,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 1.1084417428045206,
+            "kernel_ratios": {
+              "rows": 1.4895448537591303,
+              "columns": 1.4876152071299082,
+              "taylor": 1.4557425588208524,
+              "pointwise": 1.4337669712180827
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 276157.4529133362,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cpu.json",
+      "backend": "cpu",
+      "workers": 4,
+      "worker_ledger": {
+        "workers": 4,
+        "gain_transfer": 0.5,
+        "phase_budget_seconds": {
+          "Rows": 49445.43103020704,
+          "Columns": 39880.61864719018,
+          "Taylor": 80011.9062593421
+        },
+        "response": {
+          "s": 18,
+          "backend": "cpu",
+          "workers": 4,
+          "TaylorPhaseRatio": 1.0,
+          "RowsCallbackRatio": 1.0,
+          "ColumnsCallbackRatio": 1.0
+        },
+        "phase_delta_seconds": {
+          "Rows": 0.0,
+          "Columns": 0.0,
+          "Taylor": 0.0
+        },
+        "delta_seconds": 0.0,
+        "provenance": "97677 matched worker responses over97080 existing clmul native floors and residual union/codec Taylor.",
+        "uncertainty": "Phase budget/native-share and half transfer remain hypotheses. Taylor ratio includes I/O;prefix/full-domain and fixed16-core-to-client transfer unmeasured. No transpose/layout/setup/output/transport gain;no whole-client worker ratio."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 206701.32260978263,
+            "seconds": 206701.32260978263,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 205997.55706397095,
+            "seconds": 205997.55706397095,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 6844.079283372324,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 206019.77451720485,
+            "seconds": 206019.77451720485,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 6866.296736606237,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 206701.32260978263,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 205997.55706397095,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5139.3314111163245,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6844.079283372324,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2057.820568748324,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021438070842290807,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.5556171944488056e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 206019.77451720485,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5161.548864350236,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6866.296736606236,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2080.0380219822364,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021825512479321917,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.601803836741676e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cpu-w8.json",
+      "backend": "cpu",
+      "workers": 8,
+      "worker_ledger": {
+        "workers": 4,
+        "gain_transfer": 0.5,
+        "phase_budget_seconds": {
+          "Rows": 49445.43103020704,
+          "Columns": 39880.61864719018,
+          "Taylor": 80011.9062593421
+        },
+        "response": {
+          "s": 18,
+          "backend": "cpu",
+          "workers": 4,
+          "TaylorPhaseRatio": 1.0,
+          "RowsCallbackRatio": 1.0,
+          "ColumnsCallbackRatio": 1.0
+        },
+        "phase_delta_seconds": {
+          "Rows": 0.0,
+          "Columns": 0.0,
+          "Taylor": 0.0
+        },
+        "delta_seconds": 0.0,
+        "provenance": "97677 matched worker responses over97080 existing clmul native floors and residual union/codec Taylor.",
+        "uncertainty": "Phase budget/native-share and half transfer remain hypotheses. Taylor ratio includes I/O;prefix/full-domain and fixed16-core-to-client transfer unmeasured. No transpose/layout/setup/output/transport gain;no whole-client worker ratio."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 206701.32260978263,
+            "seconds": 174700.09035246362,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9432768755978824,
+            "kernel_ratios": {
+              "rows": 0.7610883305260795,
+              "columns": 0.7578304111903639,
+              "taylor": 0.835780026772185,
+              "pointwise": 0.7731075023915295
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 205997.55706397095,
+            "seconds": 173996.32480665194,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9432768755978824,
+            "kernel_ratios": {
+              "rows": 0.7610883305260795,
+              "columns": 0.7578304111903639,
+              "taylor": 0.835780026772185,
+              "pointwise": 0.7731075023915295
+            },
+            "transpose_seconds": 6844.079283372324,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 206019.77451720485,
+            "seconds": 174018.54225988587,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9432768755978824,
+            "kernel_ratios": {
+              "rows": 0.7610883305260795,
+              "columns": 0.7578304111903639,
+              "taylor": 0.835780026772185,
+              "pointwise": 0.7731075023915295
+            },
+            "transpose_seconds": 6866.296736606237,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 174700.09035246362,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 173996.32480665194,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5139.3314111163245,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6844.079283372324,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2057.820568748324,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021438070842290807,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.5556171944488056e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 174018.54225988587,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5161.548864350236,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6866.296736606236,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2080.0380219822364,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021825512479321917,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.601803836741676e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cpu-w16.json",
+      "backend": "cpu",
+      "workers": 16,
+      "worker_ledger": {
+        "workers": 4,
+        "gain_transfer": 0.5,
+        "phase_budget_seconds": {
+          "Rows": 49445.43103020704,
+          "Columns": 39880.61864719018,
+          "Taylor": 80011.9062593421
+        },
+        "response": {
+          "s": 18,
+          "backend": "cpu",
+          "workers": 4,
+          "TaylorPhaseRatio": 1.0,
+          "RowsCallbackRatio": 1.0,
+          "ColumnsCallbackRatio": 1.0
+        },
+        "phase_delta_seconds": {
+          "Rows": 0.0,
+          "Columns": 0.0,
+          "Taylor": 0.0
+        },
+        "delta_seconds": 0.0,
+        "provenance": "97677 matched worker responses over97080 existing clmul native floors and residual union/codec Taylor.",
+        "uncertainty": "Phase budget/native-share and half transfer remain hypotheses. Taylor ratio includes I/O;prefix/full-domain and fixed16-core-to-client transfer unmeasured. No transpose/layout/setup/output/transport gain;no whole-client worker ratio."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 206701.32260978263,
+            "seconds": 158699.4742238041,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9149153133968235,
+            "kernel_ratios": {
+              "rows": 0.6416324957891192,
+              "columns": 0.6367456167855459,
+              "taylor": 0.7536700401582774,
+              "pointwise": 0.6596612535872943
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 205997.55706397095,
+            "seconds": 157995.70867799243,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9149153133968235,
+            "kernel_ratios": {
+              "rows": 0.6416324957891192,
+              "columns": 0.6367456167855459,
+              "taylor": 0.7536700401582774,
+              "pointwise": 0.6596612535872943
+            },
+            "transpose_seconds": 6844.079283372324,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 206019.77451720485,
+            "seconds": 158017.92613122636,
+            "native_budgets": {
+              "rows": 49445.43103020704,
+              "columns": 39880.61864719018,
+              "taylor": 40005.95312967105
+            },
+            "residual_seconds": 69821.47497353036,
+            "residual_ratio": 0.9149153133968235,
+            "kernel_ratios": {
+              "rows": 0.6416324957891192,
+              "columns": 0.6367456167855459,
+              "taylor": 0.7536700401582774,
+              "pointwise": 0.6596612535872943
+            },
+            "transpose_seconds": 6866.296736606237,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 158699.4742238041,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 157995.70867799243,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5139.3314111163245,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6844.079283372324,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2057.820568748324,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021438070842290807,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.5556171944488056e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 158017.92613122636,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5161.548864350236,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6866.296736606236,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2080.0380219822364,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021825512479321917,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.601803836741676e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    },
+    {
+      "path": "s18-cuda.json",
+      "backend": "cuda",
+      "workers": 4,
+      "worker_ledger": {
+        "workers": 4,
+        "delta_seconds": 0.0,
+        "policy": "GPU worker timings are flat;retain4,no worker gain credited."
+      },
+      "hardware_ledger": {
+        "reference_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "target_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+        "transfer": 0.5,
+        "components": [
+          {
+            "source_seconds": 79364.52496437645,
+            "seconds": 79364.52496437645,
+            "native_budgets": {
+              "rows": 2215.8619688239396,
+              "columns": 2204.6241508675507,
+              "taylor": 21614.260629033364
+            },
+            "residual_seconds": 45781.9333864676,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 7547.844829184,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 78660.75941856478,
+            "seconds": 78660.75941856478,
+            "native_budgets": {
+              "rows": 2215.8619688239396,
+              "columns": 2204.6241508675507,
+              "taylor": 21614.260629033364
+            },
+            "residual_seconds": 45781.9333864676,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 6844.079283372324,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          },
+          {
+            "source_seconds": 78682.97687179869,
+            "seconds": 78682.97687179869,
+            "native_budgets": {
+              "rows": 2215.8619688239396,
+              "columns": 2204.6241508675507,
+              "taylor": 21614.260629033364
+            },
+            "residual_seconds": 45781.9333864676,
+            "residual_ratio": 1.0,
+            "kernel_ratios": {
+              "rows": 1.0,
+              "columns": 1.0,
+              "taylor": 1.0,
+              "pointwise": 1.0
+            },
+            "transpose_seconds": 6866.296736606237,
+            "transpose_ratios": {
+              "read": 1.0,
+              "layout": 1.0,
+              "write": 1.0
+            }
+          }
+        ],
+        "assumptions": "Residual25% CPU product/25% copy/50% sequential I/O;half Taylor kernel;sync-write proxy;small probes to whole phases unmeasured;transport unchanged."
+      },
+      "choices": [
+        {
+          "readers": 0,
+          "local_seconds": 79364.52496437645,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5843.0969569280005,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 7547.844829184,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2761.58611456,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 0,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.033710768,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 4.018636703491211e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 4,
+          "local_seconds": 78660.75941856478,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5139.3314111163245,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6844.079283372324,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2057.820568748324,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 4,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021438070842290807,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.5556171944488056e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        },
+        {
+          "readers": 16,
+          "local_seconds": 78682.97687179869,
+          "transpose_ledger": {
+            "prefix_elements": 34359738368,
+            "tile_pair_equivalents": 57344.0,
+            "tile_seconds": 5161.548864350236,
+            "shuffle_proxy_seconds": 1704.747872256,
+            "seconds": 6866.296736606236,
+            "caveat": "Whole-domain pair/locality,diagonal tiles,prefix geometry and large-row shuffle transfer unmeasured;no per-tile fsync in phase.",
+            "components_seconds": {
+              "read": 2080.0380219822364,
+              "layout": 1865.3519216640002,
+              "write": 2920.9067929599996
+            },
+            "readers": 16,
+            "reader_gain_transfer": 0.5,
+            "read_seconds_per_pair": 0.021825512479321917,
+            "serial_read_seconds_per_pair": 0.033710768,
+            "policy": "Tile read gain only;layout/write and rectangular row shuffle stay serial-priced."
+          },
+          "cache_hypothesis": {
+            "TileFileReadSecondsPerValue": 2.601803836741676e-09,
+            "ShuffleFileReadSecondsPerValue": 4.018636703491211e-09,
+            "CachedReadSecondsPerValue": 4.018636703491211e-09,
+            "PrepareBytesPerSecond": 1244203039.218804,
+            "FlushBytesPerSecond": 875436419.8130549,
+            "GainTransfer": 0.5,
+            "Provenance": "97103 serial warm/advised file rates and97113/97172 tile-reader evidence;explicit local serialized-cache read-only hypothesis;portable component profiles 844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d/844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+            "Uncertainty": "Warm file read is a cached-copy/lock/conversion and allocation-rate proxy;warm write+fsync is final-flush-rate proxy. No measured cache kernel throughput,no arithmetic/write savings;not a runtime bound.;small-file/copy-to-cache transfer is a hypothesis,not a full cache measurement"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "experiments/streaming-local-stride/runs/stride-01/analysis.json": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+    "experiments/streaming-local-config/build.py": "e89d274a94f957884b8a6782f45de6022828173b1df05bb5d3b106ea5c2b3db5",
+    "experiments/streaming-local-reads/sensitivity.py": "ed575781b237b245adc1fab9424fb64564086854cc218219599049ddcbdd93f8",
+    "encoding/liftrs-shared/streaming_range_cache_cost.go": "b7e18f65a36baa1fbba2a9465e60efc6a01dd0d13ef7964ddbbe74f21c829df3",
+    "encoding/liftrs-shared/streaming_range_model.go": "e1b3ca9f32b6377cc991360ae0a16c63001ce9f99e1fb530983a2a15b50411fd",
+    "encoding/liftrs-shared/streaming_local_config_test.go": "ea4fe326c8c0fa9d261e8b8b10c5eaee977f214a4c0f6176b572966d30209cb0",
+    "experiments/streaming-local-config/worker_cost.py": "335ccb5bed04c74b958c525112ca00dfb67028c5c8faa3c8e7e7c2f063aa3893",
+    "experiments/streaming-worker-scaling/runs/scaling-01/worker-response.json": "88caebcfba91dba85aa76564ed62e4683f82052fd8c77645889e4e8512dd3687",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/input.json": "82a563f1832f2a1c5774de11022e44b3e20d5ff95e37d25160b95a318da604b4",
+    "experiments/streaming-worker-scaling/publish.py": "5e7262785f4049b3639d686164e5e86d2766dbaaf06498103b860531a0e0c624",
+    "experiments/streaming-local-reads/runs/reads-01/analysis.json": "169538c5fe9252fb8b5367f0a24348ffe6d23216c89f153dcc71c77255fae424",
+    "experiments/streaming-transpose-readers/runs/readers-01/analysis.json": "d6d72814c844e397d0efb384c0ecb9ae77701a0c47d831e3d4ef0d430ea95167",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd",
+    "experiments/streaming-local-config/hardware_profile.py": "fa6827f6c00f6253fc8e115c95a2e273c96961d95de82a45325d202270337c01",
+    "experiments/streaming-vector-layout/runs/layout-01/cases.json": "b3a6cfb294a50209b418cefcf1436e6ce06a6cfe4da16dd44ab86d25f7452c43"
+  },
+  "limitations": [
+    "HPC4-worker phase anchors with conditional97677 responses up to16 CPU workers;GPU retains4 host workers/one H200.",
+    "Serialized cache prices only explicit transpose-read savings plus preparation/flush;other benefits unknown.",
+    "Serial remains offered;only tile reads get partial concurrency credit.",
+    "Streamed final output retains internal random-access private work files.",
+    "Worker interpolation within measured range only;CPU1..16 and RAM4..1024GiB supported with profiles;no capacity extrapolation of numerical timings.",
+    "Residual split and kernel-to-phase transfer are assumptions;small-file advised reads are not cold-device measurements."
+  ],
+  "profiles": {
+    "reference": {
+      "path": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+      "sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+      "label": "HPC Xeon / H200;local workspace and NFS residual",
+      "revision": "9ae20953ab6a96f32b64fc329d636db55600234c"
+    },
+    "target": {
+      "path": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+      "sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+      "label": "HPC Xeon / H200;local workspace and NFS residual",
+      "revision": "9ae20953ab6a96f32b64fc329d636db55600234c"
+    }
+  }
+}

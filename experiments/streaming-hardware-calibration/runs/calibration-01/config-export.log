@@ -1,0 +1,12 @@
+{
+  "output": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/configs",
+  "environment": "portable-profile-844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d-ref-844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d;state=warm;transfer=0.5;projected-HPC-local-xfs-s18-warm;worker97677-transfer=0.5;cache-policy=auto;reader-transfer=0.5;cache-transfer=0.5;prepare=1244203039.218804;flush=875436419.8130549",
+  "configurations": [
+    "s18-cpu-w1.json",
+    "s18-cpu-w2.json",
+    "s18-cpu.json",
+    "s18-cpu-w8.json",
+    "s18-cpu-w16.json",
+    "s18-cuda.json"
+  ]
+}

@@ -38,16 +38,25 @@ The [4/8/16-worker comparison](../experiments/streaming-worker-scaling/report.md
 passed97677:CPU vector callbacks scale about2x/3.45x at8/16 workers,Taylor only
 modestly;GPU callbacks stay flat. These are bounded component results;whole-encoding
 prices remain conditional and no full s18 run was added. The [worker-aware selector export](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137)
-is implemented;current conditional s18 CPU16 local costs are49.44 hours(warm)/
+is implemented;STREAM-137 conditional s18 CPU16 local costs are49.44 hours(warm)/
 54.54–55.52 hours(advised-read,16–128 GiB RAM). No table entry becomes a measured
 full result. GPU keeps4 host workers and its prior local prices.
 
 A [short portable calibration/configuration mechanism](../experiments/streaming-hardware-calibration/report.md)
 is now implemented:CPU/optional GPU component probes,within-range worker
 interpolation and explicit hardware-scaled phase assumptions. Paired HPC validation
-job97901 is submitted,not yet inspected;the[user-owned laptop task](tasks/laptop-calibration.md) are tracked separately.
+job97901 passed:43 points,CPU/GPU proofs and metadata selections. The
+[verified reference profile and resources](../experiments/streaming-hardware-calibration/report.md#verified-result97901)
+are published. The[user-owned laptop task](tasks/laptop-calibration.md) remains open.
 No capacity/results row is promoted by a profile or projection;full s18 encoding
 remains unrun. See[profile-backed RAM projections](encoding-budget-forecasts.md#portable-profile-backed-projections).
+
+The separate profile-backed warm-local s18 scenario at32 GiB allowed RAM projects
+**46.24 hours CPU16 /24.20 hours GPU-assisted4**,including hypothetical100-MiB/s
+input/output. [Saved selections and model differences](../experiments/streaming-hardware-calibration/report.md#profile-backed-selection-replay)
+retain principal RAM/device/disk accounting. This does not revise measured full
+results or demonstrate a speedup over the earlier49.44-hour worker model;different
+phase-response assumptions are priced. Unpriced variants remain visible.
 
 ## Current s18 results
 

@@ -337,7 +337,7 @@ Supply complete matching source-HPC/target profiles to create a separate scenari
 ```sh
 python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 24 \
   --cpu-workers 8 --backend cpu --storage-state warm \
-  --reference-profile /path/to/verified-HPC-profile.json \
+  --reference-profile experiments/streaming-hardware-calibration/runs/calibration-01/profile.json \
   --hardware-profile /path/to/client-profile.json --output /fresh/configs
 ```
 
@@ -359,3 +359,13 @@ Four focused Python checks cover inverse-worker interpolation/extrapolation
 rejection,source identity on both backends,independent GPU effects,unchanged
 transport,RAM overrides,and incomplete/mismatched profiles. Existing two generator
 checks still pass. No numerical encoding change or default promotion occurs.
+
+
+The[97901 reference and replay](../streaming-hardware-calibration/report.md#verified-result97901)
+now pass actual CPU/GPU collector checks. The HPC profile is tracked with its source
+revision and SHA256;the laptop task can use it after pulling Git. The paired s18
+RAM/backend replay produced14 selections and six compute-cap previews with ordinary
+CUDA-free Go tests. No new full encoding was performed. The warm32-GiB profile
+scenario projects46.24 hours CPU16 and24.20 hours GPU4;the earlier STREAM-137
+49.44-hour CPU16 scenario remains a distinct response model,not a before/after
+measurement. Unpriced variants still appear in the selector's coverage count.

@@ -25,11 +25,13 @@ hardware/RAM matrix or new full database benchmark is required.
  coverage and caller transport rates. Reuse exact RAM/device/disk/worker admission
  and shared selection. Offer profile-backed RAM4..1024 GiB/CPU1..16;this range is
  planner input coverage,not demonstrated full-run feasibility or every resident path.
-3. **Submitted gate97901:** one bounded paired HPC collector/reference and metadata selection
- replay,inside the existing16CPU/oneH200/16GiB-host/512MiB-device envelope. This
- checks the new synchronous GPU probe and profile-to-selector integration,not
- full s18. Publish the verified source profile and component/resources evidence.
- No monitoring after submission;continue upon completion notice.
+3. **Passed97901:** the bounded paired HPC collector/reference and metadata selection
+ replay passed inside the existing16CPU/oneH200/16GiB-host/512MiB-device envelope.
+ All43 points,CPU/GPU proofs and14 selections/six compute-cap previews verified.
+ The [published reference/resources](../experiments/streaming-hardware-calibration/report.md#verified-result97901)
+ close this gate:81.853 seconds calibration,170.986 seconds workflow,358.461 MiB
+ numerical RSS/102.138 MiB owned GPU peak. This is not full s18 encoding. No more
+ HPC job is required for this step.
 4. **Open,later,user:**[run the laptop task](tasks/laptop-calibration.md),CPU first,
  optional compatible NVIDIA GPU. Record hardware/power/storage and one useful
  intermediate/held-out component only if it could change the choice. Small client

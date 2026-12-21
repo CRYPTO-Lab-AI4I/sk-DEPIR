@@ -1,0 +1,192 @@
+{
+  "status": "verified",
+  "job_id": "97901",
+  "revision": "9ae20953ab6a96f32b64fc329d636db55600234c",
+  "profile_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+  "seconds": 170.9858018829982,
+  "calibration_points": 43,
+  "kernel_points": 32,
+  "service_points": 11,
+  "commands": [
+    {
+      "label": "cpu-hardware",
+      "command": [
+        "lscpu"
+      ],
+      "seconds": 1.1798986419998982,
+      "exit_code": 0,
+      "peak_RSS_bytes": 0,
+      "guard": null
+    },
+    {
+      "label": "gpu-hardware",
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=name,driver_version,memory.total",
+        "--format=csv"
+      ],
+      "seconds": 1.1401881620004133,
+      "exit_code": 0,
+      "peak_RSS_bytes": 0,
+      "guard": null
+    },
+    {
+      "label": "filesystem",
+      "command": [
+        "df",
+        "-T",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01",
+        "/tmp/sk-depir-stream-batch-97901/calibration-work"
+      ],
+      "seconds": 1.1325654050015146,
+      "exit_code": 0,
+      "peak_RSS_bytes": 0,
+      "guard": null
+    },
+    {
+      "label": "cuda-build",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-O3",
+        "-lineinfo",
+        "-arch=sm_90",
+        "-shared",
+        "-Xcompiler=-fPIC,-pthread",
+        "encoding/liftrs-cuda/matrix.cu",
+        "encoding/liftrs-cuda/preparation.cu",
+        "-o",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/libliftrs-cuda.so"
+      ],
+      "seconds": 22.791747491002752,
+      "exit_code": 0,
+      "peak_RSS_bytes": 366501888,
+      "guard": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "build",
+        "-tags",
+        "liftrs_cpp,liftrs_cuda",
+        "-ldflags=-X main.sourceRevision=9ae20953ab6a96f32b64fc329d636db55600234c",
+        "-o",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/pir-calibrate",
+        "./cmd/pir-calibrate"
+      ],
+      "seconds": 29.244473294998897,
+      "exit_code": 0,
+      "peak_RSS_bytes": 660545536,
+      "guard": null
+    },
+    {
+      "label": "calibration",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/pir-calibrate",
+        "-label",
+        "HPC Xeon / H200;local workspace and NFS residual",
+        "-cpu-workers",
+        "16",
+        "-workers",
+        "1,4,16",
+        "-cuda-library",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/libliftrs-cuda.so",
+        "-work-dir",
+        "/tmp/sk-depir-stream-batch-97901/calibration-work",
+        "-residual-work-dir",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01",
+        "-output",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+        "-cpuprofile",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/cpu.pprof",
+        "-max-seconds",
+        "300"
+      ],
+      "seconds": 83.02153857899975,
+      "exit_code": 0,
+      "peak_RSS_bytes": 375873536,
+      "guard": null
+    },
+    {
+      "label": "model-checks",
+      "command": [
+        "python3",
+        "-B",
+        "experiments/streaming-local-config/test_hardware.py"
+      ],
+      "seconds": 1.1785854379995726,
+      "exit_code": 0,
+      "peak_RSS_bytes": 0,
+      "guard": null
+    },
+    {
+      "label": "config-export",
+      "command": [
+        "python3",
+        "-B",
+        "experiments/streaming-local-config/build.py",
+        "--revision",
+        "9ae20953ab6a96f32b64fc329d636db55600234c",
+        "--s",
+        "18",
+        "--ram-gib",
+        "32",
+        "--disk-gib",
+        "384",
+        "--backend",
+        "both",
+        "--cpu-workers",
+        "16",
+        "--hardware-profile",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+        "--reference-profile",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+        "--cuda-path",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/libliftrs-cuda.so",
+        "--storage-state",
+        "warm",
+        "--output",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/configs"
+      ],
+      "seconds": 1.1645309019986598,
+      "exit_code": 0,
+      "peak_RSS_bytes": 0,
+      "guard": null
+    },
+    {
+      "label": "ordinary-selection",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "test",
+        "./encoding/liftrs-shared",
+        "./cmd/pir-calibrate",
+        "-run",
+        "^TestStreaming(Hardware.*|LocalConfig)$",
+        "-count=1",
+        "-timeout=20s"
+      ],
+      "seconds": 10.618157690998487,
+      "exit_code": 0,
+      "peak_RSS_bytes": 368963584,
+      "guard": null
+    },
+    {
+      "label": "profile",
+      "command": [
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/toolchains/go1.27.3-linux-amd64/go/bin/go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=20",
+        "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-hardware-calibration/calibration-01/pir-calibrate",
+        "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-hardware-calibration/runs/calibration-01/cpu.pprof"
+      ],
+      "seconds": 12.822970949997398,
+      "exit_code": 0,
+      "peak_RSS_bytes": 189280256,
+      "guard": null
+    }
+  ],
+  "limitations": "Short true-width CPU1/4/16 and one-H200 callbacks,copy and16MiB workspace/NFS I/O;full inverse/cross-backend hashes and scalar product spots. Profile-aware s18 RAM32GiB config/ordinary selection replay,not complete database,consumer validation or universal-fastest proof. New cheap I/O fixtures removed;binary/plugin/CPU profile retained."
+}

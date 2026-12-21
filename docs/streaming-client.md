@@ -1565,3 +1565,12 @@ on those prices and offered implementations,not a universal hardware guarantee.
 [Laptop commands and pending acceptance](tasks/laptop-calibration.md) are separate
 from HPC reference validation. GPU architectures require compatible local plugins;
 no provider-specific upload API or new GPU runtime is introduced.
+
+
+The[verified97901 HPC source profile](../experiments/streaming-hardware-calibration/runs/calibration-01/profile.json)
+is available in Git. Its collector checks cover CPU1/4/16 and one H200 with four
+host workers;ordinary metadata selection was checked separately from GPU kernel
+execution. [Resources,clock boundaries and conditional replay](../experiments/streaming-hardware-calibration/report.md#verified-result97901)
+are published. This closes the HPC calibration gate,not the deferred laptop test
+or full s18 encoding. Use the same probe shape and a target profile for another
+client;do not copy H200 execution prices into a consumer-GPU model unchanged.

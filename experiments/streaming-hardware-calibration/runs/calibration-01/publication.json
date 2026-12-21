@@ -1,0 +1,354 @@
+{
+  "status": "verified",
+  "job_id": "97901",
+  "revision": "9ae20953ab6a96f32b64fc329d636db55600234c",
+  "reference_profile": "runs/calibration-01/profile.json",
+  "profile_sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+  "environment": "HPC Intel Xeon6710E;16 allocated CPU cores,GOMAXPROCS4;one H200 NVL;local XFS workspace,NFS residual",
+  "workflow_seconds": 170.9858018829982,
+  "profile_seconds": 81.853433639,
+  "process_calibration_seconds": 83.02153857899975,
+  "calibration_peak_RSS_MiB": 358.4609375,
+  "build_inclusive_peak_RSS_MiB": 629.9453125,
+  "maximum_owned_device_MiB": 102.1382064819336,
+  "kernel_points": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 1,
+      "batch_MiB": 16.0,
+      "ns_per_value": {
+        "rows": 715.7299411296844,
+        "columns": 646.2931802272795,
+        "taylor": 9.287022113800049,
+        "pointwise": 21.5036678314209
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "batch_MiB": 16.0,
+      "ns_per_value": {
+        "rows": 182.40400767326355,
+        "columns": 164.98087620735168,
+        "taylor": 2.7928199768066406,
+        "pointwise": 6.237622261047363
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 16,
+      "batch_MiB": 16.0,
+      "ns_per_value": {
+        "rows": 48.87066578865052,
+        "columns": 45.14302659034729,
+        "taylor": 1.6459181308746336,
+        "pointwise": 2.198899269104004
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "batch_MiB": 16.0,
+      "ns_per_value": {
+        "rows": 4.311272382736207,
+        "columns": 3.9554045200347905,
+        "taylor": 1.6757569313049319,
+        "pointwise": 2.79738712310791
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 1,
+      "batch_MiB": 32.0,
+      "ns_per_value": {
+        "rows": 889.050404071808,
+        "columns": 721.1106972694396,
+        "taylor": 9.555079221725464,
+        "pointwise": 28.924461364746094
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "batch_MiB": 32.0,
+      "ns_per_value": {
+        "rows": 225.80381894111633,
+        "columns": 183.6901204586029,
+        "taylor": 2.5586272478103638,
+        "pointwise": 8.028769969940186
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 16,
+      "batch_MiB": 32.0,
+      "ns_per_value": {
+        "rows": 63.96231687068939,
+        "columns": 50.237637639045715,
+        "taylor": 1.2980941534042358,
+        "pointwise": 2.5637669563293457
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "batch_MiB": 32.0,
+      "ns_per_value": {
+        "rows": 4.630842566490173,
+        "columns": 4.340674757957458,
+        "taylor": 1.6287540197372437,
+        "pointwise": 2.7699296474456787
+      }
+    }
+  ],
+  "service_points": [
+    {
+      "kind": "memory-copy",
+      "location": "",
+      "MiB_per_second": 7831.5894994048
+    },
+    {
+      "kind": "disk-write-sync",
+      "location": "workspace",
+      "MiB_per_second": 2334.4747942379327
+    },
+    {
+      "kind": "disk-read-warm",
+      "location": "workspace",
+      "MiB_per_second": 10601.65730407806
+    },
+    {
+      "kind": "disk-stride-warm",
+      "location": "workspace",
+      "MiB_per_second": 5602.397826269644
+    },
+    {
+      "kind": "disk-read-advised",
+      "location": "workspace",
+      "MiB_per_second": 3614.895266317242
+    },
+    {
+      "kind": "disk-stride-advised",
+      "location": "workspace",
+      "MiB_per_second": 39.02381459504714
+    },
+    {
+      "kind": "disk-write-sync",
+      "location": "residual",
+      "MiB_per_second": 826.0082321012922
+    },
+    {
+      "kind": "disk-read-warm",
+      "location": "residual",
+      "MiB_per_second": 6672.332589090236
+    },
+    {
+      "kind": "disk-stride-warm",
+      "location": "residual",
+      "MiB_per_second": 5251.411316791387
+    },
+    {
+      "kind": "disk-read-advised",
+      "location": "residual",
+      "MiB_per_second": 150.38129082299864
+    },
+    {
+      "kind": "disk-stride-advised",
+      "location": "residual",
+      "MiB_per_second": 12.094907529896343
+    }
+  ],
+  "s18_conditional_selections": [
+    {
+      "ram_GiB": 16,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2365
+    },
+    {
+      "ram_GiB": 16,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2650
+    },
+    {
+      "ram_GiB": 24,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2365
+    },
+    {
+      "ram_GiB": 24,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2650
+    },
+    {
+      "ram_GiB": 32,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2805
+    },
+    {
+      "ram_GiB": 32,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 3090
+    },
+    {
+      "ram_GiB": 48,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2805
+    },
+    {
+      "ram_GiB": 48,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 3090
+    },
+    {
+      "ram_GiB": 64,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2805
+    },
+    {
+      "ram_GiB": 64,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 3090
+    },
+    {
+      "ram_GiB": 96,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2805
+    },
+    {
+      "ram_GiB": 96,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 3090
+    },
+    {
+      "ram_GiB": 128,
+      "offered_backends": 1,
+      "backend": "cpu",
+      "workers": 16,
+      "seconds": 166461.59568994958,
+      "host_payload_GiB": 1.328543753363192,
+      "device_payload_MiB": 0.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 2805
+    },
+    {
+      "ram_GiB": 128,
+      "offered_backends": 2,
+      "backend": "cuda",
+      "workers": 4,
+      "seconds": 87126.64643052194,
+      "host_payload_GiB": 1.281668753363192,
+      "device_payload_MiB": 320.0,
+      "private_disk_GiB": 384.0,
+      "transpose_readers": 4,
+      "cache": "none",
+      "uncalibrated": 3090
+    }
+  ],
+  "limitations": "Kernel medians from3 samples,16 vectors;forward/inverse averaged except one-way product;GPU includes synchronous transfers. Service probes16MiB,warm/advised states are not whole-workspace/cold-device measurements. Selection times are profile-backed cost hypotheses,not full encoding;100MiB/s input/output assumed;residual/Taylor shares and half transfer explicit. No laptop or full s18 encoding validation."
+}

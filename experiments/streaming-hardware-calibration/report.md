@@ -1,6 +1,6 @@
 # Portable client hardware calibration
 
-STREAM-138, December21,2026. **Implemented;paired HPC job97901 submitted;results not yet inspected.**
+STREAM-138, December21,2026. **97901 verified;CPU/GPU calibration and selection replay passed.**
 [Runner](run.py),[scheduler wrapper](run.sbatch),[receipt verifier](analyze.py),
 [collector](../../cmd/pir-calibrate/main.go),[shared probes](../../encoding/liftrs-shared/streaming_hardware.go),
 [model adapter](../streaming-local-config/hardware_profile.py),
@@ -104,8 +104,7 @@ worktree check and is **not the reference profile**. Its smaller2-vector/
 The functional CLI smoke is unprofiled because it tests behavior,not optimization
 latency;the admitted reference retains CPU profiling. Ordinary component checks,
 native scalar/roundtrip smoke,eight Python model/generator/launcher checks,and
-paired CPU/GPU config metadata replay pass. GPU timings/actual collector numerical
-validation await the single admitted HPC job. Historical JSON model inputs are
+paired CPU/GPU config metadata replay pass. The single admitted HPC job now supplies GPU collector evidence below. Historical JSON model inputs are
 copied from a[reviewed15-file list](model-inputs.json) at the pinned commit and
 sealed separately from the build-source snapshot;no large payload is copied.
 
@@ -125,3 +124,101 @@ its receipt,source/model seals,kernel proofs and metadata selections with
 Next:verify/publish reference on completion,then the deferred user-owned laptop
 task. A full s18 encoding is a later integration decision,not an automatic
 benchmark for each RAM/worker point.
+
+
+## Verified result97901
+
+[Verified analysis](runs/calibration-01/analysis.json),[readable publication](runs/calibration-01/publication.json),
+[raw reference profile](runs/calibration-01/profile.json),[complete command/resource record](runs/calibration-01/results.json),
+[progress](runs/calibration-01/progress.jsonl),[kernel/sample log](runs/calibration-01/calibration.log),
+[CPU profile](runs/calibration-01/cpu.pprof),[Slurm log](slurm-97901.log).
+Reproduce verification/publication without a scheduler query:
+
+```sh
+python3 -B experiments/streaming-hardware-calibration/analyze.py
+python3 -B experiments/streaming-hardware-calibration/publish.py
+```
+
+Source `9ae20953ab6a96f32b64fc329d636db55600234c`;1639 build-source files and15
+small historical model inputs verified from the pinned Git object tree. All43
+points completed:32 kernel points,one memory copy andten filesystem points.
+Each kernel has three samples. All cross-worker/backend hashes,inverse identities,
+scalar product checks and I/O readbacks passed;no guard fired or coverage skipped.
+Four model checks passed,and ordinary CUDA-free Go checks exercised14 RAM/backend
+selections plus six compute-cap previews. The latter replay was1.365 seconds;
+its process phase including cold build was10.618 seconds. This checks integration
+of the new profile with the existing selector,not actual full client encoding.
+
+| Accounting boundary | Measured result |
+|---|---|
+| Complete controller workflow,including build/setup/probes/checks/profile extraction |170.986 seconds (2 minutes51 seconds) |
+| Calibration API elapsed,including setup/hashes/oracles/file cleanup |81.853 seconds |
+| Calibration process,including CPU-profile finalization |83.022 seconds |
+| Numerical calibration peak sampled process-group RSS |358.461 MiB |
+| Maximum sampled RSS across all phases,including compiler |629.945 MiB |
+| Maximum reported owned GPU memory |102.138 MiB;CUDA context/driver memory excluded |
+| Allocation |HPC:16 CPU cores,16 GiB requested RAM,one H200 NVL;512 MiB owned-device cap |
+
+[CPU](runs/calibration-01/cpu-hardware.log):Intel Xeon6710E,Go GOMAXPROCS4,native
+workers1/4/16. [GPU](runs/calibration-01/gpu-hardware.log):H200 NVL,driver580.126.20;
+[filesystems](runs/calibration-01/filesystem.log):node-local XFS workspace and
+shared NFS residual service. GCC14.2/CUDA12.9 build flags/commands are retained.
+The profile's256-MiB host payload cap excludes Go/runtime,prior garbage and context;
+it must not be interpreted as an RSS cap. The actual12-GiB RSS guard had headroom.
+Component prices exclude setup/oracle/hash work;total elapsed includes it.
+
+Median **nanoseconds per value** are below (lower is faster). Row/column/Taylor
+values average timed forward and inverse service;product is one-way. GPU clocks
+include synchronous host/device transfers. Batches are16 MiB at s17 and32 MiB at
+s18,not the production64-MiB client tile;the explicit transfer hypothesis remains.
+
+| s | Backend | Host workers | Rows:ns/value | Columns:ns/value | Taylor:ns/value | Product:ns/value |
+|---|---|---|---|---|---|---|
+|17 |CPU |1 |715.730 |646.293 |9.287 |21.504 |
+|17 |CPU |4 |182.404 |164.981 |2.793 |6.238 |
+|17 |CPU |16 |48.871 |45.143 |1.646 |2.199 |
+|17 |GPU-assisted |4 |4.311 |3.955 |1.676 |2.797 |
+|18 |CPU |1 |889.050 |721.111 |9.555 |28.924 |
+|18 |CPU |4 |225.804 |183.690 |2.559 |8.029 |
+|18 |CPU |16 |63.962 |50.238 |1.298 |2.564 |
+|18 |GPU-assisted |4 |4.631 |4.341 |1.629 |2.770 |
+
+Memory copy measured7831.59 MiB/s. Local sequential reads measured10601.66 MiB/s
+warm and3614.90 MiB/s after advice;strided reads5602.40/39.02 MiB/s. NFS sequential
+reads measured6672.33/150.38 MiB/s;strided5251.41/12.09 MiB/s. Sync writes were
+2334.47 MiB/s local,826.01 MiB/s NFS. These16-MiB,short-state observations are
+**not sustained whole-workspace throughput or cold-device bounds**. Large warm/
+advised variation reinforces retaining explicit storage-state scenarios.
+
+### Profile-backed selection replay
+
+[Generated configs/manifest](runs/calibration-01/configs/manifest.json),
+[14 saved selections](runs/calibration-01/selection.json),
+[six compute-cap previews](runs/calibration-01/selection.json.compute.json).
+Using this profile as both source and target preserves four-worker control
+prices;the native worker curves can adjust CPU alternatives. At32 GiB allowed RAM,
+the separate **warm-local,s18,hypothetical100-MiB/s input/output** scenario selects:
+
+| Offered hardware | Selected path | Predicted complete runtime | Planned host payload | Planned owned-device payload | Private work/output disk |
+|---|---|---|---|---|---|
+|CPU-only |CPU,16 host workers |46.24 hours |1.329 GiB |0 MiB |384 GiB |
+|CPU or one GPU |GPU-assisted,4 host workers |24.20 hours |1.282 GiB |320 MiB |384 GiB |
+
+Both select four transpose readers and no extra cache in this warm scenario;
+32 GiB is the caller allowance,not measured client RSS. Headroom/transport reserve
+remain admitted separately. Other feasible but unpriced variants remain counted
+as uncalibrated (2805 CPU-only/3090 mixed at32 GiB);no universal optimum is claimed.
+The102-MiB calibration observation is not the320-MiB planned production GPU payload.
+The new46.24-hour CPU16 projection and prior49.44-hour STREAM-137 projection are
+**different explicit response models**,not a measured speedup. GPU remains24.20
+hours here. These prices do not supersede measured full s17 results or establish
+full s18 feasibility. Original NFS/worker-aware scenario tables retain provenance.
+
+Reference profile SHA256:
+`844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d`.
+It is now available through Git for the laptop workflow. Binaries/plugin/source
+snapshot remain at the receipt's ignored cache path;cheap scratch I/O fixtures
+were deliberately removed by the probe. No expensive preprocessing was consumed
+or discarded. Laptop validation remains open;no additional HPC benchmark is
+needed to complete this calibration/publication step. A full s18 encoding remains
+a later integration decision tied to an actual deployment or material uncertainty.

@@ -14,8 +14,7 @@ remain unchanged. Explicit projection configurations are available to applicatio
 ## Portable profile-backed projections
 
 STREAM-138 adds short CPU/optional GPU component profiles and within-range worker
-interpolation to the local generator. [Method,assumptions and HPC validation
-status](../experiments/streaming-hardware-calibration/report.md),
+interpolation to the local generator. [Verified97901 reference,method and assumptions](../experiments/streaming-hardware-calibration/report.md#verified-result97901),
 [deferred laptop task](tasks/laptop-calibration.md). No new complete encoding time
 is measured here;the tables below keep their original HPC environments/assumptions.
 
@@ -29,6 +28,26 @@ alternatives stay in the selector. Residual service weights,Taylor kernel share
 and default half transfer are hypotheses,not measured whole-client scaling or
 runtime bounds. GPU kernel prices include transfer/host service;CPU and optional
 GPU results remain distinct. Full s18 encoding and laptop validation are pending.
+
+The first profile-backed HPC replay **97901 passed** (same source/target hardware,
+not a laptop prediction). Warm-local,s18,32 GiB total allowance,100 MiB/s assumed
+input/output selects the following;times are **modeled complete costs**,not measured
+full encoding. Read/write/cache shares and half transfer remain hypotheses.
+
+| Offered hardware | Selected backend/workers | Predicted runtime | Planned principal host payload | Planned owned-device payload | Private work/output disk |
+|---|---|---|---|---|---|
+|CPU only |CPU /16 |46.24 hours |1.329 GiB |0 MiB |384 GiB |
+|CPU and one H200 |GPU-assisted /4 |24.20 hours |1.282 GiB |320 MiB |384 GiB |
+
+Both choose four transpose readers and no extra cache for the warm scenario.
+Headroom and transport reserve are additional;planned payload is not measured RSS.
+The calibration itself peaked at358.461 MiB RSS and102.138 MiB owned GPU because
+its batches differ from production. The CPU prediction differs from49.44 hours
+below because it uses the newly measured kernel/worker curves and explicit residual
+weights;that is not a measured runtime improvement. The original STREAM-137 and
+NFS scenarios remain separately labeled. Missing options remain uncalibrated:
+2805 CPU-only/3090 mixed variants at32 GiB,so fastest means among priced choices.
+[All14 saved selections and environment](../experiments/streaming-hardware-calibration/runs/calibration-01/publication.json).
 
 ## Worker-aware local projections
 

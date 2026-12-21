@@ -1,0 +1,24 @@
+File: pir-calibrate
+Build ID: a34be4a643468e5836dc490a11068430b494deb6
+Type: cpu
+Time: 2026-12-21 21:20:30 CET
+Duration: 81.86s, Total samples = 165.58s (202.28%)
+Showing nodes accounting for 164.98s, 99.64% of 165.58s total
+Dropped 71 nodes (cum <= 0.83s)
+      flat  flat%   sum%        cum   cum%
+    85.42s 51.59% 51.59%     85.42s 51.59%  [pir-calibrate]
+    77.96s 47.08% 98.67%     77.96s 47.08%  runtime.cgocall
+     1.18s  0.71% 99.38%      1.18s  0.71%  crypto/internal/fips140/sha256.blockSHANI
+     0.23s  0.14% 99.52%     79.82s 48.21%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.probeHardwareKernels
+     0.19s  0.11% 99.64%      1.38s  0.83%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.hardwareDigest
+         0     0% 99.64%      1.18s  0.71%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 99.64%      1.18s  0.71%  crypto/internal/fips140/sha256.block
+         0     0% 99.64%     76.02s 45.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).ApplyVectors64
+         0     0% 99.64%     76.02s 45.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp.(*WideMatrix).applyVectors
+         0     0% 99.64%     76.02s 45.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp._Cfunc_liftrs_wide_matrix_vectors
+         0     0% 99.64%     80.10s 48.38%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.CalibrateStreamingHardware
+         0     0% 99.64%     76.02s 45.91%  github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared.cppFileFFTBackend[go.shape.uint64].func1
+         0     0% 99.64%     80.10s 48.38%  main.main
+         0     0% 99.64%     80.10s 48.38%  main.run
+         0     0% 99.64%     85.47s 51.62%  runtime._ExternalCode
+         0     0% 99.64%     80.10s 48.38%  runtime.main
