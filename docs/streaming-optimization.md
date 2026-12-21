@@ -1,9 +1,11 @@
 # Streaming encoding optimization plan
 
 Phase-informed forecast replay **97080 passed**:[controls and evidence](../experiments/streaming-phase-forecast/report.md#verified-result97080).
-Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+Four-worker NFS reference predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
 and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
 The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separately.
+[Worker-aware local CPU/GPU projections](encoding-budget-forecasts.md#worker-aware-local-projections)
+now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
 ## Active delivery plan (STREAM-130)
@@ -75,16 +77,19 @@ won at60% greater cache RAM. Local/full-size prices are not inferred from that
 small-domain ratio. Next assess useful worker-count coverage beyond four with
 bounded coefficient and true-width callback operations,not full database runs.
 
-**Submitted STREAM-136,job97677:** [one4/8/16-worker suite](../experiments/streaming-worker-scaling/report.md)
+**Verified STREAM-136,job97677:** [one4/8/16-worker suite](../experiments/streaming-worker-scaling/report.md)
 combines all coefficient phases with actual s17/s18 row/column vector callbacks.
 Production already supports explicit worker counts;this adds no numerical kernel.
-The requested CPU allocation rises from4 to16 cores while GPU/host/storage/time
-limits stay unchanged. Local parser/reference/proof checks pass. User admitted
+The comparison used16 allocated cores while GPU/host/storage/time limits stayed
+within the admitted envelope. Local parser/reference/proof checks pass. User admitted
 the16-core request and job97677 was submitted. 97677 passed all coefficient and actual-width proofs. Use measured CPU phase
 responses with admitted scratch/core counts;retain four GPU host workers because
 its callbacks stayed flat. Do not copy complete warm-NFS sample ratios or launch
-full benchmarks for each RAM point. Worker-price integration follows without
-changing numerical kernels or library defaults.
+full benchmarks for each RAM point. Worker-aware export is now implemented without new numerical jobs. The caller
+can offerCPU4/8/16 within its admitted cap;GPU retains4. Row/column callback floors
+and residual Taylor receive explicit partial worker response,while other costs stay.
+Exact memory/compute admission,smaller alternatives and library defaults remain.
+[Usage,evidence and conditional costs](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137).
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

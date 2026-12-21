@@ -1507,3 +1507,39 @@ prices fitting extents and retains no-cache if caching is slower. Preparation an
 final flush cost extra time;file extents remain allocated. This does not price
 native caches,other workers or arbitrary client hardware. Read-cost transfer and
 preparation/flush rates remain configurable;selected provenance names the hypothesis. `pir-encode` remains a local-file CLI;this entry is the streamed Go API.
+
+
+### Worker choices under an execution cap
+
+The local generator accepts `--cpu-workers 4|8|16` as the maximum admitted native
+CPU workers (default4). `--worker-policy auto` offers every known count up to that
+cap;`fixed` offers only the specified count. GPU keeps4 host workers. Example:
+
+```sh
+python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 \
+  --disk-gib 384 --backend both --cuda-path /trusted/plugin.so \
+  --cpu-workers 16 --worker-policy auto --worker-gain-transfer 0.5 \
+  --output /tmp/client-worker-configs
+```
+
+Pass these trusted configs to `RunStreamingEncoding` with the actual
+`Compute.MaxCPUWorkers` and CUDA availability/budget. Preview and returned-client
+execution retain the same cap;16-core prices cannot authorize16 workers on a
+four-core client. Direct selection callers must filter their offered compute.
+The native worker limit does not set process-global Go scheduling or enforce an
+OS CPU/RSS limit;runtime headroom and process limits remain caller-owned.
+
+The shared planner charges the existing per-worker scratch:CPU4→16 adds24 MiB at
+s17/48 MiB at s18,and can reduce cached bytes at fixed total RAM. More native threads
+also need runtime/OS headroom. It introduces no extra full-domain buffer,CUDA
+requirement for CPU-only clients,disk extent change or canonical-layout change.
+
+Prices are conditional phase composition:97677 actual-width callback ratios apply
+only to the existing clmul native-work floor;its Taylor response applies after
+union/codec reductions. `--worker-gain-transfer` makes the fraction explicit
+(default0.5,zero keeps four-worker prices). No transpose/layout/setup/output/
+transport gain is inferred. GPU callback scaling stayed flat,so extra GPU host
+workers are not offered as an optimization. Unknown hardware/counts remain unpriced.
+[Method and selected costs](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137),
+[current RAM/worker table](encoding-budget-forecasts.md#worker-aware-local-projections).
+This adds no universal fastest-policy guarantee or full s18 validation.

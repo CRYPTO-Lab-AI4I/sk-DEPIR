@@ -1,9 +1,11 @@
 # sk-DEPIR: Lifted Reed-Solomon Secret-Key PIR
 
 Phase-informed forecast replay **97080 passed**:[controls and evidence](experiments/streaming-phase-forecast/report.md#verified-result97080).
-Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+Four-worker NFS reference predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
 and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
 The[RAM table](docs/encoding-budget-forecasts.md) retains the legacy scenario separately.
+[Worker-aware local CPU/GPU projections](docs/encoding-budget-forecasts.md#worker-aware-local-projections)
+now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
 This repository implements the **Lift-RS online construction** from the accompanying [paper](paper.pdf), *Doubly-Efficient Secret-Key PIR with Low Storage Overhead*. It is being prepared as a readable, documented, and auditable open-source library. The paper also describes a Reed-Muller construction decoded along concatenated curves; that protocol is outside this repository's scope.
@@ -44,10 +46,12 @@ bounded host timings](experiments/streaming-workspace-codec/report.md) apply to 
 shared CPU/GPU host path,not a new full-size encoding result. Native RAM remains optional. A [bounded current-codec CPU/GPU comparison](experiments/streaming-native-cache-policy/report.md)
 passed97538:partial native RAM did not win at equal budget or coverage. Full native
 coverage was faster with60% more cache RAM;this is bounded coefficient evidence,not
-a new full encoding time. The [next worker-scaling proposal](experiments/streaming-worker-scaling/report.md)
+a new full encoding time. The [worker-scaling comparison](experiments/streaming-worker-scaling/report.md)
 passed97677 on both backends. CPU vector callbacks scale about2x at8 workers
 and3.45x at16;Taylor scales modestly,GPU callbacks stay flat. Worker-price integration
-uses these component responses,not complete-run speed ratios.
+now exports explicit4/8/16 CPU configurations within a caller cap,using these
+component responses rather than complete-run speed ratios. `--cpu-workers 16`
+offers known counts through16;the default cap stays4. [Usage and compute admission](experiments/streaming-local-config/report.md#worker-aware-selection-stream-137).
 
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
 concurrent host reads for CPU/GPU reuse encoding;serial remains default.

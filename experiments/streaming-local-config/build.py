@@ -19,6 +19,7 @@ ROOT = HERE.parents[1]
 SENSITIVITY = runpy.run_path(str(ROOT / 'experiments/streaming-local-reads/sensitivity.py'))
 READS = ROOT / 'experiments/streaming-local-reads/runs/reads-01/analysis.json'
 INTEGRATION = ROOT / 'experiments/streaming-transpose-readers/runs/readers-01/analysis.json'
+WORKER = runpy.run_path(str(HERE/'worker_cost.py'))
 
 
 def reader_cost(header, s, state, readers, transfer):
@@ -75,7 +76,7 @@ def cache_hypothesis(header, s, state, readers, reader_transfer, gain_transfer, 
 
 def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
                 input_mib=100., output_mib=100., readers='auto', reader_transfer=.5, cache_policy='auto', cache_transfer=.5,
-                cache_prepare_mib=None, cache_flush_mib=None):
+                cache_prepare_mib=None, cache_flush_mib=None, workers=4, worker_transfer=.5):
     if s not in (17, 18) or backend not in ('cpu', 'cuda') or state not in ('warm', 'advised-eviction'):
         raise ValueError('explicit s17/s18,cpu/cuda and measured storage state required')
     if (not 16 <= ram_gib <= 128 or disk_gib < 0 or
@@ -101,6 +102,8 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
     seed = selected[0]
     row = next(r for r in SENSITIVITY['main']()['rows']
                if r['s'] == s and r['backend'] == backend and r['mode'] == state)
+    worker_delta, worker_ledger = WORKER['worker_cost'](
+        s,backend,workers,worker_transfer,row['unchanged_nontranspose_local_seconds'])
     total = ram_gib << 30
     headroom = max(2 << 30, total // 5)
     counts = (0, 4, 16) if readers == 'auto' else (readers,)
@@ -110,19 +113,23 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
         options = case['Options']
         options['HostBufferLimit'] = total - headroom - (256 << 20)
         options['CUDAPath'] = cuda_path if backend == 'cuda' else ''
+        options['Workers'] = workers
         for key in ('ResidentScope', 'ResidentFormat', 'ResidentBorrow'):
             options.pop(key, None)
         for phase in ('Prefix', 'Full'):
             options[phase].pop('ResidentBytes', None)
             options[phase]['TransposeReaders'] = count
         cost = reader_cost(case['Header'], s, state, count, reader_transfer)
-        case['LocalSeconds'] = row['unchanged_nontranspose_local_seconds'] + cost['seconds']
-        case['Provenance'] += '; local transpose97103;reader probe97113/integration97172;tile-read-only gain'
+        case['LocalSeconds'] = row['unchanged_nontranspose_local_seconds'] + cost['seconds'] + worker_delta
+        case['Provenance'] += '; local transpose97103;reader probe97113/integration97172;tile-read-only gain;worker97677'
         case['Uncertainty'] = (
             'Projection only:nontranspose costs remain historical NFS anchors;local full-domain '
             'tile/prefix/shuffle transfer unmeasured;no measured local cache curve '
             'or consumer calibration. Eviction advice is not a cold-device guarantee. '
-            f'Reader tile-read transfer={reader_transfer:g};write/layout/shuffle unchanged.')
+            f'Reader tile-read transfer={reader_transfer:g};write/layout/shuffle unchanged.'
+            + (' Worker response uses existing clmul callback floors and residual Taylor,not complete speed ratios;'
+               f' worker-transfer={worker_transfer:g},prefix/cache/host transfer unmeasured.' if backend == 'cpu'
+               else ' GPU keeps four host workers;no worker benefit is credited.'))
         cache = cache_hypothesis(case['Header'], s, state, count, reader_transfer, cache_transfer,
                                  cache_prepare_mib, cache_flush_mib)
         if cache_policy == 'auto':
@@ -138,7 +145,7 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
             cached['Full']['ResidentBytes'] = (2*s + 7)//8
             variants.append(cached)
 
-    environment = (f'projected-HPC-four-workers-local-xfs-s{s}-{state};cache-policy={cache_policy};'
+    environment = (f'projected-HPC-local-xfs-s{s}-{state};worker97677-transfer={worker_transfer:g};cache-policy={cache_policy};'
                    f'reader-transfer={reader_transfer:g};cache-transfer={cache_transfer:g};'
                    f'prepare={cache["PrepareBytesPerSecond"]!r};flush={cache["FlushBytesPerSecond"]!r}')
     model = config['Model']
@@ -151,7 +158,7 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
     config.update(Environment=environment, Revision=revision, Variants=variants,
                   Budget=dict(Memory=dict(TotalBytes=total, HeadroomBytes=headroom),
                               TransportBytes=256 << 20, LocalFileBytes=disk_gib << 30), Model=model)
-    return config, dict(row, reader_ledgers=ledgers), source
+    return config, dict(row, reader_ledgers=ledgers,worker_ledger=worker_ledger), source
 
 
 def main():
@@ -159,6 +166,12 @@ def main():
     p.add_argument('--s', type=int, choices=(17, 18), required=True)
     p.add_argument('--ram-gib', type=int, required=True)
     p.add_argument('--backend', choices=('cpu', 'cuda', 'both'), default='cpu')
+    p.add_argument('--cpu-workers', type=int, choices=(4,8,16), default=4,
+                   help='Admitted CPU-worker maximum;auto policy offers known counts up to this cap')
+    p.add_argument('--worker-policy', choices=('auto','fixed'), default='auto',
+                   help='Auto retains smaller CPU counts;fixed offers only the specified CPU count;GPU stays4')
+    p.add_argument('--worker-gain-transfer', type=float, default=.5,
+                   help='Explicit worker-phase response transfer0..1;zero preserves four-worker prices')
     p.add_argument('--storage-state', choices=('warm', 'advised-eviction'), default='advised-eviction')
     p.add_argument('--disk-gib', type=int, default=0, help='Combined private work/output cap;0 unconstrained')
     p.add_argument('--cuda-path', default='', help='Explicit trusted plugin path;required when offering GPU')
@@ -180,29 +193,34 @@ def main():
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     backends = ('cpu', 'cuda') if a.backend == 'both' else (a.backend,)
     readers = 'auto' if a.transpose_readers == 'auto' else int(a.transpose_readers)
-    prepared = [make_config(a.s, b, a.ram_gib, a.storage_state, revision, a.cuda_path, a.disk_gib,
-                            a.input_mib_per_second, a.output_mib_per_second, readers, a.reader_gain_transfer,
-                            a.cache_policy, a.cache_gain_transfer, a.cache_prepare_mib_per_second,
-                            a.cache_flush_mib_per_second)
-                for b in backends]
+    cpu_counts = [w for w in (4,8,16) if w <= a.cpu_workers] if a.worker_policy == 'auto' else [a.cpu_workers]
+    prepared = [make_config(a.s,b,a.ram_gib,a.storage_state,revision,a.cuda_path,a.disk_gib,
+                            a.input_mib_per_second,a.output_mib_per_second,readers,a.reader_gain_transfer,
+                            a.cache_policy,a.cache_gain_transfer,a.cache_prepare_mib_per_second,
+                            a.cache_flush_mib_per_second,workers,a.worker_gain_transfer)
+                for b in backends for workers in (cpu_counts if b == 'cpu' else [4])]
     a.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(scope='Explicit local transpose-only projections,not fastest arbitrary-hardware calibration.',
                     revision=revision, environment=prepared[0][0]['Environment'], configurations=[], sources={},
-                    limitations=['Reference4 HPC CPU workers/one H200,not consumer hardware.',
+                    limitations=['HPC4-worker phase anchors with conditional97677 responses up to16 CPU workers;GPU retains4 host workers/one H200.',
                                  'Serialized cache prices only explicit transpose-read savings plus preparation/flush;other benefits unknown.',
                                  'Serial remains offered;only tile reads get partial concurrency credit.',
                                  'Streamed final output retains internal random-access private work files.'])
     evidence = [SENSITIVITY['STRIDE'], Path(__file__), ROOT / 'experiments/streaming-local-reads/sensitivity.py',
                 ROOT / 'encoding/liftrs-shared/streaming_range_cache_cost.go',
                 ROOT / 'encoding/liftrs-shared/streaming_range_model.go',
-                ROOT / 'encoding/liftrs-shared/streaming_local_config_test.go']
+                ROOT / 'encoding/liftrs-shared/streaming_local_config_test.go',
+                HERE/'worker_cost.py',WORKER['RESPONSES'],WORKER['PHASES'],
+                ROOT/'experiments/streaming-worker-scaling/publish.py']
     if readers != 0:
         evidence += [READS, INTEGRATION]
     for config, row, source in prepared:
         backend = config['Variants'][0]['Backend']
-        name = f's{a.s}-{backend}.json'
+        workers = config['Variants'][0]['Workers']
+        suffix = '' if workers == 4 else f'-w{workers}'
+        name = f's{a.s}-{backend}{suffix}.json'
         (a.output / name).write_text(json.dumps(config, indent=2) + '\n')
-        manifest['configurations'].append(dict(path=name, backend=backend,
+        manifest['configurations'].append(dict(path=name, backend=backend, workers=workers,worker_ledger=row['worker_ledger'],
             choices=[dict(readers=c['Options']['Full']['TransposeReaders'], local_seconds=c['LocalSeconds'],
                           transpose_ledger=ledger, cache_hypothesis=c.get('SerializedCache')) for c, ledger in zip(config['Model']['Cases'], row['reader_ledgers'])]))
         evidence.append(source)

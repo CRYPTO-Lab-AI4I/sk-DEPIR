@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-21T11:36:17.885049+00:00",
+  "base_revision": "0f2ba9b41a54e31b995fcf0ba2d6399b56d3dc5b",
+  "source_state": "Base plus sealed working generator/metadata-test changes;no numerical kernel changes.",
+  "commands": [
+    "python3 -B -m unittest discover -s experiments/streaming-local-config -p test_build.py",
+    "experiments/streaming-local-config/check.sh experiments/streaming-local-config/readiness/workers 16",
+    "JSON comparison of4-worker32GiB preview predictions against retained readiness/ram selections",
+    "git diff --check"
+  ],
+  "status": "passed",
+  "ram_selections": 56,
+  "compute_cap_previews": 24,
+  "unchanged_four_worker_price_controls": 8,
+  "numerical_validation": "97677 paired CPU/GPU coefficient and actual-width workers;no new numerical job.",
+  "limitations": "Model-based predictions using half worker transfer,existing native-floor/union/codec budgets and unchanged storage/output/transport. Not measured full encoding.",
+  "source_sha256": {
+    "experiments/streaming-local-config/build.py": "9e293fad8622c3462ffae8aec82b73368f0072c57d99dfeffd6890af50e4f896",
+    "experiments/streaming-local-config/worker_cost.py": "335ccb5bed04c74b958c525112ca00dfb67028c5c8faa3c8e7e7c2f063aa3893",
+    "experiments/streaming-local-config/test_build.py": "887d31bf6257189f99065e019a173395bde6112e7fc4e575538e3c8584f7b60d",
+    "experiments/streaming-local-config/check.sh": "9a67aae365b9e6b43152702157aaae37fef845d2637948e5c8f4881777b47d74",
+    "encoding/liftrs-shared/streaming_local_config_test.go": "ea4fe326c8c0fa9d261e8b8b10c5eaee977f214a4c0f6176b572966d30209cb0"
+  }
+}

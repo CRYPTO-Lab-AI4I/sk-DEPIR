@@ -241,3 +241,89 @@ seals. Each generated manifest records exact source hashes. The base revision is
 Saved selections are estimates with the above assumptions,not a full local encoding
 or arbitrary-client calibration. No source data,profiles or preprocessing caches
 were deleted or replaced. README and main scaling/RAM references are updated.
+
+## Worker-aware selection (STREAM-137)
+
+[Worker-cost composition](worker_cost.py),[verified response97677](../streaming-worker-scaling/report.md#verified-result97677),
+[response publication](../streaming-worker-scaling/publish.py),
+[public selection/compute-cap checks](../../encoding/liftrs-shared/streaming_local_config_test.go),
+[saved configurations,choices and checks](readiness/workers/).
+No numerical kernel,library API or runtime default changes. Current experiment
+configuration can offer CPU4/8/16 workers;GPU retains4 host workers because its
+callback clocks stayed flat. Do not select more GPU host workers from noisy
+transpose changes in complete coefficient timers.
+
+```sh
+python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 \
+  --disk-gib 384 --backend both --cuda-path /trusted/plugin.so \
+  --cpu-workers 16 --worker-policy auto --worker-gain-transfer 0.5 \
+  --output /tmp/my-worker-configs
+```
+
+`--cpu-workers` is the maximum admitted native CPU count (4/8/16;default4).
+`auto` offers all known counts up to it,retaining smaller fitting alternatives;
+`--worker-policy fixed` offers only that CPU count. GPU stays4. Each worker policy
+gets a separate trusted config so the existing per-config variant limit is kept.
+Historical four-worker filenames stay;suffixes `-w8`/`-w16` identify added files.
+Manifest entries give the worker count and exact phase budget/response/delta ledger.
+These are implementation alternatives within one hardware/storage/transfer scenario;
+changing an optimistic assumption changes environment identity,not an algorithm.
+
+Use `RunStreamingEncoding` with `Compute.MaxCPUWorkers` set to the caller's actual
+native-worker allowance and CUDA availability/budget. Preview and execution use
+the same constraint;with4/8/16 allowed,CPU-only checks select4/8/16 respectively.
+GPU-available selects4 host workers in these scenarios. Direct callers of
+`SelectStreamingRangeClient` must offer only their admitted compute configs.
+Unknown counts/CPUs remain unpriced;these are not automatic hardware calibration.
+
+### Cost composition and memory trade-off
+
+Four-worker prices are unchanged. Extra workers affect only:
+
+- Row/column **native callback floors** already reserved in97080:existing native
+ share times `(phase eligible seconds - arithmetic savings seconds)`. Apply the
+ field-matched actual-width CPU callback ratios,not the whole row/column phase.
+- Taylor's remaining phase budget **after** the existing union/native-codec gains.
+ Apply97677's separate Taylor phase ratio,which sums both zero/partial observations.
+ This is an inclusive Taylor-phase response,not an isolated native-kernel ratio.
+
+`--worker-gain-transfer` applies a caller-visible fraction of each response
+(default0.5;zero retains four-worker prices). Negative responses remain penalties.
+No worker gains go to transpose,layout,setup,output or transport;their baseline
+costs remain. Budget/native-share,cache/fusion/prefix geometry and fixed16-core
+allocation to target-client transfer are still hypotheses. Taylor uses2-MiB
+coefficient tiles versus the client's64-MiB schedule. Existing scalar/native
+layout costs are not re-scaled. Full-size worker-dependent setup/OS effects remain
+unmeasured. Published complete coefficient ratios are never copied wholesale.
+
+All scratch and cache admission stays in the Go planner. CPU4→8→16 vector scratch
+is8/16/32 MiB at s17 and16/32/64 MiB at s18. Thus4→16 consumes an extra24/48 MiB;
+at fixed total RAM,this can reduce the serialized cache by that amount. Native
+thread/runtime headroom is additional. More CPU capacity is explicitly required;
+wall-time ranking does not minimize allocated core-hours. Private work/output
+remains80/384 GiB and final representation stays tight. Slower or larger choices
+remain configurable;no library default is promoted.
+
+### Focused checks and conditional costs
+
+```sh
+experiments/streaming-local-config/check.sh /tmp/local-worker-check 16
+```
+
+The second argument is the admitted CPU maximum;omitting it retains4. Ordinary
+Go metadata checks perform56 RAM selections and24 explicit4/8/16 compute-cap
+previews across s17/s18 and warm/advised read states. No payload,backend,GPU context
+or workspace is opened. Both CPU-only/GPU-available admission/replay pass. Eight
+four-worker32-GiB price controls exactly match retained STREAM-133 selections.
+Two Python checks cover source/policy binding,zero-transfer controls,unsupported
+counts,unchanged reader/transport costs and finite inputs. Saved metadata groups
+pass0.857–0.876 seconds;these are test durations,not encoding times.
+Existing97677 supplies the paired CPU/GPU numerical correctness and resource data;
+no additional complete encoding or numerical benchmark was needed.
+
+[Maintained worker/RAM tables](../../docs/encoding-budget-forecasts.md#worker-aware-local-projections)
+show the conditional estimates. At32 GiB,s18 CPU4/8/16 warm predicts59.57/52.30/49.44
+hours;advised-read predicts65.51/58.23/55.38 hours. GPU remains24.20/30.14 hours
+for those respective scenarios. These include the prior hypothetical100-MiB/s
+transport and inherited nontranspose anchors,not measured full client results.
+Full s18 encoding and commodity hardware costs remain unmeasured.

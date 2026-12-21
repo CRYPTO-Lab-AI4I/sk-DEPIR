@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 11:41 | STREAM-137 | Completed | [Worker-aware CPU/GPU configuration delivered](2026-12-21-1141-codex-stream-137-completed.md) |
 | 2026-12-21 11:31 | STREAM-136 | Completed | [97677 passed;phase-only CPU worker response verified](2026-12-21-1131-codex-stream-136-completed.md) |
 | 2026-12-21 11:23 | STREAM-137 | Started | [Integrate verified CPU worker responses into selection](2026-12-21-1123-codex-stream-137-started.md) |
 | 2026-12-21 11:11 | STREAM-136 | Handoff | [Approved worker-scaling job97677 submitted](2026-12-21-1111-codex-stream-136-submitted.md) |

@@ -38,5 +38,23 @@ class LocalConfigTests(unittest.TestCase):
         with self.assertRaises(ValueError):BUILD(18,'cuda',32,'warm','a'*40)
         with self.assertRaises(ValueError):BUILD(18,'cpu',32,'warm','a'*40,input_mib=float('nan'))
 
+    def test_worker_components_and_four_worker_control(self):
+        base,row,_=BUILD(18,'cpu',32,'warm','a'*40)
+        for workers in (8,16):
+            changed,ledger,_=BUILD(18,'cpu',32,'warm','a'*40,workers=workers)
+            self.assertEqual(changed['Environment'],base['Environment'])
+            self.assertTrue(all(v['Workers']==workers for v in changed['Variants']))
+            self.assertLess(changed['Model']['Cases'][0]['LocalSeconds'],base['Model']['Cases'][0]['LocalSeconds'])
+            delta=ledger['worker_ledger']['delta_seconds']
+            self.assertAlmostEqual(changed['Model']['Cases'][0]['LocalSeconds']-base['Model']['Cases'][0]['LocalSeconds'],delta)
+            zero,_,_=BUILD(18,'cpu',32,'warm','a'*40,workers=workers,worker_transfer=0)
+            self.assertEqual(zero['Model']['Cases'][0]['LocalSeconds'],base['Model']['Cases'][0]['LocalSeconds'])
+            self.assertEqual(changed['Model']['Upload'],base['Model']['Upload'])
+            self.assertEqual(changed['Model']['Code'],base['Model']['Code'])
+            self.assertEqual(ledger['reader_ledgers'],row['reader_ledgers'])
+        with self.assertRaises(ValueError):BUILD(18,'cpu',32,'warm','a'*40,workers=32)
+        with self.assertRaises(ValueError):BUILD(18,'cuda',32,'warm','a'*40,cuda_path='/trusted/plugin.so',workers=16)
+        with self.assertRaises(ValueError):BUILD(18,'cpu',32,'warm','a'*40,worker_transfer=float('nan'))
+
 
 if __name__=='__main__':unittest.main()

@@ -1,9 +1,11 @@
 # Encoding scaling reference
 
 Phase-informed forecast replay **97080 passed**:[controls and evidence](../experiments/streaming-phase-forecast/report.md#verified-result97080).
-Current conditional s18 predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
+Four-worker NFS reference predictions at16–64 GiB RAM are **61.03–62.49 hours CPU**
 and **22.77–25.71 hours GPU-assisted**;these are not full encoding measurements.
 The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separately.
+[Worker-aware local CPU/GPU projections](encoding-budget-forecasts.md#worker-aware-local-projections)
+now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
 The performance goal is **reasonable encoding performance through s=18 inclusive**
@@ -32,10 +34,13 @@ A [bounded modern native-RAM comparison](../experiments/streaming-native-cache-p
 passed97538 on both backends. Partial native RAM did not win;full native coverage
 was7.2–7.6% faster CPU/24.3–24.9% faster GPU with60% more cache RAM. These are
 bounded coefficient timings,not new full encoding measurements or capacity changes.
-The [prepared4/8/16-worker comparison](../experiments/streaming-worker-scaling/report.md)
+The [4/8/16-worker comparison](../experiments/streaming-worker-scaling/report.md)
 passed97677:CPU vector callbacks scale about2x/3.45x at8/16 workers,Taylor only
 modestly;GPU callbacks stay flat. These are bounded component results;whole-encoding
-prices remain conditional and no full s18 run was added.
+prices remain conditional and no full s18 run was added. The [worker-aware selector export](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137)
+is implemented;current conditional s18 CPU16 local costs are49.44 hours(warm)/
+54.54–55.52 hours(advised-read,16–128 GiB RAM). No table entry becomes a measured
+full result. GPU keeps4 host workers and its prior local prices.
 
 ## Current s18 results
 

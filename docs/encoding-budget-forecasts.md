@@ -11,6 +11,69 @@ These are complete-cost hypotheses with exact principal-resource admission,
 unrun. Keep [complete measurements](encoding-status.md) separate;API defaults
 remain unchanged. Explicit projection configurations are available to applications.
 
+## Worker-aware local projections
+
+STREAM-137,December21,2026. **Conditional predictions,not full encoding runs.**
+[97677 passed](../experiments/streaming-worker-scaling/report.md#verified-result97677)
+coefficient and actual-width CPU/GPU checks. The local generator now offers4/8/16
+CPU workers within an explicit caller cap. GPU retains4 host workers because its
+callbacks stayed flat. No further numerical benchmark was needed.
+
+This separate scenario retains the local transpose/read-cache assumptions and
+hypothetical100-MiB/s input/output. Other phase budgets remain inherited full-run
+anchors. Worker ratios affect only existing clmul native callback floors and
+remaining union/codec Taylor phase,with explicit **half transfer**. They do not
+scale whole-client latency,transpose,layout,setup,output or transport. Reference
+hardware is HPC Xeon6710E;GPU assistance is one H200 under512 MiB owned-device
+admission plus context. Worker measurements use a fixed16-core allocation and
+GOMAXPROCS4. Commodity CPU/GPU transfer and full-size memory/time remain unknown.
+
+At **32 GiB total RAM**,including20% headroom and256 MiB transport reserve:
+
+| Field / local-read assumption | CPU4 workers | CPU8 workers | CPU16 workers | GPU-assisted,4 host workers |
+|---|---|---|---|---|
+|s17 / warm |14.08 hours |12.37 hours |11.69 hours |5.69 hours |
+|s17 / advised-read |15.39 hours |13.68 hours |13.00 hours |7.00 hours |
+|s18 / warm |59.57 hours |52.30 hours |49.44 hours |24.20 hours |
+|s18 / advised-read |65.51 hours |58.23 hours |55.38 hours |30.14 hours |
+
+When **16 CPU workers are admitted**,the RAM choices below follow the existing
+Go planner. GPU prices/cache remain the separate four-worker local table below.
+Warm CPU scenarios select no additional cache and predict11.69 hours at s17/
+49.44 hours at s18 across these RAM allowances;that is the limited model's outcome,
+not proof that more RAM cannot improve other schedules or full resident encoding.
+
+| Total RAM | s17 CPU16,advised-read | s18 CPU16,advised-read | s17 selected serialized cache | s18 selected serialized cache |
+|---|---|---|---|---|
+|16 GiB |13.14 hours |55.52 hours |11.40 GiB |11.22 GiB |
+|24 GiB |13.07 hours |55.45 hours |17.80 GiB |17.62 GiB |
+|32 GiB |13.00 hours |55.38 hours |24.20 GiB |24.02 GiB |
+|48 GiB |12.86 hours |55.24 hours |37.00 GiB |36.82 GiB |
+|64 GiB |12.76 hours |55.10 hours |49.80 GiB |49.62 GiB |
+|96 GiB |12.58 hours |54.82 hours |75.40 GiB |75.22 GiB |
+|128 GiB |12.55 hours |54.54 hours |80.00 GiB |100.82 GiB |
+
+Four→sixteen workers require four times the admitted native CPU capacity and an
+extra24 MiB vector scratch at s17/48 MiB at s18;the same total RAM can therefore
+retain slightly less cache. Thread/runtime/OS headroom remains necessary.
+Private work/output still requires80/384 GiB. CPU16's roughly17% projected wall-time
+reduction in the warm s18 scenario is not a reduction in allocated core-hours.
+Four-worker controls remain,with no automatic worker/default promotion.
+
+Use `--cpu-workers 16 --worker-policy auto` to offer all known counts through16,
+`fixed` to pin the specified count,and `--worker-gain-transfer` to expose response
+assumptions (default0.5;zero preserves four-worker prices). Generator default cap
+is4. `RunStreamingEncoding.Compute.MaxCPUWorkers` enforces the actual execution
+allowance;direct selector users must offer only admitted compute. Unknown worker
+counts are unpriced,not zero. Different assumption scenarios never compete.
+
+[Composition,commands and limitations](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137),
+[saved admitted choices/previews](../experiments/streaming-local-config/readiness/workers/)
+cover56 RAM selections,24 compute-cap previews and8 exact four-worker price controls.
+Existing numerical97677 validates both backends;metadata replay creates no GPU
+context,source payload or workfile. Full s18 encoding remains unrun. The original
+four-worker NFS and local tables below retain their own assumptions and provenance.
+
 ## Reference environment and accounting
 
 **These complete forecasts retain shared-NFS private workspace timings.** Local
@@ -20,8 +83,8 @@ are separate. Do not transfer whole ratios or NFS cache curves to a local client
 
 The reference is **HPC Xeon6710E,four CPU workers**,with **one H200** for GPU
 assistance (512 MiB owned-device cap,context extra). Other CPUs/GPUs/worker counts
-remain uncalibrated for these complete models. The [prepared worker-scaling suite](../experiments/streaming-worker-scaling/report.md)
-will compare4/8/16 native workers using bounded coefficients and true-width vectors;
+remain uncalibrated for these complete models. The [verified worker-scaling suite](../experiments/streaming-worker-scaling/report.md)
+compares4/8/16 native workers using bounded coefficients and true-width vectors;
 job97677 passed with16 allocated cores. Its CPU phase responses now support
 conditional worker-price integration;the original four-worker tables below stay
 separate from any higher-worker scenario. RAM is the total planning allowance:20% headroom(minimum2 GiB),
