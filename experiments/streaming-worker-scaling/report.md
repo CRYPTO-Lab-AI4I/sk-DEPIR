@@ -96,3 +96,14 @@ four-worker tiny CPU vector/coefficient references pass2.026 seconds. No8/16-wor
 native computation or actual GPU numerical work ran locally. Initial metadata
 checks caught a helper-edit syntax error and an outdated fixture schema;both were
 fixed before frozen/scheduler preflight. Existing defaults preserve older results.
+
+
+## Ready for resource admission
+
+[Local checks](local-preflight.json),[frozen-source and scheduler-only preflight](submission-preflight.json).
+Pinned source `63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b`;1626 source inputs and
+required fixture/script paths verified. Target result/cache namespaces are fresh;
+GCC/G++/NVCC/Slurm paths and free storage checked. `sbatch --test-only` accepted the
+request and allocated nothing. Final worker-bound parser check passes0.004 seconds.
+No numerical computation with8/16 workers,no GPU context and no job submission
+have occurred for this proposal. Admission is the remaining step before submission.
