@@ -1,0 +1,35 @@
+{
+  "job_id": "97915",
+  "name": "prepare-01",
+  "role": "prepare",
+  "recorded_utc": "2026-12-21T21:12:20.320557+00:00",
+  "revision": "bc20bf9dc6a572dba8455b2998616835c3c60eff",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-s18-full/slurm-prepare-%j.log",
+    "experiments/streaming-s18-full/prepare.sbatch",
+    "prepare-01",
+    "--revision",
+    "bc20bf9dc6a572dba8455b2998616835c3c60eff"
+  ],
+  "results": "experiments/streaming-s18-full/runs/prepare-01",
+  "log": "experiments/streaming-s18-full/slurm-prepare-97915.log",
+  "cache": ".cache/liftrs/streaming-s18-full/prepare-01",
+  "budget": {
+    "cpus": 4,
+    "host_GiB": 16,
+    "rss_GiB": 12,
+    "go_soft_GiB": 8,
+    "cache_GiB": 64,
+    "scratch_GiB": 4,
+    "controller_seconds": 25200,
+    "worker_seconds": 21600,
+    "scheduler_seconds": 28800,
+    "GPUs": 0
+  },
+  "admission": "User explicitly authorizes streamed-input full s18 GPU and parallel CPU;shared preparation and generous reviewed resource plan.",
+  "dependency": null,
+  "scheduler_stderr": "",
+  "limitations": "Node-local free space/leases checked after allocation;Slurm does not reserve local SSD. NFS range source/sink,not Internet. No unfinished-transform resume."
+}

@@ -1,6 +1,6 @@
 # Full s18 streamed-input CPU/GPU encoding
 
-STREAM-140,December21,2026. **Prepared;not yet submitted.** User authorizes one
+STREAM-140,December21,2026. **Submitted:preparation97915,CPU97916,GPU97917;results not inspected.** User authorizes one
 full GPU-assisted encoding and a parallel CPU-only run in the streaming-input
 setting. [Runner](run.py),[preparation wrapper](prepare.sbatch),[CPU wrapper](cpu.sbatch),
 [GPU wrapper](cuda.sbatch),[terminal verifier](analyze.py),[source/scheduler preflight](preflight.py),[controller checks](test_controller.py),
@@ -134,3 +134,34 @@ coefficient/oracle checks pass;GPU equivalents run in its admitted allocation
 before full-sized work. Missing GPU validation locally is explicit,not inferred
 from CPU timing. No extra calibration job. Full resources are authorized by the
 user's explicit request to launch streamed-input s18 GPU and parallel CPU jobs.
+
+
+## Submitted jobs
+
+Pinned source:`bc20bf9dc6a572dba8455b2998616835c3c60eff`.
+[Read-only frozen-source/scheduler preflight](preflight.json) verified1648 source
+inputs,17 model/provenance inputs,source size/access,shared storage headroom and
+all three scheduler requests. No fixed/exclusive node or temporary-disk scheduler
+constraint was added. The100-hour requests passed admission.
+
+| Role | Job | Receipt | Dependency | Result directory |
+|---|---|---|---|---|
+|Input manifests and synthetic packed input |97915 |[preparation receipt](submission-prepare.json) |None;zero GPUs |`runs/prepare-01/` |
+|Full CPU-only streamed encoding |97916 |[CPU receipt](submission-cpu.json) |afterok97915 |`runs/cpu-01/` |
+|Full GPU-assisted streamed encoding |97917 |[GPU receipt](submission-cuda.json) |afterok97915 |`runs/cuda-01/` |
+
+Both encoding jobs use `--kill-on-invalid-dep=yes`;a failed producer cannot leave
+permanently waiting expensive dependents. They have no dependency on each other.
+Independent completion notifiers are registered outside Git with240-hour observer
+lifetimes to cover queue/dependency delay plus execution;no agent polling.
+Slurm logs:`slurm-prepare-97915.log`,`slurm-cpu-97916.log`,`slurm-cuda-97917.log`.
+Shared input/binaries/outputs are under `.cache/liftrs/streaming-s18-full/`;
+private local work paths are saved in each job's result record.
+
+Only after its terminal notice,verify the named role:
+`python3 -B experiments/streaming-s18-full/analyze.py prepare` (or `cpu`/`cuda`).
+When both full outputs finish,compare their canonical byte count,SHA256 and input
+manifest identities. Submission is not a pass. Update maintained scaling results
+with actual profile/resource/timing boundaries,including contention if colocated.
+No code-preprocessing rerun is scheduled;97915 only publishes stream-verification
+metadata and the common benchmark plaintext.

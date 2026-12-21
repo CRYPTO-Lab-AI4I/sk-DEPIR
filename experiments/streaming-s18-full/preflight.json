@@ -1,0 +1,118 @@
+{
+  "recorded_utc": "2026-12-21T21:10:56.519739+00:00",
+  "revision": "bc20bf9dc6a572dba8455b2998616835c3c60eff",
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "scontrol": "/cm/local/apps/slurm/current/bin/scontrol",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "python3": "/usr/bin/python3"
+  },
+  "source_inputs": 1648,
+  "model_inputs_sha256": {
+    "experiments/streaming-local-reads/runs/reads-01/analysis.json": "169538c5fe9252fb8b5367f0a24348ffe6d23216c89f153dcc71c77255fae424",
+    "experiments/streaming-local-stride/runs/stride-01/analysis.json": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/input.json": "82a563f1832f2a1c5774de11022e44b3e20d5ff95e37d25160b95a318da604b4",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cpu-compact-16GiB.json": "6eb9a07450f85ea957d17b51ceaebfcdc4f859cf1307bad362de4ec536dbf47d",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cuda-compact-16GiB.json": "d62d3aea6436404506b4076d145d2ecc7f0fc087ce14f5f4c287f457b8084305",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd",
+    "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536",
+    "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de",
+    "experiments/streaming-transpose-readers/runs/readers-01/analysis.json": "d6d72814c844e397d0efb384c0ecb9ae77701a0c47d831e3d4ef0d430ea95167",
+    "experiments/streaming-vector-layout/runs/layout-01/cases.json": "b3a6cfb294a50209b418cefcf1436e6ce06a6cfe4da16dd44ab86d25f7452c43",
+    "experiments/streaming-worker-scaling/runs/scaling-01/analysis.json": "fb20281f628628f17d703d91111a3f0cdd1497935697bf453fcb8681df9c4144",
+    "experiments/streaming-worker-scaling/runs/scaling-01/results.json": "72b8137b1af41b5a8e0b7a01b2b352aac268816b4ab163618852c72cbfc3b050",
+    "experiments/streaming-worker-scaling/runs/scaling-01/vectors/cases.json": "f5a7cc9c4648e322be6e630718daf1d7529608b2dc811b2a0f6a29bf1337f5b5",
+    "experiments/streaming-worker-scaling/runs/scaling-01/worker-response.json": "88caebcfba91dba85aa76564ed62e4683f82052fd8c77645889e4e8512dd3687",
+    "experiments/streaming-hardware-calibration/runs/calibration-01/profile.json": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+    "experiments/distributed-s18-full-preprocessing/runs/full-03/publication.json": "fdf204962a00bb45a96d5050c9dc0ee0a4849846436aa8872fa7caec5368a797"
+  },
+  "source_size": 614956862325,
+  "source_mtime_ns": 1796430893329275159,
+  "free_shared_bytes": 11674823163904,
+  "partition": "PartitionName=gpuq\n   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL\n   AllocNodes=ALL Default=NO QoS=N/A\n   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO\n   MaxNodes=UNLIMITED MaxTime=4-04:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED\n   Nodes=gnode[01-17]\n   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO\n   OverTimeLimit=NONE PreemptMode=OFF\n   State=UP TotalCPUs=2176 TotalNodes=17 SelectTypeParameters=NONE\n   JobDefaults=(null)\n   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED\n   TRES=cpu=2176,mem=15786370M,node=17,billing=2176,gres/gpu=68,gres/gpu:<<<null>>>=4,gres/gpu:h200=64\n\n",
+  "scheduler": {
+    "prepare": {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--output=experiments/streaming-s18-full/slurm-prepare-%j.log",
+        "experiments/streaming-s18-full/prepare.sbatch",
+        "prepare-01",
+        "--revision",
+        "bc20bf9dc6a572dba8455b2998616835c3c60eff"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 97912 to start at 2026-12-22T01:20:56 a using 4 processors on nodes gnode01 in partition gpuq\n",
+      "budget": {
+        "cpus": 4,
+        "host_GiB": 16,
+        "rss_GiB": 12,
+        "go_soft_GiB": 8,
+        "cache_GiB": 64,
+        "scratch_GiB": 4,
+        "controller_seconds": 25200,
+        "worker_seconds": 21600,
+        "scheduler_seconds": 28800,
+        "GPUs": 0
+      }
+    },
+    "cpu": {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--output=experiments/streaming-s18-full/slurm-cpu-%j.log",
+        "experiments/streaming-s18-full/cpu.sbatch",
+        "cpu-01",
+        "--revision",
+        "bc20bf9dc6a572dba8455b2998616835c3c60eff"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 97913 to start at 2026-12-22T01:20:56 a using 16 processors on nodes gnode01 in partition gpuq\n",
+      "budget": {
+        "cpus": 16,
+        "host_GiB": 32,
+        "rss_GiB": 24,
+        "go_soft_GiB": 8,
+        "cache_GiB": 256,
+        "scratch_GiB": 512,
+        "controller_seconds": 356400,
+        "worker_seconds": 338400,
+        "scheduler_seconds": 360000,
+        "GPUs": 0
+      }
+    },
+    "cuda": {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--output=experiments/streaming-s18-full/slurm-cuda-%j.log",
+        "experiments/streaming-s18-full/cuda.sbatch",
+        "cuda-01",
+        "--revision",
+        "bc20bf9dc6a572dba8455b2998616835c3c60eff"
+      ],
+      "stdout": "",
+      "stderr": "sbatch: Job 97914 to start at 2026-12-22T01:20:56 a using 4 processors on nodes gnode01 in partition gpuq\n",
+      "budget": {
+        "cpus": 4,
+        "host_GiB": 32,
+        "rss_GiB": 24,
+        "go_soft_GiB": 8,
+        "cache_GiB": 256,
+        "scratch_GiB": 512,
+        "controller_seconds": 356400,
+        "worker_seconds": 338400,
+        "scheduler_seconds": 360000,
+        "GPUs": 1
+      }
+    }
+  },
+  "admission": "User explicitly authorizes streamed-input full s18 GPU and parallel CPU;shared preparation and generous reviewed resource plan.",
+  "dependencies": "CPU/GPU afterok preparation,kill-on-invalid-dep;no CPU/GPU ordering dependency",
+  "numerical_validation": "Local ordinary upload/full-shape previews and tiny native CPU/reference checks pass;GPU reference checks precede full work inside its admitted allocation.",
+  "limitations": "Node-local free space/leases checked after allocation;Slurm does not reserve local SSD. NFS range source/sink,not Internet. No unfinished-transform resume.",
+  "allocation_submitted": false
+}

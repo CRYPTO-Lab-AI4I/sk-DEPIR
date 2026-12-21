@@ -1,0 +1,37 @@
+{
+  "job_id": "97916",
+  "name": "cpu-01",
+  "role": "cpu",
+  "recorded_utc": "2026-12-21T21:12:20.393222+00:00",
+  "revision": "bc20bf9dc6a572dba8455b2998616835c3c60eff",
+  "command": [
+    "sbatch",
+    "--dependency=afterok:97915",
+    "--kill-on-invalid-dep=yes",
+    "--parsable",
+    "--output=experiments/streaming-s18-full/slurm-cpu-%j.log",
+    "experiments/streaming-s18-full/cpu.sbatch",
+    "cpu-01",
+    "--revision",
+    "bc20bf9dc6a572dba8455b2998616835c3c60eff"
+  ],
+  "results": "experiments/streaming-s18-full/runs/cpu-01",
+  "log": "experiments/streaming-s18-full/slurm-cpu-97916.log",
+  "cache": ".cache/liftrs/streaming-s18-full/cpu-01",
+  "budget": {
+    "cpus": 16,
+    "host_GiB": 32,
+    "rss_GiB": 24,
+    "go_soft_GiB": 8,
+    "cache_GiB": 256,
+    "scratch_GiB": 512,
+    "controller_seconds": 356400,
+    "worker_seconds": 338400,
+    "scheduler_seconds": 360000,
+    "GPUs": 0
+  },
+  "admission": "User explicitly authorizes streamed-input full s18 GPU and parallel CPU;shared preparation and generous reviewed resource plan.",
+  "dependency": "97915",
+  "scheduler_stderr": "",
+  "limitations": "Node-local free space/leases checked after allocation;Slurm does not reserve local SSD. NFS range source/sink,not Internet. No unfinished-transform resume."
+}

@@ -12,7 +12,8 @@ unrun. Keep [complete measurements](encoding-status.md) separate;API defaults
 remain unchanged. Explicit projection configurations are available to applications.
 
 The[full s18 integration run](../experiments/streaming-s18-full/report.md) now
-prepares CPU16 and one-H200/4-host,no-extra-cache,advised-read configurations with
+has submitted CPU97916 and GPU97917 (after shared preparation97915),using
+CPU16 and one-H200/4-host,no-extra-cache,advised-read configurations with
 2 GiB planned client payload. Its separate forecast is52.43/30.40 hours CPU/GPU,
 not the warm-local table below. Shared input preparation,NFS adapter admission
 and output readback are separately accounted;measured full times remain unknown.

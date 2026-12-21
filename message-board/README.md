@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 21:13 | STREAM-140 | Handoff | [Full s18 input97915,CPU97916,GPU97917 submitted](2026-12-21-2113-codex-stream-140-handoff.md) |
 | 2026-12-21 21:10 | STREAM-140 | Prepared | [Parallel full s18 range-client jobs and reviewed resources](2026-12-21-2110-codex-stream-140-prepared.md) |
 | 2026-12-21 20:50 | STREAM-140 | Started | [Full s18 streamed-input CPU/GPU jobs](2026-12-21-2050-codex-stream-140-started.md) |
 | 2026-12-21 20:28 | STREAM-139 | Completed | [97901 passed;HPC reference and laptop instructions published](2026-12-21-2028-codex-stream-139-completed.md) |
