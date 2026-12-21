@@ -80,8 +80,11 @@ combines all coefficient phases with actual s17/s18 row/column vector callbacks.
 Production already supports explicit worker counts;this adds no numerical kernel.
 The requested CPU allocation rises from4 to16 cores while GPU/host/storage/time
 limits stay unchanged. Local parser/reference/proof checks pass. User admitted
-the16-core request and job97677 was submitted. Wait for its completion notice;
-current selection costs and defaults remain unchanged.
+the16-core request and job97677 was submitted. 97677 passed all coefficient and actual-width proofs. Use measured CPU phase
+responses with admitted scratch/core counts;retain four GPU host workers because
+its callbacks stayed flat. Do not copy complete warm-NFS sample ratios or launch
+full benchmarks for each RAM point. Worker-price integration follows without
+changing numerical kernels or library defaults.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

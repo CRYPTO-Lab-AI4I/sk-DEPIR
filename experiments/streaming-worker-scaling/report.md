@@ -1,6 +1,6 @@
 # CPU worker scaling within client RAM limits
 
-STREAM-136,December21,2026. **Submitted97677 after user admission;results pending.**
+STREAM-136,December21,2026. **97677 passed coefficient and actual-width CPU/GPU proofs.**
 [Runner](run.py),[scheduler wrapper](run.sbatch),[analyzer](analyze.py),
 [proof/admission regression](test_controller.py),
 [combined numerical profile](../../encoding/liftrs-shared/streaming_worker_scaling_profile_test.go).
@@ -122,3 +122,58 @@ Expected6–10 minutes after allocation;30-minute scheduler cutoff. Completion
 notifier registered outside Git. No scheduler state,live logs,results or other
 jobs inspected after submission. Await completion notice before verification and
 worker-price decisions. Submission is not evidence that the experiment passed.
+
+
+## Verified result97677
+
+[Receipt](submission.json),[results](runs/scaling-01/results.json),
+[verified analysis](runs/scaling-01/analysis.json),[24 coefficient cases](runs/scaling-01/cases.json),
+[24 actual-width cases/96 callbacks](runs/scaling-01/vectors/cases.json),
+[phase-response publication](publish.py),[published responses](runs/scaling-01/worker-response.json),
+[CPU profile](runs/scaling-01/profile.log),[Slurm log](slurm-97677.log).
+1626 pinned source inputs,library and72 retained payloads passed seals. All commands
+exited0 with no guard events. Independent coefficient/Horner/inverse/cross-worker/
+CPU-GPU hashes,logical I/O,cache and device ledgers passed. Controller404.685 seconds
+(6 min45 s);numerical command314.63 seconds. HPC Xeon6710E,16 allocated CPU cores,
+one H200,16 GiB requested RAM;GOMAXPROCS4. Maximum sampled numerical RSS732.57 MiB,
+owned GPU198.138 MiB (context extra);902.4 MiB numerical payload retained outside Git.
+
+Complete bounded coefficient timings include final flush/fsync;setup/oracles are
+outside these clocks. They are not full encoding or actual whole-domain FFTs.
+
+| Field / backend / cache |4 workers |8 workers |16 workers |
+|---|---|---|---|
+|s17 / CPU / 0% |11.973 seconds |11.749 seconds |11.361 seconds |
+|s17 / CPU / 30% |10.440 seconds |10.132 seconds |9.010 seconds |
+|s17 / GPU-assisted / 0% |9.522 seconds |10.768 seconds |9.521 seconds |
+|s17 / GPU-assisted / 30% |6.590 seconds |5.901 seconds |5.964 seconds |
+|s18 / CPU / 0% |12.602 seconds |11.092 seconds |11.210 seconds |
+|s18 / CPU / 16% |11.776 seconds |10.502 seconds |10.515 seconds |
+|s18 / GPU-assisted / 0% |9.411 seconds |9.510 seconds |9.645 seconds |
+|s18 / GPU-assisted / 16% |7.969 seconds |8.030 seconds |7.084 seconds |
+
+Actual-width vector callback totals below sum rows/columns,first/end origins and
+both directions per field/backend (16 callbacks). Private I/O/layout/fsync/setup
+are outside these callback-only clocks;they cannot establish whole-client gain.
+
+| Field / backend |4 workers |8 workers |16 workers |
+|---|---|---|---|
+|s17 / CPU |11.781 seconds |5.851 seconds |3.377 seconds |
+|s17 / GPU-assisted |0.324 seconds |0.325 seconds |0.323 seconds |
+|s18 / CPU |13.410 seconds |6.743 seconds |3.934 seconds |
+|s18 / GPU-assisted |0.340 seconds |0.339 seconds |0.341 seconds |
+
+CPU vector callbacks improve about2x at8 workers and3.45x at16 overall. Taylor
+phase totals improve only9–10% at8 workers and11–12% at16. Fixed-order samples,
+warm NFS and unchanged transpose/storage variation limit complete coefficient
+benefit;16 workers are not always the fastest complete sample. Do not rank whole
+client configurations by copying those total ratios. Additional worker counts
+also need their existing extra scratch and thread/runtime headroom admitted.
+
+GPU callbacks remain essentially flat across worker counts. Retain four GPU host
+workers;do not credit storage-time fluctuations as GPU compute improvement. For
+CPU selection,offer4/8/16 within the caller's compute cap with explicit phase-only
+transfer assumptions,retaining smaller counts and four-worker price controls.
+No API default or full s18 runtime is promoted. The next implementation composes
+these responses with existing row/column native floors and residual Taylor costs,
+without new numerical benchmarks or storage/output/transport gains.

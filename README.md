@@ -45,8 +45,9 @@ shared CPU/GPU host path,not a new full-size encoding result. Native RAM remains
 passed97538:partial native RAM did not win at equal budget or coverage. Full native
 coverage was faster with60% more cache RAM;this is bounded coefficient evidence,not
 a new full encoding time. The [next worker-scaling proposal](experiments/streaming-worker-scaling/report.md)
-combines bounded coefficient and true-width vector cases;job97677 is submitted
-with the approved16-core allocation. Results remain pending.
+passed97677 on both backends. CPU vector callbacks scale about2x at8 workers
+and3.45x at16;Taylor scales modestly,GPU callbacks stay flat. Worker-price integration
+uses these component responses,not complete-run speed ratios.
 
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
 concurrent host reads for CPU/GPU reuse encoding;serial remains default.
