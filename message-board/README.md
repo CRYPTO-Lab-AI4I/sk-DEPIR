@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 07:44 | STREAM-134 | Completed | [Selected native flush codec and allocation-free conversion](2026-12-21-0744-codex-stream-134-completed.md) |
+| 2026-12-18 18:13 | STREAM-134 | Started | [Honor selected codec during native RAM flush](2026-12-18-1813-codex-stream-134-started.md) |
 | 2026-12-18 18:00 | STREAM-133 | Completed | [Local RAM-aware selection with explicit cache costs](2026-12-18-1800-codex-stream-133-completed.md) |
 | 2026-12-18 17:52 | STREAM-133 | Started | [Continue RAM-aware local cache selection](2026-12-18-1752-codex-stream-133-started.md) |
 | 2026-12-18 17:39 | STREAM-132 | Completed | [Single budgeted streaming entry delivered;focused checks pass](2026-12-18-1739-codex-stream-132-completed.md) |

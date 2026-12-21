@@ -58,6 +58,14 @@ could change the selected implementation or feasibility. Consumer calibration an
 full s18 execution remain unmeasured,not automatic prerequisites for further code
 improvement. There is no pending job or resource approval for STREAM-133.
 
+**STREAM-134 implementation:** native RAM final serialization now honors the
+selected codec,and successful native conversion avoids the per-call diagnostic
+allocation. [Focused evidence](../experiments/streaming-workspace-codec/report.md)
+includes a tiny wide-field CPU coefficient oracle and GPU host-policy propagation.
+No full CPU/GPU database run or new numerical GPU job was needed. Native RAM remains
+optional and unpriced in the local generator;its equal-budget coverage trade-off
+still matters. Whole-encoding speedup is unmeasured.
+
 ## Complete-client models and modest RAM budgets (STREAM-100)
 
 The goal is the fastest supported mathematical encoding for a client's available

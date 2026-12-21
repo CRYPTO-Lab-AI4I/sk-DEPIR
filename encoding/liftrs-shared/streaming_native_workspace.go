@@ -340,7 +340,10 @@ func (c *nativeWorkspace) writeBytes(r fileRegion, src []byte, offset uint64) (i
 	return len(src), nil
 }
 
-func (c *nativeWorkspace) finish(notice func(string, uint64, uint64)) error {
+// finish reuses the full executor's explicitly selected host codec. Decode-only
+// policies keep Go encoding through packNativeWords; narrow/native fields keep
+// their existing conversion. Callbacks and owner must remain live through flush.
+func (c *nativeWorkspace) finish(codec *fieldWordCodec, notice func(string, uint64, uint64)) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if !c.dirty {
@@ -358,9 +361,9 @@ func (c *nativeWorkspace) finish(notice func(string, uint64, uint64)) error {
 		var raw []byte
 		var err error
 		if c.width == 4 {
-			raw, err = packNativeWords(c, c.words32[first:first+take], staging, nil)
+			raw, err = packNativeWords(c, c.words32[first:first+take], staging, codec)
 		} else {
-			raw, err = packNativeWords(c, c.words64[first:first+take], staging, nil)
+			raw, err = packNativeWords(c, c.words64[first:first+take], staging, codec)
 		}
 		if err != nil {
 			return err

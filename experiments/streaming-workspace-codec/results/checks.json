@@ -1,0 +1,45 @@
+{
+  "recorded_utc": "2026-12-21T07:44:32.389996+00:00",
+  "base_revision": "e327842372072ba52d8a69e8ff4f8d10487e6cc6",
+  "source_state": "Base revision plus sealed working sources;resulting commit contains these changes.",
+  "source_sha256": {
+    "encoding/liftrs-cpp/field_codec.go": "470b7af1e47cbad941d4e89cde6630d11e7603033f4718efbfa7bdc8d79d52c2",
+    "encoding/liftrs-cpp/field_codec_test.go": "0f67c894339827694d4bc3eefc51f6911170db28de7ddb3381543567e04e3bcd",
+    "encoding/liftrs-shared/streaming_coefficients.go": "081773900440273baa9026bfba7f70e064ba4530ad2c1679077964cb53c93899",
+    "encoding/liftrs-shared/streaming_native_workspace.go": "bdb2edce917707dc14762138c77b859830d65d7f4796c87b94d63cbd2545f582",
+    "encoding/liftrs-shared/streaming_workspace.go": "5c8b570db8f4154d94b0f2c49e108b459a921a87d25d6543d2ef58237e8049ff",
+    "encoding/liftrs-shared/streaming_workspace_codec_test.go": "f33e0a43f602c611eee733494e2dfbaf2dabca35f14006791399ae0676026d97",
+    "encoding/liftrs-shared/streaming_workspace_codec_cpp_test.go": "ddec929f867a59df9beed84c9115b020f53aee98707795e12201027925591e2c",
+    "encoding/liftrs-shared/streaming_workspace_codec_cuda_test.go": "ceb318cb05cf1302a9a76deea0d620f346f37a9b0a0d49f39cfb1f5b02f1dcc3",
+    "experiments/streaming-workspace-codec/check.sh": "a00ba493cfaf01360e1da660bfe6cb847a056488b7a0c98b6e1ec68ba8896ff7"
+  },
+  "environment": {
+    "name": "HPC",
+    "host": "lnode02",
+    "cpu": "Intel Xeon Silver4516Y+",
+    "go": "1.27.3",
+    "gcc": "14.2.0",
+    "GOMAXPROCS": 2,
+    "filesystem": "node-local /tmp XFS",
+    "gpu": "No GPU context or Slurm allocation"
+  },
+  "commands": [
+    "module load gcc/14.2.0",
+    "experiments/streaming-workspace-codec/check.sh experiments/streaming-workspace-codec/results/final",
+    "bash -n experiments/streaming-workspace-codec/check.sh",
+    "git diff --check"
+  ],
+  "status": "passed",
+  "ordinary_seconds": 0.007,
+  "codec_seconds": 0.004,
+  "shared_seconds": 0.115,
+  "benchmark_test_seconds": 0.149,
+  "timing_boundary": "Three measured flushes per field/policy,2^20 values,conversion+buffered writes;population/Sync/Go readback outside timers.",
+  "limitations": [
+    "Fixed order/warm buffered local filesystem,not a statistical bound.",
+    "Host-only codec change;GPU host adapter checked,numerical GPU kernels unchanged and not rerun.",
+    "No complete CPU/GPU encoding latency or revised native-cache pricing.",
+    "No new subsecond CPU profile;existing optimization profiles retained."
+  ],
+  "development_note": "One cold shared-package compilation reached its29-second local build guard;codec test passed;shared checks subsequently passed after build cache population."
+}

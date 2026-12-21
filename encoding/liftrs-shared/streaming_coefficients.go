@@ -24,7 +24,7 @@ func fileCyclicCoefficientsWorkspace[Word transposeWord](code streamingCodeSecti
 		return stats, fmt.Errorf("coefficient code/input/products")
 	}
 	poolBytes := memory.bytes
-	workspace := &coefficientWorkspace{borrow: memory.borrow, capacity: poolBytes, format: memory.format, width: full.Options.Width, fieldBits: full.Options.FieldBits, flushWords: min(uint64(1<<20), prefix.TileWords, full.TileWords)}
+	workspace := &coefficientWorkspace{codec: fullBackend.FieldCodec, borrow: memory.borrow, capacity: poolBytes, format: memory.format, width: full.Options.Width, fieldBits: full.Options.FieldBits, flushWords: min(uint64(1<<20), prefix.TileWords, full.TileWords)}
 	if poolBytes != 0 {
 		for _, p := range []fileFFTPlan{prefix, full} {
 			if !p.Options.InPlace || p.Options.ResidentBytes != 0 || p.HostPayloadBytes > p.Options.HostLimit || poolBytes > p.Options.HostLimit-p.HostPayloadBytes {

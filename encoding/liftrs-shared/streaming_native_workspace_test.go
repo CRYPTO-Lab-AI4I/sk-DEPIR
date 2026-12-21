@@ -99,7 +99,7 @@ func checkNativeWorkspace[Word transposeWord](t *testing.T, bits int) {
 	if _, err = r.readPhysical(make([]byte, stored), 0); err == nil {
 		t.Fatal("raw codec bypassed native cache")
 	}
-	if err = cache.finish(nil); err != nil {
+	if err = cache.finish(nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	observed := cache.snapshot()
@@ -233,7 +233,7 @@ func TestStreamingNativeWorkspaceRace(t *testing.T) {
 	for err = range failures {
 		t.Fatal(err)
 	}
-	if err = cache.finish(nil); err != nil {
+	if err = cache.finish(nil, nil); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -261,7 +261,7 @@ func TestStreamingNativeWorkspaceFlushFailure(t *testing.T) {
 	if err = store.Write(0, []uint32{1, 2, 3, 4, 5, 6, 7, 8}); err != nil {
 		t.Fatal(err)
 	}
-	if err = cache.finish(nil); err == nil || !cache.dirty || cache.snapshot().WriteCalls == 0 {
+	if err = cache.finish(nil, nil); err == nil || !cache.dirty || cache.snapshot().WriteCalls == 0 {
 		t.Fatal("native flush error/dirty state lost", err)
 	}
 }

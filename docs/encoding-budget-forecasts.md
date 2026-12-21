@@ -270,7 +270,11 @@ establish that extra RAM cannot substantially help other algorithms,fully reside
 computation or CPU parallelism. Those alternatives need their own costs;the faster
 32-worker resident endpoint is not a four-worker memory-only comparison. Native
 word caches and other lifetimes remain unpriced by this model rather than borrowing
-serialized rates. Existing exact runtime cases still take priority.
+serialized rates.
+Native final flush now honors the selected codec and avoids per-call diagnostic
+allocation;[bounded host result](../experiments/streaming-workspace-codec/report.md).
+That result uses a different HPC CPU and prices only warm host flush service;
+it supplies no new complete native-cache curve or change to the tables above. Existing exact runtime cases still take priority.
 
 Use `--cache-policy off` to reproduce no-cache choices,or set
 `--cache-gain-transfer`, `--cache-prepare-mib-per-second` and

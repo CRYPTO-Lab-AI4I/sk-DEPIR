@@ -19,6 +19,8 @@ type coefficientMemory struct {
 // This write-before-read invariant permits zero initial backing-file loads.
 // Output ordering starts only after finish has flushed the final coefficients.
 type coefficientWorkspace struct {
+	// The full executor owns this codec until finish returns; nil retains Go conversion.
+	codec      *fieldWordCodec
 	borrow     bool
 	format     string
 	width      uint64
@@ -68,7 +70,7 @@ func (w *coefficientWorkspace) finish(stats *fileFFTStats, notice func(string, u
 		return nil
 	}
 	if w.native != nil {
-		err := w.native.finish(notice)
+		err := w.native.finish(w.codec, notice)
 		view := w.native.snapshot()
 		addFileFFTStats(stats, fileFFTStats{Resident: &view})
 		return err

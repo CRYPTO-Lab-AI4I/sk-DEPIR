@@ -38,6 +38,11 @@ provides existing numerical/cache evidence. These are qualified projections,not
 arbitrary-hardware optimality claims.
 
 
+Native RAM final flush now honors the selected host codec; successful native
+conversion no longer allocates a diagnostic buffer per call. [Focused checks and
+bounded host timings](experiments/streaming-workspace-codec/report.md) apply to the
+shared CPU/GPU host path,not a new full-size encoding result. Native RAM remains optional.
+
 Explicit `-transpose-readers` / per-transform `TransposeReaders` adds bounded
 concurrent host reads for CPU/GPU reuse encoding;serial remains default.
 [Usage,admission and current validation limits](docs/streaming-client.md#explicit-in-place-transpose-readers).

@@ -89,7 +89,7 @@ func checkNativeBorrow[Word transposeWord](t *testing.T, bits int) {
 	}
 	values[3] ^= 1
 	store.file = r
-	if err = c.finish(nil); err != nil {
+	if err = c.finish(nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	r.native = nil

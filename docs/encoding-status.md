@@ -12,7 +12,7 @@ exploratory targets**: keep their rows as algorithms, layouts and measurements
 improve. This is the maintained capacity and results reference for the
 [scaling plan](encoding-scaling.md), separate from TRL 5 acceptance.
 
-Updated 2026-12-18; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
+Updated 2026-12-21; full s17 encoding source `ed0c026`; full s18 preprocessing source `5b4a403`.
 **Resident CPU encoding76645 and four-H200 GPU encoding76706 both passed at s17**,
 using the same verified preprocessing and deterministic database. Complete
 canonical and tightly packed output hashes match. GPU retry76706 supersedes the
@@ -20,6 +20,14 @@ failed first GPU attempt76646. Low-memory native GPU streaming94900 also passed 
 Other unmeasured s17 modes and s≥18 full encoding remain unvalidated; projections are not support. “Reasonable” has no agreed numerical
 latency threshold yet; select it using measured setup, encoding, memory, I/O and
 deployment costs before accepting a scaling milestone.
+
+Latest implementation update: native RAM final serialization honors the selected
+host codec on both CPU/GPU paths,with allocation-free successful native conversion.
+[Focused validation and bounded host service](../experiments/streaming-workspace-codec/report.md)
+show18.9–21.8% lower flush time on HPC Xeon Silver4516Y+;this is not a full encoding
+speedup or a revised capacity estimate. Actual GPU numerical encoding was not rerun;
+the shared host operation and GPU adapter policy were checked. Full result tables
+and the separate forecast environments remain unchanged.
 
 ## Current s18 results
 

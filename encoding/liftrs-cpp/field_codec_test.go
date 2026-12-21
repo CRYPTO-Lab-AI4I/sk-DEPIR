@@ -5,6 +5,7 @@ package liftrscpp
 import (
 	"bytes"
 	"slices"
+	"strings"
 	"testing"
 	"unsafe"
 )
@@ -66,5 +67,35 @@ func TestField40Codec(t *testing.T) {
 	}
 	if err := DecodeField40(words, alias, 34); err == nil || !slices.Equal(words, before) {
 		t.Fatal("decode alias", err)
+	}
+}
+
+// Success is common in every host tile on both arithmetic backends; error detail
+// must not require a heap buffer until validation actually fails.
+func TestField40CodecAllocations(t *testing.T) {
+	words := []uint64{1, 1 << 35, 17}
+	raw := make([]byte, 15)
+	got := make([]uint64, 3)
+	allocations := testing.AllocsPerRun(25, func() {
+		if err := EncodeField40(raw, words, 36); err != nil {
+			t.Fatal(err)
+		}
+		if err := DecodeField40(got, raw, 36); err != nil {
+			t.Fatal(err)
+		}
+	})
+	if allocations != 0 {
+		t.Fatal("successful conversion allocated", allocations)
+	}
+	bad := slices.Clone(words)
+	bad[2] = 1 << 36
+	before := slices.Clone(raw)
+	if err := EncodeField40(raw, bad, 36); err == nil || !strings.Contains(err.Error(), "field value exceeds storage bits") || !bytes.Equal(raw, before) {
+		t.Fatal("encoding diagnostic/mutation", err)
+	}
+	raw[4] |= 0x80
+	original := slices.Clone(got)
+	if err := DecodeField40(got, raw, 36); err == nil || !strings.Contains(err.Error(), "field nonzero padding bits") || !slices.Equal(got, original) {
+		t.Fatal("decoding diagnostic/mutation", err)
 	}
 }

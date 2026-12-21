@@ -34,17 +34,31 @@ func field40(words []uint64, raw []byte, bits int, encode bool) error {
 	if len(words) == 0 {
 		return nil
 	}
+	if callField40(words, raw, bits, encode, nil) == 0 {
+		return nil
+	}
+	// C++ validates all inputs before writing and cannot fail in its conversion
+	// loop. Repeat only failed validation to obtain its diagnostic, avoiding an
+	// escaping C error buffer on every successful tile. Caller buffers remain
+	// synchronously borrowed and must not be changed concurrently with either call.
 	var message [512]C.char
+	callField40(words, raw, bits, encode, message[:])
+	return fmt.Errorf("native field codec: %s", C.GoString(&message[0]))
+}
+
+// A nil diagnostic is supported by the C API; successful conversion needs none.
+func callField40(words []uint64, raw []byte, bits int, encode bool, message []C.char) C.int {
+	var diagnostic *C.char
+	if len(message) != 0 {
+		diagnostic = &message[0]
+	}
 	var code C.int
 	if encode {
-		code = C.liftrs_field40_encode((*C.uint64_t)(unsafe.Pointer(&words[0])), (*C.uint8_t)(unsafe.Pointer(&raw[0])), C.size_t(len(words)), C.uint(bits), &message[0], C.size_t(len(message)))
+		code = C.liftrs_field40_encode((*C.uint64_t)(unsafe.Pointer(&words[0])), (*C.uint8_t)(unsafe.Pointer(&raw[0])), C.size_t(len(words)), C.uint(bits), diagnostic, C.size_t(len(message)))
 	} else {
-		code = C.liftrs_field40_decode((*C.uint8_t)(unsafe.Pointer(&raw[0])), (*C.uint64_t)(unsafe.Pointer(&words[0])), C.size_t(len(words)), C.uint(bits), &message[0], C.size_t(len(message)))
+		code = C.liftrs_field40_decode((*C.uint8_t)(unsafe.Pointer(&raw[0])), (*C.uint64_t)(unsafe.Pointer(&words[0])), C.size_t(len(words)), C.uint(bits), diagnostic, C.size_t(len(message)))
 	}
 	runtime.KeepAlive(words)
 	runtime.KeepAlive(raw)
-	if code != 0 {
-		return fmt.Errorf("native field codec: %s", C.GoString(&message[0]))
-	}
-	return nil
+	return code
 }

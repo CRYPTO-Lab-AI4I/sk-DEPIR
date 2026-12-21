@@ -1159,6 +1159,13 @@ values: s18 uses8 RAM bytes versus5 packed backing bytes per value; matching cac
 coverage costs60% more RAM. s16 uses4 bytes in either format. Cached operations use
 typed copies and avoid packed conversion; uncached values still use checked codecs.
 A bounded staging buffer serializes final cached values once before output ordering.
+Final flush uses the full executor's `FieldCodec`:native encoding is honored;
+Go/decode-only retains Go encoding. This host policy is shared by CPU/GPU paths.
+The codec owner stays alive through flush. A conversion failure propagates before
+publication and leaves partial work diagnostic. No extra payload buffer or change
+to the8-versus5-byte cache trade-off is introduced. Successful native encode/decode
+calls no longer allocate a diagnostic buffer;invalid inputs take a second validation
+pass to preserve detailed errors. [Scope and checks](../experiments/streaming-workspace-codec/report.md).
 Byte views validate field padding; callers cannot access stale backing bytes through
 raw adapters. Write-before-read, flush-error propagation and backend independence
 remain the same. No new unsafe casts or asynchronous ownership are introduced.

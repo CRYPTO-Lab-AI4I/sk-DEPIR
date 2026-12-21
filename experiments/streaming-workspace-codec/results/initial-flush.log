@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared
+cpu: INTEL(R) XEON(R) SILVER 4516Y+
+BenchmarkStreamingWorkspaceFlushCodec/bits34/go-2         	       3	   1673629 ns/op	3132.64 MB/s	  524288 B/op	       1 allocs/op
+BenchmarkStreamingWorkspaceFlushCodec/bits34/native-2     	       3	   1350556 ns/op	3882.02 MB/s	  532480 B/op	      17 allocs/op
+BenchmarkStreamingWorkspaceFlushCodec/bits34/native-decode-2         	       3	   1663468 ns/op	3151.78 MB/s	  524288 B/op	       1 allocs/op
+BenchmarkStreamingWorkspaceFlushCodec/bits36/go-2                    	       3	   1655215 ns/op	3167.49 MB/s	  524288 B/op	       1 allocs/op
+BenchmarkStreamingWorkspaceFlushCodec/bits36/native-2                	       3	   1287041 ns/op	4073.59 MB/s	  532480 B/op	      17 allocs/op
+BenchmarkStreamingWorkspaceFlushCodec/bits36/native-decode-2         	       3	   1641347 ns/op	3194.25 MB/s	  524288 B/op	       1 allocs/op
+PASS
+ok  	github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared	0.150s
