@@ -58,6 +58,12 @@ retain principal RAM/device/disk accounting. This does not revise measured full
 results or demonstrate a speedup over the earlier49.44-hour worker model;different
 phase-response assumptions are priced. Unpriced variants remain visible.
 
+[Full s18 streaming integration](../experiments/streaming-s18-full/report.md) is
+being prepared for parallel CPU16/one-H200 execution with shared verified range
+inputs,local SSD work and NFS streamed output. No full-size encoding result is
+available yet. Preparation and client clocks are separate;unfinished transforms
+cannot resume. This is separate from unchanged resident-mode projections.
+
 ## Current s18 results
 
 **Preprocessing passed85695; all s18 database encoding modes remain unrun.**

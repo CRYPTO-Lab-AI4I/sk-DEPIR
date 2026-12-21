@@ -20,6 +20,13 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+[Full s18 streamed-input CPU/GPU integration](experiments/streaming-s18-full/report.md)
+is being prepared:one shared input-manifest publication,then parallel CPU-only
+and one-H200 jobs. Sources/sink use bounded NFS ranges/sequential output,with
+node-local SSD work;this is not an Internet/provider benchmark. Full encoding
+has no completed result yet. [Resources,readiness and restart limitation](experiments/streaming-s18-full/report.md#resources-and-retention).
+
+
 **Portable calibration97901 passed** on both backends;the
 [verified HPC reference profile](experiments/streaming-hardware-calibration/runs/calibration-01/profile.json)
 is now available. `cmd/pir-calibrate` measures existing

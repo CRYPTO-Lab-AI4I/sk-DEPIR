@@ -8,6 +8,25 @@ The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separat
 now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
+## Full s18 integration (STREAM-140)
+
+User decision:launch full streamed-input GPU encoding and a parallel CPU-only
+run. [Exact runner,resources and validation](../experiments/streaming-s18-full/report.md).
+One delegated preparation publishes trusted4-MiB chunk manifests and the shared
+seed71 packed database. CPU16 and one-H200/4-host jobs depend only on preparation,
+then can run concurrently. Both stream NFS inputs/output and use local SSD work;
+no provider/network performance claim. Exact profile-backed configurations and
+2-GiB planned payload cap are checked before full work. Generous100-hour cutoffs,
+profiles,counted progress and independent output readback remain enabled.
+
+This targets the material full-size integration uncertainty left after97901,
+not another RAM grid. No unfinished-transform resume exists;partial local work is
+retained but cannot automatically restart. Runtime/host/SSD contention and failure
+limits remain explicit. Small readiness checks suffice;full GPU checks occur in
+its admitted allocation. Compare output hashes after both jobs complete. No
+permutation/masking or provider-specific adapter is added. Laptop task stays open
+for the user later and does not block this HPC validation.
+
 ## Portable hardware calibration (STREAM-138)
 
 User decision,December21,2026:implement short portable calibration and reasonable
