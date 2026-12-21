@@ -270,7 +270,9 @@ establish that extra RAM cannot substantially help other algorithms,fully reside
 computation or CPU parallelism. Those alternatives need their own costs;the faster
 32-worker resident endpoint is not a four-worker memory-only comparison. Native
 word caches and other lifetimes remain unpriced by this model rather than borrowing
-serialized rates.
+serialized rates. The [current-codec comparison97538](../experiments/streaming-native-cache-policy/report.md#verified-result97538)
+confirms no partial-native win at equal RAM/coverage;full-native wins required60%
+more cache RAM. Its warm-NFS small-domain times do not supply a local/full-size curve.
 Native final flush now honors the selected codec and avoids per-call diagnostic
 allocation;[bounded host result](../experiments/streaming-workspace-codec/report.md).
 That result uses a different HPC CPU and prices only warm host flush service;

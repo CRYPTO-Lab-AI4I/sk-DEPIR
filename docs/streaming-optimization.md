@@ -66,12 +66,14 @@ No full CPU/GPU database run or new numerical GPU job was needed. Native RAM rem
 optional and unpriced in the local generator;its equal-budget coverage trade-off
 still matters. Whole-encoding speedup is unmeasured.
 
-**Next decision,STREAM-135:** one [current-codec native-RAM comparison](../experiments/streaming-native-cache-policy/report.md)
+**Resolved decision,STREAM-135:** one [current-codec native-RAM comparison](../experiments/streaming-native-cache-policy/report.md)
 uses existing CPU/GPU coefficient machinery and admitted resources. It compares
 equal RAM,equal coverage and full endpoints under the modern policy. Older native
 results cannot price that combination. This replaces speculative native-mode
-promotion;no full-size benchmark or RAM grid is planned. Pending evidence must
-stay separate from local-storage/full-size forecasts.
+promotion;97538 passed all24 cases. Keep serialized partial RAM;native full coverage
+won at60% greater cache RAM. Local/full-size prices are not inferred from that
+small-domain ratio. Next assess useful worker-count coverage beyond four with
+bounded coefficient and true-width callback operations,not full database runs.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

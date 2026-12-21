@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 08:01 | STREAM-135 | Completed | [97538 passed;retain serialized partial RAM](2026-12-21-0801-codex-stream-135-completed.md) |
 | 2026-12-21 07:51 | STREAM-135 | Handoff | [Current-codec native RAM comparison97538 submitted](2026-12-21-0751-codex-stream-135-handoff.md) |
 | 2026-12-21 07:47 | STREAM-135 | Started | [Measure modern native RAM choices on both backends](2026-12-21-0747-codex-stream-135-started.md) |
 | 2026-12-21 07:44 | STREAM-134 | Completed | [Selected native flush codec and allocation-free conversion](2026-12-21-0744-codex-stream-134-completed.md) |

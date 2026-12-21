@@ -29,7 +29,9 @@ speedup or a revised capacity estimate. Actual GPU numerical encoding was not re
 the shared host operation and GPU adapter policy were checked. Full result tables
 and the separate forecast environments remain unchanged.
 A [bounded modern native-RAM comparison](../experiments/streaming-native-cache-policy/report.md)
-is the next decision-focused measurement;no result or capacity change is claimed.
+passed97538 on both backends. Partial native RAM did not win;full native coverage
+was7.2–7.6% faster CPU/24.3–24.9% faster GPU with60% more cache RAM. These are
+bounded coefficient timings,not new full encoding measurements or capacity changes.
 
 ## Current s18 results
 

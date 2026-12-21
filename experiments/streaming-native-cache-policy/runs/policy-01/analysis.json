@@ -1,0 +1,227 @@
+{
+  "status": "verified",
+  "job_id": "97538",
+  "revision": "5c7ed8901e0746202cc0e53128d9352760ae984e",
+  "source_files": 1621,
+  "payloads": 56,
+  "controller_seconds": 307.30923225398874,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 0,
+      "cache_bytes": 0,
+      "seconds": 12.820197637,
+      "change_percent": 0.0
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 0,
+      "cache_bytes": 0,
+      "seconds": 9.804079305,
+      "change_percent": 0.0
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 16,
+      "cache_bytes": 3355440,
+      "seconds": 11.528550239,
+      "change_percent": -10.075097393757915
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 16,
+      "cache_bytes": 3355440,
+      "seconds": 7.879718861,
+      "change_percent": -19.628160729162936
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 10,
+      "cache_bytes": 3355440,
+      "seconds": 11.663845806,
+      "change_percent": -9.019766026560205
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 10,
+      "cache_bytes": 3355440,
+      "seconds": 9.177768033,
+      "change_percent": -6.388272192785982
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 16,
+      "cache_bytes": 5368704,
+      "seconds": 11.738317694,
+      "change_percent": -8.438871019254945
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 16,
+      "cache_bytes": 5368704,
+      "seconds": 7.983419112,
+      "change_percent": -18.570435186825527
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 100,
+      "cache_bytes": 20971520,
+      "seconds": 6.168180187,
+      "change_percent": -51.88701171658856
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 100,
+      "cache_bytes": 20971520,
+      "seconds": 1.686043248,
+      "change_percent": -82.80263556068817
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 100,
+      "cache_bytes": 33554432,
+      "seconds": 5.70245852,
+      "change_percent": -55.51973002707618
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 100,
+      "cache_bytes": 33554432,
+      "seconds": 1.2660594139999999,
+      "change_percent": -87.08640174550281
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 0,
+      "cache_bytes": 0,
+      "seconds": 12.876174447,
+      "change_percent": 0.0
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 0,
+      "cache_bytes": 0,
+      "seconds": 9.253625593,
+      "change_percent": 0.0
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 16,
+      "cache_bytes": 3355440,
+      "seconds": 11.605754152,
+      "change_percent": -9.866442088286508
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 16,
+      "cache_bytes": 3355440,
+      "seconds": 7.971395334,
+      "change_percent": -13.85651760073323
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 10,
+      "cache_bytes": 3355440,
+      "seconds": 11.675584473,
+      "change_percent": -9.324120133210245
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 10,
+      "cache_bytes": 3355440,
+      "seconds": 9.205589483,
+      "change_percent": -0.5191058306523333
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 16,
+      "cache_bytes": 5368704,
+      "seconds": 11.767711156,
+      "change_percent": -8.60863834644815
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 16,
+      "cache_bytes": 5368704,
+      "seconds": 8.074953035,
+      "change_percent": -12.737413526776143
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "serialized",
+      "coverage_percent": 100,
+      "cache_bytes": 20971520,
+      "seconds": 6.189264599,
+      "change_percent": -51.93242663435625
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "serialized",
+      "coverage_percent": 100,
+      "cache_bytes": 20971520,
+      "seconds": 1.71570527,
+      "change_percent": -81.45910213508246
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "format": "native",
+      "coverage_percent": 100,
+      "cache_bytes": 33554432,
+      "seconds": 5.740927622,
+      "change_percent": -55.41433796481711
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "format": "native",
+      "coverage_percent": 100,
+      "cache_bytes": 33554432,
+      "seconds": 1.299420183,
+      "change_percent": -85.95771819444522
+    }
+  ],
+  "limitations": "Modern native versus serialized RAM at equal budget/coverage and full endpoints,s17/s18,CPU/GPU. Synthetic2^22 coefficient domains,warm HPC NFS,flush/fsync included,setup/oracle outside. Not full encoding,actual global vector geometry,consumer/local-storage cache calibration or automatic native default."
+}
