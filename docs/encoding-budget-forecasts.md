@@ -22,7 +22,7 @@ The reference is **HPC Xeon6710E,four CPU workers**,with **one H200** for GPU
 assistance (512 MiB owned-device cap,context extra). Other CPUs/GPUs/worker counts
 remain uncalibrated for these complete models. The [prepared worker-scaling suite](../experiments/streaming-worker-scaling/report.md)
 will compare4/8/16 native workers using bounded coefficients and true-width vectors;
-it is not submitted and supplies no new prices yet. RAM is the total planning allowance:20% headroom(minimum2 GiB),
+job97677 is submitted with16 allocated CPU cores and supplies no new prices yet. RAM is the total planning allowance:20% headroom(minimum2 GiB),
 256 MiB transport reserve and4 MiB verified source chunks included. Principal
 buffers do not establish total RSS/OS file-cache requirements on commodity clients.
 Transport assumes effective100 MiB/s input/output,5 ms/fetch and50 ms/commit,

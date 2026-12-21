@@ -75,12 +75,13 @@ won at60% greater cache RAM. Local/full-size prices are not inferred from that
 small-domain ratio. Next assess useful worker-count coverage beyond four with
 bounded coefficient and true-width callback operations,not full database runs.
 
-**Prepared STREAM-136:** [one4/8/16-worker suite](../experiments/streaming-worker-scaling/report.md)
+**Submitted STREAM-136,job97677:** [one4/8/16-worker suite](../experiments/streaming-worker-scaling/report.md)
 combines all coefficient phases with actual s17/s18 row/column vector callbacks.
 Production already supports explicit worker counts;this adds no numerical kernel.
 The requested CPU allocation rises from4 to16 cores while GPU/host/storage/time
-limits stay unchanged. Local parser/reference/proof checks pass. No job is submitted
-until CPU admission;current selection costs and defaults remain unchanged.
+limits stay unchanged. Local parser/reference/proof checks pass. User admitted
+the16-core request and job97677 was submitted. Wait for its completion notice;
+current selection costs and defaults remain unchanged.
 
 ## Complete-client models and modest RAM budgets (STREAM-100)
 

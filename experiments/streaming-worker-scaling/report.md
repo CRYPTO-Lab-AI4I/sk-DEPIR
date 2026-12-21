@@ -1,6 +1,6 @@
 # CPU worker scaling within client RAM limits
 
-STREAM-136,December21,2026. **Prepared;CPU increase not yet admitted,no job submitted.**
+STREAM-136,December21,2026. **Submitted97677 after user admission;results pending.**
 [Runner](run.py),[scheduler wrapper](run.sbatch),[analyzer](analyze.py),
 [proof/admission regression](test_controller.py),
 [combined numerical profile](../../encoding/liftrs-shared/streaming_worker_scaling_profile_test.go).
@@ -46,7 +46,7 @@ new transfer assumptions are explicit. No API/default or worker-price promotion.
 
 ## Concrete resource request
 
-**Requires user admission:increase CPU allocation from4 to16 cores.**
+**User admitted the increase from4 to16 CPU cores on December21,2026.**
 Other bounded-client limits stay unchanged:one H200,16 GiB requested host RAM,
 12 GiB RSS guard,8 GiB Go soft cap,512 MiB owned device cap (driver/context extra),
 2 GiB new retained cache,4 GiB scratch,1200-second controller,600-second numerical
@@ -85,10 +85,9 @@ python3 -B experiments/streaming-worker-scaling/analyze.py
 Expected results:`runs/scaling-01/`;cache:`.cache/liftrs/streaming-worker-scaling/scaling-01/`.
 The shared guarded runner checks tools/source/path/fresh namespaces on the assigned
 node,records timestamped phase/vector progress and retains profiles and payloads.
-Source-freeze and scheduler-only preflight occur before asking for CPU admission;
-these allocate no GPUs/cores. No submission,notifier registration or agent polling
-will occur until admission. The paused point is resource authorization,not another
-request to choose an obvious implementation step.
+Source-freeze and scheduler-only preflight preceded CPU admission and allocated
+no GPUs/cores. User admission is now recorded by the submission receipt below.
+Completion notifier is registered outside Git;no agent polling is authorized.
 
 Local checks:one proof/tamper/admission regression and two backwards-compatible
 vector-phase verifier checks pass. Larger-worker admission parser plus existing
@@ -98,12 +97,28 @@ checks caught a helper-edit syntax error and an outdated fixture schema;both wer
 fixed before frozen/scheduler preflight. Existing defaults preserve older results.
 
 
-## Ready for resource admission
+## Pre-admission readiness
 
 [Local checks](local-preflight.json),[frozen-source and scheduler-only preflight](submission-preflight.json).
 Pinned source `63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b`;1626 source inputs and
 required fixture/script paths verified. Target result/cache namespaces are fresh;
 GCC/G++/NVCC/Slurm paths and free storage checked. `sbatch --test-only` accepted the
 request and allocated nothing. Final worker-bound parser check passes0.004 seconds.
-No numerical computation with8/16 workers,no GPU context and no job submission
-have occurred for this proposal. Admission is the remaining step before submission.
+At this pre-admission checkpoint,no8/16-worker numerical computation or job
+submission had occurred. The later user admission/submission is recorded below.
+
+
+## Submitted97677
+
+[Receipt](submission.json) records user admission of16 CPU cores,with all other
+limits unchanged. Producing source `63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b`.
+Previously verified1626 frozen inputs and paths remain pinned;live code/wrapper
+match that revision. Fresh result/cache namespaces and required tools rechecked
+before the exact prepared command was submitted. No redundant numerical reruns.
+
+Results:`runs/scaling-01/`;log:`slurm-97677.log`;
+cache:`.cache/liftrs/streaming-worker-scaling/scaling-01/`.
+Expected6–10 minutes after allocation;30-minute scheduler cutoff. Completion
+notifier registered outside Git. No scheduler state,live logs,results or other
+jobs inspected after submission. Await completion notice before verification and
+worker-price decisions. Submission is not evidence that the experiment passed.

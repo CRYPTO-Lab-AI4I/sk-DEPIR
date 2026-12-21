@@ -1,0 +1,21 @@
+{
+  "job_id": "97677",
+  "name": "scaling-01",
+  "recorded_utc": "2026-12-21T11:09:54.036808+00:00",
+  "revision": "63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-worker-scaling/slurm-%j.log",
+    "experiments/streaming-worker-scaling/run.sbatch",
+    "scaling-01",
+    "--revision",
+    "63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b"
+  ],
+  "results": "experiments/streaming-worker-scaling/runs/scaling-01",
+  "log": "experiments/streaming-worker-scaling/slurm-97677.log",
+  "cache": ".cache/liftrs/streaming-worker-scaling/scaling-01",
+  "resources": "User approved16 CPUs;oneH200/16GiB host/12GiB RSS/512MiB owned-device/2GiB retained/4GiB scratch/1200s controller/600s numerical/1800s Slurm,no requeue.",
+  "scheduler_stderr": "",
+  "preflight": "submission-preflight.json"
+}

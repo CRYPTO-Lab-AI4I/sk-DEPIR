@@ -17,6 +17,8 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 11:11 | STREAM-136 | Handoff | [Approved worker-scaling job97677 submitted](2026-12-21-1111-codex-stream-136-submitted.md) |
+| 2026-12-21 11:09 | STREAM-136 | Resumed | [16-core worker comparison admitted](2026-12-21-1109-codex-stream-136-admitted.md) |
 | 2026-12-21 08:11 | STREAM-136 | Handoff | [Worker-scaling proposal ready;CPU admission pending](2026-12-21-0811-codex-stream-136-handoff.md) |
 | 2026-12-21 08:02 | STREAM-136 | Started | [Prepare bounded4/8/16 worker comparison](2026-12-21-0802-codex-stream-136-started.md) |
 | 2026-12-21 08:01 | STREAM-135 | Completed | [97538 passed;retain serialized partial RAM](2026-12-21-0801-codex-stream-135-completed.md) |

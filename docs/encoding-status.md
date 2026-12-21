@@ -33,7 +33,8 @@ passed97538 on both backends. Partial native RAM did not win;full native coverag
 was7.2–7.6% faster CPU/24.3–24.9% faster GPU with60% more cache RAM. These are
 bounded coefficient timings,not new full encoding measurements or capacity changes.
 The [prepared4/8/16-worker comparison](../experiments/streaming-worker-scaling/report.md)
-awaits admission of16 CPU cores. It is not a measured worker curve or a submitted job.
+is submitted as97677 with the approved16-core allocation. Results are pending;
+it does not yet supply a measured worker curve.
 
 ## Current s18 results
 
