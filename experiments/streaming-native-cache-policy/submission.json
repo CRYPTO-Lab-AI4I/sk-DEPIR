@@ -1,0 +1,21 @@
+{
+  "job_id": "97538",
+  "name": "policy-01",
+  "recorded_utc": "2026-12-21T07:50:57.577088+00:00",
+  "revision": "5c7ed8901e0746202cc0e53128d9352760ae984e",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-cache-policy/slurm-%j.log",
+    "experiments/streaming-native-cache-policy/run.sbatch",
+    "policy-01",
+    "--revision",
+    "5c7ed8901e0746202cc0e53128d9352760ae984e"
+  ],
+  "results": "experiments/streaming-native-cache-policy/runs/policy-01",
+  "log": "experiments/streaming-native-cache-policy/slurm-97538.log",
+  "cache": ".cache/liftrs/streaming-native-cache-policy/policy-01",
+  "resources": "Unchanged admitted4CPU/oneH200/16GiB host/12GiB RSS/512MiB owned device/2GiB retained/4GiB scratch/1200s controller/1800s Slurm;one decision-focused24-sample comparison.",
+  "scheduler_stderr": "",
+  "preflight": "submission-preflight.json"
+}

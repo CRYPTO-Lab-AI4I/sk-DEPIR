@@ -1,6 +1,6 @@
 # Current-codec native RAM choice
 
-STREAM-135,December21,2026. **Prepared;no measured result yet.**
+STREAM-135,December21,2026. **Submitted job97538;no measured result yet.**
 [Runner](run.py),[scheduler wrapper](run.sbatch),[analyzer](analyze.py),
 [proof/admission regression](test_controller.py),
 [bounded profile](../../encoding/liftrs-shared/streaming_native_cache_profile_test.go).
@@ -74,3 +74,15 @@ python3 -B experiments/streaming-native-cache-policy/analyze.py
 Expected results:`runs/policy-01/`;cache:`.cache/liftrs/streaming-native-cache-policy/policy-01/`.
 The receipt records exact source and submission command. Verify results after the
 completion notice before making native-cache or full-size runtime claims.
+
+
+## Submitted97538
+
+[Receipt](submission.json),[frozen-source/scheduler preflight](submission-preflight.json),
+[local checks](local-preflight.json). Source `5c7ed8901e0746202cc0e53128d9352760ae984e`;
+1621 frozen inputs and required paths verified. One controller proof regression,
+tiny CPU reference/flush0.074 seconds,shell syntax and scheduler preflight passed.
+Namespaces were fresh;required tools and free storage checked. Unchanged admitted
+resources above. Results:`runs/policy-01/`;log:`slurm-97538.log`.
+Completion notifier registered outside Git. No scheduler state,logs or results
+inspected after submission. Await terminal notice before analyzing saved evidence.

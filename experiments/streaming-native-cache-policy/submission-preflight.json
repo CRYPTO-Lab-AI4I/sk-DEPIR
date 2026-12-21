@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-21T07:50:35.760841+00:00",
+  "revision": "5c7ed8901e0746202cc0e53128d9352760ae984e",
+  "source_inputs": 1621,
+  "fresh_namespaces": true,
+  "frozen_paths_checked": true,
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "codex": "/hpc/home/crypto/tmour/.local/lib/node-v24.19.0-linux-x64/bin/codex",
+    "sacct": "/cm/local/apps/slurm/current/bin/sacct",
+    "squeue": "/cm/local/apps/slurm/current/bin/squeue"
+  },
+  "free_bytes": 11686485426176,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-native-cache-policy/slurm-%j.log",
+    "experiments/streaming-native-cache-policy/run.sbatch",
+    "policy-01",
+    "--revision",
+    "5c7ed8901e0746202cc0e53128d9352760ae984e"
+  ],
+  "scheduler_preflight": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97537 to start at 2026-12-21T11:39:35 a using 4 processors on nodes gnode01 in partition gpuq\n"
+  },
+  "admission": "Unchanged admitted4CPU/oneH200/16GiB host/12GiB RSS/512MiB owned device/2GiB retained/4GiB scratch/1200s controller/1800s Slurm;one decision-focused24-sample comparison."
+}
