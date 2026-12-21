@@ -15,8 +15,9 @@ The[full s18 integration run](../experiments/streaming-s18-full/report.md) now
 has submitted CPU97916 and GPU97917 (after shared preparation97915),using
 CPU16 and one-H200/4-host,no-extra-cache,advised-read configurations with
 2 GiB planned client payload. Its separate forecast is52.43/30.40 hours CPU/GPU,
-not the warm-local table below. Shared input preparation,NFS adapter admission
-and output readback are separately accounted;measured full times remain unknown.
+not the warm-local table below. Shared input preparation97915 passed in31 minutes28 seconds;NFS adapter admission
+and output readback are separately accounted. Full encoding times remain unknown;
+CPU97916/GPU97917 outcomes have not been inspected.
 
 ## Portable profile-backed projections
 

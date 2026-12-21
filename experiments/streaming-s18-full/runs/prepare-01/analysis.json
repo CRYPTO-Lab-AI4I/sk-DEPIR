@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "role": "prepare",
+  "job_id": "97915",
+  "seconds": 1887.5769756580012,
+  "code_sha256": "9cbaa7158f2d74e054d67cc3f84969154cf30ca66af47e12d6651edd6f9358ff",
+  "message_sha256": "8ba839b4ac5140d9fc508afa83c256b7526f67e32bf34d8072797b355c836dcd",
+  "message_bytes": 36675589714
+}

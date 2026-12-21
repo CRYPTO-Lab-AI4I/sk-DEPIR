@@ -11,7 +11,8 @@ now cover4/8/16 CPU choices separately;these are hypotheses,not full measurement
 ## Full s18 integration (STREAM-140)
 
 User decision:launch full streamed-input GPU encoding and a parallel CPU-only
-run. Submitted97915 (input preparation),97916 (CPU),97917 (GPU);results pending. [Exact runner,resources and validation](../experiments/streaming-s18-full/report.md).
+run. Input preparation97915 passed (31 minutes28 seconds);97916 (CPU)/97917
+(GPU) outcomes await their notices. Their preparation dependency is satisfied. [Exact runner,resources and validation](../experiments/streaming-s18-full/report.md).
 One delegated preparation publishes trusted4-MiB chunk manifests and the shared
 seed71 packed database. CPU16 and one-H200/4-host jobs depend only on preparation,
 then can run concurrently. Both stream NFS inputs/output and use local SSD work;

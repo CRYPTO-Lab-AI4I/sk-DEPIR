@@ -1,6 +1,6 @@
 # Full s18 streamed-input CPU/GPU encoding
 
-STREAM-140,December21,2026. **Submitted:preparation97915,CPU97916,GPU97917;results not inspected.** User authorizes one
+STREAM-140,December21,2026. **Input preparation97915 verified;CPU97916/GPU97917 outcomes await their notices.** User authorizes one
 full GPU-assisted encoding and a parallel CPU-only run in the streaming-input
 setting. [Runner](run.py),[preparation wrapper](prepare.sbatch),[CPU wrapper](cpu.sbatch),
 [GPU wrapper](cuda.sbatch),[terminal verifier](analyze.py),[source/scheduler preflight](preflight.py),[controller checks](test_controller.py),
@@ -165,3 +165,47 @@ manifest identities. Submission is not a pass. Update maintained scaling results
 with actual profile/resource/timing boundaries,including contention if colocated.
 No code-preprocessing rerun is scheduled;97915 only publishes stream-verification
 metadata and the common benchmark plaintext.
+
+
+## Verified input preparation97915
+
+[Preparation analysis](runs/prepare-01/analysis.json),[complete command/resource record](runs/prepare-01/results.json),
+[code-manifest phase](runs/prepare-01/code-phase.json),[message phase](runs/prepare-01/message-phase.json),
+[progress](runs/prepare-01/progress.jsonl),[counted worker log](runs/prepare-01/prepare.log),
+[CPU profile](runs/prepare-01/cpu.pprof),[Slurm log](slurm-prepare-97915.log).
+Sourcebc20bf9d and all1648 frozen inputs match the receipt. Every command passed
+without guards;the saved binary checksum,ready/range-manifest seals,phase digests
+and exact packed input extent verified. No second large source/database scan was
+added during this review;the producer already checked the complete source SHA256,
+computed chunk hashes,and checked the packed message against its writer digest.
+Consumers verify each accessed range again.
+
+| Measurement | Result |
+|---|---|
+| Complete preparation workflow,including build/check/profile extraction |1887.577 seconds (**31 minutes28 seconds**) |
+| Code read/full SHA256/chunk-manifest phase |1546.687 seconds (25 minutes46.687 seconds) |
+| Seed71 generation,packed write/sync and input-manifest phase |309.241 seconds (5 minutes9.241 seconds) |
+| Preparation process,including profiling finalization |1856.734 seconds |
+| Preparation peak sampled RSS |79.914 MiB |
+| Build-inclusive maximum sampled RSS |359.891 MiB |
+| Peak new retained logical bytes,including packed plaintext/manifests/build |34.194 GiB |
+| Peak node-local scratch logical bytes,including build/source/cache |0.241 GiB |
+| Allocation |HPC:4 CPU cores,16 GiB requested RAM,**zero GPUs** |
+
+Runtime/RSS values come from the labeled command records;byte maxima come from
+existing guard scans,divided by2^30. They are logical file sizes,not simultaneous
+filesystem block reservations. Source-file size is572.723 GiB;its known digest
+remains unchanged. The new packed input is**36675589714 bytes (34.157 GiB)** with
+SHA256`8ba839b4ac5140d9fc508afa83c256b7526f67e32bf34d8072797b355c836dcd`.
+Profiling/logging were enabled;this is not an unprofiled latency baseline.
+
+Large reusable input and chunk manifests remain under
+`.cache/liftrs/streaming-s18-full/prepare-01/inputs/`. The record includes checksums
+of `ready.json`,`code-ranges.json`,`message-ranges.json`;the binary and cache remain
+retained. Only small phase metadata,logs,profile and analysis are committed.
+This verifies input publication only;the common runner's generic scope string does
+not establish a completed encoding. CPU97916/GPU97917 were submitted with afterok
+97915 dependencies,now satisfied. Their scheduler state,logs and results were
+**not inspected** during this preparation review;wait for each completion notice.
+No additional job/resource change is needed. The~52h CPU/~30h GPU encoding forecasts
+remain projections and exclude this shared preparation and queueing.

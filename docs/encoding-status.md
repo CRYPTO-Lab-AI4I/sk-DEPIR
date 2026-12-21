@@ -59,7 +59,8 @@ results or demonstrate a speedup over the earlier49.44-hour worker model;differe
 phase-response assumptions are priced. Unpriced variants remain visible.
 
 [Full s18 streaming integration](../experiments/streaming-s18-full/report.md) is
-submitted as CPU97916/GPU97917 after input preparation97915,for parallel
+submitted as CPU97916/GPU97917 after input preparation97915,which passed in
+31 minutes28 seconds. Their outcomes remain uninspected;they were submitted for parallel
 CPU16/one-H200 execution with shared verified range
 inputs,local SSD work and NFS streamed output. No full-size encoding result is
 available yet. Preparation and client clocks are separate;unfinished transforms
@@ -67,7 +68,7 @@ cannot resume. This is separate from unchanged resident-mode projections.
 
 ## Current s18 results
 
-**Preprocessing passed85695; all s18 database encoding modes remain unrun.**
+**Preprocessing passed85695;full streaming CPU97916/GPU97917 are submitted,with no completed encoding result verified yet. Input preparation97915 passed.**
 Completed **December 5, 2026 at 02:08 CET**, using recovered discovery from84805.
 
 | Measurement | Verified result |
@@ -130,7 +131,7 @@ encoding; RSS is sampled process-group memory, separate from principal buffers.
 |16 CPU blocks,CUDA backend |CPU-only full s16 streaming not run |Passed94839/audit94855:encoding3990.755 seconds (1 h6 min31 s),CLI4013.472 seconds,sampled host RSS1446.766 MiB,owned GPU257.569 MiB,work20 GiB,tight output8 GiB |[Same-source reference arm](../experiments/streaming-s16-blocks/report.md#verified-result94839-after-audit94855);historical94755 old native I/O encoded4710.514 seconds,retained below |
 |17 |CPU compact/coalesced94945 passed independent audit95009: encoding20 h38 min1 s,sampled RSS2.205 GiB,zero GPUs (see candidate row) |Passed94900/audit94938: GPU-block encoding21814.999 seconds (6 h3 min35 s);CLI22037.676 seconds (6 h7 min18 s);sampled host RSS1384.109 MiB;owned GPU259.138 MiB;work plus growing output128 GiB;final tight output34 GiB |[Independently verified evidence](../experiments/streaming-s17-gpu/report.md#independently-verified94900-after-audit94938);reference SHA,ordinary recovery and252.113-GiB post-run readback passed. Native-field/scalar-layout baseline;full compact/coalesced GPU94946 passed independent audit94972 (separate row). |
 |17 compact/coalesced candidate |Passed94945/audit95009: encoding74281.285 seconds (20 h38 min1 s),CLI74505.792 seconds (20 h41 min46 s),sampled RSS2.205 GiB,zero GPUs,peak work/output80 GiB,final output34 GiB; independent checksum audit95009 passed |Passed94946/audit94972:encoding25207.179 seconds (7 h0 min7 s),CLI25426.272 seconds (7 h3 min46 s),sampled RSS2.320 GiB,owned GPU259.138 MiB,peak work/output80 GiB,final output34 GiB |[Independently verified evidence](../experiments/streaming-s17-candidate/report.md#independently-verified-gpu94946-after-audit94972);reference hash,ordinary recovery and252.113-GiB independent readback passed. Versus native/packed baseline37.5% less disk,15.55% longer observed encoding;not an isolated factor or final default promotion |
-|18 |**Submitted97916;outcome pending.** Full streamed-input CPU16. Predicted runtime:52.43 hours;planned principal host payload:1.329 GiB. Measured full runtime/RSS:unknown |**Submitted97917;outcome pending.** Full streamed-input GPU-assisted4. Predicted runtime:30.40 hours;planned host payload:1.282 GiB;planned owned GPU:320 MiB. Measured full runtime/RSS:unknown |HPC:CPU16 versus4 host workers/one H200;32 GiB requested RAM per job. Per-job private SSD work:384 GiB;streamed packed output on shared storage:144 GiB. Shared input-manifest preparation97915;both depend only on it. [Exact resources,receipts and limitations](../experiments/streaming-s18-full/report.md) |
+|18 |**Submitted97916;outcome pending.** Full streamed-input CPU16. Predicted runtime:52.43 hours;planned principal host payload:1.329 GiB. Measured full runtime/RSS:unknown |**Submitted97917;outcome pending.** Full streamed-input GPU-assisted4. Predicted runtime:30.40 hours;planned host payload:1.282 GiB;planned owned GPU:320 MiB. Measured full runtime/RSS:unknown |HPC:CPU16 versus4 host workers/one H200;32 GiB requested RAM per job. Per-job private SSD work:384 GiB;streamed packed output on shared storage:144 GiB. Shared input-manifest preparation97915 passed;both depend only on it. [Exact resources,receipts and limitations](../experiments/streaming-s18-full/report.md) |
 
 [Four-way compact-field/read comparison](../experiments/streaming-compact-reads/report.md)
 passed94940: s18 arithmetic on2^22 values,GPU blocks plus CPU controls.

@@ -1,0 +1,10 @@
+{
+  "CodePath": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/distributed-s18-full-preprocessing/full-03/s18/s18-code.bin",
+  "CodeSHA": "9cbaa7158f2d74e054d67cc3f84969154cf30ca66af47e12d6651edd6f9358ff",
+  "Common": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-s18-full/prepare-01/inputs",
+  "Workspace": "",
+  "Output": "/hpc/home/crypto/tmour/sk-DEPIR/experiments/streaming-s18-full/runs/prepare-01",
+  "Config": "",
+  "Revision": "bc20bf9dc6a572dba8455b2998616835c3c60eff",
+  "Backend": "prepare"
+}
