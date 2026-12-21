@@ -1,0 +1,198 @@
+{
+  "Version": 1,
+  "Signature": "liftrs-hardware-v1",
+  "Label": "HPC development-host CPU smoke;not selection reference",
+  "GOOS": "linux",
+  "GOARCH": "amd64",
+  "GoVersion": "go1.27.3",
+  "CPUArithmetic": "clmul",
+  "Vectors": 2,
+  "Repeats": 1,
+  "GPUHostWorkers": 4,
+  "IOBytes": 1048576,
+  "HostBudgetBytes": 268435456,
+  "DeviceBudgetBytes": 536870912,
+  "StartedUTC": "2026-12-21T20:16:41Z",
+  "Complete": true,
+  "Points": [
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 524288,
+      "SecondsPerUnit": 7.185981788635255e-7,
+      "Samples": [
+        7.185981788635255e-7
+      ],
+      "Digest": "68954d18935d672443df6e9d1011c77a84d9830a1b6e30b2d70c0115542cf5d7"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 524288,
+      "SecondsPerUnit": 6.470972146987916e-7,
+      "Samples": [
+        6.470972146987916e-7
+      ],
+      "Digest": "a795d2b829810d9f1b8daba57c85575ed93b823bac8d25f6338567741a8faf07"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 524288,
+      "SecondsPerUnit": 2.6318340301513674e-9,
+      "Samples": [
+        2.6318340301513674e-9
+      ],
+      "Digest": "4a548ad89b819ba24fd3df6c56c9c55d5166f54c38d96e7ec181d7e28a6f5a1f"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 1,
+      "Units": 524288,
+      "SecondsPerUnit": 1.7283422470092773e-8,
+      "Samples": [
+        1.7283422470092773e-8
+      ],
+      "Digest": "7fecf54c932b4a3a41000585e689cd4215f3ad8c0aa51374a3472fa4565e308a"
+    },
+    {
+      "Kind": "rows",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 2,
+      "Units": 524288,
+      "SecondsPerUnit": 3.6561696147918703e-7,
+      "Samples": [
+        3.6561696147918703e-7
+      ],
+      "Digest": "68954d18935d672443df6e9d1011c77a84d9830a1b6e30b2d70c0115542cf5d7"
+    },
+    {
+      "Kind": "columns",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 2,
+      "Units": 524288,
+      "SecondsPerUnit": 3.278071012496948e-7,
+      "Samples": [
+        3.278071012496948e-7
+      ],
+      "Digest": "a795d2b829810d9f1b8daba57c85575ed93b823bac8d25f6338567741a8faf07"
+    },
+    {
+      "Kind": "taylor",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 2,
+      "Units": 524288,
+      "SecondsPerUnit": 2.1792898178100586e-9,
+      "Samples": [
+        2.1792898178100586e-9
+      ],
+      "Digest": "4a548ad89b819ba24fd3df6c56c9c55d5166f54c38d96e7ec181d7e28a6f5a1f"
+    },
+    {
+      "Kind": "pointwise",
+      "Backend": "cpu",
+      "Location": "",
+      "S": 18,
+      "Workers": 2,
+      "Units": 524288,
+      "SecondsPerUnit": 9.220027923583984e-9,
+      "Samples": [
+        9.220027923583984e-9
+      ],
+      "Digest": "7fecf54c932b4a3a41000585e689cd4215f3ad8c0aa51374a3472fa4565e308a"
+    },
+    {
+      "Kind": "memory-copy",
+      "Backend": "host",
+      "Location": "",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 3.357982635498047e-11,
+      "Samples": [
+        3.357982635498047e-11
+      ]
+    },
+    {
+      "Kind": "disk-write-sync",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 1.1343183517456054e-9,
+      "Samples": [
+        1.1343183517456054e-9
+      ]
+    },
+    {
+      "Kind": "disk-read-warm",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 7.660007476806641e-11,
+      "Samples": [
+        7.660007476806641e-11
+      ]
+    },
+    {
+      "Kind": "disk-stride-warm",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 65536,
+      "SecondsPerUnit": 1.812591552734375e-10,
+      "Samples": [
+        1.812591552734375e-10
+      ]
+    },
+    {
+      "Kind": "disk-read-advised",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 1048576,
+      "SecondsPerUnit": 1.1998014450073241e-9,
+      "Samples": [
+        1.1998014450073241e-9
+      ]
+    },
+    {
+      "Kind": "disk-stride-advised",
+      "Backend": "host",
+      "Location": "workspace",
+      "S": 0,
+      "Workers": 1,
+      "Units": 65536,
+      "SecondsPerUnit": 2.7295379638671874e-8,
+      "Samples": [
+        2.7295379638671874e-8
+      ]
+    }
+  ],
+  "Skipped": null,
+  "Seconds": 2.253447184,
+  "Revision": "worktree-smoke-only"
+}

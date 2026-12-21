@@ -20,6 +20,7 @@ SENSITIVITY = runpy.run_path(str(ROOT / 'experiments/streaming-local-reads/sensi
 READS = ROOT / 'experiments/streaming-local-reads/runs/reads-01/analysis.json'
 INTEGRATION = ROOT / 'experiments/streaming-transpose-readers/runs/readers-01/analysis.json'
 WORKER = runpy.run_path(str(HERE/'worker_cost.py'))
+HARDWARE = runpy.run_path(str(HERE/'hardware_profile.py'))
 
 
 def reader_cost(header, s, state, readers, transfer):
@@ -47,6 +48,10 @@ def reader_cost(header, s, state, readers, transfer):
         selected['read_seconds'] *= 1 + transfer * (ratio - 1)
     cost = SENSITIVITY['transpose_cost'](header['N'], header['K'], 2048,
                                         selected, shuffle_sample=sample)
+    pairs=cost['tile_pair_equivalents']
+    shuffle=6*cost['prefix_elements']/(2*2048*2048) if (cost['prefix_elements'].bit_length()-1)%2 else 0.
+    cost['components_seconds']=dict(read=selected['read_seconds']*pairs+sample['read_seconds']*shuffle,
+        layout=selected['layout_seconds']*pairs,write=selected['write_seconds']*pairs+sample['write_seconds']*shuffle)
     cost.update(readers=readers, reader_gain_transfer=transfer,
                 read_seconds_per_pair=selected['read_seconds'],
                 serial_read_seconds_per_pair=sample['read_seconds'],
@@ -163,13 +168,17 @@ def make_config(s, backend, ram_gib, state, revision, cuda_path='', disk_gib=0,
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--revision',help='Pinned source revision for exported configs;default current Git HEAD')
     p.add_argument('--s', type=int, choices=(17, 18), required=True)
     p.add_argument('--ram-gib', type=int, required=True)
     p.add_argument('--backend', choices=('cpu', 'cuda', 'both'), default='cpu')
-    p.add_argument('--cpu-workers', type=int, choices=(4,8,16), default=4,
+    p.add_argument('--hardware-profile',type=Path,help='Complete target pir-calibrate profile;requires matching HPC reference')
+    p.add_argument('--reference-profile',type=Path,help='Complete matching source-HPC pir-calibrate profile')
+    p.add_argument('--hardware-gain-transfer',type=float,default=.5,help='Component hardware scaling transfer0..1;not a bound')
+    p.add_argument('--cpu-workers', type=int, default=4,
                    help='Admitted CPU-worker maximum;auto policy offers known counts up to this cap')
     p.add_argument('--worker-policy', choices=('auto','fixed'), default='auto',
-                   help='Auto retains smaller CPU counts;fixed offers only the specified CPU count;GPU stays4')
+                   help='Auto retains smaller CPU counts;fixed pins a count;GPU uses its profile host count or4')
     p.add_argument('--worker-gain-transfer', type=float, default=.5,
                    help='Explicit worker-phase response transfer0..1;zero preserves four-worker prices')
     p.add_argument('--storage-state', choices=('warm', 'advised-eviction'), default='advised-eviction')
@@ -190,15 +199,32 @@ def main():
     p.add_argument('--output-mib-per-second', type=float, default=100.)
     p.add_argument('--output', type=Path, required=True, help='Fresh directory for trusted range configs')
     a = p.parse_args()
-    revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    revision = a.revision or subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    if len(revision)!=40 or any(c not in '0123456789abcdef' for c in revision):p.error('full source commit hash required')
     backends = ('cpu', 'cuda') if a.backend == 'both' else (a.backend,)
     readers = 'auto' if a.transpose_readers == 'auto' else int(a.transpose_readers)
+    if bool(a.hardware_profile)!=bool(a.reference_profile):
+        p.error('target and reference profiles must be supplied together')
+    if not 1<=a.cpu_workers<=16:p.error('CPU worker maximum1..16 required')
+    profile=HARDWARE['Profile'](a.hardware_profile) if a.hardware_profile else None
+    reference=HARDWARE['Profile'](a.reference_profile) if profile else None
+    if not profile and a.cpu_workers not in (4,8,16):p.error('without profiles,CPU choices remain4/8/16')
     cpu_counts = [w for w in (4,8,16) if w <= a.cpu_workers] if a.worker_policy == 'auto' else [a.cpu_workers]
-    prepared = [make_config(a.s,b,a.ram_gib,a.storage_state,revision,a.cuda_path,a.disk_gib,
-                            a.input_mib_per_second,a.output_mib_per_second,readers,a.reader_gain_transfer,
-                            a.cache_policy,a.cache_gain_transfer,a.cache_prepare_mib_per_second,
-                            a.cache_flush_mib_per_second,workers,a.worker_gain_transfer)
-                for b in backends for workers in (cpu_counts if b == 'cpu' else [4])]
+    if profile:
+        cpu_counts=HARDWARE['choices'](profile,a.s,a.cpu_workers,a.worker_policy)
+    prepared=[]
+    for backend in backends:
+        counts=cpu_counts if backend=='cpu' else [profile.data['GPUHostWorkers'] if profile else 4]
+        for workers in counts:
+            if workers>a.cpu_workers:raise ValueError('GPU host workers exceed CPU admission')
+            config,row,source=make_config(a.s,backend,min(128,max(16,a.ram_gib)) if profile else a.ram_gib,
+                a.storage_state,revision,a.cuda_path,a.disk_gib,a.input_mib_per_second,a.output_mib_per_second,
+                0 if profile and workers<4 and readers=='auto' else readers,a.reader_gain_transfer,a.cache_policy,a.cache_gain_transfer,
+                a.cache_prepare_mib_per_second,a.cache_flush_mib_per_second,4 if profile else workers,a.worker_gain_transfer)
+            if profile:
+                config,row['hardware_ledger']=HARDWARE['rebase'](config,row,reference,profile,a.s,backend,
+                    workers,a.ram_gib,a.storage_state,a.hardware_gain_transfer)
+            prepared.append((config,row,source))
     a.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(scope='Explicit local transpose-only projections,not fastest arbitrary-hardware calibration.',
                     revision=revision, environment=prepared[0][0]['Environment'], configurations=[], sources={},
@@ -220,10 +246,15 @@ def main():
         suffix = '' if workers == 4 else f'-w{workers}'
         name = f's{a.s}-{backend}{suffix}.json'
         (a.output / name).write_text(json.dumps(config, indent=2) + '\n')
-        manifest['configurations'].append(dict(path=name, backend=backend, workers=workers,worker_ledger=row['worker_ledger'],
+        manifest['configurations'].append(dict(path=name, backend=backend, workers=workers,worker_ledger=row['worker_ledger'],hardware_ledger=row.get('hardware_ledger'),
             choices=[dict(readers=c['Options']['Full']['TransposeReaders'], local_seconds=c['LocalSeconds'],
                           transpose_ledger=ledger, cache_hypothesis=c.get('SerializedCache')) for c, ledger in zip(config['Model']['Cases'], row['reader_ledgers'])]))
         evidence.append(source)
+    if profile:
+        manifest['scope']='Explicit portable component normalization;not a measured whole-client cost or optimality guarantee.'
+        manifest['profiles']={k:dict(path=str(v.path),sha256=v.digest,label=v.data['Label'],revision=v.data['Revision']) for k,v in (('reference',reference),('target',profile))}
+        manifest['limitations']+=['Worker interpolation within measured range only;CPU1..16 and RAM4..1024GiB supported with profiles;no capacity extrapolation of numerical timings.','Residual split and kernel-to-phase transfer are assumptions;small-file advised reads are not cold-device measurements.']
+        evidence += [HERE/'hardware_profile.py',HARDWARE['PHASES'],HARDWARE['LAYOUT']]
     for source in evidence:
         manifest['sources'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()
     (a.output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

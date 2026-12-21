@@ -8,6 +8,39 @@ The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separat
 now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
+## Portable hardware calibration (STREAM-138)
+
+User decision,December21,2026:implement short portable calibration and reasonable
+interpolation now;record a laptop validation task for the user later. No exhaustive
+hardware/RAM matrix or new full database benchmark is required.
+
+1. **Implemented:** reuse CPU/optional GPU callbacks in `pir-calibrate`,plus copy
+ and workspace I/O probes. Profile shape,source revision,sample medians,proof
+ digests,resource caps and skipped coverage are saved. Native C++ is required for
+ probes;ordinary client builds remain CUDA-free. Record setup/validation separately
+ from component clocks and retain HPC CPU profiles.
+2. **Implemented:** normalize the existing HPC phase model using matching profiles;
+ interpolate worker service in inverse worker count only within measured endpoints.
+ Preserve source controls,explicit residual/Taylor transfer assumptions,unknown
+ coverage and caller transport rates. Reuse exact RAM/device/disk/worker admission
+ and shared selection. Offer profile-backed RAM4..1024 GiB/CPU1..16;this range is
+ planner input coverage,not demonstrated full-run feasibility or every resident path.
+3. **Next gate:** one bounded paired HPC collector/reference and metadata selection
+ replay,inside the existing16CPU/oneH200/16GiB-host/512MiB-device envelope. This
+ checks the new synchronous GPU probe and profile-to-selector integration,not
+ full s18. Publish the verified source profile and component/resources evidence.
+ No monitoring after submission;continue upon completion notice.
+4. **Open,later,user:**[run the laptop task](tasks/laptop-calibration.md),CPU first,
+ optional compatible NVIDIA GPU. Record hardware/power/storage and one useful
+ intermediate/held-out component only if it could change the choice. Small client
+ correctness check when verified inputs are available;no full s18 prerequisite.
+5. Use resulting selections and uncertainty to decide whether another optimization
+ or full s18 integration run resolves a material gap. Provider-specific upload,
+ secret permutation/masking and unsupported GPU APIs remain outside this step.
+
+[Collector,normalization assumptions and exact validation status](../experiments/streaming-hardware-calibration/report.md).
+Cross-hardware performance stays projected until target evidence is recorded.
+
 ## Active delivery plan (STREAM-130)
 
 User decision, December18,2026: **bundle implementation and validation; stop the

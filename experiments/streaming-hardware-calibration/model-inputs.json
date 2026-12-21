@@ -1,0 +1,17 @@
+[
+  "experiments/streaming-local-reads/runs/reads-01/analysis.json",
+  "experiments/streaming-local-stride/runs/stride-01/analysis.json",
+  "experiments/streaming-phase-forecast/runs/phases-01/runs/native/input.json",
+  "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cpu-compact-16GiB.json",
+  "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cuda-compact-16GiB.json",
+  "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json",
+  "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json",
+  "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json",
+  "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json",
+  "experiments/streaming-transpose-readers/runs/readers-01/analysis.json",
+  "experiments/streaming-vector-layout/runs/layout-01/cases.json",
+  "experiments/streaming-worker-scaling/runs/scaling-01/analysis.json",
+  "experiments/streaming-worker-scaling/runs/scaling-01/results.json",
+  "experiments/streaming-worker-scaling/runs/scaling-01/vectors/cases.json",
+  "experiments/streaming-worker-scaling/runs/scaling-01/worker-response.json"
+]

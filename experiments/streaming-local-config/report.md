@@ -327,3 +327,35 @@ hours;advised-read predicts65.51/58.23/55.38 hours. GPU remains24.20/30.14 hours
 for those respective scenarios. These include the prior hypothetical100-MiB/s
 transport and inherited nontranspose anchors,not measured full client results.
 Full s18 encoding and commodity hardware costs remain unmeasured.
+
+
+## Portable profile normalization (STREAM-138)
+
+[Design,collector,validation and laptop task](../streaming-hardware-calibration/report.md).
+Supply complete matching source-HPC/target profiles to create a separate scenario:
+
+```sh
+python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 24 \
+  --cpu-workers 8 --backend cpu --storage-state warm \
+  --reference-profile /path/to/verified-HPC-profile.json \
+  --hardware-profile /path/to/client-profile.json --output /fresh/configs
+```
+
+This path supports RAM4..1024 GiB,CPU1..16 and within-profile worker interpolation;
+ordinary generation keeps its earlier ranges. CPU auto offers measured points,
+common powers of two and admitted maximum within coverage. For fewer than four
+workers,auto readers stay serial;explicit reader overrides remain available.
+Optional GPU requires its own points/plugin and admitted host-worker count.
+Profiles set the target portable/clmul arithmetic and cap owned-device admission;
+missing coverage errors rather than guessing. New source CPU profiles must be
+clmul because existing anchors use clmul. Matching digest/shape/version checks
+prevent mixing incompatible probes. The profile hashes and a component ledger
+are retained in `manifest.json`;network prices remain explicit caller inputs.
+`--hardware-gain-transfer` is0.5 by default;0/1 expose sensitivity,not runtime
+bounds. Assumed residual/Taylor service weights are documented in the linked
+report. This covers the offered streaming family,not every resident alternative.
+
+Four focused Python checks cover inverse-worker interpolation/extrapolation
+rejection,source identity on both backends,independent GPU effects,unchanged
+transport,RAM overrides,and incomplete/mismatched profiles. Existing two generator
+checks still pass. No numerical encoding change or default promotion occurs.

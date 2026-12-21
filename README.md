@@ -20,6 +20,15 @@ The current development target is **TRL 5**: a usable, validated client and prep
 
 ## Current scaling checkpoint
 
+Short client calibration is available through `cmd/pir-calibrate`:measure existing
+CPU/optional GPU kernels and workspace service,then feed matching source/target
+profiles to the local config generator. Worker interpolation stays within measured
+endpoints;component scaling assumptions remain explicit. [Design and HPC validation
+status](experiments/streaming-hardware-calibration/report.md),[laptop task for later](docs/tasks/laptop-calibration.md).
+This does not require full encoding per RAM point or establish universal fastest
+selection. Full s18 encoding remains unrun.
+
+
 Applications can now call `liftrs.RunStreamingEncoding` with verified input readers,
 RAM/disk limits,available CPU/GPU resources,a fresh workspace and a generic upload
 adapter. It selects/reports a configuration and executes the existing encoder;

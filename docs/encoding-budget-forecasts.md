@@ -11,6 +11,25 @@ These are complete-cost hypotheses with exact principal-resource admission,
 unrun. Keep [complete measurements](encoding-status.md) separate;API defaults
 remain unchanged. Explicit projection configurations are available to applications.
 
+## Portable profile-backed projections
+
+STREAM-138 adds short CPU/optional GPU component profiles and within-range worker
+interpolation to the local generator. [Method,assumptions and HPC validation
+status](../experiments/streaming-hardware-calibration/report.md),
+[deferred laptop task](tasks/laptop-calibration.md). No new complete encoding time
+is measured here;the tables below keep their original HPC environments/assumptions.
+
+Use matching `--hardware-profile` and `--reference-profile` to create a separate
+scenario. Explicit kernel,memory and file ratios affect separate phase budgets;
+network throughput stays caller-supplied. Profile-backed RAM4..1024 GiB/CPU1..16
+admission permits modest clients and intermediate worker counts;it does not prove
+that all those plans fit or run at predicted speed. Unknown/missing calibration
+is rejected. Slower memory modes remain explicit and faster offered fitting
+alternatives stay in the selector. Residual service weights,Taylor kernel share
+and default half transfer are hypotheses,not measured whole-client scaling or
+runtime bounds. GPU kernel prices include transfer/host service;CPU and optional
+GPU results remain distinct. Full s18 encoding and laptop validation are pending.
+
 ## Worker-aware local projections
 
 STREAM-137,December21,2026. **Conditional predictions,not full encoding runs.**

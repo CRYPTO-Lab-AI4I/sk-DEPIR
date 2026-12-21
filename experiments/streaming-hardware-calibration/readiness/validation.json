@@ -1,0 +1,46 @@
+{
+  "scope": "Unprofiled functional CPU CLI smoke,not a reference profile or forecast timing.",
+  "base_revision": "1ed5b9c3943a184557ee47ca0de17903d2c1c21a",
+  "source_additions_sha256": {
+    "cmd/pir-calibrate/main.go": "e5eeebdf157e8ddd4f566d08a8aca36ff6b4a97459c742e12a0feb1256178745",
+    "encoding/liftrs-shared/streaming_hardware.go": "91958bfd68244b7c2633574018dfaac737a48302301012c5e7f5ed558fda7bbd",
+    "encoding/liftrs-shared/streaming_hardware_linux.go": "c74ba9ba53a2d1ffc2455c0a5f9c09aa1b40002363158a54a14e001ed362cb95",
+    "encoding/liftrs-shared/streaming_hardware_other.go": "e4bc9ebdffaba42b8ada430ec81f321c70d871b9e7071101dc21eb4d5c27a1c9"
+  },
+  "binary": "/tmp/sk-depir-pir-calibrate-final",
+  "binary_sha256": "5cde265736c79bd52dc654675121515d893008c9de028333de80ba666f833faf",
+  "command": [
+    "/tmp/sk-depir-pir-calibrate-final",
+    "-label",
+    "HPC development-host CPU smoke;not selection reference",
+    "-cpu-workers",
+    "2",
+    "-workers",
+    "1,2",
+    "-fields",
+    "18",
+    "-vectors",
+    "2",
+    "-repeats",
+    "1",
+    "-io-mib",
+    "1",
+    "-work-dir",
+    "/tmp",
+    "-output",
+    "experiments/streaming-hardware-calibration/readiness/cpu-smoke.json",
+    "-max-seconds",
+    "20"
+  ],
+  "recorded_utc": "2026-12-21T20:16:43.825212+00:00",
+  "compiler": "g++ (GCC) 14.2.0",
+  "outcomes": {
+    "native_unit_smoke_seconds": 3.194,
+    "ordinary_component_checks_seconds": 0.028,
+    "metadata_replay_seconds": 0.823,
+    "python_model_checks": 4,
+    "python_generator_checks": 2,
+    "python_launcher_checks": 2
+  },
+  "limitations": "CPU smoke vectors2/repeats1/IO1MiB;production signature requires16/3/16MiB. No GPU,laptop or full encoding. Build used native default flags;admitted reference uses recorded shared-profile flags. Unprofiled because this checks CLI behavior,not optimization latency."
+}

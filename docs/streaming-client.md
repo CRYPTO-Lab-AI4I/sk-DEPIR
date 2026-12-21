@@ -1543,3 +1543,25 @@ workers are not offered as an optimization. Unknown hardware/counts remain unpri
 [Method and selected costs](../experiments/streaming-local-config/report.md#worker-aware-selection-stream-137),
 [current RAM/worker table](encoding-budget-forecasts.md#worker-aware-local-projections).
 This adds no universal fastest-policy guarantee or full s18 validation.
+
+
+## Portable component calibration
+
+`CalibrateStreamingHardware(ctx, options)` collects bounded,explicit CPU/optional
+CUDA service points;`cmd/pir-calibrate` provides the CLI. Require native C++ for
+the probes;no CUDA library is opened unless explicitly supplied. Results include
+shape,medians,output seals,host/device payload caps,skipped coverage and completion.
+The caller persists partial results on error and owns CPU/resource admission.
+Context is checked between synchronous callbacks;an external process deadline
+is needed for a hard cutoff. File probes remove only their new temporary files.
+
+The[profile adapter](../experiments/streaming-hardware-calibration/report.md) accepts
+matching source/target profiles,retains exact resource admission,and generates
+trusted configs for `RunStreamingEncoding`. Its inverse-worker interpolation is
+bounded by measured points;different field/batch shapes and missing backend
+coverage are rejected. Hardware phase/residual scaling is approximate and labeled;
+input/output transport remains explicit. The fastest ranked option is conditional
+on those prices and offered implementations,not a universal hardware guarantee.
+[Laptop commands and pending acceptance](tasks/laptop-calibration.md) are separate
+from HPC reference validation. GPU architectures require compatible local plugins;
+no provider-specific upload API or new GPU runtime is introduced.

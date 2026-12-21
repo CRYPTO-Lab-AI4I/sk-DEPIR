@@ -42,6 +42,13 @@ is implemented;current conditional s18 CPU16 local costs are49.44 hours(warm)/
 54.54–55.52 hours(advised-read,16–128 GiB RAM). No table entry becomes a measured
 full result. GPU keeps4 host workers and its prior local prices.
 
+A [short portable calibration/configuration mechanism](../experiments/streaming-hardware-calibration/report.md)
+is now implemented:CPU/optional GPU component probes,within-range worker
+interpolation and explicit hardware-scaled phase assumptions. Paired HPC validation
+and the[user-owned laptop task](tasks/laptop-calibration.md) are tracked separately.
+No capacity/results row is promoted by a profile or projection;full s18 encoding
+remains unrun. See[profile-backed RAM projections](encoding-budget-forecasts.md#portable-profile-backed-projections).
+
 ## Current s18 results
 
 **Preprocessing passed85695; all s18 database encoding modes remain unrun.**
