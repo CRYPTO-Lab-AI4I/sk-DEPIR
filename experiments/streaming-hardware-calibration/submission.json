@@ -1,0 +1,21 @@
+{
+  "job_id": "97901",
+  "name": "calibration-01",
+  "recorded_utc": "2026-12-21T20:19:26.467800+00:00",
+  "revision": "9ae20953ab6a96f32b64fc329d636db55600234c",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-hardware-calibration/slurm-%j.log",
+    "experiments/streaming-hardware-calibration/run.sbatch",
+    "calibration-01",
+    "--revision",
+    "9ae20953ab6a96f32b64fc329d636db55600234c"
+  ],
+  "results": "experiments/streaming-hardware-calibration/runs/calibration-01",
+  "log": "experiments/streaming-hardware-calibration/slurm-97901.log",
+  "cache": ".cache/liftrs/streaming-hardware-calibration/calibration-01",
+  "resources": "Existing approved16CPU/oneH200/16GiB-host/12GiB RSS/512MiB owned-device/2GiB retained/4GiB scratch/1200s controller/600s numerical/30min Slurm;no requeue.",
+  "scheduler_stderr": "",
+  "preflight": "submission-preflight.json"
+}

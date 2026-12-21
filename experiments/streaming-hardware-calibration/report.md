@@ -1,6 +1,6 @@
 # Portable client hardware calibration
 
-STREAM-138, December21,2026. **Implemented;paired HPC run not yet submitted.**
+STREAM-138, December21,2026. **Implemented;paired HPC job97901 submitted;results not yet inspected.**
 [Runner](run.py),[scheduler wrapper](run.sbatch),[receipt verifier](analyze.py),
 [collector](../../cmd/pir-calibrate/main.go),[shared probes](../../encoding/liftrs-shared/streaming_hardware.go),
 [model adapter](../streaming-local-config/hardware_profile.py),
@@ -108,3 +108,20 @@ paired CPU/GPU config metadata replay pass. GPU timings/actual collector numeric
 validation await the single admitted HPC job. Historical JSON model inputs are
 copied from a[reviewed15-file list](model-inputs.json) at the pinned commit and
 sealed separately from the build-source snapshot;no large payload is copied.
+
+
+## Submitted paired check: 97901
+
+[Receipt](submission.json),[committed-source/model preflight](submission-preflight.json).
+Pinned implementation: `9ae20953ab6a96f32b64fc329d636db55600234c`.
+Command: `sbatch --parsable --output=experiments/streaming-hardware-calibration/slurm-%j.log experiments/streaming-hardware-calibration/run.sbatch calibration-01 --revision 9ae20953ab6a96f32b64fc329d636db55600234c`.
+The reviewed limits above are unchanged;no exclusive node or extra GPU requested.
+Results:`experiments/streaming-hardware-calibration/runs/calibration-01/`;
+log:`experiments/streaming-hardware-calibration/slurm-97901.log`.
+Completion notifier registered outside Git;no agent polling. Allocation queue time
+is unknown. Submission is not a pass;publish the reference only after verifying
+its receipt,source/model seals,kernel proofs and metadata selections with
+`python3 -B experiments/streaming-hardware-calibration/analyze.py`.
+Next:verify/publish reference on completion,then the deferred user-owned laptop
+task. A full s18 encoding is a later integration decision,not an automatic
+benchmark for each RAM/worker point.

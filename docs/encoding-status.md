@@ -45,7 +45,7 @@ full result. GPU keeps4 host workers and its prior local prices.
 A [short portable calibration/configuration mechanism](../experiments/streaming-hardware-calibration/report.md)
 is now implemented:CPU/optional GPU component probes,within-range worker
 interpolation and explicit hardware-scaled phase assumptions. Paired HPC validation
-and the[user-owned laptop task](tasks/laptop-calibration.md) are tracked separately.
+job97901 is submitted,not yet inspected;the[user-owned laptop task](tasks/laptop-calibration.md) are tracked separately.
 No capacity/results row is promoted by a profile or projection;full s18 encoding
 remains unrun. See[profile-backed RAM projections](encoding-budget-forecasts.md#portable-profile-backed-projections).
 

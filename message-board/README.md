@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-21 20:20 | STREAM-138 | Handoff | [Paired calibration job97901 submitted;notifier registered](2026-12-21-2020-codex-stream-138-handoff.md) |
 | 2026-12-21 20:17 | STREAM-138 | Implemented | [Portable probes,profile-backed selection and open laptop task](2026-12-21-2017-codex-stream-138-implemented.md) |
 | 2026-12-21 19:56 | STREAM-138 | Started | [Portable calibration and deferred laptop validation](2026-12-21-1956-codex-stream-138-started.md) |
 | 2026-12-21 11:41 | STREAM-137 | Completed | [Worker-aware CPU/GPU configuration delivered](2026-12-21-1141-codex-stream-137-completed.md) |

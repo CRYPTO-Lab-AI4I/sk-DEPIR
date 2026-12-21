@@ -25,7 +25,7 @@ hardware/RAM matrix or new full database benchmark is required.
  coverage and caller transport rates. Reuse exact RAM/device/disk/worker admission
  and shared selection. Offer profile-backed RAM4..1024 GiB/CPU1..16;this range is
  planner input coverage,not demonstrated full-run feasibility or every resident path.
-3. **Next gate:** one bounded paired HPC collector/reference and metadata selection
+3. **Submitted gate97901:** one bounded paired HPC collector/reference and metadata selection
  replay,inside the existing16CPU/oneH200/16GiB-host/512MiB-device envelope. This
  checks the new synchronous GPU probe and profile-to-selector integration,not
  full s18. Publish the verified source profile and component/resources evidence.

@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-21T20:18:25.141340+00:00",
+  "revision": "9ae20953ab6a96f32b64fc329d636db55600234c",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--output=experiments/streaming-hardware-calibration/slurm-%j.log",
+    "experiments/streaming-hardware-calibration/run.sbatch",
+    "calibration-01",
+    "--revision",
+    "9ae20953ab6a96f32b64fc329d636db55600234c"
+  ],
+  "tools": {
+    "sbatch": "/cm/local/apps/slurm/current/bin/sbatch",
+    "nvcc": "/cm/shared/apps/cuda12.9/toolkit/12.9.1/bin/nvcc",
+    "gcc": "/cm/local/apps/gcc/14.2.0/bin/gcc",
+    "g++": "/cm/local/apps/gcc/14.2.0/bin/g++",
+    "python3": "/usr/bin/python3"
+  },
+  "frozen_source_inputs": 1639,
+  "model_inputs_sha256": {
+    "experiments/streaming-local-reads/runs/reads-01/analysis.json": "169538c5fe9252fb8b5367f0a24348ffe6d23216c89f153dcc71c77255fae424",
+    "experiments/streaming-local-stride/runs/stride-01/analysis.json": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/input.json": "82a563f1832f2a1c5774de11022e44b3e20d5ff95e37d25160b95a318da604b4",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cpu-compact-16GiB.json": "6eb9a07450f85ea957d17b51ceaebfcdc4f859cf1307bad362de4ec536dbf47d",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cuda-compact-16GiB.json": "d62d3aea6436404506b4076d145d2ecc7f0fc087ce14f5f4c287f457b8084305",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+    "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd",
+    "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536",
+    "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de",
+    "experiments/streaming-transpose-readers/runs/readers-01/analysis.json": "d6d72814c844e397d0efb384c0ecb9ae77701a0c47d831e3d4ef0d430ea95167",
+    "experiments/streaming-vector-layout/runs/layout-01/cases.json": "b3a6cfb294a50209b418cefcf1436e6ce06a6cfe4da16dd44ab86d25f7452c43",
+    "experiments/streaming-worker-scaling/runs/scaling-01/analysis.json": "fb20281f628628f17d703d91111a3f0cdd1497935697bf453fcb8681df9c4144",
+    "experiments/streaming-worker-scaling/runs/scaling-01/results.json": "72b8137b1af41b5a8e0b7a01b2b352aac268816b4ab163618852c72cbfc3b050",
+    "experiments/streaming-worker-scaling/runs/scaling-01/vectors/cases.json": "f5a7cc9c4648e322be6e630718daf1d7529608b2dc811b2a0f6a29bf1337f5b5",
+    "experiments/streaming-worker-scaling/runs/scaling-01/worker-response.json": "88caebcfba91dba85aa76564ed62e4683f82052fd8c77645889e4e8512dd3687"
+  },
+  "frozen_model_checks": "4 model+2 generator tests pass from sealed source/evidence without Git metadata.",
+  "free_bytes": 11674840989696,
+  "scheduler_test": {
+    "stdout": "",
+    "stderr": "sbatch: Job 97900 to start at 2026-12-22T00:28:25 a using 16 processors on nodes gnode01 in partition gpuq\n"
+  },
+  "admission": "Existing approved16CPU/oneH200/16GiB-host/12GiB RSS/512MiB owned-device/2GiB retained/4GiB scratch/1200s controller/600s numerical/30min Slurm;no requeue.",
+  "allocation_submitted": false
+}
