@@ -66,6 +66,11 @@ inputs,local SSD work and NFS streamed output. No full-size encoding result is
 available yet. Preparation and client clocks are separate;unfinished transforms
 cannot resume. This is separate from unchanged resident-mode projections.
 
+The[maintained implementation map](implementation.md) separates shared CPU/GPU
+kernels,MPI transport,commands and configuration tooling from experiment drivers.
+The extraction preserves all numerical options/prices;no measured result or
+capacity estimate changes. Existing full s18 jobs retain their pinned source.
+
 ## Current s18 results
 
 **Preprocessing passed85695;full streaming CPU97916/GPU97917 are submitted,with no completed encoding result verified yet. Input preparation97915 passed.**

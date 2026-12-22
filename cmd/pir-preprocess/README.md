@@ -102,3 +102,8 @@ canonical files remain byte-compatible. Failed temporary stages stay unpublished
 for diagnosis. Complete bounded GPU validation76710 passes, including atomic/restart/error and
 API/CLI memory checks; full-size memory/latency remain unmeasured;
 see [experiment and source-linked tests](../../experiments/preprocessing-export/report.md).
+
+
+[Maintained workflow ownership](../../docs/implementation.md) separates this
+shared-runtime command from benchmark/Slurm controllers. Distributed s18 uses
+`pir-preprocess-mpi`;single-node session limits remain unchanged.

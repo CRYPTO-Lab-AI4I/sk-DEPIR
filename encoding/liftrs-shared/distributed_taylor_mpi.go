@@ -6,7 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 // Taylor headers have more fields than the fixed64-byte control frame. Hash all

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 // Input coordinates are generated locally; validation computes the transposed

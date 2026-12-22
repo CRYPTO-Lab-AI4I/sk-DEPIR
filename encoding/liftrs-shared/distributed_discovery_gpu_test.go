@@ -4,7 +4,7 @@ package liftrs
 
 import (
 	cpp "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cpp"
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 	"math/rand"
 	"os"
 	"testing"

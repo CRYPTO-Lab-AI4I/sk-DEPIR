@@ -8,7 +8,7 @@ import (
 	"time"
 
 	cuda "github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-cuda"
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 // Recovery is explicit immutable job input. SourceSHA comes from trusted saved

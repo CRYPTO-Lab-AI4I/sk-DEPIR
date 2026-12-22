@@ -222,3 +222,13 @@ were deliberately removed by the probe. No expensive preprocessing was consumed
 or discarded. Laptop validation remains open;no additional HPC benchmark is
 needed to complete this calibration/publication step. A full s18 encoding remains
 a later integration decision tied to an actual deployment or material uncertainty.
+
+
+## Maintained profile consumer
+
+The profile parser/component model and config generator are maintained in
+[`tools/encoding_config`](../../tools/encoding_config/README.md).
+Its bundled `data/hpc/reference.json` is byte-identical to verified97901;the source
+path/revision/SHA256 are recorded in the bundle manifest. Historical helper paths
+remain compatibility imports. Source organization is not a new hardware measurement
+or a change to the phase weights/interpolation/uncertainty above.

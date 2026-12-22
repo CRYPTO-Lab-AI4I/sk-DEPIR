@@ -18,6 +18,16 @@ by default; keep large local caches outside Git and report instrumentation overh
 
 The current development target is **TRL 5**: a usable, validated client and preprocessing library. The [roadmap](ROADMAP.md) gives the ordered tasks and acceptance criteria. Storage is treated as a plain I/O endpoint returning requested records; server-side protocol computation is outside the scope. TRL 6 acceptance is deferred; evaluating encoding-efficiency improvements remains in scope.
 
+## Maintained implementation
+
+Start with the[workflow and directory map](docs/implementation.md). Shared APIs,
+CPU/GPU kernels and MPI transport live under `encoding/`;commands live under
+`cmd/`. Client configuration/profile models are now in
+[`tools/encoding_config`](tools/encoding_config/README.md),with sealed calibration
+data and no runtime dependency on `experiments/`. Historical entry paths are thin
+compatibility shims;benchmarks,Slurm controllers and evidence remain experimental.
+This organization does not change algorithms/defaults or promote validation status.
+
 ## Current scaling checkpoint
 
 [Full s18 streamed-input CPU/GPU integration](experiments/streaming-s18-full/report.md)
@@ -47,7 +57,7 @@ preview creates no files. [Usage and ownership/publication contracts](docs/strea
 
 Current delivery follows a [bundled implementation plan](docs/streaming-optimization.md#active-delivery-plan-stream-130),
 using existing evidence rather than a new job per tuning choice. The
-[local projection-config generator](experiments/streaming-local-config/report.md)
+[maintained configuration generator](tools/encoding_config/README.md)
 accepts RAM,disk and transport inputs and exports CPU/optional GPU configurations
 for the shared range-client selector. Local exports now compare serial/4/16 readers
 and existing serialized RAM caches against no-cache alternatives. The optional

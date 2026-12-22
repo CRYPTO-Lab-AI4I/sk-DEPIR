@@ -1,72 +1,67 @@
-# Encoding layout
+# Lift-RS implementation
 
-Lift-RS code is separated by responsibility. Go provides the shared API,
-discovery, reusable preprocessing and reference encoding. C++ provides transform
-kernels and complete mathematical online execution for the opt-in matrix path;
-Go remains its API/loading layer.
+The maintained preprocessing/client paths share representations,orchestration
+and kernels. Start with the[workflow map](../docs/implementation.md),then the
+[client API](../docs/streaming-client.md) or[preprocessing guide](../docs/preprocessing.md).
+The project remains an academic prototype targeting TRL5;entry-point ownership
+is distinct from validation or production-security claims.
 
-| Directory | Contents | Used by |
-|---|---|---|
-| [liftrs-shared](liftrs-shared/README.md) | Public API, code discovery, reusable preprocessing, field arithmetic, polynomial strategy, codeword assembly, dense correctness oracle and native adapter | Both paths |
-| [liftrs-go](liftrs-go/README.md) | Pure-Go additive-transform recursion and fixed-map execution | Go transforms |
-| [liftrs-cpp](liftrs-cpp/README.md) | C++ transforms, complete cyclic online execution, C ABI/cgo binding and native fixtures | Native execution |
-| [cryptoref](cryptoref/README.md) | Small permutation/masking correctness reference | Reference pipeline |
-| [appref](appref/README.md) | Small application-layout correctness reference | Reference pipeline |
-| [rme_legacy](rme_legacy/README.md) | Historical RM sources, Julia dependencies, subprocess driver, benchmarks and plot | Old file-based test API only |
+| Directory | Responsibility |
+|---|---|
+| [liftrs-shared](liftrs-shared/README.md) | Go public APIs,preprocessing/client orchestration,resource plans,verified I/O,field representations and scalar references |
+| [liftrs-cpp](liftrs-cpp/README.md) | Native CPU kernels and bindings,including wide streaming execution |
+| [liftrs-cuda](liftrs-cuda/README.md) | Optional GPU kernels and dynamic binding |
+| [liftrs-mpi](liftrs-mpi/README.md) | Optional bounded MPI transport for delegated preprocessing |
+| [liftrs-go](liftrs-go/README.md) | Pure-Go transform kernels and bounded references |
+| [cryptoref](cryptoref/README.md),[appref](appref/README.md) | Independent cryptographic/application-layout references |
+| [rme_legacy](rme_legacy/README.md) | Historical RM sources;separate from the maintained Lift-RS workflow |
 
-## Run either Lift-RS path
+## Client encoding
 
 Import `github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared` (package `liftrs`).
-Use `DiscoverOrbit` then `PrepareCyclicFFT`, or load a trusted prepared artifact.
-Code preparation remains Go in both paths. `source.Encode(message)` uses Go
-transforms; `source.WithCPPTransforms()` constructs the native adapter, whose
-`Encode` produces the same canonical codeword. Close the native adapter afterward.
-See the [Go example](liftrs-shared/orbit_example_test.go) and
-[native example](liftrs-shared/cpp_example_test.go).
+`RunStreamingEncoding` composes verified code/message range readers,explicit
+configuration/compute/RAM/disk limits,a fresh private workspace and caller-owned
+upload. HTTP bounded ranges are implemented;upload remains a generic interface
+until a provider is chosen. Intermediate data still needs random-access storage.
+CPU-only execution needs no CUDA. Numerical kernels,storage helpers and packing
+remain shared across backends.
 
-```sh
-# Go path; no C++ compiler or cgo required.
-CGO_ENABLED=0 go test ./encoding/liftrs-shared ./encoding/liftrs-go
+The[configuration tool](../tools/encoding_config/README.md) is self-contained and
+uses sealed,provenance-linked model data. It does not import experiment scripts
+or allocate numerical backends. Configurations remain qualified predictions,not
+a universal fastest selector. A Go application may supply trusted configs or its
+own estimator without Python. `cmd/pir-calibrate` provides short service probes.
 
-# C++ transforms inside the shared encoder; requires C++17 and cgo.
-CGO_ENABLED=1 CXX=clang++ go test -tags liftrs_cpp \
-  ./encoding/liftrs-shared ./encoding/liftrs-cpp
-```
+For local-file workflows use[`cmd/pir-encode`](../cmd/pir-encode/README.md).
+Keep local recipes distinct from range-client configuration portfolios. Resident,
+compact,streamed,disk and cached alternatives retain their own memory/parameter
+limits and validation;one run's selected schedule does not obsolete other paths.
+Completed-output recovery is separate from unfinished transforms,which cannot
+resume in the streaming client. Secret permutation/masking remains deferred there.
 
-On Linux, `CXX=g++` is also an intended generic compiler choice; native validation
-so far is macOS/arm64. Field degrees and memory limits remain those in the shared
-API; moving files does not add large-instance support. Kernel code performs exact
-field operations but is not constant-time.
+## Delegated preprocessing
 
-The public encoder import moved from `encoding/liftrs-go` to
-`encoding/liftrs-shared`; `liftrs-go` now names only Go execution kernels. Artifacts
-and retained preprocessing do not change format. Historical performance results
-retain their original source manifests; see [source snapshots](../experiments/source-snapshots/README.md).
+[`cmd/pir-preprocess`](../cmd/pir-preprocess/README.md) runs its same-node session;
+[`cmd/pir-preprocess-mpi`](../cmd/pir-preprocess-mpi/README.md) wraps distributed
+GPU preprocessing. MPI/CUDA dependencies are explicit server build tags,not
+ordinary client requirements. Resource admission and trusted cache/manifest
+verification remain mandatory. The MPI transport implementation is outside
+`experiments/`;its historical import is a compatibility shim.
 
-## Standard command defaults
+## Evidence and retained alternatives
 
-From the repository root, `make test` enables `liftrs_cpp`; `make encode` builds
-that tag **and selects C++ execution** in the profiling runner. Use
-`make encode BACKEND=go` or `make test-go` for explicit Go, and
-`make encode BACKEND=both` only for a requested comparison. The Go-only encoding
-command does not compile C++ transforms (full legacy tests still build RM).
-This does not change the shared encoder API or promote scaling prototypes.
-`GO`, `PYTHON`, `CXX` and `RUN_NAME` can be set on Make's command line.
+Full s17 CPU/GPU encoding and full s18 distributed preprocessing have verified
+results. Full s18 streaming encoding97916/97917 remains pending;do not infer
+success from source support or configuration planning. The maintained
+[capacity/results reference](../docs/encoding-status.md) distinguishes measurements,
+projections,hardware and pending work. Historical laptop results remain separate
+from HPC. [Development handoff](../docs/development-handoff.md) preserves the
+original laptop-to-HPC transition and cache provenance.
 
-
-The [profiled s=14 path](../experiments/parallel-s14/report.md) uses experimental
-Go discovery/preparation orchestration with native transforms. Its retained
-minimal artifact loads through `LoadScalingOnline`, then encodes through
-`WithCPPMatrix`. Default `DiscoverOrbit` and JSON basis loaders remain bounded
-to s≤13. See that report for explicit first-use and cached-only commands.
-
-The opt-in [matrix encoder](liftrs-cpp/README.md#complete-native-online-encoding)
-executes complete database-dependent mathematical encoding in C++ with Go
-preprocessing/loading. Its [example](liftrs-shared/scaling_matrix_cpp_example_test.go)
-and [experiment](../experiments/native-online/report.md) distinguish it from the
-original transform-only adapter and the Go reference path.
-
-Further scaling development moves to a larger-memory CPU host after the verified
-s=15 checkpoint. New agents should start with the [handoff](../docs/development-handoff.md),
-including separate cache transfer, new-host validation and s=16 cardinality/memory
-requirements. Current code does not yet implement or validate s≥16.
+Library `_test.go` scalar/integration/profile helpers do not compile into runtime
+binaries. Measurement drivers,test inputs,Slurm scripts and historical experiment
+source remain under `experiments/`. They call the library rather than implement
+a second encoder. Older JSON/basis APIs,Go transforms and RM references retain
+their documented limits;they are not aliases for the current wide streaming path.
+Historical `make test`/RM comparison targets may have legacy dependencies;build
+and validate maintained commands directly using their documented build tags.

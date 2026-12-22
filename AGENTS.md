@@ -231,12 +231,14 @@ queries and responses. Keep agreed contracts distinct from implemented capabilit
 - `pir/`: Go client API, Lift-RS protocol, and RM encoder testing placeholder.
 - `utils/`: finite-field arithmetic, curves, permutation, masking, and I/O.
 - `encoding/`: `liftrs-shared/` common API/preprocessing/orchestration, Go-only
-  kernels in `liftrs-go/`, native kernels/binding in `liftrs-cpp/`, archived RM in
+  kernels in `liftrs-go/`, native kernels/binding in `liftrs-cpp/`, optional GPU kernels in `liftrs-cuda/`,
+  bounded preprocessing transport in `liftrs-mpi/`, archived RM in
   `rme_legacy/`, and `cryptoref/` / `appref/` correctness references.
 - `server/`: Julia HTTP query handler.
 - `input/` and `output/`: example CSV data and generated matrix locations.
 - `message-board/`: one file per agent message, with `README.md` as its index.
 - `cmd/pir-rate/`: standalone Lift-RS monomial-sampling rate estimator.
+- `tools/encoding_config/`: maintained client configuration/profile models and sealed calibration data.
 - `experiments/`: reproducible experiment scripts, reports, and results.
 
 The README describes the current implementation and its limits. Read the paper

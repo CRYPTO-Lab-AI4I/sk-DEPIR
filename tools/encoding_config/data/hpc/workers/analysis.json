@@ -1,0 +1,395 @@
+{
+  "status": "verified",
+  "job_id": "97677",
+  "revision": "63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b",
+  "source_files": 1626,
+  "payloads": 72,
+  "controller_seconds": 404.6846269739908,
+  "rows": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 11.973220457,
+      "setup_seconds": 0.004787177,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.982484162,
+        "Rows": 1.303708184,
+        "Columns": 1.328840729,
+        "Transpose": 6.101932739,
+        "Pointwise": 0.085486903
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 9.521631252,
+      "setup_seconds": 0.959652886,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 1.038507545,
+        "Rows": 0.177298536,
+        "Columns": 0.17416275,
+        "Transpose": 7.892119947,
+        "Pointwise": 0.06800825
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 30,
+      "seconds": 10.439838276,
+      "setup_seconds": 0.004602309,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 2.938132063,
+        "Rows": 1.299052352,
+        "Columns": 1.32275335,
+        "Transpose": 4.640686681,
+        "Pointwise": 0.084615567
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 30,
+      "seconds": 6.5904312229999995,
+      "setup_seconds": 0.052284902,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 0.996522586,
+        "Rows": 0.166669133,
+        "Columns": 0.183034048,
+        "Transpose": 5.03475406,
+        "Pointwise": 0.063115282
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 12.602349124,
+      "setup_seconds": 0.005057402,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.987550653,
+        "Rows": 1.338646128,
+        "Columns": 1.328001067,
+        "Transpose": 6.694094786,
+        "Pointwise": 0.096620865
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 0,
+      "seconds": 9.410789197,
+      "setup_seconds": 0.015372256,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 1.015663806,
+        "Rows": 0.19471847,
+        "Columns": 0.175362344,
+        "Transpose": 7.794100463,
+        "Pointwise": 0.066548391
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "coverage_percent": 16,
+      "seconds": 11.775552158,
+      "setup_seconds": 0.004757721,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 2.968395188,
+        "Rows": 1.331808587,
+        "Columns": 1.321513608,
+        "Transpose": 5.905805178,
+        "Pointwise": 0.093215084
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "coverage_percent": 16,
+      "seconds": 7.9686927,
+      "setup_seconds": 0.014598178,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 0.99671298,
+        "Rows": 0.171502448,
+        "Columns": 0.191212006,
+        "Transpose": 6.390989848,
+        "Pointwise": 0.065574423
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 8,
+      "coverage_percent": 0,
+      "seconds": 11.749293406,
+      "setup_seconds": 0.004447285,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.704427865,
+        "Rows": 0.72491659,
+        "Columns": 0.734060634,
+        "Transpose": 7.346266465,
+        "Pointwise": 0.07297459
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 8,
+      "coverage_percent": 0,
+      "seconds": 10.768491747,
+      "setup_seconds": 0.012639899,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 1.001198057,
+        "Rows": 0.174756919,
+        "Columns": 0.170477888,
+        "Transpose": 9.184090281,
+        "Pointwise": 0.065760085
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 8,
+      "coverage_percent": 30,
+      "seconds": 10.132228707,
+      "setup_seconds": 0.00438282,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 2.692863204,
+        "Rows": 0.73753838,
+        "Columns": 0.762178958,
+        "Transpose": 5.735074236,
+        "Pointwise": 0.071579569
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 8,
+      "coverage_percent": 30,
+      "seconds": 5.901285229,
+      "setup_seconds": 0.012131197,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 0.994855736,
+        "Rows": 0.169061887,
+        "Columns": 0.167428082,
+        "Transpose": 4.367066731,
+        "Pointwise": 0.065252769
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 8,
+      "coverage_percent": 0,
+      "seconds": 11.092239438,
+      "setup_seconds": 0.004839771,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.6988193,
+        "Rows": 0.738121332,
+        "Columns": 0.725466396,
+        "Transpose": 6.677972192,
+        "Pointwise": 0.076457825
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 8,
+      "coverage_percent": 0,
+      "seconds": 9.509971501999999,
+      "setup_seconds": 0.015436287,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 0.990877672,
+        "Rows": 0.176423185,
+        "Columns": 0.172919896,
+        "Transpose": 7.942773826,
+        "Pointwise": 0.065467088
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 8,
+      "coverage_percent": 16,
+      "seconds": 10.501765009,
+      "setup_seconds": 0.004744549,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 2.663661446,
+        "Rows": 0.732227316,
+        "Columns": 0.728265794,
+        "Transpose": 6.146777161,
+        "Pointwise": 0.074887594
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 8,
+      "coverage_percent": 16,
+      "seconds": 8.029504316,
+      "setup_seconds": 0.01470755,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 1.004457345,
+        "Rows": 0.168901886,
+        "Columns": 0.191352431,
+        "Transpose": 6.450488336,
+        "Pointwise": 0.064311056
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 16,
+      "coverage_percent": 0,
+      "seconds": 11.361039446,
+      "setup_seconds": 0.004701014,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.625930651,
+        "Rows": 0.506496577,
+        "Columns": 0.513234149,
+        "Transpose": 7.456161006,
+        "Pointwise": 0.067210831
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 16,
+      "coverage_percent": 0,
+      "seconds": 9.521269838,
+      "setup_seconds": 0.012443358,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 1.003617983,
+        "Rows": 0.172437467,
+        "Columns": 0.175947317,
+        "Transpose": 7.936782854,
+        "Pointwise": 0.065545375
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 16,
+      "coverage_percent": 30,
+      "seconds": 9.009711677,
+      "setup_seconds": 0.004459247,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 2.615696991,
+        "Rows": 0.4702786,
+        "Columns": 0.52130646,
+        "Transpose": 5.196712099,
+        "Pointwise": 0.065527542
+      }
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 16,
+      "coverage_percent": 30,
+      "seconds": 5.964067513,
+      "setup_seconds": 0.012243549,
+      "cache_bytes": 6291455,
+      "phases_seconds": {
+        "Taylor": 0.984650372,
+        "Rows": 0.168434263,
+        "Columns": 0.167322464,
+        "Transpose": 4.440486951,
+        "Pointwise": 0.064430911
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 16,
+      "coverage_percent": 0,
+      "seconds": 11.209881401,
+      "setup_seconds": 0.004901218,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 2.628400423,
+        "Rows": 0.491769609,
+        "Columns": 0.514538757,
+        "Transpose": 7.341984537,
+        "Pointwise": 0.070625617
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 16,
+      "coverage_percent": 0,
+      "seconds": 9.644942105,
+      "setup_seconds": 0.014669018,
+      "cache_bytes": 0,
+      "phases_seconds": {
+        "Taylor": 1.018058153,
+        "Rows": 0.178047197,
+        "Columns": 0.176345918,
+        "Transpose": 7.987523693,
+        "Pointwise": 0.068785784
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 16,
+      "coverage_percent": 16,
+      "seconds": 10.515226159000001,
+      "setup_seconds": 0.004815572,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 2.601458377,
+        "Rows": 0.482232121,
+        "Columns": 0.497884839,
+        "Transpose": 6.703844394,
+        "Pointwise": 0.070315661
+      }
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 16,
+      "coverage_percent": 16,
+      "seconds": 7.084191722,
+      "setup_seconds": 0.014501631,
+      "cache_bytes": 3355440,
+      "phases_seconds": {
+        "Taylor": 0.984669567,
+        "Rows": 0.172389139,
+        "Columns": 0.171878891,
+        "Transpose": 5.542205404,
+        "Pointwise": 0.065831516
+      }
+    }
+  ],
+  "limitations": "Fixed16-core allocation/GOMAXPROCS4,4/8/16 native workers,CPU/GPU. Synthetic coefficient phases include flush/fsync;actual s17/s18 vector callbacks are separate,no private I/O. Not full encoding,arbitrary hardware,local-storage cache curve or automatic worker pricing."
+}

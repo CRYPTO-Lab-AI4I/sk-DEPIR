@@ -369,3 +369,16 @@ CUDA-free Go tests. No new full encoding was performed. The warm32-GiB profile
 scenario projects46.24 hours CPU16 and24.20 hours GPU4;the earlier STREAM-137
 49.44-hour CPU16 scenario remains a distinct response model,not a before/after
 measurement. Unpriced variants still appear in the selector's coverage count.
+
+
+## Maintained implementation extraction (STREAM-142)
+
+Configuration/worker/hardware model code now lives in
+[`tools/encoding_config`](../../tools/encoding_config/README.md).
+The old script paths forward to those modules;historical source hashes still
+refer to original Git revisions. The maintained tool uses a sealed byte-identical
+input bundle and no experiment runtime imports/reads. Exact32-case numeric controls,
+profile rebases,isolated export and Go config/selection replay pass. Algorithms,
+options,cost assumptions and measured results were not changed. See the
+[implementation map](../../docs/implementation.md);the Python tool is optional
+when applications supply trusted configs or their own Go estimator.

@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 type rankCheckpointWriter struct {

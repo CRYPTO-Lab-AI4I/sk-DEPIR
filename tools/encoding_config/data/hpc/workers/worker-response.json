@@ -1,0 +1,108 @@
+{
+  "job_id": "97677",
+  "revision": "63a0f13861f06e2e6380f6bc35ae29c8e9c7d78b",
+  "responses": [
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 4,
+      "TaylorPhaseRatio": 1.0,
+      "RowsCallbackRatio": 1.0,
+      "ColumnsCallbackRatio": 1.0
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 8,
+      "TaylorPhaseRatio": 0.9116096811358516,
+      "RowsCallbackRatio": 0.5022923214760915,
+      "ColumnsCallbackRatio": 0.4907468865936176
+    },
+    {
+      "s": 17,
+      "backend": "cpu",
+      "workers": 16,
+      "TaylorPhaseRatio": 0.8853179200953867,
+      "RowsCallbackRatio": 0.2985852153425677,
+      "ColumnsCallbackRatio": 0.2743440655225983
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 4,
+      "TaylorPhaseRatio": 1.0,
+      "RowsCallbackRatio": 1.0,
+      "ColumnsCallbackRatio": 1.0
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 8,
+      "TaylorPhaseRatio": 0.9808472919362392,
+      "RowsCallbackRatio": 1.0056201393436695,
+      "ColumnsCallbackRatio": 0.9977329789964589
+    },
+    {
+      "s": 17,
+      "backend": "cuda",
+      "workers": 16,
+      "TaylorPhaseRatio": 0.9770215805222395,
+      "RowsCallbackRatio": 0.9961402024753815,
+      "ColumnsCallbackRatio": 0.9989366196581337
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 4,
+      "TaylorPhaseRatio": 1.0,
+      "RowsCallbackRatio": 1.0,
+      "ColumnsCallbackRatio": 1.0
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 8,
+      "TaylorPhaseRatio": 0.9003575400376108,
+      "RowsCallbackRatio": 0.5034201498941033,
+      "ColumnsCallbackRatio": 0.5021913269361722
+    },
+    {
+      "s": 18,
+      "backend": "cpu",
+      "workers": 16,
+      "TaylorPhaseRatio": 0.8780903889350864,
+      "RowsCallbackRatio": 0.27726373074212235,
+      "ColumnsCallbackRatio": 0.31168954663155846
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 4,
+      "TaylorPhaseRatio": 1.0,
+      "RowsCallbackRatio": 1.0,
+      "ColumnsCallbackRatio": 1.0
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 8,
+      "TaylorPhaseRatio": 0.9915315217713906,
+      "RowsCallbackRatio": 0.9998935598172453,
+      "ColumnsCallbackRatio": 0.9968870320651826
+    },
+    {
+      "s": 18,
+      "backend": "cuda",
+      "workers": 16,
+      "TaylorPhaseRatio": 0.99520513948127,
+      "RowsCallbackRatio": 1.006937704677106,
+      "ColumnsCallbackRatio": 1.0016024092676297
+    }
+  ],
+  "source_sha256": {
+    "results.json": "72b8137b1af41b5a8e0b7a01b2b352aac268816b4ab163618852c72cbfc3b050",
+    "analysis.json": "fb20281f628628f17d703d91111a3f0cdd1497935697bf453fcb8681df9c4144",
+    "vectors/cases.json": "f5a7cc9c4648e322be6e630718daf1d7529608b2dc811b2a0f6a29bf1337f5b5"
+  },
+  "scope": "Taylor sums both zero/partial observations;true-width callbacks sum both directions/origins. Fixed16-core allocation/GOMAXPROCS4;ratios are not full-client speedups or hardware-independent calibration."
+}

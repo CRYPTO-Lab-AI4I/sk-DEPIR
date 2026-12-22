@@ -8,6 +8,18 @@ The[RAM table](encoding-budget-forecasts.md) retains the legacy scenario separat
 now cover4/8/16 CPU choices separately;these are hypotheses,not full measurements.
 
 
+## Maintained workflow boundaries (STREAM-142)
+
+The[implementation map](implementation.md) now identifies maintained APIs,kernels,
+transport,commands and models. MPI transport is in `encoding/liftrs-mpi`;client
+configuration/profile code and sealed data are in `tools/encoding_config`.
+Runtime imports/normal model generation need no experiment tree. Historical paths
+are thin compatibility shims;measurements and source pins remain intact. Exact
+numeric controls and ordinary/native/MPI build/selection checks validate extraction,
+with no numerical/default change or new GPU/multi-node benchmark. Independent
+references and useful configurable paths remain available. Full s18 jobs keep
+sourcebc20bf9d and are not monitored or altered by this refactor.
+
 ## Full s18 integration (STREAM-140)
 
 User decision:launch full streamed-input GPU encoding and a parallel CPU-only

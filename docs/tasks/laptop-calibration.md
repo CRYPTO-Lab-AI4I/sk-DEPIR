@@ -46,16 +46,17 @@ Metal/other GPU APIs are not implemented;the CPU task is independently useful.
 
 ## Generate and inspect a selection
 
-The **verified97901 HPC reference** is now included in Git:
+The **verified97901 HPC reference** is included in the maintained tool bundle:
+[`reference.json`](../../tools/encoding_config/data/hpc/reference.json),byte-identical to the historical
 [`profile.json`](../../experiments/streaming-hardware-calibration/runs/calibration-01/profile.json).
 [Measured resources and limits](../../experiments/streaming-hardware-calibration/report.md#verified-result97901)
 are separate from laptop validation;do not relabel this as a laptop measurement.
 
 ```sh
-python3 -B experiments/streaming-local-config/build.py --s 18 \
+python3 -B -m tools.encoding_config --s 18 \
   --ram-gib 24 --cpu-workers 8 --backend cpu --storage-state warm \
   --hardware-profile .cache/liftrs/laptop-calibration/profile-cpu.json \
-  --reference-profile experiments/streaming-hardware-calibration/runs/calibration-01/profile.json \
+  --reference-profile tools/encoding_config/data/hpc/reference.json \
   --output .cache/liftrs/laptop-calibration/configs
 ```
 

@@ -1,0 +1,174 @@
+{
+  "status": "verified",
+  "job_id": "97103",
+  "revision": "c1d4cbb6df80350fa84ce51f45b7ee737f66fd7a",
+  "filesystem": "xfs",
+  "controller_seconds": 36.13452471699566,
+  "rows": [
+    {
+      "active_bytes": 41943040,
+      "active_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-local-stride/stride-01/active/active-s17-warm.bin",
+      "edge": 2048,
+      "mode": "warm",
+      "s": 17,
+      "samples": [
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012463575,
+          "inverse": false,
+          "layout_seconds": 0.032465327,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.032855371,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.034321975
+        },
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012199507,
+          "inverse": true,
+          "layout_seconds": 0.03236949,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.032662965,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.034450091
+        }
+      ],
+      "scope": "Synthetic side-by-side pair at actual field row spacing;own-file eviction advisory only,not full-domain/cold consumer SSD calibration.",
+      "sparse_extent_bytes": 1342177280,
+      "staging_bytes": 10240,
+      "stride_bytes": 655360,
+      "stride_slots": 131072,
+      "tile_bytes": 67108864
+    },
+    {
+      "active_bytes": 41943040,
+      "active_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-local-stride/stride-01/active/active-s17-advised-eviction.bin",
+      "edge": 2048,
+      "mode": "advised-eviction",
+      "s": 17,
+      "samples": [
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012247421,
+          "inverse": false,
+          "layout_seconds": 0.032712397,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.41853611,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.036447783
+        },
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012260282,
+          "inverse": true,
+          "layout_seconds": 0.03182874,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.42245997,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.037006964
+        }
+      ],
+      "scope": "Synthetic side-by-side pair at actual field row spacing;own-file eviction advisory only,not full-domain/cold consumer SSD calibration.",
+      "sparse_extent_bytes": 1342177280,
+      "staging_bytes": 10240,
+      "stride_bytes": 655360,
+      "stride_slots": 131072,
+      "tile_bytes": 67108864
+    },
+    {
+      "active_bytes": 41943040,
+      "active_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-local-stride/stride-01/active/active-s18-warm.bin",
+      "edge": 2048,
+      "mode": "warm",
+      "s": 18,
+      "samples": [
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012265237,
+          "inverse": false,
+          "layout_seconds": 0.032226687,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.033765154,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.035657861
+        },
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012245575,
+          "inverse": true,
+          "layout_seconds": 0.032831625,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.033656382,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.03565334
+        }
+      ],
+      "scope": "Synthetic side-by-side pair at actual field row spacing;own-file eviction advisory only,not full-domain/cold consumer SSD calibration.",
+      "sparse_extent_bytes": 2684354560,
+      "staging_bytes": 10240,
+      "stride_bytes": 1310720,
+      "stride_slots": 262144,
+      "tile_bytes": 67108864
+    },
+    {
+      "active_bytes": 41943040,
+      "active_path": "/hpc/home/crypto/tmour/sk-DEPIR/.cache/liftrs/streaming-local-stride/stride-01/active/active-s18-advised-eviction.bin",
+      "edge": 2048,
+      "mode": "advised-eviction",
+      "s": 18,
+      "samples": [
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012316514,
+          "inverse": false,
+          "layout_seconds": 0.032008061,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.414460974,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.036968944
+        },
+        {
+          "advice_errno": 0,
+          "coordinates_match": true,
+          "flush_seconds": 0.012227741,
+          "inverse": true,
+          "layout_seconds": 0.031629586,
+          "read_bytes": 41943040,
+          "read_calls": 4096,
+          "read_seconds": 0.422611686,
+          "write_bytes": 41943040,
+          "write_calls": 4096,
+          "write_seconds": 0.036842258
+        }
+      ],
+      "scope": "Synthetic side-by-side pair at actual field row spacing;own-file eviction advisory only,not full-domain/cold consumer SSD calibration.",
+      "sparse_extent_bytes": 2684354560,
+      "staging_bytes": 10240,
+      "stride_bytes": 1310720,
+      "stride_slots": 262144,
+      "tile_bytes": 67108864
+    }
+  ],
+  "scope": "Sparse-band actual-stride host I/O only;eviction advice is not proof of cold device caches or full-size/consumer performance."
+}

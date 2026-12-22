@@ -1410,11 +1410,11 @@ reader count or full-size runtime improvement is claimed.
 
 ### Generate a local-storage projection configuration
 
-The[configuration generator](../experiments/streaming-local-config/report.md)
+The[maintained configuration generator](../tools/encoding_config/README.md)
 packages existing phase evidence for the range-client API,without a new benchmark:
 
 ```sh
-python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 \
+python3 -B -m tools.encoding_config --s 18 --ram-gib 32 \
   --disk-gib 384 --backend cpu --output /tmp/my-local-config
 ```
 
@@ -1516,7 +1516,7 @@ CPU workers (default4). `--worker-policy auto` offers every known count up to th
 cap;`fixed` offers only the specified count. GPU keeps4 host workers. Example:
 
 ```sh
-python3 -B experiments/streaming-local-config/build.py --s 18 --ram-gib 32 \
+python3 -B -m tools.encoding_config --s 18 --ram-gib 32 \
   --disk-gib 384 --backend both --cuda-path /trusted/plugin.so \
   --cpu-workers 16 --worker-policy auto --worker-gain-transfer 0.5 \
   --output /tmp/client-worker-configs
@@ -1574,3 +1574,9 @@ execution. [Resources,clock boundaries and conditional replay](../experiments/st
 are published. This closes the HPC calibration gate,not the deferred laptop test
 or full s18 encoding. Use the same probe shape and a target profile for another
 client;do not copy H200 execution prices into a consumer-GPU model unchanged.
+
+
+Configuration generation is maintained in `tools/encoding_config`,including its
+sealed model-data bundle and profile reference. The old experiment script is a
+compatibility entry only. [Implementation boundaries](implementation.md) identify
+the shared runtime/kernel/command paths and experimental benchmark adapters.

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "environment": "HPC;historical phase/worker anchors and verified97901 hardware reference",
+  "scope": "Immutable cost-model evidence snapshot;not new measurements or arbitrary-hardware guarantees.",
+  "files": [
+    {
+      "path": "readers.json",
+      "sha256": "169538c5fe9252fb8b5367f0a24348ffe6d23216c89f153dcc71c77255fae424",
+      "source": "experiments/streaming-local-reads/runs/reads-01/analysis.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "stride.json",
+      "sha256": "041d3a999a1502acd5c9b143b52ecf4dd5d9c3149a09ade145ae208a204bae19",
+      "source": "experiments/streaming-local-stride/runs/stride-01/analysis.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "phases.json",
+      "sha256": "82a563f1832f2a1c5774de11022e44b3e20d5ff95e37d25160b95a318da604b4",
+      "source": "experiments/streaming-phase-forecast/runs/phases-01/runs/native/input.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "anchors/cpu.json",
+      "sha256": "bc95bc5d032acdb96fd8073244b1f371bac4e4c8498238c88b433cdb0010c536",
+      "source": "experiments/streaming-s17-candidate/runs/cpu-01/candidate-cpu-fresh.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "anchors/cuda.json",
+      "sha256": "412071951f0694abda3686619449698ec2dd988c4b5328f7698631c1620048de",
+      "source": "experiments/streaming-s17-candidate/runs/cuda-01/candidate-cuda-fresh.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "reader-integration.json",
+      "sha256": "d6d72814c844e397d0efb384c0ecb9ae77701a0c47d831e3d4ef0d430ea95167",
+      "source": "experiments/streaming-transpose-readers/runs/readers-01/analysis.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "vector-layout.json",
+      "sha256": "b3a6cfb294a50209b418cefcf1436e6ce06a6cfe4da16dd44ab86d25f7452c43",
+      "source": "experiments/streaming-vector-layout/runs/layout-01/cases.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "workers/analysis.json",
+      "sha256": "fb20281f628628f17d703d91111a3f0cdd1497935697bf453fcb8681df9c4144",
+      "source": "experiments/streaming-worker-scaling/runs/scaling-01/analysis.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "workers/results.json",
+      "sha256": "72b8137b1af41b5a8e0b7a01b2b352aac268816b4ab163618852c72cbfc3b050",
+      "source": "experiments/streaming-worker-scaling/runs/scaling-01/results.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "workers/vectors/cases.json",
+      "sha256": "f5a7cc9c4648e322be6e630718daf1d7529608b2dc811b2a0f6a29bf1337f5b5",
+      "source": "experiments/streaming-worker-scaling/runs/scaling-01/vectors/cases.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "workers/worker-response.json",
+      "sha256": "88caebcfba91dba85aa76564ed62e4683f82052fd8c77645889e4e8512dd3687",
+      "source": "experiments/streaming-worker-scaling/runs/scaling-01/worker-response.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "reference.json",
+      "sha256": "844a5d6a4034f649a50136886fbc16c39a5cb2c135b4d5eb1d9eb07d96f62b2d",
+      "source": "experiments/streaming-hardware-calibration/runs/calibration-01/profile.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "projections/s17-cpu.json",
+      "sha256": "6eb9a07450f85ea957d17b51ceaebfcdc4f859cf1307bad362de4ec536dbf47d",
+      "source": "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cpu-compact-16GiB.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "projections/s17-cuda.json",
+      "sha256": "d62d3aea6436404506b4076d145d2ecc7f0fc087ce14f5f4c287f457b8084305",
+      "source": "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s17-cuda-compact-16GiB.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "projections/s18-cpu.json",
+      "sha256": "c53727dc9f01750e99f1565011a46d56e6750f68bf47fb2460bcde2a45999329",
+      "source": "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cpu-compact-16GiB.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    },
+    {
+      "path": "projections/s18-cuda.json",
+      "sha256": "7c40e29d3eb52897491b2d052dea45ca4e1e3b509d3a51e7afbeeef828bae8bd",
+      "source": "experiments/streaming-phase-forecast/runs/phases-01/runs/native/projection-s18-cuda-compact-16GiB.json",
+      "source_snapshot_revision": "ea56a0d74a8af3925026e6f90be5f63fdba86d61"
+    }
+  ]
+}

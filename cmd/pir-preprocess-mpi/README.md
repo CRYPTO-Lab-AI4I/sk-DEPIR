@@ -1,7 +1,9 @@
 # Distributed GPU preprocessing command
 
 `pir-preprocess-mpi` is an experimental Linux server entry around the shared
-MPI/GPU preprocessing runtime. It accepts m=2,s=2..18 in source. **Full s18
+MPI/GPU preprocessing runtime. Bounded transport is maintained in
+[`encoding/liftrs-mpi`](../../encoding/liftrs-mpi/README.md);runtime imports do not
+depend on experiment packages. [Workflow/ownership map](../../docs/implementation.md). It accepts m=2,s=2..18 in source. **Full s18
 preprocessing passed85695** on16 H200 GPUs across8 HPC nodes, recovering completed
 discovery from84805; [verified result and limits](../../experiments/distributed-s18-full-preprocessing/report.md#verified-full-s18-result85695-scaling-203).
 That admitted run does not grant resources for new runs or validate s18 database encoding. CPU client encoding and the earlier

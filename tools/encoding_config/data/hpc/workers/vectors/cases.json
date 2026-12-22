@@ -1,0 +1,1274 @@
+[
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009899149,
+    "dimension": 34,
+    "field_setup_seconds": 0.000136979,
+    "first": 0,
+    "gpu_setup_seconds": 0.023090631,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.4392580879999999,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.041095096,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.446153099,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.040703487,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009899149,
+    "dimension": 34,
+    "field_setup_seconds": 0.000136979,
+    "first": 131008,
+    "gpu_setup_seconds": 0.023090631,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.557870752,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.041682656,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.541455212,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.04174349,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009899149,
+    "dimension": 34,
+    "field_setup_seconds": 0.000136979,
+    "first": 0,
+    "gpu_setup_seconds": 0.023090631,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.393114091,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039858826,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.4256614459999999,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.03965267,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009899149,
+    "dimension": 34,
+    "field_setup_seconds": 0.000136979,
+    "first": 131008,
+    "gpu_setup_seconds": 0.023090631,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.585892282,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039643944,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 1.391853108,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039884551,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.012144351,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038437,
+    "first": 0,
+    "gpu_setup_seconds": 0.030349794,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.634211411,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04279149,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.64248664,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04237038,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.012144351,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038437,
+    "first": 262112,
+    "gpu_setup_seconds": 0.030349794,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.907694127,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04397971,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.948736853,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04396034,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.012144351,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038437,
+    "first": 0,
+    "gpu_setup_seconds": 0.030349794,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.5782517409999999,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041492353,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.592276552,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041679454,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.012144351,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038437,
+    "first": 262112,
+    "gpu_setup_seconds": 0.030349794,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.5433854500000002,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041647713,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 1.563360895,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041973075,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 4
+  },
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009074059,
+    "dimension": 34,
+    "field_setup_seconds": 0.000143016,
+    "first": 0,
+    "gpu_setup_seconds": 0.022904631,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.727409788,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.041221321,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.726811716,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.040747661,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009074059,
+    "dimension": 34,
+    "field_setup_seconds": 0.000143016,
+    "first": 131008,
+    "gpu_setup_seconds": 0.022904631,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.775300657,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.042093912,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.776565356,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.042090421,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009074059,
+    "dimension": 34,
+    "field_setup_seconds": 0.000143016,
+    "first": 0,
+    "gpu_setup_seconds": 0.022904631,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.72336219,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039539216,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.704004314,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039694142,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.009074059,
+    "dimension": 34,
+    "field_setup_seconds": 0.000143016,
+    "first": 131008,
+    "gpu_setup_seconds": 0.022904631,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.713979105,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039603749,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.703278989,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039842337,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.018413636,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038585,
+    "first": 0,
+    "gpu_setup_seconds": 0.033213372,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.824638776,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.042803365,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.823815281,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.042374373,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.018413636,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038585,
+    "first": 262112,
+    "gpu_setup_seconds": 0.033213372,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.977778193,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.043936792,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.964728636,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.043968965,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.018413636,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038585,
+    "first": 0,
+    "gpu_setup_seconds": 0.033213372,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.791818712,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041474285,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.78065405,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.042025891,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.018413636,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038585,
+    "first": 262112,
+    "gpu_setup_seconds": 0.033213372,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.794462271,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041291315,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.785457847,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041481884,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 8
+  },
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.014989058,
+    "dimension": 34,
+    "field_setup_seconds": 0.000135711,
+    "first": 0,
+    "gpu_setup_seconds": 0.026825824,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.394611438,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.04065503,
+        "sha256": "967cdf8b57813d37783c08d13855e9502b38fc87057b7aa8124a0cffb5611d36"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.472022525,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.04032662,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": false,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.014989058,
+    "dimension": 34,
+    "field_setup_seconds": 0.000135711,
+    "first": 131008,
+    "gpu_setup_seconds": 0.026825824,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.417054159,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.041978648,
+        "sha256": "d6b8c30a108bcff8869e68e2f46b2e90e0a736830871148114b7aa874a2bdaf2"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.503265909,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.041626697,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.014989058,
+    "dimension": 34,
+    "field_setup_seconds": 0.000135711,
+    "first": 0,
+    "gpu_setup_seconds": 0.026825824,
+    "horner_matches": true,
+    "input_sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.38840159,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039738255,
+        "sha256": "15c41333a82719dd68d8de90e828ddd5bd10440b6ea11734368972ce29ae1630"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.401667378,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039793751,
+        "sha256": "69e5f3fefa14ad28ed999c5bfd7bc4bb66ff4a667c27af9cf0aa0a9c513a4524"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": true,
+    "count": 64,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.014989058,
+    "dimension": 34,
+    "field_setup_seconds": 0.000135711,
+    "first": 131008,
+    "gpu_setup_seconds": 0.026825824,
+    "horner_matches": true,
+    "input_sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 17,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.383540795,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.039579225,
+        "sha256": "fdfd5cbc8df62b2d1c29134d1c245a04ed214c03676d2cd56fca8c0c6f6d3256"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1159360,
+        "seconds": 0.416631354,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 204617240,
+        "owned_host_metadata_bytes": 2732216,
+        "seconds": 0.03975964,
+        "sha256": "603607693a0ea8932b5a1932b0c456517737cf7ce561641e1ab9ff2c674b6ba7"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 131072,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.017457554,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038325,
+    "first": 0,
+    "gpu_setup_seconds": 0.037125517,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.446741911,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04323346,
+        "sha256": "483998087e261668913031999a6ddd75e6ccd8093816047e99feabf7880e6990"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.488331852,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.042719179,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": false,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.017457554,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038325,
+    "first": 262112,
+    "gpu_setup_seconds": 0.037125517,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.543492793,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.04412455,
+        "sha256": "6d90e60997fad8101088ff4ea09c695fe9a59a9c5f7a1e0ba90c02a91334025f"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.499191411,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.044225661,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.017457554,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038325,
+    "first": 0,
+    "gpu_setup_seconds": 0.037125517,
+    "horner_matches": true,
+    "input_sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.537209983,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041713153,
+        "sha256": "ad125d216620ac43ea35ce872910ace85f971b434c141105e93fb38972114d46"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.429825408,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041939322,
+        "sha256": "3e893588edc54197be263b97ce3b9f2d29c3398bedaefc9da0d8ad9a30fbf28a"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 16
+  },
+  {
+    "columns": true,
+    "count": 32,
+    "cpu_arithmetic": "clmul",
+    "cpu_setup_seconds": 0.017457554,
+    "dimension": 36,
+    "field_setup_seconds": 0.000038325,
+    "first": 262112,
+    "gpu_setup_seconds": 0.037125517,
+    "horner_matches": true,
+    "input_sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93",
+    "inverse_matches": true,
+    "principal_data_bytes": 201326592,
+    "s": 18,
+    "samples": [
+      {
+        "backend": "cpu",
+        "inverse": false,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.562742001,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cuda",
+        "inverse": false,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041598725,
+        "sha256": "6080c07afb912e7bbc8c7e2f087abe9cd22d04552e03662c3f477b5b14c76cd1"
+      },
+      {
+        "backend": "cpu",
+        "inverse": true,
+        "owned_device_bytes": 0,
+        "owned_host_metadata_bytes": 1306248,
+        "seconds": 0.426783494,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      },
+      {
+        "backend": "cuda",
+        "inverse": true,
+        "owned_device_bytes": 207762968,
+        "owned_host_metadata_bytes": 4451968,
+        "seconds": 0.041808665,
+        "sha256": "345022813ad191a09c79d9c7b6420cd94f12f0e13a243a31ba30206e75b1ca93"
+      }
+    ],
+    "scope": "Actual full-domain vector geometry,bounded caller batch;not complete FFT/database/streamed I/O",
+    "vector_length": 262144,
+    "words": 8388608,
+    "workers": 16
+  }
+]

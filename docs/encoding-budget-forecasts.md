@@ -1,5 +1,9 @@
 # Conditional encoding forecasts by RAM allowance
 
+Generate configurations with the[maintained self-contained tool](../tools/encoding_config/README.md).
+Its calibrated snapshots preserve the assumptions and historical provenance below;
+source organization does not change numeric forecasts or validation status.
+
 Updated December 18, 2026, STREAM-122. **Phase-informed scenario97080 passed**
 [all controls and configuration replays](../experiments/streaming-phase-forecast/report.md#verified-result97080).
 [Selected costs and explicit options](../experiments/streaming-phase-forecast/runs/phases-01/publication.json),

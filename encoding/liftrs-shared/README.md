@@ -14,6 +14,29 @@ execution in the experimental server session. See the [overview and run commands
 The import is `github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-shared`;
 `encoding/liftrs-go` no longer contains the complete encoder API.
 
+## Maintained workflows
+
+Use `RunStreamingEncoding` for the public verified range-input/generic-upload
+client with CPU/optional GPU backends. Source files are organized by phase and
+backend;the[implementation map](../../docs/implementation.md) identifies ownership
+and build boundaries. Config/profile models live in
+[`tools/encoding_config`](../../tools/encoding_config/README.md),and bounded MPI
+transport in[`encoding/liftrs-mpi`](../liftrs-mpi/README.md). Runtime code imports
+no experiment packages. Same-node/distributed preprocessing commands wrap the
+shared runtime without requiring a benchmark checkout.
+
+The[current scaling reference](../../docs/encoding-status.md) records full s17
+encoding and full s18 preprocessing;full s18 encoding remains pending. Slower
+memory modes and useful resident/Go/reference alternatives retain explicit APIs.
+No numerical/default change follows from relocating configuration/transport code.
+
+## Historical implementation notes
+
+The notes below retain API/milestone provenance. Parameter limits in an older
+experiment describe that API/run,not a global limit for the newer streaming or
+distributed entry points. Use the maintained workflow map and scaling reference
+for current capabilities.
+
 The private [wide packed scalar reference](orbit_arithmetic64.go) starts the
 s17 port while retaining the existing tower and32-bit base values. Its
 [bounded validation](../../experiments/s17-arithmetic/report.md) passes scalar/oracle

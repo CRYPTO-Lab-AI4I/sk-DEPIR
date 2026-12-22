@@ -1,7 +1,7 @@
 //go:build liftrs_mpi && cgo
 
-// Package mpi is the bounded rank transport used by the distributed-root
-// experiment. It is not a distributed preprocessing API. MPI is required only
+// Package mpi provides bounded rank transport for distributed preprocessing.
+// Job policy and polynomial algorithms belong to liftrs-shared. MPI is required only
 // when explicitly building with liftrs_mpi and cgo using CC=mpicc/CXX=mpicxx.
 package mpi
 

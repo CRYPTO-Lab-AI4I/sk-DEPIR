@@ -12,7 +12,7 @@ import (
 // This native policy regression needs neither MPI initialization nor a GPU.
 func TestChunkProgressLogging(t *testing.T) {
 	binary := filepath.Join(t.TempDir(), "progress")
-	command := exec.Command("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-I.", "testdata/progress.c", "-o", binary)
+	command := exec.Command("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-I../../../encoding/liftrs-mpi", "../../../encoding/liftrs-mpi/testdata/progress.c", "-o", binary)
 	if output, err := command.CombinedOutput(); err != nil {
 		t.Fatalf("compile logging policy: %v\n%s", err, output)
 	}

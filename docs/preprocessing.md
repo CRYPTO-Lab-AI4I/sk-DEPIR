@@ -1,5 +1,9 @@
 # Reusable code preprocessing
 
+[Maintained entry points and ownership](implementation.md) separate shared
+algorithms/native kernels/MPI transport from experiment controllers and evidence.
+The runtime builds without an experiment tree;server budgets stay explicit.
+
 Preprocessing constructs public encoding data from a code specification, without
 reading a plaintext database or client key. Delegated preprocessing targets the
 fastest measured server execution. CPU-only client encoding remains a separate
@@ -8,7 +12,9 @@ automatic fallback from GPU execution.
 
 The experimental `NewCodePreprocessor` session implements the m=2 procedure
 through s17; metadata/support codecs now admit s18 under explicit allocation
-guards. Full s18 preprocessing remains unvalidated. Corrected bounded native/reference, regression, race and sanitizer
+guards. Full s18 distributed preprocessing passed85695 through the separate
+`RunDistributedPreprocessing` / `pir-preprocess-mpi` entry;the single-node session
+is not thereby extended beyond its own limits. Corrected bounded native/reference, regression, race and sanitizer
 validation passes job74447. **GPU server execution is now the active target**:
 a width-selected resident peer engine implements the heavy preprocessing kernels
 on1/2/4/8 same-node GPUs in source. One-GPU checks pass job74453; corrected two-GPU validation

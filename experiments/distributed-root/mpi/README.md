@@ -1,18 +1,13 @@
-# Bounded MPI transport
+# Historical MPI import
 
-This optional `liftrs_mpi,cgo` package is used by distributed preprocessing and
-its independent experiments. Calls stay on the initializing OS thread; staging
-buffers and message lengths remain bounded. Ordinary client builds require no MPI.
+The maintained bounded MPI transport is now in
+[`encoding/liftrs-mpi`](../../../encoding/liftrs-mpi/README.md).
+This package is a compatibility shim for historical experiment sources;it contains
+no MPI implementation. New preprocessing code imports the maintained package.
+`World` is a type alias,so communicator ownership/methods remain shared.
 
-Native `mpi-chunk` diagnostics report progress every30seconds within a long
-transport call, plus completion only when that call lasts at least30seconds.
-Fast tiled calls are deliberately silent: the caller logs aggregate phase/pass
-progress. This avoids a completion line per4096-word tile split into1024-word
-MPI chunks. MPI error returns, exact counts, descriptor/payload validation and
-ordered proof summaries are unchanged.
-
-[Native policy](progress.h), [exact C regression](testdata/progress.c) and
-[Go test driver](progress_test.go). Run `go test -tags liftrs_mpi
-./experiments/distributed-root/mpi` with cgo and an MPI compiler configured. Tests
-compile the real policy and exercise a million fast calls and long-call timing
-boundaries without initializing MPI or allocating a GPU.
+The legacy `TestChunkProgressLogging` entry compiles the maintained header/C test;
+other transport tests live with the maintained implementation. Original source,
+measurements and build pins remain recoverable in Git history. Do not reinterpret
+historical source hashes as hashes of the shim. In-flight jobs use their pinned
+source snapshots and are unaffected.

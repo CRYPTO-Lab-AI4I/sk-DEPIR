@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 // RunDistributedPreprocessing owns one MPI world on its calling OS thread. Every

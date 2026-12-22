@@ -5,7 +5,7 @@ package liftrs
 import (
 	"encoding/binary"
 	"fmt"
-	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/experiments/distributed-root/mpi"
+	"github.com/CRYPTO-Lab-AI4I/sk-DEPIR/encoding/liftrs-mpi"
 )
 
 type operandMPI = typedOperandMPI[uint32]
