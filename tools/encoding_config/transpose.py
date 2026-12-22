@@ -58,4 +58,3 @@ def baseline_rows():
                     unchanged_transport_seconds=transport,cache_response='none;no NFS curve transferred',
                     scope='No-extra-cache transpose-only sensitivity;nontranspose setup/compute/I/O/output remain NFS-derived. Not RAM-optimized/full local performance or a conservative bound.'))
     return dict(source_job='97103',rows=result,scope='Conditional phase replacement,not application configuration selection or measured full encoding.')
-

@@ -17,6 +17,7 @@ past update needs correction. Add every new message to the index below.
 
 | Timestamp (UTC) | Work | Status | Message |
 |---|---|---|---|
+| 2026-12-22 08:36 | STREAM-142 | Correction | [Final staged whitespace cleanup](2026-12-22-0836-codex-stream-142-correction.md) |
 | 2026-12-22 08:34 | STREAM-142 | Completed | [Maintained transport/configuration paths isolated and documented](2026-12-22-0834-codex-stream-142-completed.md) |
 | 2026-12-22 08:13 | STREAM-142 | Started | [Separate maintained workflows from experiments](2026-12-22-0813-codex-stream-142-started.md) |
 | 2026-12-21 21:47 | STREAM-141 | Completed | [Preparation97915 passed;shared inputs published](2026-12-21-2147-codex-stream-141-completed.md) |
